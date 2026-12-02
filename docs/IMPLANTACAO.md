@@ -1,40 +1,56 @@
 # Implantação do Nagabot
 
-Estado desta etapa: infraestrutura criada, Firestore verificado e Firebase Authentication inicializado no plano Spark, sem upgrade de faturamento. Login por e-mail/senha validado pela API Firebase; publicação e sessão completa no painel ainda aguardam validação. Bot, checkout e PMS permanecem em adaptação.
+Infraestrutura, Firebase Authentication e painel administrativo publicados e verificados. O deploy Railway terminou com sucesso; login, sessão, persistência e logout foram validados no endereço público. O Firebase permanece no plano Spark, sem upgrade de faturamento. Bot por cliente, checkout e PMS continuam em adaptação.
 
 ## Recursos configurados
 
 | Recurso | Configuração pública | Estado conhecido |
 | --- | --- | --- |
 | Código | [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main` | Repositório privado vinculado ao serviço |
-| Railway — projeto | `ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1` | Criado |
-| Railway — ambiente de produção | `3894ff40-d156-465a-98a6-3d7ce0b4ac30` | Criado |
-| Railway — serviço Nagabot | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Criado |
-| Endereço atribuído | [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app) | Disponibilidade final da aplicação ainda não atestada nesta etapa |
+| Railway — projeto | [ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1) | Publicado |
+| Railway — ambiente de produção | `3894ff40-d156-465a-98a6-3d7ce0b4ac30` | Ativo, demonstração desativada |
+| Railway — serviço Nagabot | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Deploy `5980d18c-4290-4955-8a3e-7bf0f28f92f3` em SUCCESS, commit `f723a2d` |
+| Endereço ativo | [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app/) | Aplicação e healthcheck verificados, HTTP 200 |
 | Firebase compartilhado da Naga Sistemas | [fut-ia-97aeb](https://console.firebase.google.com/project/fut-ia-97aeb/overview) | Projeto escolhido pelo usuário; sem exigir projeto exclusivo |
-| Firestore do Nagabot | Namespace `nagabot/main` | Leitura de verificação HTTP 200, namespace vazio |
+| Firestore do Nagabot | Namespace `nagabot/main` | Persistência administrativa verificada; um usuário e nenhum cliente cadastrado |
 | Variáveis privadas no Railway | Conta de serviço Firebase, chave mestra e configuração privada do Nagabot | Configuradas; valores não constam neste documento |
-| Firebase Authentication | Mesmo projeto `fut-ia-97aeb` | Inicializado, e-mail/senha habilitados; login REST HTTP 200 |
-| Admin geral | `naga@nagasistemas.com` | Conta criada, credenciais verificadas; UID real autorizado no Railway |
+| Firebase Authentication | Mesmo projeto `fut-ia-97aeb` | Inicializado no Spark, e-mail/senha habilitados; login Firebase e do painel HTTP 200 |
+| Admin geral | `naga@nagasistemas.com` | Conta criada, UID real autorizado no Railway e papel de superadmin confirmado |
 
-O código inicia `src/nagabot/start.js`. A aplicação exige Firebase em produção, `NAGABOT_DEMO=false`, origem HTTPS e chave de criptografia própria. O modo de demonstração permanece restrito ao ambiente local, com dados temporários em memória e sem conexões externas. A existência de uma conta de serviço ou de um domínio não comprova funcionamento do login.
+O código inicia `src/nagabot/start.js`. O healthcheck confirmou `demo=false`, `storage=firestore` e namespace `nagabot/main` na produção. A aplicação usa origem HTTPS e chave de criptografia própria. O modo de demonstração permanece restrito ao ambiente local, com dados temporários em memória e sem conexões externas.
 
 ## Firebase compartilhado e preservação dos outros sistemas
 
 Os dados do Nagabot ficam somente sob `nagabot/main`. A autenticação usa identidades do Firebase compartilhado, mas a autorização na plataforma exige cadastro/associação no control plane Nagabot. Ter uma conta no Firebase não concede acesso automático a clientes ou ao painel geral.
 
-O primeiro administrador geral deve usar o **UID real** de uma conta verificada e autorizada em `NAGABOT_SUPERADMIN_UIDS`. O formulário de usuários não cria senhas nem concede esse papel. Este documento não contém senha, UID fictício, conta de serviço, chave mestra ou credenciais bancárias.
+O administrador geral usa o **UID real** da conta verificada e autorizada em `NAGABOT_SUPERADMIN_UIDS`. O bootstrap e a autorização foram confirmados no login do painel. O formulário de usuários não cria senhas nem concede esse papel. Este documento não contém senha, UID, conta de serviço, chave mestra ou credenciais bancárias.
 
 **Não publicar o template `deploy/nagabot/firestore.rules.fragment` como regras completas de `fut-ia-97aeb`. Não executar `firebase deploy --only firestore:rules` a partir dele.** Ele serve como referência de fragmento para revisão e integração ao conjunto existente. Preservar dados, permissões e configurações dos demais aplicativos. Regras Firestore combinam permissões dos trechos aplicáveis; um `deny` específico não anula outro `allow` abrangente. O namespace e as regras também não substituem as verificações por empresa no backend com Admin SDK.
 
 Nenhum dado ou configuração do Firebase `grupo-zanotto`, da produção Agente Zanotto ou dos demais aplicativos Naga deve ser migrado, substituído ou removido por este bootstrap. Não fazer upgrade de faturamento como parte desta etapa sem decisão específica do usuário.
 
-## Verificações ainda necessárias
+As regras vigentes do Firestore já são de negação global para acesso direto. A leitura anônima de `nagabot/main` foi recusada com HTTP 403; a comparação SHA com o backup confirmou que nenhuma regra foi alterada. Os demais dados e configurações do Firebase compartilhado foram preservados; as mudanças autorizadas desta implantação foram a inicialização do Authentication e a criação/configuração do acesso administrativo Nagabot.
 
-1. Confirmar implantação da branch `main`, processo saudável, modo de produção sem demonstração e leitura/escrita no namespace correto.
-2. Validar login, cookie seguro, sessão após atualização e logout no endereço publicado. Verificar que uma conta sem autorização Nagabot seja recusada.
-3. Validar persistência e autorização do administrador geral. Testes de isolamento entre empresas já são cobertos localmente; não criar clientela real apenas para QA.
-4. Registrar os resultados finais em `docs/ESTADO-ATUAL.md` após a verificação. Não registrar senha ou token em Git, logs ou documentos.
+## Verificações concluídas
+
+| Verificação | Resultado |
+| --- | --- |
+| Implantação da branch `main` | Deploy SUCCESS, commit `f723a2d` |
+| `GET /api/health` | HTTP 200, produção sem demonstração, Firestore e namespace corretos |
+| Firebase Authentication | Inicialização concluída, provedor e-mail/senha habilitado e login REST HTTP 200 |
+| `POST /api/nagabot/auth/login` | HTTP 200, papel de superadmin confirmado |
+| Cookie de sessão | Secure, HttpOnly e SameSite=Strict |
+| `GET /api/nagabot/session` | HTTP 200 com sessão autenticada |
+| `GET /api/nagabot/admin/tenants` | HTTP 200, nenhum cliente cadastrado |
+| `GET /api/nagabot/admin/users` | HTTP 200, um usuário administrativo persistido |
+| Acesso administrativo anônimo | HTTP 401 |
+| Mutação com origem não autorizada | HTTP 403 |
+| Logout e tentativa de reutilização da sessão | HTTP 200 no logout; sessão revogada e reutilização recusada |
+| Leitura Firestore anônima | HTTP 403 |
+| Preservação das regras Firestore | SHA igual ao backup; nenhuma regra alterada |
+| Suíte automatizada completa | 402 testes aprovados, zero falhas e zero ignorados |
+
+Essas verificações encerram a implantação da fundação e o acesso administrativo. Não foram criados clientes reais para preencher o painel, nem realizados pagamentos ou reservas para essa validação. O estado geral e os próximos módulos estão em [ESTADO-ATUAL.md](ESTADO-ATUAL.md).
 
 Usar uma réplica do serviço nesta fase, pois filas e coordenação de verificações ainda são locais. O runtime WhatsApp por cliente, IA operacional, checkout, webhooks, reconciliação e PMS continuam pendentes de implementação e homologação. Nenhuma verificação de infraestrutura libera vendas.
 
