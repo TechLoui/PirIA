@@ -34,7 +34,7 @@ O onboarding bancário foi conferido no navegador em demonstração local: liber
 
 ## Publicação e Firebase reais
 
-- Railway: projeto `ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1`, ambiente `3894ff40-d156-465a-98a6-3d7ce0b4ac30`, serviço `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496`, uma réplica. Deploy `5980d18c-4290-4955-8a3e-7bf0f28f92f3` do commit `f723a2d` confirmado `SUCCESS`.
+- Railway: projeto `ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1`, ambiente `3894ff40-d156-465a-98a6-3d7ce0b4ac30`, serviço `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496`, uma réplica. Deploy `1d887544-3287-4f53-8f9d-b1628a0c9770` do commit `9a79391` confirmado `SUCCESS`.
 - HTTPS público, raiz HTTP 200, health HTTP 200, `demo=false`, `storage=firestore`, namespace `nagabot/main`. Pushes de código na `main` são acompanhados pelo serviço; mudanças somente em documentos não exigem rebuild.
 - Firebase Authentication iniciado no plano gratuito Spark. Login e-mail/senha habilitado; conta administrativa criada com a senha fornecida, que não foi gravada em Git, Firestore ou documentação. Nenhum upgrade de faturamento foi feito.
 - Login pelo painel publicado HTTP 200 com papel `superadmin`, cookie `__Host-nagabot_session` com Secure/HttpOnly/SameSite=Strict, sessão/admin HTTP 200. Acesso anônimo HTTP 401, origem indevida HTTP 403, logout HTTP 200 e replay da sessão revogada recusado.

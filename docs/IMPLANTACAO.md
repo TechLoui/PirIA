@@ -9,7 +9,7 @@ Infraestrutura, Firebase Authentication e painel administrativo publicados e ver
 | Código | [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main` | Repositório privado vinculado ao serviço |
 | Railway — projeto | [ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1) | Publicado |
 | Railway — ambiente de produção | `3894ff40-d156-465a-98a6-3d7ce0b4ac30` | Ativo, demonstração desativada |
-| Railway — serviço Nagabot | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Deploy `5980d18c-4290-4955-8a3e-7bf0f28f92f3` em SUCCESS, commit `f723a2d` |
+| Railway — serviço Nagabot | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Deploy `1d887544-3287-4f53-8f9d-b1628a0c9770` em SUCCESS, commit `9a79391` |
 | Endereço ativo | [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app/) | Aplicação e healthcheck verificados, HTTP 200 |
 | Firebase compartilhado da Naga Sistemas | [fut-ia-97aeb](https://console.firebase.google.com/project/fut-ia-97aeb/overview) | Projeto escolhido pelo usuário; sem exigir projeto exclusivo |
 | Firestore do Nagabot | Namespace `nagabot/main` | Persistência administrativa verificada; um usuário e nenhum cliente cadastrado |
@@ -35,7 +35,7 @@ As regras vigentes do Firestore já são de negação global para acesso direto.
 
 | Verificação | Resultado |
 | --- | --- |
-| Implantação da branch `main` | Deploy SUCCESS, commit `f723a2d` |
+| Implantação da branch `main` | Deploy SUCCESS, commit `9a79391` |
 | `GET /api/health` | HTTP 200, produção sem demonstração, Firestore e namespace corretos |
 | Firebase Authentication | Inicialização concluída, provedor e-mail/senha habilitado e login REST HTTP 200 |
 | `POST /api/nagabot/auth/login` | HTTP 200, papel de superadmin confirmado |
