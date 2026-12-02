@@ -11,22 +11,26 @@ A identidade visual própria deriva das referências Naga Sistemas enviadas pelo
 ## Implementado
 
 - Gestão de empresas com suspensão, perfis de atendimento/hospedagem, módulos e provedores permitidos.
+- Um único banco ativo por cliente, escolhido entre os autorizados pelo admin. Itaú e Asaas liberados para vinculação; iPag com documentação e conteúdo preparados, sem opção ativa nesta etapa.
+- Assistente bancário Escolher → Conta → Conectar: cadastro oficial externo para conta nova ou instruções de credenciais para conta existente. Nenhuma conta financeira é criada ou aprovada pelo clique. Troca exige confirmação, invalida testes e preserva credenciais históricas cifradas.
 - Usuários com vínculos e papéis por empresa. Admin geral `naga@nagasistemas.com` autorizado por UID verificado no Firebase compartilhado da Naga, `fut-ia-97aeb`; cliente não altera concessões.
 - Login/session/logout no servidor e revogação individual da sessão persistida. Alterações de papel/suspensão são consultadas a cada operação.
 - Repositório Firestore real no namespace exclusivo `nagabot/main`, sem JSON ou fallback em produção. Identidades dos registros são verificadas e gravações usam transações quando necessário.
 - Healthcheck verifica persistência real, com prazo, cache curto e erro sanitizado. Falha no armazenamento retorna HTTP 503, sem indicar conexão saudável.
 - Cofre AES-256-GCM/HKDF por cliente, provedor, ambiente e versão. Respostas/auditoria não contêm os segredos.
 - Testes de integração com status/erros, alteração de chave invalidando aprovações e bloqueio de vendas sem homologação e adapters completos.
-- Asaas: teste de autenticação por GET seguro; demais métodos de cobrança/conectores ainda pendentes. Na demonstração, nenhum adapter externo é conectado.
+- Asaas: autenticação por GET seguro. Itaú: OAuth/mTLS e GET de referência Pix aleatória, sem cobrança e sem leitura do corpo da cobrança. Testes são isolados por cliente; novos métodos de cobrança continuam pendentes. Na demonstração, nenhum adapter externo é conectado.
 - Painel responsivo com login, visão geral, clientes, usuários, integrações e áreas operacionais condicionadas aos módulos; áreas não implementadas informam a pendência.
 
 ## Verificado
 
-**402 testes aprovados, zero falhas e zero pulados**: 37 específicos do Nagabot e 365 herdados da base. Isolamento A/B, persistência compartilhada, RBAC, tentativa de promoção, credenciais, AAD/adulteração, versões de testes, vendas bloqueadas, origem HTTP, sessão revogada e erros sanitizados estão cobertos.
+**425 testes aprovados, zero falhas e zero pulados**: 60 específicos do Nagabot e 365 herdados da base. Incluem banco único, permissões, confirmação de troca, preservação de segredos, versões da seleção/credencial, invalidação de testes antigos, limites de ambiente, diagnóstico Itaú com TLS/timeout/isolamento concorrente e erros sanitizados.
 
 No navegador, usando apenas demonstração em memória: login, criação de empresa só atendimento, ausência de propriedades/reservas/checkout nesse perfil, criação de hospedagem com Asaas/Artax autorizados, configuração com chave fictícia, teste de conector pendente exibindo falha e vendas bloqueadas. Desktop e mobile 390 px conferidos, sem overflow horizontal e sem erros de console. Dados de QA são temporários e não foram gravados em arquivo/Firestore.
 
 A identidade azul foi conferida novamente após a aplicação dos assets: 12 WebP de 384×384 com alpha real, 228.542 bytes no conjunto, todos retornando HTTP 200. Logo, símbolo e favicon também têm transparência. Login completo sem rolagem em desktop 1280×720 e mobile 390×844; zero imagens quebradas e erros de console. Prompts e masters preservados em `design/`.
+
+O onboarding bancário foi conferido no navegador em demonstração local: liberação de Itaú/Asaas pelo admin, escolha única, instruções oficiais de conta nova, vínculo existente, salvamento de chave fictícia, confirmação ao trocar para Itaú e formulário mTLS somente de produção. Desktop e tela estreita sem overflow horizontal, imagens quebradas ou erros de console. Nenhum cliente fictício foi criado em produção e nenhum banco real foi consultado nessa revisão.
 
 ## Publicação e Firebase reais
 
@@ -42,4 +46,4 @@ A identidade azul foi conferida novamente após a aplicação dos assets: 12 Web
 
 Conectar WhatsApp real por cliente, responder com IA, operar leads/propriedades/reservas, cobrar por Pix/cartão no Nagabot, receber webhooks financeiros e criar reservas PMS. Infraestrutura, login e persistência da gestão já estão publicados; os conectores operacionais continuam em adaptação. Não houve cobrança, pagamento, sessão WhatsApp, envio de mensagens ou reserva real nesta rodada.
 
-Próximas etapas e dependências em `PLANO-DE-IMPLEMENTACAO.md`, `ARQUITETURA.md` e `INTEGRACOES.md`. O levantamento identifica documentação iPag a receber, acesso parceiro TDF/Hsystem e habilitações por conta dos PMS. A fundação não equivale à homologação da plataforma completa.
+Próximas etapas e dependências em `PLANO-DE-IMPLEMENTACAO.md`, `ARQUITETURA.md` e `INTEGRACOES.md`. O quickstart iPag já foi recebido e estudado; sua liberação permanece separada desta etapa de Itaú/Asaas. Faltam acesso parceiro TDF/Hsystem, habilitações PMS e homologação financeira. A fundação não equivale à homologação da plataforma completa.

@@ -25,7 +25,7 @@ async function fixture({ adapters = {}, clock } = {}) {
   await service.putUser('root', 'operator-a', { email: 'operator@example.test', memberships: { [a.id]: 'operator' } });
   return { data, repository, service, vault, a, b };
 }
-const releasePayments = (service, id) => service.updateTenant('root', id, { modules: { checkout: true }, paymentProviders: ['asaas'] });
+const releasePayments = async (service, id) => { await service.updateTenant('root', id, { modules: { checkout: true }, paymentProviders: ['asaas'] }); return service.selectPaymentProvider('admin-a', id, { provider: 'asaas', accountType: 'existing' }); };
 const saveAsaas = (service, id, apiKey = 'dummy-key', environment = 'production') => service.saveIntegration('admin-a', id, 'payments', 'asaas', { environment, credentials: { apiKey } });
 
 test('perfil atendimento começa sem hospedagem, checkout ou credenciais do Zanotto', async () => {
@@ -81,8 +81,7 @@ test('provedor ausente e documentação pendente permanecem indisponíveis, sem 
   const { service, a } = await fixture(); await releasePayments(service, a.id); await saveAsaas(service, a.id);
   const checked = await service.testIntegration('admin-a', a.id, 'payments', 'asaas'); assert.equal(checked.status, 'failed'); assert.equal(checked.lastTest.error.code, 'adapter_not_implemented');
   await assert.rejects(() => service.enableSales('admin-a', a.id), { code: 'sales_not_ready' });
-  await service.updateTenant('root', a.id, { paymentProviders: ['ipag'] });
-  await assert.rejects(() => service.saveIntegration('admin-a', a.id, 'payments', 'ipag', { environment: 'sandbox', credentials: { apiKey: 'invented' } }), { code: 'provider_contract_pending' });
+  await assert.rejects(() => service.updateTenant('root', a.id, { paymentProviders: ['ipag'] }), { code: 'provider_not_released' });
 });
 
 test('credencial alterada invalida teste, vendas e confirmação de versão anterior', async () => {
@@ -119,4 +118,100 @@ test('retirar módulo remove provedores permitidos e nenhum cliente promove supe
   const updated = await service.updateTenant('root', a.id, { modules: { checkout: false } }); assert.deepEqual(updated.paymentProviders, []); assert.equal(updated.salesEnabled, false);
   await assert.rejects(() => service.putUser('root', 'admin-a', { platformRole: 'superadmin' }), { code: 'invalid_user' });
   await assert.rejects(() => service.putUser('root', 'root', { status: 'suspended' }), { code: 'superadmin_protected' });
+});
+
+const releaseChoices = (service, id) => service.updateTenant('root', id, { modules: { checkout: true }, paymentProviders: ['asaas', 'itau'] });
+const itauCredentials = { clientId: 'dummy-client-id', clientSecret: 'dummy-client-secret', pixKey: 'dummy-pix-key', certificatePem: 'dummy-certificate', privateKeyPem: 'dummy-private-key' };
+
+test('permissão para vários bancos mantém somente um escolhido explicitamente, sem auto-seleção', async () => {
+  const { service, a } = await fixture();
+  const released = await releaseChoices(service, a.id);
+  assert.deepEqual(released.paymentProviders, ['asaas', 'itau']); assert.equal(released.paymentProvider, null);
+  const before = await service.paymentOnboarding('admin-a', a.id); assert.equal(before.status, 'select_provider'); assert.equal(before.provider, null);
+  await assert.rejects(() => saveAsaas(service, a.id), { code: 'payment_provider_required' });
+  await assert.rejects(() => service.testIntegration('admin-a', a.id, 'payments', 'asaas'), { code: 'payment_provider_required' });
+  const selected = await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'existing' });
+  assert.equal(selected.tenant.paymentProvider, 'asaas'); assert.deepEqual(selected.tenant.paymentProviders, ['asaas', 'itau']); assert.equal(selected.paymentOnboarding.status, 'credentials_required');
+  await assert.rejects(() => service.saveIntegration('admin-a', a.id, 'payments', 'itau', { environment: 'production', credentials: itauCredentials }), { code: 'provider_not_selected' });
+  await assert.rejects(() => service.testIntegration('admin-a', a.id, 'payments', 'itau'), { code: 'provider_not_selected' });
+  const state = await service.tenantState('admin-a', a.id); assert.equal(state.paymentOnboarding.provider, 'asaas'); assert.equal(state.tenant.paymentProvider, 'asaas');
+  assert.ok((await service.session('admin-a')).providers.payments.some(provider => provider.id === 'asaas'));
+});
+
+test('operador e usuário de outro cliente não selecionam banco ou leem o onboarding de integração', async () => {
+  const { service, a, b } = await fixture(); await releaseChoices(service, a.id); await releaseChoices(service, b.id);
+  await assert.rejects(() => service.selectPaymentProvider('operator-a', a.id, { provider: 'asaas', accountType: 'existing' }), { code: 'tenant_access_denied' });
+  await assert.rejects(() => service.paymentOnboarding('operator-a', a.id), { code: 'tenant_access_denied' });
+  await assert.rejects(() => service.selectPaymentProvider('admin-a', b.id, { provider: 'asaas', accountType: 'existing' }), { code: 'tenant_access_denied' });
+  await assert.rejects(() => service.paymentOnboarding('admin-a', b.id), { code: 'tenant_access_denied' });
+  await assert.rejects(() => service.updateTenant('root', a.id, { paymentProvider: 'asaas' }), { code: 'invalid_tenant' });
+  assert.equal((await service.tenantState('operator-a', a.id)).paymentOnboarding, null);
+});
+
+test('nova conta orienta ao cadastro oficial sem criar conta financeira e permite vincular depois', async () => {
+  let externalCalls = 0;
+  const { service, a } = await fixture({ adapters: { payments: { asaas: { async test() { externalCalls++; return { verified: true, capabilities: ['authenticate'], homologated: false }; } } } } });
+  await releaseChoices(service, a.id);
+  const selected = await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'new' });
+  assert.equal(externalCalls, 0); assert.equal(selected.paymentOnboarding.accountCreationMode, 'external'); assert.equal(selected.paymentOnboarding.apiAccountCreation, 'partner_required');
+  assert.equal(selected.paymentOnboarding.accountType, 'new'); assert.equal(selected.paymentOnboarding.status, 'account_required');
+  assert.ok(selected.paymentOnboarding.signupUrl.startsWith('https://www.asaas.com/')); assert.ok(selected.paymentOnboarding.steps.length > 0); assert.equal(selected.tenant.salesEnabled, false);
+  await saveAsaas(service, a.id); assert.equal(externalCalls, 0);
+  const checked = await service.testIntegration('admin-a', a.id, 'payments', 'asaas'); assert.equal(externalCalls, 1); assert.equal(checked.status, 'verified');
+  assert.equal((await service.paymentOnboarding('admin-a', a.id)).status, 'connection_verified');
+  await assert.rejects(() => service.enableSales('admin-a', a.id), { code: 'sales_not_ready' });
+});
+
+test('trocar banco exige confirmação, preserva credencial histórica e exige novo teste ao voltar', async () => {
+  let tick = Date.now();
+  const adapter = { salesReady: true, async test() { return { verified: true, homologated: true, capabilities: ['pix', 'payment_status'] }; }, createPayment() {}, getPayment() {} };
+  const { service, repository, a } = await fixture({ adapters: { payments: { asaas: adapter } }, clock: () => tick });
+  await releaseChoices(service, a.id); await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'existing' });
+  await saveAsaas(service, a.id, 'historical-dummy-key'); await service.testIntegration('admin-a', a.id, 'payments', 'asaas');
+  const original = await repository.getIntegration(a.id, 'payments', 'asaas');
+  assert.equal((await service.enableSales('admin-a', a.id)).salesEnabled, true);
+  await assert.rejects(() => service.selectPaymentProvider('admin-a', a.id, { provider: 'itau', accountType: 'existing' }), { code: 'payment_provider_change_confirmation_required' });
+  assert.equal((await repository.getTenant(a.id)).paymentProvider, 'asaas');
+  const changed = await service.selectPaymentProvider('admin-a', a.id, { provider: 'itau', accountType: 'existing', confirmChange: true });
+  assert.equal(changed.tenant.paymentProvider, 'itau'); assert.equal(changed.tenant.salesEnabled, false);
+  assert.deepEqual(await repository.getIntegration(a.id, 'payments', 'asaas'), original);
+  await assert.rejects(() => service.enableSales('admin-a', a.id), { code: 'sales_not_ready' });
+  const returned = await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'existing', confirmChange: true });
+  assert.equal(returned.paymentOnboarding.status, 'pending_test'); assert.equal(returned.paymentOnboarding.requiresRetest, true);
+  assert.equal(returned.paymentOnboarding.integration.status, 'pending_test');
+  await assert.rejects(() => service.enableSales('admin-a', a.id), { code: 'sales_not_ready' });
+  assert.deepEqual((await repository.getIntegration(a.id, 'payments', 'asaas')).sealedCredentials, original.sealedCredentials);
+  tick += 61000; await service.testIntegration('admin-a', a.id, 'payments', 'asaas');
+  assert.equal((await service.enableSales('admin-a', a.id)).salesEnabled, true);
+});
+
+test('revogar o banco escolhido limpa a seleção e adicionar permissão não restaura teste ou vendas', async () => {
+  const { service, repository, a } = await fixture(); await releaseChoices(service, a.id);
+  await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'existing' }); await saveAsaas(service, a.id);
+  const old = await repository.getIntegration(a.id, 'payments', 'asaas');
+  const updated = await service.updateTenant('root', a.id, { paymentProviders: ['itau'] });
+  assert.equal(updated.paymentProvider, null); assert.equal(updated.paymentSelectionVersion, null); assert.equal(updated.salesEnabled, false);
+  assert.deepEqual(await repository.getIntegration(a.id, 'payments', 'asaas'), old);
+  await service.updateTenant('root', a.id, { paymentProviders: ['asaas', 'itau'] });
+  await assert.rejects(() => service.testIntegration('admin-a', a.id, 'payments', 'asaas'), { code: 'payment_provider_required' });
+  await assert.rejects(() => service.enableSales('admin-a', a.id), { code: 'sales_not_ready' });
+});
+
+test('ambiente sem contrato e provedor não liberado são recusados antes de gravar credenciais', async () => {
+  const { service, repository, data, a } = await fixture(); await releaseChoices(service, a.id);
+  await service.selectPaymentProvider('admin-a', a.id, { provider: 'itau', accountType: 'existing' });
+  await assert.rejects(() => service.saveIntegration('admin-a', a.id, 'payments', 'itau', { environment: 'sandbox', credentials: itauCredentials }), { code: 'invalid_environment' });
+  assert.equal(await repository.getIntegration(a.id, 'payments', 'itau'), undefined);
+  data.tenants.get(a.id).paymentProviders.push('ipag');
+  await assert.rejects(() => service.selectPaymentProvider('admin-a', a.id, { provider: 'ipag', accountType: 'existing', confirmChange: true }), { code: 'provider_not_released' });
+  assert.equal((await service.paymentOnboarding('admin-a', a.id)).allowedProviders.some(provider => provider.id === 'ipag'), false);
+});
+
+test('resultado atrasado do teste não valida seleção de banco alterada fora da requisição', async () => {
+  let repositoryRef;
+  const adapter = { async test({ tenantId }) { await repositoryRef.updateTenant(tenantId, tenant => ({ ...tenant, paymentProvider: 'itau', paymentSelectionVersion: 'changed-selection' })); return { verified: true, homologated: true, capabilities: ['pix', 'payment_status'] }; } };
+  const { service, repository, a } = await fixture({ adapters: { payments: { asaas: adapter } } }); repositoryRef = repository;
+  await releaseChoices(service, a.id); await service.selectPaymentProvider('admin-a', a.id, { provider: 'asaas', accountType: 'existing' }); await saveAsaas(service, a.id);
+  await assert.rejects(() => service.testIntegration('admin-a', a.id, 'payments', 'asaas'), { code: 'payment_selection_changed' });
+  assert.equal((await repository.getIntegration(a.id, 'payments', 'asaas')).lastTest, null);
 });

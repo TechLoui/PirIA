@@ -9,10 +9,11 @@ Plataforma multiempresa de atendimento e vendas pelo WhatsApp. Cópia independen
 - Painel Nagabot, login, demonstração local, cadastro/edição/suspensão de clientes e vínculo de usuários.
 - Identidade Naga Sistemas em azul, logo própria, ícones 3D gerados e login com fundo animado. Masters e prompts em `design/`.
 - Administrador geral controla módulos, bancos e sistemas de hospedagem disponíveis para cada empresa. Cliente não altera suas próprias permissões.
+- Pagamentos: admin define opções permitidas; cada cliente escolhe **um único banco ativo**, Itaú ou Asaas nesta liberação. O assistente separa escolha, abertura/vínculo e conexão de credenciais. Trocas exigem confirmação e novo teste.
 - Papéis por empresa: administrador e atendente. Verificação no servidor em cada operação e testes de isolamento entre empresas.
 - Perfil **Atendimento** começa sem propriedades, reservas e checkout. Perfil **Hospedagem** começa com propriedades e reservas; checkout depende de concessão explícita.
 - Segredos cifrados e vinculados a cliente, provedor, ambiente e versão, sem leitura pelo painel. Alterar uma chave invalida os testes e desabilita vendas.
-- Asaas: teste de autenticação por GET de saldo, sem retornar valores nem movimentar dinheiro; validado com respostas simuladas. Não foi executado contra conta real.
+- Asaas: teste de autenticação por GET de saldo, sem retornar valores nem movimentar dinheiro. Itaú: diagnóstico por OAuth/mTLS e consulta GET de referência aleatória, sem criar cobrança. Ambos foram testados com transporte simulado, sem usar contas reais de clientes.
 - Autenticação bancária não significa vendas homologadas. Cobrança, confirmação e, quando aplicável, PMS precisam estar implementados e homologados para liberar vendas.
 
 **Ainda faltam:** WhatsApp por cliente, IA genérica por empresa, leads/relatórios operacionais, cadastro de propriedades, checkout multiprovedor, webhooks, reconciliação e PMS por cliente. As telas indicam essas pendências. Nenhuma venda real é liberada pelos adapters desta entrega.
@@ -54,14 +55,16 @@ Login, sessão e consultas administrativas retornaram HTTP 200; o cookie usa Sec
 
 | Categoria | Provedores | Estado |
 | --- | --- | --- |
-| Pagamentos | Asaas | Cofre e teste de autenticação; cobrança/Pix/cartão/webhooks pendentes |
-| Pagamentos | Itaú | Estrutura original disponível para portar por cliente, incluindo mTLS; não usa a conta Zanotto |
-| Pagamentos | iPag | Aguardando documentação a ser enviada e definição do contrato operacional |
+| Pagamentos | Asaas | Seleção única, abertura oficial/vínculo, cofre e teste de autenticação; cobrança/Pix/cartão/webhooks pendentes |
+| Pagamentos | Itaú | Seleção única, abertura PJ/vínculo e diagnóstico mTLS por cliente; teste somente em produção, sem usar a conta Zanotto |
+| Pagamentos | iPag | Quickstart fornecido e estudado; metadados e instruções preparados, opção ainda não liberada |
 | Hospedagem | Hospedin | Documentação v3 localizada; confirmar habilitações, escopos, preços e webhooks da conta |
 | Hospedagem | Artax | Estrutura original precisa generalização sem casas/IDs/credenciais fixos |
 | Hospedagem | Tô de Férias e Hsystem | Necessários contrato técnico e acesso/parceria dos fornecedores |
 
 O cliente só vê provedores liberados pelo admin geral. Itens sem contrato ou adaptador não simulam sucesso. Sandbox e produção têm validações separadas. Veja [integrações](docs/INTEGRACOES.md), [arquitetura](docs/ARQUITETURA.md) e [etapas restantes](docs/PLANO-DE-IMPLEMENTACAO.md).
+
+Abertura de conta nesta fase direciona ao cadastro oficial do fornecedor. Cadastro, análise e aprovação são concluídos pelo titular; o Nagabot recebe somente as credenciais de integração. Criação automatizada de contas/subcontas depende de contrato e credenciais de parceiro/master. Veja [onboarding de pagamentos](docs/ONBOARDING-PAGAMENTOS.md).
 
 ## Verificação
 

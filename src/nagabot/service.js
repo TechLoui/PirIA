@@ -13,12 +13,22 @@ const safeIntegrationErrors = Object.freeze({
   ASAAS_AUTH_FAILED: 'O Asaas não autorizou a credencial ou a consulta desta conta.',
   ASAAS_RATE_LIMITED: 'O limite de consultas Asaas foi atingido. Aguarde antes de testar novamente.',
   ASAAS_CONNECTION_FAILED: 'Não foi possível validar a conexão com o Asaas.',
+  ITAU_INVALID_CONFIGURATION: 'Confira o ambiente e as credenciais Pix Itaú.',
+  ITAU_INVALID_CERTIFICATE: 'Confira o certificado e a chave privada mTLS do Itaú.',
+  ITAU_TIMEOUT: 'O Itaú demorou para responder. Tente novamente.',
+  ITAU_AUTH_FAILED: 'O Itaú não autorizou as credenciais desta conexão.',
+  ITAU_SCOPE_DENIED: 'A credencial Itaú não tem permissão para consultar o Pix.',
+  ITAU_RATE_LIMITED: 'O limite de consultas Itaú foi atingido. Aguarde antes de testar novamente.',
+  ITAU_INVALID_RESPONSE: 'O Itaú retornou uma resposta inválida para o teste de conexão.',
+  ITAU_CONNECTION_FAILED: 'Não foi possível validar a conexão com o Itaú.',
 });
 const publicUser = user => ({ uid: user.uid || user.id, email: user.email, name: user.name || '', status: user.status, platformRole: user.platformRole || null, memberships: { ...(user.memberships || {}) } });
-const publicIntegration = integration => {
+const publicIntegration = (integration, tenant) => {
   const { tenantId, kind, provider, environment, credentialVersion, status, lastTest, createdAt, updatedAt } = integration;
-  return { tenantId, kind, provider, environment, credentialVersion, configured: Boolean(integration.sealedCredentials), status, lastTest: lastTest ? structuredClone(lastTest) : null, createdAt, updatedAt };
+  const requiresRetest = kind === 'payments' && Boolean(tenant) && (!tenant.paymentSelectionVersion || lastTest?.paymentSelectionVersion !== tenant.paymentSelectionVersion);
+  return { tenantId, kind, provider, environment, credentialVersion, configured: Boolean(integration.sealedCredentials), status: requiresRetest && status === 'verified' ? 'pending_test' : status, lastTest: lastTest ? structuredClone(lastTest) : null, ...(kind === 'payments' && tenant ? { selected: provider === tenant.paymentProvider, requiresRetest } : {}), createdAt, updatedAt };
 };
+const withSelection = tenant => ({ ...tenant, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null });
 
 export function createNagabotService({ repository, vault, adapters = {}, now = Date.now, cooldownMs = 60000 } = {}) {
   if (!repository || !vault?.seal || !vault?.open) throw Error('Nagabot exige repositório e cofre.');
@@ -31,17 +41,19 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     try { return await running; } finally { if (queues.get(key) === running) queues.delete(key); }
   };
   const tenantFor = async (user, id, roles) => { assertId(id, 'Cliente'); const tenant = await repository.getTenant(id); requireTenantRole(user, tenant, roles); return tenant; };
-  const providerAllowed = (tenant, kind, provider) => {
-    getProvider(kind, provider);
+  const providerAllowed = (tenant, kind, provider, { requireSelected = true } = {}) => {
+    const metadata = getProvider(kind, provider);
+    if (kind === 'payments' && metadata.released !== true) throw failure('Este provedor ainda não foi liberado na plataforma.', 'provider_not_released', 409);
     if (!(kind === 'payments' ? tenant.paymentProviders : tenant.pmsProviders)?.includes(provider)) throw failure('Este provedor não foi liberado para o cliente.', 'provider_not_allowed', 403);
     if (kind === 'payments' && !tenant.modules?.checkout || kind === 'pms' && (!tenant.modules?.propriedades || !tenant.modules?.reservas)) throw failure('O módulo necessário não foi liberado.', 'module_not_allowed', 403);
+    if (kind === 'payments' && requireSelected && (!tenant.paymentSelectionVersion || tenant.paymentProvider !== provider)) throw failure(tenant.paymentProvider && tenant.paymentProvider !== provider ? 'Use somente o banco escolhido para este cliente.' : 'Escolha o banco antes de vincular ou testar credenciais.', tenant.paymentProvider && tenant.paymentProvider !== provider ? 'provider_not_selected' : 'payment_provider_required', 409);
   };
   const adapterFor = (kind, provider) => adapters[kind]?.[provider] || adapters[`${kind}:${provider}`];
   const contextFor = integration => ({ tenantId: integration.tenantId, kind: integration.kind, provider: integration.provider, environment: integration.environment, version: integration.credentialVersion });
   const providersList = (raw, kind, previous = []) => {
     if (raw === undefined) return [...previous];
     if (!Array.isArray(raw) || raw.length > 10 || raw.some(value => typeof value !== 'string') || new Set(raw).size !== raw.length) throw failure('Selecione provedores válidos.', 'invalid_providers');
-    for (const id of raw) getProvider(kind, id);
+    for (const id of raw) { const provider = getProvider(kind, id); if (kind === 'payments' && provider.released !== true) throw failure('Este provedor ainda não foi liberado na plataforma.', 'provider_not_released', 409); }
     return [...raw];
   };
   const normalizeTenant = (raw, previous) => {
@@ -61,15 +73,29 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     return { name, mode, status, modules, paymentProviders, pmsProviders };
   };
   const salesProof = async tenant => {
-    if (tenant.status !== 'active' || !tenant.modules?.checkout) return false;
-    const integrations = await repository.listIntegrations(tenant.id);
+    if (tenant.status !== 'active' || !tenant.modules?.checkout || !tenant.paymentProvider || !tenant.paymentSelectionVersion || !tenant.paymentProviders?.includes(tenant.paymentProvider)) return false;
+    if (!providerCatalog().payments.some(provider => provider.id === tenant.paymentProvider && provider.released === true)) return false;
+    const selected = await repository.getIntegration(tenant.id, 'payments', tenant.paymentProvider);
     const ready = (entry, kind, capabilities, methods) => {
       const adapter = adapterFor(kind, entry.provider), test = entry.lastTest;
       return entry.kind === kind && entry.environment === 'production' && entry.status === 'verified' && test?.credentialVersion === entry.credentialVersion && test?.verified === true && test?.homologated === true && adapter?.salesReady === true && methods.every(method => typeof adapter[method] === 'function') && capabilities.every(capability => test.capabilities?.includes(capability));
     };
-    if (!integrations.some(entry => tenant.paymentProviders.includes(entry.provider) && ready(entry, 'payments', ['pix', 'payment_status'], ['createPayment', 'getPayment']))) return false;
+    if (!selected || selected.lastTest?.paymentSelectionVersion !== tenant.paymentSelectionVersion || !ready(selected, 'payments', ['pix', 'payment_status'], ['createPayment', 'getPayment'])) return false;
+    const integrations = tenant.mode === 'hospedagem' ? await repository.listIntegrations(tenant.id) : [];
     if (tenant.mode === 'hospedagem' && (!tenant.modules.propriedades || !tenant.modules.reservas || !integrations.some(entry => tenant.pmsProviders.includes(entry.provider) && ready(entry, 'pms', ['availability', 'quote', 'reservation_create'], ['getAvailability', 'getQuote', 'createReservation'])))) return false;
     return true;
+  };
+  const onboardingFor = async (tenant, role) => {
+    const allowedProviders = providerCatalog().payments.filter(provider => provider.released === true && tenant.paymentProviders?.includes(provider.id));
+    const provider = allowedProviders.find(item => item.id === tenant.paymentProvider) || null;
+    const stored = provider ? await repository.getIntegration(tenant.id, 'payments', provider.id) : null;
+    const integration = stored ? publicIntegration(stored, tenant) : null;
+    const configured = Boolean(integration?.configured), requiresRetest = configured && Boolean(integration.requiresRetest);
+    const salesReady = await salesProof(tenant);
+    const enabled = tenant.status === 'active' && Boolean(tenant.modules?.checkout);
+    const metadata = provider?.onboarding || {};
+    let status = !enabled ? 'disabled' : !provider ? 'select_provider' : !provider.fields.length ? 'contract_pending' : !configured ? tenant.paymentAccountType === 'new' ? 'account_required' : 'credentials_required' : requiresRetest || !integration.lastTest ? 'pending_test' : integration.status === 'failed' ? 'failed' : salesReady ? tenant.salesEnabled ? 'sales_enabled' : 'sales_ready' : integration.status === 'verified' ? 'connection_verified' : 'pending_test';
+    return { provider: tenant.paymentProvider || null, paymentProvider: tenant.paymentProvider || null, accountType: tenant.paymentAccountType || null, status, canConfigure: enabled && role !== 'operator' && Boolean(provider?.fields.length), allowedProviders, steps: tenant.paymentAccountType === 'new' ? metadata.newAccountSteps || [] : metadata.existingAccountSteps || [], signupUrl: metadata.signupUrl || null, accountUrl: metadata.signupUrl || null, credentialGuideUrl: metadata.credentialGuideUrl || null, developerUrl: metadata.developerUrl || null, accountCreationMode: metadata.accountCreationMode || 'external', apiAccountCreation: metadata.apiAccountCreation || 'partner_required', integration, requiresRetest, salesReady, salesEnabled: Boolean(tenant.salesEnabled && salesReady) };
   };
   return {
     async bootstrap({ uid, email }) {
@@ -81,12 +107,12 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     },
     async session(uid) {
       const user = await actorFor(uid), all = user.platformRole === 'superadmin' ? await repository.listTenants() : await Promise.all(Object.keys(user.memberships || {}).map(id => repository.getTenant(id)));
-      return { user: publicUser(user), tenants: all.filter(Boolean).map(tenant => ({ id: tenant.id, name: tenant.name, mode: tenant.mode, status: tenant.status, modules: tenant.modules, paymentProviders: tenant.paymentProviders, pmsProviders: tenant.pmsProviders, salesEnabled: tenant.salesEnabled })) };
+      return { user: publicUser(user), tenants: all.filter(Boolean).map(tenant => ({ id: tenant.id, name: tenant.name, mode: tenant.mode, status: tenant.status, modules: tenant.modules, paymentProviders: tenant.paymentProviders, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null, pmsProviders: tenant.pmsProviders, salesEnabled: tenant.salesEnabled })), providers: providerCatalog() };
     },
-    async listTenants(actor) { const user = await actorFor(actor); requireSuperadmin(user); return repository.listTenants(); },
+    async listTenants(actor) { const user = await actorFor(actor); requireSuperadmin(user); return (await repository.listTenants()).map(withSelection); },
     async createTenant(actor, raw) {
       const user = await actorFor(actor); requireSuperadmin(user);
-      const tenant = { ...normalizeTenant(raw), id: randomUUID(), salesEnabled: false, createdAt: timestamp(now), updatedAt: timestamp(now) };
+      const tenant = { ...normalizeTenant(raw), id: randomUUID(), paymentProvider: null, paymentAccountType: null, paymentSelectionVersion: null, salesEnabled: false, createdAt: timestamp(now), updatedAt: timestamp(now) };
       await repository.createTenant(tenant); await audit(user, 'tenant.created', tenant.id, { mode: tenant.mode }); return tenant;
     },
     async updateTenant(actor, id, raw) {
@@ -95,7 +121,7 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
         const before = await repository.getTenant(id); if (!before) throw failure('Cliente não encontrado.', 'tenant_not_found', 404);
         const patch = normalizeTenant(raw, before);
         const changedAccess = JSON.stringify([before.mode, before.status, before.modules, before.paymentProviders, before.pmsProviders]) !== JSON.stringify([patch.mode, patch.status, patch.modules, patch.paymentProviders, patch.pmsProviders]);
-        const updated = await repository.updateTenant(id, current => ({ ...current, ...patch, ...(changedAccess ? { salesEnabled: false } : {}), updatedAt: timestamp(now) }));
+        const updated = await repository.updateTenant(id, current => ({ ...current, ...patch, ...(!patch.modules.checkout || !patch.paymentProviders.includes(current.paymentProvider) ? { paymentProvider: null, paymentAccountType: null, paymentSelectionVersion: null } : {}), ...(changedAccess ? { salesEnabled: false } : {}), updatedAt: timestamp(now) }));
         await audit(user, 'tenant.updated', id, { accessChanged: changedAccess }); return updated;
       });
     },
@@ -116,9 +142,31 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     },
     async tenantState(actor, id) {
       const user = await actorFor(actor), tenant = await tenantFor(user, id), role = requireTenantRole(user, tenant);
-      const integrations = (await repository.listIntegrations(id)).map(publicIntegration);
+      const integrations = (await repository.listIntegrations(id)).map(integration => publicIntegration(integration, tenant));
       const salesReady = await salesProof(tenant);
-      return { tenant: { ...tenant, salesEnabled: Boolean(tenant.salesEnabled && salesReady) }, role, integrations: role === 'operator' ? [] : integrations, providers: providerCatalog(), salesReady };
+      return { tenant: { ...withSelection(tenant), salesEnabled: Boolean(tenant.salesEnabled && salesReady) }, role, integrations: role === 'operator' ? [] : integrations, providers: providerCatalog(), salesReady, paymentOnboarding: role === 'operator' ? null : await onboardingFor(tenant, role) };
+    },
+    async paymentOnboarding(actor, tenantId) {
+      const user = await actorFor(actor), tenant = await tenantFor(user, tenantId, ['admin']);
+      return onboardingFor(tenant, requireTenantRole(user, tenant, ['admin']));
+    },
+    async selectPaymentProvider(actor, tenantId, raw) {
+      const user = await actorFor(actor); assertId(tenantId);
+      if (!plain(raw) || Object.keys(raw).some(key => !['provider', 'accountType', 'confirmChange'].includes(key)) || !['new', 'existing'].includes(raw.accountType) || raw.confirmChange !== undefined && typeof raw.confirmChange !== 'boolean') throw failure('Escolha um banco e informe se já possui conta.', 'invalid_payment_selection');
+      return lock(tenantId, async () => {
+        const tenant = await tenantFor(user, tenantId, ['admin']); providerAllowed(tenant, 'payments', raw.provider, { requireSelected: false });
+        if (tenant.status !== 'active') throw failure('Este cliente está suspenso.', 'tenant_suspended', 403);
+        const selectionVersion = randomUUID();
+        const updated = await repository.updateTenant(tenantId, current => {
+          requireTenantRole(user, current, ['admin']); providerAllowed(current, 'payments', raw.provider, { requireSelected: false });
+          if (current.status !== 'active') throw failure('Este cliente está suspenso.', 'tenant_suspended', 403);
+          if (current.paymentProvider && current.paymentProvider !== raw.provider && raw.confirmChange !== true) throw failure('Confirme a troca do banco. As credenciais anteriores serão preservadas e um novo teste será necessário.', 'payment_provider_change_confirmation_required', 409);
+          const changed = current.paymentProvider !== raw.provider || current.paymentAccountType !== raw.accountType || !current.paymentSelectionVersion;
+          return { ...current, paymentProvider: raw.provider, paymentAccountType: raw.accountType, paymentSelectionVersion: changed ? selectionVersion : current.paymentSelectionVersion, ...(changed ? { salesEnabled: false } : {}), updatedAt: timestamp(now) };
+        });
+        await audit(user, 'payment.provider_selected', tenantId, { provider: raw.provider, accountType: raw.accountType, changed: tenant.paymentProvider !== updated.paymentProvider || tenant.paymentAccountType !== updated.paymentAccountType });
+        return { tenant: withSelection(updated), paymentOnboarding: await onboardingFor(updated, requireTenantRole(user, updated, ['admin'])) };
+      });
     },
     async saveIntegration(actor, tenantId, rawKind, provider, raw) {
       const user = await actorFor(actor), kind = normalizeKind(rawKind); assertId(tenantId);
@@ -126,12 +174,14 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
         const tenant = await tenantFor(user, tenantId, ['admin']); providerAllowed(tenant, kind, provider);
         if (tenant.status !== 'active') throw failure('Este cliente está suspenso.', 'tenant_suspended', 403);
         if (!plain(raw) || Object.keys(raw).some(key => !['environment', 'credentials'].includes(key)) || !['sandbox', 'production'].includes(raw.environment)) throw failure('Selecione ambiente e credenciais válidos.', 'invalid_integration');
-        const credentials = validateCredentials(getProvider(kind, provider), raw.credentials), previous = await repository.getIntegration(tenantId, kind, provider), credentialVersion = randomUUID();
+        const metadata = getProvider(kind, provider);
+        if (metadata.environments && !metadata.environments.includes(raw.environment)) throw failure('Este ambiente ainda não está disponível para o provedor escolhido.', 'invalid_environment', 422);
+        const credentials = validateCredentials(metadata, raw.credentials), previous = await repository.getIntegration(tenantId, kind, provider), credentialVersion = randomUUID();
         const integration = { id: previous?.id || randomUUID(), tenantId, kind, provider, environment: raw.environment, credentialVersion, status: 'pending_test', lastTest: null, createdAt: previous?.createdAt || timestamp(now), updatedAt: timestamp(now) };
         integration.sealedCredentials = vault.seal(credentials, contextFor(integration));
         await repository.updateTenant(tenantId, current => ({ ...current, salesEnabled: false, updatedAt: timestamp(now) }));
         await repository.putIntegration(tenantId, kind, provider, integration); checks.delete(`${tenantId}:${kind}:${provider}`);
-        await audit(user, 'integration.saved', tenantId, { kind, provider, environment: raw.environment }); return publicIntegration(integration);
+        await audit(user, 'integration.saved', tenantId, { kind, provider, environment: raw.environment }); return publicIntegration(integration, tenant);
       });
     },
     async testIntegration(actor, tenantId, rawKind, provider) {
@@ -154,10 +204,13 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
         } catch (error) { issue = error?.code === 'adapter_not_implemented' ? { code: 'adapter_not_implemented', message: 'Conector pendente de implementação e homologação.' } : Object.hasOwn(safeIntegrationErrors, error?.code || '') ? { code: error.code, message: safeIntegrationErrors[error.code] } : { code: 'integration_test_failed', message: 'Não foi possível validar a conexão. Confira as credenciais e tente novamente.' }; }
         const latest = await repository.getIntegration(tenantId, kind, provider);
         if (!latest || latest.credentialVersion !== current.credentialVersion) throw failure('A credencial mudou durante a verificação. Faça um novo teste.', 'integration_version_changed', 409);
-        const lastTest = { verified: !issue, homologated: !issue && result?.homologated === true, credentialVersion: current.credentialVersion, capabilities: !issue && Array.isArray(result?.capabilities) ? result.capabilities.filter(value => typeof value === 'string' && /^[a-z_]{1,50}$/.test(value)).slice(0, 20) : [], checkedAt: timestamp(now), ...(issue ? { error: issue } : {}) };
+        const latestTenant = await repository.getTenant(tenantId);
+        if (kind === 'payments' && (latestTenant?.paymentProvider !== provider || latestTenant.paymentSelectionVersion !== tenant.paymentSelectionVersion)) throw failure('O banco escolhido mudou durante a verificação. Faça um novo teste.', 'payment_selection_changed', 409);
+        providerAllowed(latestTenant, kind, provider);
+        const lastTest = { verified: !issue, homologated: !issue && result?.homologated === true, credentialVersion: current.credentialVersion, ...(kind === 'payments' ? { paymentSelectionVersion: tenant.paymentSelectionVersion } : {}), capabilities: !issue && Array.isArray(result?.capabilities) ? result.capabilities.filter(value => typeof value === 'string' && /^[a-z_]{1,50}$/.test(value)).slice(0, 20) : [], checkedAt: timestamp(now), ...(issue ? { error: issue } : {}) };
         const updated = { ...current, status: issue ? 'failed' : 'verified', lastTest, updatedAt: timestamp(now) };
         if (issue) await repository.updateTenant(tenantId, value => ({ ...value, salesEnabled: false, updatedAt: timestamp(now) }));
-        await repository.putIntegration(tenantId, kind, provider, updated); await audit(user, 'integration.tested', tenantId, { kind, provider, status: updated.status }); return publicIntegration(updated);
+        await repository.putIntegration(tenantId, kind, provider, updated); await audit(user, 'integration.tested', tenantId, { kind, provider, status: updated.status }); return publicIntegration(updated, latestTenant);
       });
     },
     async enableSales(actor, tenantId) {

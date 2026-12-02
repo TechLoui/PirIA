@@ -3,6 +3,7 @@ import helmet from 'helmet';
 import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { createNagabotService } from './service.js';
+import { providerCatalog } from './providers.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000 }) {
@@ -31,6 +32,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   api.post('/auth/login', loginLimit, run(async (req, res) => res.json(await session(await auth.login(req, res)))));
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
+  api.get('/providers', run(async (_req, res) => res.json({ providers: providerCatalog() })));
   api.get('/admin/tenants', run(async (req, res) => res.json({ tenants: await service.listTenants(req.actor) })));
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
@@ -42,6 +44,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
     res.json({ user: await service.putUser(req.actor, req.params.uid, req.body) });
   }));
   api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
+  api.get('/tenants/:id/payments/onboarding', run(async (req, res) => res.json(await service.paymentOnboarding(req.actor, req.params.id))));
+  api.post('/tenants/:id/payments/provider', run(async (req, res) => res.json(await service.selectPaymentProvider(req.actor, req.params.id, req.body))));
   api.put('/tenants/:id/integrations/:kind/:provider', run(async (req, res) => res.json({ integration: await service.saveIntegration(req.actor, req.params.id, req.params.kind, req.params.provider, req.body) })));
   api.post('/tenants/:id/integrations/:kind/:provider/test', run(async (req, res) => res.json({ integration: await service.testIntegration(req.actor, req.params.id, req.params.kind, req.params.provider) })));
   api.post('/tenants/:id/sales/enable', run(async (req, res) => res.json({ tenant: await service.enableSales(req.actor, req.params.id) })));

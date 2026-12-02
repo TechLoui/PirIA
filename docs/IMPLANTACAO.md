@@ -48,7 +48,7 @@ As regras vigentes do Firestore já são de negação global para acesso direto.
 | Logout e tentativa de reutilização da sessão | HTTP 200 no logout; sessão revogada e reutilização recusada |
 | Leitura Firestore anônima | HTTP 403 |
 | Preservação das regras Firestore | SHA igual ao backup; nenhuma regra alterada |
-| Suíte automatizada completa | 402 testes aprovados, zero falhas e zero ignorados |
+| Suíte automatizada completa | 425 testes aprovados, zero falhas e zero ignorados; incluindo onboarding, banco único e diagnóstico Itaú |
 
 Essas verificações encerram a implantação da fundação e o acesso administrativo. Não foram criados clientes reais para preencher o painel, nem realizados pagamentos ou reservas para essa validação. O estado geral e os próximos módulos estão em [ESTADO-ATUAL.md](ESTADO-ATUAL.md).
 

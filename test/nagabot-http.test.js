@@ -39,6 +39,8 @@ test('HTTP forged permissions, secrets and payment enablement remain server-cont
   const rejected = await f.request('/admin/tenants', 'POST', { name: 'Fake approval', salesEnabled: true }); assert.equal(rejected.status, 422);
   const created = await f.request('/admin/tenants', 'POST', { name: 'Checkout B', mode: 'atendimento', modules: { checkout: true }, paymentProviders: ['asaas'] });
   const id = created.data.tenant.id;
+  const selected = await f.request(`/tenants/${id}/payments/provider`, 'POST', { provider: 'asaas', accountType: 'existing' });
+  assert.equal(selected.status, 200); assert.equal(selected.data.tenant.paymentProvider, 'asaas');
   const saved = await f.request(`/tenants/${id}/integrations/payments/asaas`, 'PUT', { environment: 'sandbox', credentials: { apiKey: 'private-unit-key' } });
   assert.equal(saved.status, 200); assert.ok(!JSON.stringify(saved.data).includes('private-unit-key')); assert.ok(!JSON.stringify(saved.data).includes('sealedCredentials'));
   const checked = await f.request(`/tenants/${id}/integrations/payments/asaas/test`, 'POST', {}); assert.equal(checked.data.integration.status, 'failed');
@@ -62,4 +64,30 @@ test('health checks actual persistence and reports a sanitized outage without le
   const health = await response.json();
   assert.equal(health.ok, false); assert.equal(health.namespace, 'nagabot/main');
   assert.ok(!JSON.stringify(health).includes('private credential'));
+});
+
+test('HTTP payment onboarding exposes released options and enforces one selected provider', async t => {
+  const f = await fixture(t);
+  assert.equal((await f.request('/providers')).status, 401);
+  await f.request('/auth/demo', 'POST', {});
+  const catalog = (await f.request('/providers')).data.providers;
+  assert.deepEqual(catalog.payments.filter(p => p.released).map(p => p.id).sort(), ['asaas', 'itau']);
+  const created = await f.request('/admin/tenants', 'POST', { name: 'One active provider', modules: { checkout: true }, paymentProviders: ['asaas', 'itau'] });
+  const id = created.data.tenant.id;
+  const before = await f.request(`/tenants/${id}/payments/onboarding`); assert.equal(before.status, 200); assert.equal(before.data.provider, null);
+  const noChoice = await f.request(`/tenants/${id}/integrations/payments/asaas`, 'PUT', { environment: 'sandbox', credentials: { apiKey: 'unit-key' } });
+  assert.equal(noChoice.status, 409);
+  const selected = await f.request(`/tenants/${id}/payments/provider`, 'POST', { provider: 'asaas', accountType: 'new' });
+  assert.equal(selected.status, 200); assert.equal(selected.data.tenant.paymentProvider, 'asaas');
+  const onboarding = selected.data.paymentOnboarding;
+  assert.equal(onboarding.accountCreationMode, 'external'); assert.equal(new URL(onboarding.signupUrl).protocol, 'https:');
+  assert.ok(!JSON.stringify(onboarding).includes('account_created'));
+  const unconfirmed = await f.request(`/tenants/${id}/payments/provider`, 'POST', { provider: 'itau', accountType: 'existing' });
+  assert.equal(unconfirmed.status, 409);
+  const forbiddenBank = await f.request(`/tenants/${id}/integrations/payments/itau`, 'PUT', { environment: 'production', credentials: {} });
+  assert.equal(forbiddenBank.status, 409);
+  const confirmed = await f.request(`/tenants/${id}/payments/provider`, 'POST', { provider: 'itau', accountType: 'existing', confirmChange: true });
+  assert.equal(confirmed.status, 200); assert.equal(confirmed.data.tenant.paymentProvider, 'itau'); assert.equal(confirmed.data.tenant.salesEnabled, false);
+  const forgedMultiple = await f.request(`/tenants/${id}/payments/provider`, 'POST', { provider: ['itau', 'asaas'], accountType: 'existing' });
+  assert.equal(forgedMultiple.status, 422);
 });

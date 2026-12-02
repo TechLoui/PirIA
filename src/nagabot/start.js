@@ -7,6 +7,7 @@ import { createNagabotAuth } from './auth.js';
 import { createVault } from './vault.js';
 import { createNagabotApp } from './app.js';
 import { createAsaasAdapter } from './adapters/asaas.js';
+import { createItauAdapter } from './adapters/itau.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
 const env = process.env;
@@ -23,7 +24,7 @@ const repository = demo ? createMemoryRepository() : createFirestoreRepository(f
 await repository.checkHealth();
 const vault = createVault({ masterKey: demo ? randomBytes(32) : env.NAGABOT_ENCRYPTION_KEY });
 const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, publicUrl, demo });
-const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter() }, pms: {} };
+const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: {} };
 const { app } = createNagabotApp({ repository, vault, auth, adapters, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`Nagabot: ${publicUrl}`);

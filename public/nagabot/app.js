@@ -2,13 +2,13 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const apiRoot = '/api/nagabot';
-  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [] };
+  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [], providers: { payments: [], pms: [] }, paymentWizard: null };
   const modules = { atendimento: 'Atendimento', whatsapp: 'WhatsApp', ia: 'Inteligência artificial', leads: 'Leads', relatorios: 'Relatórios', propriedades: 'Propriedades', reservas: 'Reservas', checkout: 'Checkout' };
   const coreModules = ['atendimento', 'whatsapp', 'ia', 'leads', 'relatorios'];
   const providers = {
     asaas: { name: 'Asaas', initial: 'A', kind: 'payments', description: 'Pix e cartão pelo provedor selecionado pelo cliente.', fields: [['apiKey', 'Chave da API']] },
     itau: { name: 'Itaú', initial: 'I', kind: 'payments', description: 'Pix com credenciais e certificado próprios da empresa.', fields: [['clientId', 'Client ID'], ['clientSecret', 'Client secret'], ['pixKey', 'Chave Pix'], ['certificatePem', 'Certificado PEM', 'textarea'], ['privateKeyPem', 'Chave privada PEM', 'textarea']] },
-    ipag: { name: 'iPag', initial: 'i', kind: 'payments', description: 'Integração sujeita à documentação e habilitação da conta.' },
+    ipag: { name: 'iPag', initial: 'i', kind: 'payments', description: 'Recebimentos por Pix e cartão na conta da empresa.' },
     hospedin: { name: 'Hospedin', initial: 'H', kind: 'pms', description: 'Disponibilidade, tarifas e reservas conforme as permissões da conta.' },
     artax: { name: 'Artax', initial: 'Ar', kind: 'pms', description: 'Consulta de hospedagem e registro de reserva após confirmação.', fields: [['apiKey', 'Chave da API'], ['publicKey', 'Chave pública', 'optional']] },
     to_de_ferias: { name: 'Tô de Férias', initial: 'Tf', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' },
@@ -76,12 +76,14 @@
     }
     return value;
   }
-  function showLogin() { state.session = null; if ($('editor-dialog').open) closeDialog(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
+  function showLogin() { state.session = null; state.tenantState = null; state.paymentWizard = null; if ($('editor-dialog').open) closeDialog(); $('page-content').replaceChildren(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
   async function refreshSession() {
     const session = await api('/session', { allowUnauthorized: true });
     $('demo-entry').hidden = !session.demo;
     if (!session.authenticated) { showLogin(); return false; }
     state.session = session; state.tenants = Array.isArray(session.tenants) ? session.tenants : [];
+    if (session.providers) state.providers = session.providers;
+    else { const catalog = await api('/providers'); state.providers = catalog.providers || { payments: [], pms: [] }; }
     if (state.selected && !selectedTenant()) state.selected = '';
     if (!isSuper() && !state.selected) state.selected = state.tenants[0]?.id || '';
     $('initial-loading').hidden = true; $('login-view').hidden = true; $('app-view').hidden = false; $('demo-banner').hidden = !session.demo;
@@ -121,9 +123,9 @@
       if (state.page === 'overview') content = overviewPage();
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
-      else if (state.page === 'integracoes') {
+      else if (state.page === 'integracoes' || state.page === 'checkout') {
         if (state.selected) { state.tenantState = await api('/tenants/' + ids(state.selected) + '/state'); if (ticket !== state.ticket) return; const tenant = state.tenantState.tenant; if (tenant) { const at = state.tenants.findIndex(t => t.id === tenant.id); if (at >= 0) state.tenants[at] = tenant; renderChrome(); } }
-        content = integrationsPage();
+        content = state.page === 'checkout' ? checkoutPage() : integrationsPage();
       } else content = modulePage(state.page);
       if (ticket !== state.ticket || !state.session) return;
       main.replaceChildren(content);
@@ -150,43 +152,149 @@
     const rows = state.users.map(user => node('tr', {}, node('td', {}, node('strong', {}, user.email || 'Usuário sem e-mail'), node('small', {}, user.uid)), node('td', {}, user.platformRole === 'superadmin' ? 'Administrador geral' : 'Equipe do cliente'), node('td', {}, Object.entries(user.memberships || {}).length + ' espaço(s)'), node('td', {}, statusTag(user.status)), node('td', {}, button('Editar acesso', () => openUser(user), 'secondary small'))));
     return node('div', {}, heading('AS PESSOAS POR TRÁS DAS CONVERSAS', 'Acessos bem cuidados.', 'Vincule usuários existentes no Firebase e defina seus espaços de trabalho.', [button('Vincular usuário', () => openUser(), 'primary')]), node('div', { class: 'notice' }, 'As contas de acesso são gerenciadas no Firebase Authentication. Aqui, o administrador geral autoriza o UID e escolhe o papel em cada empresa. Nenhuma senha é cadastrada neste formulário.'), state.users.length ? node('section', { class: 'card' }, node('div', { class: 'table-scroll' }, node('table', {}, node('thead', {}, node('tr', {}, ['Usuário', 'Papel', 'Empresas', 'Status', ''].map(t => node('th', {}, t)))), node('tbody', {}, rows)))) : empty('Ainda não há usuários vinculados.', 'Após criar a conta no Firebase, informe o UID para conceder acesso à plataforma.', 'users', button('Vincular usuário', () => openUser(), 'primary')));
   }
-  function integrationList(tenant) {
-    const allowed = [...(tenant.paymentProviders || []), ...(tenant.pmsProviders || [])];
-    return allowed.filter(id => providers[id]).map(id => {
-      let provider = providers[id];
-      const catalog = state.tenantState?.providers;
-      const spec = catalog?.[provider.kind]?.find(item => item.id === id);
-      if (spec) provider = { ...provider, name: spec.label || provider.name, fields: spec.fields?.length ? spec.fields.map(f => [f.name, f.label, f.multiline ? 'textarea' : f.required ? 'required' : 'optional', f.required]) : undefined };
-      const saved = (state.tenantState?.integrations || []).find(item => (item.provider === id || item.id === id) && (!item.kind || item.kind === provider.kind));
-      return { id, provider, saved };
-    });
+  function catalog(kind) { const value = state.tenantState?.tenant?.id === state.selected ? state.tenantState?.providers?.[kind] : null; return Array.isArray(value) ? value : Array.isArray(state.providers?.[kind]) ? state.providers[kind] : []; }
+  function providerDefinition(kind, id) {
+    const spec = catalog(kind).find(item => item.id === id); if (!spec) return null;
+    const base = providers[id] || {};
+    return { ...base, ...spec, id, name: spec.label || base.name || id, initial: base.initial || (spec.label || id).slice(0, 2), kind, fields: spec.fields?.length ? spec.fields.map(f => [f.name, f.label, f.multiline ? 'textarea' : f.required ? 'required' : 'optional', f.required]) : undefined };
   }
+  function savedIntegration(kind, id) { return (state.tenantState?.integrations || []).find(item => item.provider === id && item.kind === kind); }
+  function integrationList(tenant) { return (tenant.pmsProviders || []).map(id => ({ id, provider: providerDefinition('pms', id), saved: savedIntegration('pms', id) })).filter(item => item.provider); }
+  function paymentOptions(tenant) { return catalog('payments').filter(item => item.released === true && (tenant.paymentProviders || []).includes(item.id)).map(item => providerDefinition('payments', item.id)); }
   function integrationStatus(saved) {
     if (!saved) return tag('Não configurado');
     const status = saved.status || saved.lastTest?.status;
-    if (['verified', 'ready', 'passed'].includes(status)) return tag('Verificado', 'green');
+    if (['verified', 'ready', 'passed'].includes(status)) return tag('Conexão verificada', 'green');
     if (['failed', 'error'].includes(status)) return tag('Falha na verificação', 'red');
     if (status === 'not_implemented' || status === 'unavailable') return tag('Conector em preparação', 'amber');
     return tag('Aguardando verificação', 'amber');
   }
   function integrationsPage() {
     const tenant = selectedTenant();
-    if (!tenant) return node('div', {}, heading('INTEGRAÇÕES COM CONTROLE', 'Cada empresa, suas conexões.', 'Escolha um cliente no seletor acima para gerenciar seus provedores.'), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(t => node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, t.name), node('p', {}, (t.paymentProviders?.length || 0) + ' provedor(es) de pagamento · ' + (t.pmsProviders?.length || 0) + ' de hospedagem')), statusTag(t.status)), button('Gerenciar integrações', () => { state.selected = t.id; navigate('integracoes'); }, 'secondary small')))) : empty('Primeiro, cadastre um cliente.', 'O administrador libera os provedores permitidos no cadastro de cada empresa.', 'plug', button('Adicionar cliente', () => openTenant(), 'primary')));
+    if (!tenant) return node('div', {}, heading('INTEGRAÇÕES COM CONTROLE', 'Cada empresa, suas conexões.', 'Escolha um cliente para acompanhar seu banco e as integrações liberadas.'), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(t => node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, t.name), node('p', {}, t.paymentProvider ? 'Banco selecionado: ' + (providers[t.paymentProvider]?.name || t.paymentProvider) : 'Nenhum banco selecionado')), statusTag(t.status)), button('Gerenciar integrações', () => { state.selected = t.id; navigate('integracoes'); }, 'secondary small')))) : empty('Primeiro, cadastre um cliente.', 'O administrador libera os provedores permitidos no cadastro de cada empresa.', 'plug', button('Adicionar cliente', () => openTenant(), 'primary')));
     const list = integrationList(tenant);
-    const groups = [ ['payments', 'Meios de pagamento', 'Credenciais próprias de cada empresa'], ['pms', 'Sistemas de hospedagem', 'Disponibilidade, tarifas e reservas'] ];
-    const output = node('div', {}, heading('CONECTAR COM RESPONSABILIDADE', 'Integrações de ' + tenant.name + '.', 'Somente os provedores liberados pelo administrador aparecem neste espaço.'), node('div', { class: 'notice' }, node('strong', {}, 'Cadastro não significa ativação. '), 'Os conectores desta nova plataforma ainda estão em adaptação. O teste deve validar as permissões necessárias; vendas permanecem bloqueadas até a implementação e homologação do fluxo.'),
-      tenant.modules?.checkout ? node('div', { class: 'readiness' }, node('div', {}, node('h3', {}, tenant.salesEnabled ? 'Vendas liberadas para este cliente.' : 'Vendas aguardando liberação.'), node('p', {}, tenant.salesEnabled ? 'A autorização é controlada pelo servidor e vinculada às verificações da integração.' : 'Salvar uma credencial não autoriza cobranças. O servidor confere o conector, as permissões e os testes antes de liberar.')), canManageTenant() ? button('Verificar liberação de vendas', () => enableSales(tenant.id), 'secondary', { disabled: !!tenant.salesEnabled }) : tag('Gerenciado pelo administrador')) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Pagamentos e vendas não estão liberados.'));
-    for (const [kind, title, subtitle] of groups) {
-      const entries = list.filter(item => item.provider.kind === kind); if (!entries.length) continue;
-      output.append(section(title, subtitle), node('div', { class: 'grid-three' }, entries.map(({ id, provider, saved }) => {
+    const output = node('div', {}, heading('CADA EMPRESA, SUAS CONEXÕES', 'Integrações de ' + tenant.name + '.', 'Um banco selecionado para receber. Sistemas de hospedagem conforme os módulos da empresa.'), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. As operações continuam bloqueadas no servidor.') : null,
+      tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
+    if (list.length) {
+      output.append(section('Sistemas de hospedagem', 'Disponibilidade, tarifas e reservas'), node('div', { class: 'grid-three' }, list.map(({ id, provider, saved }) => {
         const last = saved?.lastTest?.checkedAt || saved?.lastTest?.at || saved?.testedAt || saved?.lastCheckedAt;
         const detail = node('div', { class: 'integration-detail' }, node('div', {}, node('span', {}, 'Ambiente'), node('strong', {}, saved?.environment === 'production' ? 'Produção' : saved ? 'Sandbox' : 'Não selecionado')), node('div', {}, node('span', {}, 'Credenciais'), node('strong', {}, saved ? 'Cadastradas · protegidas' : 'Não cadastradas')), node('div', {}, node('span', {}, 'Última verificação'), node('strong', {}, last && Number.isFinite(Date.parse(last)) ? new Date(last).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Ainda não realizada')));
         const actions = canManageTenant() ? node('div', { class: 'integration-actions' }, provider.fields ? button(saved ? 'Atualizar credenciais' : 'Configurar', () => openCredentials(tenant.id, id, saved, provider), 'secondary small') : tag('Aguardando contrato da API'), button('Testar conexão', event => testIntegration(tenant.id, provider.kind, id, event.currentTarget), 'secondary small', { disabled: !saved })) : node('div', { class: 'integration-actions' }, tag('Acesso de consulta'));
         const testError = saved?.lastTest?.error?.message;
-        return node('article', { class: 'card integration-card' }, node('div', { class: 'integration-logo' }, provider.initial), node('div', { class: 'card-heading' }, node('h3', {}, provider.name), integrationStatus(saved)), node('p', { class: 'provider-type' }, kind === 'payments' ? 'MEIO DE PAGAMENTO' : 'SISTEMA DE HOSPEDAGEM'), node('p', {}, provider.description), detail, typeof testError === 'string' ? node('p', { class: 'form-error integration-issue' }, testError) : null, actions);
+        return node('article', { class: 'card integration-card' }, node('div', { class: 'integration-logo' }, provider.initial), node('div', { class: 'card-heading' }, node('h3', {}, provider.name), integrationStatus(saved)), node('p', { class: 'provider-type' }, 'SISTEMA DE HOSPEDAGEM'), node('p', {}, provider.description), detail, typeof testError === 'string' ? node('p', { class: 'form-error integration-issue' }, testError) : null, actions);
       })));
     }
-    if (!list.length) output.append(empty('Nenhum provedor liberado.', 'O administrador geral pode escolher os bancos e sistemas disponíveis na configuração deste cliente.', 'plug', isSuper() ? button('Configurar cliente', () => openTenant(tenant), 'secondary') : null));
+    return output;
+  }
+  function checkoutPage() {
+    const tenant = selectedTenant();
+    if (!tenant || !tenant.modules?.checkout) return empty('Checkout não liberado.', 'O administrador geral gerencia os módulos disponíveis para cada cliente.', 'lock');
+    return node('div', {}, heading('RECEBIMENTOS NO LUGAR CERTO', 'Checkout da sua empresa.', 'Vincule uma conta própria e acompanhe a preparação do recebimento.'), paymentPanel(tenant), node('div', { class: 'notice spaced' }, node('strong', {}, 'Conexão bancária e vendas são etapas diferentes. '), 'O checkout e a confirmação de pagamentos continuam sujeitos à implementação e homologação do fluxo completo. Uma conexão verificada não libera cobranças automaticamente.'));
+  }
+  function officialLink(label, value) {
+    try { const url = new URL(value); const domains = ['asaas.com', 'itau.com.br', 'ipag.com.br']; if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' || !domains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) return null; return node('a', { class: 'button secondary small', href: url.href, target: '_blank', rel: 'noopener noreferrer' }, label, node('span', { 'aria-hidden': 'true' }, '↗')); }
+    catch { return null; }
+  }
+  function bankSteps(items, fallback) { const steps = Array.isArray(items) && items.length ? items.filter(item => typeof item === 'string').slice(0, 8) : fallback; return node('ol', { class: 'bank-instructions' }, steps.map(item => node('li', {}, item))); }
+  function startPaymentWizard(tenant, step = 1) {
+    const accountType = state.tenantState?.paymentOnboarding?.accountType;
+    state.paymentWizard = { tenantId: tenant.id, step, provider: step === 1 ? '' : tenant.paymentProvider || '', accountType: ['new', 'existing'].includes(accountType) ? accountType : '' };
+    renderPage();
+  }
+  function paymentProgress(step) { return node('ol', { class: 'payment-progress', 'aria-label': 'Etapas da conexão bancária' }, ['Escolher', 'Conta', 'Conectar'].map((label, index) => node('li', { class: index + 1 === step ? 'current' : index + 1 < step ? 'complete' : '', ...(index + 1 === step ? { 'aria-current': 'step' } : {}) }, node('span', { class: 'step-number' }, index + 1 < step ? icon('check') : index + 1), node('span', {}, label)))); }
+  function paymentPanel(tenant) {
+    const current = tenant.paymentProvider ? providerDefinition('payments', tenant.paymentProvider) : null;
+    let flow = state.paymentWizard?.tenantId === tenant.id ? state.paymentWizard : null;
+    if (!tenant.paymentProvider && !flow && canManageTenant()) { flow = { tenantId: tenant.id, step: 1, provider: '', accountType: '' }; state.paymentWizard = flow; }
+    const choices = paymentOptions(tenant);
+    const output = node('section', { class: 'payment-section' });
+    if (!canManageTenant()) return node('section', { class: 'card bank-readonly' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'BANCO DA EMPRESA'), node('h2', {}, current?.name || 'Nenhum banco selecionado')), icon('card')), node('p', {}, 'A configuração da conta e a liberação de vendas são gerenciadas pelo administrador da empresa.'), tag(tenant.salesEnabled ? 'Vendas liberadas' : 'Vendas bloqueadas', tenant.salesEnabled ? 'green' : 'amber'));
+    if (flow && flow.step > 1 && !choices.some(item => item.id === flow.provider)) { flow.step = 1; flow.provider = ''; flow.accountType = ''; }
+    if (flow) {
+      const panel = node('section', { class: 'card payment-wizard' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, tenant.paymentProvider ? 'ALTERAR CONEXÃO BANCÁRIA' : 'COMECE PELO RECEBIMENTO'), node('h2', {}, 'Sua conta, suas vendas.'), node('p', {}, 'Escolha um banco e siga o caminho da sua empresa.')), tag('1 banco selecionado por cliente')),
+        paymentProgress(flow.step));
+      if (flow.step === 1) {
+        panel.append(node('div', { class: 'bank-step-heading' }, node('h3', {}, 'Qual banco você quer vincular?'), node('p', {}, 'Estas são as opções liberadas para a empresa. A seleção só será salva na próxima etapa.')));
+        if (!choices.length) panel.append(empty('Nenhum banco disponível.', 'O administrador geral precisa liberar um provedor de pagamento para esta empresa.', 'card', isSuper() ? button('Configurar cliente', () => openTenant(tenant), 'secondary') : null));
+        else {
+          const next = button('Continuar', () => { flow.step = 2; renderPage(); }, 'primary', { disabled: !flow.provider });
+          const grid = node('div', { class: 'bank-choice-grid', role: 'group', 'aria-label': 'Banco para recebimentos' });
+          for (const provider of choices) {
+            const input = node('input', { type: 'radio', name: 'payment-provider', value: provider.id, checked: provider.id === flow.provider });
+            const option = node('label', { class: 'bank-option' + (input.checked ? ' selected' : '') }, input, node('span', { class: 'bank-emblem', 'aria-hidden': 'true' }, provider.initial), node('span', { class: 'bank-option-copy' }, node('strong', {}, provider.name), node('span', {}, provider.description || 'Receba pela conta da empresa.')));
+            input.addEventListener('change', () => { flow.provider = provider.id; flow.accountType = ''; next.disabled = false; for (const item of grid.querySelectorAll('.bank-option')) item.classList.toggle('selected', !!item.querySelector('input')?.checked); }); grid.append(option);
+          }
+          panel.append(grid, node('div', { class: 'bank-actions' }, tenant.paymentProvider ? button('Manter banco atual', () => { state.paymentWizard = null; renderPage(); }) : null, next));
+        }
+      } else if (flow.step === 2) panel.append(paymentAccountStep(tenant, flow));
+      else panel.append(paymentConnectionStep(tenant, flow));
+      output.append(panel);
+    } else if (tenant.paymentProvider) output.append(paymentBankSummary(tenant, current));
+    output.append(node('div', { class: 'readiness' }, node('div', {}, node('h3', {}, tenant.salesEnabled ? 'Vendas liberadas.' : 'Vendas ainda bloqueadas.'), node('p', {}, tenant.salesEnabled ? 'A autorização pertence ao banco e às verificações vigentes desta empresa.' : 'Verificar a conexão é o primeiro passo. O fluxo de cobrança e confirmação também precisa estar implementado e homologado.')), button('Verificar liberação de vendas', () => enableSales(tenant.id), 'secondary', { disabled: !!tenant.salesEnabled || !tenant.paymentProvider })));
+    return output;
+  }
+  function paymentAccountStep(tenant, flow) {
+    const provider = providerDefinition('payments', flow.provider), onboarding = provider?.onboarding || {};
+    const output = node('div', {}, node('div', { class: 'bank-step-heading' }, node('h3', {}, 'Como deseja usar o ' + provider.name + '?'), node('p', {}, 'Você pode abrir uma conta no site oficial ou vincular uma conta que já utiliza.')));
+    const group = node('div', { class: 'bank-account-grid', role: 'group', 'aria-label': 'Situação da conta bancária' });
+    for (const [value, label, description, glyph] of [['new', 'Quero abrir uma conta', 'Veja as orientações e abra no ambiente oficial do banco.', 'plus'], ['existing', 'Já tenho uma conta', 'Vincule suas credenciais de integração.', 'check']]) {
+      const input = node('input', { type: 'radio', name: 'payment-account-type', value, checked: flow.accountType === value });
+      input.addEventListener('change', () => { flow.accountType = value; renderPage(); });
+      group.append(node('label', { class: 'account-option' + (input.checked ? ' selected' : '') }, input, node('span', { class: 'account-option-icon' }, icon(glyph)), node('span', {}, node('strong', {}, label), node('small', {}, description))));
+    }
+    output.append(group);
+    if (flow.accountType === 'new') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Abra sua conta no ambiente oficial.'), bankSteps(onboarding.newAccountSteps, ['Abra o cadastro oficial do banco.', 'Conclua a análise e habilite os produtos necessários.', 'Depois de aprovada, gere as credenciais de integração da conta.']), node('div', { class: 'bank-guide-links' }, officialLink('Abrir cadastro no ' + provider.name, onboarding.signupUrl)), node('p', { class: 'field-note' }, 'O Nagabot não abre nem aprova a conta por este formulário. O cadastro e a análise acontecem diretamente com o fornecedor.')));
+    else if (flow.accountType === 'existing') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Prepare o acesso de integração.'), bankSteps(onboarding.existingAccountSteps, ['Entre no ambiente oficial da sua conta.', 'Confirme que a integração desejada está habilitada.', 'Tenha em mãos as credenciais de API do ambiente escolhido.']), node('div', { class: 'bank-guide-links' }, officialLink('Como obter as credenciais', onboarding.credentialGuideUrl)), node('p', { class: 'field-note' }, 'Use somente credenciais de API. O Nagabot não solicita a senha do internet banking.')));
+    const error = feedback(), next = button(flow.accountType === 'new' ? 'Já abri minha conta, quero conectar' : 'Vincular esta conta', event => {
+      const changesBank = tenant.paymentProvider && tenant.paymentProvider !== flow.provider;
+      if (changesBank) confirmBankChange(tenant, flow); else savePaymentSelection(tenant, flow, error, event.currentTarget, false);
+    }, 'primary', { disabled: !flow.accountType });
+    output.append(error, node('div', { class: 'bank-actions' }, button('Voltar', () => { flow.step = 1; renderPage(); }), next));
+    return output;
+  }
+  async function savePaymentSelection(tenant, flow, errorElement, control, confirmChange) {
+    if (control.disabled) return; control.disabled = true; errorElement.hidden = true;
+    try { await api('/tenants/' + ids(tenant.id) + '/payments/provider', { method: 'POST', data: { provider: flow.provider, accountType: flow.accountType, ...(confirmChange ? { confirmChange: true } : {}) } }); flow.step = 3; state.paymentWizard = flow; if ($('editor-dialog').open) closeDialog(); await refreshSession(); await renderPage(); toast('Banco selecionado. Agora conecte as credenciais da empresa.'); }
+    catch (error) { errorElement.textContent = error.message; errorElement.hidden = false; }
+    finally { control.disabled = false; }
+  }
+  function confirmBankChange(tenant, flow) {
+    const oldName = providerDefinition('payments', tenant.paymentProvider)?.name || providers[tenant.paymentProvider]?.name || tenant.paymentProvider;
+    const newName = providerDefinition('payments', flow.provider)?.name || flow.provider;
+    const error = feedback();
+    const confirm = button('Confirmar troca para ' + newName, event => savePaymentSelection(tenant, flow, error, event.currentTarget, true), 'primary');
+    openDialog('Trocar o banco desta empresa?', node('div', { class: 'stack' }, node('div', { class: 'bank-change-summary' }, node('div', {}, node('span', {}, 'Banco atual'), node('strong', {}, oldName)), node('span', { class: 'bank-change-arrow', 'aria-hidden': 'true' }, '→'), node('div', {}, node('span', {}, 'Novo banco'), node('strong', {}, newName))), node('p', { class: 'bank-change-copy' }, 'As credenciais anteriores são preservadas. A troca exige configurar e testar novamente o banco escolhido antes da liberação de novas vendas.'), error, node('div', { class: 'dialog-actions' }, button('Cancelar troca', closeDialog), confirm)), 'CONFIRME A ALTERAÇÃO');
+  }
+  function paymentBankSummary(tenant, provider) {
+    const saved = savedIntegration('payments', tenant.paymentProvider), accountType = state.tenantState?.paymentOnboarding?.accountType;
+    const available = provider?.released === true && paymentOptions(tenant).some(item => item.id === tenant.paymentProvider);
+    return node('section', { class: 'card bank-current' }, node('div', { class: 'card-heading' }, node('div', { class: 'bank-current-brand' }, node('span', { class: 'bank-emblem', 'aria-hidden': 'true' }, provider?.initial || 'B'), node('div', {}, node('p', { class: 'eyebrow' }, 'BANCO SELECIONADO'), node('h2', {}, provider?.name || providers[tenant.paymentProvider]?.name || tenant.paymentProvider))), integrationStatus(saved)),
+      node('div', { class: 'bank-current-details' }, node('div', {}, node('span', {}, 'Caminho escolhido'), node('strong', {}, accountType === 'new' ? 'Nova conta · cadastro externo' : accountType === 'existing' ? 'Vincular conta existente' : 'Aguardando seleção')), node('div', {}, node('span', {}, 'Ambiente da conexão'), node('strong', {}, saved?.environment === 'production' ? 'Produção' : saved ? 'Sandbox' : 'Não configurado')), node('div', {}, node('span', {}, 'Recebimentos'), node('strong', {}, tenant.salesEnabled ? 'Liberados' : 'Bloqueados'))),
+      !available ? node('p', { class: 'form-error' }, 'Este banco não está disponível para novas configurações. Consulte o administrador geral antes de alterar a conexão.') : null,
+      saved?.lastTest?.error?.message ? node('p', { class: 'form-error integration-issue' }, saved.lastTest.error.message) : null,
+      node('div', { class: 'bank-actions' }, button('Trocar banco', () => startPaymentWizard(tenant, 1), 'secondary'), button(saved ? 'Atualizar credenciais' : 'Conectar minha conta', () => startPaymentWizard(tenant, accountType ? 3 : 2), 'secondary', { disabled: !available }), button('Testar conexão', event => testIntegration(tenant.id, 'payments', tenant.paymentProvider, event.currentTarget), 'primary', { disabled: !saved || !available })));
+  }
+  function paymentConnectionStep(tenant, flow) {
+    const provider = providerDefinition('payments', flow.provider), saved = savedIntegration('payments', flow.provider);
+    const output = node('div', {}, node('div', { class: 'bank-step-heading' }, node('h3', {}, 'Conecte sua conta ' + provider.name + '.'), node('p', {}, 'Cadastre as credenciais e verifique a conexão. O banco selecionado será o único utilizado em novas vendas.')),
+      node('div', { class: 'bank-connection-context' }, tag(provider.name), tag(flow.accountType === 'new' ? 'Nova conta · cadastro externo' : 'Conta existente'), integrationStatus(saved)),
+      node('div', { class: 'bank-guide-links' }, officialLink('Orientações de integração', provider.onboarding?.credentialGuideUrl)));
+    if (!provider.fields?.length) return node('div', {}, output, node('div', { class: 'notice' }, 'O formato das credenciais deste provedor ainda depende de documentação e liberação.'), button('Voltar', () => { flow.step = 2; renderPage(); }));
+    const environments = Array.isArray(provider.environments) ? provider.environments.filter(value => ['sandbox', 'production'].includes(value)) : [];
+    const environmentOptions = environments.map(value => [value, value === 'production' ? 'Produção' : 'Sandbox · testes']);
+    const environment = select(environments.length === 1 ? environmentOptions : [['', 'Selecione o ambiente'], ...environmentOptions], saved?.environment && environments.includes(saved.environment) ? saved.environment : environments.length === 1 ? environments[0] : ''); environment.required = true;
+    const controls = {}, grid = node('div', { class: 'bank-credential-grid' });
+    for (const [key, label, type, required] of provider.fields) {
+      const multiline = type === 'textarea';
+      const input = multiline ? node('textarea', { required: required !== false, rows: 5, maxLength: 20000, class: 'credential-area', autocomplete: 'off', spellcheck: false, placeholder: label }) : node('input', { required: required !== false && type !== 'optional', type: 'password', maxLength: 4000, autocomplete: 'new-password', placeholder: label });
+      controls[key] = input; grid.append(node('div', { class: multiline ? 'span-two' : '' }, field(label, input, required === false || type === 'optional' ? 'Opcional, conforme a configuração da conta.' : null)));
+    }
+    const error = feedback();
+    const form = node('form', { class: 'stack' }, node('div', { class: 'credential-note' }, 'Informe somente os dados de API da sua empresa. As credenciais são protegidas no servidor e não são exibidas novamente. Atualizar o conjunto exige um novo teste.'), field('Ambiente da conexão', environment), grid, error,
+      node('div', { class: 'bank-actions' }, button('Voltar', () => { flow.step = 2; renderPage(); }), node('button', { type: 'submit', class: 'button primary' }, saved ? 'Atualizar credenciais' : 'Salvar credenciais')));
+    form.addEventListener('submit', event => { event.preventDefault(); submitAction(form, error, async () => { const secret = Object.fromEntries(Object.entries(controls).map(([key, control]) => [key, control.value.trim()])); try { await api('/tenants/' + ids(tenant.id) + '/integrations/payments/' + ids(flow.provider), { method: 'PUT', data: { environment: environment.value, credentials: secret } }); for (const control of Object.values(controls)) control.value = ''; state.paymentWizard = null; await renderPage(); toast('Credenciais salvas. Faça o teste de conexão antes de prosseguir.'); } finally { for (const key of Object.keys(secret)) delete secret[key]; } }); });
+    output.append(form);
+    if (saved) output.append(node('div', { class: 'bank-test-strip' }, node('div', {}, node('strong', {}, 'Verifique o acesso ao banco.'), node('p', {}, 'O teste de conexão não cria cobrança nem comprova que as vendas estejam homologadas.')), button('Testar conexão', event => testIntegration(tenant.id, 'payments', flow.provider, event.currentTarget), 'secondary')));
     return output;
   }
   const moduleNotes = {
@@ -233,7 +341,9 @@
     const moduleGrid = node('div', { class: 'checkbox-grid' });
     for (const [key, label] of Object.entries(modules)) { const core = coreModules.includes(key); const box = checkbox(label, existing ? !!existing.modules?.[key] : core, core); if (core) box.label.append(node('span', { class: 'core-label' }, 'Base')); moduleInputs[key] = box.input; moduleGrid.append(box.label); }
     const paymentGrid = node('div', { class: 'checkbox-grid' }), pmsGrid = node('div', { class: 'checkbox-grid' });
-    for (const [key, provider] of Object.entries(providers)) { const payment = provider.kind === 'payments'; const checked = (payment ? existing?.paymentProviders : existing?.pmsProviders)?.includes(key); const box = checkbox(provider.name, !!checked); (payment ? paymentInputs : pmsInputs)[key] = box.input; (payment ? paymentGrid : pmsGrid).append(box.label); }
+    const possibleProviders = [...catalog('payments').filter(provider => provider.released === true).map(provider => ({ ...provider, kind: 'payments' })), ...catalog('pms').map(provider => ({ ...provider, kind: 'pms' }))];
+    for (const provider of possibleProviders) { const key = provider.id, payment = provider.kind === 'payments'; const checked = (payment ? existing?.paymentProviders : existing?.pmsProviders)?.includes(key); const box = checkbox(provider.label || providers[key]?.name || key, !!checked); (payment ? paymentInputs : pmsInputs)[key] = box.input; (payment ? paymentGrid : pmsGrid).append(box.label); }
+    if (!Object.keys(paymentInputs).length) paymentGrid.append(node('p', { class: 'field-note' }, 'Não há bancos liberados no catálogo da plataforma.'));
     function syncProviders() {
       for (const input of Object.values(paymentInputs)) { input.disabled = !moduleInputs.checkout.checked; if (input.disabled) input.checked = false; }
       for (const input of Object.values(pmsInputs)) { input.disabled = !moduleInputs.propriedades.checked || !moduleInputs.reservas.checked; if (input.disabled) input.checked = false; }
@@ -246,7 +356,7 @@
     const error = feedback();
     const form = node('form', { class: 'stack' }, node('div', { class: 'form-grid' }, node('div', { class: 'span-two' }, field('Nome do cliente', name)), field('Perfil da operação', mode), field('Status do cliente', status)),
       node('fieldset', { class: 'form-section' }, node('legend', {}, 'Módulos liberados'), node('p', {}, 'O perfil de atendimento começa sem propriedades, reservas ou checkout. A autorização é aplicada também no servidor.'), moduleGrid),
-      node('fieldset', { class: 'form-section' }, node('legend', {}, 'Provedores de pagamento permitidos'), node('p', {}, 'Habilite checkout para escolher os provedores. A seleção permite configurar a integração, sem ativar vendas.'), paymentGrid),
+      node('fieldset', { class: 'form-section' }, node('legend', {}, 'Bancos que este cliente pode escolher'), node('p', {}, 'Esta lista define as opções disponíveis. No espaço do cliente, será selecionado apenas um banco para novas vendas. Habilite checkout para liberar as opções.'), paymentGrid),
       node('fieldset', { class: 'form-section' }, node('legend', {}, 'Sistemas de hospedagem permitidos'), node('p', {}, 'Habilite propriedades e reservas para escolher os sistemas.'), pmsGrid), error, formActions(existing ? 'Salvar configurações' : 'Criar cliente'));
     form.addEventListener('submit', event => { event.preventDefault(); submitAction(form, error, async () => {
       const data = { name: name.value.trim(), mode: mode.value, status: status.value, modules: Object.fromEntries(Object.entries(moduleInputs).map(([key, input]) => [key, input.checked])), paymentProviders: Object.keys(paymentInputs).filter(key => paymentInputs[key].checked), pmsProviders: Object.keys(pmsInputs).filter(key => pmsInputs[key].checked) };
@@ -305,7 +415,7 @@
   $('menu-toggle').append(icon('menu'));
   $('menu-toggle').addEventListener('click', () => { const opened = document.body.classList.toggle('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', String(opened)); $('nav-shade').hidden = !opened; });
   $('nav-shade').addEventListener('click', () => { document.body.classList.remove('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', 'false'); $('nav-shade').hidden = true; });
-  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; navigate(state.selected ? (state.page === 'integracoes' ? 'integracoes' : 'atendimento') : 'overview'); });
+  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; state.paymentWizard = null; navigate(state.selected ? (['integracoes', 'checkout'].includes(state.page) ? state.page : 'atendimento') : 'overview'); });
   $('dialog-close').addEventListener('click', closeDialog);
   $('editor-dialog').addEventListener('close', () => $('dialog-body').replaceChildren());
   $('dismiss-error').addEventListener('click', hideError);

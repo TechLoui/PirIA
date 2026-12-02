@@ -1,6 +1,6 @@
 # Integrações do Nagabot — levantamento técnico
 
-Pesquisa realizada em 02/12/2026, somente em fontes oficiais. Este documento descreve contratos encontrados e requisitos de implantação; não certifica conectores homologados. A documentação adicional da iPag que o usuário enviará deve ser confrontada com estas referências antes da implementação financeira.
+Pesquisa realizada em 02/12/2026, somente em fontes oficiais, incluindo o quickstart iPag fornecido pelo usuário. Este documento descreve contratos e requisitos; não certifica conectores financeiros homologados. A jornada de abertura/vínculo está detalhada em [ONBOARDING-PAGAMENTOS.md](ONBOARDING-PAGAMENTOS.md).
 
 ## Escopo por cliente
 
@@ -9,7 +9,7 @@ Cada empresa é um tenant. Seus usuários, WhatsApp, base de conhecimento, propr
 | Perfil de operação | Módulos previstos | Integrações exigidas |
 | --- | --- | --- |
 | Atendimento | WhatsApp, IA, conhecimento, atendimentos, leads, equipe e relatórios de atendimento | WhatsApp e IA; sem banco ou PMS obrigatório |
-| Atendimento com vendas | Os anteriores e checkout | Ao menos um provedor de pagamento homologado para os métodos liberados; não exige propriedade |
+| Atendimento com vendas | Os anteriores e checkout | Um único provedor ativo entre os permitidos, homologado para os métodos liberados; não exige propriedade |
 | Hospedagem | Os anteriores, propriedades, disponibilidade e reservas | PMS autorizado e testado; pagamento independente do checkout do PMS |
 
 Esse controle deve existir no servidor, inclusive nas ferramentas da IA. Esconder abas não impede acesso por requisição direta. A IA de atendimento não recebe ferramentas para cotar hospedagem ou gerar cobranças se o tenant não tiver esses módulos.
@@ -19,8 +19,8 @@ Esse controle deve existir no servidor, inclusive nas ferramentas da IA. Esconde
 | Fornecedor | Confirmado em fonte oficial | Requisitos que precisam ser validados por tenant | Situação neste levantamento |
 | --- | --- | --- | --- |
 | Asaas | API pública, Pix/cartão, sandbox e webhooks | Conta e chave do ambiente, habilitação dos métodos, identificação do recebedor, webhook autenticado | Teste de conexão por leitura implementado e validado com mocks; cobrança e homologação financeira pendentes |
-| Itaú | APIs com credenciais e certificados | Produto contratado, credenciais, certificado/chave mTLS, chave Pix, permissões e callback | Estrutura do projeto de origem reaproveitável após remover configuração global; não copiar credenciais Zanotto |
-| iPag | API pública, sandbox, callbacks e webhooks | API_ID, API_KEY, chave privada de assinatura, métodos/estabelecimento habilitados | Referências localizadas; aguardar também a documentação prometida pelo usuário |
+| Itaú | APIs com credenciais e certificados | Produto contratado, credenciais, certificado/chave mTLS, chave Pix, permissões e callback | Diagnóstico de conexão isolado por cliente implementado e testado com mocks; cobrança/homologação pendentes |
+| iPag | API pública, sandbox, callbacks, webhooks e plano Master | API_ID, API_KEY, assinatura, métodos/estabelecimento e contratação Master quando aplicável | Documentação recebida/estudada; conteúdo de onboarding preparado, ainda não liberado como opção |
 | Hospedin | API v3 pública de disponibilidade, preços e reservas | Conta, aplicação, permissões, módulos/Tarifário, liberação de webhook | Contrato público localizado; homologar por conta |
 | Artax | API oficial aberta | Documentação/permissões da propriedade, credenciais, mapeamento de categorias/tarifas e escrita | Adaptador legado é ponto de partida; não comprova homologação multicliente |
 | Tô de Férias / TDF WEB | Produto e integrações comerciais anunciados | Contrato API, credenciais, homologação e acesso parceiro | Não foi localizado contrato técnico público suficiente para implementar com segurança |
