@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { createNagabotService } from './service.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000 }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -47,7 +47,27 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   api.post('/tenants/:id/sales/enable', run(async (req, res) => res.json({ tenant: await service.enableSales(req.actor, req.params.id) })));
   api.use((_req, res) => res.status(404).json({ error: 'Recurso não disponível nesta etapa do Nagabot.', code: 'NOT_IMPLEMENTED' }));
   app.use('/api/nagabot', api);
-  app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'Nagabot', stage: 'foundation', demo: auth.demo, storage: repository.provider, runtime: { whatsapp: false, checkout: false, pms: false } }));
+  let healthCheck, lastHealth;
+  const checkHealth = () => {
+    if (lastHealth && Date.now() - lastHealth.checkedAt < healthCacheMs) return Promise.resolve(lastHealth);
+    if (healthCheck) return healthCheck;
+    healthCheck = (async () => {
+      let timeout;
+      try {
+        await Promise.race([repository.checkHealth(), new Promise((_, reject) => { timeout = setTimeout(() => reject(new Error('storage deadline')), healthTimeoutMs); })]);
+        lastHealth = { ok: true, checkedAt: Date.now() };
+      } catch { lastHealth = { ok: false, checkedAt: Date.now() }; }
+      finally { clearTimeout(timeout); healthCheck = undefined; }
+      return lastHealth;
+    })();
+    return healthCheck;
+  };
+  app.get('/api/health', run(async (_req, res) => {
+    const health = await checkHealth();
+    res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'Nagabot', stage: 'foundation', demo: auth.demo,
+      storage: repository.provider, namespace: 'nagabot/main', checkedAt: new Date(health.checkedAt).toISOString(),
+      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { whatsapp: false, checkout: false, pms: false } });
+  }));
   app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
   app.use(express.static(publicDir, { index: 'index.html', etag: true, maxAge: 0 }));
   app.use((_req, res) => res.status(404).json({ error: 'Página não encontrada.', code: 'NOT_FOUND' }));

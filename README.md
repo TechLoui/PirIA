@@ -15,7 +15,7 @@ Plataforma multiempresa de atendimento e vendas pelo WhatsApp. Cópia independen
 - Asaas: teste de autenticação por GET de saldo, sem retornar valores nem movimentar dinheiro; validado com respostas simuladas. Não foi executado contra conta real.
 - Autenticação bancária não significa vendas homologadas. Cobrança, confirmação e, quando aplicável, PMS precisam estar implementados e homologados para liberar vendas.
 
-**Ainda faltam:** WhatsApp por cliente, IA genérica por empresa, leads/relatórios operacionais, cadastro de propriedades, checkout multiprovedor, webhooks, reconciliação, PMS por cliente e implantação própria. As telas indicam essas pendências. Nenhuma venda real é liberada pelos adapters desta entrega.
+**Ainda faltam:** WhatsApp por cliente, IA genérica por empresa, leads/relatórios operacionais, cadastro de propriedades, checkout multiprovedor, webhooks, reconciliação, PMS por cliente e conclusão da publicação e verificação do acesso real. As telas indicam essas pendências. Nenhuma venda real é liberada pelos adapters desta entrega.
 
 ## Executar localmente
 
@@ -34,13 +34,21 @@ Os comandos padrão e o Docker iniciam exclusivamente `src/nagabot/start.js`. Os
 
 Esta cópia **não contém** `.env` privados, conta de serviço, credenciais bancárias, chave DeepSeek, sessões WhatsApp, dados de clientes ou conexão Railway do Zanotto. O Git do Nagabot é independente, com remoto privado [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), na branch `main`.
 
-Para usuários reais, configure um **projeto Firebase próprio** com base em `.env.nagabot.example` e uma `.env.nagabot.local` privada. O novo runtime recusa o projeto `grupo-zanotto` para preservar os dados existentes. Produção exige Firebase, chave de criptografia própria, HTTPS e demonstração desativada, sem fallback JSON/memória.
+Por decisão do usuário, o Nagabot usa o **Firebase compartilhado da Naga Sistemas, `fut-ia-97aeb`**, com namespace exclusivo `nagabot/main`. Não é necessário criar outro projeto Firebase. O novo runtime recusa o projeto `grupo-zanotto` para preservar os dados existentes. Produção exige Firebase, chave de criptografia própria do Nagabot, HTTPS e demonstração desativada, sem fallback JSON/memória. Use `.env.nagabot.example` como referência; arquivos locais privados não são versionados.
 
-O primeiro admin geral é uma conta existente no Firebase Authentication cujo UID esteja em `NAGABOT_SUPERADMIN_UIDS`. O bootstrap ocorre após login verificado desse UID. Para demais usuários, o admin informa UID/e-mail de uma conta desse Firebase e associa empresas e papéis. O formulário não define senhas nem promove admins gerais. Senhas e tokens do login não são persistidos em dados de negócio.
+O primeiro admin geral será uma conta existente no Firebase Authentication cujo UID real esteja em `NAGABOT_SUPERADMIN_UIDS`. O e-mail proposto é `naga@nagasistemas.com`; a inicialização do Authentication, a criação/verificação da conta e a validação do login ainda estão pendentes nesta etapa. Não há UID nem senha de demonstração para a produção. O bootstrap ocorre após login verificado desse UID. Para demais usuários, o admin informa UID/e-mail de uma conta desse Firebase e associa empresas e papéis. O formulário não define senhas nem promove admins gerais. Senhas e tokens do login não são persistidos em dados de negócio.
 
-Firestore: `nagabot/main/users`, `nagabot/main/tenants/{tenantId}`, integrações na subcoleção de cada empresa, auditoria e revogações de sessão. Só o servidor acessa os dados. `deploy/nagabot/firestore.rules` bloqueia acesso direto e deve ser aplicado **somente ao novo projeto**, na implantação. Nenhuma regra foi publicada nesta entrega.
+Firestore: `nagabot/main/users`, `nagabot/main/tenants/{tenantId}`, integrações na subcoleção de cada empresa, auditoria e revogações de sessão. Só o servidor acessa os dados. A consulta de verificação ao Firestore foi autorizada (HTTP 200) e encontrou o namespace vazio. Isso não valida login, escrita de negócio ou atendimento operacional.
+
+O projeto Firebase é compartilhado: **não executar `firebase deploy --only firestore:rules` com o arquivo herdado como regras completas do projeto**. `deploy/nagabot/firestore.rules.fragment` serve como referência de integração do trecho Nagabot às regras existentes. Qualquer ajuste precisa preservar os demais aplicativos e considerar regras permissivas abrangentes, pois um `deny` específico não sobrepõe outro `allow` aplicável. Nenhuma substituição global de regras está autorizada por este projeto.
 
 Use **uma réplica** nesta fase. Coordenação de testes/conexões/vendas ainda usa filas locais; múltiplas réplicas exigem locks e compare-and-swap distribuídos. O runtime WhatsApp ainda não foi migrado.
+
+## Infraestrutura criada
+
+O [repositório privado TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`, está vinculado ao serviço Nagabot no Railway. O projeto, ambiente de produção e serviço foram criados; a conta de serviço Firebase, chave mestra e variáveis privadas foram configuradas no Railway. O endereço atribuído é [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app). A implantação e o acesso autenticado ainda precisam de verificação final; o endereço cadastrado não comprova publicação funcional.
+
+Veja [implantação e pendências](docs/IMPLANTACAO.md). Não publique o pacote Hostinger herdado, que pertence ao Agente Zanotto.
 
 ## Provedores
 

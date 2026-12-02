@@ -2,7 +2,7 @@
 
 ## 1. Fundação e gestão — criada nesta entrega
 
-Painel com login, demonstração local, clientes, usuários/papéis, concessão de módulos/provedores, cofre de credenciais, diagnóstico e impedimento de vendas sem teste e homologação. Firebase/Auth próprios previstos, sem tocar na infraestrutura Zanotto. Isolamento entre empresas e autorização de operações cobertos por testes.
+Painel com login, demonstração local, clientes, usuários/papéis, concessão de módulos/provedores, cofre de credenciais, diagnóstico e impedimento de vendas sem teste e homologação. Firebase compartilhado autorizado da Naga Sistemas (`fut-ia-97aeb`) com namespace exclusivo `nagabot/main`, sem tocar na infraestrutura Zanotto ou nos dados dos demais aplicativos. Isolamento entre empresas e autorização de operações cobertos por testes. Authentication e primeiro login real ainda dependem da conclusão e verificação da configuração.
 
 ## 2. Runtime de atendimento por empresa
 
@@ -35,8 +35,11 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## 5. Publicação e operação
 
-- Repositório privado próprio criado pelo usuário e configurado: [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`. Infraestrutura de publicação ainda precisa ser definida.
-- Provisionar Firebase/Auth, chave mestra, Railway e domínio próprios. Não copiar segredos, IAM, regras ou dados Zanotto.
+- Repositório privado configurado: [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`.
+- Projeto, ambiente de produção e serviço Nagabot criados no Railway; domínio atribuído [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app). A conta de serviço Firebase, chave mestra e variáveis privadas do Nagabot estão no Railway. Ainda verificar a implantação final; cadastro de infraestrutura não comprova aplicação operacional.
+- Firestore do projeto compartilhado `fut-ia-97aeb` consultado com sucesso (HTTP 200), namespace `nagabot/main` vazio. Concluir inicialização do Firebase Authentication, conta administrativa proposta `naga@nagasistemas.com`, UID real autorizado, provedor de e-mail/senha e teste de sessão/login/logout. Não declarar esse acesso funcional antes da validação.
+- Preservar os demais aplicativos do Firebase compartilhado. O arquivo `deploy/nagabot/firestore.rules.fragment` é referência de fragmento: não publicar como regras completas do projeto nem executar `firebase deploy --only firestore:rules` a partir do template herdado. Qualquer integração deve considerar regras abrangentes e manter as permissões dos demais sistemas.
+- Não copiar segredos, IAM, regras, sessões ou dados Zanotto. Não reutilizar credenciais de bancos do projeto original.
 - Node persistente para WhatsApp/webhooks. Frontend separado pode usar gateway próprio; o pacote Hostinger herdado aponta para Zanotto e não deve ser publicado como Nagabot.
 - Backups, retenção, auditoria, logs redigidos, alertas e controle de consumo por cliente.
 - Antes de escalar, coordenação distribuída e versão/CAS para concessões, credenciais, testes e confirmação financeira.
@@ -44,4 +47,4 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## Informações ainda necessárias
 
-Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contratação e credenciais PMS; projeto Firebase próprio e UID do admin geral; domínio/infraestrutura Nagabot. Essas definições não impedem revisar a fundação local, mas impedem declarar atendimento e vendas prontos para produção.
+Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contratação e credenciais PMS; conclusão do Firebase Authentication, UID real do admin geral e verificação da implantação Railway. O Firebase compartilhado da Naga e a infraestrutura Railway já foram escolhidos e configurados nesta etapa, sem necessidade de novo projeto Firebase. O andamento e os limites estão em [IMPLANTACAO.md](IMPLANTACAO.md). Essas pendências não impedem revisar a fundação local, mas impedem declarar login real, atendimento e vendas prontos para produção.

@@ -1,0 +1,8 @@
+// MERGE REFERENCE ONLY. This is not a complete deployable ruleset.
+// Preserve the shared project's existing rules and test all affected paths.
+// An overlapping broad allow still wins: Firestore combines matching allows by OR.
+// If a broader rule matches Nagabot, exclude Nagabot from that condition first.
+// Browser data access is denied; authorized server APIs use Admin SDK.
+match /nagabot/{document=**} {
+  allow read, write: if false;
+}

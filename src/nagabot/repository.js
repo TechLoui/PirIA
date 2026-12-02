@@ -7,6 +7,45 @@ const validId = value => {
 };
 const conflict = () => Object.assign(new Error('Este cadastro já existe.'), { status: 409, code: 'ALREADY_EXISTS' });
 const missing = () => Object.assign(new Error('Cliente não encontrado.'), { status: 404, code: 'TENANT_NOT_FOUND' });
+const invalidRecord = () => Object.assign(new Error('Registro inválido para persistência.'), { status: 422, code: 'INVALID_RECORD' });
+const identityConflict = () => Object.assign(new Error('A identidade deste registro não corresponde ao caminho solicitado.'), { status: 409, code: 'IDENTITY_MISMATCH' });
+const plain = value => value && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+export const NAGABOT_NAMESPACE = 'nagabot/main';
+
+// Firestore rejects undefined values. Omit optional object fields explicitly;
+// undefined array entries, cycles and class instances are invalid domain data.
+function record(value) {
+  const seen = new Set();
+  const visit = item => {
+    if (item === null || typeof item === 'string' || typeof item === 'boolean') return item;
+    if (typeof item === 'number' && Number.isFinite(item)) return item;
+    if (!item || typeof item !== 'object' || seen.has(item) || !Array.isArray(item) && !plain(item)) throw invalidRecord();
+    seen.add(item);
+    try {
+      if (Array.isArray(item)) return [...item].map(entry => { if (entry === undefined) throw invalidRecord(); return visit(entry); });
+      return Object.fromEntries(Object.entries(item).filter(([, entry]) => entry !== undefined).map(([name, entry]) => [name, visit(entry)]));
+    } finally { seen.delete(item); }
+  };
+  if (!plain(value)) throw invalidRecord();
+  const next = visit(value);
+  if (Buffer.byteLength(JSON.stringify(next)) > 900000) throw invalidRecord();
+  return next;
+}
+
+function tenantRecord(value, id) {
+  if (!plain(value) || value.id !== validId(id) || value.tenantId !== undefined && value.tenantId !== id) throw identityConflict();
+  return value;
+}
+function userRecord(value, uid) {
+  if (!plain(value) || value.uid !== validId(uid) || value.id !== undefined && value.id !== uid) throw identityConflict();
+  return value;
+}
+function integrationRecord(value, tid, kind, provider, previous) {
+  validId(tid); validId(kind); validId(provider);
+  if (!plain(value) || value.tenantId !== tid || value.kind !== kind || value.provider !== provider || previous && value.id !== previous.id) throw identityConflict();
+  validId(value.id);
+  return value;
+}
 
 /** Only for explicit local demonstration/tests. No disk or external services. */
 export function createMemoryRepository() {
@@ -18,42 +57,45 @@ export function createMemoryRepository() {
     provider: 'memory-demo',
     async getTenant(id) { return copy(tenants.get(validId(id))); },
     async listTenants() { return [...tenants.values()].map(copy); },
-    createTenant(value) { return serial(() => { const id = validId(value.id); if (tenants.has(id)) throw conflict(); tenants.set(id, copy(value)); return copy(value); }); },
-    updateTenant(id, fn) { return serial(async () => { validId(id); if (!tenants.has(id)) throw missing(); const next = await fn(copy(tenants.get(id))); if (next.id !== id) throw new Error('Tenant identity cannot change'); tenants.set(id, copy(next)); return copy(next); }); },
+    createTenant(value) { return serial(() => { const next = record(value), id = validId(next.id); tenantRecord(next, id); if (tenants.has(id)) throw conflict(); tenants.set(id, next); return copy(next); }); },
+    updateTenant(id, fn) { return serial(async () => { validId(id); if (!tenants.has(id)) throw missing(); const current = tenantRecord(copy(tenants.get(id)), id), next = record(await fn(current)); tenantRecord(next, id); tenants.set(id, next); return copy(next); }); },
     async getUser(uid) { return copy(users.get(validId(uid))); },
     async listUsers() { return [...users.values()].map(copy); },
-    async putUser(uid, value) { validId(uid); users.set(uid, copy({ ...value, uid })); return copy(users.get(uid)); },
+    putUser(uid, value) { return serial(() => { validId(uid); if (value?.uid !== undefined && value.uid !== uid) throw identityConflict(); const next = record({ ...value, uid }); userRecord(next, uid); if (users.has(uid)) userRecord(users.get(uid), uid); users.set(uid, next); return copy(next); }); },
     async getIntegration(tid, kind, provider) { return copy(integrations.get(key(tid, kind, provider))); },
     async listIntegrations(tid) { validId(tid); return [...integrations.entries()].filter(([id]) => id.startsWith(tid + '/')).map(([, value]) => copy(value)); },
-    async putIntegration(tid, kind, provider, value) { integrations.set(key(tid, kind, provider), copy(value)); return copy(value); },
-    async appendAudit(value) { audit.push(copy({ ...value, id: randomUUID() })); },
+    putIntegration(tid, kind, provider, value) { return serial(() => { const id = key(tid, kind, provider), next = record(value), previous = integrations.get(id); if (previous) integrationRecord(previous, tid, kind, provider); integrationRecord(next, tid, kind, provider, previous); integrations.set(id, next); return copy(next); }); },
+    async appendAudit(value) { audit.push(record({ ...value, id: randomUUID() })); },
     async revokeSession(digest, expiresAt) { revocations.set(validId(digest), expiresAt); },
     async isSessionRevoked(digest) { return revocations.has(validId(digest)); },
+    async checkHealth() { return { provider: 'memory-demo', namespace: NAGABOT_NAMESPACE, status: 'ephemeral' }; },
     async close() {},
   };
 }
 
 /** All access is server-side; no shared agenteZanotto namespace. */
 export function createFirestoreRepository(db) {
+  if (!db || db.projectId === 'grupo-zanotto') throw Object.assign(new Error('Configure o Firestore autorizado para o Nagabot.'), { status: 503, code: 'FIREBASE_PROJECT_INVALID' });
   const root = db.collection('nagabot').doc('main');
   const tenant = id => root.collection('tenants').doc(validId(id));
   const user = uid => root.collection('users').doc(validId(uid));
   const integration = (tid, kind, provider) => tenant(tid).collection('integrations').doc(`${validId(kind)}_${validId(provider)}`);
-  const read = async ref => { const doc = await ref.get(); return doc.exists ? doc.data() : null; };
-  const list = async ref => { const result = await ref.limit(501).get(); if (result.size > 500) throw Object.assign(new Error('Este volume exige paginação antes da consulta.'), { status: 503, code: 'PAGINATION_REQUIRED' }); return result.docs.map(doc => doc.data()); };
+  const read = async (ref, validate) => { const doc = await ref.get(); return doc.exists ? validate(doc.data(), doc.id) : null; };
+  const list = async (ref, validate) => { const result = await ref.limit(501).get(); if (result.size > 500) throw Object.assign(new Error('Este volume exige paginação antes da consulta.'), { status: 503, code: 'PAGINATION_REQUIRED' }); return result.docs.map(doc => validate(doc.data(), doc.id)); };
   return {
     provider: 'firestore',
-    getTenant: id => read(tenant(id)), listTenants: () => list(root.collection('tenants')),
-    async createTenant(value) { try { await tenant(value.id).create(value); return value; } catch (error) { if (error.code === 6 || error.code === 'already-exists') throw conflict(); throw error; } },
-    async updateTenant(id, fn) { return db.runTransaction(async tx => { const ref = tenant(id), snapshot = await tx.get(ref); if (!snapshot.exists) throw missing(); const next = await fn(snapshot.data()); if (next.id !== id) throw new Error('Tenant identity cannot change'); tx.set(ref, next); return next; }); },
-    getUser: uid => read(user(uid)), listUsers: () => list(root.collection('users')),
-    async putUser(uid, value) { const record = { ...value, uid: validId(uid) }; await user(uid).set(record); return record; },
-    getIntegration: (tid, kind, provider) => read(integration(tid, kind, provider)),
-    listIntegrations: tid => list(tenant(tid).collection('integrations')),
-    async putIntegration(tid, kind, provider, value) { await integration(tid, kind, provider).set(value); return value; },
-    async appendAudit(value) { await root.collection('audit').doc(randomUUID()).create({ ...value, at: new Date().toISOString() }); },
+    getTenant: id => read(tenant(id), tenantRecord), listTenants: () => list(root.collection('tenants'), tenantRecord),
+    async createTenant(value) { const next = record(value); tenantRecord(next, next.id); try { await tenant(next.id).create(next); return next; } catch (error) { if (error.code === 6 || error.code === 'already-exists') throw conflict(); throw error; } },
+    async updateTenant(id, fn) { return db.runTransaction(async tx => { const ref = tenant(id), snapshot = await tx.get(ref); if (!snapshot.exists) throw missing(); const current = tenantRecord(snapshot.data(), id), next = record(await fn(current)); tenantRecord(next, id); tx.set(ref, next); return next; }); },
+    getUser: uid => read(user(uid), userRecord), listUsers: () => list(root.collection('users'), userRecord),
+    async putUser(uid, value) { validId(uid); if (value?.uid !== undefined && value.uid !== uid) throw identityConflict(); const next = record({ ...value, uid }); userRecord(next, uid); return db.runTransaction(async tx => { const ref = user(uid), previous = await tx.get(ref); if (previous.exists) userRecord(previous.data(), uid); tx.set(ref, next); return next; }); },
+    getIntegration: (tid, kind, provider) => read(integration(tid, kind, provider), value => integrationRecord(value, tid, kind, provider)),
+    listIntegrations: tid => list(tenant(tid).collection('integrations'), (value, id) => { integrationRecord(value, tid, value.kind, value.provider); if (id !== `${value.kind}_${value.provider}`) throw identityConflict(); return value; }),
+    async putIntegration(tid, kind, provider, value) { const next = record(value); integrationRecord(next, tid, kind, provider); return db.runTransaction(async tx => { const ref = integration(tid, kind, provider), previous = await tx.get(ref); if (previous.exists) integrationRecord(previous.data(), tid, kind, provider); integrationRecord(next, tid, kind, provider, previous.exists ? previous.data() : null); tx.set(ref, next); return next; }); },
+    async appendAudit(value) { const id = randomUUID(); await root.collection('audit').doc(id).create(record({ ...value, id, at: new Date().toISOString() })); },
     async revokeSession(digest, expiresAt) { await root.collection('authSessionRevocations').doc(validId(digest)).set({ expiresAt }); },
     async isSessionRevoked(digest) { return (await root.collection('authSessionRevocations').doc(validId(digest)).get()).exists; },
+    async checkHealth() { await root.get(); return { provider: 'firestore', namespace: NAGABOT_NAMESPACE, status: 'available' }; },
     async close() {},
   };
 }

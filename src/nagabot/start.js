@@ -19,15 +19,15 @@ if (demo && !['127.0.0.1', '::1', 'localhost'].includes(host)) throw new Error('
 const publicUrl = env.NAGABOT_PUBLIC_URL || (demo ? `http://localhost:${port}` : '');
 if (!publicUrl) throw new Error('Configure NAGABOT_PUBLIC_URL antes de publicar.');
 const firebase = demo ? null : await createNagabotFirebase(env);
-if (firebase) await firebase.db.doc('nagabot/main').get();
 const repository = demo ? createMemoryRepository() : createFirestoreRepository(firebase.db);
+await repository.checkHealth();
 const vault = createVault({ masterKey: demo ? randomBytes(32) : env.NAGABOT_ENCRYPTION_KEY });
 const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, publicUrl, demo });
 const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter() }, pms: {} };
 const { app } = createNagabotApp({ repository, vault, auth, adapters, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`Nagabot: ${publicUrl}`);
-  console.log(demo ? 'Demonstração local: dados em memória, sem conexões externas e sem vendas.' : 'Fundação multiempresa: Firebase próprio; runtime WhatsApp, checkout e PMS ainda aguardam implementação.');
+  console.log(demo ? 'Demonstração local: dados em memória, sem conexões externas e sem vendas.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');
 });
 let closing = false;
 const close = async () => { if (closing) return; closing = true; server.close(); await repository.close(); await firebase?.close(); };

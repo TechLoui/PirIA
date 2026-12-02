@@ -53,3 +53,13 @@ test('HTTP suspended users lose existing sessions and old single-tenant routes a
   await f.repository.putUser(user.uid, { ...user, status: 'suspended' });
   assert.equal((await f.request('/admin/tenants')).status, 403);
 });
+
+test('health checks actual persistence and reports a sanitized outage without leaking credentials', async t => {
+  const f = await fixture(t);
+  f.repository.checkHealth = async () => { throw new Error('private credential must never leave health endpoint'); };
+  const response = await fetch(new URL('/api/health', f.base));
+  assert.equal(response.status, 503);
+  const health = await response.json();
+  assert.equal(health.ok, false); assert.equal(health.namespace, 'nagabot/main');
+  assert.ok(!JSON.stringify(health).includes('private credential'));
+});

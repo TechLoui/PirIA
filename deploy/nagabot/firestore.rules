@@ -1,7 +1,0 @@
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Nagabot uses authenticated server APIs. Browsers cannot bypass tenant gates.
-    match /{document=**} { allow read, write: if false; }
-  }
-}

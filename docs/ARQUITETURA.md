@@ -21,7 +21,7 @@ Um usuário pode ser membro de mais de uma organização. A organização ativa 
 | Área do legado | Acoplamento encontrado | Mudança necessária antes de reutilizar em produção |
 | --- | --- | --- |
 | `src/reservapiri/start.js` e `routes.js` | Um serviço, um store, um engine, uma conta WhatsApp e uma configuração administrativa. O bootstrap carrega os arquivos privados `.env.agente.local` e `.env.reservapiri.local`. | Novo bootstrap exclusivo Nagabot. Não carregar arquivos ou sessões do Zanotto. Criar serviços com um contexto de organização imutável. |
-| `firebase-admin.js`, `runtime-store.js`, `firestore-store.js` | Projeto fixo `grupo-zanotto`, raiz fixa `agenteZanotto/main`, AAD criptográfica e lease globais desse namespace. | Cliente Firebase Nagabot próprio e caminhos parametrizados. Transações, lease, chaves e AAD identificam a organização e o recurso. Nunca apontar o Nagabot automaticamente para o namespace Zanotto. |
+| `firebase-admin.js`, `runtime-store.js`, `firestore-store.js` | Projeto fixo `grupo-zanotto`, raiz fixa `agenteZanotto/main`, AAD criptográfica e lease globais desse namespace. | Configuração Firebase exclusiva do runtime Nagabot no projeto compartilhado autorizado `fut-ia-97aeb`, sob `nagabot/main`. Transações, lease, chaves e AAD identificam a organização e o recurso. Nunca apontar o Nagabot automaticamente para o namespace Zanotto. |
 | `admin-auth.js` | Allowlist de um e-mail/UID; papel administrativo único; cookies e revogações próprios do Agente. | Firebase Auth como autoridade de identidade; associações e papéis no control plane; nome de cookie e namespace de revogações exclusivos. Verificar suspensão e concessões atuais a cada operação relevante. |
 | `engine.js`, `store.js`, `properties.js` | Migração semeia as casas do grupo; briefing, persona e fallback citam Grupo Zanotto/Casa Elizabeth. Ferramentas são orientadas a hospedagem. | Dados iniciais vazios. Conversação genérica para atendimento; ferramentas e contexto de hospedagem entram somente com módulos autorizados. Não basta esconder abas. |
 | `payments.js`, `src/config.js`, `src/itau.js`, `src/rede.js` | Config importada globalmente. Itaú mantém certificado/chave/token em variáveis de módulo; Rede mantém token e mapa de simulação de módulo. | Factories de cliente por organização, provedor, ambiente e versão da credencial; nunca trocar `process.env` por requisição. Preservar validações financeiras do legado. |
@@ -34,7 +34,9 @@ O código legado foi copiado como referência. Uma importação direta dos módu
 
 ## Organização dos dados
 
-Usar Firestore no backend, com a coleção raiz exclusiva do Nagabot. Um projeto Firebase próprio é a separação operacional preferível; se um projeto compartilhado for escolhido expressamente, usar namespace e permissões dedicados. Nesta duplicação não há autorização implícita para ler/migrar clientes, conversas, usuários ou segredos do Zanotto.
+Usar Firestore no backend, no **projeto compartilhado da Naga Sistemas `fut-ia-97aeb`**, escolhido expressamente pelo usuário, com namespace exclusivo **`nagabot/main`**. Não é requisito criar outro projeto Firebase. A configuração de conta de serviço e a chave de criptografia do Nagabot são próprias do novo runtime e ficam no Railway. Nesta duplicação não há autorização para ler/migrar dados dos demais aplicativos do Firebase compartilhado nem clientes, conversas, usuários ou segredos do Zanotto.
+
+A leitura de verificação ao namespace vazio foi autorizada pelo Firestore (HTTP 200). Esse resultado verifica conectividade/leitura do backend, não autenticação dos usuários nem prontidão comercial. A inicialização do Firebase Authentication e a verificação do primeiro acesso administrativo ainda estão pendentes nesta etapa.
 
 Exemplo lógico de caminhos (o contrato definitivo pode variar):
 
@@ -57,7 +59,9 @@ nagabot/main/tenants/{tenantId}
   audit/{eventId}
 ```
 
-Todos os métodos de repositório recebem um escopo de organização validado; não há método de busca global por ID comercial acessível a clientes. Documentos devem repetir `tenantId` quando isso ajudar a conferir integridade. O backend usa Admin SDK e portanto não pode depender de regras Firestore para corrigir falhas de autorização no código. Bloquear acesso direto do navegador aos dados privados e manter regras específicas do Nagabot, sem substituir regras de outros aplicativos.
+Todos os métodos de repositório recebem um escopo de organização validado; não há método de busca global por ID comercial acessível a clientes. Documentos devem repetir `tenantId` quando isso ajudar a conferir integridade. O backend usa Admin SDK e portanto não pode depender de regras Firestore para corrigir falhas de autorização no código. Um namespace não limita sozinho uma conta de serviço com permissões amplas; revisar o IAM e manter a autorização por organização no servidor.
+
+Bloquear acesso direto do navegador aos dados privados preservando as regras existentes dos demais aplicativos. `deploy/nagabot/firestore.rules` é referência para integração de um fragmento no conjunto atual, **não um arquivo para substituir as regras globais de `fut-ia-97aeb`**. Não executar publicação completa com esse arquivo. Regras Firestore aplicáveis combinam permissões: um trecho com `allow ...: if false` não revoga um `allow` abrangente que também alcance `nagabot`. A revisão das regras existentes deve considerar esse caso antes de qualquer alteração; não editar dados, regras globais ou configurações de outros aplicativos como parte deste bootstrap.
 
 Configurações comuns da plataforma e associação de superadministradores ficam fora do alcance de admins dos clientes. Mudanças de papéis, módulos, integrações e status são auditadas com autor, organização, objeto e resultado. Nunca registrar senhas, API keys, tokens, PAN, CVV, corpos brutos de bancos ou sessão WhatsApp.
 
@@ -130,7 +134,7 @@ Revalidar disponibilidade, preço e condições antes de cobrar. Consulta não b
 
 Reaproveitar imediatamente o design e funções puras de validação é adequado. Portar o runtime completo de atendimento exige remover persona/casas/fallbacks, introduzir contexto scoped e migrar autenticação/persistência/sessão WhatsApp. Os adaptadores financeiros precisam de factories livres de configuração global. Hospedin, Tô de Férias, Hsystem, Asaas e iPag exigem contratos oficiais, credenciais de teste e homologação própria; a estrutura Itaú existente não torna os demais integrados.
 
-Este levantamento não substitui os testes no código entregue. O README da nova cópia deve informar quais recursos estão ativos e quais são apenas arquitetura/catálogo. Não publicar ou usar credenciais de produção para encobrir uma dependência ainda pendente.
+Este levantamento não substitui os testes no código entregue. O README da nova cópia deve informar quais recursos estão ativos e quais são apenas arquitetura/catálogo. O projeto, ambiente de produção e serviço Railway já foram criados, com origem `TechLoui/Nagabot`, branch `main`, e domínio atribuído `nagabot-production.up.railway.app`. A publicação e o login real continuam sujeitos à verificação final descrita em [IMPLANTACAO.md](IMPLANTACAO.md). Não usar a existência da infraestrutura ou credenciais de produção para encobrir uma dependência ainda pendente.
 
 ## Critérios de aceitação para produção
 
@@ -144,3 +148,4 @@ Este levantamento não substitui os testes no código entregue. O README da nova
 - Falhas de persistência bloqueiam efeitos financeiros. Repetição após timeout mantém referência e vai para conciliação quando necessário.
 - Confirmação de reserva só sai após ID externo confirmado. Recebimento financeiro e falha PMS permanecem visíveis e recuperáveis.
 - O projeto Zanotto, sua publicação, seus usuários, seu blog, suas credenciais e suas sessões permanecem intocados.
+- Os demais aplicativos de `fut-ia-97aeb` mantêm seus dados, regras e configurações. A implantação do Nagabot não substitui regras globais nem amplia implicitamente o acesso a seus dados.
