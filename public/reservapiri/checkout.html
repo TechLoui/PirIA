@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b9470b">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Sua estadia · Agente Zanotto</title>
+  <link rel="stylesheet" href="/agente/styles.css"><link rel="stylesheet" href="/agente/agente.css">
+  <script src="/agente/deployment.js" defer></script><script src="/agente/checkout.js" defer></script>
+</head>
+<body class="checkout-body">
+  <header class="checkout-header">
+    <a class="brand" href="/agente/"><img src="/agente/assets/grupo-monogram.png" alt=""><span>AGENTE ZANOTTO</span></a>
+    <span class="checkout-security"><span aria-hidden="true">♧</span> Sua estadia, passo a passo</span>
+  </header>
+  <main class="checkout-container">
+    <div class="checkout-loading" id="checkout-loading">Preparando os detalhes da sua estadia…</div>
+    <section class="checkout-error" id="checkout-error" hidden><h1>Não encontramos esta reserva.</h1><p id="checkout-error-message">Confira o link recebido na conversa ou solicite um novo atendimento.</p></section>
+    <div id="checkout-content" hidden>
+      <nav class="checkout-progress" id="checkout-progress" aria-label="Etapas da reserva">
+        <ol class="checkout-stepper">
+          <li><button type="button" class="checkout-step" data-checkout-step="1" aria-current="step"><span class="checkout-step-number">1</span><span>Resumo</span></button></li>
+          <li><button type="button" class="checkout-step" data-checkout-step="2" disabled><span class="checkout-step-number">2</span><span>Seus dados</span></button></li>
+          <li><button type="button" class="checkout-step" data-checkout-step="3" disabled><span class="checkout-step-number">3</span><span>Pagamento</span></button></li>
+        </ol>
+      </nav>
+      <div class="checkout-title"><p class="eyebrow" id="checkout-step-caption">SUA PRÓXIMA ESTADIA</p><h1 id="checkout-title" tabindex="-1">Confira sua estadia.</h1><p id="checkout-subtitle">Veja o resumo antes de continuar.</p></div>
+      <div class="notice-banner demo-checkout-note" id="demo-notice" hidden><span>ⓘ</span><p><strong>Pagamento em demonstração.</strong> Nenhum valor será cobrado. A confirmação do teste é feita pelo administrador e não garante uma reserva real.</p></div>
+      <div class="notice-banner" id="live-notice" hidden><span>ⓘ</span><p><strong>Pagamento real.</strong> O valor desta estadia será processado pelo Itaú (Pix) ou pela e.Rede (cartão).</p></div>
+      <div class="notice-banner" id="checkout-quarantine" hidden><span>ⓘ</span><p><strong>Teste antigo em revisão.</strong> Este link faz parte de um teste anterior. Peça um novo link ao atendimento para continuar.</p></div><section class="checkout-success" id="checkout-success" hidden><span class="success-icon" aria-hidden="true">✓</span><h2 id="success-title">Pagamento confirmado.</h2><p id="success-description"></p><p id="success-artax"></p></section>
+      <div class="checkout-grid" id="checkout-grid">
+        <div class="checkout-main" id="checkout-main">
+          <section class="card checkout-card" id="guest-card" hidden>
+            <h2>Quem vai se hospedar?</h2><p class="muted">Confira os dados do responsável pela estadia.</p>
+            <form id="guest-form">
+              <div class="form-grid">
+                <div class="span-two"><label for="guest-name">Nome completo</label><input id="guest-name" name="name" autocomplete="name" minlength="2" maxlength="120" required placeholder="Seu nome completo"></div>
+                <div><label for="guest-email">E-mail</label><input id="guest-email" name="email" type="email" autocomplete="email" maxlength="180" required placeholder="voce@exemplo.com"></div>
+                <div><label for="guest-phone">WhatsApp</label><input id="guest-phone" name="phone" type="tel" autocomplete="tel" maxlength="24" required placeholder="(62) 99999-9999"></div>
+              </div>
+              <p class="field-note">Os dados informados na conversa já vêm preenchidos. Você pode revisar e corrigir por aqui.</p>
+              <div class="checkout-step-actions"><button type="button" class="btn btn-outline" id="guest-back">Voltar ao resumo</button><button class="btn btn-primary" type="submit" id="save-guest">Continuar para pagamento</button></div>
+              <p class="form-feedback" id="guest-feedback" role="status"></p>
+            </form>
+          </section>
+          <section class="card checkout-card" id="payment-card" hidden>
+            <div class="checkout-guest-preview"><div><span class="eyebrow">RESPONSÁVEL PELA ESTADIA</span><strong id="payment-guest-name"></strong><span id="payment-guest-contact"></span></div><button type="button" class="text-button" id="edit-guest">Editar dados</button></div>
+            <h2 id="payment-heading">Escolha como pagar</h2><p class="muted" id="payment-description">O valor corresponde ao total desta estadia.</p>
+            <section class="checkout-conditions" id="checkout-conditions" aria-label="Condições da estadia" hidden><h3>Condições da estadia</h3><div id="conditions-content"></div></section><div class="payment-tabs" role="tablist" aria-label="Forma de pagamento"><button type="button" class="payment-tab active" id="pix-tab" role="tab" aria-selected="true" aria-controls="pix-content" data-payment="pix">Pix<small>QR Code e copia e cola</small></button><button type="button" class="payment-tab" id="card-tab" role="tab" aria-selected="false" aria-controls="card-content" data-payment="card">Cartão de crédito<small>Preencha os dados abaixo</small></button></div>
+            <div id="pix-content" role="tabpanel" aria-labelledby="pix-tab">
+              <div class="pix-panel" id="pix-before"><h3>Pague pelo aplicativo do seu banco</h3><p id="pix-intro">Gere o QR Code para pagar o valor exato da sua estadia.</p><button type="button" class="btn btn-primary" id="generate-pix">Gerar QR Code Pix</button></div>
+              <div class="pix-panel" id="pix-after" hidden><h3 id="pix-heading">Escaneie para pagar</h3><p id="pix-description">Abra o app do seu banco e leia o QR Code, ou use o código copia e cola.</p><img id="pix-image" alt="QR Code da reserva" hidden><label class="sr-only" for="pix-code">Código Pix copia e cola</label><textarea class="pix-code" id="pix-code" rows="3" readonly></textarea><button type="button" class="btn btn-outline" id="copy-pix">Copiar código</button><p class="pix-expiration" id="pix-expiration"></p><span class="badge badge-amber" id="pix-status">Aguardando pagamento</span></div>
+              <p class="payment-hint">A confirmação é verificada no servidor. Enviar um comprovante na conversa não confirma o pagamento.</p>
+            </div>
+            <div id="card-content" role="tabpanel" aria-labelledby="card-tab" hidden>
+              <div class="demo-card-placeholder" id="demo-card-placeholder" hidden><h3>Pagamento com cartão em demonstração</h3><p>Este teste não pede dados de cartão. A confirmação é simulada pelo administrador na aba Reservas do painel.</p></div>
+              <form id="card-form" hidden>
+                <div class="form-grid">
+                  <div class="span-two"><label for="card-number">Número do cartão</label><input id="card-number" inputmode="numeric" autocomplete="cc-number" maxlength="23" pattern="[0-9 ]{13,23}" required placeholder="0000 0000 0000 0000"></div>
+                  <div class="span-two"><label for="card-holder">Nome impresso no cartão</label><input id="card-holder" autocomplete="cc-name" maxlength="100" required placeholder="NOME COMPLETO"></div>
+                  <div><label for="card-expiry">Validade</label><input id="card-expiry" inputmode="numeric" autocomplete="cc-exp" maxlength="7" pattern="(0[1-9]|1[0-2]) ?/ ?[0-9]{2,4}" required placeholder="MM/AA"></div>
+                  <div><label for="card-cvv">Código de segurança</label><input id="card-cvv" type="password" inputmode="numeric" autocomplete="cc-csc" maxlength="4" pattern="[0-9]{3,4}" required placeholder="CVV"></div>
+                  <div class="span-two"><label for="card-installments">Parcelas</label><select id="card-installments"><option value="1">À vista</option></select></div>
+                </div>
+                <button class="btn btn-primary full" id="pay-card" type="submit">Pagar com cartão</button><p class="payment-hint">Seus dados de cartão são enviados para o processamento e não ficam armazenados no painel.</p>
+              </form>
+            </div>
+            <p class="form-feedback" id="payment-feedback" role="status"></p>
+            <div class="checkout-payment-navigation"><button type="button" class="text-button" id="payment-back">Voltar aos seus dados</button><button type="button" class="text-button" id="review-booking">Revisar estadia</button></div>
+          </section>
+        </div>
+        <aside class="card summary-card" id="summary-card">
+          <img class="summary-photo" id="summary-photo" alt="Grupo Zanotto" hidden>
+          <div class="summary-content">
+            <p class="eyebrow">SEU REFÚGIO EM PIRENÓPOLIS</p><h2 id="summary-property">Grupo Zanotto</h2><p class="summary-room" id="summary-room">Estadia no Grupo Zanotto</p>
+            <div class="summary-dates"><div><span>Entrada</span><strong id="summary-arrival">—</strong></div><div><span>Saída</span><strong id="summary-departure">—</strong></div></div>
+            <div class="summary-total"><span>Total da estadia</span><strong id="summary-total">—</strong></div>
+            <button type="button" class="text-button summary-toggle" id="summary-toggle" aria-expanded="false" aria-controls="summary-extra" hidden>Ver detalhes da estadia</button>
+            <div id="summary-extra"><div class="summary-conditions" id="summary-conditions" hidden></div>
+              <div class="summary-line"><span>Hóspedes</span><strong id="summary-guests">—</strong></div><div class="summary-line"><span id="summary-nights">Diárias</span><strong id="summary-nightly">—</strong></div>
+              <p class="summary-subtotal-note" id="summary-price-note">Valores em reais (BRL)</p><div class="info-strip" id="summary-artax-note">Você recebe a confirmação pelo WhatsApp após o pagamento.</div><p class="field-note" id="reservation-reference"></p>
+            </div>
+            <div class="checkout-review-actions" id="review-actions"><button type="button" class="btn btn-primary full" id="summary-continue">Continuar para seus dados</button><p class="field-note">Você poderá revisar tudo antes de pagar.</p></div>
+          </div>
+        </aside>
+      </div>
+      <footer class="checkout-footer"><strong>Agente Zanotto · Grupo Zanotto</strong><span>Uma boa estadia começa por aqui.</span></footer>
+    </div>
+  </main>
+  <div id="toast" class="toast" role="status" hidden></div>
+</body>
+</html>

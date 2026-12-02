@@ -1,0 +1,60 @@
+import express from 'express';
+import helmet from 'helmet';
+import rateLimit from 'express-rate-limit';
+import { fileURLToPath } from 'node:url';
+import { createNagabotService } from './service.js';
+
+const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
+export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false }) {
+  const app = express();
+  if (trustProxy) app.set('trust proxy', 1);
+  app.disable('x-powered-by');
+  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  const service = createNagabotService({ repository, vault, adapters });
+  const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
+  const api = express.Router();
+  const allowedOrigin = new URL(publicUrl).origin;
+  api.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
+  api.use(rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Muitas solicitações. Aguarde um minuto.', code: 'RATE_LIMITED' } }));
+  api.use(express.json({ limit: '32kb' }));
+  api.use((req, res, next) => {
+    if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
+      if (req.get('sec-fetch-site') === 'cross-site' || req.get('origin') !== allowedOrigin) return res.status(403).json({ error: 'Origem não autorizada.', code: 'ORIGIN_REJECTED' });
+      if (!req.is('application/json')) return res.status(415).json({ error: 'Envie os dados como JSON.', code: 'JSON_REQUIRED' });
+    }
+    next();
+  });
+  const session = async user => ({ authenticated: Boolean(user), demo: auth.demo, ...(user ? await service.session(user.uid) : {}) });
+  const loginLimit = rateLimit({ windowMs: 60_000, limit: 12, skipSuccessfulRequests: true, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Muitas tentativas. Aguarde um minuto.', code: 'LOGIN_LIMIT' } });
+  api.get('/session', run(async (req, res) => res.json(await session(await auth.verify(req)))));
+  api.post('/auth/demo', loginLimit, run(async (req, res) => res.json(await session(await auth.demoLogin(req, res)))));
+  api.post('/auth/login', loginLimit, run(async (req, res) => res.json(await session(await auth.login(req, res)))));
+  api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
+  api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
+  api.get('/admin/tenants', run(async (req, res) => res.json({ tenants: await service.listTenants(req.actor) })));
+  api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
+  api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
+  api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
+  api.put('/admin/users/:uid', run(async (req, res) => {
+    // Provision access for an existing Firebase UID only; never create credentials here.
+    if (req.actor.platformRole !== 'superadmin') return res.status(403).json({ error: 'Esta ação exige o administrador geral.', code: 'superadmin_required' });
+    if (!auth.demo && auth.assertUserExists) await auth.assertUserExists(req.params.uid, req.body?.email);
+    res.json({ user: await service.putUser(req.actor, req.params.uid, req.body) });
+  }));
+  api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
+  api.put('/tenants/:id/integrations/:kind/:provider', run(async (req, res) => res.json({ integration: await service.saveIntegration(req.actor, req.params.id, req.params.kind, req.params.provider, req.body) })));
+  api.post('/tenants/:id/integrations/:kind/:provider/test', run(async (req, res) => res.json({ integration: await service.testIntegration(req.actor, req.params.id, req.params.kind, req.params.provider) })));
+  api.post('/tenants/:id/sales/enable', run(async (req, res) => res.json({ tenant: await service.enableSales(req.actor, req.params.id) })));
+  api.use((_req, res) => res.status(404).json({ error: 'Recurso não disponível nesta etapa do Nagabot.', code: 'NOT_IMPLEMENTED' }));
+  app.use('/api/nagabot', api);
+  app.get('/api/health', (_req, res) => res.json({ ok: true, service: 'Nagabot', stage: 'foundation', demo: auth.demo, storage: repository.provider, runtime: { whatsapp: false, checkout: false, pms: false } }));
+  app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
+  app.use(express.static(publicDir, { index: 'index.html', etag: true, maxAge: 0 }));
+  app.use((_req, res) => res.status(404).json({ error: 'Página não encontrada.', code: 'NOT_FOUND' }));
+  app.use((error, _req, res, _next) => {
+    const status = error.type === 'entity.parse.failed' ? 400 : error.type === 'entity.too.large' ? 413 : Number.isInteger(error.status) && error.status >= 400 && error.status <= 599 ? error.status : 500;
+    const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
+    res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
+  });
+  return { app, service };
+}

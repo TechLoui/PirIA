@@ -1,0 +1,73 @@
+{
+  "id": "casa-jardim-piri",
+  "slug": "casa-jardim-piri",
+  "name": "Casa Jardim Piri",
+  "enabled": true,
+  "capacity": 9,
+  "description": "Casa inteira em Pirenópolis, com 3 quartos, incluindo 1 suíte, piscina e hidromassagem com aquecimento solar, para até 9 hóspedes.",
+  "city": "Pirenópolis · Goiás",
+  "address": "Rua Campos Verdes, qd 07, lt 9, Jardim Brasília, Pirenópolis/GO, CEP 72986-485",
+  "publicBookingUrl": "https://casa-jardim-piri.artaxnet.com",
+  "priceSource": "artax",
+  "nightlyCents": null,
+  "pendingInformation": false,
+  "photos": [
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130307-adefc824.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130322-ebfa94d5.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130327-34378f4a.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130329-2030ee8b.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130334-7fa36f3b.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130337-067d5272.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    },
+    {
+      "url": "https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-09/15-130630-b8996482.jpg",
+      "caption": "Casa Jardim Piri · foto oficial"
+    }
+  ],
+  "brief": "A Casa Jardim Piri é uma casa inteira do Grupo Zanotto em Pirenópolis: 3 quartos, sendo 1 suíte, para até 9 hóspedes. Não confundir com a Casa Elizabeth, que tem 3 suítes. Tem cozinha, churrasqueira, forno de pizza, fogão a lenha, piscina e hidro com aquecimento solar. Fica a cerca de 4 minutos de carro do Centro Histórico. Aceita até 2 pets de pequeno porte, mediante respeito às regras; confira condições e eventual custo com a equipe antes de cotar uma estadia com animais. A Recepção Central é na Pousada Casa Zanotto, Rua do Carmo, 16, Centro Histórico, com atendimento das 7h à 1h e WhatsApp (64) 98439-8408. Retirada e devolução das chaves na central. Entrada após 14h e saída até 12h. Café não incluso: opcional na Casa Zanotto, das 7h30 às 10h30, R$ 39,90/adulto para hóspedes do grupo. Não repetir todas as regras sem necessidade; responder à dúvida específica. Preços dependem de datas e hóspedes e devem ser consultados na própria integração Artax da Casa Jardim Piri, sem reutilizar valores ou credenciais da Casa Elizabeth.",
+  "policies": {
+    "checkIn": "A partir das 14h; retirada das chaves na Recepção Central da Pousada Casa Zanotto.",
+    "checkOut": "Até 12h.",
+    "breakfast": "Não incluso. Opcional na Casa Zanotto, 7h30–10h30: R$ 39,90/adulto; até 2 anos grátis; de 3 a 5 anos R$ 30,00. Demais idades: consultar.",
+    "pets": "Até 2 animais de pequeno porte. Não deixar sozinhos sem supervisão nem permitir em camas e enxoval. Consultar a equipe sobre condições e eventual custo.",
+    "parking": "Dentro da propriedade: espaço para 1 camionete ou 2 carros.",
+    "cancellation": "Reservas diretas: até 14 dias antes da entrada, reembolso integral; de 13 a 7 dias, uma diária; menos de 7 dias ou ausência, 100%. Condições da tarifa escolhida prevalecem.",
+    "notes": [
+      "Silêncio das 22h às 9h; festas e eventos proibidos.",
+      "Piscina e hidro de uso exclusivo, com aquecimento solar dependente do clima; uso até 22h.",
+      "Crianças sempre acompanhadas de adulto."
+    ]
+  },
+  "sources": [
+    {
+      "title": "Casa Jardim Piri — motor oficial, fotos e políticas",
+      "url": "https://casa-jardim-piri.artaxnet.com"
+    },
+    {
+      "title": "Casa Jardim Piri — site oficial",
+      "url": "https://casa-jardim-piri.lovable.app"
+    },
+    {
+      "title": "Grupo Zanotto Hotelaria",
+      "url": "https://grupozanottohotelaria.com.br/o-grupo/"
+    }
+  ],
+  "verifiedAt": "2026-12-02"
+}

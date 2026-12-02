@@ -1,0 +1,12 @@
+node_modules
+.git
+.env
+.env.*
+.reservapiri
+.agente
+.firebase-agente-service-account.json
+*.log
+test
+output
+entrega-hostinger
+entrega-hostinger*.zip

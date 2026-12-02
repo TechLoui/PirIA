@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="43" viewBox="0 0 32 43" fill="none">
+  <defs>
+    <linearGradient id="copper" x1="16" y1="18" x2="16" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DFA66B"/>
+      <stop offset=".48" stop-color="#B76831"/>
+      <stop offset="1" stop-color="#914018"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#copper)">
+    <circle cx="7" cy="21.5" r="3"/>
+    <circle cx="16" cy="21.5" r="3"/>
+    <circle cx="25" cy="21.5" r="3"/>
+  </g>
+</svg>

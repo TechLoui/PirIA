@@ -1,0 +1,79 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "transparent_background": true,
+  "optimization": "sharp resize contain 384x384, WebP quality92 alphaQuality100",
+  "assets": [
+    {
+      "name": "brain",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-f74b3b05-dad5-4aa3-84ca-f1948d75639b.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\brain.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\brain.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 28872
+    },
+    {
+      "name": "phone",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-822f44d6-defe-415b-a761-abcf55b48ad1.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\phone.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\phone.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 16394
+    },
+    {
+      "name": "home",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-fb63654f-aead-4b6c-aa5f-1f63922789fe.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\home.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\home.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 21212
+    },
+    {
+      "name": "calendar",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-ed531a6d-fd8d-4f07-a392-7582835bb45d.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\calendar.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\calendar.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 23800
+    },
+    {
+      "name": "card",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-9e5a8047-1158-42f9-98f5-dd31a14cec77.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\card.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\card.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 15648
+    },
+    {
+      "name": "chart",
+      "source": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a2381e-1b25-70c0-a6df-883c63522b5d\\exec-4af30f82-94a3-4faa-aec3-30397d4424f3.png",
+      "master": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\design\\icons\\chart.png",
+      "webp": "C:\\Users\\Lenovo\\Desktop\\Nagabot\\public\\nagabot\\assets\\icons\\chart.webp",
+      "width": 384,
+      "height": 384,
+      "hasAlpha": true,
+      "alphaMin": 0,
+      "alphaMax": 255,
+      "bytes": 17020
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "nagabot",
+  "version": "1.0.0",
+  "description": "Plataforma multiempresa de atendimento e vendas pelo WhatsApp",
+  "type": "module",
+  "main": "src/nagabot/start.js",
+  "scripts": {
+    "start": "node src/nagabot/start.js",
+    "dev": "node --watch src/nagabot/start.js",
+    "test:nagabot": "node --test test/nagabot-*.test.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "cheerio": "1.1.2",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.4.1",
+    "firebase-admin": "^14.5.1",
+    "helmet": "^8.0.0",
+    "pino": "9.14.0",
+    "qrcode": "^1.5.4",
+    "qs": "^6.16.1",
+    "sharp": "^0.35.6"
+  },
+  "overrides": {
+    "qs": "$qs"
+  }
+}

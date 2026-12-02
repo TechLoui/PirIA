@@ -1,0 +1,30 @@
+{
+  "tool": "built-in image_gen.imagegen",
+  "mode": "generate",
+  "transparent_background": true,
+  "generationCalls": 6,
+  "stylePrompt": "Use case: stylized-concept. Asset type: one premium generated raster 3D UI icon for the Nagabot blue SaaS dashboard, square composition. Single central object fills 85 percent of the canvas, simple silhouette clearly readable at 32px. Consistent orthographic 3/4 view, front and right side visible, slightly elevated camera, soft upper-left studio light. Restrained polished resin, softly bevelled edges, smooth glossy cobalt royal blue #0755BC and #1868EF, milk white #F5F8FF accent surfaces, tiny navy #0A1933 details, subtle white metal highlights. Balanced premium product render, low complexity, internal contact shadows only. Genuinely TRANSPARENT alpha background. No background, backdrop, plate, tile, frame, ground, floor, cast shadow below object, text, letters, words, numbers, logo, watermark, gold, orange, neon or detached decoration. ",
+  "promptComposition": "Exact full prompt sent to each call = stylePrompt + subjects[assetName]",
+  "subjects": {
+    "brain": "Subject: one stylized compact brain made from two rounded blue cerebral lobes, a few broad sculpted circuit grooves and exactly three small milk-white circuit nodes integrated into the brain. Recognizably artificial intelligence, clean monolithic brain silhouette. No head or robot.",
+    "phone": "Subject: one upright modern smartphone with rounded navy edge and cobalt blue back/side, milk-white glass screen containing one large cobalt conversation speech bubble with three tiny milk-white dots integrated into the bubble. Recognizably WhatsApp style customer messaging, but generic with no WhatsApp brand mark. Smartphone screen facing viewer; no hands.",
+    "home": "Subject: one compact modern property house, milk-white walls and thick cobalt blue pitched roof with a simple blue doorway and one navy blue window, all one coherent small architectural object. Clean recognisable house silhouette. No landscape, garden, trees or plinth.",
+    "calendar": "Subject: one upright thick rounded square appointment calendar, milk-white face with cobalt blue top strip and exactly two small navy binder rings integrated at the top; one large cobalt blue checkmark centred on the otherwise blank face, sculpted raised softly rounded checkmark. Clean reservations and scheduling icon. No date cells, dates or numerals.",
+    "card": "Subject: one landscape-oriented generic thick payment card, cobalt blue polished resin body with a small milk-white metallic chip integrated at upper left and one simple milk-white horizontal band integrated into the face. Premium rounded corners and gently visible thick right edge. A single card, no wallet, coin or extra object. No numbers, digits, letters, bank logos or payment network marks.",
+    "chart": "Subject: one simple compact ascending analytics bar chart object made from exactly three adjoining thick rounded bars on one very thin navy horizontal support rail: short milk-white bar on the left, medium cobalt blue bar in the middle, tallest bright royal blue bar on the right. Integrated single coherent sculptural analytics icon. No arrow, chart axes, grid, labels or surrounding panel."
+  },
+  "generatedSourceDirectory": "C:/Users/Lenovo/.codex/generated_images/01a2381e-1b25-70c0-a6df-883c63522b5d",
+  "generatedSourceFiles": {
+    "brain": "exec-f74b3b05-dad5-4aa3-84ca-f1948d75639b.png",
+    "phone": "exec-822f44d6-defe-415b-a761-abcf55b48ad1.png",
+    "home": "exec-fb63654f-aead-4b6c-aa5f-1f63922789fe.png",
+    "calendar": "exec-ed531a6d-fd8d-4f07-a392-7582835bb45d.png",
+    "card": "exec-9e5a8047-1158-42f9-98f5-dd31a14cec77.png",
+    "chart": "exec-4af30f82-94a3-4faa-aec3-30397d4424f3.png"
+  },
+  "masterDirectory": "design/icons",
+  "publicDirectory": "public/nagabot/assets/icons",
+  "masterFormat": "PNG (original generated alpha preserved)",
+  "deliveryFormat": "WebP, transparent 384x384, sharp resize contain, quality92 alphaQuality100 effort6",
+  "postprocessing": "Technical resize and encoding only; no drawing, recolouring, replacement vector or generated-art modification."
+}

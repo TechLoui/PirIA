@@ -1,0 +1,32 @@
+/* One central access panel; all decoration stays behind the form. */
+@font-face{font-family:'Zanotto Wordmark';src:url('/agente/assets/cormorant-garamond-latin.woff2') format('woff2');font-style:normal;font-weight:600;font-display:swap}
+.agente-app .login-screen{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;gap:0;min-height:100vh;min-height:100svh;padding:40px 24px;background:#dc7335;overflow:hidden}
+.agente-app .login-ambient{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;background:radial-gradient(ellipse at 10% 10%,#f6b26b 0,transparent 60%),linear-gradient(135deg,#b54b16,#e4813b 48%,#efab60)}
+.agente-app .login-ambient::after{content:"";position:absolute;inset:0;z-index:2;background:radial-gradient(ellipse at 50% 48%,#f7ba7e38 0,#ed8d3f38 32%,#df661b59 72%,#a93d0b66 100%)}
+.agente-app .glass-fold-canvas{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:1;opacity:0;transition:opacity .7s ease;pointer-events:none}
+.agente-app .glass-fold-ready>.glass-fold-canvas{opacity:.9}
+.agente-app .login-content{position:relative;z-index:2;display:block;box-sizing:border-box;width:100%;max-width:440px;min-width:0;margin:0;padding:34px 36px 28px;border:1px solid #ffffffb3;border-radius:26px;background:linear-gradient(145deg,#fffdf9e8,#fffaf2cc);box-shadow:0 14px 60px #6c3f1712;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.agente-app .login-content .login-brand{display:flex;flex-direction:column;align-items:center;justify-content:center;width:max-content;max-width:100%;gap:8px;margin:0 auto 25px;color:#603619}
+.agente-app .login-brand .brand-emblem{width:88px;height:64px;object-fit:contain}
+.agente-app .login-brand .brand-copy{align-items:center;text-align:center;gap:4px;font-family:'Zanotto Wordmark',Georgia,serif;font-weight:600;text-transform:uppercase}
+.agente-app .login-brand .brand-copy small{font-size:12px;line-height:1.1;font-weight:600;letter-spacing:.23em;color:#985128}
+.agente-app .login-brand .brand-copy b{font-size:34px;line-height:1;font-weight:600;letter-spacing:.08em}
+.agente-app .login-content h1{font-size:29px;line-height:1.25;letter-spacing:-.045em;text-align:center;margin:0 0 10px;color:#3d2c21}
+.agente-app .login-content>.muted{font-size:13px;line-height:1.8;text-align:center;color:#746b63;margin:0}
+.agente-app .login-content form{margin:26px 0 0}
+.agente-app .login-content label{font-size:14px;color:#594c43;margin:20px 0 9px}
+.agente-app .login-content input{min-height:51px;background:#fffefaeb;border-color:#d9c6b4;box-shadow:0 1px 2px #57371f05}
+.agente-app .login-content input::placeholder{color:#928171}
+.agente-app .login-content form>.btn{min-height:49px;font-size:14px;margin-top:23px}
+.agente-app .login-content #login-feedback{margin-top:13px;min-height:20px}
+.agente-app .login-content .login-access-note{border:0;padding:0;margin:23px 0 0;font-size:11px;line-height:1.8;text-align:center;color:#746b63}
+.agente-app .login-float-icons{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.agente-app .login-float-icon{position:absolute;display:block;width:clamp(140px,12vw,190px);height:auto;aspect-ratio:1;object-fit:contain;opacity:1;filter:drop-shadow(0 12px 15px #95582718);animation:login-icon-float 16s ease-in-out infinite;pointer-events:none;--icon-tilt:-8deg;--icon-drift-x:7px;--icon-drift-y:-16px;transform:rotate(var(--icon-tilt))}
+.agente-app .login-float-icon.icon-conversation{left:8%;top:15%}
+.agente-app .login-float-icon.icon-concierge{right:8%;top:22%;width:clamp(150px,13vw,205px);--icon-tilt:9deg;--icon-drift-x:-6px;animation-duration:18s;animation-delay:-5s}
+.agente-app .login-float-icon.icon-access{left:12%;bottom:12%;width:clamp(130px,11vw,175px);--icon-tilt:7deg;animation-duration:19s;animation-delay:-10s}
+@keyframes login-icon-float{0%,100%{transform:translate3d(0,0,0) rotate(var(--icon-tilt))}50%{transform:translate3d(var(--icon-drift-x),var(--icon-drift-y),0) rotate(calc(var(--icon-tilt) + 2deg))}}
+@media(max-width:1000px) and (min-width:701px){.agente-app .login-float-icon.icon-conversation{left:-25px;top:9%;width:120px}.agente-app .login-float-icon.icon-concierge{right:-25px;top:auto;bottom:8%;width:128px}.agente-app .login-float-icon.icon-access{display:none}}
+@media(max-width:700px){.agente-app .login-screen{padding:28px 16px}.agente-app .login-ambient::after{background:radial-gradient(ellipse at 50% 47%,#f8c18b40 0,#ef964640 42%,#db641d66 78%,#b64b1873)}.agente-app .login-content{max-width:390px;padding:28px 24px 24px;border-radius:24px}.agente-app .login-content .login-brand{gap:6px;margin-bottom:20px}.agente-app .login-brand .brand-emblem{width:60px;height:44px}.agente-app .login-brand .brand-copy small{font-size:10px}.agente-app .login-brand .brand-copy b{font-size:27px}.agente-app .login-content h1{font-size:27px}.agente-app .login-content>.muted{font-size:13px}.agente-app .login-content form{margin-top:22px}.agente-app .login-content input{font-size:16px}.agente-app .login-float-icon{height:auto;opacity:1;--icon-drift-x:0px;--icon-drift-y:-7px}.agente-app .login-float-icon.icon-conversation{left:-22px;top:4%;width:88px}.agente-app .login-float-icon.icon-concierge{right:-24px;top:auto;bottom:3%;width:92px}.agente-app .login-float-icon.icon-access{display:none}}
+@media(max-height:680px){.agente-app .login-screen{padding-top:23px;padding-bottom:23px}.agente-app .login-content .login-brand{margin-bottom:20px}.agente-app .login-content form{margin-top:17px}.agente-app .login-content .login-access-note{margin-top:17px}}
+@media(prefers-reduced-motion:reduce){.agente-app .login-screen *,.agente-app .login-screen *::before,.agente-app .login-screen *::after{animation:none!important;transition:none!important;scroll-behavior:auto}}
