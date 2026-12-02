@@ -32,7 +32,7 @@ Os comandos padrão e o Docker iniciam exclusivamente `src/nagabot/start.js`. Os
 
 ## Usuários reais e Firebase
 
-Esta cópia **não contém** `.env` privados, conta de serviço, credenciais bancárias, chave DeepSeek, sessões WhatsApp, dados de clientes ou conexão Railway do Zanotto. O Git do Nagabot é independente e não tem remoto configurado.
+Esta cópia **não contém** `.env` privados, conta de serviço, credenciais bancárias, chave DeepSeek, sessões WhatsApp, dados de clientes ou conexão Railway do Zanotto. O Git do Nagabot é independente, com remoto privado [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), na branch `main`.
 
 Para usuários reais, configure um **projeto Firebase próprio** com base em `.env.nagabot.example` e uma `.env.nagabot.local` privada. O novo runtime recusa o projeto `grupo-zanotto` para preservar os dados existentes. Produção exige Firebase, chave de criptografia própria, HTTPS e demonstração desativada, sem fallback JSON/memória.
 

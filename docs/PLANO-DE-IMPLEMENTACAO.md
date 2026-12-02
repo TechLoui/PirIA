@@ -35,7 +35,7 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## 5. Publicação e operação
 
-- Definir repositório remoto e infraestrutura exclusivos. Esta rodada mantém Git local sem origin.
+- Repositório privado próprio criado pelo usuário e configurado: [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`. Infraestrutura de publicação ainda precisa ser definida.
 - Provisionar Firebase/Auth, chave mestra, Railway e domínio próprios. Não copiar segredos, IAM, regras ou dados Zanotto.
 - Node persistente para WhatsApp/webhooks. Frontend separado pode usar gateway próprio; o pacote Hostinger herdado aponta para Zanotto e não deve ser publicado como Nagabot.
 - Backups, retenção, auditoria, logs redigidos, alertas e controle de consumo por cliente.

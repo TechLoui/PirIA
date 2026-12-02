@@ -2,7 +2,7 @@
 
 ## Entrega
 
-Cópia independente em `C:\Users\Lenovo\Desktop\Nagabot`, com Git local sem remoto. Base original: Agente Zanotto `51291aad0d955c37928a5baca314a38550816684`. Original verificado sem alterações pendentes; nenhuma publicação, credencial ou base de produção foi modificada.
+Cópia independente em `C:\Users\Lenovo\Desktop\Nagabot`, com remoto privado `https://github.com/TechLoui/Nagabot`, na branch `main`. Base original: Agente Zanotto `51291aad0d955c37928a5baca314a38550816684`. Original verificado sem alterações pendentes; nenhuma publicação, credencial ou base de produção foi modificada.
 
 Novo runtime padrão em `src/nagabot/start.js`, painel `public/nagabot`. Start e empacotador legados foram bloqueados nesta cópia para evitar iniciar/publicar a aplicação Zanotto por engano. Código e testes originais permanecem como referência de migração.
 
@@ -29,6 +29,6 @@ A identidade azul foi conferida novamente após a aplicação dos assets: 12 Web
 
 ## Ainda não disponível
 
-Conectar WhatsApp real por cliente, responder com IA, operar leads/propriedades/reservas, cobrar por Pix/cartão no Nagabot, receber webhooks financeiros e criar reservas PMS. Infraestrutura, Firebase e repo remoto próprios ainda não provisionados. Não houve teste bancário, pagamento, sessão WhatsApp, reserva ou gravação Firebase real nesta rodada.
+Conectar WhatsApp real por cliente, responder com IA, operar leads/propriedades/reservas, cobrar por Pix/cartão no Nagabot, receber webhooks financeiros e criar reservas PMS. Infraestrutura e Firebase próprios ainda não provisionados; o repositório privado já está configurado. Não houve teste bancário, pagamento, sessão WhatsApp, reserva ou gravação Firebase real nesta rodada.
 
 Próximas etapas e dependências em `PLANO-DE-IMPLEMENTACAO.md`, `ARQUITETURA.md` e `INTEGRACOES.md`. O levantamento identifica documentação iPag a receber, acesso parceiro TDF/Hsystem e habilitações por conta dos PMS. A fundação não equivale à homologação da plataforma completa.
