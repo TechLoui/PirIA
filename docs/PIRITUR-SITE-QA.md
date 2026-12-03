@@ -1,3 +1,23 @@
+# Entrega atual — cadastro, iPag e WhatsApp — 03/12/2026
+
+Backend publicado na main e no Railway no commit `9fbd9e23213eabd46de05078ba680245c3473bfa`, implantação `d59151f0-5423-4a78-825e-15050ac3a1de`, estado SUCCESS. `/api/health` respondeu 200, Firestore disponível e módulo WhatsApp habilitado. A raiz entrega `app.js?v=piritur-onboarding-1`, `communications.js?v=piritur-communications-1` e a revisão dos boletos/dashboard. Nenhuma chave foi gerada, renovada ou publicada no código.
+
+O backend tem convite individual por negócio, formulário público em cinco etapas, submissão cifrada, conferência administrativa e aprovação atômica de cliente/CRM. O acesso do cliente permanece pendente de provisionamento, e enviar o formulário não cria cobrança. Foram incluídos em produção os 16 nomes fornecidos como prospecção e preparados 16 convites de 14 dias, sem inventar contatos ou enviar mensagens. O arquivo privado local `output/PiriTur-Links-Cadastro.txt` contém os links do domínio e as alternativas diretas no Railway. A consulta de um convite real respondeu 200, status invited e sem submissão privada; a página `/cadastro/` respondeu 200. Não foi preenchido nenhum desses cadastros reais durante os testes.
+
+A central Cadastros e WhatsApp gerencia convites, QR, conexão, modelos com variáveis, prévias, fila, envio manual confirmado, agendamento e histórico. Sessão WhatsApp cifrada no namespace próprio, reserva exclusiva entre instâncias e retomada após reinício. Envios incertos não são repetidos automaticamente. Nenhum aparelho foi pareado nem mensagem real enviada nesta entrega. É necessário ler o QR no painel para iniciar a operação.
+
+Boletos usam prévia e confirmação administrativa, reserva contra duplicação, consulta de conciliação e callback com HMAC. O dashboard apresenta boletos em indicadores separados das faturas de assinatura, com filtros por cliente e período e a base de primeira conferência explícita. A documentação de recorrência iPag consultada trata cartão; não foi criada uma assinatura automática de boleto nem configurado split/white label.
+
+Variáveis conferidas no serviço piria do projeto Nagabot: API_ID/API_KEY existentes preservadas, ambiente sandbox, URL de callback configurada, `PIRITUR_REGISTRATION_PUBLIC_URL=https://piritur.com.br`, `PIRITUR_WHATSAPP_ENABLED=true` e emissão real false. A chave privada de assinatura ainda não está configurada. Uma consulta GET de autenticação por ambiente retornou 401 tanto em sandbox quanto em produção, com o mesmo par informado pelo usuário. Nenhuma emissão foi tentada. A tela de integração mantém a chave oculta e só oferece renovação; ao abrir Minha conta, o painel redirecionou para login. A operação financeira permanece bloqueada até validar credencial/permissão e assinatura do callback.
+
+Validação: **271 testes Node aprovados**, incluindo módulos, handlers reais da interface com DOM simulado, HTTP local, concorrência, reinício, autorização e resposta incerta; **10 grupos PHP aprovados**, com transporte simulado e zero requisições externas. Sintaxes PHP/JS e diff conferidos. No Railway, rota administrativa de comunicações sem sessão retornou 401 e o script novo retornou 200. A inspeção visual dos novos formulários ainda precisa ser feita no navegador; testes de handlers não substituem essa revisão.
+
+Hostinger: pacote completo `output/PiriTur-Site-Hostinger-v11.zip`, **77 arquivos**, **5.078.497 bytes**, SHA-256 `9d248dec4d3c1c3b2969ba29f63178a4f701765d2457134e3fafed10860c213e`. Verificação por lista, tamanhos e hashes aprovada. Contém cadastro, home e página PirIA, sem credenciais. Extrair o conteúdo diretamente em public_html. A consulta atual de `https://piritur.com.br/cadastro/` retornou 404, portanto esse upload ainda é necessário. O formulário direto do Railway já está disponível.
+
+## Registros de revisões anteriores
+
+Os limites e pendências abaixo registram o estado das entregas anteriores; o estado atual é o descrito acima.
+
 # Revisão do site PiriTur e CRM — 03/12/2026
 
 ## O que está implementado
