@@ -1,3 +1,11 @@
+# Revisão v21 — conversa ganha movimento na rolagem
+
+Quando cada resposta ilustrativa entra na tela, a pergunta recebe um pop suave, aparecem três pontos de digitação por 800 ms e a resposta entra com outro pop. O conteúdo e sua altura permanecem no documento; a animação usa opacidade e transformação, sem requisição à IA. A etapa e sua fotografia continuam sincronizadas pela rotina de scroll existente.
+
+Cada etapa anima uma vez por carregamento. Passar rapidamente para outra etapa, sair do viewport ou ocultar a aba cancela o trabalho pendente e revela o texto. Movimento reduzido mostra todas as respostas diretamente. Sem JavaScript, os textos continuam disponíveis; sem o módulo de animação, o restante da página continua funcionando.
+
+A implementação usa assets/conversation-motion.js/css, carregados antes do script principal e após as folhas de estilo atuais, respectivamente. O pacote isolado v21 contém 59 arquivos. Passaram os 7 testes do novo controller e 5 do chat real, além de uma integração offline executando os dois scripts reais da página com eventos e transporte simulado. PHP/JS e HTTP foram conferidos; revisão visual no navegador segue pendente pela indisponibilidade da ferramenta. Não houve alteração no backend ou no banco.
+
 # Revisão v20 — convite para explorar Piri
 
 A seção “Piri tem muito para você viver” usa duas fotos completas e clicáveis, sem sobreposição. História/cultura abre a busca por Centro Histórico; natureza/passeios abre cachoeiras. O botão principal abre a busca geral e o secundário aciona o balão PirIA. Copy curta, corpo de 16 px, rótulos legíveis, estilos próprios em assets/discovery.css e JavaScript com versão 15 para renovar o cache. A entrega isolada contém 57 arquivos.
@@ -83,14 +91,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v20/piria/
-output/PiriTour-PirIA-Hostinger-v20.zip
+output/PiriTour-PirIA-Hostinger-v21/piria/
+output/PiriTour-PirIA-Hostinger-v21.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v20`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v21`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v21
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v22
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.

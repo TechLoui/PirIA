@@ -145,6 +145,7 @@
   const conversationImages = [...document.querySelectorAll('[data-conversation-image]')];
   const conversationCaptions = [...document.querySelectorAll('[data-conversation-caption]')];
   const conversationCount = document.querySelector('[data-conversation-count]');
+  const conversationPlayback = window.PiriaConversationMotion?.create({ root: conversation, steps: conversationSteps, reducedMotion });
   const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
   let framePending = false, conversationIndex = -1;
   function updateScroll() {
@@ -175,6 +176,7 @@
         conversationCaptions.forEach((caption, index) => { caption.hidden = index !== chosen; });
         if (conversationCount) conversationCount.textContent = String(chosen + 1).padStart(2, '0');
       }
+      conversationPlayback?.activate(chosen);
       const box = conversation.getBoundingClientRect();
       const progress = clamp((target - box.top) / Math.max(1, box.height - height * .3));
       conversation.style.setProperty('--conversation-progress', String(progress));

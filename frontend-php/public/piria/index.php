@@ -58,7 +58,9 @@ $questions = [
   <link rel="stylesheet" href="assets/hero.css?v=1">
   <link rel="stylesheet" href="assets/platform.css?v=1">
   <link rel="stylesheet" href="assets/discovery.css?v=1">
-  <script src="assets/piria.js?v=15" defer></script>
+  <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
+  <script src="assets/conversation-motion.js?v=1" defer></script>
+  <script src="assets/piria.js?v=16" defer></script>
   <script src="assets/assistant.js?v=15" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
@@ -156,7 +158,7 @@ $questions = [
           <article class="conversation-step<?= $index === 0 ? ' is-current' : '' ?>" data-conversation-step="<?= $index ?>" aria-labelledby="conversation-question-<?= $index ?>">
             <span class="conversation-index" aria-hidden="true"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span><p class="conversation-stage-label"><?= esc($label) ?></p>
             <div class="tourist-bubble"><div class="chat-speaker chat-speaker-visitor"><span>Você</span><img class="chat-avatar" src="assets/brand/chat/visitor.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div><h3 id="conversation-question-<?= $index ?>"><?= esc($question) ?></h3></div>
-            <div class="piria-bubble glass-panel"><div class="piria-bubble-brand chat-speaker"><img class="chat-avatar" src="assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><strong>PirIA</strong></div><p><?= esc($answer) ?></p></div>
+            <div class="piria-bubble glass-panel"><div class="piria-bubble-brand chat-speaker"><img class="chat-avatar" src="assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><strong>PirIA</strong></div><div class="conversation-reply"><p><?= esc($answer) ?></p><span class="conversation-typing" aria-hidden="true"><i></i><i></i><i></i></span></div></div>
           </article>
           <?php endforeach; ?>
         </div>
