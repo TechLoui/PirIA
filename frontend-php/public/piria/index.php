@@ -59,6 +59,7 @@ $questions = [
   <link rel="stylesheet" href="assets/platform.css?v=1">
   <link rel="stylesheet" href="assets/discovery.css?v=1">
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
+  <link rel="stylesheet" href="assets/participation.css?v=1">
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=16" defer></script>
   <script src="assets/assistant.js?v=15" defer></script>
@@ -179,7 +180,39 @@ $questions = [
       </div>
       <div class="conversation-invitation"><p>Seu negócio pode fazer parte <br><strong>da próxima descoberta.</strong></p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar <i aria-hidden="true">↗</i></a><small>Exemplo ilustrativo. Para conversar de verdade, abra o balão da PirIA.</small></div>
     </section>
-    <section class="process-section shell" id="como-funciona" aria-labelledby="process-title"><div class="section-label"><span>04 /</span><p>DO SEU NEGÓCIO À PRÓXIMA DESCOBERTA</p></div><div class="section-heading"><h2 id="process-title">Como <em>participar.</em></h2><p>Conte o que você faz. <br>Planejamos juntos os próximos passos.</p></div><div class="process-grid"><article class="process-card"><span>01</span><h3>Apresente <br>seu negócio.</h3><p>Envie fotos, localização e seus canais oficiais.</p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Vamos conversar <i aria-hidden="true">↗</i></a></article><article class="process-card"><span>02</span><h3>Prepare <br>as conexões.</h3><p>Planeje com a equipe as conexões do seu negócio.</p></article><article class="process-card"><span>03</span><h3>Faça parte <br>do Piritur.</h3><p>Aproxime seu negócio de quem quer viver Piri.</p></article></div></section>
+    <section class="process-section shell" id="como-funciona" aria-labelledby="process-title">
+      <header class="participation-heading">
+        <div><p class="eyebrow">COMO PARTICIPAR</p><h2 id="process-title">Faça parte<br><em>do PiriTur.</em></h2></div>
+        <p>Da primeira conversa à apresentação do seu negócio. A gente orienta cada etapa.</p>
+      </header>
+      <ol class="participation-grid" aria-label="Etapas para participar do PiriTur">
+        <li class="process-card participation-step">
+          <div class="participation-step-heading">
+            <img src="assets/brand/platform/conversa.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
+            <div><span class="participation-step-number">Passo 1</span><h3>Converse com a equipe.</h3></div>
+          </div>
+          <p>Conte o que você faz. A equipe apresenta as formas e condições de participação.</p>
+        </li>
+        <li class="process-card participation-step">
+          <div class="participation-step-heading">
+            <img src="assets/brand/platform/apresentacao.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
+            <div><span class="participation-step-number">Passo 2</span><h3>Prepare sua apresentação.</h3></div>
+          </div>
+          <p>Reúna fotos, localização e canais oficiais. Conferimos as informações com você.</p>
+        </li>
+        <li class="process-card participation-step">
+          <div class="participation-step-heading">
+            <img src="assets/brand/platform/roteiro.webp" alt="" width="400" height="400" loading="lazy" decoding="async">
+            <div><span class="participation-step-number">Passo 3</span><h3>Entre no PiriTur.</h3></div>
+          </div>
+          <p>Com o perfil aprovado e a parceria formalizada, seu negócio entra na plataforma.</p>
+        </li>
+      </ol>
+      <div class="participation-contact">
+        <div><h3>Vamos conhecer seu negócio?</h3><p>Comece pelo WhatsApp da equipe.</p></div>
+        <a class="button button-white" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar</a>
+      </div>
+    </section>
     <section class="network-section shell" id="integracoes" aria-labelledby="network-title">
       <div class="network-panel connections-panel">
         <div class="connections-copy">

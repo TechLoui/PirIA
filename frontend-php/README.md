@@ -1,3 +1,9 @@
+# Revisão v22 — participação em três etapas
+
+A seção Faça parte do PiriTur passa a uma lista ordenada com três cards: conversar com a equipe, preparar a apresentação e entrar na plataforma após aprovação. Usa os ícones 3D existentes, sem novas imagens ou chamadas externas. O contato comercial fica em um único botão destacado após as etapas, preservando o WhatsApp autorizado. A folha assets/participation.css é carregada depois das atuais, com três colunas no desktop e cards empilhados no celular.
+
+Entrega isolada com 60 arquivos. PHP, CSS e HTTP local conferidos: três etapas, três ícones, um contato e quatro recursos com resposta 200. Não houve envio ao WhatsApp nem alteração de cadastro, cobrança ou integração. A revisão visual no navegador continua pendente pela indisponibilidade da ferramenta.
+
 # Revisão v21 — conversa ganha movimento na rolagem
 
 Quando cada resposta ilustrativa entra na tela, a pergunta recebe um pop suave, aparecem três pontos de digitação por 800 ms e a resposta entra com outro pop. O conteúdo e sua altura permanecem no documento; a animação usa opacidade e transformação, sem requisição à IA. A etapa e sua fotografia continuam sincronizadas pela rotina de scroll existente.
@@ -91,14 +97,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v21/piria/
-output/PiriTour-PirIA-Hostinger-v21.zip
+output/PiriTour-PirIA-Hostinger-v22/piria/
+output/PiriTour-PirIA-Hostinger-v22.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v21`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v22`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v22
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v23
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.

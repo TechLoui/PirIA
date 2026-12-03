@@ -1,0 +1,59 @@
+/* A concrete, guided path from the first contact to an approved business profile. */
+#como-funciona.process-section{padding-block:66px 72px}
+#como-funciona .participation-heading{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:60px;margin-bottom:33px}
+#como-funciona .participation-heading .eyebrow{font-size:12px;line-height:1.5;letter-spacing:.1em;color:#607fa9;margin:0 0 15px}
+#como-funciona .participation-heading h2{font-size:clamp(36px,3.8vw,52px);line-height:1.12;letter-spacing:-.045em;margin:0;text-align:left;color:#082d6b}
+#como-funciona .participation-heading>p{max-width:38ch;justify-self:end;margin:0 0 4px;font-size:17px;line-height:1.7;color:#536d92}
+#como-funciona .participation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:stretch;gap:20px;position:relative;list-style:none;margin:0;padding:0}
+#como-funciona .participation-grid::before{content:'';position:absolute;left:10%;right:10%;top:76px;height:1px;background:linear-gradient(90deg,#cbdff5,#8bb6ec,#cbdff5);pointer-events:none}
+#como-funciona .participation-step{position:relative;min-width:0;min-height:0;margin:0;padding:27px 24px 29px;border:1px solid #fff;border-radius:25px;background:linear-gradient(140deg,#ffffffed,#edf5ffd9);box-shadow:0 12px 36px #06318108;backdrop-filter:blur(14px)}
+#como-funciona .participation-step-heading{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:15px;min-height:106px}
+#como-funciona .participation-step-heading>img{display:block;width:90px;height:90px;max-width:none;object-fit:contain;filter:drop-shadow(0 7px 10px #0631810b)}
+#como-funciona .participation-step-heading>div{min-width:0}
+#como-funciona .participation-step-number{display:block;font-size:14px;line-height:1.5;font-weight:750;color:#4a78b1;margin-bottom:8px}
+#como-funciona .participation-step h3{font-size:24px;line-height:1.24;letter-spacing:-.035em;font-weight:800;color:#123b76;margin:0;max-width:none;text-align:left;text-wrap:balance}
+#como-funciona .participation-step>p{max-width:none;margin:19px 0 0;font-size:16px;line-height:1.7;color:#526e95}
+#como-funciona .participation-contact{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:25px 30px;margin-top:23px;border:1px solid #fff;border-radius:22px;background:linear-gradient(110deg,#073d9a,#075be8);box-shadow:0 10px 30px #0631810c;color:#fff}
+#como-funciona .participation-contact h3{font-size:23px;line-height:1.3;letter-spacing:-.025em;font-weight:750;margin:0;color:#fff;text-align:left}
+#como-funciona .participation-contact p{font-size:16px;line-height:1.6;color:#e0eeff;margin:7px 0 0}
+#como-funciona .participation-contact>.button{flex:none;min-width:193px;min-height:53px;padding:14px 23px;border-radius:14px;font-size:16px;line-height:1.4;color:#063181;text-align:center}
+@media(max-width:1150px){
+  #como-funciona .participation-grid{gap:15px}
+  #como-funciona .participation-step{padding:23px 19px 25px}
+  #como-funciona .participation-step-heading{grid-template-columns:76px minmax(0,1fr);gap:12px;min-height:110px}
+  #como-funciona .participation-step-heading>img{width:76px;height:76px}
+  #como-funciona .participation-step h3{font-size:22px}
+}
+@media(max-width:900px){
+  #como-funciona .participation-heading{gap:35px}
+  #como-funciona .participation-step-heading{grid-template-columns:1fr;justify-items:center;gap:13px;min-height:0;text-align:center}
+  #como-funciona .participation-step-heading>img{width:86px;height:86px}
+  #como-funciona .participation-step h3{text-align:center;font-size:23px}
+  #como-funciona .participation-step-number{margin-bottom:7px}
+  #como-funciona .participation-step>p{text-align:center;margin-top:16px}
+}
+@media(max-width:700px){
+  #como-funciona.process-section{padding-block:46px 52px}
+  #como-funciona .participation-heading{grid-template-columns:1fr;gap:16px;margin-bottom:25px;text-align:center}
+  #como-funciona .participation-heading .eyebrow{text-align:center;margin-bottom:13px}
+  #como-funciona .participation-heading h2{font-size:clamp(30px,7.8vw,36px);line-height:1.16;text-align:center;margin-inline:auto}
+  #como-funciona .participation-heading>p{font-size:16px;line-height:1.6;max-width:34ch;margin:0 auto;justify-self:center}
+  #como-funciona .participation-grid{grid-template-columns:1fr;gap:13px}
+  #como-funciona .participation-grid::before{display:none}
+  #como-funciona .participation-step{padding:19px 21px 21px;border-radius:21px}
+  #como-funciona .participation-step-heading{grid-template-columns:72px minmax(0,1fr);gap:15px;justify-items:stretch;min-height:78px}
+  #como-funciona .participation-step-heading>img{width:72px;height:72px}
+  #como-funciona .participation-step h3{font-size:23px;line-height:1.25;text-align:center;max-width:18ch;margin-inline:auto}
+  #como-funciona .participation-step-number{font-size:14px;line-height:1.5;margin-bottom:6px}
+  #como-funciona .participation-step>p{font-size:16px;line-height:1.6;margin-top:14px;text-align:center}
+  #como-funciona .participation-contact{flex-direction:column;align-items:stretch;gap:19px;padding:24px 22px;margin-top:19px;border-radius:21px;text-align:center}
+  #como-funciona .participation-contact h3{font-size:23px;line-height:1.3;text-align:center}
+  #como-funciona .participation-contact p{font-size:16px;line-height:1.6;margin-top:9px}
+  #como-funciona .participation-contact>.button{width:100%;min-width:0;min-height:52px;font-size:16px;padding-inline:18px}
+}
+@media(max-width:360px){
+  #como-funciona .participation-step{padding-inline:17px}
+  #como-funciona .participation-step-heading{grid-template-columns:64px minmax(0,1fr);gap:12px}
+  #como-funciona .participation-step-heading>img{width:64px;height:64px}
+  #como-funciona .participation-step h3{font-size:21px}
+}

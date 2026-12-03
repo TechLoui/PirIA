@@ -33,11 +33,11 @@ Depois da validação visual e funcional, gere a nova entrega:
 Saídas:
 
 ```text
-output/PiriTur-Site-Hostinger-v8/
-output/PiriTur-Site-Hostinger-v8.zip
+output/PiriTur-Site-Hostinger-v9/
+output/PiriTur-Site-Hostinger-v9.zip
 ```
 
-O ZIP contém o site diretamente na raiz: `index.php`, `.htaccess`, `.user.ini`, `assets/` e `piria/`. Não há uma pasta externa chamada `public_html` ou `PiriTur-Site-Hostinger-v8` dentro do ZIP. O empacotador anterior, `scripts/package-piritour-php.ps1`, continua disponível para a entrega isolada da página PirIA.
+O ZIP contém o site diretamente na raiz: `index.php`, `.htaccess`, `.user.ini`, `assets/` e `piria/`. Não há uma pasta externa chamada `public_html` ou `PiriTur-Site-Hostinger-v9` dentro do ZIP. O empacotador anterior, `scripts/package-piritour-php.ps1`, continua disponível para a entrega isolada da página PirIA.
 
 O novo script inclui todos os arquivos públicos permitidos de `/piria/`, com suas imagens, estilos, scripts e créditos. As duas classes privadas são copiadas uma única vez para `piria/_app/`, junto de um `.htaccess` com `Require all denied`. A raiz usa os mesmos gateways existentes em `/piria/api/`, mantendo o cache e o controle local de solicitações compartilhados. Nenhum Node.js, Composer, banco ou chave de IA precisa ser instalado na Hostinger.
 
@@ -48,7 +48,7 @@ Todos os arquivos são conferidos por tamanho e SHA-256. O modo `-Check` valida 
 O script nunca substitui nem apaga uma entrega existente. Para uma nova versão:
 
 ```powershell
-./scripts/package-piritur-site.ps1 -OutDirectory output/PiriTur-Site-Hostinger-v9
+./scripts/package-piritur-site.ps1 -OutDirectory output/PiriTur-Site-Hostinger-v10
 ```
 
 ## Prévia local
@@ -67,7 +67,7 @@ O PHP embutido não aplica regras `.htaccess`; a proteção HTTP dos arquivos pr
 
 1. Abra o gerenciador de arquivos do domínio `piritur.com.br` e confirme a pasta pública configurada, geralmente `public_html`.
 2. Faça uma cópia dos arquivos atuais da raiz e de `/piria/`, inclusive `.htaccess` e `.user.ini`, antes da substituição. Se o domínio tiver regras próprias, revise a combinação das configurações antes de aplicar a nova raiz.
-3. Envie `PiriTur-Site-Hostinger-v8.zip` e extraia **seu conteúdo diretamente dentro de `public_html`**. O pacote já contém `piria/`; não extraia dentro dessa pasta nem crie um nível adicional.
+3. Envie `PiriTur-Site-Hostinger-v9.zip` e extraia **seu conteúdo diretamente dentro de `public_html`**. O pacote já contém `piria/`; não extraia dentro dessa pasta nem crie um nível adicional.
 4. Ative a exibição de arquivos ocultos para conferir as duas configurações da raiz, as configurações de `/piria/` e a proteção de `piria/_app/`.
 5. Confirme que `index.php` é o documento inicial, conforme `DirectoryIndex index.php` da configuração entregue, e que não há outra página inicial recebendo precedência na configuração do domínio.
 
