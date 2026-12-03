@@ -44,8 +44,9 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=1">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/companion.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
-  <script defer src="/assets/piritur/site.js?v=1"></script>
+  <script defer src="/assets/piritur/site.js?v=2"></script>
   <script defer src="/assets/piritur/explore.js?v=2"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>
 </head>
@@ -106,14 +107,24 @@ $gallery = [
 
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title">
       <div class="companion-portrait companion-chat-visual"><button class="companion-phone-open" type="button" data-open-piria aria-label="Abrir a conversa com a PirIA"><img src="/assets/piritur/photos/piria-chat-3d.webp" alt="Ilustração de um celular 3D em Pirenópolis mostrando a interface da conversa com a PirIA, com o mesmo avatar, saudação e sugestões do chat do site." width="960" height="960" loading="lazy" decoding="async"><span class="companion-phone-cta" aria-hidden="true">Falar com a PirIA <span>↗</span></span></button></div>
-      <div class="companion-copy">
+      <div class="companion-copy piria-invitation">
         <img class="companion-piria-logo" src="/piria/assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async">
-        <p class="eyebrow">SUA ASSISTENTE EM PIRENÓPOLIS</p>
-        <h2 id="companion-title">Piri combina<br><em>com você.</em></h2>
-        <p>Conte o que você quer viver. A PirIA ajuda a encontrar cachoeiras, sabores e lugares com a sua cara.</p>
-        <ul class="companion-topics" aria-label="Assuntos para descobrir com a PirIA"><li>Natureza</li><li>Sabores</li><li>Cultura</li></ul>
-        <button class="button button-forest" type="button" data-open-piria>Conversar com a PirIA</button>
-        <small>Confira horários, valores e reservas nos canais dos lugares.</small>
+        <p class="eyebrow">SUA COMPANHIA PARA VIVER PIRI</p>
+        <h2 id="companion-title">Descubra Piri.<br><em>Do seu jeito.</em></h2>
+        <p>Conte seus planos. A PirIA ajuda a encontrar lugares, sabores e experiências que combinam com a sua viagem.</p>
+        <div class="companion-start">
+          <p class="companion-start-label">Uma ideia para começar</p>
+          <button class="companion-prompt" type="button" data-open-piria data-piria-prompt="Quero conhecer uma cachoeira e um lugar para almoçar." aria-label="Abrir o chat com a sugestão: Quero conhecer uma cachoeira e um lugar para almoçar.">
+            <img src="/piria/assets/brand/chat/visitor.webp" alt="" width="80" height="80" loading="lazy" decoding="async">
+            <span><small>Você</small><strong>Quero uma cachoeira e um bom almoço.</strong></span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg>
+          </button>
+          <div class="companion-quick-prompts" role="group" aria-label="Outras ideias para conversar com a PirIA">
+            <button type="button" data-open-piria data-piria-prompt="O que fazer em Pirenópolis com a família?">Um passeio em família <span aria-hidden="true">↗</span></button>
+            <button type="button" data-open-piria data-piria-prompt="Quero conhecer a história e a cultura de Pirenópolis.">História e cultura <span aria-hidden="true">↗</span></button>
+          </div>
+        </div>
+        <button class="button companion-chat-button" type="button" data-open-piria>Abrir conversa com a PirIA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
       </div>
     </section>
 

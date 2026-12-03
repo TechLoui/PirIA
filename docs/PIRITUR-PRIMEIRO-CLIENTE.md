@@ -38,10 +38,10 @@ O limite inicial é de 20 tentativas de resposta por cliente/dia e existe um tet
 
 ## Subir o pacote da Hostinger
 
-Pacote desta entrega: `output/PiriTur-Site-Hostinger-v16.zip`.
+Pacote desta entrega: `output/PiriTur-Site-Hostinger-v17.zip`.
 
 1. Confirme no gerenciador de arquivos que está na raiz pública do domínio **piritur.com.br**. Faça um backup da versão existente antes da substituição.
-2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `assets`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v16` envolvendo tudo.
+2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `assets`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v17` envolvendo tudo.
 3. Use PHP 8.2 ou superior, com cURL e saída HTTPS habilitados. O ZIP leva os arquivos PHP de apoio protegidos por `.htaccess`; não adicione credenciais Firebase ou chaves de API na hospedagem.
 4. Abra `https://piritur.com.br/`, `/piria/`, o formulário com um convite válido e **Acesso das empresas** no rodapé. Esse último direciona para o painel no Railway.
 5. Confirme as imagens, a busca, o carrossel de seis fotos e a ampliação das imagens. O site PHP usa o backend já publicado no Railway.
@@ -57,4 +57,4 @@ O upload do ZIP publica o site e o formulário. O painel administrativo e o back
 
 ## Verificação desta versão
 
-Foram aprovados 396 testes Node do conjunto PiriTur/PirIA/Nagabot e das interfaces PHP, além de 28 grupos de teste dos gateways PHP e da verificação do conteúdo do ZIP. Os ícones 3D e as fotos têm arquivos locais; os créditos das fotos e as licenças das fontes estão incluídos no site. A revisão visual pelo navegador foi interrompida pelo usuário; não foi declarada como concluída.
+O conjunto do backend PiriTur/PirIA/Nagabot passou em 372 testes; as interfaces PHP passaram em 26 testes, incluindo o preenchimento das sugestões sem envio automático. Os gateways PHP passaram em 28 grupos de teste e o conteúdo do ZIP foi verificado. Os ícones 3D e as fotos têm arquivos locais; os créditos das fotos e as licenças das fontes estão incluídos no site. O novo convite da PirIA e o preenchimento da sugestão foram conferidos no navegador em desktop. A revisão completa das demais telas e tamanhos não faz parte desta verificação pontual.

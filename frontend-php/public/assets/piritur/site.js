@@ -27,6 +27,13 @@
   document.querySelectorAll('[data-open-piria]').forEach(button => button.addEventListener('click', () => {
     closeMenu();
     document.getElementById('assistant-launcher')?.click();
+    const prompt = button.dataset.piriaPrompt;
+    const composer = document.getElementById('assistant-input');
+    if (prompt && composer) {
+      composer.value = prompt;
+      composer.dispatchEvent(new Event('input', { bubbles: true }));
+      if (!composer.disabled) composer.focus({ preventScroll: true });
+    }
   }));
   document.getElementById('discover-form')?.addEventListener('submit', () => {
     const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
