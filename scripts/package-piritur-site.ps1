@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v21',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v22',
     [string]$PrivateConfig = '',
     [switch]$Check
 )
@@ -136,7 +136,7 @@ function Get-PiriTurInputs {
         'assets/piritur/photos/casario.webp', 'assets/piritur/photos/cidade.webp',
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php',
-        'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
+        'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/circuits.css', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
         'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css', 'piria/assets/discovery.css', 'piria/assets/conversation-motion.css', 'piria/assets/conversation-motion.js', 'piria/assets/participation.css',
         'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
         'piria/assets/header-shape.svg', 'piria/assets/header-shape-mobile.svg',
