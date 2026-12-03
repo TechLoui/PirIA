@@ -44,7 +44,7 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=1">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/companion.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=2"></script>
   <script defer src="/assets/piritur/explore.js?v=2"></script>
@@ -57,7 +57,7 @@ $gallery = [
       <a class="brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a>
       <button class="menu-toggle" id="travel-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="travel-nav" aria-expanded="false"><span></span><span></span></button>
       <nav class="travel-nav" id="travel-nav" aria-label="Navegação principal">
-        <a href="#explorar">Explorar Piri</a><a href="#inspiracao">Inspire-se</a><a href="#sua-companhia">Conheça a PirIA</a><a class="nav-business" href="/piria/">Seu negócio aqui</a>
+        <a href="#explorar">Explorar Piri</a><a href="#inspiracao">Inspire-se</a><a href="/piria/">Conheça a PirIA</a><a class="nav-business" href="/piria/">Seu negócio aqui</a>
       </nav>
     </div>
   </header>
@@ -125,6 +125,7 @@ $gallery = [
           </div>
         </div>
         <button class="button companion-chat-button" type="button" data-open-piria>Abrir conversa com a PirIA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+        <a class="companion-page-link" href="/piria/">Conheça a PirIA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </div>
     </section>
 
