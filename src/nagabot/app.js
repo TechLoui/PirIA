@@ -21,22 +21,25 @@ import { createTenantAccessService } from './tenant-access.js';
 import { createTenantMediaService } from './tenant-media.js';
 import { createTenantWorkspaceService } from './tenant-workspace.js';
 import { createTenantPublicationService } from './tenant-publication.js';
+import { createHostingerBridge } from './hostinger-bridge.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'blob:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
+  app.use(bridge.middleware);
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
-  const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://nagabot-production.up.railway.app' });
+  const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, whatsapp: tenantWhatsApp });
-  const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://nagabot-production.up.railway.app' });
+  const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const crm = createTenantCrmService({ repository, vault });
   const crmProspects = createCrmProspectsService({ repository });
   const boletoReconciliation = createPlatformBoletoReconciliationService({ repository, adapter: boletoAdapter, signatureKey: callbackSignatureKey });
@@ -211,8 +214,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     })();
     return healthCheck;
   };
-  app.get('/api/health', run(async (_req, res) => {
+  app.get('/api/health', run(async (req, res) => {
     const health = await checkHealth();
+    if (bridge.required && !req.piriturBridgeVerified) return res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok });
     res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'PirIA', stage: 'city_catalogue', demo: auth.demo,
       storage: repository.provider, namespace: 'nagabot/main', checkedAt: new Date(health.checkedAt).toISOString(),
       ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { catalogue: true, whatsapp: whatsapp?.status?.().configured === true, checkout: false, pms: false } });

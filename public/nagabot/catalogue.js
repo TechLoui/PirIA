@@ -42,7 +42,7 @@
     return el('section', { class: 'city-gallery-section' }, el('h3', {}, 'Imagens da empresa'), el('div', { class: 'city-gallery' }, photos.map(photo => el('figure', {}, photo.provider === 'google_places' || googleMedia(photo.url) ? el('div', { class: 'city-image-wrap city-google-placeholder' }, 'Referência do Google Maps') : photoImage(photo), el('figcaption', {}, admin ? badge(approvedPhoto(photo) ? 'Revisada' : 'A revisar', approvedPhoto(photo) ? 'green' : 'amber') : null, photo.caption ? el('p', {}, photo.caption) : null, photo.attribution ? el('small', {}, photo.attribution) : null, admin ? link('Ver fonte', photo.sourceUrl, 'text-button') : null)))));
   }
   async function request(path, options = {}) {
-    const response = await fetch(path, { credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}) }, signal: AbortSignal.timeout(25000), ...options });
+    const response = await fetch(window.PiriturPanelPaths?.api(path) || path, { credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(options.body ? { 'Content-Type': 'application/json' } : {}) }, signal: AbortSignal.timeout(25000), ...options });
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || 'Não foi possível consultar o catálogo.');
     return data;
@@ -92,7 +92,7 @@
       const status = el('select', { 'aria-label': 'Filtrar publicação' }, [['', 'Todos os cadastros'], ['published', 'Publicados'], ['draft', 'Rascunhos'], ['archived', 'Arquivados']].map(([value, text]) => el('option', { value }, text)));
       status.value = state.publication; publicationSelect = status;
       status.addEventListener('change', () => selectPublication(status.value));
-      root.append(el('div', { class: 'city-admin-tools' }, status, link('Abrir guia público', location.origin + '/explorar')));
+      root.append(el('div', { class: 'city-admin-tools' }, status, link('Abrir guia público', location.origin + (window.PiriturPanelPaths?.base && window.PiriturPanelPaths.base !== '/' ? '/#explorar' : '/explorar'))));
     }
     root.append(count, content, pager); drawFilters();
     if (admin && window.PiriaMapsProvider?.create) root.append(window.PiriaMapsProvider.create());

@@ -4,7 +4,7 @@ Atualizado em 03/12/2026. O painel usa o Firebase Naga Sistemas, `fut-ia-97aeb`,
 
 ## Acesso do administrador
 
-- Painel: https://nagabot-production.up.railway.app/
+- Painel: https://piritur.com.br/painel/
 - Usuário: `naga@nagasistemas.com`.
 - Use a senha já definida para essa conta. A senha não é armazenada neste guia, no pacote ou no repositório. O acesso foi confirmado por leitura do Firebase: conta habilitada, perfil ativo e superadmin autorizado. Nenhuma senha ou chave foi alterada.
 
@@ -38,15 +38,17 @@ O limite inicial é de 20 tentativas de resposta por cliente/dia e existe um tet
 
 ## Subir o pacote da Hostinger
 
-Pacote desta entrega: `output/PiriTur-Site-Hostinger-v18.zip`.
+Pacote desta entrega: `output/PiriTur-Site-Hostinger-v19.zip`.
 
 1. Confirme no gerenciador de arquivos que está na raiz pública do domínio **piritur.com.br**. Faça um backup da versão existente antes da substituição.
-2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `assets`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v18` envolvendo tudo.
+2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `.piritur`, `assets`, `painel`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v19` envolvendo tudo. Preserve os arquivos e as pastas que começam com ponto. Remova o ZIP da hospedagem depois da extração.
 3. Use PHP 8.2 ou superior, com cURL e saída HTTPS habilitados. O ZIP leva os arquivos PHP de apoio protegidos por `.htaccess`; não adicione credenciais Firebase ou chaves de API na hospedagem.
-4. Abra `https://piritur.com.br/`, `/piria/`, o formulário com um convite válido e **Acesso das empresas** no rodapé. Esse último direciona para o painel no Railway.
+4. Abra `https://piritur.com.br/`, `/piria/`, o formulário com um convite válido e **Acesso das empresas** no rodapé. Esse último abre `https://piritur.com.br/painel/`. O preview autorizado é `https://mutual-antiquewhite-bat-33.hostingersite.com/painel/`.
 5. Confirme as imagens, a busca, o carrossel de seis fotos e a ampliação das imagens. O site PHP usa o backend já publicado no Railway.
 
-O upload do ZIP publica o site e o formulário. O painel administrativo e o backend continuam no Railway; a conta de serviço e a chave da IA permanecem somente no servidor.
+O upload publica o site, o formulário e a interface dos painéis na Hostinger. O navegador acessa somente o domínio do PiriTur ou o preview autorizado. A ponte PHP faz as consultas ao backend; a conta de serviço Firebase e a chave da IA permanecem somente no backend. O arquivo `.piritur/backend.php` é uma configuração privada do servidor, protegido por `.htaccess`; ele não deve ser convertido em JavaScript ou publicado como texto.
+
+A implantação ocorre em duas fases: a interface direta do worker redireciona para o domínio assim que a chave da ponte está configurada; as APIs antigas permanecem disponíveis até validar o upload da Hostinger. Após testar login/sessão no domínio, ativar `NAGABOT_HOSTINGER_BRIDGE_REQUIRED=true` para recusar as APIs sem a ponte. Esse bloqueio não deve ser antecipado, pois o pacote antigo da Hostinger ainda não envia o cabeçalho privado.
 
 ## Limites para os primeiros testes
 

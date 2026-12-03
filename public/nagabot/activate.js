@@ -2,6 +2,7 @@
   'use strict';
   const root = document.getElementById('activation-root');
   if (!root) return;
+  const panelPaths = typeof window !== 'undefined' ? window.PiriturPanelPaths : undefined;
   const token = new URLSearchParams(location.hash.slice(1)).get('acesso') || '';
   const endpoint = document.body.dataset.activationApi || '/api/piria/access-activation';
   const node = (tag, attributes = {}, ...children) => {
@@ -16,10 +17,10 @@
     return element;
   };
   let busy = false;
-  const loginHref = value => { try { const url = new URL(value, location.href); if (url.origin === location.origin && url.pathname === '/' && !url.search && !url.hash) return url.href; } catch {} return '/'; };
+  const loginHref = value => { const home = panelPaths?.page('/') || '/'; try { const url = new URL(value, location.href); if (url.origin === location.origin && url.pathname === home && !url.search && !url.hash) return url.href; } catch {} return home; };
   async function request(data) {
     let response;
-    try { response = await fetch(endpoint, { method: data ? 'POST' : 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json', 'X-Access-Token': token, ...(data ? { 'Content-Type': 'application/json' } : {}) }, ...(data ? { body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(22000) }); }
+    try { response = await fetch(panelPaths?.api(endpoint) || endpoint, { method: data ? 'POST' : 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error', referrerPolicy: 'no-referrer', headers: { Accept: 'application/json', 'X-Access-Token': token, ...(data ? { 'Content-Type': 'application/json' } : {}) }, ...(data ? { body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(22000) }); }
     catch { throw Object.assign(new Error('A conexão foi interrompida. Verifique a ativação antes de tentar outra senha.'), { code: 'access_activation_requires_review' }); }
     let value;
     try { value = await response.json(); } catch { throw Object.assign(new Error('Não recebemos uma confirmação. Verifique o estado da ativação.'), { code: 'access_activation_requires_review' }); }
@@ -73,7 +74,7 @@
         else { error.textContent = issue.message; error.hidden = false; }
       } finally { busy = false; button.disabled = false; button.textContent = 'Criar meu acesso'; }
     });
-    root.replaceChildren(node('section', { class: 'activation-card' }, node('div', { class: 'activation-symbol', 'aria-hidden': 'true' }, node('img', { src: '/assets/icons/users.webp', alt: '' })), node('p', { class: 'activation-kicker' }, 'SEU ESPAÇO NO PIRITUR'), node('h1', {}, 'Seu negócio. Seu painel.'), node('div', { class: 'activation-business' }, node('strong', {}, value.invitation.businessName), node('span', {}, value.emailMasked)), element));
+    root.replaceChildren(node('section', { class: 'activation-card' }, node('div', { class: 'activation-symbol', 'aria-hidden': 'true' }, node('img', { src: panelPaths?.asset('/assets/icons/users.webp') || '/assets/icons/users.webp', alt: '' })), node('p', { class: 'activation-kicker' }, 'SEU ESPAÇO NO PIRITUR'), node('h1', {}, 'Seu negócio. Seu painel.'), node('div', { class: 'activation-business' }, node('strong', {}, value.invitation.businessName), node('span', {}, value.emailMasked)), element));
   }
   async function load() {
     if (busy) return;

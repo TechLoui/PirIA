@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v18',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v19',
+    [string]$PrivateConfig = '',
     [switch]$Check
 )
 
@@ -46,6 +47,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
     if ($Entry.Contains('..') -or $Entry.Contains('\') -or $Entry.StartsWith('/')) { return $false }
     $piriturFixed = @(
         'index.php', '.htaccess', '.user.ini',
+        'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
         'cadastro/index.php', 'cadastro/api.php',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
@@ -54,13 +56,48 @@ function Test-PiriTurPublicEntry([string]$Entry) {
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
     return $Entry -cmatch '^(?:assets/piritur|piria/assets|cadastro/assets)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:css|js|webp|png|jpe?g|svg|woff2?|ico)$' `
-        -or $Entry -cmatch '^assets/piritur/fonts/[A-Za-z0-9_-]+-OFL\.txt$'
+        -or $Entry -cmatch '^assets/piritur/fonts/[A-Za-z0-9_-]+-OFL\.txt$' `
+        -or $Entry -cmatch '^painel/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:css|js|html|webp|png|jpe?g|svg|woff2?|ico)$' `
+        -or $Entry -ceq 'painel/assets/manrope-OFL.txt'
 }
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/ChatGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/.htaccess'
+        'piria/_app/CatalogueGateway.php', 'piria/_app/ChatGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
     )
+}
+
+function Get-PiriTurTextInput([string]$Text, [string]$Entry) {
+    $piriturData = $piriturUtf8.GetBytes($Text)
+    return [pscustomobject]@{ Entry = $Entry; Bytes = $piriturData; Length = $piriturData.Length; SHA256 = Get-PiriTurDigest $piriturData }
+}
+
+function Get-PiriTurPanelInputs {
+    $piriturPanelSource = Join-Path $piriturRoot 'public/nagabot'
+    $piriturFiles = New-Object 'System.Collections.Generic.HashSet[string]'
+    foreach ($piriturTemplate in @(@('index.html', 'painel/shell.html'), @('activate.html', 'painel/ativar/shell.html'))) {
+        $piriturUi = [IO.File]::ReadAllText((Join-Path $piriturPanelSource $piriturTemplate[0]))
+        foreach ($piriturMatch in [regex]::Matches($piriturUi, '(?:href|src)="/([a-z0-9-]+\.(?:css|js))(?:\?[^" ]*)?"')) { [void]$piriturFiles.Add($piriturMatch.Groups[1].Value) }
+        $piriturUi = $piriturUi.Replace('name="piritur-panel-base" content="/"', 'name="piritur-panel-base" content="/painel/"')
+        $piriturUi = [regex]::Replace($piriturUi, '(href|src)="/(assets/[^" ]+|[a-z0-9-]+\.(?:css|js)(?:\?[^" ]*)?)"', '$1="/painel/$2"')
+        if ($piriturUi -match '\.railway\.app') { throw 'O HTML do painel ainda contem um endereco de infraestrutura.' }
+        Get-PiriTurTextInput $piriturUi $piriturTemplate[1]
+    }
+    foreach ($piriturFile in $piriturFiles) {
+        $piriturInput = Get-PiriTurInput (Join-Path $piriturPanelSource $piriturFile) ('painel/' + $piriturFile)
+        if ($piriturFile.EndsWith('.css')) {
+            $piriturStyle = [Text.Encoding]::UTF8.GetString($piriturInput.Bytes).Replace('/assets/', '/painel/assets/')
+            Get-PiriTurTextInput $piriturStyle ('painel/' + $piriturFile)
+        } else { $piriturInput }
+    }
+    foreach ($piriturAsset in Get-ChildItem -LiteralPath (Join-Path $piriturPanelSource 'assets/icons') -File) {
+        Get-PiriTurInput $piriturAsset.FullName ('painel/assets/icons/' + $piriturAsset.Name)
+    }
+    foreach ($piriturBrand in @('favicon.png', 'apple-touch-icon.png', 'piritur-matriz-assinatura-v10.webp', 'piria-avatar.webp')) {
+        Get-PiriTurInput (Join-Path $piriturPanelSource ('assets/brand/' + $piriturBrand)) ('painel/assets/brand/' + $piriturBrand)
+    }
+    Get-PiriTurInput (Join-Path $piriturRoot 'public/reservapiri/manrope-latin.woff2') 'painel/assets/manrope-latin.woff2'
+    Get-PiriTurInput (Join-Path $piriturPublic 'piria/assets/fonts/manrope-OFL.txt') 'painel/assets/manrope-OFL.txt'
 }
 
 function Get-PiriTurInput([string]$Source, [string]$Entry) {
@@ -89,6 +126,7 @@ function Get-PiriTurInput([string]$Source, [string]$Entry) {
 function Get-PiriTurInputs {
     $piriturRequired = @(
         'index.php', '.htaccess', '.user.ini',
+        'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
         'cadastro/index.php', 'cadastro/api.php', 'cadastro/assets/client-registration.js', 'cadastro/assets/client-registration.css',
         'assets/piritur/site.css', 'assets/piritur/site.js', 'assets/piritur/explore.js',
         'assets/piritur/design.css', 'assets/piritur/carousel.css', 'assets/piritur/carousel.js', 'assets/piritur/companion.css',
@@ -136,7 +174,7 @@ function Get-PiriTurInputs {
             }
             $piriturRelative = $piriturItem.FullName.Substring($piriturPublic.Length + 1).Replace([char]92, [char]47)
             if ($piriturItem.PSIsContainer) {
-                if ($piriturRelative -cnotmatch '^(?:assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets)$') {
+                if ($piriturRelative -cnotmatch '^(?:assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
                     throw ('Pasta fora do escopo publico: ' + $piriturRelative)
                 }
                 $piriturDirectories.Push($piriturItem.FullName)
@@ -148,7 +186,8 @@ function Get-PiriTurInputs {
             $piriturInputs.Add((Get-PiriTurInput $piriturItem.FullName $piriturRelative))
         }
     }
-    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'RegistrationGateway.php')) {
+    foreach ($piriturPanelInput in Get-PiriTurPanelInputs) { $piriturInputs.Add($piriturPanelInput) }
+    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php')) {
         $piriturSource = Join-Path $piriturRoot ('frontend-php/src/' + $piriturGateway)
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))
@@ -160,6 +199,16 @@ function Get-PiriTurInputs {
         Length = $piriturPolicyBytes.Length
         SHA256 = Get-PiriTurDigest $piriturPolicyBytes
     })
+    if ($PrivateConfig) {
+        $piriturPrivatePath = [IO.Path]::GetFullPath($PrivateConfig)
+        Assert-PiriTurNoReparsePoint $piriturPrivatePath
+        if (!$piriturPrivatePath.StartsWith($piriturOutputRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'A configuracao privada deve ser um arquivo de entrega dentro de output/.' }
+        $piriturPrivateText = [IO.File]::ReadAllText($piriturPrivatePath)
+        if ($piriturPrivateText.Length -gt 4096 -or $piriturPrivateText -notmatch '(?s)\A<\?php\s+declare\(strict_types=1\);\s+return\s*\[\s*(?:''(?:backend_url|bridge_key|public_origin|preview_origin)''\s*=>\s*''[A-Za-z0-9:/._-]+''\s*,\s*){4}\];\s*\z') { throw 'Formato inesperado da configuracao privada.' }
+        if ($piriturPrivateText -notmatch "'bridge_key'\s*=>\s*'[A-Za-z0-9_-]{32,256}'") { throw 'A ponte privada exige uma chave valida.' }
+        $piriturInputs.Add((Get-PiriTurTextInput $piriturPrivateText '.piritur/backend.php'))
+        $piriturInputs.Add((Get-PiriTurTextInput $piriturPrivatePolicy '.piritur/.htaccess'))
+    }
     if (($piriturInputs | Measure-Object -Property Length -Sum).Sum -gt $piriturMaxBytes) { throw 'A entrega excede 50 MiB.' }
     return $piriturInputs | Sort-Object Entry
 }

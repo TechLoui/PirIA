@@ -13,7 +13,7 @@
     for (const child of children.flat(Infinity)) if (child !== undefined && child !== null && child !== false) element.append(child instanceof Node ? child : document.createTextNode(String(child)));
     return element;
   };
-  const art = name => window.PiriturIcons?.has(name) ? window.PiriturIcons.create(name,'tw-art') : el('img',{class:'tw-art',src:'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
+  const art = name => window.PiriturIcons?.has(name) ? window.PiriturIcons.create(name,'tw-art') : el('img',{class:'tw-art',src:window.PiriturPanelPaths?.asset('/assets/icons/'+name+'.webp')||'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
   const button = (label, action, primary = false, attrs = {}) => el('button',{type:'button',class:'button '+(primary?'primary':'secondary'),onClick:action,...attrs},label);
   const field = (label,control,note) => el('label',{class:'tw-field'},label,control,note ? el('small',{},note) : null);
   const input = (attrs={}) => el('input',{maxLength:160,...attrs});
@@ -98,7 +98,7 @@
       activityChart(value.series),el('div',{class:'tw-section-heading tw-spaced'},el('div',{},el('h2',{},'Como está sua operação'),el('p',{},'Conexões e formas de atendimento disponíveis para o negócio.'))),readinessCards(value.readiness),el('p',{class:'tw-footnote'},'Os números representam os registros da plataforma. Solicitação não comprova reserva ou pagamento.'));
     }
     function reportView(value){
-      const metrics=value.metrics||{},series=Array.isArray(value.series)?value.series:[],totalRequests=metrics.requests??series.reduce((sum,row)=>sum+count(row.requests),0),totalAI=metrics.aiRequests??series.reduce((sum,row)=>sum+count(row.aiRequests),0),exportLink=el('a',{class:'button primary',href:'/api/nagabot'+reportPath(),target:'_blank',rel:'noopener noreferrer'},'Baixar relatório PDF');
+      const metrics=value.metrics||{},series=Array.isArray(value.series)?value.series:[],totalRequests=metrics.requests??series.reduce((sum,row)=>sum+count(row.requests),0),totalAI=metrics.aiRequests??series.reduce((sum,row)=>sum+count(row.aiRequests),0),reportUrl='/api/nagabot'+reportPath(),exportLink=el('a',{class:'button primary',href:window.PiriturPanelPaths?.api(reportUrl)||reportUrl,target:'_blank',rel:'noopener noreferrer'},'Baixar relatório PDF');
       return el('div',{},
         rangeFilter(()=>load()),
         el('div',{class:'tw-metrics'},metricsCard('Contatos',count(metrics.leads),'Cadastrados no período','contacts'),metricsCard('Conversas',count(metrics.conversations),'Atendimentos registrados','chat'),metricsCard('Solicitações',count(totalRequests),'Pedidos registrados','calendar'),metricsCard('Testes da assistente',count(totalAI),'Prévia da IA do estabelecimento','brain')),

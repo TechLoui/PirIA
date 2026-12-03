@@ -53,9 +53,10 @@
       toolbar.replaceChildren(el('span', { class: 'tm-count' }, String(model.photoCount || 0).padStart(2, '0'), el('small', {}, ' / 12 fotos no perfil')),
         el('div', { class: 'tm-tabs', 'aria-label': 'Fotos da galeria' }, button('No perfil', () => { showRemoved = false; render(); }), removed.length ? button('Removidas · ' + removed.length, () => { showRemoved = true; render(); }) : null));
       grid.replaceChildren(...visible.map(photo => {
-        const image = el('img', { src: photo.previewUrl, alt: photo.caption || 'Foto do estabelecimento', loading: 'lazy', decoding: 'async' });
+        const previewUrl = window.PiriturPanelPaths?.resource(photo.previewUrl) || photo.previewUrl;
+        const image = el('img', { src: previewUrl, alt: photo.caption || 'Foto do estabelecimento', loading: 'lazy', decoding: 'async' });
         const card = el('article', { class: 'tm-photo' }, el('div', { class: 'tm-photo-image' }, image, el('span', { class: 'tm-photo-label' }, photo.manual ? 'Link externo' : photo.attached ? 'No perfil' : 'Removida')),
-          el('div', { class: 'tm-photo-copy' }, el('h3', {}, photo.caption || 'Foto do estabelecimento'), el('p', {}, photo.attribution || ''), el('div', { class: 'tm-photo-actions' }, button('Ampliar', () => dialog(photo.caption || 'Foto do estabelecimento', el('img', { class: 'tm-lightbox', src: photo.previewUrl, alt: photo.caption || 'Foto do estabelecimento' }))), canEdit ? button(photo.attached ? 'Remover' : 'Restaurar', () => confirmChange(photo)) : null)));
+          el('div', { class: 'tm-photo-copy' }, el('h3', {}, photo.caption || 'Foto do estabelecimento'), el('p', {}, photo.attribution || ''), el('div', { class: 'tm-photo-actions' }, button('Ampliar', () => dialog(photo.caption || 'Foto do estabelecimento', el('img', { class: 'tm-lightbox', src: previewUrl, alt: photo.caption || 'Foto do estabelecimento' }))), canEdit ? button(photo.attached ? 'Remover' : 'Restaurar', () => confirmChange(photo)) : null)));
         return card;
       }));
       if (!visible.length) grid.append(el('div', { class: 'tm-empty' }, el('strong', {}, showRemoved ? 'Nenhuma foto removida.' : 'O próximo olhar começa aqui.'), el('p', {}, showRemoved ? 'As fotos que você retirar do perfil ficam disponíveis para restaurar.' : 'Adicione imagens da fachada, dos ambientes e dos detalhes do seu espaço.'), canEdit && !showRemoved && model.storage?.configured === true ? button('Escolher uma foto', uploadDialog, true) : null));

@@ -1,6 +1,7 @@
 import { normalizeBusiness, publicBusiness } from './catalogue.js';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 import { validateTenantMediaPhotos } from './tenant-media.js';
+import { DEFAULT_PANEL_PUBLIC_URL, panelPublicBase } from './panel-address.js';
 
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'invalid_profile_publication');
@@ -10,9 +11,9 @@ const canonicalId = tenantId => assertId(`tenant-${assertId(tenantId, 'Cliente')
 const timestampIsValid = value => typeof value === 'string' && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
 
 /** Publication is a reviewed snapshot: saving a later draft leaves it untouched. */
-export function createTenantPublicationService({ repository, publicUrl = 'https://nagabot-production.up.railway.app', now = Date.now } = {}) {
+export function createTenantPublicationService({ repository, publicUrl = DEFAULT_PANEL_PUBLIC_URL, now = Date.now } = {}) {
   let origin;
-  try { const parsed = new URL(publicUrl); if (parsed.protocol !== 'https:' || parsed.username || parsed.password) throw Error(); origin = parsed.origin; }
+  try { const parsed = panelPublicBase(publicUrl); if (parsed.protocol !== 'https:') throw Error(); origin = parsed.origin; }
   catch { throw Error('Configure a origem HTTPS pública das fotos.'); }
 
   const access = async (actor, tenantId) => {
@@ -35,7 +36,7 @@ export function createTenantPublicationService({ repository, publicUrl = 'https:
     if (!sources.length) throw failure('Informe o site, Instagram ou link do Google Maps do estabelecimento antes de publicar.', 'profile_publication_source_required', 422);
     validateTenantMediaPhotos(tenant.id, profile.photos || [], tenant.mediaFiles || []);
     const photos = (profile.photos || []).map(photo => {
-      const managed = new URL(photo.url).pathname.startsWith('/api/piria/media/');
+      const managed = /\/api\/piria\/media\//.test(new URL(photo.url).pathname);
       let sourceUrl = photo.sourceUrl;
       if (managed) {
         const row = (tenant.mediaFiles || []).find(item => item.status === 'ready' && item.url === photo.url);

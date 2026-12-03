@@ -1,4 +1,5 @@
 import { createHash, randomBytes } from 'node:crypto';
+import { panelPublicBase } from './panel-address.js';
 
 const invalid = () => Object.assign(new Error('E-mail ou senha incorretos, ou acesso não liberado.'), { status: 401, code: 'AUTH_INVALID' });
 const unavailable = () => Object.assign(new Error('Não foi possível verificar o acesso. Tente novamente.'), { status: 503, code: 'AUTH_UNAVAILABLE' });
@@ -57,7 +58,7 @@ export function createTenantAccessIdentityAdapter({ firebaseAuth, demo = false, 
 }
 
 export function createNagabotAuth({ repository, firebaseAuth, env = {}, publicUrl, demo = false, fetchImpl = fetch, now = Date.now }) {
-  const url = new URL(publicUrl), secure = url.protocol === 'https:', ttlMs = 8 * 60 * 60 * 1000;
+  const url = panelPublicBase(publicUrl), secure = url.protocol === 'https:', ttlMs = 8 * 60 * 60 * 1000;
   if (demo && (env.NODE_ENV === 'production' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) throw new Error('Demonstração permitida apenas localmente.');
   if (!demo && (!firebaseAuth || !env.NAGABOT_FIREBASE_WEB_API_KEY || !env.NAGABOT_FIREBASE_PROJECT_ID)) throw new Error('Configure Firebase Auth próprio para habilitar usuários reais.');
   if (env.NODE_ENV === 'production' && !secure) throw new Error('Produção exige HTTPS.');

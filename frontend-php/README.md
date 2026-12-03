@@ -90,7 +90,7 @@ A revisão v12 refina **“Seu sistema. Novas conexões.”**: somente o símbol
 
 - PHP **8.2 ou superior**.
 - Extensão **cURL**, recomendada, com certificados de confiança funcionando. Há transporte alternativo com OpenSSL/streams; a verificação TLS permanece ativa em ambos.
-- Saída HTTPS para `https://nagabot-production.up.railway.app`, que fornece apenas o catálogo público.
+- Saída HTTPS para `https://piritur.com.br/painel`, que fornece apenas o catálogo público.
 - Uma pasta temporária gravável fora da pasta pública para o cache. O padrão é uma pasta própria dentro de `sys_get_temp_dir()`.
 - Apache/LiteSpeed com suporte às diretivas `.htaccess` incluídas, como na hospedagem compartilhada Hostinger.
 

@@ -11,7 +11,8 @@
     return n;
   };
   async function request(path, body) {
-    const response = await fetch('/api/nagabot/admin/catalogue/providers/google-places' + path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
+    const endpoint = '/api/nagabot/admin/catalogue/providers/google-places' + path;
+    const response = await fetch(window.PiriturPanelPaths?.api(endpoint) || endpoint, { method: body ? 'POST' : 'GET', credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(body ? { 'Content-Type': 'application/json' } : {}) }, ...(body ? { body: JSON.stringify(body) } : {}) });
     const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Não foi possível consultar o provedor.'); return data;
   }
   function create() {

@@ -35,7 +35,7 @@ function payload(array $changes = []): array {
 $token = rtrim(strtr(base64_encode(str_repeat("\0",32)), '+/', '-_'), '=');
 
 // Neither explicit URLs nor environment values can make this gateway a generic proxy.
-foreach (['https://evil.example/api/piria/registration',RegistrationGateway::ENDPOINT.'?token=secret',RegistrationGateway::ENDPOINT.'/admin','https://user:password@nagabot-production.up.railway.app/api/piria/registration','http://localhost:8093/api/piria/registration',RegistrationGateway::LOCAL_ENDPOINT.'?url=evil'] as $endpoint) reject(static fn()=>new RegistrationGateway($endpoint,static fn()=>throw new RuntimeException('must-not-run')),503);
+foreach (['https://evil.example/api/piria/registration',RegistrationGateway::ENDPOINT.'?token=secret',RegistrationGateway::ENDPOINT.'/admin','https://user:password@api.piritur.com.br/api/piria/registration','http://localhost:8093/api/piria/registration',RegistrationGateway::LOCAL_ENDPOINT.'?url=evil'] as $endpoint) reject(static fn()=>new RegistrationGateway($endpoint,static fn()=>throw new RuntimeException('must-not-run')),503);
 $previous = getenv('PIRITUR_REGISTRATION_BACKEND');
 try { putenv('PIRITUR_REGISTRATION_BACKEND=https://evil.example/'); reject(static fn()=>new RegistrationGateway(transport:static fn()=>throw new RuntimeException('must-not-run')),503); }
 finally { $previous === false ? putenv('PIRITUR_REGISTRATION_BACKEND') : putenv('PIRITUR_REGISTRATION_BACKEND='.$previous); }

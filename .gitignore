@@ -25,3 +25,5 @@ data/pirenopolis/*
 entrega-hostinger/
 entrega-hostinger*.zip
 output/
+frontend-php/private/
+frontend-php/public/.piritur/

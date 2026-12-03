@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="piritur-panel-base" content="/">
   <meta name="theme-color" content="#294333">
   <meta name="description" content="Piritur · gestão da plataforma, dos clientes e da PirIA.">
   <title>Piritur · Central de gestão</title>
@@ -17,17 +18,18 @@
   <link rel="stylesheet" href="/tenant-media.css?v=piritur-client-panels-1">
   <link rel="stylesheet" href="/piritur-panel.css?v=1">
   <link rel="icon" href="/assets/brand/favicon.png" type="image/png">
-  <script defer src="/piritur-icons.js?v=1"></script>
-  <script defer src="/maps-provider.js?v=piria-maps-2"></script>
-  <script defer src="/catalogue.js?v=piria-maps-2"></script>
+  <script defer src="/panel-paths.js?v=1"></script>
+  <script defer src="/piritur-icons.js?v=piritur-domain-1"></script>
+  <script defer src="/maps-provider.js?v=piritur-domain-1"></script>
+  <script defer src="/catalogue.js?v=piritur-domain-1"></script>
   <script defer src="/platform-admin.js?v=piritur-admin-2"></script>
   <script defer src="/crm-prospects.js?v=piritur-prospects-1"></script>
   <script defer src="/crm.js?v=piritur-prospects-1"></script>
   <script defer src="/boletos.js?v=piritur-boletos-2"></script>
-  <script defer src="/communications.js?v=piritur-communications-2"></script>
-  <script defer src="/tenant-workspace.js?v=piritur-client-panels-2"></script>
-  <script defer src="/tenant-media.js?v=piritur-client-panels-1"></script>
-  <script defer src="/app.js?v=piritur-design-2"></script>
+  <script defer src="/communications.js?v=piritur-domain-1"></script>
+  <script defer src="/tenant-workspace.js?v=piritur-domain-1"></script>
+  <script defer src="/tenant-media.js?v=piritur-domain-1"></script>
+  <script defer src="/app.js?v=piritur-domain-1"></script>
 </head>
 <body>
   <div id="initial-loading" class="initial-loading" role="status"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"><p>Preparando sua central…</p></div>
@@ -35,7 +37,7 @@
     <div class="login-atmosphere" aria-hidden="true"><span class="aurora aurora-one"></span><span class="aurora aurora-two"></span><span class="aurora aurora-three"></span><span class="circuit-grid"></span></div>
     <div class="login-floating" aria-hidden="true"><img class="login-art art-chat" src="/assets/icons/chat.webp" alt="" data-decoration><img class="login-art art-brain" src="/assets/icons/brain.webp" alt="" data-decoration><img class="login-art art-phone" src="/assets/icons/phone.webp" alt="" data-decoration></div>
     <section class="login-card" aria-labelledby="login-title">
-      <a class="brand login-brand piritur-brand" href="/" aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
+      <a class="brand login-brand piritur-brand" href="/" data-panel-home aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
       <p class="eyebrow">A PLATAFORMA DE PIRENÓPOLIS</p>
       <h1 id="login-title">Bem-vindo à sua central.</h1>
       <p class="muted">Entre para gerenciar o Piritur e o espaço da sua empresa.</p>
@@ -46,14 +48,14 @@
         <button class="button primary full" type="submit">Entrar na central <span aria-hidden="true">↗</span></button>
       </form>
       <div id="demo-entry" class="demo-entry" hidden><span class="tag">Demonstração local</span><p>Explore a gestão sem conectar WhatsApp, bancos ou dados de clientes reais. As alterações desta demonstração são temporárias.</p><button id="demo-login" class="button secondary full" type="button">Explorar a demonstração</button></div>
-      <a class="button secondary full city-login-explore" href="/explorar">Explorar Pirenópolis ↗</a>
+      <a class="button secondary full city-login-explore" href="/explorar" data-piritur-explore>Explorar Pirenópolis ↗</a>
       <p class="login-footer">PIRITUR · GESTÃO E TURISMO</p>
     </section>
   </main>
   <div id="app-view" class="app-shell" hidden>
     <button id="nav-shade" class="nav-shade" aria-label="Fechar menu" hidden></button>
     <aside id="sidebar" class="sidebar" aria-label="Menu principal">
-      <a class="brand piritur-brand" href="/" aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
+      <a class="brand piritur-brand" href="/" data-panel-home aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
       <div class="sidebar-context"><span class="status-dot"></span><span id="sidebar-context">Gestão da plataforma</span></div>
       <nav id="navigation" class="navigation"></nav>
       <div class="sidebar-bottom"><div class="avatar" id="user-avatar">•</div><div class="user-copy"><strong id="user-label">Equipe Piritur</strong><span id="user-role">Administrador</span></div><button id="logout" class="icon-button" type="button" aria-label="Sair da conta"></button></div>
