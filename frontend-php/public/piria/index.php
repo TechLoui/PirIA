@@ -110,7 +110,7 @@ $questions = [
               <span class="platform-brand-join" aria-hidden="true"></span>
               <a href="#inicio" aria-label="Conheça a PirIA"><img class="platform-piria" src="assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async"></a>
             </div>
-            <p>Os lugares no PiriTur. A conversa com a PirIA.</p>
+            <p>Seu negócio na IA Pirenopolina.</p>
           </div>
         </div>
         <div class="platform-journey" aria-label="Como seu negócio faz parte da descoberta">
