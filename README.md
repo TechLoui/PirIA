@@ -16,7 +16,7 @@ A gestão de clientes agora prepara hospedagem, experiências, gastronomia, com�
 
 ## Estado desta entrega
 
-**Fundação multiusuário publicada, com Firebase e login administrativo verificados. Ainda não é a versão operacional de atendimento e vendas.**
+**Fundação multiusuário, catálogo e gestão de clientes publicados, com Firebase e acesso administrativo. Atendimento por IA/WhatsApp e reservas automáticas ainda dependem de suas integrações.**
 
 - Painel PirIA, login, demonstração local, cadastro/edição/suspensão de clientes e vínculo de usuários.
 - Identidade textual PirIA, componentes em azul e ícones da base Naga Sistemas. Masters e prompts anteriores em `design/`.
@@ -61,7 +61,9 @@ Use **uma réplica** nesta fase. Coordenação de testes/conexões/vendas ainda 
 
 ## Infraestrutura e painel publicados
 
-A versão anterior da fundação está [publicada](https://nagabot-production.up.railway.app/) no [projeto Railway](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1), conectado ao [repositório privado TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main`. A renomeação do GitHub já está aplicada; a entrega do catálogo e do novo painel está na branch `feat/piria-pirenopolis`, validada localmente. A publicação dessa branch não foi realizada nesta entrega. O healthcheck respondeu HTTP 200, com `demo=false`, armazenamento Firestore e namespace `nagabot/main`. Conta de serviço, chave mestra e variáveis privadas permanecem no Railway.
+A PirIA está [publicada](https://nagabot-production.up.railway.app/) no [projeto Railway](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1), conectado ao [repositório privado TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main`. Em 03/12/2026, o PR #1 foi integrado no commit `afda366` e o Railway realizou o deploy automático `95215ffd-3ad7-4f65-b7cb-305d3d8e7692`, concluído em SUCCESS. A publicação inclui catálogo, perfis de clientes por nicho e gestão de mensalidades preparada para iPag. O healthcheck respondeu HTTP 200, com `service=PirIA`, `demo=false`, armazenamento Firestore e namespace `nagabot/main`. Conta de serviço, chave mestra e variáveis privadas permanecem no Railway.
+
+A conferência anônima da versão publicada validou login/assets/guia com HTTP 200, 130 fichas públicas sem campos internos ou imagens pendentes e recusa HTTP 401 para financeiro e perfis privados. As coleções de clientes e assinaturas continuam vazias; os cadastros de QA foram criados somente na demonstração local. A iPag permanece sem configuração e os conectores de reservas sem habilitação comercial, conforme os limites descritos nos guias.
 
 Login, sessão e consultas administrativas retornaram HTTP 200; o cookie usa Secure, HttpOnly e SameSite=Strict. Acesso anônimo foi recusado (401), origem não autorizada foi bloqueada (403), e logout invalidou a sessão para reutilização. Veja [resultados da implantação e limites](docs/IMPLANTACAO.md). Não publique o pacote Hostinger herdado, que pertence ao Agente Zanotto.
 

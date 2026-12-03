@@ -1,4 +1,4 @@
-# Implantação do Nagabot
+# Implantação da PirIA
 
 Infraestrutura, Firebase Authentication e painel administrativo publicados e verificados. O deploy Railway terminou com sucesso; login, sessão, persistência e logout foram validados no endereço público. O Firebase permanece no plano Spark, sem upgrade de faturamento. Bot por cliente, checkout e PMS continuam em adaptação.
 
@@ -6,10 +6,10 @@ Infraestrutura, Firebase Authentication e painel administrativo publicados e ver
 
 | Recurso | Configuração pública | Estado conhecido |
 | --- | --- | --- |
-| Código | [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main` | Repositório privado vinculado ao serviço |
+| Código | [TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main` | Repositório privado vinculado ao serviço |
 | Railway — projeto | [ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1) | Publicado |
 | Railway — ambiente de produção | `3894ff40-d156-465a-98a6-3d7ce0b4ac30` | Ativo, demonstração desativada |
-| Railway — serviço Nagabot | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Deploy `1d887544-3287-4f53-8f9d-b1628a0c9770` em SUCCESS, commit `9a79391` |
+| Railway — serviço PirIA | `bc86275b-dcc8-4d6a-b404-e9c2fb2aa496` | Deploy `95215ffd-3ad7-4f65-b7cb-305d3d8e7692` em SUCCESS, commit `afda366` (03/12/2026) |
 | Endereço ativo | [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app/) | Aplicação e healthcheck verificados, HTTP 200 |
 | Firebase compartilhado da Naga Sistemas | [fut-ia-97aeb](https://console.firebase.google.com/project/fut-ia-97aeb/overview) | Projeto escolhido pelo usuário; sem exigir projeto exclusivo |
 | Firestore do Nagabot | Namespace `nagabot/main` | Persistência administrativa verificada; um usuário e nenhum cliente cadastrado |
@@ -59,3 +59,11 @@ Usar uma réplica do serviço nesta fase, pois filas e coordenação de verifica
 O serviço Railway atende o novo runtime Nagabot e seu painel. O empacotador e gateway Hostinger herdados do Agente Zanotto são referência de migração e não devem ser enviados como publicação deste produto, pois carregam rotas e destinos do projeto original.
 
 O exemplo `.env.nagabot.example` contém somente referências públicas e campos vazios. Segredos reais são mantidos no ambiente privado do Railway; arquivos `.env.nagabot.local` e contas de serviço não devem ser versionados ou incluídos em pacotes públicos.
+
+## Publicação do catálogo e da gestão de clientes — 03/12/2026
+
+Com autorização explícita do responsável, o PR #1 foi integrado à `main` no commit `afda366978b48fe632ca0b19dd520246ea7ebfcb`. O Railway já acompanhava essa branch e disparou o deploy automaticamente, sem recriar serviço, alterar credenciais ou mudar de projeto. O deploy `95215ffd-3ad7-4f65-b7cb-305d3d8e7692` terminou em SUCCESS.
+
+A versão pública exibe PirIA e inclui catálogo, perfis por nicho e mensalidades preparadas para iPag. Foram conferidos por HTTP: página de login, JavaScript, CSS e `/explorar` (200), healthcheck com `demo=false`/Firestore/namespace correto (200), catálogo com 130 fichas em duas páginas sem campos privados ou fotos pendentes, e financeiro/perfil privados sem sessão (401). A sessão anônima informa `authenticated=false` e `demo=false`.
+
+A consulta administrativa somente leitura ao Firestore confirmou **zero clientes e zero assinaturas**, sem gravações na validação. Os dados fictícios dos testes permanecem apenas na demonstração local. O código desta publicação passou em 488 testes e QA desktop/mobile antes da integração. O cadastro dos primeiros clientes poderá começar no painel; a configuração e homologação da iPag e dos motores continua separada da publicação do código.
