@@ -23,9 +23,9 @@ Não há reservas, disponibilidade ou preços ao vivo, cadastro financeiro de re
 
 ## Pacote final
 
-`output/PiriTur-Site-Hostinger-v2.zip`: 62 entradas, 4.921.555 bytes. SHA-256: `a669a7513c37f58e58d80f7bb66e4ee966bd1a3383d4abc66343a569278984a8`. Conteúdo da raiz pública mais a pasta piria, com gateways compartilhados somente em piria/_app. Conferido por lista, tamanho e hashes, sem credenciais. Inclui a nova copy da seção PirIA; o pacote v1 foi preservado. O pacote deve ser extraído diretamente em public_html.
+`output/PiriTur-Site-Hostinger-v3.zip`: 62 entradas, 4.922.116 bytes. SHA-256: `1a5bf76a47962d4091cb9a9c67b6163558b79e3c9f63fc77ffdbaed58bdf7780`. Conteúdo da raiz pública mais a pasta piria, com gateways compartilhados somente em piria/_app. Conferido por lista, tamanho e hashes, sem credenciais. Inclui a nova copy da seção PirIA, retirada do selo de localização da capa e entrada refinada do chat; os pacotes anteriores foram preservados. O pacote deve ser extraído diretamente em public_html.
 
-PHP sem erros de sintaxe e resposta HTTP 200 da raiz local confirmando o novo título, conversa de exemplo, versão do CSS e o botão que abre o chat. A revisão visual desta última alteração continua pendente pela indisponibilidade do navegador local; não houve novo envio de mensagem à IA.
+PHP sem erros de sintaxe e resposta HTTP 200 da raiz e de `/piria/` locais confirmando as novas versões do chat e ausência do selo da capa. Cinco testes dos handlers do chat conferem digitação local de 850 ms na primeira abertura, reabertura sem duplicação, envio antecipado/duplo, movimento reduzido, preservação de rascunho/rolagem e texto hostil sem interpretação HTML. A abertura continua fazendo somente um GET de disponibilidade, sem chamada ao modelo; a saudação é local. O atendimento orienta perguntas curtas conforme o contexto, e pedidos de interesses diferentes preservam fontes de cada categoria em uma única requisição. A revisão visual continua pendente pela indisponibilidade do navegador local; não houve novo envio real de mensagem à IA.
 
 ## Backend publicado
 

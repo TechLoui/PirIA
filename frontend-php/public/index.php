@@ -31,9 +31,9 @@ $categories = [
   <link rel="canonical" href="https://piritur.com.br/">
   <title>PiriTur · Piri, do seu jeito.</title>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-1">
-  <link rel="stylesheet" href="/assets/piritur/site.css?v=2">
-  <script defer src="/piria/assets/assistant.js?v=piritur-1"></script>
+  <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-2">
+  <link rel="stylesheet" href="/assets/piritur/site.css?v=3">
+  <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=1"></script>
   <script defer src="/assets/piritur/explore.js?v=1"></script>
 </head>
@@ -54,7 +54,6 @@ $categories = [
       <div class="hero-shade" aria-hidden="true"></div>
       <div class="container hero-inner">
         <div class="hero-story"><p class="eyebrow light">PIRENÓPOLIS, DO SEU JEITO</p><h1 id="home-title">Viva Piri.<br><em>De perto.</em></h1><p class="hero-lead">Descubra onde ficar, o que fazer e os sabores de Pirenópolis.</p><div class="hero-actions"><a class="button button-clay" href="#explorar">Encontre sua próxima descoberta</a><button class="hero-ai" type="button" data-open-piria><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="40" height="40">Ou peça uma dica à PirIA</button></div></div>
-        <div class="hero-location"><span class="location-dot" aria-hidden="true"></span>Centro Histórico<span>Pirenópolis · Goiás</span></div>
       </div>
       <a class="hero-credit" href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Foto: Augusto Miranda / MTur</a>
     </section>

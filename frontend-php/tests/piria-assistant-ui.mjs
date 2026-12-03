@@ -1,0 +1,169 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const source = readFileSync(new URL('../public/piria/assets/assistant.js', import.meta.url), 'utf8');
+const settle = () => new Promise(resolve => setImmediate(resolve));
+
+// Exercise the shipped event handlers, not a parallel implementation of them.
+function harness({ reducedMotion = false, finePointer = false } = {}) {
+  let document;
+  class Element {
+    constructor(tag) {
+      this.tagName = tag.toUpperCase(); this.children = []; this.listeners = new Map();
+      this.attributes = new Map(); this.dataset = {}; this.className = ''; this.hidden = false;
+      this.disabled = false; this.value = ''; this._text = ''; this.open = false;
+      this.scrollHeight = 900; this.scrollTop = 0; this.clientHeight = 300;
+      this.style = { setProperty() {} };
+    }
+    get classList() {
+      const values = () => this.className.split(/\s+/).filter(Boolean);
+      return {
+        contains: value => values().includes(value),
+        add: value => { this.className = [...new Set([...values(), value])].join(' '); },
+        remove: value => { this.className = values().filter(item => item !== value).join(' '); },
+        toggle: (value, force) => { const enabled = force ?? !values().includes(value); this.className = (enabled ? [...new Set([...values(), value])] : values().filter(item => item !== value)).join(' '); },
+      };
+    }
+    get textContent() { return this._text + this.children.map(child => child.textContent).join(''); }
+    set textContent(value) { this.children = []; this._text = String(value); }
+    set innerHTML(_) { throw new Error('The chat must never assign HTML'); }
+    append(...children) { this.children.push(...children); }
+    setAttribute(key, value) { this.attributes.set(key, String(value)); }
+    getAttribute(key) { return this.attributes.get(key) ?? null; }
+    addEventListener(type, callback) { if (!this.listeners.has(type)) this.listeners.set(type, []); this.listeners.get(type).push(callback); }
+    dispatch(type, extra = {}) { const event = { target: this, preventDefault() {}, ...extra }; for (const callback of this.listeners.get(type) || []) callback(event); }
+    querySelectorAll(selector) {
+      const all = this.children.flatMap(child => [child, ...child.querySelectorAll('*')]);
+      if (selector === '*') return all;
+      if (selector === '[data-assistant-question]') return all.filter(child => child.dataset.assistantQuestion);
+      if (selector.startsWith('.')) return all.filter(child => child.classList.contains(selector.slice(1)));
+      return [];
+    }
+    querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
+    focus() { document.activeElement = this; }
+    showModal() { this.open = true; }
+    close() { this.open = false; this.dispatch('close'); }
+    getBoundingClientRect() { return { left: 10, right: 400, top: 10, bottom: 700 }; }
+  }
+  const ids = ['launcher', 'dialog', 'close', 'form', 'input', 'send', 'messages', 'scroll', 'suggestions', 'typing', 'status', 'notice', 'notice-text', 'retry'];
+  const elements = Object.fromEntries(ids.map(id => [id, new Element(id === 'input' ? 'textarea' : id === 'dialog' ? 'dialog' : 'div')]));
+  const greeting = new Element('article'); greeting.className = 'assistant-message assistant-message-piria'; greeting.textContent = 'Oi! Eu sou a PirIA.';
+  elements.messages.append(greeting);
+  const chips = ['Onde comer?', 'Quero conhecer Piri'].map(question => { const chip = new Element('button'); chip.dataset.assistantQuestion = question; return chip; });
+  elements.suggestions.append(...chips);
+  elements.dialog.append(elements.messages, elements.suggestions);
+  elements.launcher.dataset.assistantBase = '/piria/';
+  document = {
+    baseURI: 'https://piritur.com.br/', activeElement: null,
+    getElementById: id => elements[id.replace('assistant-', '')],
+    createElement: tag => new Element(tag), querySelector: () => null, querySelectorAll: () => [],
+  };
+  const timers = new Map(), requests = [], clock = { now: 1000 };
+  let timerId = 0;
+  const window = { innerHeight: 844, addEventListener() {}, matchMedia: query => ({ matches: query.includes('reduced-motion') ? reducedMotion : finePointer }) };
+  class ClockDate extends Date { static now() { return clock.now; } }
+  vm.runInNewContext(source, {
+    document, window, location: new URL(document.baseURI), URL, AbortController, Date: ClockDate,
+    requestAnimationFrame: callback => { callback(); return 1; },
+    setTimeout(callback, delay) { const id = ++timerId; timers.set(id, { callback, at: clock.now + delay }); return id; },
+    clearTimeout: id => timers.delete(id),
+    fetch(url, options) {
+      let resolve, reject;
+      const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
+      options.signal.addEventListener('abort', () => reject(Object.assign(new Error('aborted'), { name: 'AbortError' })), { once: true });
+      requests.push({ url: String(url), options, resolve(data, status = 200) { resolve({ ok: status >= 200 && status < 300, status, json: async () => data }); } });
+      return promise;
+    },
+  }, { filename: 'assistant.js' });
+  return {
+    elements, greeting, chips, requests, document, clock,
+    open() { elements.launcher.dispatch('click'); }, close() { elements.close.dispatch('click'); },
+    submit(value) { elements.input.value = value; elements.input.dispatch('input'); elements.form.dispatch('submit'); },
+    async tick(ms) {
+      clock.now += ms;
+      for (const [id, timer] of [...timers]) if (timer.at <= clock.now) { timers.delete(id); timer.callback(); }
+      await settle();
+    },
+  };
+}
+
+test('first opening shows local typing, then greeting and suggestions, with only one availability GET', async () => {
+  const h = harness();
+  assert.equal(h.requests.length, 0);
+  h.open();
+  assert.equal(h.requests.length, 1);
+  assert.equal(h.requests[0].options.method, 'GET');
+  assert.equal(h.greeting.hidden, true);
+  assert.equal(h.elements.suggestions.hidden, true);
+  assert.equal(h.elements.typing.hidden, false);
+  h.requests[0].resolve({ available: true }); await settle();
+  assert.equal(h.elements.input.disabled, false);
+  assert.equal(h.elements.status.textContent, 'A PirIA está digitando…');
+  await h.tick(849); assert.equal(h.greeting.hidden, true);
+  await h.tick(1);
+  assert.equal(h.greeting.hidden, false);
+  assert.equal(h.elements.suggestions.hidden, false);
+  assert.equal(h.elements.typing.hidden, true);
+  assert.equal(h.elements.messages.getAttribute('aria-busy'), 'false');
+  assert.equal(h.document.activeElement, h.elements.close, 'mobile keyboard is not forced open');
+  assert.equal(h.requests.length, 1);
+});
+
+test('fast first submit completes welcome once and prevents duplicate requests or delayed suggestions', async () => {
+  const h = harness(); h.open(); h.requests[0].resolve({ available: true }); await settle();
+  h.submit('Quero cachoeira'); h.submit('Quero cachoeira');
+  assert.equal(h.greeting.hidden, false);
+  assert.equal(h.requests.length, 2);
+  assert.equal(h.requests[1].options.method, 'POST');
+  assert.deepEqual(JSON.parse(h.requests[1].options.body).history, []);
+  await h.tick(850);
+  assert.equal(h.elements.suggestions.hidden, true);
+  assert.equal(h.elements.typing.hidden, false);
+  h.requests[1].resolve({ reply: 'Você prefere trilha ou acesso tranquilo?', sources: [] }); await settle();
+  assert.equal(h.elements.messages.children.length, 3);
+  assert.equal(h.elements.typing.hidden, true);
+  assert.equal(h.requests.length, 2);
+});
+
+test('closing during welcome or response never duplicates messages, loses text or repeats the intro', async () => {
+  const h = harness(); h.open(); h.requests[0].resolve({ available: true }); await settle();
+  h.elements.input.value = 'Uma pergunta'; h.close(); await h.tick(850);
+  assert.equal(h.document.activeElement, h.elements.launcher);
+  h.open(); await settle();
+  assert.equal(h.requests.length, 1, 'cached status is reused');
+  assert.equal(h.elements.messages.children.length, 1);
+  assert.equal(h.elements.input.value, 'Uma pergunta');
+  h.submit('Uma pergunta'); h.close();
+  h.requests[1].resolve({ reply: 'Vamos descobrir Piri.', sources: [] }); await settle();
+  h.open(); await settle();
+  assert.equal(h.elements.messages.children.length, 3);
+  assert.equal(h.elements.suggestions.hidden, true);
+  assert.equal(h.elements.typing.hidden, true);
+});
+
+test('reduced motion reveals welcome immediately and failed sends retain text for explicit retry', async () => {
+  const h = harness({ reducedMotion: true }); h.open();
+  assert.equal(h.greeting.hidden, false);
+  h.requests[0].resolve({ available: true }); await settle();
+  h.submit('Onde comer?'); h.requests[1].resolve({ error: 'limited' }, 429); await settle();
+  assert.equal(h.elements.input.value, 'Onde comer?');
+  assert.equal(h.elements.notice.hidden, false);
+  await h.tick(1000);
+  assert.equal(h.requests.length, 2, 'no automatic provider retry');
+  h.elements.retry.dispatch('click');
+  assert.equal(h.requests.length, 3);
+  assert.equal(h.elements.messages.children.length, 2, 'retry reuses the failed user bubble');
+});
+
+test('responses do not pull a reader away from older messages and hostile text remains text', async () => {
+  const h = harness({ reducedMotion: true }); h.open(); h.requests[0].resolve({ available: true }); await settle();
+  h.submit('Me conte sobre Piri');
+  h.elements.scroll.scrollTop = 100; h.elements.scroll.dispatch('scroll');
+  h.requests[1].resolve({ reply: '<img src=x onerror=alert(1)>', sources: [{ name: 'Local', website: 'javascript:alert(1)' }] }); await settle();
+  assert.equal(h.elements.scroll.scrollTop, 100);
+  const answer = h.elements.messages.children[2];
+  assert.equal(answer.querySelector('.assistant-message-content').textContent, 'PirIA<img src=x onerror=alert(1)>');
+  assert.equal(answer.querySelectorAll('.assistant-source').length, 0);
+});

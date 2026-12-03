@@ -20,7 +20,12 @@
   if (base.origin !== location.origin) return;
   const endpoint = new URL('api/chat.php', base);
   const portrait = new URL('assets/brand/chat/piria-avatar.webp', base).href;
-  const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0 };
+  const greeting = messages.querySelector('.assistant-message-piria');
+  const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
+  const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0, introduction: 'idle', introductionTimer: 0, followLatest: true };
+  // The welcome is local: opening the panel never spends a model request.
+  if (greeting) greeting.hidden = true;
+  suggestions.hidden = true;
 
   function node(tag, className, text) {
     const item = document.createElement(tag);
@@ -32,7 +37,30 @@
     if (typeof value !== 'string' || value.length > 2048) return null;
     try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; } catch { return null; }
   }
-  function scrollToLatest() { if (dialog.open) scroll.scrollTop = scroll.scrollHeight; }
+  function scrollToLatest(force = false) {
+    if (dialog.open && (force || state.followLatest)) {
+      scroll.scrollTop = scroll.scrollHeight;
+      state.followLatest = true;
+    }
+  }
+  scroll.addEventListener('scroll', () => { state.followLatest = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 80; }, { passive: true });
+  function finishIntroduction() {
+    clearTimeout(state.introductionTimer);
+    state.introductionTimer = 0;
+    if (state.introduction === 'done') return;
+    state.introduction = 'done';
+    if (greeting) { greeting.hidden = false; greeting.classList.add('is-new'); }
+    suggestions.hidden = state.history.length > 0 || state.busy;
+    controls();
+    scrollToLatest();
+  }
+  function introduce() {
+    if (state.introduction !== 'idle') return;
+    state.introduction = 'typing';
+    controls();
+    if (reducedMotion || !greeting) finishIntroduction();
+    else state.introductionTimer = setTimeout(finishIntroduction, 850);
+  }
   function setNotice(message = '', mode = 'availability') {
     notice.hidden = !message;
     noticeText.textContent = message;
@@ -45,8 +73,15 @@
     send.disabled = locked || !input.value.trim();
     chips.forEach(chip => { chip.disabled = locked; });
     retry.disabled = state.busy || Boolean(state.checking);
-    typing.hidden = !state.busy;
+    typing.hidden = !state.busy && state.introduction !== 'typing';
     form.setAttribute('aria-busy', String(state.busy));
+    messages.setAttribute('aria-busy', String(state.busy || state.introduction === 'typing'));
+    if (state.busy) status.textContent = 'A PirIA está preparando sua resposta…';
+    else if (state.introduction === 'typing') status.textContent = 'A PirIA está digitando…';
+    else if (state.checking || state.available === null) status.textContent = 'Conectando à PirIA…';
+    else if (state.failed) status.textContent = 'Sua mensagem está aqui para tentar novamente.';
+    else if (state.available === true) status.textContent = state.history.length ? 'O que mais você quer descobrir?' : 'Escolha uma sugestão ou escreva sua pergunta.';
+    else status.textContent = 'Você pode tentar novamente em instantes.';
   }
   function fitInput() {
     input.style.height = 'auto';
@@ -58,7 +93,7 @@
     const viewport = window.visualViewport;
     dialog.style.setProperty('--assistant-vh', (viewport?.height || window.innerHeight) + 'px');
     dialog.style.setProperty('--assistant-vtop', (viewport?.offsetTop || 0) + 'px');
-    scrollToLatest();
+    scrollToLatest(document.activeElement === input);
   }
   function scheduleViewport() { if (!state.viewportFrame) state.viewportFrame = requestAnimationFrame(syncViewport); }
   window.visualViewport?.addEventListener('resize', scheduleViewport, { passive: true });
@@ -100,7 +135,7 @@
     return state.checking;
   }
   function bubble(role, text) {
-    const article = node('article', 'assistant-message assistant-message-' + (role === 'user' ? 'user' : 'piria'));
+    const article = node('article', 'assistant-message is-new assistant-message-' + (role === 'user' ? 'user' : 'piria'));
     if (role !== 'user') { const avatar = node('img', 'assistant-message-avatar'); avatar.src = portrait; avatar.alt = ''; avatar.width = 31; avatar.height = 31; article.append(avatar); }
     const content = node('div', 'assistant-message-content');
     content.append(node('strong', '', role === 'user' ? 'Você' : 'PirIA'), node('p', '', text));
@@ -131,6 +166,8 @@
     const message = String(value).trim();
     if (!message) { input.focus(); return; }
     if (message.length > state.maxChars) { setNotice('Escreva uma mensagem com até ' + state.maxChars + ' caracteres.', 'message'); return; }
+    // A fast first submission does not wait for, or race with, the welcome.
+    finishIntroduction();
     state.busy = true;
     setNotice();
     suggestions.hidden = true;
@@ -140,7 +177,7 @@
     state.failed = null;
     input.value = ''; fitInput(); controls();
     status.textContent = 'A PirIA está respondendo…';
-    scrollToLatest();
+    scrollToLatest(true);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
     try {
@@ -170,7 +207,8 @@
       state.busy = false;
       controls();
       scrollToLatest();
-      if (dialog.open && state.available) input.focus({ preventScroll: true });
+      // Do not pull a reader away from an older message or reopen their keyboard.
+      if (dialog.open && state.available && document.activeElement === send) input.focus({ preventScroll: true });
     }
   }
   launcher.addEventListener('click', () => {
@@ -179,11 +217,13 @@
     launcher.setAttribute('aria-expanded', 'true');
     launcher.hidden = true;
     syncViewport();
+    introduce();
     controls();
     scrollToLatest();
     // Keep focus inside the panel immediately; focus the composer once ready.
     closeButton.focus({ preventScroll: true });
-    availability().then(() => { if (dialog.open && state.available && !state.busy) input.focus({ preventScroll: true }); });
+    // On mobile the keyboard opens only when the visitor chooses to type.
+    availability().then(() => { if (dialog.open && state.available && !state.busy && window.matchMedia?.('(pointer: fine)').matches) input.focus({ preventScroll: true }); });
   });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {

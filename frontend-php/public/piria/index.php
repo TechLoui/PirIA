@@ -53,10 +53,10 @@ $questions = [
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
   <link rel="stylesheet" href="assets/customer-support.css?v=14">
-  <link rel="stylesheet" href="assets/assistant.css?v=14">
+  <link rel="stylesheet" href="assets/assistant.css?v=15">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <script src="assets/piria.js?v=14" defer></script>
-  <script src="assets/assistant.js?v=14" defer></script>
+  <script src="assets/assistant.js?v=15" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · Piritur</title>
 </head>
 <body>
