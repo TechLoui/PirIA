@@ -78,6 +78,8 @@ Saída final: quatro WebPs de **400×400 com alfa real**, totalizando **75.220 b
 
 ## Estudos de identidade Piritur
 
+Na revisão da página comercial de 03/12/2026, `public/piria/assets/brand/piritur-logo.webp` reutiliza exatamente os bytes da assinatura da Matriz já aplicada em `public/assets/piritur/brand/piritur.webp`, sem uma nova geração ou redesenho. SHA-256: `282d10822aad56d479151fde5cd7d047521ed8e49aefce0733c80f90d49b3a43`. A cópia local permite entregar `/piria/` isoladamente sem depender da pasta de imagens da página principal. Ela é usada no cabeçalho, na relação entre as duas marcas e no rodapé; a versão branca sobre a capa é um filtro CSS, preservando as cores originais no cabeçalho com superfície clara.
+
 As três sugestões visuais solicitadas para a plataforma foram reunidas na prancha exploratória `output/piritur-identity/conceitos-piritur-v1.png`: Caminhos de Piri, Alma do Cerrado e Piri em movimento. Modo: ferramenta integrada **image_gen**, geração de prancha com três direções, sem referência de terceiros. O prompt integral fica em `output/piritur-identity/prompt.json`. São estudos para avaliação, sem aplicação automática ao site, sem alteração da marca PirIA e sem definir um logotipo final. As imagens de aplicação na prancha são ilustrações conceituais.
 
 ## Atendimento multilíngue e apoio à venda

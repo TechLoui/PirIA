@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v16',
+    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v17',
     [switch]$Check
 )
 
@@ -17,7 +17,7 @@ $piritourUtf8 = New-Object System.Text.UTF8Encoding($false)
 $piritourPrivatePolicy = "Require all denied" + [Environment]::NewLine
 
 if (!$piritourOutput.StartsWith($piritourOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v17 para outra versão.'
+    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v18 para outra versão.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -33,12 +33,12 @@ function Get-PiriTourInputs {
     $piritourRequired = @(
         'index.php', '.htaccess', '.user.ini', 'api/catalogue.php', 'api/chat.php',
         'assets/piria.css', 'assets/piria.js', 'assets/header.css', 'assets/integrations.css', 'assets/chat.css',
-        'assets/customer-support.css', 'assets/assistant.css', 'assets/assistant.js', 'assets/mobile.css',
+        'assets/customer-support.css', 'assets/assistant.css', 'assets/assistant.js', 'assets/mobile.css', 'assets/hero.css',
         'assets/header-shape.svg', 'assets/header-shape-mobile.svg',
         'assets/fonts/manrope-latin.woff2',
         'assets/fonts/manrope-OFL.txt',
         'assets/brand/piria-logo.webp', 'assets/brand/piria-mascot.webp',
-        'assets/brand/piria-symbol.png',
+        'assets/brand/piria-symbol.png', 'assets/brand/piritur-logo.webp',
         'assets/brand/benefits/descoberta.webp', 'assets/brand/benefits/vitrine.webp',
         'assets/brand/benefits/atendimento.webp', 'assets/brand/benefits/reservas.webp',
         'assets/brand/benefits/integracoes.webp', 'assets/brand/benefits/oportunidades.webp',
@@ -151,7 +151,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piritourOutput) -or (Test-Path -LiteralPath $piritourZip)) {
-    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v17 para gerar outra.'
+    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v18 para gerar outra.'
 }
 $piritourTarget = Join-Path $piritourOutput 'piria'
 [System.IO.Directory]::CreateDirectory($piritourTarget) | Out-Null

@@ -1,3 +1,11 @@
+# Revisão v17 — capa e marca PiriTur
+
+A capa usa título em três blocos com escala uniforme: “Seu negócio. Na próxima descoberta em Piri.” Texto de apoio curto, ações em coluna e contraste separado da paisagem. O mascarado continua à esquerda no desktop e ocupa a parte superior da composição no celular. A folha assets/hero.css, carregada depois de mobile.css, concentra a composição atual da capa.
+
+A assinatura real do PiriTur substitui o nome digitado no cabeçalho e na apresentação entre as marcas; também aparece no rodapé. Os três links levam à página principal. O arquivo assets/brand/piritur-logo.webp tem os mesmos bytes da logo já usada na home. O pacote isolado /piria/ também inclui esse arquivo, sem dependência da pasta de imagens da home.
+
+Validação de sintaxe PHP, resposta HTTP e integridade do pacote; a revisão visual no navegador continua pendente pela indisponibilidade desse recurso nesta sessão. Não houve consulta à IA nem alteração no banco ou backend nesta revisão.
+
 # Revisão v16 — leitura mobile
 
 Textos e títulos sintetizados, palavras separadas corretamente junto às quebras e títulos centralizados. A folha final assets/mobile.css mantém títulos de seção em 28–32px, textos principais em 16px, legendas de apoio maiores e contraste reforçado. Benefícios em cards amplos e etapas sem a coluna lateral estreita. O conteúdo não é cortado por line-clamp.
@@ -59,14 +67,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v16/piria/
-output/PiriTour-PirIA-Hostinger-v16.zip
+output/PiriTour-PirIA-Hostinger-v17/piria/
+output/PiriTour-PirIA-Hostinger-v17.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v16`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v17`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v17
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v18
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
