@@ -9,6 +9,8 @@ import { createNagabotApp } from './app.js';
 import { createAsaasAdapter } from './adapters/asaas.js';
 import { createItauAdapter } from './adapters/itau.js';
 import { createConfiguredGooglePlacesAdapter } from './places.js';
+import { createPaytourAdapter } from './adapters/paytour.js';
+import { createConfiguredIpagBillingAdapter } from './adapters/ipag-billing.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
 const env = process.env;
@@ -25,9 +27,10 @@ const repository = demo ? createMemoryRepository() : createFirestoreRepository(f
 await repository.checkHealth();
 const vault = createVault({ masterKey: demo ? randomBytes(32) : env.NAGABOT_ENCRYPTION_KEY });
 const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, publicUrl, demo });
-const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: {} };
+const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: { paytour: createPaytourAdapter() } };
+const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
-const { app } = createNagabotApp({ repository, vault, auth, adapters, placesAdapter, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, placesAdapter, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Demonstração local: dados em memória, sem conexões externas e sem vendas.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');

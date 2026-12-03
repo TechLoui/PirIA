@@ -12,6 +12,8 @@ A ampliação inclui hospedagens, alimentação, passeios, compras/artesanato e 
 
 Em 03/12/2026, os **1.451 registros foram gravados e conferidos no Firestore real** em `nagabot/main/businesses`, preservando os demais sistemas. O [relatório de importação](data/pirenopolis/firebase-import-2026-12-03.json) registra contagens, manifesto e hash da base. A publicação do frontend/backend dessa branch no Railway continua separada da importação dos dados.
 
+A gestão de clientes agora prepara hospedagem, experiências, gastronomia, comércio e serviços. O administrador do estabelecimento preenche seu perfil e orientações de atendimento; o administrador geral gerencia planos e vínculos de mensalidade iPag em **Assinaturas**. A iPag consulta a assinatura já cadastrada na conta da plataforma e confere a identidade antes de mostrar pagamento; a criação remota automática continua pendente. O Paytour tem teste de autenticação/leitura por loja; os demais conectores exibem seu acesso e implementação necessários. Veja [clientes e mensalidades](docs/CLIENTES-ASSINATURAS.md), [estrutura dos sistemas de reserva](docs/INTEGRACOES-RESERVAS.md) e [integração iPag](docs/INTEGRACOES-IPAG.md).
+
 ## Estado desta entrega
 
 **Fundação multiusuário publicada, com Firebase e login administrativo verificados. Ainda não é a versão operacional de atendimento e vendas.**
@@ -85,4 +87,4 @@ npm run test:nagabot
 npm test
 ```
 
-A suíte completa passou com **465 testes, zero falhas e zero testes ignorados**. Os testes automatizados Nagabot não conectam a bancos, Firebase ou WhatsApp reais; a suíte herdada permanece como regressão. A importação administrativa separada verificou o conteúdo dos 1.451 registros no Firestore real, com proteção das edições e prova de idempotência nos testes. A implantação anterior da fundação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.
+A suíte completa passou com **488 testes, zero falhas e zero testes ignorados**. Os testes automatizados não conectam a bancos, Firebase, iPag, Paytour ou WhatsApp reais; a suíte herdada permanece como regressão. A importação administrativa anterior verificou o conteúdo dos 1.451 registros no Firestore real, com proteção das edições e prova de idempotência nos testes. A implantação anterior da fundação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.

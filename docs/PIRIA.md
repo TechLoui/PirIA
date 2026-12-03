@@ -78,6 +78,8 @@ O runtime `src/nagabot` possui fundação multiempresa, usuários, permissões, 
 
 IA conversacional da cidade, WhatsApp por cliente e reservas ainda não estão operacionais nesse runtime. O catálogo pesquisável e a galeria inicial com três fotos revisadas da Casa Zanotto são a base de conhecimento a ser integrada a esses canais; as demais imagens ainda aguardam revisão. Não há promessa de que uma reserva esteja disponível apenas porque a empresa foi cadastrada.
 
+A preparação de clientes inclui os perfis hospedagem, experiências, gastronomia, comércio e serviços, com conteúdo privado do estabelecimento e orientações de atendimento. O financeiro da plataforma possui cadastro de planos e consulta de assinaturas iPag separada das vendas dos estabelecimentos. A conexão Paytour implementa apenas autenticação/leitura, enquanto o acesso técnico do Tô de Férias confirmado (`www.todeferias.com.br`) e da Hsystem continua pendente. Os fluxos e limites estão em [CLIENTES-ASSINATURAS.md](CLIENTES-ASSINATURAS.md).
+
 O código herdado em `src/reservapiri` contém peças aproveitáveis de briefing, fotos, atendimento e reserva de hospedagem, mas mantém acoplamentos específicos do produto anterior. Sua entrada está bloqueada no Nagabot. A integração deve migrar as peças necessárias com contexto explícito, sem simplesmente reativar o runtime antigo.
 
 Os caminhos internos, variáveis `NAGABOT_*`, APIs administrativas `/api/nagabot` e o namespace Firestore `nagabot/main` foram mantidos por compatibilidade com a produção e os usuários existentes. São nomes técnicos do mesmo produto PirIA. Não é uma segunda plataforma nem uma migração destrutiva de dados.

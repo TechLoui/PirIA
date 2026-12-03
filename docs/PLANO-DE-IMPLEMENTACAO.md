@@ -51,7 +51,7 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## Informações ainda necessárias
 
-Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contratação e credenciais PMS; conclusão do Firebase Authentication, UID real do admin geral e verificação da implantação Railway. O Firebase compartilhado da Naga e a infraestrutura Railway já foram escolhidos e configurados nesta etapa, sem necessidade de novo projeto Firebase. O andamento e os limites estão em [IMPLANTACAO.md](IMPLANTACAO.md). Essas pendências não impedem revisar a fundação local, mas impedem declarar login real, atendimento e vendas prontos para produção.
+Conta iPag da plataforma e homologação das mensalidades; acesso técnico de Tô de Férias/Hsystem; contratação e permissões de cada sistema de reserva; implementação e homologação das operações comerciais. O Firebase compartilhado da Naga, Authentication e o primeiro login da fundação já foram configurados e verificados, conforme [IMPLANTACAO.md](IMPLANTACAO.md). Atendimento por IA/WhatsApp e vendas continuam pendentes de suas etapas próprias.
 
 
 ## Entrega do catálogo — 02/12/2026
@@ -67,3 +67,9 @@ Pendentes: ampliar cobertura da cidade, selecionar fotos autorizadas, migrar IA/
 O lote 4 acrescentou 262 entradas de pesquisa em natureza/experiências, gastronomia e artesanato/cultura, combinando novas fichas com revisões de IDs existentes. A consolidação tem 1.451 registros (130 publicados e 1.321 rascunhos), com 383 briefings e 118 referências de imagens. O [relatório do lote](PESQUISA-AMPLIADA-LOTE4.md) descreve as fontes e a cobertura ainda parcial.
 
 A importação autorizada gravou e conferiu os 1.451 registros no Firestore `fut-ia-97aeb`, em `nagabot/main/businesses`, usando 30 transações limitadas. Futuras importações só atualizam pesquisas cujo hash e autor continuam intactos; edições administrativas e arquivamentos prevalecem. Editor e importador atualizam uma revisão compartilhada, evitando releituras integrais sem mudança. A suíte passou com 465 testes; após a QA final de aliases, mais 19 verificações direcionadas passaram. O código continua na branch `feat/piria-pirenopolis`; a publicação Railway não foi realizada nesta etapa.
+
+## Clientes e mensalidades — 03/12/2026
+
+Implementados perfis de cliente por nicho, edição guiada do estabelecimento/orientações privadas, envio para revisão, permissões do administrador da empresa e gestão central de mensalidades. A consulta iPag confere cliente/assinatura, ambiente, valor e plano; divergências não confirmam pagamento e removem o link de cobrança. O Paytour possui teste de autenticação/leitura por loja, sem venda. Tô de Férias usa o domínio confirmado `www.todeferias.com.br`; Hsystem e os demais sistemas exibem a documentação e os acessos necessários.
+
+Validação: 488 testes aprovados, QA de desktop/mobile e fluxos em demonstração local com dados fictícios. Nenhuma assinatura, cobrança ou reserva real foi criada. Os próximos passos concretos estão em [CLIENTES-ASSINATURAS.md](CLIENTES-ASSINATURAS.md), [INTEGRACOES-IPAG.md](INTEGRACOES-IPAG.md) e [INTEGRACOES-RESERVAS.md](INTEGRACOES-RESERVAS.md).

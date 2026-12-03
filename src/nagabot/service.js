@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { assertId, failure, normalizeModules, requireSuperadmin, requireTenantRole, resolveActor } from './policy.js';
+import { assertId, failure, normalizeModules, requireSuperadmin, requireTenantRole, resolveActor, TENANT_MODES } from './policy.js';
 import { getProvider, normalizeKind, providerCatalog, validateCredentials } from './providers.js';
 
 const text = (value, max = 160) => typeof value === 'string' ? value.trim().slice(0, max) : '';
@@ -21,6 +21,14 @@ const safeIntegrationErrors = Object.freeze({
   ITAU_RATE_LIMITED: 'O limite de consultas Itaú foi atingido. Aguarde antes de testar novamente.',
   ITAU_INVALID_RESPONSE: 'O Itaú retornou uma resposta inválida para o teste de conexão.',
   ITAU_CONNECTION_FAILED: 'Não foi possível validar a conexão com o Itaú.',
+  PAYTOUR_INVALID_CONFIGURATION: 'Confira as credenciais de aplicativo e a loja Paytour.',
+  PAYTOUR_INVALID_RESPONSE: 'O Paytour retornou dados inesperados para a conexão.',
+  PAYTOUR_TIMEOUT: 'O Paytour demorou para responder. Tente novamente.',
+  PAYTOUR_AUTH_FAILED: 'O Paytour não autorizou as credenciais deste aplicativo.',
+  PAYTOUR_SCOPE_DENIED: 'O aplicativo não tem permissão para consultar esta loja Paytour.',
+  PAYTOUR_RATE_LIMITED: 'O limite de consultas Paytour foi atingido. Aguarde antes de testar novamente.',
+  PAYTOUR_CONNECTION_FAILED: 'Não foi possível validar a conexão com o Paytour.',
+  PAYTOUR_STORE_MISMATCH: 'A credencial Paytour não corresponde à loja configurada.',
 });
 const publicUser = user => ({ uid: user.uid || user.id, email: user.email, name: user.name || '', status: user.status, platformRole: user.platformRole || null, memberships: { ...(user.memberships || {}) } });
 const publicIntegration = (integration, tenant) => {
@@ -28,7 +36,10 @@ const publicIntegration = (integration, tenant) => {
   const requiresRetest = kind === 'payments' && Boolean(tenant) && (!tenant.paymentSelectionVersion || lastTest?.paymentSelectionVersion !== tenant.paymentSelectionVersion);
   return { tenantId, kind, provider, environment, credentialVersion, configured: Boolean(integration.sealedCredentials), status: requiresRetest && status === 'verified' ? 'pending_test' : status, lastTest: lastTest ? structuredClone(lastTest) : null, ...(kind === 'payments' && tenant ? { selected: provider === tenant.paymentProvider, requiresRetest } : {}), createdAt, updatedAt };
 };
-const withSelection = tenant => ({ ...tenant, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null });
+const withSelection = tenant => {
+  const { businessProfile, ...safe } = tenant;
+  return { ...safe, profileStatus: businessProfile?.status || 'not_configured', profileUpdatedAt: businessProfile?.updatedAt || null, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null };
+};
 
 export function createNagabotService({ repository, vault, adapters = {}, now = Date.now, cooldownMs = 60000 } = {}) {
   if (!repository || !vault?.seal || !vault?.open) throw Error('Nagabot exige repositório e cofre.');
@@ -45,7 +56,8 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     const metadata = getProvider(kind, provider);
     if (kind === 'payments' && metadata.released !== true) throw failure('Este provedor ainda não foi liberado na plataforma.', 'provider_not_released', 409);
     if (!(kind === 'payments' ? tenant.paymentProviders : tenant.pmsProviders)?.includes(provider)) throw failure('Este provedor não foi liberado para o cliente.', 'provider_not_allowed', 403);
-    if (kind === 'payments' && !tenant.modules?.checkout || kind === 'pms' && (!tenant.modules?.propriedades || !tenant.modules?.reservas)) throw failure('O módulo necessário não foi liberado.', 'module_not_allowed', 403);
+    if (kind === 'payments' && !tenant.modules?.checkout || kind === 'pms' && (!tenant.modules?.reservas || tenant.mode === 'hospedagem' && !tenant.modules?.propriedades)) throw failure('O módulo necessário não foi liberado.', 'module_not_allowed', 403);
+    if (kind === 'pms' && metadata.verticals?.length && !metadata.verticals.includes(tenant.mode)) throw failure('Este sistema de reservas não atende ao perfil selecionado.', 'provider_vertical_mismatch');
     if (kind === 'payments' && requireSelected && (!tenant.paymentSelectionVersion || tenant.paymentProvider !== provider)) throw failure(tenant.paymentProvider && tenant.paymentProvider !== provider ? 'Use somente o banco escolhido para este cliente.' : 'Escolha o banco antes de vincular ou testar credenciais.', tenant.paymentProvider && tenant.paymentProvider !== provider ? 'provider_not_selected' : 'payment_provider_required', 409);
   };
   const adapterFor = (kind, provider) => adapters[kind]?.[provider] || adapters[`${kind}:${provider}`];
@@ -61,7 +73,7 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     const name = text(raw.name ?? previous?.name);
     if (name.length < 2) throw failure('Informe o nome do cliente.', 'invalid_tenant_name');
     const mode = raw.mode ?? previous?.mode ?? 'atendimento';
-    if (!['atendimento', 'hospedagem'].includes(mode)) throw failure('Perfil de cliente inválido.', 'invalid_tenant_mode');
+    if (!TENANT_MODES.includes(mode)) throw failure('Perfil de cliente inválido.', 'invalid_tenant_mode');
     const status = raw.status ?? previous?.status ?? 'active';
     if (!['active', 'suspended'].includes(status)) throw failure('Status de cliente inválido.', 'invalid_tenant_status');
     const switched = previous && mode !== previous.mode;
@@ -69,7 +81,10 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     let paymentProviders = providersList(raw.paymentProviders, 'payments', previous?.paymentProviders);
     let pmsProviders = providersList(raw.pmsProviders, 'pms', previous?.pmsProviders);
     if (!modules.checkout) { if (raw.paymentProviders?.length) throw failure('Libere checkout antes de selecionar bancos.', 'module_dependency'); paymentProviders = []; }
-    if (!modules.propriedades || !modules.reservas) { if (raw.pmsProviders?.length) throw failure('Libere propriedades e reservas antes de selecionar PMS.', 'module_dependency'); pmsProviders = []; }
+    if (!modules.reservas || mode === 'hospedagem' && !modules.propriedades) { if (raw.pmsProviders?.length) throw failure('Libere os módulos de reservas necessários antes de selecionar o sistema.', 'module_dependency'); pmsProviders = []; }
+    const incompatible = pmsProviders.filter(id => { const provider = getProvider('pms', id); return provider.verticals?.length && !provider.verticals.includes(mode); });
+    if (incompatible.length && raw.pmsProviders !== undefined) throw failure('O sistema de reservas selecionado não atende ao perfil do cliente.', 'provider_vertical_mismatch');
+    pmsProviders = pmsProviders.filter(id => !incompatible.includes(id));
     return { name, mode, status, modules, paymentProviders, pmsProviders };
   };
   const salesProof = async tenant => {
@@ -81,8 +96,8 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
       return entry.kind === kind && entry.environment === 'production' && entry.status === 'verified' && test?.credentialVersion === entry.credentialVersion && test?.verified === true && test?.homologated === true && adapter?.salesReady === true && methods.every(method => typeof adapter[method] === 'function') && capabilities.every(capability => test.capabilities?.includes(capability));
     };
     if (!selected || selected.lastTest?.paymentSelectionVersion !== tenant.paymentSelectionVersion || !ready(selected, 'payments', ['pix', 'payment_status'], ['createPayment', 'getPayment'])) return false;
-    const integrations = tenant.mode === 'hospedagem' ? await repository.listIntegrations(tenant.id) : [];
-    if (tenant.mode === 'hospedagem' && (!tenant.modules.propriedades || !tenant.modules.reservas || !integrations.some(entry => tenant.pmsProviders.includes(entry.provider) && ready(entry, 'pms', ['availability', 'quote', 'reservation_create'], ['getAvailability', 'getQuote', 'createReservation'])))) return false;
+    const integrations = tenant.modules?.reservas ? await repository.listIntegrations(tenant.id) : [];
+    if ((tenant.mode === 'hospedagem' || tenant.modules?.reservas) && (!tenant.modules.reservas || tenant.mode === 'hospedagem' && !tenant.modules.propriedades || !integrations.some(entry => tenant.pmsProviders.includes(entry.provider) && ready(entry, 'pms', ['availability', 'quote', 'reservation_create'], ['getAvailability', 'getQuote', 'createReservation'])))) return false;
     return true;
   };
   const onboardingFor = async (tenant, role) => {

@@ -104,3 +104,19 @@ test('limite de consulta não trunca silenciosamente e registros existentes inco
   records.set('nagabot/main/tenants/tenant-a/integrations/payments_asaas', { id: 'conn-a', tenantId: 'tenant-b', kind: 'payments', provider: 'asaas' });
   await assert.rejects(() => repository.listIntegrations('tenant-a'), { code: 'IDENTITY_MISMATCH' });
 });
+
+test('assinatura da plataforma mantém identidade e vínculo exclusivo histórico fora das integrações de hóspedes', async () => {
+  const fixture = fakeFirestore();
+  for (const repository of [createMemoryRepository(), createFirestoreRepository(fixture.db)]) {
+    const a = { tenantId:'a',provider:'ipag',environment:'production',externalSubscriptionId:'123',amountCents:10000 };
+    await repository.putPlatformSubscription('a',a);
+    await assert.rejects(repository.putPlatformSubscription('b',{...a,tenantId:'b'}),{code:'billing_subscription_already_linked'});
+    await repository.putPlatformSubscription('b',{...a,tenantId:'b',environment:'sandbox'});
+    await assert.rejects(repository.updatePlatformSubscription('a',current=>({...current,tenantId:'b'})),{code:'IDENTITY_MISMATCH'});
+    await repository.updatePlatformSubscription('a',current=>({...current,externalSubscriptionId:'456'}));
+    await assert.rejects(repository.putPlatformSubscription('c',{...a,tenantId:'c'}),{code:'billing_subscription_already_linked'});
+    assert.equal((await repository.getPlatformSubscription('a')).externalSubscriptionId,'456');
+    assert.equal((await repository.listPlatformSubscriptions()).length,2);
+  }
+  assert.ok(fixture.accesses.every(a=>/^nagabot\/main\/(platformSubscriptions|platformBillingBindings)(?:\/|$)/.test(a.path)));
+});

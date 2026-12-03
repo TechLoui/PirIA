@@ -1,6 +1,8 @@
-# Integrações do Nagabot — levantamento técnico
+# Integrações da PirIA — levantamento técnico
 
 Pesquisa realizada em 02/12/2026, somente em fontes oficiais, incluindo o quickstart iPag fornecido pelo usuário. Este documento descreve contratos e requisitos; não certifica conectores financeiros homologados. A jornada de abertura/vínculo está detalhada em [ONBOARDING-PAGAMENTOS.md](ONBOARDING-PAGAMENTOS.md).
+
+Revisão em 03/12/2026: a mensalidade da plataforma usa uma integração iPag própria, separada dos recebimentos de cada estabelecimento. Cadastro de planos/vínculos e consulta autenticada estão implementados; criação remota de assinaturas e cobrança real não foram habilitadas. O fornecedor Tô de Férias foi confirmado como `www.todeferias.com.br`. Os detalhes atuais de cada contrato estão em [INTEGRACOES-IPAG.md](INTEGRACOES-IPAG.md) e [INTEGRACOES-RESERVAS.md](INTEGRACOES-RESERVAS.md).
 
 ## Escopo por cliente
 
@@ -20,10 +22,10 @@ Esse controle deve existir no servidor, inclusive nas ferramentas da IA. Esconde
 | --- | --- | --- | --- |
 | Asaas | API pública, Pix/cartão, sandbox e webhooks | Conta e chave do ambiente, habilitação dos métodos, identificação do recebedor, webhook autenticado | Teste de conexão por leitura implementado e validado com mocks; cobrança e homologação financeira pendentes |
 | Itaú | APIs com credenciais e certificados | Produto contratado, credenciais, certificado/chave mTLS, chave Pix, permissões e callback | Diagnóstico de conexão isolado por cliente implementado e testado com mocks; cobrança/homologação pendentes |
-| iPag | API pública, sandbox, callbacks, webhooks e plano Master | API_ID, API_KEY, assinatura, métodos/estabelecimento e contratação Master quando aplicável | Documentação recebida/estudada; conteúdo de onboarding preparado, ainda não liberado como opção |
+| iPag | API pública, sandbox, callbacks e assinaturas | Conta da plataforma para mensalidades; contas de estabelecimentos são outro contexto | Cadastro/vínculo e consulta de mensalidades implementados; pagamentos de reservas e criação automática pendentes |
 | Hospedin | API v3 pública de disponibilidade, preços e reservas | Conta, aplicação, permissões, módulos/Tarifário, liberação de webhook | Contrato público localizado; homologar por conta |
 | Artax | API oficial aberta | Documentação/permissões da propriedade, credenciais, mapeamento de categorias/tarifas e escrita | Adaptador legado é ponto de partida; não comprova homologação multicliente |
-| Tô de Férias / TDF WEB | Produto e integrações comerciais anunciados | Contrato API, credenciais, homologação e acesso parceiro | Não foi localizado contrato técnico público suficiente para implementar com segurança |
+| Tô de Férias | Portal confirmado em `www.todeferias.com.br`, com reservas e pagamentos próprios | Contrato API, credenciais, homologação e acesso parceiro | Link público de reserva preparado; contrato técnico de API ainda pendente |
 | HSystem | Motor/distribuição e integrações por parceiros | Produto/API exatos, parceria, credenciais, escopos e escrita de reserva externa | Não foi localizado contrato técnico público suficiente; não presumir API de PMS |
 
 ## Pagamentos
@@ -68,9 +70,9 @@ A Artax publica a existência de API para integração e orienta validar capacid
 
 O adaptador herdado conhece apenas as duas casas Zanotto e contém identificadores de quartos/tarifas específicos. Generalizar a configuração sem reutilizar suas chaves, IDs, permissões ou padrões como default do Nagabot. Consulta de tarifa/disponibilidade e criação de reserva pós-pagamento devem ter testes separados; o fluxo financeiro produtivo completo da origem não constitui homologação dos novos clientes.
 
-### Tô de Férias / TDF WEB
+### Tô de Férias
 
-O site oficial anuncia gestão hoteleira, integrações comerciais e atualização de disponibilidade/tarifas com parceiros. Não foi localizado contrato REST/SOAP público suficiente para afirmar autenticação, endpoints, sandbox ou escrita de reservas externas. Solicitar documentação e acesso de integração ao fornecedor, especificando o produto TDF WEB. Não confundir com aplicativos de turismo de nome semelhante. [Produto oficial TDF WEB](https://tdfweb.com.br/), [portal oficial](https://www.todeferias.com.br/todeferias/).
+O fornecedor confirmado pelo responsável é o [portal Tô de Férias](https://www.todeferias.com.br/). Sua [política própria de compras](https://www.todeferias.com.br/politica-de-compras-e-cancelamentos/) descreve reservas e pagamentos pelo portal. Não foi localizado contrato público suficiente para afirmar autenticação, endpoints, sandbox ou escrita de reservas externas. Solicitar a documentação técnica e autorização do estabelecimento; até lá, usar o link público da oferta sem tratá-lo como confirmação interna por API. O [levantamento atualizado](INTEGRACOES-RESERVAS.md) conserva o escopo e as fontes.
 
 ### HSystem
 
@@ -104,4 +106,4 @@ Implementar adaptadores atrás de interfaces explícitas: conexão/capacidades, 
 
 ## Pendências para terminar os conectores
 
-Receber a documentação iPag anunciada; obter contas de homologação e permissões por fornecedor; receber contratos de integração TDF WEB e HSystem; validar permissões Artax de escrita para novo cliente; definir projeto Firebase e serviço Railway próprios do Nagabot; definir domínio/callbacks e estratégia de workers/filas por WhatsApp. Nenhuma conta, certificado, chave bancária ou dado do Zanotto deve ser transportado para habilitar o novo produto.
+Configurar e homologar a conta iPag da plataforma para mensalidades; obter contas de teste e permissões por fornecedor; receber os contratos técnicos do Tô de Férias confirmado e da Hsystem; validar permissões Artax de escrita para cada novo cliente; implementar criação/status/cancelamento e conciliação próprios de cada sistema. Firebase `fut-ia-97aeb` e a fundação Railway já foram configurados anteriormente; esta ampliação de código permanece na branch até publicação. WhatsApp e o atendimento da IA por cliente continuam etapas separadas. Nenhuma conta, certificado, chave bancária ou dado do Zanotto deve ser transportado para habilitar o novo produto.

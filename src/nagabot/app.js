@@ -7,15 +7,20 @@ import { providerCatalog } from './providers.js';
 import { createCatalogueService } from './catalogue.js';
 import { createGooglePlacesAdapter } from './places.js';
 import { requireSuperadmin, resolveActor } from './policy.js';
+import { createTenantProfileService } from './profile.js';
+import { createPlatformBillingService } from './billing.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter() }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter() }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
+  const profiles = createTenantProfileService({ repository });
+  const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
+  const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
   const api = express.Router();
   const allowedOrigin = new URL(publicUrl).origin;
@@ -41,6 +46,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
   api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
+  api.get('/admin/billing', run(async (req, res) => res.json(await billingService().listAdmin(req.actor))));
+  api.put('/admin/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().saveSubscriptionAdmin(req.actor, req.params.id, req.body) })));
+  api.post('/admin/tenants/:id/billing/sync', run(async (req, res) => res.json({ subscription: await billingService().syncAdmin(req.actor, req.params.id) })));
   api.get('/admin/catalogue/providers/google-places', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json({ provider: placesAdapter.status() }); }));
   api.post('/admin/catalogue/providers/google-places/search', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json(await placesAdapter.search(req.body)); }));
   api.get('/admin/catalogue', run(async (req, res) => res.json(await catalogue.listAdmin(req.actor, req.query))));
@@ -54,6 +62,10 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
     res.json({ user: await service.putUser(req.actor, req.params.uid, req.body) });
   }));
   api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
+  api.get('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.get(req.actor, req.params.id) })));
+  api.put('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.save(req.actor, req.params.id, req.body) })));
+  api.post('/tenants/:id/profile/submit', run(async (req, res) => res.json({ profile: await profiles.submit(req.actor, req.params.id) })));
+  api.get('/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().getTenant(req.actor, req.params.id) })));
   api.get('/tenants/:id/payments/onboarding', run(async (req, res) => res.json(await service.paymentOnboarding(req.actor, req.params.id))));
   api.post('/tenants/:id/payments/provider', run(async (req, res) => res.json(await service.selectPaymentProvider(req.actor, req.params.id, req.body))));
   api.put('/tenants/:id/integrations/:kind/:provider', run(async (req, res) => res.json({ integration: await service.saveIntegration(req.actor, req.params.id, req.params.kind, req.params.provider, req.body) })));
@@ -95,5 +107,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue };
+  return { app, service, catalogue, profiles, billing };
 }
