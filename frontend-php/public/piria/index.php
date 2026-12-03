@@ -1,6 +1,7 @@
 <?php
 declare(strict_types=1);
 header('Content-Type: text/html; charset=UTF-8');
+header('Cache-Control: no-cache, must-revalidate');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
@@ -53,9 +54,9 @@ $questions = [
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
-  <link rel="stylesheet" href="assets/assistant.css?v=15">
+  <link rel="stylesheet" href="assets/assistant.css?v=16">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
-  <link rel="stylesheet" href="assets/hero.css?v=1">
+  <link rel="stylesheet" href="assets/hero.css?v=2">
   <link rel="stylesheet" href="assets/platform.css?v=1">
   <link rel="stylesheet" href="assets/discovery.css?v=1">
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">

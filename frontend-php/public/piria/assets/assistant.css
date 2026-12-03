@@ -55,7 +55,8 @@ body:has(.assistant-dialog[open]){overflow:hidden}
 @media(max-width:600px){
  .assistant-launcher{right:16px;bottom:calc(19px + env(safe-area-inset-bottom,0px));gap:8px}
  .assistant-launcher-label{display:none}.assistant-launcher-portrait{width:60px;height:60px}
- .assistant-launcher.is-near-primary{top:calc(96px + env(safe-area-inset-top,0px));bottom:auto}
+ .assistant-launcher.is-near-primary{top:calc(96px + env(safe-area-inset-top,0px));bottom:auto;min-height:48px}
+ .assistant-launcher.is-near-primary .assistant-launcher-portrait{width:48px;height:48px}
  .assistant-dialog{left:10px;right:10px;top:calc(var(--assistant-vtop,0px) + 10px);bottom:auto;width:calc(100vw - 20px);height:calc(var(--assistant-vh,100dvh) - 20px);border-radius:24px}
  .assistant-dialog::backdrop{background:#05245459;backdrop-filter:blur(5px)}
  .assistant-header{min-height:78px;padding:14px 15px;gap:10px}.assistant-header-avatar{width:44px;height:44px;flex-basis:44px}.assistant-header h2{font-family:inherit;text-align:left;font-size:22px}.assistant-header p{font-size:13px}

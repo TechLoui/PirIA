@@ -1,3 +1,9 @@
+# Revisão v23 — capa mobile com mais paisagem
+
+A capa mobile reduz o mascarado para 58vw, limitado a 300px, à esquerda e com os chifres inteiros. A montagem de Piri ganha uma área própria no alto; ponte e cachoeira ficam visíveis à direita. Título, descrição e ações são centralizados na base sobre uma transição azul, sem a faixa branca. O balão da assistente passa a 48px quando está próximo da ação principal. A composição de desktop foi preservada.
+
+Conferência visual local no Chrome em 320×568, 360×568, 360×640 e 390×824: texto e ações legíveis, sem corte horizontal e com a paisagem visível. Captura em output/piria-mobile-hero-v23.png (360×640 CSS, 720×1280 pixels). PHP e HTTP 200 conferidos. A página passa a revalidar seu HTML; hero.css?v=2 e assistant.css?v=16 renovam os estilos. Pacotes completo v10 e isolado v23 conferidos por lista, tamanho e hashes. Publicação na Hostinger continua por upload do pacote.
+
 # Revisão v22 — participação em três etapas
 
 A seção Faça parte do PiriTur passa a uma lista ordenada com três cards: conversar com a equipe, preparar a apresentação e entrar na plataforma após aprovação. Usa os ícones 3D existentes, sem novas imagens ou chamadas externas. O contato comercial fica em um único botão destacado após as etapas, preservando o WhatsApp autorizado. A folha assets/participation.css é carregada depois das atuais, com três colunas no desktop e cards empilhados no celular.
@@ -97,14 +103,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v22/piria/
-output/PiriTour-PirIA-Hostinger-v22.zip
+output/PiriTour-PirIA-Hostinger-v23/piria/
+output/PiriTour-PirIA-Hostinger-v23.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v22`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v23`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v23
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v24
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
