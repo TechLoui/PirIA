@@ -3,25 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0755bc">
-  <meta name="description" content="PirIA · a plataforma e inteligência artificial de Pirenópolis.">
-  <title>PirIA · Pirenópolis na conversa</title>
+  <meta name="theme-color" content="#0c438d">
+  <meta name="description" content="Piritur · gestão da plataforma, dos clientes e da PirIA.">
+  <title>Piritur · Central de gestão</title>
   <link rel="stylesheet" href="/styles.css?v=piria-clients-1">
   <link rel="stylesheet" href="/catalogue.css?v=piria-city-1">
+  <link rel="stylesheet" href="/platform-admin.css?v=piritur-admin-1">
   <script defer src="/maps-provider.js?v=piria-maps-2"></script>
   <script defer src="/catalogue.js?v=piria-maps-2"></script>
-  <script defer src="/app.js?v=piria-clients-1"></script>
+  <script defer src="/platform-admin.js?v=piritur-admin-1"></script>
+  <script defer src="/app.js?v=piritur-admin-1"></script>
 </head>
 <body>
-  <div id="initial-loading" class="initial-loading" role="status"><span class="piria-name">Pir<span>IA</span><i></i></span><p>Preparando sua central…</p></div>
+  <div id="initial-loading" class="initial-loading" role="status"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"><p>Preparando sua central…</p></div>
   <main id="login-view" class="login-view" hidden>
     <div class="login-atmosphere" aria-hidden="true"><span class="aurora aurora-one"></span><span class="aurora aurora-two"></span><span class="aurora aurora-three"></span><span class="circuit-grid"></span></div>
     <div class="login-floating" aria-hidden="true"><img class="login-art art-chat" src="/assets/icons/chat.webp" alt="" data-decoration><img class="login-art art-brain" src="/assets/icons/brain.webp" alt="" data-decoration><img class="login-art art-phone" src="/assets/icons/phone.webp" alt="" data-decoration></div>
     <section class="login-card" aria-labelledby="login-title">
-      <a class="brand login-brand piria-wordmark" href="/" aria-label="PirIA, início"><span class="piria-name">Pir<span>IA</span><i></i></span><small>PIRENÓPOLIS NA CONVERSA</small></a>
+      <a class="brand login-brand piritur-brand" href="/" aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
       <p class="eyebrow">A PLATAFORMA DE PIRENÓPOLIS</p>
-      <h1 id="login-title">Sua empresa.<br>Uma cidade conectada.</h1>
-      <p class="muted">Entre para cuidar do seu espaço na PirIA.</p>
+      <h1 id="login-title">Bem-vindo à sua central.</h1>
+      <p class="muted">Entre para gerenciar o Piritur e o espaço da sua empresa.</p>
       <form id="login-form" class="stack">
         <label>E-mail<input id="login-email" type="email" autocomplete="username" required maxlength="254" placeholder="voce@empresa.com.br"></label>
         <label>Senha<span class="password-field"><input id="login-password" type="password" autocomplete="current-password" required maxlength="256" placeholder="Sua senha"><button id="password-toggle" class="icon-button" type="button" aria-label="Mostrar senha" aria-pressed="false"></button></span></label>
@@ -30,23 +32,23 @@
       </form>
       <div id="demo-entry" class="demo-entry" hidden><span class="tag">Demonstração local</span><p>Explore a gestão sem conectar WhatsApp, bancos ou dados de clientes reais. As alterações desta demonstração são temporárias.</p><button id="demo-login" class="button secondary full" type="button">Explorar a demonstração</button></div>
       <a class="button secondary full city-login-explore" href="/explorar">Explorar Pirenópolis ↗</a>
-      <p class="login-footer">PIRIA · POR NAGA SISTEMAS</p>
+      <p class="login-footer">PIRITUR · GESTÃO E TURISMO</p>
     </section>
   </main>
   <div id="app-view" class="app-shell" hidden>
     <button id="nav-shade" class="nav-shade" aria-label="Fechar menu" hidden></button>
     <aside id="sidebar" class="sidebar" aria-label="Menu principal">
-      <a class="brand piria-wordmark" href="/" aria-label="PirIA, início"><span class="piria-name">Pir<span>IA</span><i></i></span><small>PIRENÓPOLIS NA CONVERSA</small></a>
+      <a class="brand piritur-brand" href="/" aria-label="Piritur, início"><img class="piritur-brand-image" src="/assets/brand/piritur-matriz-assinatura-v10.webp" alt="Piritur" width="960" height="263"></a>
       <div class="sidebar-context"><span class="status-dot"></span><span id="sidebar-context">Gestão da plataforma</span></div>
       <nav id="navigation" class="navigation"></nav>
-      <div class="sidebar-bottom"><div class="avatar" id="user-avatar">P</div><div class="user-copy"><strong id="user-label">Equipe PirIA</strong><span id="user-role">Administrador</span></div><button id="logout" class="icon-button" type="button" aria-label="Sair da conta"></button></div>
+      <div class="sidebar-bottom"><div class="avatar" id="user-avatar">•</div><div class="user-copy"><strong id="user-label">Equipe Piritur</strong><span id="user-role">Administrador</span></div><button id="logout" class="icon-button" type="button" aria-label="Sair da conta"></button></div>
     </aside>
     <div class="workspace">
       <header class="topbar"><div class="topbar-left"><button id="menu-toggle" class="icon-button mobile-menu" type="button" aria-label="Abrir menu" aria-expanded="false"></button><div><span class="eyebrow muted-eyebrow" id="scope-label">GESTÃO DA PLATAFORMA</span><p id="breadcrumb">Visão geral</p></div></div><div class="tenant-picker"><label for="tenant-select">ESPAÇO DE TRABALHO</label><select id="tenant-select" aria-label="Selecionar espaço de trabalho"></select></div></header>
       <div id="demo-banner" class="demo-banner" hidden><span class="demo-indicator"></span><strong>Demonstração local</strong><span>Sem conexões externas ou vendas reais. Dados temporários.</span></div>
       <div id="error-banner" class="error-banner" role="alert" hidden><span id="error-message"></span><button id="retry-page" class="text-button" type="button">Tentar novamente</button><button id="dismiss-error" class="icon-button" type="button" aria-label="Dispensar aviso">×</button></div>
       <main id="page-content" class="page-content" tabindex="-1"></main>
-      <footer class="workspace-footer"><span><strong>PirIA</strong> · por Naga Sistemas.</span><span>Pirenópolis na conversa.</span></footer>
+      <footer class="workspace-footer"><span><strong>Piritur</strong> · Gestão da plataforma.</span><span>PirIA · Pirenópolis na conversa.</span></footer>
     </div>
   </div>
   <dialog id="editor-dialog" class="editor-dialog" aria-labelledby="dialog-title"><div class="dialog-header"><div><p class="eyebrow" id="dialog-eyebrow">GESTÃO DA PLATAFORMA</p><h2 id="dialog-title"></h2></div><button class="icon-button" id="dialog-close" type="button" aria-label="Fechar formulário">×</button></div><div id="dialog-body"></div></dialog>
