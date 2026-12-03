@@ -1,6 +1,20 @@
 # Conferência da página comercial PHP — 03/12/2026
 
-Revisão atual: v11, com composição 3D dos fornecedores em torno da PirIA. A validação visual local da seção foi concluída. A conferência do header e da capa na v10 está registrada abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+Revisão atual: v12, com símbolo central isolado da PirIA, conectores azuis mais visíveis e avatares na conversa ilustrativa. A validação visual local foi concluída em 320×568, 390×844 e 1366×900. As conferências anteriores de v11 e v10 estão registradas abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+
+## Ajuste da composição na revisão v12
+
+- Somente o símbolo da PirIA no centro exato, sem palavra abaixo, rotação ou card de fundo.
+- Conectores azuis com maior destaque entre as quatro marcas e o centro; espessura SVG constante no redimensionamento para preservar a leitura no celular.
+- Mesmas quatro imagens WebP da v11 para fornecedores, sem nova geração nessa composição. Estilo e marcação ajustados; backend e estado **“Conexões em preparação”** preservados.
+- Centro do símbolo coincide com o centro da composição, com diferença medida de 0px nos dois eixos nas três telas. Sem palavra abaixo; conectores azuis de 2px com `non-scaling-stroke`, visíveis na inspeção mobile. Ícones existentes e regra de movimento reduzido preservados.
+
+## Avatares da conversa na revisão v12
+
+- Cabeçalhos das mensagens com retrato de visitante fictício à direita e mascote à esquerda; nomes preservados em HTML acessível.
+- Novos arquivos locais: `assets/chat.css`, `assets/brand/chat/visitor.webp` e `assets/brand/chat/piria-avatar.webp`.
+- Falas e troca de fotografias durante o scroll preservadas; conversa continua ilustrativa, sem consultas a modelo de IA. O retrato não identifica cliente ou depoimento real.
+- Os seis avatares das três etapas carregaram e ficaram integralmente dentro dos respectivos balões nas três telas: 34px, 36px e 42px. Falas conferidas sem alteração; ao visitar a terceira etapa, a fotografia ativa correspondeu à cultura/Cavalhadas. Sem transbordamento horizontal nem erros de console. O viewport temporário foi restaurado e a prévia ficou aberta na conversa.
 
 ## Conexões na revisão v11
 
@@ -37,14 +51,14 @@ A seção “Menos procura. Mais encontros.” mostra três trocas ilustrativas:
 
 O catálogo continua como demonstração secundária. O gateway PHP preserva destino fixo, filtragem pública, lock e cache de 60 segundos. Seus oito testes offline foram aprovados sem chamadas externas; seu código não mudou nesta revisão visual. A consulta real e a paginação foram verificadas com 130 fichas. Links comerciais mantêm o WhatsApp autorizado `556282253764`, sem envio automático.
 
-PHP e JavaScript passaram na verificação de sintaxe na revisão atual. A hero e a composição dos fornecedores não fazem requisições ao catálogo durante carregamento ou rolagem.
+PHP e JavaScript passaram na verificação de sintaxe na revisão v12. A hero e a composição dos fornecedores não fazem requisições ao catálogo durante carregamento ou rolagem.
 
 ## Pacote e publicação
 
-A entrega atual é `output/PiriTour-PirIA-Hostinger-v11.zip`, com uma única pasta `piria/` e **39 arquivos verificados**, incluindo o novo CSS e os quatro símbolos 3D. O empacotador conferiu arquivos obrigatórios, lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no cabeçalho atual.
+A entrega atual é `output/PiriTour-PirIA-Hostinger-v12.zip`, com uma única pasta `piria/` e **42 arquivos**, mantendo o CSS e os quatro símbolos 3D existentes e acrescentando o CSS da conversa e dois avatares. O empacotador confere os arquivos e o ZIP por lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no cabeçalho atual.
 
-Pacote v11: **3.190.423 bytes**, SHA-256 `48bdf79eb99b00a12af75f62d4572a40d78ce46a1003d48546c8e7b07f0da969`. Lista, tamanho e conteúdo de cada entrada do ZIP correspondem à origem final.
+Pacote v12 verificado: **3.263.758 bytes**, SHA-256 `de1eccefcf6a8ab7677903a77f6ab4ba221c53daf693a948344583564bdf1c14`. Lista, tamanho e conteúdo de cada uma das 42 entradas do ZIP correspondem à origem final.
 
-A conferência visual da v11 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
+A conferência visual da v12 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
 
 Requisitos e upload em [README.md](README.md). Fontes, licenças e prompts em [ASSETS.md](ASSETS.md).

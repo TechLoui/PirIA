@@ -48,10 +48,11 @@ $questions = [
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=11">
-  <link rel="stylesheet" href="assets/header.css?v=11">
-  <link rel="stylesheet" href="assets/integrations.css?v=11">
-  <script src="assets/piria.js?v=11" defer></script>
+  <link rel="stylesheet" href="assets/piria.css?v=12">
+  <link rel="stylesheet" href="assets/header.css?v=12">
+  <link rel="stylesheet" href="assets/integrations.css?v=12">
+  <link rel="stylesheet" href="assets/chat.css?v=12">
+  <script src="assets/piria.js?v=12" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · PiriTour</title>
 </head>
 <body>
@@ -85,8 +86,8 @@ $questions = [
           <?php foreach ($conversations as $index => [$photo, $label, $question, $answer, $caption]): ?>
           <article class="conversation-step<?= $index === 0 ? ' is-current' : '' ?>" data-conversation-step="<?= $index ?>" aria-labelledby="conversation-question-<?= $index ?>">
             <span class="conversation-index" aria-hidden="true"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span><p class="conversation-stage-label"><?= esc($label) ?></p>
-            <div class="tourist-bubble"><span>Você</span><h3 id="conversation-question-<?= $index ?>"><?= esc($question) ?></h3></div>
-            <div class="piria-bubble glass-panel"><div class="piria-bubble-brand"><img src="assets/brand/piria-symbol.png" alt="" width="26" height="26" loading="lazy"><strong>PirIA</strong><i aria-hidden="true"></i></div><p><?= esc($answer) ?></p></div>
+            <div class="tourist-bubble"><div class="chat-speaker chat-speaker-visitor"><span>Você</span><img class="chat-avatar" src="assets/brand/chat/visitor.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div><h3 id="conversation-question-<?= $index ?>"><?= esc($question) ?></h3></div>
+            <div class="piria-bubble glass-panel"><div class="piria-bubble-brand chat-speaker"><img class="chat-avatar" src="assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><strong>PirIA</strong></div><p><?= esc($answer) ?></p></div>
           </article>
           <?php endforeach; ?>
         </div>
@@ -119,9 +120,9 @@ $questions = [
           <small>A ativação depende de cada fornecedor e da autorização do estabelecimento.</small>
         </div>
         <div class="connections-visual" role="group" aria-label="Sistemas com conexões em preparação: Artax, Hsystem, Tô de Férias e Paytour">
-          <svg class="connections-paths" viewBox="0 0 540 460" fill="none" aria-hidden="true"><g class="connections-traces"><path d="M125 110h55l90 115M420 120h-55l-95 105M110 345h70l90-120M430 350h-70l-90-125"/><path d="M125 120h49l96 116M420 130h-49l-101 106M110 355h76l84-119M430 360h-76l-84-124"/></g><g class="connections-nodes"><circle cx="180" cy="110" r="4"/><circle cx="365" cy="120" r="4"/><circle cx="180" cy="345" r="4"/><circle cx="360" cy="350" r="4"/></g></svg>
+          <svg class="connections-paths" viewBox="0 0 100 100" preserveAspectRatio="none" fill="none" aria-hidden="true"><g class="connections-traces"><path d="M27 23h10l13 27M76 25H63L50 50M26 76h11l13-26M77 77H64L50 50"/><path d="M27 26h8l15 24M76 28H65L50 50M26 73h9l15-23M77 74H66L50 50"/></g><g class="connections-nodes"><circle cx="37" cy="23" r=".8"/><circle cx="63" cy="25" r=".8"/><circle cx="37" cy="76" r=".8"/><circle cx="64" cy="77" r=".8"/></g></svg>
           <div class="connections-orbit" aria-hidden="true"></div>
-          <div class="connections-hub" aria-hidden="true"><img src="assets/brand/piria-symbol.png" alt="" width="256" height="256" loading="lazy" decoding="async"><strong>PirIA</strong></div>
+          <div class="connections-hub" aria-hidden="true"><img src="assets/brand/piria-symbol.png" alt="" width="256" height="256" loading="lazy" decoding="async"></div>
           <figure class="provider-token provider-artax"><img src="assets/brand/integrations/artax-3d.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>Artax</figcaption></figure>
           <figure class="provider-token provider-hsystem"><img src="assets/brand/integrations/hsystem-3d.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>Hsystem</figcaption></figure>
           <figure class="provider-token provider-todeferias"><img src="assets/brand/integrations/todeferias-3d.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><figcaption>Tô de Férias</figcaption></figure>

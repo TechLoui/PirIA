@@ -58,3 +58,11 @@ Os quatro arquivos em `public/piria/assets/brand/integrations/` foram gerados co
 | `paytour-3d.webp` | [Página pública Paytour](https://admin.paytour.com.br/admin), [marca oficial](https://admin.paytour.com.br/frontend/admin/images/icon-paytour.png). Somente o símbolo roxo à esquerda foi usado como referência. |
 
 Saída final: quatro WebPs de **400×400 com alfa real**, totalizando **75.220 bytes**. Redução e compressão preservam a transparência. Prompts completos estão em [asset-prompts.json](asset-prompts.json), chaves `piria_provider_*_3d`, com modo, referências e arquivo final. A constelação e as linhas de conexão são compostas em HTML/CSS/SVG; cada ícone flutua separadamente com movimento suave por `transform`, desativado quando o visitante prefere movimento reduzido. Os nomes são texto HTML, sem depender da leitura da imagem. Não há chamadas aos sistemas para essa ilustração.
+
+## Avatares da conversa ilustrativa
+
+`public/piria/assets/brand/chat/visitor.webp` e `piria-avatar.webp` são imagens de 400×400 geradas com a ferramenta integrada **image_gen**, com fundo opaco próprio para recorte circular. A visitante é uma personagem fictícia, criada para a demonstração, sem representar cliente real ou depoimento. A imagem PirIA é um retrato aproximado da mascote existente, usada como referência de identidade. Prompts completos: `piria_chat_visitor` e `piria_chat_mascot` em [asset-prompts.json](asset-prompts.json). Os arquivos somam 71.768 bytes e são hospedados localmente; os nomes e mensagens continuam em HTML. A conversa permanece identificada como ilustrativa.
+
+## Estudos de identidade Piritur
+
+As três sugestões visuais solicitadas para a plataforma foram reunidas na prancha exploratória `output/piritur-identity/conceitos-piritur-v1.png`: Caminhos de Piri, Alma do Cerrado e Piri em movimento. Modo: ferramenta integrada **image_gen**, geração de prancha com três direções, sem referência de terceiros. O prompt integral fica em `output/piritur-identity/prompt.json`. São estudos para avaliação, sem aplicação automática ao site, sem alteração da marca PirIA e sem definir um logotipo final. As imagens de aplicação na prancha são ilustrações conceituais.

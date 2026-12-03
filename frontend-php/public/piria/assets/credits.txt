@@ -88,3 +88,8 @@ Tô de Férias: https://www.todeferias.com.br/
 Referência: https://www.todeferias.com.br/favicons/apple-icon-180x180.png
 Paytour: https://admin.paytour.com.br/admin
 Referência: https://admin.paytour.com.br/frontend/admin/images/icon-paytour.png
+
+Avatares da conversa ilustrativa
+brand/chat/visitor.webp: retrato fotográfico de personagem fictícia gerado com image_gen para a demonstração; não representa cliente ou depoimento real.
+brand/chat/piria-avatar.webp: retrato aproximado da mascote PirIA existente, gerado com image_gen usando a identidade fornecida como referência.
+Nomes e mensagens são texto HTML; as imagens são ilustrações da demonstração.

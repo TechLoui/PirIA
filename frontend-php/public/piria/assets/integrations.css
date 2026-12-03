@@ -11,14 +11,14 @@
 .connections-visual{position:relative;isolation:isolate;width:100%;max-width:540px;aspect-ratio:54/46;justify-self:center;min-width:0}
 .connections-visual::before{content:'';position:absolute;inset:14% 6%;z-index:-2;border-radius:50%;background:radial-gradient(ellipse,#fff 4%,#ffffff9c 42%,#d3e7ff00 73%);pointer-events:none}
 .connections-paths{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.connections-traces{stroke:#91b8ee;stroke-width:1.2;opacity:.5}
-.connections-traces>path+path{stroke:#d1e2f9;opacity:.8}
-.connections-nodes{stroke:#91b8ee;stroke-width:1.2;fill:#f0f7ff}
-.connections-orbit{position:absolute;left:50%;top:49%;width:48%;aspect-ratio:1;border:1px solid #b2cff339;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.connections-traces{stroke:#4e92ec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.connections-traces>path,.connections-nodes>circle{vector-effect:non-scaling-stroke}
+.connections-traces>path+path{stroke:#8bb8f2;stroke-width:1;opacity:.5}
+.connections-nodes{stroke:#fff;stroke-width:1.2;fill:#4e92ec}
+.connections-orbit{position:absolute;left:50%;top:50%;width:48%;aspect-ratio:1;border:1px solid #b2cff339;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
 .connections-orbit::before{content:'';position:absolute;inset:15px;border:1px dashed #bfd5f33b;border-radius:50%}
-.connections-hub{position:absolute;left:50%;top:49%;width:24%;aspect-ratio:1;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;padding:12px;border:1px solid #fff;border-radius:28%;background:linear-gradient(140deg,#ffffffed,#f4f9ffdb);box-shadow:0 15px 38px #0c4aaa13,inset 0 2px 1px #fff;transform:translate(-50%,-50%) rotate(-6deg)}
-.connections-hub>img{width:67%;height:auto;max-height:68%;object-fit:contain}
-.connections-hub>strong{font-size:clamp(16px,1.6vw,22px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--navy)}
+.connections-hub{position:absolute;left:50%;top:50%;width:24%;aspect-ratio:1;display:grid;place-items:center;padding:0;border:0;background:radial-gradient(circle,#f8fbff 45%,#f8fbff00 72%);transform:translate(-50%,-50%)}
+.connections-hub>img{width:100%;height:100%;max-height:none;object-fit:contain;filter:drop-shadow(0 4px 10px #06318116)}
 .provider-token{position:absolute;width:34%;margin:0;text-align:center;animation:provider-float 6s ease-in-out infinite;will-change:transform}
 .provider-token>img{width:100%;height:auto;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 13px 13px #06318112)}
 .provider-token>figcaption{position:relative;margin-top:-4px;font-size:15px;line-height:1.5;font-weight:800;letter-spacing:-.025em;color:#234f8b;text-shadow:0 1px 10px #fff}
@@ -36,7 +36,7 @@
  .network-panel.connections-panel{grid-template-columns:1fr;padding:34px 32px;gap:22px}
  .connections-copy{padding:0}.connections-copy h2{font-size:42px}.connections-copy>p:not(.eyebrow){max-width:500px;font-size:14px}
  .connections-copy>small{max-width:470px}.connections-visual{max-width:455px}
- .provider-token>figcaption{font-size:15px}.connections-hub>strong{font-size:20px}
+ .provider-token>figcaption{font-size:15px}
 }
 @media(max-width:600px){
  .network-panel.connections-panel{padding:29px 23px 25px;gap:29px;border-radius:25px;overflow:hidden}
@@ -50,13 +50,13 @@
  .provider-token{width:37%}.provider-token>figcaption{font-size:13px;margin-top:-1px}
  .provider-artax{left:-1%;top:0}.provider-hsystem{right:-1%;top:2%}
  .provider-todeferias{left:-2%;bottom:0}.provider-paytour{right:-2%;bottom:0}
- .connections-hub{width:24%;padding:8px;gap:3px}.connections-hub>strong{font-size:16px}
- .connections-traces{stroke-width:1.5}.connections-orbit{width:46%}
+ .connections-hub{width:24%}
+ .connections-orbit{width:46%}
 }
 @media(max-width:350px){
  .network-panel.connections-panel{padding-inline:19px;gap:27px}
  .connections-copy h2{font-size:32px}.connections-copy>.connections-cta{font-size:11px;padding-inline:13px}
- .provider-token>figcaption{font-size:12px}.connections-hub>strong{font-size:14px}
+ .provider-token>figcaption{font-size:12px}
 }
 /* Put the symbols immediately after the title on a phone. */
 @media(max-width:600px){
