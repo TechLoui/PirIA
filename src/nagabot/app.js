@@ -9,15 +9,17 @@ import { createGooglePlacesAdapter } from './places.js';
 import { requireSuperadmin, resolveActor } from './policy.js';
 import { createTenantProfileService } from './profile.js';
 import { createPlatformBillingService } from './billing.js';
+import { createConfiguredPublicChat } from './public-chat.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter() }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
+  const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const profiles = createTenantProfileService({ repository });
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
@@ -76,6 +78,15 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicCatalogue = express.Router();
   publicCatalogue.use(rateLimit({ windowMs: 60_000, limit: 90, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de consultar novamente.', code: 'RATE_LIMITED' } }));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
+  const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
+  const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
+  publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));
+  publicCatalogue.post('/chat', chatLimit, (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (!chatOrigins.has(req.get('origin'))) return res.status(403).json({ error: 'Origem não autorizada.', code: 'ORIGIN_REJECTED' });
+    if (!req.is('application/json')) return res.status(415).json({ error: 'Envie os dados como JSON.', code: 'JSON_REQUIRED' });
+    next();
+  }, express.json({ limit: '48kb' }), run(async (req, res) => res.json(await publicChat.chat(req.body))));
   app.use('/api/piria', publicCatalogue);
   let healthCheck, lastHealth;
   const checkHealth = () => {
@@ -107,5 +118,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, billing };
+  return { app, service, catalogue, profiles, billing, publicChat };
 }
