@@ -76,9 +76,19 @@ Saída final: quatro WebPs de **400×400 com alfa real**, totalizando **75.220 b
 
 `public/piria/assets/brand/chat/visitor.webp` e `piria-avatar.webp` são imagens de 400×400 geradas com a ferramenta integrada **image_gen**, com fundo opaco próprio para recorte circular. A visitante é uma personagem fictícia, criada para a demonstração, sem representar cliente real ou depoimento. A imagem PirIA é um retrato aproximado da mascote existente, usada como referência de identidade. Prompts completos: `piria_chat_visitor` e `piria_chat_mascot` em [asset-prompts.json](asset-prompts.json). Os arquivos somam 71.768 bytes e são hospedados localmente; os nomes e mensagens continuam em HTML. A conversa permanece identificada como ilustrativa.
 
-## Estudos de identidade Piritur
+## Apresentação visual da plataforma — 03/12/2026
+
+Os três ícones de `public/piria/assets/brand/platform/` foram gerados com a ferramenta integrada **image_gen**: `apresentacao.webp` (fotos e localização), `conversa.webp` (balões) e `roteiro.webp` (mapa e marcador). A imagem existente `brand/benefits/descoberta.webp` foi usada somente como referência de materiais, luz e cores. Os prompts integrais e o modo de geração estão em [platform-icon-prompts.json](platform-icon-prompts.json).
+
+Cada asset de produção tem 400×400 e transparência real, validada no canal alfa. Foram exportados para WebP sem retoques de conteúdo e somam **50.212 bytes**. Os PNGs originais foram copiados para `output/piria-platform-v1/`, preservando também os arquivos gerados em `.codex/generated_images/`. Os ícones são ilustrações funcionais, sem representar um estabelecimento ou marco turístico específico.
+
+A foto que acompanha o bloco é a fotografia real já licenciada da Matriz do Rosário (`assets/photos/cidade.webp`), de Augusto Miranda/MTur, em domínio público. A imagem é exibida inteira, com legenda e link para os créditos existentes; não foi gerada uma fotografia fictícia nem alterada a arquitetura.
+
+## Assinatura PiriTur na página PirIA
 
 Na revisão da página comercial de 03/12/2026, `public/piria/assets/brand/piritur-logo.webp` reutiliza exatamente os bytes da assinatura da Matriz já aplicada em `public/assets/piritur/brand/piritur.webp`, sem uma nova geração ou redesenho. SHA-256: `282d10822aad56d479151fde5cd7d047521ed8e49aefce0733c80f90d49b3a43`. A cópia local permite entregar `/piria/` isoladamente sem depender da pasta de imagens da página principal. Ela é usada no cabeçalho, na relação entre as duas marcas e no rodapé; a versão branca sobre a capa é um filtro CSS, preservando as cores originais no cabeçalho com superfície clara.
+
+## Estudos de identidade Piritur
 
 As três sugestões visuais solicitadas para a plataforma foram reunidas na prancha exploratória `output/piritur-identity/conceitos-piritur-v1.png`: Caminhos de Piri, Alma do Cerrado e Piri em movimento. Modo: ferramenta integrada **image_gen**, geração de prancha com três direções, sem referência de terceiros. O prompt integral fica em `output/piritur-identity/prompt.json`. São estudos para avaliação, sem aplicação automática ao site, sem alteração da marca PirIA e sem definir um logotipo final. As imagens de aplicação na prancha são ilustrações conceituais.
 

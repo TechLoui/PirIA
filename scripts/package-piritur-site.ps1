@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v4',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v5',
     [switch]$Check
 )
 
@@ -15,7 +15,7 @@ $piriturPrivatePolicy = "Require all denied" + [Environment]::NewLine
 $piriturMaxBytes = 50MB
 
 if (!$piriturOutput.StartsWith($piriturOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v5 para outra versao.'
+    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v6 para outra versao.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -94,7 +94,8 @@ function Get-PiriTurInputs {
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php',
         'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
-        'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/mobile.css', 'piria/assets/hero.css',
+        'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css',
+        'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
         'piria/assets/header-shape.svg', 'piria/assets/header-shape-mobile.svg',
         'piria/assets/fonts/manrope-latin.woff2', 'piria/assets/fonts/manrope-OFL.txt',
         'piria/assets/brand/piria-logo.webp', 'piria/assets/brand/piria-mascot.webp', 'piria/assets/brand/piria-symbol.png', 'piria/assets/brand/piritur-logo.webp',
@@ -200,7 +201,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piriturOutput) -or (Test-Path -LiteralPath $piriturZip)) {
-    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v5 para outra versao.'
+    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v6 para outra versao.'
 }
 [System.IO.Directory]::CreateDirectory($piriturOutput) | Out-Null
 foreach ($piriturInput in $piriturInputs) {

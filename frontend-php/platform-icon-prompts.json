@@ -1,0 +1,38 @@
+[
+  {
+    "id": "apresentacao",
+    "prompt": "Use case: stylized-concept. Asset type: one polished 3D icon for the PirIA / PiriTur tourism website. Input image is a STYLE REFERENCE ONLY for blue-and-white ceramic material, soft studio light and rounded sculptural volumes; create a NEW subject, do not reproduce the pin or magnifier. Palette: cobalt blue #075be8, deep navy and porcelain white, restrained pale blue glass accents. One compact coherent 3/4-view object, centered, strong simple silhouette legible at 64px, generous 12% clear padding, no pedestal or tile. Real transparent background with alpha, no opaque backdrop, no surrounding glow, no ground plane, no text, no letters, no logo, no watermark, no circuits, no robot, no futuristic decoration. Subject: two small overlapping framed photo prints, the front print showing only a simple blue mountain and sun relief, with a small cobalt location marker attached to one corner. Communicates presenting a local business with photos and location. This is an abstract functional icon, not a depiction of a named real landmark.",
+    "mode": "built-in image_gen",
+    "reference": "frontend-php/public/piria/assets/brand/benefits/descoberta.webp",
+    "transparent_background": true,
+    "savedOutput": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a22531-35d6-7431-a108-d7f2ba19ea32\\exec-f7b6a397-17aa-4fbb-8eea-9f096bcfea0d.png",
+    "productionAsset": "frontend-php/public/piria/assets/brand/platform/apresentacao.webp",
+    "originalCopy": "output/piria-platform-v1/apresentacao.png",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "conversa",
+    "prompt": "Use case: stylized-concept. Asset type: one polished 3D icon for the PirIA / PiriTur tourism website. Input image is a STYLE REFERENCE ONLY for blue-and-white ceramic material, soft studio light and rounded sculptural volumes; create a NEW subject, do not reproduce the pin or magnifier. Palette: cobalt blue #075be8, deep navy and porcelain white, restrained pale blue glass accents. One compact coherent 3/4-view object, centered, strong simple silhouette legible at 64px, generous 12% clear padding, no pedestal or tile. Real transparent background with alpha, no opaque backdrop, no surrounding glow, no ground plane, no text, no letters, no logo, no watermark, no circuits, no robot, no futuristic decoration. Subject: two overlapping rounded speech bubbles, one cobalt blue and one porcelain white, each as a clean solid ceramic form. The front white bubble has three small cobalt dots as a typing indicator. Communicates a welcoming helpful conversation. No extra objects.",
+    "mode": "built-in image_gen",
+    "reference": "frontend-php/public/piria/assets/brand/benefits/descoberta.webp",
+    "transparent_background": true,
+    "savedOutput": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a22531-35d6-7431-a108-d7f2ba19ea32\\exec-2d4f0d6b-2d22-4cd7-b302-6b34d9561554.png",
+    "productionAsset": "frontend-php/public/piria/assets/brand/platform/conversa.webp",
+    "originalCopy": "output/piria-platform-v1/conversa.png",
+    "width": 400,
+    "height": 400
+  },
+  {
+    "id": "roteiro",
+    "prompt": "Use case: stylized-concept. Asset type: one polished 3D icon for the PirIA / PiriTur tourism website. Input image is a STYLE REFERENCE ONLY for blue-and-white ceramic material, soft studio light and rounded sculptural volumes; create a NEW subject, do not reproduce the pin or magnifier. Palette: cobalt blue #075be8, deep navy and porcelain white, restrained pale blue glass accents. One compact coherent 3/4-view object, centered, strong simple silhouette legible at 64px, generous 12% clear padding, no pedestal or tile. Real transparent background with alpha, no opaque backdrop, no surrounding glow, no ground plane, no text, no letters, no logo, no watermark, no circuits, no robot, no futuristic decoration. Subject: a compact folded three-panel paper map rendered in porcelain white with a restrained pale blue route line, and one rounded cobalt blue location pin standing on it. Communicates finding places for a tourist itinerary. No text, compass letters, paths outside the map, currency or booking symbols.",
+    "mode": "built-in image_gen",
+    "reference": "frontend-php/public/piria/assets/brand/benefits/descoberta.webp",
+    "transparent_background": true,
+    "savedOutput": "C:\\Users\\Lenovo\\.codex\\generated_images\\01a22531-35d6-7431-a108-d7f2ba19ea32\\exec-063c25eb-0d93-4ddf-8ebb-553dfd3c54f9.png",
+    "productionAsset": "frontend-php/public/piria/assets/brand/platform/roteiro.webp",
+    "originalCopy": "output/piria-platform-v1/roteiro.png",
+    "width": 400,
+    "height": 400
+  }
+]

@@ -56,6 +56,7 @@ $questions = [
   <link rel="stylesheet" href="assets/assistant.css?v=15">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=1">
+  <link rel="stylesheet" href="assets/platform.css?v=1">
   <script src="assets/piria.js?v=14" defer></script>
   <script src="assets/assistant.js?v=15" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
@@ -88,7 +89,43 @@ $questions = [
       <a class="hero-photo-credit" href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Montagem ilustrativa de Pirenópolis · Créditos ↗</a>
     </section>
     <div class="positioning-strip shell"><span>Pirenópolis na conversa.</span><p>Negócios locais. <strong>Novas conexões.</strong></p><a href="#a-piria" aria-label="Conhecer a PirIA"><span aria-hidden="true">↓</span></a></div>
-    <section class="platform-section shell" id="a-piria" aria-labelledby="platform-title"><div class="section-label"><span>01 /</span><p>UMA IDEIA COM A CARA DE PIRI</p></div><div class="platform-grid"><div class="platform-title"><h2 id="platform-title">Seu negócio <br>faz parte de <em>Piri.</em></h2></div><div class="platform-copy glass-panel"><p class="lead">Uma assistente para conectar visitantes e negócios locais.</p><p>Estamos construindo o <strong>Piritur</strong> para reunir negócios e experiências de Pirenópolis. A <strong>PirIA</strong>, sua assistente, ajuda o visitante a descobrir a cidade.</p><div class="brand-relationship"><a class="platform-brand" href="/" aria-label="Conheça o PiriTur"><img src="assets/brand/piritur-logo.webp" alt="PiriTur" width="960" height="263" loading="lazy" decoding="async"></a><i aria-hidden="true"></i><img src="assets/brand/piria-logo.webp" alt="PirIA" width="130" height="45" loading="lazy"></div><p class="relationship-caption">Sua empresa no Piritur. <br>Sua história na conversa.</p></div></div></section>
+    <section class="platform-section shell" id="a-piria" aria-labelledby="platform-title">
+      <header class="platform-heading">
+        <div><p class="eyebrow">DA CIDADE À CONVERSA</p><h2 id="platform-title">Quem vem a Piri<br><em>pode encontrar você.</em></h2></div>
+        <p>O PiriTur apresenta os lugares. A PirIA ajuda cada visitante a descobrir o que combina com a viagem dele.</p>
+      </header>
+      <div class="platform-overview">
+        <div class="platform-visual">
+          <figure class="platform-portrait">
+            <img src="assets/photos/cidade.webp" alt="Fachada completa da Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis." width="1400" height="935" loading="lazy" decoding="async">
+            <figcaption><span>Matriz do Rosário · Pirenópolis</span><a href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos da foto</a></figcaption>
+          </figure>
+          <div class="platform-signatures">
+            <div class="platform-brand-pair" aria-label="PiriTur, a plataforma; PirIA, a assistente">
+              <a href="/" aria-label="Conheça o PiriTur"><img class="platform-piritur" src="assets/brand/piritur-logo.webp" alt="PiriTur" width="960" height="263" loading="lazy" decoding="async"></a>
+              <span class="platform-brand-join" aria-hidden="true"></span>
+              <a href="#inicio" aria-label="Conheça a PirIA"><img class="platform-piria" src="assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async"></a>
+            </div>
+            <p>Os lugares no PiriTur. A conversa com a PirIA.</p>
+          </div>
+        </div>
+        <div class="platform-journey" aria-label="Como seu negócio faz parte da descoberta">
+          <article class="platform-moment">
+            <div class="platform-icon"><img src="assets/brand/platform/apresentacao.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
+            <div><h3>Apresente seu negócio.</h3><p>Fotos, localização e informações mostram o que você oferece.</p></div>
+          </article>
+          <article class="platform-moment">
+            <div class="platform-icon"><img src="assets/brand/platform/conversa.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
+            <div><h3>Entre na conversa.</h3><p>A PirIA apresenta opções para o que cada visitante quer viver.</p></div>
+          </article>
+          <article class="platform-moment">
+            <div class="platform-icon"><img src="assets/brand/platform/roteiro.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
+            <div><h3>Facilite o próximo passo.</h3><p>Seus canais oficiais ajudam quem se interessou a falar com você.</p></div>
+          </article>
+          <a class="platform-discover-link" href="#beneficios">Conheça as vantagens para o seu negócio</a>
+        </div>
+      </div>
+    </section>
     <section class="benefits-section" id="beneficios" aria-labelledby="benefits-title"><div class="shell"><div class="section-label"><span>02 /</span><p>MAIS CONTEXTO. MAIS POSSIBILIDADES.</p></div><div class="section-heading"><h2 id="benefits-title">Mais motivos <br>para <em>participar.</em></h2><p>Informações que apresentam seu negócio <br>e ajudam o visitante a escolher.</p></div><div class="benefits-grid">
       <?php foreach ($benefits as [$icon, $number, $title, $description]): ?>
       <article class="benefit-card glass-panel benefit-<?= esc($icon) ?>"><span class="benefit-number"><?= esc($number) ?></span><img src="assets/brand/benefits/<?= esc($icon) ?>.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h3><?= esc($title) ?></h3><p><?= esc($description) ?></p></article>
