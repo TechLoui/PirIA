@@ -48,11 +48,12 @@ $questions = [
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=12">
-  <link rel="stylesheet" href="assets/header.css?v=12">
-  <link rel="stylesheet" href="assets/integrations.css?v=12">
-  <link rel="stylesheet" href="assets/chat.css?v=12">
-  <script src="assets/piria.js?v=12" defer></script>
+  <link rel="stylesheet" href="assets/piria.css?v=13">
+  <link rel="stylesheet" href="assets/header.css?v=13">
+  <link rel="stylesheet" href="assets/integrations.css?v=13">
+  <link rel="stylesheet" href="assets/chat.css?v=13">
+  <link rel="stylesheet" href="assets/customer-support.css?v=13">
+  <script src="assets/piria.js?v=13" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · PiriTour</title>
 </head>
 <body>
@@ -78,6 +79,23 @@ $questions = [
       <article class="benefit-card glass-panel benefit-<?= esc($icon) ?>"><span class="benefit-number"><?= esc($number) ?></span><img src="assets/brand/benefits/<?= esc($icon) ?>.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h3><?= esc($title) ?></h3><p><?= esc($description) ?></p></article>
       <?php endforeach; ?>
     </div><p class="benefits-note">Os recursos serão liberados conforme a implantação da plataforma e as conexões de cada estabelecimento.</p></div></section>
+    <section class="support-section shell" id="atendimento" aria-labelledby="support-title">
+      <div class="support-heading">
+        <div><p class="eyebrow">CADA VISITANTE, UMA NOVA CONVERSA</p><h2 id="support-title">Receber bem.<br><em>Ajudar a escolher.</em></h2></div>
+        <div class="support-intro"><span class="support-status"><i aria-hidden="true"></i> Em preparação</span><p>Estamos preparando a PirIA para aproximar quem visita Piri do que seu negócio tem de especial.</p></div>
+      </div>
+      <div class="support-grid">
+        <article class="support-card support-multilingual">
+          <div class="support-illustration"><span class="support-halo" aria-hidden="true"></span><img src="assets/brand/benefits/multilingue.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
+          <div class="support-card-copy"><p class="support-kicker">ATENDIMENTO MULTILÍNGUE</p><h3>Piri na língua<br>de quem chega.</h3><p>Uma conversa acolhedora para visitantes de diferentes países. A proposta é ajudar a entender o que sua empresa oferece e descobrir como viver essa experiência em Pirenópolis.</p></div>
+        </article>
+        <article class="support-card support-sales">
+          <div class="support-illustration"><span class="support-halo" aria-hidden="true"></span><img src="assets/brand/benefits/apoio-vendas.webp" alt="" width="400" height="400" loading="lazy" decoding="async"></div>
+          <div class="support-card-copy"><p class="support-kicker">APOIO À VENDA</p><h3>Da dúvida<br>ao próximo passo.</h3><p>Fotos, opções e informações do seu negócio para ajudar na escolha. Da primeira pergunta ao contato ou à reserva, conforme as conexões disponíveis e autorizadas.</p></div>
+        </article>
+      </div>
+      <div class="support-invitation"><p>Mais contexto para o turista.<br><strong>Mais espaço para a sua história.</strong></p><a class="button button-blue" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio nessa conversa <span aria-hidden="true">↗</span></a></div>
+    </section>
     <section class="conversation-section shell" id="conversa" aria-labelledby="conversation-title">
       <div class="section-label"><span>03 /</span><p>UMA VONTADE VIRA CAMINHO</p></div>
       <div class="section-heading conversation-heading"><h2 id="conversation-title">Menos procura.<br>Mais <em>encontros.</em></h2><div><p>Do Centro Histórico ao Cerrado,<br>uma conversa pode conectar a próxima descoberta.</p><span class="illustrative-label"><i aria-hidden="true"></i> Conversa ilustrativa</span></div></div>

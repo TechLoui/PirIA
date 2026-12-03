@@ -1,6 +1,14 @@
 # Conferência da página comercial PHP — 03/12/2026
 
-Revisão atual: v12, com símbolo central isolado da PirIA, conectores azuis mais visíveis e avatares na conversa ilustrativa. A validação visual local foi concluída em 320×568, 390×844 e 1366×900. As conferências anteriores de v11 e v10 estão registradas abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+Revisão atual: v13, com seção dedicada a atendimento multilíngue e apoio a vendas. A validação visual local foi concluída em 320×568, 390×844, 768×1024 e 1366×900. As conferências anteriores de v12, v11 e v10 estão registradas abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+
+## Atendimento na revisão v13
+
+- Nova seção `#atendimento` entre vantagens e conversa ilustrativa, apresentando atendimento multilíngue e apoio à jornada de compra.
+- Estilo local `assets/customer-support.css` e dois ícones transparentes de 400×400: `assets/brand/benefits/multilingue.webp` e `assets/brand/benefits/apoio-vendas.webp`.
+- Capacidades apresentadas como planejadas/em desenvolvimento; a página em construção não oferece chat LLM ao vivo nem garante idiomas, vendas, integrações ou reservas operacionais. Nenhuma nova API ou mudança de backend nesta revisão.
+- Os dois ícones carregaram em todas as telas. Alfa real verificado nos arquivos; 42.298 bytes no total. Cards em uma coluna no celular e duas no tablet/desktop; imagens integralmente dentro dos cards e títulos abaixo delas, sem colisões ou transbordamento horizontal. Console sem erros.
+- Indicação “Em preparação” conferida, com CTA para o contato existente. Conteúdo e nova seção inspecionados no navegador; viewport temporário restaurado e prévia local deixada no atendimento.
 
 ## Ajuste da composição na revisão v12
 
@@ -51,14 +59,14 @@ A seção “Menos procura. Mais encontros.” mostra três trocas ilustrativas:
 
 O catálogo continua como demonstração secundária. O gateway PHP preserva destino fixo, filtragem pública, lock e cache de 60 segundos. Seus oito testes offline foram aprovados sem chamadas externas; seu código não mudou nesta revisão visual. A consulta real e a paginação foram verificadas com 130 fichas. Links comerciais mantêm o WhatsApp autorizado `556282253764`, sem envio automático.
 
-PHP e JavaScript passaram na verificação de sintaxe na revisão v12. A hero e a composição dos fornecedores não fazem requisições ao catálogo durante carregamento ou rolagem.
+PHP e JavaScript passaram na verificação de sintaxe na revisão v13. A hero, a composição dos fornecedores e a nova dobra de atendimento não fazem requisições ao catálogo durante carregamento ou rolagem.
 
 ## Pacote e publicação
 
-A entrega atual é `output/PiriTour-PirIA-Hostinger-v12.zip`, com uma única pasta `piria/` e **42 arquivos**, mantendo o CSS e os quatro símbolos 3D existentes e acrescentando o CSS da conversa e dois avatares. O empacotador confere os arquivos e o ZIP por lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no cabeçalho atual.
+A entrega atual é `output/PiriTour-PirIA-Hostinger-v13.zip`, com uma única pasta `piria/` e **45 arquivos**, acrescentando o CSS de atendimento e os dois ícones aos 42 arquivos anteriores. O empacotador confere arquivos e ZIP por lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no cabeçalho atual.
 
-Pacote v12 verificado: **3.263.758 bytes**, SHA-256 `de1eccefcf6a8ab7677903a77f6ab4ba221c53daf693a948344583564bdf1c14`. Lista, tamanho e conteúdo de cada uma das 42 entradas do ZIP correspondem à origem final.
+Pacote v13 verificado: **3.308.667 bytes**, SHA-256 `2ff7e910ba5e5934c36f09cb8f874d5e5dda51d68588b8b920b244770f414b53`. Lista, tamanho e conteúdo das 45 entradas do ZIP correspondem à origem final.
 
-A conferência visual da v12 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
+A conferência visual da v13 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
 
 Requisitos e upload em [README.md](README.md). Fontes, licenças e prompts em [ASSETS.md](ASSETS.md).

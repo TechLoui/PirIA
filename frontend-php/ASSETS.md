@@ -66,3 +66,9 @@ Saída final: quatro WebPs de **400×400 com alfa real**, totalizando **75.220 b
 ## Estudos de identidade Piritur
 
 As três sugestões visuais solicitadas para a plataforma foram reunidas na prancha exploratória `output/piritur-identity/conceitos-piritur-v1.png`: Caminhos de Piri, Alma do Cerrado e Piri em movimento. Modo: ferramenta integrada **image_gen**, geração de prancha com três direções, sem referência de terceiros. O prompt integral fica em `output/piritur-identity/prompt.json`. São estudos para avaliação, sem aplicação automática ao site, sem alteração da marca PirIA e sem definir um logotipo final. As imagens de aplicação na prancha são ilustrações conceituais.
+
+## Atendimento multilíngue e apoio à venda
+
+`public/piria/assets/brand/benefits/multilingue.webp` e `apoio-vendas.webp` foram gerados com a ferramenta integrada **image_gen**, usando `atendimento.webp` como referência de material/iluminação. São WebPs de 400×400 com transparência real verificada, somando **42.298 bytes**. O primeiro mostra globo e balões de idiomas; o segundo combina conversa, calendário de reserva e seta. Não usam bandeiras nacionais, valores financeiros ou promessa de resultado. Prompts completos: `piria_multilingue` e `piria_apoio_vendas` em [asset-prompts.json](asset-prompts.json). A seção apresenta capacidades planejadas, com indicação de preparação, e não faz chamadas a APIs.
+
+A proposta posterior de monograma P/Ponte do Carmo, ajustada às cores vermelho, branco e madeira da ponte, fica em `output/piritur-identity/monograma-p-ponte-cores-v5.png`, com prompt e crédito da fotografia em `prompt-p-ponte-cores-v5.json`. É uma prancha de avaliação, não aplicada ao site. Referência da Ponte do Carmo: Fronteira, [CC BY-SA 4.0](https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg); foto usada como referência e aplicação conceitual, sem representar um logotipo oficial.
