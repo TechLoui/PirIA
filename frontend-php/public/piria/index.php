@@ -7,13 +7,21 @@ header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-sr
 function esc(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $contactUrl = 'https://wa.me/556282253764?text=' . rawurlencode('Olá! Quero saber como integrar meu negócio à PirIA, no PiriTour.');
 $benefits = [
-    ['descoberta', '01', 'Faça parte da descoberta.', 'Seja encontrado por quem procura onde ficar, comer ou viver uma experiência em Piri.'],
-    ['vitrine', '02', 'Mostre o que faz você ser você.', 'Fotos, localização, Instagram e detalhes que ajudam o turista a escolher.'],
-    ['atendimento', '03', 'Uma conversa bem informada.', 'Suas informações como base para a PirIA orientar quem quer conhecer seu negócio.'],
-    ['reservas', '04', 'Aproxime o interesse da reserva.', 'Reservas e agendamentos, conforme as integrações disponíveis e autorizadas para a sua operação.'],
-    ['integracoes', '05', 'Conecte o que já faz parte da rotina.', 'Conecte sua operação à jornada do turista, com os sistemas adequados ao seu negócio.'],
-    ['oportunidades', '06', 'Abra caminhos além do seu balcão.', 'Hospedagem, gastronomia e experiências podem se complementar nas sugestões para cada visitante.'],
+    ['descoberta', '01', 'Seu negócio no roteiro de Piri.', 'Para quem procura pousada, gastronomia ou passeio, apresente o que torna sua empresa especial.'],
+    ['vitrine', '02', 'A experiência começa nas imagens.', 'Fotos, Instagram e localização para apresentar seu espaço, seus sabores e seu jeito de receber.'],
+    ['atendimento', '03', 'Do que fazer ao como chegar.', 'Suas informações como base para orientar o visitante, do Centro Histórico aos caminhos do Cerrado.'],
+    ['reservas', '04', 'Da vontade de viajar ao próximo passo.', 'Reservas e agendamentos conforme as conexões disponíveis e autorizadas para hospedagens, passeios e experiências.'],
+    ['integracoes', '05', 'Sua operação conectada à viagem.', 'Prepare a conexão entre os sistemas da sua empresa e a jornada de quem visita a cidade.'],
+    ['oportunidades', '06', 'Uma descoberta leva a outra.', 'Uma pousada, um restaurante e um passeio podem se complementar no mesmo roteiro.'],
 ];
+$conversations = [
+    ['cidade', 'O PRIMEIRO ENCONTRO', 'Cheguei em Piri. Por onde começo?', 'Que tal começar pelo Centro Histórico e pela Matriz Nossa Senhora do Rosário? Um passeio para descobrir o casario e a história da cidade.', 'Centro Histórico · Matriz do Rosário'],
+    ['natureza', 'UM CAMINHO PELO CERRADO', 'Quero uma cachoeira no meu roteiro.', 'Conheça a Cachoeira do Abade, com trilhas e mirantes em Pirenópolis. Os canais oficiais da reserva ajudam você a planejar a visita.', 'Cachoeira do Abade · Pirenópolis'],
+    ['cultura', 'A HISTÓRIA QUE CONTINUA', 'E as tradições de Piri?', 'As Cavalhadas e os mascarados fazem parte da Festa do Divino de Pirenópolis. Cores e personagens que contam uma história passada entre gerações.', 'Mascarado das Cavalhadas · Pirenópolis'],
+];
+$creditsFile = __DIR__ . '/assets/photos/credits.json';
+$imageCredits = is_file($creditsFile) ? json_decode((string) file_get_contents($creditsFile), true) : [];
+if (!is_array($imageCredits)) $imageCredits = [];
 $questions = [
     ['Que tipos de negócio podem participar?', 'Hospedagens, restaurantes, cafés, passeios, experiências, lojas, artesãos e serviços locais. O PiriTour está sendo preparado para conectar diferentes formas de viver Pirenópolis.'],
     ['O meu negócio precisa ter um sistema de reservas?', 'Não. A apresentação do negócio pode reunir suas informações, fotos, localização e canais oficiais. As conexões de reservas e agendamentos serão avaliadas conforme o segmento e o sistema utilizado.'],
@@ -39,8 +47,8 @@ $questions = [
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=2">
-  <script src="assets/piria.js?v=2" defer></script>
+  <link rel="stylesheet" href="assets/piria.css?v=3">
+  <script src="assets/piria.js?v=3" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · PiriTour</title>
 </head>
 <body>
@@ -49,7 +57,7 @@ $questions = [
   <header class="site-header" id="inicio"><div class="shell header-inner">
     <a class="brand" href="#inicio" aria-label="PirIA, uma assistente do PiriTour — início"><img src="assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" fetchpriority="high"><span class="brand-parent">por <strong>PiriTour</strong></span></a>
     <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
-    <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="#beneficios">As vantagens</a><a href="#como-funciona">Como funciona</a><a href="#integracoes">Conexões</a><a class="button button-blue button-small" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar <span aria-hidden="true">↗</span></a></nav>
+    <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="#beneficios">As vantagens</a><a href="#conversa">A experiência</a><a href="#como-funciona">Como participar</a><a href="#integracoes">Conexões</a><a class="button button-blue button-small" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="conteudo">
     <section class="business-hero wide-shell" aria-labelledby="hero-title">
@@ -66,7 +74,37 @@ $questions = [
       <article class="benefit-card glass-panel benefit-<?= esc($icon) ?>"><span class="benefit-number"><?= esc($number) ?></span><img src="assets/brand/benefits/<?= esc($icon) ?>.webp" alt="" width="160" height="160" loading="lazy" decoding="async"><h3><?= esc($title) ?></h3><p><?= esc($description) ?></p></article>
       <?php endforeach; ?>
     </div><p class="benefits-note">Os recursos serão liberados conforme a implantação da plataforma e as conexões de cada estabelecimento.</p></div></section>
-    <section class="process-section shell" id="como-funciona" aria-labelledby="process-title"><div class="section-label"><span>03 /</span><p>DO SEU NEGÓCIO À PRÓXIMA DESCOBERTA</p></div><div class="section-heading"><h2 id="process-title">Começa com o que<br>só você pode <em>contar.</em></h2><p>Conhecer sua operação é o primeiro passo.<br>O resto, construímos em conjunto.</p></div><div class="process-grid"><article class="process-card"><span>01</span><h3>Apresente<br>seu negócio.</h3><p>Conte sua história. Reúna briefing, fotos, localização, canais oficiais e os detalhes que fazem diferença para quem vai visitar.</p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Vamos conversar <i aria-hidden="true">↗</i></a></article><article class="process-card"><span>02</span><h3>Prepare<br>as conexões.</h3><p>Entendemos os serviços que você oferece, as informações da operação e os sistemas que poderão ser integrados com sua autorização.</p></article><article class="process-card"><span>03</span><h3>Faça parte<br>do PiriTour.</h3><p>Construa com a gente uma presença que conecta o que sua empresa oferece ao que cada turista está procurando em Piri.</p></article></div></section>
+    <section class="conversation-section shell" id="conversa" aria-labelledby="conversation-title">
+      <div class="section-label"><span>03 /</span><p>UMA VONTADE VIRA CAMINHO</p></div>
+      <div class="section-heading conversation-heading"><h2 id="conversation-title">Menos procura.<br>Mais <em>encontros.</em></h2><div><p>Do Centro Histórico ao Cerrado,<br>uma conversa pode conectar a próxima descoberta.</p><span class="illustrative-label"><i aria-hidden="true"></i> Conversa ilustrativa</span></div></div>
+      <div class="conversation-layout" id="conversation-story">
+        <div class="conversation-steps">
+          <?php foreach ($conversations as $index => [$photo, $label, $question, $answer, $caption]): ?>
+          <article class="conversation-step<?= $index === 0 ? ' is-current' : '' ?>" data-conversation-step="<?= $index ?>" aria-labelledby="conversation-question-<?= $index ?>">
+            <span class="conversation-index" aria-hidden="true"><?= str_pad((string) ($index + 1), 2, '0', STR_PAD_LEFT) ?></span><p class="conversation-stage-label"><?= esc($label) ?></p>
+            <div class="tourist-bubble"><span>Você</span><h3 id="conversation-question-<?= $index ?>"><?= esc($question) ?></h3></div>
+            <div class="piria-bubble glass-panel"><div class="piria-bubble-brand"><img src="assets/brand/piria-symbol.png" alt="" width="26" height="26" loading="lazy"><strong>PirIA</strong><i aria-hidden="true"></i></div><p><?= esc($answer) ?></p></div>
+          </article>
+          <?php endforeach; ?>
+        </div>
+        <div class="conversation-media" aria-label="Pirenópolis em cada descoberta">
+          <div class="conversation-photo-frame">
+            <?php foreach ($conversations as $index => [$photo, $label, $question, $answer, $caption]): ?>
+            <figure class="conversation-image<?= $index === 0 ? ' is-current' : '' ?>" data-conversation-image="<?= $index ?>" aria-hidden="<?= $index === 0 ? 'false' : 'true' ?>"><img src="assets/photos/<?= esc($photo) ?>.webp" alt="<?= esc((string) ($imageCredits[$photo]['alt'] ?? $caption)) ?>" width="1200" height="800" loading="lazy" decoding="async"></figure>
+            <?php endforeach; ?>
+            <span class="conversation-photo-tag">PIRI DE VERDADE</span><div class="conversation-photo-progress" aria-hidden="true"><span></span></div>
+          </div>
+          <div class="conversation-photo-meta">
+            <?php foreach ($conversations as $index => [$photo, $label, $question, $answer, $caption]): ?>
+            <div data-conversation-caption="<?= $index ?>"<?= $index === 0 ? '' : ' hidden' ?>><strong><?= esc($caption) ?></strong><small>Foto: <?= esc((string) ($imageCredits[$photo]['author'] ?? '')) ?> · <a href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos ↗</a></small></div>
+            <?php endforeach; ?>
+            <span class="conversation-count" aria-hidden="true"><b data-conversation-count>01</b> / 03</span>
+          </div>
+        </div>
+      </div>
+      <div class="conversation-invitation"><p>Da primeira pergunta à próxima descoberta,<br><strong>seu negócio pode fazer parte dessa conversa.</strong></p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio nessa conversa <i aria-hidden="true">↗</i></a><small>Uma amostra da experiência proposta. O atendimento com IA está em desenvolvimento.</small></div>
+    </section>
+    <section class="process-section shell" id="como-funciona" aria-labelledby="process-title"><div class="section-label"><span>04 /</span><p>DO SEU NEGÓCIO À PRÓXIMA DESCOBERTA</p></div><div class="section-heading"><h2 id="process-title">Como seu negócio<br>entra nessa <em>conversa.</em></h2><p>Conhecer sua operação é o primeiro passo.<br>O resto, construímos em conjunto.</p></div><div class="process-grid"><article class="process-card"><span>01</span><h3>Apresente<br>seu negócio.</h3><p>Conte sua história. Reúna briefing, fotos, localização, canais oficiais e os detalhes que fazem diferença para quem vai visitar.</p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Vamos conversar <i aria-hidden="true">↗</i></a></article><article class="process-card"><span>02</span><h3>Prepare<br>as conexões.</h3><p>Entendemos os serviços que você oferece, as informações da operação e os sistemas que poderão ser integrados com sua autorização.</p></article><article class="process-card"><span>03</span><h3>Faça parte<br>do PiriTour.</h3><p>Construa com a gente uma presença que conecta o que sua empresa oferece ao que cada turista está procurando em Piri.</p></article></div></section>
     <section class="network-section shell" id="integracoes" aria-labelledby="network-title"><div class="network-panel"><div class="network-copy"><p class="eyebrow">CADA NEGÓCIO TEM UM JEITO DE OPERAR</p><h2 id="network-title">Sua operação.<br><em>Novos caminhos.</em></h2><p>De uma diária a um passeio, a PirIA foi pensada para aproximar a descoberta da experiência. Por trás da conversa, o PiriTour prepara as conexões com os sistemas de cada negócio.</p><div class="segment-tags" aria-label="Segmentos"><span>Hospedagens</span><span>Gastronomia</span><span>Passeios</span><span>Experiências</span><span>Comércio & serviços</span></div></div><div class="integration-card glass-panel"><span class="integration-status"><i></i> CONEXÕES EM PREPARAÇÃO</span><div class="integration-names"><span>Artax</span><span>Hsystem</span><span>Tô de Férias</span><span>Paytour</span></div><p>A disponibilidade de cada conexão depende do fornecedor e da autorização do estabelecimento.</p><a class="text-link" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Conte qual sistema você usa <i aria-hidden="true">↗</i></a></div><svg class="network-circuit" viewBox="0 0 450 230" fill="none" aria-hidden="true"><path d="M0 210h120l80-80h100l100-100h50M0 230h140l80-80h100l100-100h30"/><circle cx="300" cy="130" r="5"/><circle cx="400" cy="30" r="5"/></svg></div></section>
     <section class="catalog-demo shell" aria-labelledby="catalog-title"><div class="catalog-demo-copy"><p class="eyebrow">A CIDADE É O NOSSO PONTO DE PARTIDA</p><h2 id="catalog-title">Tem um mundo de Piri<br>para <em>conectar.</em></h2><p>O catálogo já reúne opções da cidade. Veja uma amostra do conteúdo que está sendo organizado para aproximar negócios e visitantes.</p><button class="button button-outline" type="button" data-explore>Ver demonstração do catálogo <span aria-hidden="true">↗</span></button><small>A demonstração consulta o catálogo público. A conversa com IA é uma próxima etapa.</small></div><div class="catalog-photo-composition"><figure class="catalog-city"><img src="assets/photos/cidade.webp" alt="Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis, com a fachada completa." width="1200" height="800" loading="lazy" decoding="async"></figure><figure class="catalog-nature"><img src="assets/photos/natureza.webp" alt="Cachoeira do Abade, em Pirenópolis, com sua queda e vegetação naturais." width="1200" height="800" loading="lazy" decoding="async"></figure><span>Pirenópolis, Goiás.<br><strong>Uma cidade de possibilidades.</strong></span><a href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das fotos ↗</a></div></section>
     <section class="participate-section shell" id="participar" aria-labelledby="participate-title"><div class="participate-panel"><div><p class="eyebrow">A PRÓXIMA CONVERSA PODE COMEÇAR AQUI</p><h2 id="participate-title">Tenha seu negócio<br>na IA de <em>Pirenópolis.</em></h2><p>Vamos conhecer o que você faz<br>e pensar no próximo passo juntos.</p></div><div class="participate-actions"><a class="button button-white" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio na PirIA <span aria-hidden="true">↗</span></a><span>Converse com a equipe.<br><strong>+55 62 8225-3764</strong></span></div><svg class="participate-circuit" viewBox="0 0 500 230" fill="none" aria-hidden="true"><path d="M0 200h120l80-80h140l100-100h60M0 225h140l80-80h140l100-100h40"/><circle cx="340" cy="120" r="6"/><circle cx="440" cy="20" r="6"/></svg></div></section>

@@ -4,6 +4,8 @@ Destino: **https://piritur.com.br/piria/**. PiriTour é a plataforma; PirIA é s
 
 O foco é a apresentação dos benefícios para os estabelecimentos, com foto de Pirenópolis e seis ilustrações próprias. A busca no catálogo público funciona como demonstração secundária. O site principal do PiriTour, a conversa por IA, as reservas automáticas e as integrações de cada empresa dependem da respectiva implementação, configuração e homologação; a página não deve apresentá-las como já ativas. O envio ao WhatsApp é iniciado pelo visitante no botão de contato e não dispara mensagens automaticamente. Esta revisão não altera o backend.
 
+Na revisão v3, a seção **“Menos procura. Mais encontros.”** mostra três etapas de uma conversa ilustrativa entre turista e PirIA, interligadas às fotografias reais de Pirenópolis. Ao percorrer a seção, a imagem ativa acompanha a etapa. A conversa é uma demonstração roteirizada no frontend; não há chat LLM ao vivo, nova API ou requisições extras para essa apresentação. O destaque comercial e o contato B2B do início continuam presentes. Os mesmos 29 arquivos da revisão anterior compõem a entrega, sem novos assets.
+
 ## Hospedagem
 
 - PHP **8.2 ou superior**.
@@ -31,14 +33,14 @@ Depois dos arquivos finais de identidade e layout estarem aprovados, gere:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v2/piria/
-output/PiriTour-PirIA-Hostinger-v2.zip
+output/PiriTour-PirIA-Hostinger-v3/piria/
+output/PiriTour-PirIA-Hostinger-v3.zip
 ```
 
-O destino padrão desta revisão é `output/PiriTour-PirIA-Hostinger-v2`. A primeira entrega em `output/PiriTour-PirIA-Hostinger` permanece preservada. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão desta revisão é `output/PiriTour-PirIA-Hostinger-v3`. As entregas anteriores em `output/PiriTour-PirIA-Hostinger` e `output/PiriTour-PirIA-Hostinger-v2` permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v3
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v4
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios a foto `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
@@ -69,6 +71,7 @@ Se já existir uma página em `/piria`, conserve uma cópia antes de substituir 
 ## Verificar após a publicação
 
 - `/piria/`: página comercial com logo, foto de Pirenópolis, seis benefícios, tipografia e imagens corretas no desktop e no celular.
+- Seção “Menos procura. Mais encontros.”: percorrer as três etapas e conferir a troca de fotografia, os textos da conversa ilustrativa, a leitura no celular e a alternativa com movimento reduzido. A demonstração deve estar identificada e não deve iniciar requisições para IA.
 - Botões de contato: abrir o WhatsApp comercial `556282253764`, com a mensagem revisável pelo visitante. Nenhuma mensagem é enviada somente ao abrir a página.
 - Demonstração do catálogo: abrir o diálogo, escolher categoria, buscar um nome, abrir uma ficha e voltar à lista. Conferir que o catálogo permanece secundário ao convite comercial.
 - `https://piritur.com.br/piria/api/catalogue.php?pageSize=2`: resposta JSON pública, com a lista de empresas e os totais.

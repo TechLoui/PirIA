@@ -138,19 +138,43 @@
 
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const catalogue = document.querySelector('.catalog-photo-composition');
+  const conversation = document.getElementById('conversation-story');
+  const conversationSteps = [...document.querySelectorAll('[data-conversation-step]')];
+  const conversationImages = [...document.querySelectorAll('[data-conversation-image]')];
+  const conversationCaptions = [...document.querySelectorAll('[data-conversation-caption]')];
+  const conversationCount = document.querySelector('[data-conversation-count]');
   const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));
-  let framePending = false;
+  let framePending = false, conversationIndex = -1;
   function updateScroll() {
     framePending = false;
-    if (reducedMotion.matches) return;
     const scroll = window.scrollY || 0, height = window.innerHeight;
-    const available = Math.max(1, document.documentElement.scrollHeight - height);
-    document.documentElement.style.setProperty('--page-progress', String(clamp(scroll / available)));
-    document.documentElement.style.setProperty('--hero-shift', Math.min(20, scroll * .045) + 'px');
-    document.documentElement.style.setProperty('--hero-photo-shift', Math.min(14, scroll * .025) + 'px');
-    if (catalogue) {
-      const box = catalogue.getBoundingClientRect();
-      catalogue.style.setProperty('--catalog-progress', String(clamp((height - box.top) / (height + box.height))));
+    if (!reducedMotion.matches) {
+      const available = Math.max(1, document.documentElement.scrollHeight - height);
+      document.documentElement.style.setProperty('--page-progress', String(clamp(scroll / available)));
+      document.documentElement.style.setProperty('--hero-shift', Math.min(20, scroll * .045) + 'px');
+      document.documentElement.style.setProperty('--hero-photo-shift', Math.min(14, scroll * .025) + 'px');
+      if (catalogue) {
+        const box = catalogue.getBoundingClientRect();
+        catalogue.style.setProperty('--catalog-progress', String(clamp((height - box.top) / (height + box.height))));
+      }
+    }
+    if (conversation && conversationSteps.length) {
+      const target = height * (window.innerWidth <= 600 ? .77 : .53);
+      let chosen = 0, nearest = Infinity;
+      conversationSteps.forEach((step, index) => {
+        const box = step.getBoundingClientRect(), distance = Math.abs(box.top + box.height / 2 - target);
+        if (distance < nearest) { chosen = index; nearest = distance; }
+      });
+      if (chosen !== conversationIndex) {
+        conversationIndex = chosen;
+        conversationSteps.forEach((step, index) => step.classList.toggle('is-current', index === chosen));
+        conversationImages.forEach((photo, index) => { photo.classList.toggle('is-current', index === chosen); photo.setAttribute('aria-hidden', String(index !== chosen)); });
+        conversationCaptions.forEach((caption, index) => { caption.hidden = index !== chosen; });
+        if (conversationCount) conversationCount.textContent = String(chosen + 1).padStart(2, '0');
+      }
+      const box = conversation.getBoundingClientRect();
+      const progress = clamp((target - box.top) / Math.max(1, box.height - height * .3));
+      conversation.style.setProperty('--conversation-progress', String(progress));
     }
   }
   function scheduleScroll() { if (!framePending) { framePending = true; requestAnimationFrame(updateScroll); } }

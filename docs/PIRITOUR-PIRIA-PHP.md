@@ -27,6 +27,10 @@ O site principal do PiriTour fica para a próxima etapa. Ele reunirá empresas, 
 
 ## Responsabilidades e jornada
 
+A seção **“Menos procura. Mais encontros.”** apresenta três etapas de uma **conversa ilustrativa** entre turista e PirIA. As perguntas passam pelo Centro Histórico/Matriz, Cachoeira do Abade e tradições das Cavalhadas; a fotografia real correspondente acompanha cada etapa ao rolar. A copy parte do turismo de Pirenópolis e mostra como os negócios podem participar da descoberta. É um roteiro estático, sem consulta a um modelo de IA, preços, disponibilidade de ingressos ou reservas simuladas.
+
+As referências para a copy são a [Prefeitura — Matriz Nossa Senhora do Rosário](https://pirenopolis.go.gov.br/experiencia/igreja-matriz-nossa-senhora-do-rosario/), o [site oficial da Cachoeira do Abade](https://cachoeiradoabade.com.br/) e o [Iphan — Festa do Divino e Cavalhadas](https://www.gov.br/iphan/pt-br/assuntos/noticias/festa-do-divino-e-cavalhadas-movimentam-a-cidade-pirenopolis-go). A foto cultural é identificada como registro das Cavalhadas, sem sugerir festa acontecendo na data de navegação.
+
 | Camada | Responsabilidade |
 | --- | --- |
 | PiriTour | Plataforma, empresas, catálogo, pesquisa, parceiros, planos e administração |
