@@ -11,6 +11,7 @@ import { createItauAdapter } from './adapters/itau.js';
 import { createConfiguredGooglePlacesAdapter } from './places.js';
 import { createPaytourAdapter } from './adapters/paytour.js';
 import { createConfiguredIpagBillingAdapter } from './adapters/ipag-billing.js';
+import { createFirestorePublicChatBudget, createMemoryPublicChatBudget } from './public-chat-budget.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
 const env = process.env;
@@ -30,10 +31,12 @@ const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, 
 const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: { paytour: createPaytourAdapter() } };
 const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
-const { app } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, placesAdapter, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
+const { app, publicChat } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, placesAdapter, publicUrl, publicChatOptions: { env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
-  console.log(demo ? 'Demonstração local: dados em memória, sem conexões externas e sem vendas.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');
+  console.log(demo ? 'Modo local: dados em memória, sem vendas; chat externo somente com credencial PirIA configurada.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');
+  console.log(publicChat.status().available ? 'Chat público PirIA configurado com limite diário de consultas.' : 'Chat público PirIA aguardando configuração privada.');
 });
 let closing = false;
 const close = async () => { if (closing) return; closing = true; server.close(); await repository.close(); await firebase?.close(); };
