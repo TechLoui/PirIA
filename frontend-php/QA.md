@@ -1,3 +1,17 @@
+# Validação v14 — chat real e proxy PHP
+
+03/12/2026. O balão da PirIA foi validado com **uma única consulta real** ao DeepSeek via página PHP local → Railway. Pergunta em inglês sobre a Reserva do Abade, resposta em inglês com dados publicados e fonte oficial; sem preços/disponibilidade inventados ou confirmação de reserva. Abrir/fechar a conversa conserva as mensagens em memória, Escape restaura o foco e a página não chama o modelo ao carregar.
+
+O diálogo foi conferido em 320×568, 390×844 e 1366×900. O balão foi posicionado abaixo do header da capa móvel para não cobrir a descrição ou a ação principal. Não houve transbordamento horizontal. Os 9 grupos de testes do gateway PHP passaram sem rede; a suíte Node completa passou em 150 testes.
+
+Backend do chat publicado pelo PR #3 e deployment Railway 011f680f-5c87-4492-8230-28e50bf84779 com sucesso. O endpoint de status informou disponível com limite de 100 solicitações/dia UTC. Credenciais apenas no Railway e arquivo local ignorado; nenhuma chave no PHP ou ZIP.
+
+**Pacote atual v14:** 49 entradas, 3.322.196 bytes, SHA-256 3e19063f2760cd0a10fd7d61a9acd804302cb752f3d9283eb79cbf0595ac4945. Arquivos, tamanhos e hashes conferidos pelo empacotador. O upload na Hostinger não foi executado; o servidor local PHP não aplica .htaccess.
+
+Os registros abaixo são históricos de versões anteriores; as afirmações sobre ausência de chat ao vivo foram superadas pela v14.
+
+---
+
 # Conferência da página comercial PHP — 03/12/2026
 
 Revisão atual: v13, com seção dedicada a atendimento multilíngue e apoio a vendas. A validação visual local foi concluída em 320×568, 390×844, 768×1024 e 1366×900. As conferências anteriores de v12, v11 e v10 estão registradas abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.

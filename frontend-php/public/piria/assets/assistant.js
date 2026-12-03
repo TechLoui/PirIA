@@ -1,0 +1,215 @@
+(() => {
+  'use strict';
+  const launcher = document.getElementById('assistant-launcher');
+  const dialog = document.getElementById('assistant-dialog');
+  if (!launcher || !dialog) return;
+  const closeButton = document.getElementById('assistant-close');
+  const form = document.getElementById('assistant-form');
+  const input = document.getElementById('assistant-input');
+  const send = document.getElementById('assistant-send');
+  const messages = document.getElementById('assistant-messages');
+  const scroll = document.getElementById('assistant-scroll');
+  const suggestions = document.getElementById('assistant-suggestions');
+  const chips = [...dialog.querySelectorAll('[data-assistant-question]')];
+  const typing = document.getElementById('assistant-typing');
+  const status = document.getElementById('assistant-status');
+  const notice = document.getElementById('assistant-notice');
+  const noticeText = document.getElementById('assistant-notice-text');
+  const retry = document.getElementById('assistant-retry');
+  const endpoint = new URL('api/chat.php', document.baseURI);
+  const portrait = new URL('assets/brand/chat/piria-avatar.webp', document.baseURI).href;
+  const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0 };
+
+  function node(tag, className, text) {
+    const item = document.createElement(tag);
+    if (className) item.className = className;
+    if (text !== undefined) item.textContent = String(text);
+    return item;
+  }
+  function https(value) {
+    if (typeof value !== 'string' || value.length > 2048) return null;
+    try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; } catch { return null; }
+  }
+  function scrollToLatest() { if (dialog.open) scroll.scrollTop = scroll.scrollHeight; }
+  function setNotice(message = '', mode = 'availability') {
+    notice.hidden = !message;
+    noticeText.textContent = message;
+    state.retryMode = mode;
+    retry.disabled = state.busy || Boolean(state.checking);
+  }
+  function controls() {
+    const locked = state.available !== true || state.busy;
+    input.disabled = locked;
+    send.disabled = locked || !input.value.trim();
+    chips.forEach(chip => { chip.disabled = locked; });
+    retry.disabled = state.busy || Boolean(state.checking);
+    typing.hidden = !state.busy;
+    form.setAttribute('aria-busy', String(state.busy));
+  }
+  function fitInput() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(104, input.scrollHeight) + 'px';
+  }
+  function syncViewport() {
+    state.viewportFrame = 0;
+    if (!dialog.open) return;
+    const viewport = window.visualViewport;
+    dialog.style.setProperty('--assistant-vh', (viewport?.height || window.innerHeight) + 'px');
+    dialog.style.setProperty('--assistant-vtop', (viewport?.offsetTop || 0) + 'px');
+    scrollToLatest();
+  }
+  function scheduleViewport() { if (!state.viewportFrame) state.viewportFrame = requestAnimationFrame(syncViewport); }
+  window.visualViewport?.addEventListener('resize', scheduleViewport, { passive: true });
+  window.visualViewport?.addEventListener('scroll', scheduleViewport, { passive: true });
+  window.addEventListener('resize', scheduleViewport, { passive: true });
+
+  async function availability(force = false) {
+    if (state.checking) return state.checking;
+    if (!force && state.statusAt && Date.now() - state.statusAt < 10000) { controls(); return state.available; }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 12000);
+    status.textContent = 'Preparando sua conversa…';
+    state.available = null;
+    setNotice();
+    controls();
+    state.checking = (async () => {
+      try {
+        const response = await fetch(endpoint, { method: 'GET', headers: { Accept: 'application/json' }, credentials: 'same-origin', redirect: 'error', signal: controller.signal });
+        const data = await response.json();
+        if (!response.ok || typeof data.available !== 'boolean') throw new Error('unavailable');
+        state.available = data.available;
+        if (Number.isSafeInteger(data.limits?.maxMessageChars)) state.maxChars = Math.max(1, Math.min(1000, data.limits.maxMessageChars));
+        if (Number.isSafeInteger(data.limits?.maxHistoryMessages)) state.maxHistory = Math.max(1, Math.min(8, data.limits.maxHistoryMessages));
+        input.maxLength = state.maxChars;
+        if (state.available) { setNotice(); status.textContent = 'Vamos descobrir Piri?'; }
+        else { setNotice('A conversa com a PirIA está indisponível no momento. Tente novamente em instantes.'); status.textContent = 'Voltamos a conversar assim que estiver disponível.'; }
+      } catch {
+        state.available = false;
+        setNotice('Não consegui preparar a conversa agora. Você pode tentar novamente.');
+        status.textContent = 'Sua mensagem permanece aqui.';
+      } finally {
+        clearTimeout(timeout);
+        state.statusAt = Date.now();
+        state.checking = null;
+        controls();
+      }
+      return state.available;
+    })();
+    return state.checking;
+  }
+  function bubble(role, text) {
+    const article = node('article', 'assistant-message assistant-message-' + (role === 'user' ? 'user' : 'piria'));
+    if (role !== 'user') { const avatar = node('img', 'assistant-message-avatar'); avatar.src = portrait; avatar.alt = ''; avatar.width = 31; avatar.height = 31; article.append(avatar); }
+    const content = node('div', 'assistant-message-content');
+    content.append(node('strong', '', role === 'user' ? 'Você' : 'PirIA'), node('p', '', text));
+    article.append(content);
+    messages.append(article);
+    return { article, content };
+  }
+  function addSources(content, sources) {
+    if (!Array.isArray(sources)) return;
+    const container = node('div', 'assistant-sources');
+    let count = 0;
+    const seen = new Set();
+    for (const source of sources) {
+      if (count === 3) break;
+      if (!source || typeof source.name !== 'string' || !source.name.trim()) continue;
+      const href = https(source.website) || https(source.mapsUrl);
+      if (!href || seen.has(href)) continue;
+      seen.add(href);
+      const link = node('a', 'assistant-source');
+      link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.append(node('span', '', source.name.slice(0, 160)), node('small', '', 'Conhecer ↗'));
+      container.append(link); count++;
+    }
+    if (count) content.append(container);
+  }
+  async function sendMessage(value) {
+    if (state.busy || state.available !== true) return;
+    const message = String(value).trim();
+    if (!message) { input.focus(); return; }
+    if (message.length > state.maxChars) { setNotice('Escreva uma mensagem com até ' + state.maxChars + ' caracteres.', 'message'); return; }
+    state.busy = true;
+    setNotice();
+    suggestions.hidden = true;
+    let turn;
+    if (state.failed?.message === message) { turn = state.failed.turn; turn.article.classList.remove('is-failed'); }
+    else turn = bubble('user', message);
+    state.failed = null;
+    input.value = ''; fitInput(); controls();
+    status.textContent = 'A PirIA está respondendo…';
+    scrollToLatest();
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 35000);
+    try {
+      const history = state.history.slice(-state.maxHistory).map(item => ({ role: item.role, content: item.content.slice(0, state.maxChars) }));
+      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history }), signal: controller.signal });
+      const data = await response.json();
+      if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
+        if (response.status === 503 || data.available === false) state.available = false;
+        const error = new Error(response.status === 429 ? 'rate_limit' : 'response_unavailable');
+        throw error;
+      }
+      const reply = data.reply.trim().slice(0, 16000);
+      const answer = bubble('assistant', reply);
+      addSources(answer.content, data.sources);
+      state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
+      status.textContent = 'Qual é a sua próxima descoberta?';
+    } catch (error) {
+      turn.article.classList.add('is-failed');
+      state.failed = { message, turn };
+      input.value = message;
+      fitInput();
+      const text = error.message === 'rate_limit' ? 'Vamos fazer uma pequena pausa. Sua mensagem está guardada aqui para tentar novamente em instantes.' : error.name === 'AbortError' ? 'A resposta demorou mais que o esperado. Sua mensagem continua aqui para tentar novamente.' : 'Não consegui responder agora. Sua mensagem continua aqui para tentar novamente.';
+      setNotice(text, state.available ? 'message' : 'availability');
+      status.textContent = 'Você pode tentar novamente quando quiser.';
+    } finally {
+      clearTimeout(timeout);
+      state.busy = false;
+      controls();
+      scrollToLatest();
+      if (dialog.open && state.available) input.focus({ preventScroll: true });
+    }
+  }
+  launcher.addEventListener('click', () => {
+    if (dialog.open) return;
+    dialog.showModal();
+    launcher.setAttribute('aria-expanded', 'true');
+    launcher.hidden = true;
+    syncViewport();
+    controls();
+    scrollToLatest();
+    // Keep focus inside the panel immediately; focus the composer once ready.
+    closeButton.focus({ preventScroll: true });
+    availability().then(() => { if (dialog.open && state.available && !state.busy) input.focus({ preventScroll: true }); });
+  });
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', event => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
+  });
+  dialog.addEventListener('cancel', event => { event.preventDefault(); dialog.close(); });
+  dialog.addEventListener('close', () => {
+    launcher.hidden = false;
+    launcher.setAttribute('aria-expanded', 'false');
+    launcher.focus({ preventScroll: true });
+  });
+  form.addEventListener('submit', event => { event.preventDefault(); sendMessage(input.value); });
+  input.addEventListener('input', () => { fitInput(); controls(); });
+  input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!send.disabled) sendMessage(input.value); } });
+  chips.forEach(chip => chip.addEventListener('click', () => sendMessage(chip.dataset.assistantQuestion)));
+  retry.addEventListener('click', () => {
+    if (state.busy) return;
+    if (state.retryMode === 'message' && state.available) sendMessage(input.value || state.failed?.message || '');
+    else availability(true).then(() => { if (dialog.open && state.available) input.focus({ preventScroll: true }); });
+  });
+  // Keep the small mobile launcher clear of the primary invitation on the cover.
+  const heroAction = document.querySelector('.business-hero .button-primary');
+  if (heroAction && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => launcher.classList.toggle('is-near-primary', entries[0].isIntersecting), { threshold: 0 }).observe(heroAction);
+  }
+  // Opening the catalogue and the assistant are separate actions; neither opens the other.
+  document.querySelectorAll('[data-explore]').forEach(button => button.addEventListener('click', () => { if (dialog.open) dialog.close(); }));
+  controls();
+})();

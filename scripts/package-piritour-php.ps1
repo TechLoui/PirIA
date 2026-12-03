@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v13',
+    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v14',
     [switch]$Check
 )
 
@@ -8,6 +8,7 @@ $ErrorActionPreference = 'Stop'
 $piritourRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..'))
 $piritourPublic = Join-Path $piritourRoot 'frontend-php/public/piria'
 $piritourGateway = Join-Path $piritourRoot 'frontend-php/src/CatalogueGateway.php'
+$piritourChatGateway = Join-Path $piritourRoot 'frontend-php/src/ChatGateway.php'
 $piritourOutputRoot = [System.IO.Path]::GetFullPath((Join-Path $piritourRoot 'output'))
 $piritourOutput = [System.IO.Path]::GetFullPath($(if ([System.IO.Path]::IsPathRooted($OutDirectory)) { $OutDirectory } else { Join-Path $piritourRoot $OutDirectory }))
 $piritourOutput = $piritourOutput.TrimEnd([char]92, [char]47)
@@ -16,7 +17,7 @@ $piritourUtf8 = New-Object System.Text.UTF8Encoding($false)
 $piritourPrivatePolicy = "Require all denied" + [Environment]::NewLine
 
 if (!$piritourOutput.StartsWith($piritourOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v14 para outra versão.'
+    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v15 para outra versão.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -30,9 +31,9 @@ function Get-PiriTourDigest([byte[]]$Bytes) {
 
 function Get-PiriTourInputs {
     $piritourRequired = @(
-        'index.php', '.htaccess', '.user.ini', 'api/catalogue.php',
+        'index.php', '.htaccess', '.user.ini', 'api/catalogue.php', 'api/chat.php',
         'assets/piria.css', 'assets/piria.js', 'assets/header.css', 'assets/integrations.css', 'assets/chat.css',
-        'assets/customer-support.css',
+        'assets/customer-support.css', 'assets/assistant.css', 'assets/assistant.js',
         'assets/header-shape.svg', 'assets/header-shape-mobile.svg',
         'assets/fonts/manrope-latin.woff2',
         'assets/fonts/manrope-OFL.txt',
@@ -58,6 +59,7 @@ function Get-PiriTourInputs {
         }
     }
     if (!(Test-Path -LiteralPath $piritourGateway -PathType Leaf)) { throw 'Módulo privado do catálogo ausente.' }
+    if (!(Test-Path -LiteralPath $piritourChatGateway -PathType Leaf)) { throw 'Módulo privado da conversa ausente.' }
     $piritourItems = @(Get-ChildItem -LiteralPath $piritourPublic -Recurse -Force)
     if ($piritourItems | Where-Object { $_.Attributes -band [System.IO.FileAttributes]::ReparsePoint }) {
         throw 'Links e junctions não podem fazer parte da entrega pública.'
@@ -65,7 +67,7 @@ function Get-PiriTourInputs {
     $piritourInputs = @()
     foreach ($piritourFile in $piritourItems | Where-Object { !$_.PSIsContainer }) {
         $piritourRelative = $piritourFile.FullName.Substring($piritourPublic.Length + 1).Replace([char]92, [char]47)
-        $piritourFixed = @('index.php', '.htaccess', '.user.ini', 'api/catalogue.php', 'assets/fonts/manrope-OFL.txt', 'assets/photos/credits.json', 'assets/credits.txt')
+        $piritourFixed = @('index.php', '.htaccess', '.user.ini', 'api/catalogue.php', 'api/chat.php', 'assets/fonts/manrope-OFL.txt', 'assets/photos/credits.json', 'assets/credits.txt')
         $piritourAsset = $piritourRelative -match '^assets/[A-Za-z0-9_./-]+\.(?:css|js|webp|png|jpe?g|svg|woff2|ico)$'
         if ($piritourRelative.Contains('..') -or (!$piritourAsset -and $piritourFixed -notcontains $piritourRelative)) {
             throw ('Arquivo fora do escopo da página pública: ' + $piritourRelative)
@@ -93,6 +95,15 @@ function Get-PiriTourInputs {
         Entry = 'piria/_app/CatalogueGateway.php'
         Length = (Get-Item -LiteralPath $piritourGateway).Length
         SHA256 = (Get-FileHash -LiteralPath $piritourGateway -Algorithm SHA256).Hash
+    }
+    $piritourChatGatewayText = [System.IO.File]::ReadAllText($piritourChatGateway)
+    if ($piritourChatGatewayText -match '-----BEGIN (?:RSA |EC )?PRIVATE KEY-----') { throw 'O módulo privado contém material de chave.' }
+    $piritourInputs += [pscustomobject]@{
+        Source = $piritourChatGateway
+        Relative = '_app/ChatGateway.php'
+        Entry = 'piria/_app/ChatGateway.php'
+        Length = (Get-Item -LiteralPath $piritourChatGateway).Length
+        SHA256 = (Get-FileHash -LiteralPath $piritourChatGateway -Algorithm SHA256).Hash
     }
     $piritourPolicyBytes = $piritourUtf8.GetBytes($piritourPrivatePolicy)
     $piritourInputs += [pscustomobject]@{
@@ -140,7 +151,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piritourOutput) -or (Test-Path -LiteralPath $piritourZip)) {
-    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v14 para gerar outra.'
+    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v15 para gerar outra.'
 }
 $piritourTarget = Join-Path $piritourOutput 'piria'
 [System.IO.Directory]::CreateDirectory($piritourTarget) | Out-Null

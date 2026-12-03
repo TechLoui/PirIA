@@ -1,3 +1,16 @@
+# Piritur — assinatura da Matriz v10
+
+Logo atual: contorno simplificado da Matriz em perspectiva diagonal fundido à escrita piritur, sem monograma P. Letras piri em terracota, ocre, azul colonial e marrom; tur em verde profundo. Fundo transparente, gerada pelo image_gen integrado e otimizada apenas por recorte de margens e conversão WebP. Não é um arquivo vetorial.
+
+- Original: output/piritur-identity/piritur-matriz-assinatura-v10.png.
+- Prompts completos e modo: output/piritur-identity/prompts-matriz-assinatura-v10.json.
+- Uso no painel: public/nagabot/assets/brand/piritur-matriz-assinatura-v10.webp, 960×263 com alpha.
+- Referência arquitetônica: cidade.webp, Igreja Matriz Nossa Senhora do Rosário, Augusto Miranda/MTur, Public Domain Mark. A foto serviu de referência, não de fotografia reproduzida na logo.
+
+As propostas anteriores com P e a ilustração preenchida da fachada são estudos anteriores e não a assinatura atual.
+
+---
+
 # Assets visuais da página PirIA
 
 Referência de marca fornecida pelo responsável em 03/12/2026. Os arquivos finais ficam em `public/piria/assets/`. Mascote e marca seguem a prancha PirIA; ícones turísticos usam fotografias reais como referência e mantêm cores naturais. Circuitos pertencem ao cenário da página e à mascote da marca.
