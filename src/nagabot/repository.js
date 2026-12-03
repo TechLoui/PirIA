@@ -87,6 +87,8 @@ export function createFirestoreRepository(db) {
   const tenant = id => root.collection('tenants').doc(validId(id));
   const user = uid => root.collection('users').doc(validId(uid));
   const business = id => root.collection('businesses').doc(validId(id));
+  const catalogueState = root.collection('catalogueState').doc('main');
+  let catalogueCache;
   const integration = (tid, kind, provider) => tenant(tid).collection('integrations').doc(`${validId(kind)}_${validId(provider)}`);
   const read = async (ref, validate) => { const doc = await ref.get(); return doc.exists ? validate(doc.data(), doc.id) : null; };
   const list = async (ref, validate) => { const result = await ref.limit(501).get(); if (result.size > 500) throw Object.assign(new Error('Este volume exige paginação antes da consulta.'), { status: 503, code: 'PAGINATION_REQUIRED' }); return result.docs.map(doc => validate(doc.data(), doc.id)); };
@@ -104,6 +106,11 @@ export function createFirestoreRepository(db) {
     async listBusinesses() {
       // Read only catalogue overrides in pages, then share the in-process cache.
       // Bundled research never causes startup writes or overwrites editor changes.
+      // A shared revision avoids re-reading thousands of imported documents on
+      // every cache expiration. Both the editor and importer update it atomically.
+      const before = await catalogueState.get();
+      const revision = before.exists ? before.data().revision : null;
+      if (revision && catalogueCache?.revision === revision) return copy(catalogueCache.records);
       const result = [];
       let cursor;
       for (;;) {
@@ -111,12 +118,16 @@ export function createFirestoreRepository(db) {
         if (cursor) query = query.startAfter(cursor);
         const batch = await query.get();
         result.push(...batch.docs.map(doc => businessRecord(doc.data(), doc.id)));
-        if (batch.size < 250) return result;
+        if (batch.size < 250) {
+          const after = await catalogueState.get();
+          if (revision && after.exists && after.data().revision === revision) catalogueCache = { revision, records: copy(result) };
+          return result;
+        }
         if (result.length >= 10000) throw Object.assign(new Error('O catálogo exige uma consulta indexada para este volume.'), { status: 503, code: 'PAGINATION_REQUIRED' });
         cursor = batch.docs.at(-1);
       }
     },
-    async putBusiness(id, value) { const next = record(value); businessRecord(next, id); return db.runTransaction(async tx => { const ref = business(id), previous = await tx.get(ref); if (previous.exists) businessRecord(previous.data(), id); tx.set(ref, next); return next; }); },
+    async putBusiness(id, value) { const next = record(value); businessRecord(next, id); return db.runTransaction(async tx => { const ref = business(id), previous = await tx.get(ref); if (previous.exists) businessRecord(previous.data(), id); tx.set(ref, next); tx.set(catalogueState, { revision: randomUUID(), updatedAt: new Date().toISOString() }); return next; }); },
     async appendAudit(value) { const id = randomUUID(); await root.collection('audit').doc(id).create(record({ ...value, id, at: new Date().toISOString() })); },
     async revokeSession(digest, expiresAt) { await root.collection('authSessionRevocations').doc(validId(digest)).set({ expiresAt }); },
     async isSessionRevoked(digest) { return (await root.collection('authSessionRevocations').doc(validId(digest)).get()).exists; },

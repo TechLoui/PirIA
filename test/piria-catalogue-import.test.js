@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { assembleCatalogue } from '../src/nagabot/catalogue-import.js';
 import { publicBusiness } from '../src/nagabot/catalogue.js';
 
@@ -26,6 +27,23 @@ test('reviewed enrichments replace automatic candidates and reject hidden permis
 test('duplicate curated businesses and absent commercial partners stop generation', () => {
   assert.throws(() => assembleCatalogue({ curated: [base('one'), base('two')] }), /duplicada/);
   assert.throws(() => assembleCatalogue({ curated: [base('one')], partnerships: { missing: { partner: true } } }), /sem empresa/);
+});
+
+test('new research revises an existing ID without retaining wrong raw contacts or losing reviewed media', () => {
+  const photo = { url: 'https://flores.example.com/real.jpg', sourceUrl: 'https://flores.example.com/', attribution: 'Casa das Flores', reviewStatus: 'approved', displayAllowed: true };
+  const original = base('geo-draft', { name: 'Nome antigo', category: 'compras', phone: 'Telefone errado', summary: '', verifiedAt: '', publicationStatus: 'draft', photos: [photo] });
+  const revision = base('geo-draft', { category: 'passeios', phone: '', photos: [{ ...photo, reviewStatus: 'pending', displayAllowed: false }], sources: [{ url: 'https://flores.example.com/', title: 'Fonte revisada hoje', checkedAt: '2026-12-03' }] });
+  const pending = { ...photo, reviewStatus: 'pending', displayAllowed: false };
+  const input = { curated: [], candidates: [original], enrichments: [{ id: original.id, photos: [{ ...pending, url: 'https://flores.example.com/other.jpg' }] }, { id: original.id, photos: [{ ...pending, url: 'https://flores.example.com/last.jpg' }] }], revisions: [revision] };
+  const result = assembleCatalogue(input);
+  assert.equal(result.businesses.length, 1); assert.equal(result.report.researchedRevisions, 1);
+  const record = result.businesses[0];
+  assert.equal(record.category, 'passeios'); assert.equal(record.phone, ''); assert.equal(record.publicationStatus, 'published');
+  assert.equal(record.photos[0].reviewStatus, 'approved'); assert.equal(record.photos[0].displayAllowed, true);
+  assert.equal(record.photos.length, 3);
+  assert.equal(record.sources[0].checkedAt, '2026-12-03'); assert.equal(record.sources[0].title, 'Fonte revisada hoje');
+  assert.throws(() => assembleCatalogue({ ...input, revisions: [revision, revision] }), /duplicada/);
+  assert.throws(() => assembleCatalogue({ ...input, enrichments: [{ id: original.id, partner: true }] }), /não permitidos/);
 });
 
 test('same-name branches with different addresses survive; repeated records match their own location', () => {
@@ -125,4 +143,19 @@ test('cached cartography is private draft provenance and rebuilding current inpu
   assert.ok(first.businesses.filter(record => record.partner).every(record => record.id === 'pousada-casa-zanotto'));
   const published = first.businesses.filter(record => record.publicationStatus === 'published').map(publicBusiness);
   assert.ok(published.every(record => !Object.hasOwn(record, 'internalNotes') && !Object.hasOwn(record, 'tenantId')));
+});
+
+test('versioned input manifest rebuilds the complete research without exposing drafts, pending photos or private links', async () => {
+  const read = async name => JSON.parse(await readFile(new URL('../data/pirenopolis/' + name, import.meta.url), 'utf8'));
+  const manifest = await read('catalogue-inputs.json');
+  const groups = Object.fromEntries(await Promise.all(['curated', 'candidates', 'enrichments', 'revisions'].map(async key => [key, (await Promise.all(manifest[key].map(read))).flat()])));
+  const input = { ...groups, aliases: await read('aliases.json'), partnerships: await read('partnerships.json') };
+  const rebuilt = assembleCatalogue(input), bundle = await read('businesses.json');
+  const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
+  assert.equal(digest(rebuilt.businesses), digest(bundle.businesses), 'Regere a base distribuída após alterar fontes ou regras de importação.');
+  assert.ok(rebuilt.report.total > 1300); assert.ok(rebuilt.report.published > 100); assert.ok(groups.revisions.length > 200);
+  const publicRecords = rebuilt.businesses.filter(record => record.publicationStatus === 'published').map(publicBusiness);
+  assert.ok(publicRecords.every(record => !Object.hasOwn(record, 'internalNotes') && !Object.hasOwn(record, 'tenantId')));
+  assert.ok(publicRecords.flatMap(record => record.photos).every(photo => photo.reviewStatus === 'approved' && photo.displayAllowed));
+  assert.deepEqual(rebuilt.businesses.filter(record => record.partner).map(record => record.id), ['pousada-casa-zanotto']);
 });

@@ -137,6 +137,7 @@ test('invalid persisted overrides cannot inject unknown fields into public catal
 
 test('Firestore catalogue reads use bounded pages under the preserved namespace and do not touch tenant credentials', async () => {
   const records = new Map(Array.from({ length: 515 }, (_, i) => [`nagabot/main/businesses/item-${String(i).padStart(4, '0')}`, { id: `item-${String(i).padStart(4, '0')}` }]));
+  records.set('nagabot/main/catalogueState/main', { revision: 'initial' });
   const paths = [], pageSizes = [];
   const doc = path => ({ path, id: path.split('/').at(-1), collection: key => collection(`${path}/${key}`), async get() { paths.push(path); return snap(path); } });
   const snap = path => ({ id: path.split('/').at(-1), exists: records.has(path), data: () => structuredClone(records.get(path)) });
@@ -148,10 +149,16 @@ test('Firestore catalogue reads use bounded pages under the preserved namespace 
   const db = { projectId: 'fut-ia-97aeb', collection, async runTransaction(fn) { return fn({ get: ref => ref.get(), set: (ref, value) => { paths.push(ref.path); records.set(ref.path, structuredClone(value)); } }); } };
   const repository = createFirestoreRepository(db);
   assert.equal((await repository.listBusinesses()).length, 515); assert.deepEqual(pageSizes, [250, 250, 250]);
-  await repository.putBusiness('saved', { id: 'saved', name: 'Empresa editada' });
+  const copied = await repository.listBusinesses(); copied.pop();
+  assert.equal((await repository.listBusinesses()).length, 515);
+  assert.deepEqual(pageSizes, [250, 250, 250]);
+  // A write from another instance invalidates the shared revision.
+  await createFirestoreRepository(db).putBusiness('saved', { id: 'saved', name: 'Empresa editada' });
   assert.equal((await repository.getBusiness('saved')).name, 'Empresa editada');
+  assert.equal((await repository.listBusinesses()).length, 516);
+  assert.deepEqual(pageSizes, [250, 250, 250, 250, 250, 250]);
   await assert.rejects(() => repository.putBusiness('saved', { id: 'another' }), { code: 'IDENTITY_MISMATCH' });
-  assert.ok(paths.every(path => path.startsWith('nagabot/main/businesses')));
+  assert.ok(paths.every(path => path.startsWith('nagabot/main/businesses') || path === 'nagabot/main/catalogueState/main'));
 });
 
 test('HTTP serves sanitized public catalogue without login, with protected editor and origin checks', async t => {

@@ -3,7 +3,16 @@ import { normalizeBusiness } from './catalogue.js';
 const identity = business => business.category + ':' + business.name.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   .replace(/\s*(?:[-–|]\s*)?pirenopolis(?:\s*[-/]\s*go|\s+go)?\s*$/, '')
   .replace(/\b(?:pousada|pousadas|hotel|hoteis|restaurante|restaurantes|cachoeira|cachoeiras|parque|santuario|do|da|dos|das|de|e|a|o)\b/g, '').replace(/[^a-z0-9]/g, '');
-const sources = (first = [], second = []) => [...new Map([...first, ...second].map(item => [item.url, item])).values()].slice(0, 12);
+const sources = (first = [], second = []) => {
+  const result = new Map();
+  for (const item of [...first, ...second]) if (!result.has(item.url) || item.checkedAt > result.get(item.url).checkedAt) result.set(item.url, item);
+  return [...result.values()].slice(0, 12);
+};
+const mergePhotos = (first = [], second = []) => {
+  const result = new Map(first.map(photo => [photo.url, photo]));
+  for (const photo of second) if (result.get(photo.url)?.reviewStatus !== 'approved') result.set(photo.url, photo);
+  return [...result.values()].slice(0, 12);
+};
 const addressParts = value => {
   const text = (value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/\bgo[- ]?\d+\b/g, '').replace(/\bcep\s*\d{5}-?\d{3}\b/g, '');
   const numbers = [...text.matchAll(/\d+/g)].map(match => String(Number(match[0])));
@@ -28,10 +37,20 @@ const addressMatch = (a, b) => {
 };
 
 /** Curated facts take precedence over directories; no remote writes occur. */
-export function assembleCatalogue({ curated, candidates = [], enrichments = [], partnerships = {}, aliases = {} }) {
+export function assembleCatalogue({ curated, candidates = [], enrichments = [], revisions = [], partnerships = {}, aliases = {} }) {
   const records = new Map(), identities = new Map(), duplicates = [], possibleBranches = [];
-  const preparedCurated = curated.map(raw => normalizeBusiness(raw, raw.id));
+  const initialCurated = curated.map(raw => normalizeBusiness(raw, raw.id));
   const preparedCandidates = candidates.map(raw => normalizeBusiness(raw, raw.id));
+  for (const patch of enrichments) if (!patch || Object.keys(patch).some(key => !['id', 'mapsUrl', 'location', 'photos', 'sources'].includes(key))) throw new Error('Enriquecimento contém campos não permitidos.');
+  const replacements = new Map();
+  for (const raw of revisions) {
+    if (replacements.has(raw.id)) throw new Error('Revisão pesquisada duplicada: ' + raw.id);
+    let previous = initialCurated.find(record => record.id === raw.id) || preparedCandidates.find(record => record.id === raw.id);
+    for (const patch of enrichments.filter(patch => patch.id === raw.id)) previous = { ...previous, ...patch, photos: mergePhotos(previous?.photos, patch.photos), sources: sources(previous?.sources, patch.sources) };
+    const record = normalizeBusiness({ ...previous, ...raw, sources: sources(raw.sources, previous?.sources), photos: mergePhotos(previous?.photos, raw.photos) }, raw.id);
+    replacements.set(record.id, record);
+  }
+  const preparedCurated = [...initialCurated.filter(record => !replacements.has(record.id)), ...replacements.values()];
   const curatedIds = new Set(preparedCurated.map(record => record.id));
   const knownLocations = new Map(), multipleLocations = new Set();
   for (const record of [...preparedCurated, ...preparedCandidates]) {
@@ -68,8 +87,7 @@ export function assembleCatalogue({ curated, candidates = [], enrichments = [], 
       remember(candidate);
     }
   }
-  for (const patch of enrichments) {
-    if (!patch || Object.keys(patch).some(key => !['id', 'mapsUrl', 'location', 'photos', 'sources'].includes(key))) throw new Error('Enriquecimento contém campos não permitidos.');
+  for (const patch of enrichments.filter(patch => !replacements.has(patch.id))) {
     const record = records.get(patch.id); if (!record) throw new Error('Enriquecimento sem ficha: ' + patch.id);
     records.set(patch.id, { ...record, ...patch, sources: sources(record.sources, patch.sources) });
   }
@@ -81,7 +99,7 @@ export function assembleCatalogue({ curated, candidates = [], enrichments = [], 
   const businesses = [...records.values()].map(record => normalizeBusiness(record, record.id)).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
   if (new Set(businesses.map(record => record.id)).size !== businesses.length) throw new Error('Identificador repetido na base final.');
   const report = {
-    total: businesses.length, published: businesses.filter(b => b.publicationStatus === 'published').length,
+    total: businesses.length, researchedRevisions: revisions.length, published: businesses.filter(b => b.publicationStatus === 'published').length,
     draft: businesses.filter(b => b.publicationStatus === 'draft').length,
     withMaps: businesses.filter(b => b.mapsUrl).length, withCoordinates: businesses.filter(b => b.location).length,
     photos: businesses.reduce((sum, b) => sum + b.photos.length, 0), photosApproved: businesses.reduce((sum, b) => sum + b.photos.filter(p => p.reviewStatus === 'approved' && p.displayAllowed && p.provider === 'official_website').length, 0),

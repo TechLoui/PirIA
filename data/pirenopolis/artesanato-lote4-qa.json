@@ -1,0 +1,123 @@
+{
+  "batch": "artesanato-cultura-lote4",
+  "checkedAt": "2026-12-03",
+  "city": "Pirenópolis",
+  "state": "GO",
+  "recordsFile": "data/pirenopolis/artesanato-cultura-lote4.json",
+  "baselineCommit": "240596cc74f8595e09b7f05fd497b9fa7aab045a",
+  "summary": {
+    "records": 80,
+    "newAgainstBaseline": 66,
+    "existingIdsEnriched": 14,
+    "published": 22,
+    "draft": 58,
+    "withPublicPhone": 47,
+    "withAddress": 20,
+    "sourceUrls": 105,
+    "photoReferencesInFile": 4,
+    "newPhotoReferences": 3,
+    "newPhotoFilesDownloaded": 0,
+    "partnershipsGranted": 0,
+    "bookingBenefitsGranted": 0,
+    "duplicateIds": 0,
+    "schemaValidation": "Todos os 80 registros passaram por normalizeBusiness."
+  },
+  "publicSources": [
+    {
+      "name": "Mapa Goiano — espaços culturais de Pirenópolis",
+      "endpoint": "https://mapagoiano.cultura.go.gov.br/api/space/find?En_Municipio=EQ(Piren%C3%B3polis)&%40select=id%2Cname%2CshortDescription%2Csite%2CtelefonePublico%2CEn_Nome_Logradouro%2CEn_Num%2CEn_Bairro%2CEn_Municipio%2CEn_Estado%2CEn_CEP%2CEn_Complemento%2Clocation&%40limit=100",
+      "httpStatus": 200,
+      "recordsReturned": 17,
+      "limit": 100,
+      "pagesRead": 1,
+      "scope": "Espaços com município declarado exatamente como Pirenópolis. Não comprova cobertura de todos os espaços culturais da cidade ou cadastros com grafia diferente.",
+      "usedFields": ["id", "name", "shortDescription", "site", "telefonePublico", "En_Nome_Logradouro", "En_Num", "En_Bairro", "En_Complemento"],
+      "coordinateTreatment": "As coordenadas autodeclaradas foram recebidas para conferência, mas não foram promovidas automaticamente a pontos de entrada verificados.",
+      "profileUrlPattern": "https://mapagoiano.cultura.go.gov.br/espaco/{id}/",
+      "localCache": "output/arts-lote4/mapa-spaces-details.json"
+    },
+    {
+      "name": "Mapa Goiano — apresentações profissionais públicas",
+      "endpoint": "https://mapagoiano.cultura.go.gov.br/api/agent/find?En_Municipio=EQ(Piren%C3%B3polis)&%40select=id%2Cname%2CshortDescription%2Csite%2CtelefonePublico&%40limit=100",
+      "fieldsRequested": ["id", "name", "shortDescription", "site", "telefonePublico"],
+      "metadataObserved": {"count": 254, "limit": 100, "numPages": 3},
+      "pages": [
+        {"page": 1, "records": 100, "httpStatus": 200, "localCache": "output/arts-lote4/mapa-agents-city.json"},
+        {"page": 2, "records": 100, "httpStatus": 200, "url": "https://mapagoiano.cultura.go.gov.br/api/agent/find?En_Municipio=EQ(Piren%C3%B3polis)&%40select=id%2Cname%2CshortDescription%2Csite%2CtelefonePublico&%40limit=100&%40page=2", "localCache": "output/arts-lote4/mapa-agents-city-page2.json"},
+        {"page": 3, "records": 54, "httpStatus": 200, "url": "https://mapagoiano.cultura.go.gov.br/api/agent/find?En_Municipio=EQ(Piren%C3%B3polis)&%40select=id%2Cname%2CshortDescription%2Csite%2CtelefonePublico&%40limit=100&%40page=3", "localCache": "output/arts-lote4/mapa-agents-city-page3.json"}
+      ],
+      "profileUrlPattern": "https://mapagoiano.cultura.go.gov.br/agente/{id}/",
+      "selection": "Seleção de artesãos, ofícios criativos, coletivos e organizações culturais pertinentes ao catálogo; os 254 perfis não foram importados integralmente.",
+      "privacyTreatment": "Não foram solicitados CPF, RG, data de nascimento, e-mail privado ou endereço residencial. Dados pessoais desnecessários presentes em textos autodeclarados não foram reproduzidos nas fichas.",
+      "publicationTreatment": "Atividades profissionais sem confirmação suficiente de portfólio ou atendimento atual permanecem em rascunho. A inscrição cultural não foi tratada como autorização de venda, reserva ou evento agendado."
+    }
+  ],
+  "photoHeadChecks": [
+    {
+      "businessId": "brisa-aquarelas",
+      "url": "https://static.wixstatic.com/media/b48be6_a7ac87e5197d4bb1be32254b3d1bcfef~mv2.jpg",
+      "sourceUrl": "https://www.brisaaquarelas.com/",
+      "method": "HEAD",
+      "checkedAt": "2026-12-03",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "description": "Ilustração botânica apresentada no portfólio próprio; não representa uma fotografia de estabelecimento.",
+      "reviewStatus": "pending",
+      "displayAllowed": false,
+      "downloadedFile": false
+    },
+    {
+      "businessId": "angico-ceramicas",
+      "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/products/img_2935-64f14db486d7c5407b17726286577196-480-0.webp",
+      "sourceUrl": "https://angicoceramicas.com.br/",
+      "method": "HEAD",
+      "checkedAt": "2026-12-03",
+      "status": 200,
+      "contentType": "image/webp",
+      "description": "Peça de cerâmica apresentada no catálogo oficial.",
+      "reviewStatus": "pending",
+      "displayAllowed": false,
+      "downloadedFile": false
+    },
+    {
+      "businessId": "angico-ceramicas",
+      "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/products/img_2888-a5cbd6e5b9cbd33df317726289267048-480-0.webp",
+      "sourceUrl": "https://angicoceramicas.com.br/",
+      "method": "HEAD",
+      "checkedAt": "2026-12-03",
+      "status": 200,
+      "contentType": "image/webp",
+      "description": "Cerâmica utilitária do catálogo próprio.",
+      "reviewStatus": "pending",
+      "displayAllowed": false,
+      "downloadedFile": false
+    }
+  ],
+  "identityAndRegionAlerts": [
+    {"businessIds": ["brisa-aquarelas"], "finding": "O cadastro cultural situa a artista em Pirenópolis, mas metadados do site próprio indicam endereço em São Paulo.", "treatment": "Mantida em rascunho. Endereço residencial e ponto geográfico não foram importados; confirmar vínculo e atendimento atuais em Pirenópolis."},
+    {"businessIds": ["f64-filmes"], "finding": "O perfil do profissional Lourival Belém e o perfil empresarial F64 Filmes descrevem atividades relacionadas. O domínio indicado respondeu HTTP 200 com conteúdo curto, insuficiente para confirmar portfólio atual.", "treatment": "Perfis profissionais 2111 e 7139 reunidos na mesma ficha, com telefone público do cadastro empresarial. Permanece em rascunho."},
+    {"businessIds": ["victor-hugo-batista"], "finding": "Produção Encantada declara representar Victor Batista; o domínio próprio indicado retornou HTTP 404.", "treatment": "Perfis 1090 e 8239 reunidos na mesma ficha. Canal indisponível não foi promovido a site ativo; ficha mantida em rascunho."},
+    {"businessIds": ["casa-de-marisa", "me-joia-artesanal-prata-ceramica"], "finding": "Compartilham responsável ou telefone, mas um cadastro descreve espaço cultural e o outro produção de joias.", "treatment": "Não mesclar automaticamente pelo contato. Casa de Marisa permanece em rascunho e seu domínio indicado não respondeu."},
+    {"businessIds": ["gabriela-bento-murais", "geo-663a26cc18202c82fd10"], "finding": "O telefone divulgado no perfil de Gabriela Bento também aparece em fonte anterior atribuída ao Ateliê Vera Michels.", "treatment": "Não inferir identidade a partir do telefone compartilhado; manter a nova apresentação profissional em rascunho."},
+    {"businessIds": ["tatiana-moreno-artes", "avoar-livros"], "finding": "Os cadastros compartilham telefone, mas apresentam artista visual e livraria como atividades distintas.", "treatment": "Não mesclar apenas pelo telefone. Perfil da artista permanece em rascunho."},
+    {"businessIds": ["zoiao-mascaras-catule"], "finding": "O contato profissional também aparece em outro agente cultural da base consultada.", "treatment": "Não assumir que nomes e atividades diferentes representam a mesma pessoa; manter a ficha em rascunho."},
+    {"businessIds": ["piri-bier-festival", "sexta-jovem-cultura", "cinemateca-santa-dica"], "finding": "Os cadastros descrevem festivais, projetos ou iniciativas culturais sem confirmação da programação vigente ou sede aberta.", "treatment": "Rascunhos, sem datas, ingressos, disponibilidade ou endereço de visita presumidos."},
+    {"businessIds": ["avoar-livros"], "finding": "O cadastro próprio menciona atendimento digital e referências do período da pandemia.", "treatment": "Não apresentar o endereço rural informado no cadastro como loja aberta à visitação; a ficha orienta consultar o atendimento atual."}
+  ],
+  "deduplicationHandoff": {
+    "resolvedByRoot": [
+      {"aliasId": "geo-7c9e239c0905a12188c3", "canonicalId": "mapa-museu-rodas-do-tempo", "reason": "Mesmo Museu Rodas do Tempo; confirmação em fonte turística e domínio próprio."},
+      {"aliasId": "geo-c2277dc95986c3906357", "canonicalId": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia", "reason": "Mesmo equipamento cultural Museu do Divino e Casa de Câmara e Cadeia."},
+      {"aliasId": "geo-c16442ad2d7e6c317cf7", "canonicalId": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia", "reason": "Variação de nome e categoria bruta para o mesmo equipamento cultural."}
+    ],
+    "pending": [
+      {"ids": ["geo-e68afc604caf00297a87", "museu-cavalhadas"], "reason": "Endereços conflitantes; root manteve revisão pendente, sem alias automático."}
+    ],
+    "doNotMergeByPhoneAlone": ["Casa de Marisa e ME Joia", "Artista visual e livraria", "Artistas com contatos compartilhados", "Banda Phoenix, escola de música e casarão como ofertas relacionadas"]
+  },
+  "verificationLimits": [
+    "As fontes culturais são cadastros públicos autodeclarados ou institucionais; consulta documental não confirma funcionamento ou disponibilidade atuais.",
+    "As três respostas HEAD confirmam acessibilidade técnica das imagens naquele momento, sem substituir revisão visual, de autoria e de adequação ao guia.",
+    "Este arquivo de QA foi montado com evidências já coletadas, sem nova requisição HTTP, sem alterar fichas e sem gravar no Firebase."
+  ]
+}

@@ -1,0 +1,3085 @@
+[
+  {
+    "id": "geo-0a27c96a901336986808",
+    "name": "Quintal da Aldeia / Guaimbê",
+    "category": "passeios",
+    "summary": "Centro comunitário de cultura e educação que trabalha com tradições orais, atividades artísticas e aprendizagem entre gerações. Guaimbê e Flor de Pequi participam da manutenção do espaço.",
+    "address": "rua Pará, 4, Qd 9 APM 4, Morro Santa Bárbara - Alto do Bonfim",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://guaimbe.org.br/",
+    "instagram": "",
+    "phone": "+5561981234190",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/3/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://guaimbe.org.br/",
+        "title": "Site próprio da instituição",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cultura comunitária",
+      "arte-educação",
+      "tradição oral"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "coepi-oca-terra",
+    "name": "COEPi — Museu Oca da Terra e Centro Cultural",
+    "category": "passeios",
+    "summary": "Centro comunitário de educação, cultura e meio ambiente no Alto do Carmo. Reúne o Museu Oca da Terra, biblioteca, Cine COEPi, ateliê e espaços de formação artística e socioambiental.",
+    "address": "Rua do Carmo, 10, acima do campo de futebol, Alto do carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://coepi.org.br/",
+    "instagram": "https://www.instagram.com/coepi.piri/",
+    "phone": "(62) 3331-1990",
+    "whatsapp": "+55 62 99138-3665",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://coepi.org.br/wp-content/uploads/2026/06/112-480x222.png",
+        "caption": "Imagem apresentada no site institucional da COEPi",
+        "sourceUrl": "https://coepi.org.br/",
+        "attribution": "COEPi / site institucional",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://coepi.org.br/",
+        "title": "Site próprio da instituição",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://coepi.org.br/institucional/estrutura-fisica/",
+        "title": "COEPi — sede e Museu Oca da Terra",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/7/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "centro cultural",
+      "museu",
+      "educação ambiental"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "piri-bier-festival",
+    "name": "Piri Bier — Festival de Cultura e Cerveja",
+    "category": "passeios",
+    "summary": "Festival de cultura e cerveja cadastrado no Mapa Goiano, associado a música e gastronomia. A edição vigente, o local e as datas precisam ser confirmados antes de programar uma visita.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/77/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "festival",
+      "cerveja artesanal",
+      "música"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro de festival sem confirmação de edição vigente. Não converter local ou contato de edição antiga em agenda atual."
+  },
+  {
+    "id": "geo-4c95b1c801a70357a5c7",
+    "name": "Banda Phoenix do Mestre Propício",
+    "category": "servicos",
+    "summary": "Corporação musical de Pirenópolis, com trajetória iniciada em 1893. O cadastro institucional apresenta suas atividades musicais e de formação; a programação de apresentações depende da agenda da instituição.",
+    "address": "Avenida Neco Mendonça, 10 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/bandaphoenix/",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/9874577183",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/132/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1755/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/12017/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "música",
+      "banda",
+      "formação musical"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "atelier-botega",
+    "name": "Atelier Botega",
+    "category": "compras",
+    "summary": "Ateliê rural de arte em cerâmica, com galpões e ferramentas voltados à produção artesanal. O artista Alex Botega apresenta trabalho inspirado em costumes e manifestações culturais brasileiras.",
+    "address": "GO 431, Vale das Copaíbas, S/N, Sombra da Mata",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/169/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3421/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "arte autoral",
+      "ateliê rural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "avoar-livros",
+    "name": "Avoar Livros",
+    "category": "compras",
+    "summary": "Livraria de Pirenópolis com acervo de livros usados, impressos, ilustrações, vinis e catálogos de arte. O cadastro próprio informa atendimento digital; consulte o canal antes de planejar retirada ou visita.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98253-8244",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/233/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.jornalopcao.com.br/ultimas-noticias/livraria-em-pirenopolis-atrai-publico-com-galeria-de-arte-colaborativa-587889/",
+        "title": "Jornal Opção — localização citada em reportagem de março de 2024",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "livraria",
+      "livros usados",
+      "arte",
+      "atendimento digital"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro próprio cita atendimento virtual e menciona restrições do período da pandemia. Não tratar o endereço rural do cadastro como loja aberta à visitação; confirmar situação de atendimento atual."
+  },
+  {
+    "id": "geo-71ff795e3a919cfb1b9d",
+    "name": "ACEAPP — Associação Cultural e Ecológica dos Artesãos em Prata de Pirenópolis",
+    "category": "compras",
+    "summary": "Associação de artesãos joalheiros criada para valorizar e preservar o trabalho manual em prata de Pirenópolis. Seu cadastro descreve atuação em exposições e iniciativas culturais e ambientais.",
+    "address": "rua Direita, 32A, Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/252/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joalheria artesanal",
+      "prata",
+      "associação cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Associação cultural de artesãos; o telefone estadual tem numeração antiga e não foi promovido como contato atual. O site proposto no cadastro não foi validado."
+  },
+  {
+    "id": "stucchilab",
+    "name": "StucchiLab",
+    "category": "servicos",
+    "summary": "Estúdio de Pirenópolis dedicado à produção fonográfica e audiovisual, conforme apresentação do próprio espaço no cadastro cultural estadual.",
+    "address": "Rua Pireneus, 95, Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/349/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "estúdio",
+      "produção fonográfica",
+      "audiovisual"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "geo-a3a238c7676647cb7304",
+    "name": "Centro Municipal de Artes e Música Ita e Alaor",
+    "category": "passeios",
+    "summary": "Espaço público de cultura com acervo literário e atividades educativas ligadas à música, às artes e à leitura. A programação deve ser consultada com a gestão do espaço.",
+    "address": "Praça Emanoel Jaime Lopes, Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 3331-3440",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/13340546602",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/471/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "centro cultural",
+      "música",
+      "leitura"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "secretaria-cultura-pirenopolis",
+    "name": "Secretaria Municipal de Cultura de Pirenópolis",
+    "category": "servicos",
+    "summary": "Órgão municipal de cultura de Pirenópolis, identificado no cadastro cultural do estado. É uma referência institucional para informações sobre equipamentos e programação cultural do município.",
+    "address": "Avenida Comendador Joaquim Alves, 28, Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/630/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "gestão cultural",
+      "informações culturais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "cine-pireneus",
+    "name": "Cine Pireneus",
+    "category": "passeios",
+    "summary": "Edifício cultural histórico na Rua Direita, com fachada art déco. É utilizado para mostras, apresentações e encontros culturais; não se deve presumir uma grade diária de cinema.",
+    "address": "Rua Direita, 1, Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-2729",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/about/",
+        "title": "Turismo municipal — patrimônio cultural",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.gov.br/cultura/cinemas-no-interior/",
+        "title": "Secretaria de Cultura de Goiás — Cine Pireneus",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/332076653",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/631/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cinema",
+      "teatro",
+      "patrimônio cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "circuito-dando-pirenopolis",
+    "name": "Circuito Dandô — Pirenópolis e Cerrado",
+    "category": "servicos",
+    "summary": "Rede de circulação de música independente com participação de Pirenópolis. O núcleo local integra encontros, apresentações e trocas entre artistas; datas e espaços variam conforme a programação.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/675/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3259/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "música independente",
+      "circuito cultural",
+      "apresentações"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "canto-guardian",
+    "name": "Canto Guardian",
+    "category": "passeios",
+    "summary": "Ateliê e galeria em ambiente aberto que apresentam experiências criativas, desenhos, murais e instalações. O cadastro do espaço associa arte, expressão e vivências junto ao Cerrado.",
+    "address": "Estrada do Vagafogo, primeira entrada a esquerda, zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://sincronicidadexpressao.com.br/",
+    "instagram": "",
+    "phone": "(62) 99957-7411",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/890/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2625/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://sincronicidadexpressao.com.br/",
+        "title": "Site próprio da instituição",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "galeria",
+      "experiências criativas",
+      "arte e natureza"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "aplam-academia-pirenopolina",
+    "name": "APLAM — Academia Pirenopolina de Letras, Artes e Música",
+    "category": "servicos",
+    "summary": "Instituição cultural de Pirenópolis dedicada à literatura, à música e às artes, com sede indicada no Centro Histórico em seu cadastro estadual.",
+    "address": "Rua da Prata, 20, Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/914/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "literatura",
+      "artes",
+      "música",
+      "instituição cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+    "name": "Igreja Matriz Nossa Senhora do Rosário",
+    "category": "passeios",
+    "summary": "Templo histórico ligado à Paróquia Nossa Senhora do Rosário e à Irmandade do Santíssimo, no Centro Histórico de Pirenópolis. Integra o patrimônio religioso e cultural da cidade.",
+    "address": "Igreja Matriz Nossa Senhora do Rosário, Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-1012",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/YfsL1a9hU8ZURTB49",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria de Turismo — atrativos culturais e contato paroquial",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/955/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/17523/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "patrimônio cultural",
+      "igreja",
+      "Centro Histórico"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "geo-222145089313609e1380",
+    "name": "Casa de Ervas — Ilton e Neide das Ervas",
+    "category": "passeios",
+    "summary": "Espaço cultural dedicado a saberes tradicionais sobre plantas do Cerrado, com ações comunitárias, eventos e cursos descritos em seu cadastro institucional.",
+    "address": "Rua do Carmo quadra 02 Lote 05, 1, Acima da Pousada dos Pireneus, Carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 3331-1378",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/1012/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "saberes tradicionais",
+      "ponto de cultura",
+      "Cerrado"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "arandu-ecopedagogia",
+    "name": "Arandu Ecopedagogia",
+    "category": "servicos",
+    "summary": "Projeto de educação não formal em Pirenópolis com atividades de meio ambiente, arte e cultura para crianças. Informe-se diretamente sobre turmas, participação e programação.",
+    "address": "Rua Benedito Pompeu de Pina, Quadra: 3 Lotes: 8/11, Vila Pompeu",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/arandu_ecopedagogia/",
+    "phone": "(62) 98114-1176",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/1082/",
+        "title": "Mapa Goiano — cadastro público do espaço cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/22536/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/22582/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "ecopedagogia",
+      "arte-educação",
+      "meio ambiente"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro cultural público conferido em 03/12/2026. Endereços e contatos são os informados pela instituição; consultar programação e atendimento antes da visita. Não foi presumida disponibilidade de atividades."
+  },
+  {
+    "id": "diana-marta-joias",
+    "name": "Diana Marta de Siqueira Azevedo — Joias em prata",
+    "category": "compras",
+    "summary": "Artesã de joias em prata com apresentação profissional no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/42/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "prata"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "diogo-alves-luz-ceramica",
+    "name": "Diogo Alves da Luz — Cerâmica",
+    "category": "compras",
+    "summary": "Ceramista que desenvolve réplicas em cerâmica de janelas de Pirenópolis e trabalhos relacionados à educação ambiental.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1777/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "janelas de Pirenópolis",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "celina-alvarenga-tecelagem",
+    "name": "Celina José de Alvarenga — Tecelagem",
+    "category": "compras",
+    "summary": "Tecelã que apresenta produção artesanal e continuidade de uma tradição familiar de trabalho com tecidos.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 3331-2054",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1838/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "tecelagem",
+      "tradição familiar"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "iang-jade-artesanato",
+    "name": "Iang Jade Gregorutti Arturi — Artesanato",
+    "category": "compras",
+    "summary": "Artesão com produção em prata e porta-joias, conforme apresentação profissional no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2960/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "porta-joias",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "fernanda-morais-ceramica",
+    "name": "Fernanda Gonçalves de Morais — Cerâmica",
+    "category": "compras",
+    "summary": "Artista e ceramista que modela peças e utilitários escultóricos à mão, com pesquisa em argila local e queima a lenha.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3315/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "modelagem manual",
+      "utilitários escultóricos"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "flavia-camargo-artesanato",
+    "name": "Flávia Rodrigues dos Santos Camargo — Artesanato",
+    "category": "compras",
+    "summary": "Artesã de Pirenópolis identificada por apresentação profissional no cadastro cultural estadual. A linha de produtos e os canais comerciais precisam ser complementados.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99205-7626",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6881/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "artesã local"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "liliane-damasceno-artesanato",
+    "name": "Liliane Damasceno Menezes — Artesanato",
+    "category": "compras",
+    "summary": "Artesã que declara produção manual no município de Pirenópolis em seu cadastro profissional de cultura.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6906/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato manual"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "darci-pereira-madeira",
+    "name": "Darci Pereira da Silva — Artesanato em madeira",
+    "category": "compras",
+    "summary": "Artesão de Pirenópolis com trabalho em madeira apresentado no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99234-1559",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6946/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "madeira",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "sergio-pompeo-pina-arte",
+    "name": "Sérgio Pompêo de Pina Junior — Artes visuais",
+    "category": "compras",
+    "summary": "Artista plástico com pintura em estilo naïf, trabalhos em acrílica sobre tela e aquarela.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98489-2868",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6913/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "arte naïf",
+      "pintura",
+      "aquarela"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "lora-criacoes",
+    "name": "Lorena Rodrigues de Faria — Lora Criações",
+    "category": "compras",
+    "summary": "Produção artesanal de peças em couro com desenho autoral inspirado no Cerrado, conforme portfólio profissional cadastrado.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/loracriacoes/",
+    "phone": "(62) 98123-3022",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6945/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "couro",
+      "design autoral",
+      "Cerrado"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "brisa-aquarelas",
+    "name": "Brisa Aquarelas",
+    "category": "compras",
+    "summary": "Artista e ilustradora com produção em aquarela, projetos editoriais, papelaria e artes personalizadas. Sua relação e disponibilidade atual de atendimento em Pirenópolis precisam de confirmação.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.brisaaquarelas.com/",
+    "instagram": "",
+    "phone": "(62) 99463-1333",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/b48be6_a7ac87e5197d4bb1be32254b3d1bcfef~mv2.jpg",
+        "caption": "Ilustração botânica em aquarela apresentada no portfólio",
+        "sourceUrl": "https://www.brisaaquarelas.com/",
+        "attribution": "Brisa Aquarelas / portfólio próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/6690/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.brisaaquarelas.com/",
+        "title": "Brisa Aquarelas — portfólio e contato próprios",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "aquarela",
+      "ilustração",
+      "papelaria"
+    ],
+    "tenantId": null,
+    "internalNotes": "O cadastro cultural situa a artista em Pirenópolis, mas metadados do site próprio indicam endereço em São Paulo. Endereço não foi importado. Manter rascunho até confirmar vínculo e atendimento atuais em Pirenópolis. O catálogo contém obras próprias e imagens genéricas de banco em artigos; estas últimas foram excluídas."
+  },
+  {
+    "id": "delao-mascaras-cavalhadas",
+    "name": "Delão — Máscaras das Cavalhadas",
+    "category": "compras",
+    "summary": "Artesão e músico que produz máscaras das Cavalhadas na técnica de papietagem, segundo sua apresentação cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99280-3957",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/4506/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "máscaras das Cavalhadas",
+      "papietagem",
+      "cultura popular"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "cecilia-bastos-artesanato",
+    "name": "Cecília Pereira de Bastos — Artesanato",
+    "category": "compras",
+    "summary": "Artesã com produção de lembranças para celebrações e trabalhos em madeira, incluindo talheres de cozinha.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7109/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "lembranças artesanais",
+      "madeira"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "gabriel-lobo-moveis-rusticos",
+    "name": "Gabriel Lobo Oliveira — Móveis rústicos",
+    "category": "compras",
+    "summary": "Profissional com atividade de criação de móveis rústicos registrada em sua apresentação cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1389/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "móveis rústicos",
+      "madeira"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação profissional autodeclarada no Mapa Goiano, em recorte municipal de Pirenópolis. Não foram importados endereço residencial, documentos, nascimento ou contato privado. Confirmar catálogo atual e canais de compra antes de publicar."
+  },
+  {
+    "id": "congada-sao-benedito",
+    "name": "Congada de São Benedito",
+    "category": "servicos",
+    "summary": "Grupo de cultura popular que participa dos festejos do Divino de Pirenópolis e preserva a tradição da Congada.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3044/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "congada",
+      "cultura popular",
+      "Festa do Divino"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "boi-do-rosario",
+    "name": "Boi do Rosário",
+    "category": "servicos",
+    "summary": "Grupo de cultura popular criado em Pirenópolis, com trabalho comunitário em torno da manifestação do bumba-meu-boi.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98163-2930",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3052/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "bumba-meu-boi",
+      "cultura popular"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "banda-de-couro",
+    "name": "Banda de Couro",
+    "category": "servicos",
+    "summary": "Manifestação musical tradicional dos festejos do Divino em Pirenópolis, com tambores, caixas e instrumentos de sopro.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3354/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/17318/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "música tradicional",
+      "Festa do Divino"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "bloco-ze-pereira",
+    "name": "Bloco do Zé Pereira",
+    "category": "servicos",
+    "summary": "Bloco de carnaval de Pirenópolis com participação comunitária e cortejo pelas ruas da cidade. A programação depende da edição e deve ser confirmada.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98163-2930",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3356/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "carnaval",
+      "bloco",
+      "cultura popular"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "nos-do-teatro-outros-eus",
+    "name": "Nós do Teatro & Os Outros Eus",
+    "category": "servicos",
+    "summary": "Grupo de teatro identificado no cadastro cultural de Pirenópolis, com contato institucional associado à COEPi.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 3331-1990",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3151/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "teatro",
+      "grupo cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "guerreiras-do-bonfim",
+    "name": "Guerreiras do Bonfim",
+    "category": "servicos",
+    "summary": "Coletivo de mulheres do bairro Bonfim ligado à memória e à transmissão de práticas culturais e saberes comunitários de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/4480/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "memória cultural",
+      "cultura comunitária",
+      "Bonfim"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "flor-de-pequi-cultura-popular",
+    "name": "Flor de Pequi — Brincadeiras e Ritos Populares",
+    "category": "servicos",
+    "summary": "Grupo de cultura popular com rodas de brincadeiras, danças e contação de histórias, ligado às ações do Quintal da Aldeia.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(61) 98123-4190",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1123/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://guaimbe.org.br/",
+        "title": "Quintal da Aldeia — apresentação da Flor de Pequi",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "tradição oral",
+      "brincadeiras",
+      "contação de histórias"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "catira-raiz-pirenopolis",
+    "name": "Catira Raiz de Pirenópolis",
+    "category": "servicos",
+    "summary": "Grupo de catira apresentado no perfil cultural de seu coordenador, Mário Vicente dos Santos, com vínculo às tradições de folias do município.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 3331-1990",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1698/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "catira",
+      "cultura popular",
+      "folias"
+    ],
+    "tenantId": null,
+    "internalNotes": "Registro de coletivo ou manifestação cultural, sem presumir espetáculo agendado, sede aberta ou disponibilidade de contratação. Confirmar representação e agenda antes de publicar."
+  },
+  {
+    "id": "ana-povoas-fotografia",
+    "name": "Ana Póvoas — Fotografia e produção cultural",
+    "category": "servicos",
+    "summary": "Fotógrafa e produtora cultural com trabalhos autorais relacionados a cultura, memória e identidade no Centro-Oeste.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2292/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "fotografia",
+      "produção cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "janayna-lavor",
+    "name": "Janayna Lavor — Projetos gráficos",
+    "category": "servicos",
+    "summary": "Profissional com atuação em projetos gráficos, ilustração, criação de marcas e produção serigráfica, conforme cadastro cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2325/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "design gráfico",
+      "ilustração",
+      "serigrafia"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "adriano-distraido",
+    "name": "Adriano Distraido — Produção cultural e artes",
+    "category": "servicos",
+    "summary": "Artista e comunicador com atuação em produção cultural, teatro, artes visuais, fotografia e contação de histórias em Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/adrianodistraido/",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2460/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2471/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "produção cultural",
+      "artes visuais",
+      "contação de histórias"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "f64-filmes",
+    "name": "F64 Filmes",
+    "category": "servicos",
+    "summary": "Produtora de filmes e séries que também realiza festivais de cinema, música e games e eventos de formação, conforme cadastro próprio na plataforma estadual de cultura.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3093-7650",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2111/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7139/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "audiovisual",
+      "produção musical",
+      "som"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial. O domínio indicado retornou página curta sem conteúdo suficiente para confirmar portfólio; não foi promovido a site validado."
+  },
+  {
+    "id": "isabella-rovo",
+    "name": "Isabella Rovo — Artes e educação",
+    "category": "servicos",
+    "summary": "Artista e educadora com atuação em música, artes plásticas, cultura popular e produção cultural no eixo Brasília–Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/254/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "arte-educação",
+      "música",
+      "artes plásticas"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "vera-lucena-arte",
+    "name": "Vera Lucena — Artes e produção cultural",
+    "category": "servicos",
+    "summary": "Artista com trabalho em desenho, pintura, objetos decorativos, brinquedos pedagógicos e produção cultural, conforme apresentação profissional.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/iguanaabanca/",
+    "phone": "(62) 98453-9910",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/3036/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "arte",
+      "brinquedos pedagógicos",
+      "produção cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "andre-rovo-art",
+    "name": "André Rovo — Artes visuais",
+    "category": "servicos",
+    "summary": "Artista com formação em Artes Visuais, apresentado em cadastro profissional de cultura de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/andrerovo.art/",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/2676/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artes visuais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial."
+  },
+  {
+    "id": "victor-hugo-batista",
+    "name": "Victor Hugo Batista — Música e arte-educação",
+    "category": "servicos",
+    "summary": "Cantor, compositor, violeiro e arte-educador com trabalho de formação musical para diferentes faixas etárias na região de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99288-5099",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/1090/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/8239/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "viola",
+      "música",
+      "arte-educação"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial. O domínio www.victorbatista.com.br indicado na fonte retornou404; não foi cadastrado como canal oficial ativo. Produção Encantada é a representação empresarial informada pelo artista; os dois perfis foram mantidos na mesma ficha."
+  },
+  {
+    "id": "casa-de-marisa",
+    "name": "Casa de Marisa",
+    "category": "servicos",
+    "summary": "Espaço cultural que acolhe música, exposições e lançamentos de livros, com relação à Associação Cultural e Ecológica dos Artesãos em Prata de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(61) 99638-1952",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/4138/",
+        "title": "Mapa Goiano — apresentação profissional publicada pelo agente cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "espaço cultural",
+      "exposições",
+      "música"
+    ],
+    "tenantId": null,
+    "internalNotes": "Atividade profissional registrada publicamente na plataforma cultural estadual. Confirmar portfólio atual, canal comercial e disponibilidade antes de publicar; não foram importados dados pessoais ou endereço residencial. O domínio próprio indicado na fonte não respondeu. Compartilha responsável/contato com ME Joia, mas representa espaço cultural distinto da produção de joias; não mesclar apenas pelo telefone."
+  },
+  {
+    "id": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia",
+    "name": "Museu do Divino e Antiga Casa de Câmara e Cadeia",
+    "category": "passeios",
+    "summary": "Museu dedicado à memória da Festa do Divino Espírito Santo, instalado na histórica Casa de Câmara e Cadeia, no Centro Histórico de Pirenópolis.",
+    "address": "Antiga Casa de Câmara e Cadeia — Largo da Ponte Velha, Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-2914",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/qfDrCcezuFmaYrrV6",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/cultura-e-arte/",
+        "title": "Visite Pirenópolis — Museu do Divino e Casa de Câmara e Cadeia",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "Festa do Divino",
+      "patrimônio cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Ficha do patrimônio e acervo; não foram importados valores de ingresso nem horários da página turística. Confirmar visitação atual com o museu."
+  },
+  {
+    "id": "mapa-museu-rodas-do-tempo",
+    "name": "Museu Rodas do Tempo",
+    "category": "passeios",
+    "summary": "Museu com coleção de motocicletas, bicicletas, veículos motorizados de duas rodas e brinquedos antigos. Sua proposta aborda a evolução tecnológica e social desses objetos.",
+    "address": "Avenida Prefeito Luiz Gonzaga Jayme, 172 — Alto do Bonfim",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.rodasdotempo.com.br/",
+    "instagram": "",
+    "phone": "+55 62 3331-2487",
+    "whatsapp": "",
+    "mapsUrl": "https://g.page/RodasDoTempo?share",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/225049035",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/cultura-e-arte/",
+        "title": "Visite Pirenópolis — Museu Rodas do Tempo e contato",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://www.rodasdotempo.com.br/",
+        "title": "Museu Rodas do Tempo — domínio próprio consultado",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "motocicletas",
+      "bicicletas",
+      "brinquedos antigos"
+    ],
+    "tenantId": null,
+    "internalNotes": "Domínio próprio respondeu200 com título Museu Rodas do Tempo, mas seu conteúdo depende de scripts. Descrição e contato sustentados no portal de turismo. Horários, ingressos e disponibilidade não foram importados."
+  },
+  {
+    "id": "mapa-museu-lavras-do-ouro",
+    "name": "Museu Lavras do Ouro",
+    "category": "passeios",
+    "summary": "Espaço de memória do garimpo na região de Pirenópolis, com peças relacionadas à exploração aurífera e estruturas de pedra associadas à lavagem do ouro.",
+    "address": "Zona rural de Pirenópolis — reserva situada a cerca de 3 km da cidade, conforme portal turístico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/tJSz7sWHXPKkBtW27",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/1075806498",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/cultura-e-arte/",
+        "title": "Visite Pirenópolis — Museu Lavras do Ouro",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "história do garimpo",
+      "memória cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "A fonte situa a reserva a aproximadamente3km da cidade, sem endereço completo. Não atribuir coordenada, entrada exata ou trilha liberada com base nessa informação. Visitação atual a confirmar."
+  },
+  {
+    "id": "mapa-igreja-nossa-senhora-do-carmo",
+    "name": "Igreja Nossa Senhora do Carmo",
+    "category": "passeios",
+    "summary": "Igreja histórica no bairro do Carmo, parte do conjunto de patrimônio religioso e cultural de Pirenópolis.",
+    "address": "Largo do Carmo — Bairro do Carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-1012",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/njbh94fUfBs4YVrt9",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria de Turismo — Igreja Nossa Senhora do Carmo e contato paroquial",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "igreja",
+      "patrimônio cultural",
+      "Carmo"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato compartilhado da paróquia indicado no guia municipal. Não presumir visitação ao interior, museu ou horário de celebração; confirmar com a instituição."
+  },
+  {
+    "id": "mapa-igreja-nosso-senhor-do-bonfim",
+    "name": "Igreja Nosso Senhor do Bonfim",
+    "category": "passeios",
+    "summary": "Templo histórico do bairro Bonfim, integrante do roteiro de patrimônio religioso de Pirenópolis.",
+    "address": "Largo do Bonfim — Bairro Bonfim",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-1012",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/jst3Ea3oczWVS9Zn6",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria de Turismo — Igreja Nosso Senhor do Bonfim e contato paroquial",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "igreja",
+      "patrimônio cultural",
+      "Bonfim"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato compartilhado da paróquia indicado no guia municipal. Horários e abertura do interior dependem de confirmação atual."
+  },
+  {
+    "id": "angico-ceramicas",
+    "name": "Angico Cerâmicas",
+    "category": "compras",
+    "summary": "Ateliê e loja de cerâmica artesanal com peças utilitárias e decorativas, como xícaras, pratos, bowls, bules e manteigueiras. O catálogo próprio apresenta coleções botânicas e florais.",
+    "address": "Avenida Prefeito Luiz Gonzaga, Rua Asdrúbal Jaime, Quadra 02, Número 73 — Vila Alto do Bonfim",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://angicoceramicas.com.br/",
+    "instagram": "https://www.instagram.com/angicoceramicas/",
+    "phone": "+55 62 99223-3908",
+    "whatsapp": "https://wa.me/5562992233908",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/products/img_2935-64f14db486d7c5407b17726286577196-480-0.webp",
+        "caption": "Peça de cerâmica apresentada no catálogo oficial",
+        "sourceUrl": "https://angicoceramicas.com.br/",
+        "attribution": "Angico Cerâmicas / loja oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/products/img_2888-a5cbd6e5b9cbd33df317726289267048-480-0.webp",
+        "caption": "Cerâmica utilitária do catálogo próprio",
+        "sourceUrl": "https://angicoceramicas.com.br/",
+        "attribution": "Angico Cerâmicas / loja oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://angicoceramicas.com.br/",
+        "title": "Angico Cerâmicas — loja própria, contato e endereço",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica artesanal",
+      "utilitários",
+      "decoração",
+      "coleções botânicas"
+    ],
+    "tenantId": null,
+    "internalNotes": "Site próprio conferido com catálogo, endereço e canal de contato. Preços e estoques do e-commerce não foram incorporados; a PirIA não realiza pedidos nesta ficha. Fotos pendentes de revisão."
+  },
+  {
+    "id": "ricardo-fonseca-prata",
+    "name": "Ricardo Luiz Fonseca — Artesanato em prata",
+    "category": "compras",
+    "summary": "Artesão de prata identificado por sua atividade profissional no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7112/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "virginia-fleury-artesanato",
+    "name": "Virgínia Fleury — Artesanato",
+    "category": "compras",
+    "summary": "Artesã de colares com pedras naturais, mandalas, estandartes e bandeiras do Divino.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(61) 99676-0057",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7175/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "pedras naturais",
+      "mandalas",
+      "bandeiras do Divino"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "marcus-veiga-prata",
+    "name": "Marcus Pereira Veiga — Arte em prata",
+    "category": "compras",
+    "summary": "Trabalho artesanal de criação e desenho de peças em prata e pedras semipreciosas, apresentado no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7402/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "pedras semipreciosas",
+      "joias artesanais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "maria-carmo-croche",
+    "name": "Maria do Carmo Nunes Silva — Crochê e bordados",
+    "category": "compras",
+    "summary": "Artesã que produz trabalhos em crochê e bordados feitos à mão.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7427/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "crochê",
+      "bordado"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "ana-damasceno-croche",
+    "name": "Ana Damasceno — Crochê",
+    "category": "compras",
+    "summary": "Artesã com produção de crochê e contato profissional divulgado no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99154-1515",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7541/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "crochê",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "r-goda-artes",
+    "name": "R. Godá — Artes visuais",
+    "category": "compras",
+    "summary": "Artista plástico com trabalhos de pintura e desenho associados ao surrealismo tropical.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99903-1607",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7600/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "pintura",
+      "desenho",
+      "surrealismo tropical"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "valmir-fleury-lobo-joias",
+    "name": "Valmir Fleury Lobo — Artesanato em prata",
+    "category": "compras",
+    "summary": "Artesão com trabalho em prata e pedras preciosas, conforme apresentação profissional no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99445-0715",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7603/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "pedras",
+      "joias artesanais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "jose-francisco-figueiredo-prata",
+    "name": "José Francisco Figueiredo — Arte em prata",
+    "category": "compras",
+    "summary": "Artesão de prata que apresenta criação manual de joias em seu cadastro de atividade cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7638/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "joias artesanais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "marlene-xavier-croche",
+    "name": "Marlene Vieira de Sousa Xavier — Crochê",
+    "category": "compras",
+    "summary": "Artesã que trabalha com linha e barbante na produção de crochê e tapetes.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99284-3386",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7642/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "crochê",
+      "tapetes",
+      "barbante"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "neuza-muzzo-bijuterias",
+    "name": "Neuza Maria Muzzo Alves — Bijuterias",
+    "category": "compras",
+    "summary": "Artesã de bijuterias com produção de tornozeleiras e brincos registrada no cadastro cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7652/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "bijuterias",
+      "brincos",
+      "tornozeleiras"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "isabela-alice-lacos",
+    "name": "Isabela Alice Godinho — Laços artesanais",
+    "category": "compras",
+    "summary": "Produção manual de laços com fitas de gorgurão e cetim, conforme apresentação profissional.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99489-3740",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7692/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "laços",
+      "fitas",
+      "acessórios artesanais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "carlos-pereira-madeira",
+    "name": "Carlos Pereira Conceição — Peças em madeira",
+    "category": "compras",
+    "summary": "Artesão que apresenta produção manual de peças rústicas com aproveitamento de troncos de madeira.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99253-0791",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7777/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "madeira",
+      "peças rústicas",
+      "produção manual"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "denilson-mendes-moveis",
+    "name": "Denilson Mendes Ferreira — Móveis rústicos",
+    "category": "compras",
+    "summary": "Profissional com produção de móveis rústicos em madeira declarada no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/7926/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "móveis rústicos",
+      "madeira"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "gabriela-bento-murais",
+    "name": "Gabriela Bento Coelho — Arte em murais",
+    "category": "compras",
+    "summary": "Artista visual, designer e ilustradora com trabalho em pintura de murais e paredes em Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98152-1732",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/8009/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "murais",
+      "pintura",
+      "ilustração"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "tatiana-moreno-artes",
+    "name": "Tatiana Moreno — Artes visuais",
+    "category": "compras",
+    "summary": "Artista visual com produção em gravura, desenho e pintura, conforme apresentação profissional no cadastro cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98253-8244",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/14254/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "gravura",
+      "desenho",
+      "pintura"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "jota-clavijo",
+    "name": "Jota Clavijo",
+    "category": "compras",
+    "summary": "Artista plástico e poeta com trabalho em madeira, couro, esculturas, joias e recortes de papel.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/14352/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "escultura",
+      "recortes de papel",
+      "joias",
+      "arte autoral"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "delma-melo-artesanato",
+    "name": "Delma — Máscaras e artesanato",
+    "category": "compras",
+    "summary": "Artesã com trabalho em máscaras das Cavalhadas e joalheria artesanal, identificada no cadastro cultural como Maria Delma de Melo.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98531-1129",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/14821/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "máscaras das Cavalhadas",
+      "joalheria artesanal"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "zoiao-mascaras-catule",
+    "name": "Zoião — Máscaras Catulé",
+    "category": "compras",
+    "summary": "Artesão com trabalho em pedra de Pirenópolis e pintura em tecido, incluindo máscaras de pano catulé usadas pelos mascarados das Cavalhadas.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 98573-8268",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/15312/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "máscaras catulé",
+      "Cavalhadas",
+      "tecido",
+      "pedra de Pirenópolis"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "angelica-dias-costura",
+    "name": "Angélica Dias Gomes — Costura e bordados",
+    "category": "compras",
+    "summary": "Produção artesanal de lembranças, colchas e bordados, apresentada no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99231-2737",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/16515/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "costura",
+      "bordado",
+      "colchas",
+      "lembranças"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "icaro-armond-artesanato",
+    "name": "Ícaro Santiago Armond — Artesanato",
+    "category": "compras",
+    "summary": "Artesão de pulseiras em couro e colares, com atividade profissional apresentada no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/16917/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "couro",
+      "pulseiras",
+      "colares"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "ze-do-barro",
+    "name": "Zé do Barro",
+    "category": "compras",
+    "summary": "Ceramista ligado a técnicas tradicionais e saberes da cultura popular goiana, identificado como José Santana da Silva no cadastro cultural.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/17103/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "técnicas tradicionais",
+      "cultura popular"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "neli-costa-croche",
+    "name": "Neli da Costa — Crochê",
+    "category": "compras",
+    "summary": "Artesã e crocheteira com atividade profissional registrada no cadastro cultural de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 9916-9953",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/18328/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "crochê",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "reinaldo-mendes-prata",
+    "name": "Reinaldo Mendes de Morais — Artesanato em prata",
+    "category": "compras",
+    "summary": "Artesão que trabalha com prata e informa comercialização de sua produção na feira de artesanato de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99168-7401",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/19207/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "prata",
+      "feira de artesanato",
+      "joias artesanais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "joelma-croche",
+    "name": "Joelma Crochê",
+    "category": "compras",
+    "summary": "Produção artesanal de crochê sem agulhas, com apresentação e contato profissional no cadastro cultural estadual.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "(62) 99296-6637",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/22726/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "crochê sem agulhas",
+      "artesanato"
+    ],
+    "tenantId": null,
+    "internalNotes": "Apresentação de atividade profissional autodeclarada no cadastro público de cultura. Confirmar portfólio atual, canais de venda e atendimento antes de publicar. Não foram importados documentos, endereço residencial, data de nascimento ou dados pessoais desnecessários."
+  },
+  {
+    "id": "cinemateca-santa-dica",
+    "name": "Cinemateca Santa Dica de Goiás",
+    "category": "passeios",
+    "summary": "Iniciativa de cinema vinculada à atuação cultural de Anderson Melo, que se apresenta como seu responsável no cadastro estadual. Confirmar acervo, programação e condições de acesso.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99137-2851",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/11679/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cinema",
+      "cinemateca",
+      "cultura"
+    ],
+    "tenantId": null,
+    "internalNotes": "A informação deriva do perfil profissional do responsável. O domínio indicado www.cinematecasantadica.com.br não respondeu. Não foi presumida sede aberta à visitação, endereço físico ou programação vigente."
+  },
+  {
+    "id": "sexta-jovem-cultura",
+    "name": "Sexta Jovem",
+    "category": "servicos",
+    "summary": "Projeto de protagonismo artístico e produção cultural da juventude de Pirenópolis, apresentado no cadastro estadual. A edição ou programação em andamento precisa de confirmação.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-1990",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/agente/12394/",
+        "title": "Mapa Goiano — atividade profissional divulgada no cadastro cultural",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "produção cultural",
+      "juventude",
+      "arte local"
+    ],
+    "tenantId": null,
+    "internalNotes": "Projeto cultural sem confirmação de programação atual. O domínio indicado na fonte sextajovem.com.br não respondeu. Não divulgar como evento já agendado ou criar uma data presumida."
+  }
+]

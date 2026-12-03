@@ -61,3 +61,9 @@ Concluídos nesta branch: nome PirIA no repositório e painel, guia público `/e
 Validação: 459 testes automatizados aprovados; conferência anterior no navegador do guia, filtros, ficha Casa Zanotto e cadastro em etapas; smoke HTTP do lote ampliado com 78 fichas públicas, 1.272 administrativas e sem vazamento de rascunhos. Código na branch `feat/piria-pirenopolis`; produção ainda usa `main` até publicar a entrega.
 
 Pendentes: ampliar cobertura da cidade, selecionar fotos autorizadas, migrar IA/WhatsApp por cliente, integrar catálogo aos atendimentos e habilitar reservas somente com conectores homologados.
+
+## Ampliação e persistência — 03/12/2026
+
+O lote 4 acrescentou 262 entradas de pesquisa em natureza/experiências, gastronomia e artesanato/cultura, combinando novas fichas com revisões de IDs existentes. A consolidação tem 1.451 registros (130 publicados e 1.321 rascunhos), com 383 briefings e 118 referências de imagens. O [relatório do lote](PESQUISA-AMPLIADA-LOTE4.md) descreve as fontes e a cobertura ainda parcial.
+
+A importação autorizada gravou e conferiu os 1.451 registros no Firestore `fut-ia-97aeb`, em `nagabot/main/businesses`, usando 30 transações limitadas. Futuras importações só atualizam pesquisas cujo hash e autor continuam intactos; edições administrativas e arquivamentos prevalecem. Editor e importador atualizam uma revisão compartilhada, evitando releituras integrais sem mudança. A suíte passou com 465 testes; após a QA final de aliases, mais 19 verificações direcionadas passaram. O código continua na branch `feat/piria-pirenopolis`; a publicação Railway não foi realizada nesta etapa.

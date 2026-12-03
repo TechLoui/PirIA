@@ -1,0 +1,127 @@
+{
+  "checkedAt": "2026-12-03",
+  "total": 57,
+  "newRecords": 45,
+  "enrichedRecords": 12,
+  "published": 25,
+  "photos": 10,
+  "mediaChecks": [
+    {
+      "url": "https://www.cachoeiradasararas.com.br/images/cachoeira-1.avif",
+      "sourceUrl": "https://www.cachoeiradasararas.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/avif"
+    },
+    {
+      "url": "https://www.cachoeiradasararas.com.br/images/praia-1.avif",
+      "sourceUrl": "https://www.cachoeiradasararas.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/avif"
+    },
+    {
+      "url": "https://vagafogo.com.br/assets/hero-1-Bq3bL07N.webp",
+      "sourceUrl": "https://vagafogo.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_cachoeira_148-3-qla0gbk4jrzb8n011du880bw50z5bn1oclh2n3z314.jpg",
+      "sourceUrl": "https://refugioavalon.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_jardim_sensorial_016-2-qla0g5x3errlaz87ybegt1r4kpqy1gfabtk5rg7g2g.jpg",
+      "sourceUrl": "https://refugioavalon.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://cachoeirasdosdragoes.com.br/cachoeirasdosdragoes/img/cachoeiras-dos-dragoes-destaque-cachoeiras-dos-dragoes-mais-belas-cachoeiras-de-pirenopolis-goias-faca-sua-reserva-66c51c9d0705a_0.webp",
+      "sourceUrl": "https://cachoeirasdosdragoes.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/webp"
+    },
+    {
+      "url": "https://vargemgrande.pirenopolis.tur.br/images/2023-07_0001.jpg",
+      "sourceUrl": "https://vargemgrande.pirenopolis.tur.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/19dee99b-1b4c-4845-2155-99627248c200/w=1800",
+      "sourceUrl": "https://loja.voedebalaoempiri.com.br/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/png"
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Cachoeira-Meia-Lua.jpg",
+      "sourceUrl": "https://visitepirenopolis.com.br/turismo-ecologico/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/jpeg"
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Cachoeira-Usina-Velha.jpg",
+      "sourceUrl": "https://visitepirenopolis.com.br/turismo-ecologico/",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD",
+      "status": 200,
+      "contentType": "image/jpeg"
+    }
+  ],
+  "reviewedAliases": {
+    "geo-99afe6f69fd0a5656c64": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+    "geo-89de542fac28bae71065": "mapa-avalon",
+    "geo-8ced0c8e1d4920a955d8": "mapa-parque-dos-pireneus"
+  },
+  "exclusions": [
+    {
+      "name": "Lagoa Azul — Vila Propício",
+      "reason": "Outro município. Não confundir com a cachoeira Lagoa Azul interna do complexo Bonsucesso, que permanece distinta."
+    },
+    {
+      "name": "Salto do Corumbá",
+      "reason": "Outro município; não foi incluído como empresa ou atrativo de Pirenópolis."
+    },
+    {
+      "name": "Queijarias, vinícolas e operadores externos da Rota dos Pireneus",
+      "reason": "A referência regional não prova endereço no município de Pirenópolis."
+    },
+    {
+      "name": "Ecocentro IPEC",
+      "reason": "O canal próprio retornou403/404 nesta consulta; a referência existente foi preservada e não promovida por informação antiga."
+    }
+  ],
+  "notes": [
+    "Quedas internas são pontos integrantes dos mesmos complexos, não novas empresas independentes.",
+    "Guias profissionais são referências de contato da lista municipal e permanecem rascunhos; não há afirmação de credenciamento vigente.",
+    "Parque Estadual dos Pireneus é unidade compartilhada por três municípios; o endereço da sede em Cocalzinho está explicado em nota.",
+    "Fotos são referências de fontes próprias/institucionais, sem download; HEAD não substitui revisão visual.",
+    "As três correspondências revisadas têm nome e canal próprio/institucional coerente. O candidato homônimo dos Dragões com endereço urbano permanece ambíguo."
+  ],
+  "possibleAliases": [
+    {
+      "candidateId": "geo-4141df8a473bcaef4049",
+      "proposedId": "mapa-dragoes",
+      "reason": "Nome semelhante, porém a origem cartográfica situa no centro urbano em Rua Major Sebastião Pompeu, em conflito com o complexo rural de40km. Não mesclar sem confirmação adicional."
+    }
+  ]
+}

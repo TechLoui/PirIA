@@ -1,19 +1,20 @@
 {
-  "total": 1272,
-  "published": 78,
-  "draft": 1194,
-  "withMaps": 44,
-  "withCoordinates": 9,
-  "photos": 97,
+  "total": 1451,
+  "researchedRevisions": 262,
+  "published": 130,
+  "draft": 1321,
+  "withMaps": 46,
+  "withCoordinates": 11,
+  "photos": 118,
   "photosApproved": 3,
   "categories": {
-    "servicos": 311,
-    "gastronomia": 250,
-    "compras": 164,
+    "servicos": 354,
+    "gastronomia": 323,
+    "compras": 204,
     "hospedagem": 427,
-    "passeios": 120
+    "passeios": 143
   },
-  "mergedDuplicates": 307,
+  "mergedDuplicates": 387,
   "duplicates": [
     {
       "candidateId": "diretorio-hotel-boutique-casarao-villa-do-imperio",
@@ -76,20 +77,80 @@
       "mergedInto": "encontro-marcado-aravinda"
     },
     {
+      "candidateId": "guia-restaurante-tempero-do-rosario",
+      "mergedInto": "guia-restaurante-tempero-do-rosario"
+    },
+    {
       "candidateId": "guia-restaurante-emporio-do-cerrado",
       "mergedInto": "emporio-do-cerrado"
+    },
+    {
+      "candidateId": "guia-rosario-26-pub-restaurante",
+      "mergedInto": "guia-rosario-26-pub-restaurante"
+    },
+    {
+      "candidateId": "guia-restaurante-e-pub-beira-rio",
+      "mergedInto": "guia-restaurante-e-pub-beira-rio"
+    },
+    {
+      "candidateId": "guia-buteko-do-chaguinha-pirenopolis",
+      "mergedInto": "guia-buteko-do-chaguinha-pirenopolis"
+    },
+    {
+      "candidateId": "guia-porta-dos-fundos-taberna-1921",
+      "mergedInto": "guia-porta-dos-fundos-taberna-1921"
+    },
+    {
+      "candidateId": "guia-cervejaria-santa-dica",
+      "mergedInto": "guia-cervejaria-santa-dica"
+    },
+    {
+      "candidateId": "guia-restaurante-beco-da-lua",
+      "mergedInto": "guia-restaurante-beco-da-lua"
     },
     {
       "candidateId": "guia-forneria-pireneus-cafe",
       "mergedInto": "forneria-pireneus-cafe"
     },
     {
+      "candidateId": "guia-restaurante-espaco-eco",
+      "mergedInto": "guia-restaurante-espaco-eco"
+    },
+    {
       "candidateId": "guia-restaurante-bacalhau-da-bibba",
       "mergedInto": "bacalhau-da-bibba"
     },
     {
+      "candidateId": "guia-calliandra-gastronomia-bistro-adega",
+      "mergedInto": "guia-calliandra-gastronomia-bistro-adega"
+    },
+    {
+      "candidateId": "guia-pizzaria-do-alemao",
+      "mergedInto": "guia-pizzaria-do-alemao"
+    },
+    {
+      "candidateId": "guia-barroco-choperia-e-restaurante",
+      "mergedInto": "guia-barroco-choperia-e-restaurante"
+    },
+    {
       "candidateId": "guia-haikai-jardim-gastronomico",
       "mergedInto": "haikai-jardim-gastronomico"
+    },
+    {
+      "candidateId": "guia-restaurante-bom-comeco",
+      "mergedInto": "guia-restaurante-bom-comeco"
+    },
+    {
+      "candidateId": "guia-la-chica",
+      "mergedInto": "geo-47be196c2ac5a76a8f38"
+    },
+    {
+      "candidateId": "guia-garagem-comedoria",
+      "mergedInto": "guia-garagem-comedoria"
+    },
+    {
+      "candidateId": "guia-bistro-arabe",
+      "mergedInto": "guia-bistro-arabe"
     },
     {
       "candidateId": "guia-montserrat-gastronomia-restaurante",
@@ -100,28 +161,108 @@
       "mergedInto": "martinez-restaurante-contemporaneo"
     },
     {
+      "candidateId": "guia-dona-cida-restaurante",
+      "mergedInto": "guia-dona-cida-restaurante"
+    },
+    {
       "candidateId": "guia-romaria-bistro-divina-pousada",
       "mergedInto": "romaria-bistro"
+    },
+    {
+      "candidateId": "guia-don-ze-pizzaria-e-restaurante",
+      "mergedInto": "guia-don-ze-pizzaria-e-restaurante"
+    },
+    {
+      "candidateId": "guia-boca-do-forno-pizzaria",
+      "mergedInto": "guia-boca-do-forno-pizzaria"
+    },
+    {
+      "candidateId": "guia-armazem-cerratense",
+      "mergedInto": "guia-armazem-cerratense"
+    },
+    {
+      "candidateId": "guia-cervejaria-stone-house",
+      "mergedInto": "guia-cervejaria-stone-house"
     },
     {
       "candidateId": "guia-detalia-sabores-especiais-antiga-casa-italia",
       "mergedInto": "detalia-sabores"
     },
     {
+      "candidateId": "guia-tsu-jiro-sushi",
+      "mergedInto": "guia-tsu-jiro-sushi"
+    },
+    {
       "candidateId": "guia-maiale-emporio-e-restaurante",
       "mergedInto": "maiale-emporio-restaurante"
+    },
+    {
+      "candidateId": "guia-colore-sorveteria",
+      "mergedInto": "guia-colore-sorveteria"
+    },
+    {
+      "candidateId": "guia-catule",
+      "mergedInto": "guia-catule"
     },
     {
       "candidateId": "guia-pe-de-cafe",
       "mergedInto": "pe-di-cafe"
     },
     {
+      "candidateId": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+      "mergedInto": "mapa-igreja-da-matriz-nossa-senhora-do-rosario"
+    },
+    {
+      "candidateId": "mapa-igreja-nosso-senhor-do-bonfim",
+      "mergedInto": "mapa-igreja-nosso-senhor-do-bonfim"
+    },
+    {
+      "candidateId": "mapa-igreja-nossa-senhora-do-carmo",
+      "mergedInto": "mapa-igreja-nossa-senhora-do-carmo"
+    },
+    {
+      "candidateId": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
+      "candidateId": "mapa-museu-lavras-do-ouro",
+      "mergedInto": "mapa-museu-lavras-do-ouro"
+    },
+    {
+      "candidateId": "mapa-museu-rodas-do-tempo",
+      "mergedInto": "mapa-museu-rodas-do-tempo"
+    },
+    {
       "candidateId": "mapa-carranca",
       "mergedInto": "recanto-carranca"
     },
     {
+      "candidateId": "mapa-pedreiras",
+      "mergedInto": "mapa-pedreiras"
+    },
+    {
+      "candidateId": "mapa-pillares",
+      "mergedInto": "mapa-pillares"
+    },
+    {
+      "candidateId": "mapa-praia-grande",
+      "mergedInto": "mapa-praia-grande"
+    },
+    {
+      "candidateId": "mapa-araras",
+      "mergedInto": "mapa-araras"
+    },
+    {
       "candidateId": "mapa-bonsucesso",
       "mergedInto": "cachoeiras-bonsucesso"
+    },
+    {
+      "candidateId": "mapa-dragoes",
+      "mergedInto": "mapa-dragoes"
+    },
+    {
+      "candidateId": "mapa-meia-lua",
+      "mergedInto": "mapa-meia-lua"
     },
     {
       "candidateId": "mapa-paraiso",
@@ -132,6 +273,10 @@
       "mergedInto": "cachoeira-do-rosario"
     },
     {
+      "candidateId": "mapa-usina-velha",
+      "mergedInto": "mapa-usina-velha"
+    },
+    {
       "candidateId": "mapa-fazenda-babilonia",
       "mergedInto": "fazenda-babilonia"
     },
@@ -140,8 +285,24 @@
       "mergedInto": "cachoeira-do-coqueiro"
     },
     {
+      "candidateId": "mapa-parque-dos-pireneus",
+      "mergedInto": "mapa-parque-dos-pireneus"
+    },
+    {
+      "candidateId": "mapa-santuario-vagafogo",
+      "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
       "candidateId": "mapa-abade",
       "mergedInto": "cachoeira-do-abade"
+    },
+    {
+      "candidateId": "mapa-avalon",
+      "mergedInto": "mapa-avalon"
+    },
+    {
+      "candidateId": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
     },
     {
       "candidateId": "geo-825048a250fdf63383fb",
@@ -150,6 +311,14 @@
     {
       "candidateId": "geo-97c0faa87a7a7e9824fb",
       "mergedInto": "academia-criston-forca-total"
+    },
+    {
+      "candidateId": "geo-71ff795e3a919cfb1b9d",
+      "mergedInto": "geo-71ff795e3a919cfb1b9d"
+    },
+    {
+      "candidateId": "geo-76b794933109217e673e",
+      "mergedInto": "geo-76b794933109217e673e"
     },
     {
       "candidateId": "geo-e9019875d80003887f30",
@@ -180,6 +349,10 @@
       "mergedInto": "atelie-da-filigrana"
     },
     {
+      "candidateId": "geo-47686f29c968bba1d7f1",
+      "mergedInto": "geo-47686f29c968bba1d7f1"
+    },
+    {
       "candidateId": "geo-26f52ac3440f1cf31f9b",
       "mergedInto": "avoar-livros"
     },
@@ -190,6 +363,10 @@
     {
       "candidateId": "geo-edc3fead2732ae44d6b5",
       "mergedInto": "geo-38a339b905171c6fc915"
+    },
+    {
+      "candidateId": "geo-4c95b1c801a70357a5c7",
+      "mergedInto": "geo-4c95b1c801a70357a5c7"
     },
     {
       "candidateId": "geo-bb55ae80fa6d38c91759",
@@ -208,6 +385,10 @@
       "mergedInto": "guia-bistro-arabe"
     },
     {
+      "candidateId": "geo-0b18f8ad3a8780d2b501",
+      "mergedInto": "geo-0b18f8ad3a8780d2b501"
+    },
+    {
       "candidateId": "geo-da1dd1db648026b0bb33",
       "mergedInto": "guia-bistro-do-cheff"
     },
@@ -218,6 +399,10 @@
     {
       "candidateId": "geo-4719da2250371f87f57d",
       "mergedInto": "borracharia-sbm-pneus"
+    },
+    {
+      "candidateId": "geo-880cee27eaab2cb38bdb",
+      "mergedInto": "geo-880cee27eaab2cb38bdb"
     },
     {
       "candidateId": "geo-8f06e25fb88e821a94d2",
@@ -256,7 +441,7 @@
       "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
     },
     {
-      "candidateId": "geo-88a4d2548fb8fa9acb7e",
+      "candidateId": "geo-afb32982b29a244984e9",
       "mergedInto": "geo-afb32982b29a244984e9"
     },
     {
@@ -324,6 +509,10 @@
       "mergedInto": "guia-restaurante-casa-aurora"
     },
     {
+      "candidateId": "geo-222145089313609e1380",
+      "mergedInto": "geo-222145089313609e1380"
+    },
+    {
       "candidateId": "geo-5e51a11ae6cfb1cffdf7",
       "mergedInto": "geo-6457071568f8f7d704c7"
     },
@@ -364,6 +553,10 @@
       "mergedInto": "chaveiro-piri"
     },
     {
+      "candidateId": "geo-2c5dd64ed3bc311be110",
+      "mergedInto": "geo-2c5dd64ed3bc311be110"
+    },
+    {
       "candidateId": "geo-018e205ec26c69d901f6",
       "mergedInto": "diretorio-pousada-chico-de-sa"
     },
@@ -384,6 +577,14 @@
       "mergedInto": "coepi-oca-terra"
     },
     {
+      "candidateId": "geo-0e200a2b50810f8bf80b",
+      "mergedInto": "guia-colore-sorveteria"
+    },
+    {
+      "candidateId": "geo-459ae6168694fe7f8fda",
+      "mergedInto": "geo-459ae6168694fe7f8fda"
+    },
+    {
       "candidateId": "geo-cc24ada8cec3df8254dd",
       "mergedInto": "dadiva-hotel-boutique"
     },
@@ -398,6 +599,14 @@
     {
       "candidateId": "geo-611ab5774ca80b6a0342",
       "mergedInto": "dental-art-pirenopolis"
+    },
+    {
+      "candidateId": "geo-cabbdd46dc3bce276ca2",
+      "mergedInto": "geo-cabbdd46dc3bce276ca2"
+    },
+    {
+      "candidateId": "geo-646550916bdce5031893",
+      "mergedInto": "geo-646550916bdce5031893"
     },
     {
       "candidateId": "geo-4958fd719bca2b5a14c4",
@@ -428,6 +637,10 @@
       "mergedInto": "geo-38d7f40f66c613d1cf60"
     },
     {
+      "candidateId": "geo-ae1262cb5e1046355d05",
+      "mergedInto": "guia-restaurante-espaco-eco"
+    },
+    {
       "candidateId": "geo-d8aef941ce24db824b17",
       "mergedInto": "diretorio-ecocentro-ipec"
     },
@@ -442,6 +655,10 @@
     {
       "candidateId": "geo-792b1145429198808339",
       "mergedInto": "guia-empadao-goiano"
+    },
+    {
+      "candidateId": "geo-6219752752da3d476c30",
+      "mergedInto": "geo-6219752752da3d476c30"
     },
     {
       "candidateId": "geo-3b03760e28416cd9d935",
@@ -496,6 +713,14 @@
       "mergedInto": "fazenda-babilonia"
     },
     {
+      "candidateId": "geo-869ac6237e2e6a9c91cc",
+      "mergedInto": "geo-869ac6237e2e6a9c91cc"
+    },
+    {
+      "candidateId": "geo-4caf9bf998b1aa41d5a1",
+      "mergedInto": "geo-4caf9bf998b1aa41d5a1"
+    },
+    {
       "candidateId": "geo-b8d5ef0c96fcfadcd4cd",
       "mergedInto": "guia-garagem-comedoria"
     },
@@ -540,12 +765,24 @@
       "mergedInto": "diretorio-pousada-jade-boutique"
     },
     {
+      "candidateId": "geo-efbd9bb8df41ff3bea1b",
+      "mergedInto": "geo-efbd9bb8df41ff3bea1b"
+    },
+    {
       "candidateId": "geo-20ed7771448bfafeb2ec",
       "mergedInto": "joia-cerrado-ecoturismo"
     },
     {
+      "candidateId": "geo-47be196c2ac5a76a8f38",
+      "mergedInto": "geo-47be196c2ac5a76a8f38"
+    },
+    {
       "candidateId": "geo-321ae602bf451b72393f",
       "mergedInto": "guia-la-em-casa"
+    },
+    {
+      "candidateId": "geo-1bba309803b909dc96e3",
+      "mergedInto": "geo-1bba309803b909dc96e3"
     },
     {
       "candidateId": "geo-45233419d4f67086ce53",
@@ -568,8 +805,20 @@
       "mergedInto": "magazine-carmelo-pirenopolis"
     },
     {
+      "candidateId": "geo-06cb17dfe9cc97aaadc3",
+      "mergedInto": "geo-06cb17dfe9cc97aaadc3"
+    },
+    {
       "candidateId": "geo-df7b112f6705b076ef0e",
       "mergedInto": "geo-b32c8e82a4adfc43b6a8"
+    },
+    {
+      "candidateId": "geo-f93170f8be6f0cb56e8d",
+      "mergedInto": "geo-f93170f8be6f0cb56e8d"
+    },
+    {
+      "candidateId": "geo-d3964aa83a58cec670b0",
+      "mergedInto": "geo-d3964aa83a58cec670b0"
     },
     {
       "candidateId": "geo-08726da4697575030b1c",
@@ -584,6 +833,14 @@
       "mergedInto": "museu-cavalhadas"
     },
     {
+      "candidateId": "geo-c2277dc95986c3906357",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
+      "candidateId": "geo-c16442ad2d7e6c317cf7",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
       "candidateId": "geo-e0207b8e608afeceb149",
       "mergedInto": "mapa-museu-lavras-do-ouro"
     },
@@ -596,8 +853,16 @@
       "mergedInto": "nandra-tie-dye"
     },
     {
+      "candidateId": "geo-3967b7808533d332c701",
+      "mergedInto": "geo-3967b7808533d332c701"
+    },
+    {
       "candidateId": "geo-19576ad289d5c45bf621",
       "mergedInto": "geo-b0419257526a5c747d6d"
+    },
+    {
+      "candidateId": "geo-e86312b78abd91da89bd",
+      "mergedInto": "geo-e86312b78abd91da89bd"
     },
     {
       "candidateId": "geo-054b421a81427b03bca9",
@@ -612,6 +877,10 @@
       "mergedInto": "diretorio-pousada-orla-morada-do-sol"
     },
     {
+      "candidateId": "geo-8ced0c8e1d4920a955d8",
+      "mergedInto": "mapa-parque-dos-pireneus"
+    },
+    {
       "candidateId": "geo-1895dcc075c2b3fa1a24",
       "mergedInto": "pe-di-cafe"
     },
@@ -624,8 +893,16 @@
       "mergedInto": "geo-b1997a2f1e7013951455"
     },
     {
+      "candidateId": "geo-9177672cb630ab3f2be3",
+      "mergedInto": "geo-9177672cb630ab3f2be3"
+    },
+    {
       "candidateId": "geo-ca92ee26a4e8277c6a37",
       "mergedInto": "cachoeira-do-rosario"
+    },
+    {
+      "candidateId": "geo-3a778ebd6a002f02fed5",
+      "mergedInto": "geo-3a778ebd6a002f02fed5"
     },
     {
       "candidateId": "geo-6c399094236e5a358ece",
@@ -638,6 +915,10 @@
     {
       "candidateId": "geo-b5bbb627cd2dc14d3bb5",
       "mergedInto": "guia-pitoresco-cafe"
+    },
+    {
+      "candidateId": "geo-3510fc88054e9cbaba58",
+      "mergedInto": "guia-pizzaria-do-alemao"
     },
     {
       "candidateId": "geo-6e3ea1fdf6fc275751e3",
@@ -1024,6 +1305,10 @@
       "mergedInto": "geo-f3b35e7eff8a76d6cf04"
     },
     {
+      "candidateId": "geo-0a27c96a901336986808",
+      "mergedInto": "geo-0a27c96a901336986808"
+    },
+    {
       "candidateId": "geo-30a19c904d7e176d382b",
       "mergedInto": "guia-rainha-das-panelinhas"
     },
@@ -1052,6 +1337,10 @@
       "mergedInto": "cachoeira-do-abade"
     },
     {
+      "candidateId": "geo-89de542fac28bae71065",
+      "mergedInto": "mapa-avalon"
+    },
+    {
       "candidateId": "geo-90f35b62c1e731699132",
       "mergedInto": "diretorio-pousada-refugio-da-serra"
     },
@@ -1062,6 +1351,10 @@
     {
       "candidateId": "geo-460bbd4189c977bcfd8d",
       "mergedInto": "reserva-andorinhas"
+    },
+    {
+      "candidateId": "geo-99afe6f69fd0a5656c64",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
     },
     {
       "candidateId": "geo-a9136f1ae3496c9cbf0b",
@@ -1104,6 +1397,10 @@
       "mergedInto": "ro-regis-joias-prata"
     },
     {
+      "candidateId": "geo-7c9e239c0905a12188c3",
+      "mergedInto": "mapa-museu-rodas-do-tempo"
+    },
+    {
       "candidateId": "geo-21741dcddd841f69d01b",
       "mergedInto": "romaria-bistro"
     },
@@ -1144,6 +1441,10 @@
       "mergedInto": "geo-2d94ea051e2221b7420a"
     },
     {
+      "candidateId": "geo-393b024e152862ac1346",
+      "mergedInto": "geo-393b024e152862ac1346"
+    },
+    {
       "candidateId": "geo-6a9e9a6eb562ccec2736",
       "mergedInto": "diretorio-suites-vitoria"
     },
@@ -1156,6 +1457,10 @@
       "mergedInto": "tapera-artes"
     },
     {
+      "candidateId": "geo-a3a238c7676647cb7304",
+      "mergedInto": "geo-a3a238c7676647cb7304"
+    },
+    {
       "candidateId": "geo-cc0150e73984d2afc256",
       "mergedInto": "theatro-sebastiao-pompeu-pina"
     },
@@ -1164,12 +1469,24 @@
       "mergedInto": "guia-restaurante-tempero-do-rosario"
     },
     {
+      "candidateId": "geo-e85fdb8d3bf2d882c53d",
+      "mergedInto": "geo-e85fdb8d3bf2d882c53d"
+    },
+    {
       "candidateId": "geo-4ed242f439ed7153bd7b",
       "mergedInto": "geo-e85fdb8d3bf2d882c53d"
     },
     {
+      "candidateId": "geo-ae8b9717a462443b3924",
+      "mergedInto": "geo-ae8b9717a462443b3924"
+    },
+    {
       "candidateId": "geo-f8775001bef48739be5e",
       "mergedInto": "guia-tsu-jiro-sushi"
+    },
+    {
+      "candidateId": "geo-09b9587e6b4ac252c6af",
+      "mergedInto": "geo-09b9587e6b4ac252c6af"
     },
     {
       "candidateId": "geo-b16d78be0fe3a21cce16",
@@ -1178,6 +1495,10 @@
     {
       "candidateId": "geo-7dd8fcac58d7cb4be963",
       "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
+      "candidateId": "geo-9bdb37e2d311c2be6cdc",
+      "mergedInto": "geo-9bdb37e2d311c2be6cdc"
     },
     {
       "candidateId": "geo-62df647ef40e43f31159",
@@ -1381,21 +1702,6 @@
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },
     {
-      "candidateId": "guia-pizzaria-do-alemao",
-      "otherIds": [],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
-      "candidateId": "guia-barroco-choperia-e-restaurante",
-      "otherIds": [],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
-      "candidateId": "guia-la-chica",
-      "otherIds": [],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
       "candidateId": "guia-trapiche-benedictus",
       "otherIds": [],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
@@ -1412,12 +1718,9 @@
     },
     {
       "candidateId": "guia-cozinha-de-quintal",
-      "otherIds": [],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
-      "candidateId": "guia-armazem-cerratense",
-      "otherIds": [],
+      "otherIds": [
+        "gastronomia-cozinha-de-quintal"
+      ],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },
     {
@@ -1464,20 +1767,16 @@
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },
     {
-      "candidateId": "geo-0e200a2b50810f8bf80b",
-      "otherIds": [],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
       "candidateId": "geo-4d1bf9bedd70af169315",
       "otherIds": [
-        "geo-0e200a2b50810f8bf80b"
+        "guia-colore-sorveteria"
       ],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },
     {
       "candidateId": "geo-0b9bca23a371f2fbd89a",
       "otherIds": [
+        "gastronomia-cozinha-de-quintal",
         "guia-cozinha-de-quintal"
       ],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
@@ -1555,13 +1854,6 @@
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },
     {
-      "candidateId": "geo-47be196c2ac5a76a8f38",
-      "otherIds": [
-        "guia-la-chica"
-      ],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
       "candidateId": "geo-c36bc8ab98b9c9db18c3",
       "otherIds": [
         "marinho-restaurante"
@@ -1614,13 +1906,6 @@
       "otherIds": [
         "geo-268eff96937b6d001700",
         "geo-b92f08691a59258297c1"
-      ],
-      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
-    },
-    {
-      "candidateId": "geo-3510fc88054e9cbaba58",
-      "otherIds": [
-        "guia-pizzaria-do-alemao"
       ],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     },

@@ -2,7 +2,7 @@
 
 A base combina pesquisa em sites próprios, diretórios turísticos oficiais, fontes cartográficas abertas e diretórios locais. Links do Google Maps encontrados nas fontes conferidas ajudam a identificar o lugar e a abrir sua localização. Não representam uma extração completa do Maps nem cobertura de todas as empresas de Pirenópolis.
 
-Em 02/12/2026, `data/pirenopolis/import-report.json` registra **1.272 fichas, 78 publicadas e 1.194 rascunhos**, com **44 links de mapas, 9 coordenadas conferidas e 97 referências de fotos oficiais/institucionais**. Três fotos da Casa Zanotto foram revisadas para exibição no guia; as outras 94 aguardam revisão. O relatório do montador é a referência para atualizar os números.
+Em 03/12/2026, `data/pirenopolis/import-report.json` registra **1.451 fichas, 130 publicadas e 1.321 rascunhos**, com **46 links de mapas, 11 coordenadas conferidas e 118 referências de imagens oficiais/institucionais**. Três fotos da Casa Zanotto foram revisadas para exibição no guia; as outras 115 referências aguardam revisão. O relatório do montador é a referência para atualizar os números.
 
 A fonte pública goiás.cc forneceu 1.100 candidatos, com a atribuição e a licença original preservadas por registro. Seus sites e pontos propostos ficam separados dos canais oficiais e coordenadas conferidas: a revisão encontrou categorias erradas, coordenadas repetidas e links inconsistentes. O índice editorial do Portal Piri preserva 447 páginas e 445 referências de imagens, sem transformá-las automaticamente em fichas canônicas. Consulte [o relatório do lote 3](PESQUISA-AMPLIADA-LOTE3.md) e [fontes e licenças](../data/pirenopolis/FONTES-CARTOGRAFICAS.md).
 
@@ -17,15 +17,15 @@ A fonte pública goiás.cc forneceu 1.100 candidatos, com a atribuição e a lic
 
 Fatos pesquisados individualmente prevalecem sobre informações antigas dos diretórios. A mesclagem conserva a ficha principal e combina fontes, sem trocar seus contatos por contatos antigos. No runtime, as edições salvas pelo administrador prevalecem sobre a base distribuída com o código.
 
-Use coordenadas do marcador ou dados explícitos de localização de fontes oficiais/institucionais. O centro da janela do Google Maps pode indicar apenas a área visualizada. Endereços e pontos conflitantes ficam pendentes. Nove fichas com coordenadas não tornam as outras localizações exatas.
+Use coordenadas do marcador ou dados explícitos de localização de fontes oficiais/institucionais. O centro da janela do Google Maps pode indicar apenas a área visualizada. Endereços e pontos conflitantes ficam pendentes. Onze fichas com coordenadas não tornam as outras localizações exatas.
 
 ## Fotografias e evidências
 
 Referências de sites oficiais guardam `url`, `sourceUrl`, legenda, crédito e revisão. Os coletores guardam referências sem baixar imagens. Três fotos da Casa Zanotto foram baixadas separadamente para QA visual em `output/media-review`: deck, varanda e piscina. Foram revisadas para exibição no guia, no contexto dos materiais e autorizações já fornecidos pelo responsável.
 
-Essas três fotos usam `reviewStatus: approved` e `displayAllowed: true`. As outras 94 permanecem com `reviewStatus: pending` e `displayAllowed: false`. É necessário conferir se representam o local, se a URL responde e se fonte e crédito estão adequados. Imagens de avaliações, avatares e fotos genéricas de banco não devem ser tratadas como fotos reais do estabelecimento. As 445 referências editoriais do índice separado não integram as 97 fotos oficiais/institucionais nem ficam disponíveis pela API pública.
+Essas três fotos usam `reviewStatus: approved` e `displayAllowed: true`. As outras 115 referências permanecem com `reviewStatus: pending` e `displayAllowed: false`. É necessário conferir se representam o local ou produto, se a URL responde e se fonte e crédito estão adequados. Imagens de avaliações, avatares e fotos genéricas de banco não devem ser tratadas como fotos reais do estabelecimento. As 445 referências editoriais do índice separado não integram as 118 imagens oficiais/institucionais nem ficam disponíveis pela API pública.
 
-O relatório `data/pirenopolis/media-checks.json` registra 96 URLs acessíveis como imagem e um tempo limite, na referência do Encontro Marcado. A execução incremental fez 23 novas consultas HEAD e reutilizou 74 verificações anteriores, sem baixar imagens. Ela confirma disponibilidade técnica naquele momento; a revisão visual confere o conteúdo e é uma etapa separada.
+O relatório `data/pirenopolis/media-checks.json` registra 117 URLs acessíveis como imagem e um tempo limite, na referência do Encontro Marcado. A consolidação reuniu as 97 verificações anteriores e 21 novas evidências HEAD das pesquisas do lote 4, sem repetir HTTP nem baixar imagens nessa consolidação. A resposta confirma disponibilidade técnica naquele momento; a revisão visual confere o conteúdo e é uma etapa separada.
 
 A base própria usa as fontes registradas em cada ficha. A prévia da Places API fica separada e não é importada automaticamente. Armazenamento e atribuição de conteúdo retornado pelo serviço seguem as [políticas oficiais do Places](https://developers.google.com/maps/documentation/places/web-service/policies).
 
@@ -80,3 +80,5 @@ node scripts/build-piria-catalogue.mjs
 ~~~
 
 Este último faz **zero requisição externa e zero gravação no Firebase**. Valida e gera `businesses.json` e `import-report.json`. Confira rascunhos, duplicatas, fontes e fotos antes de distribuir uma versão. As alterações salvas pelo painel são preservadas no deploy.
+
+O manifesto `data/pirenopolis/catalogue-inputs.json` declara os insumos e as revisões completas, incluindo o lote 4. A importação para o Firestore é manual e separada: `scripts/import-piria-catalogue-firestore.mjs --service-account <arquivo-existente>` mostra uma prévia; `--apply` grava com proteção das edições administrativas. A aplicação de 03/12/2026 foi realizada e conferida, conforme [firebase-import-2026-12-03.json](../data/pirenopolis/firebase-import-2026-12-03.json). Ela não publica automaticamente o frontend/backend no Railway.
