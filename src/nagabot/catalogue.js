@@ -105,12 +105,15 @@ export function normalizeBusiness(raw, id) {
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
-export function publicBusiness(business) {
+export function publicBusiness(business, partnership = null) {
   const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
   // Google photo media is transient and must use the live provider attribution
   // flow before public display. It is never served as a permanently stored URL.
   const photos = business.photos.filter(photo => photo.provider === 'official_website' && photo.reviewStatus === 'approved' && photo.displayAllowed).map(photo => structuredClone(photo));
-  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos, bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
+  const isPartner = partnership?.partnerStatus === 'active';
+  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos,
+    isPartner, isFeatured: isPartner && partnership.isFeatured === true,
+    bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
 }
 
 export async function loadBundledBusinesses(path = new URL('../../data/pirenopolis/businesses.json', import.meta.url)) {
@@ -125,7 +128,24 @@ export async function loadBundledBusinesses(path = new URL('../../data/pirenopol
 
 const fold = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
 export function createCatalogueService({ repository, seed, loadSeed = loadBundledBusinesses, now = Date.now, cacheMs = 60000 }) {
-  let basePromise, cache, inFlight, generation = 0;
+  let basePromise, cache, inFlight, generation = 0, partnerCache, partnerFlight;
+  const readPartners = async () => {
+    if (partnerCache && now() - partnerCache.at < cacheMs) return partnerCache.records;
+    if (partnerFlight) return partnerFlight;
+    const request = (async () => {
+      let records = new Map();
+      try {
+        const rows = typeof repository.listPublicPartners === 'function' ? await repository.listPublicPartners() : [];
+        if (!Array.isArray(rows) || rows.length > 500) throw new Error('invalid_public_partners');
+        records = new Map(rows.filter(row => plain(row) && typeof row.tenantId === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(row.tenantId) && row.partnerStatus === 'active')
+          .map(row => [row.tenantId, { partnerStatus: 'active', isFeatured: row.isFeatured === true }]));
+      } catch { /* A missing CRM snapshot cannot promote an unconfirmed business. */ }
+      partnerCache = { at: now(), records };
+      return records;
+    })();
+    partnerFlight = request;
+    try { return await request; } finally { if (partnerFlight === request) partnerFlight = undefined; }
+  };
   const loadBase = () => basePromise ??= Promise.resolve(seed ?? loadSeed()).then(records => records.map(value => normalizeBusiness(value, value.id)));
   const read = async () => {
     if (cache && now() - cache.at < cacheMs) return cache.records;
@@ -158,7 +178,8 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published');
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, ...value.tags].join(' ')).includes(term)));
-    return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value)), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
+    const partners = privateView ? null : await readPartners();
+    return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value, partners.get(value.tenantId))), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
   };
   return {
     listPublic: query => list(query),

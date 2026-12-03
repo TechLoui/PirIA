@@ -55,6 +55,25 @@ function businessRecord(value, id) {
   if (!plain(value) || value.id !== validId(id)) throw identityConflict();
   return value;
 }
+const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
+function crmRecord(value, id) {
+  if (!plain(value) || value.id !== validId(id) || value.tenantId !== id) throw identityConflict();
+  if (Object.keys(value).some(key => !crmFields.includes(key))) throw invalidRecord();
+  if (!['pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'active', 'paused'].includes(value.stage) || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean' || value.isFeatured && value.partnerStatus !== 'active' || !['boleto', 'pix', 'credit_card', 'not_defined'].includes(value.paymentMethod)) throw invalidRecord();
+  const sizes = { legalName: 160, contactName: 120, email: 254, phone: 13, nextContactDate: 10, notes: 2000 };
+  if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max)) throw invalidRecord();
+  if (value.sealedDocument) {
+    const wire = value.sealedDocument;
+    if (!plain(wire) || Object.keys(wire).some(key => !['schema', 'algorithm', 'iv', 'tag', 'ciphertext'].includes(key)) || wire.schema !== 1 || wire.algorithm !== 'aes-256-gcm' || ![wire.iv, wire.tag, wire.ciphertext].every(item => typeof item === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(item)) || Buffer.from(wire.iv, 'base64').length !== 12 || Buffer.from(wire.tag, 'base64').length !== 16 || wire.ciphertext.length > 512) throw invalidRecord();
+    validId(value.documentVersion);
+    if (!(value.personType === 'pf' ? /^\*\*\*\.\*\*\*\.\*\*\*-\d{2}$/ : /^\*\*\.\*\*\*\.\*\*\*\/\*\*\*\*-\d{2}$/).test(value.documentMasked)) throw invalidRecord();
+  } else if (value.sealedDocument !== null || value.documentVersion !== '' || value.documentMasked !== '') throw invalidRecord();
+  return value;
+}
+function publicPartnerRecord(value, id) {
+  if (!plain(value) || value.id !== validId(id) || value.tenantId !== id || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean') throw identityConflict();
+  return { tenantId: id, partnerStatus: value.partnerStatus, isFeatured: value.isFeatured };
+}
 function subscriptionRecord(value, id) {
   if (!plain(value) || value.tenantId !== validId(id) || value.provider !== 'ipag' || !['sandbox', 'production'].includes(value.environment)) throw identityConflict();
   if (value.externalSubscriptionId && (typeof value.externalSubscriptionId !== 'string' || !/^\d{1,30}$/.test(value.externalSubscriptionId))) throw invalidRecord();
@@ -103,7 +122,7 @@ function mergeBillingEvent(previous, value) {
 /** Only for explicit local demonstration/tests. No disk or external services. */
 export function createMemoryRepository() {
   const tenants = new Map(), users = new Map(), integrations = new Map(), businesses = new Map(), audit = [], revocations = new Map();
-  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map();
+  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map(), tenantCrm = new Map();
   let queue = Promise.resolve();
   const serial = work => { const next = queue.then(work); queue = next.catch(() => {}); return next; };
   const key = (tenantId, kind, provider) => [tenantId, kind, provider].map(validId).join('/');
@@ -115,6 +134,13 @@ export function createMemoryRepository() {
     if (binding && billingBindings.has(binding) && billingBindings.get(binding) !== id) throw billingLinked();
     if (binding) billingBindings.set(binding, id);
     subscriptions.set(id, next); return copy(next);
+  });
+  const updateCrm = (id, fn) => serial(async () => {
+    validId(id); if (!tenants.has(id)) throw missing();
+    const previous = tenantCrm.has(id) ? crmRecord(copy(tenantCrm.get(id)), id) : null;
+    const next = record(await fn(previous)); crmRecord(next, id);
+    if (!previous && tenantCrm.size >= 500) throw paginationRequired();
+    tenantCrm.set(id, next); return copy(next);
   });
   return {
     provider: 'memory-demo',
@@ -133,6 +159,14 @@ export function createMemoryRepository() {
     async getBusiness(id) { return copy(businesses.get(validId(id))); },
     async listBusinesses() { return [...businesses.values()].map(copy); },
     putBusiness(id, value) { return serial(() => { const next = record(value); businessRecord(next, id); if (businesses.has(id)) businessRecord(businesses.get(id), id); businesses.set(id, next); return copy(next); }); },
+    async getTenantCrm(id) { validId(id); const value = tenantCrm.get(id); return value ? copy(crmRecord(value, id)) : null; },
+    async listTenantCrm() { if (tenantCrm.size > 500) throw paginationRequired(); return [...tenantCrm.entries()].map(([id, value]) => copy(crmRecord(value, id))); },
+    putTenantCrm: (id, value) => updateCrm(id, () => value),
+    updateTenantCrm: updateCrm,
+    async listPublicPartners() {
+      if (tenantCrm.size > 500 || tenants.size > 500) throw paginationRequired();
+      return [...tenantCrm.entries()].map(([id, value]) => publicPartnerRecord(value, id)).filter(value => value.partnerStatus === 'active' && tenants.get(value.tenantId)?.status === 'active');
+    },
     async getPlatformSubscription(id) { validId(id); const value = subscriptions.get(id); return value ? copy(subscriptionRecord(value, id)) : null; },
     async listPlatformSubscriptions() { return [...subscriptions.entries()].map(([id,value]) => copy(subscriptionRecord(value,id))); },
     putPlatformSubscription: (id, value) => updateSubscription(id, () => value),
@@ -160,6 +194,7 @@ export function createFirestoreRepository(db) {
   const business = id => root.collection('businesses').doc(validId(id));
   const catalogueState = root.collection('catalogueState').doc('main');
   const subscription = id => root.collection('platformSubscriptions').doc(validId(id));
+  const crm = id => root.collection('tenantCrm').doc(validId(id));
   let catalogueCache;
   const integration = (tid, kind, provider) => tenant(tid).collection('integrations').doc(`${validId(kind)}_${validId(provider)}`);
   const read = async (ref, validate) => { const doc = await ref.get(); return doc.exists ? validate(doc.data(), doc.id) : null; };
@@ -177,6 +212,14 @@ export function createFirestoreRepository(db) {
     // Ownership is retained if a subscription is unlinked later: historical
     // invoices must never become visible to a different customer by re-linking.
     if (bindingRef) tx.set(bindingRef, { tenantId: id, provider: 'ipag', environment: next.environment, externalSubscriptionId: next.externalSubscriptionId });
+    tx.set(ref, next); return next;
+  });
+  const updateCrm = (id, fn) => db.runTransaction(async tx => {
+    const ref = crm(id), tenantSnapshot = await tx.get(tenant(id)), snapshot = await tx.get(ref);
+    if (!tenantSnapshot.exists) throw missing();
+    tenantRecord(tenantSnapshot.data(), id);
+    const previous = snapshot.exists ? crmRecord(snapshot.data(), id) : null;
+    const next = record(await fn(previous)); crmRecord(next, id);
     tx.set(ref, next); return next;
   });
   return {
@@ -215,6 +258,19 @@ export function createFirestoreRepository(db) {
       }
     },
     async putBusiness(id, value) { const next = record(value); businessRecord(next, id); return db.runTransaction(async tx => { const ref = business(id), previous = await tx.get(ref); if (previous.exists) businessRecord(previous.data(), id); tx.set(ref, next); tx.set(catalogueState, { revision: randomUUID(), updatedAt: new Date().toISOString() }); return next; }); },
+    getTenantCrm: id => read(crm(id), crmRecord),
+    listTenantCrm: () => list(root.collection('tenantCrm'), crmRecord),
+    putTenantCrm: (id, value) => updateCrm(id, () => value),
+    updateTenantCrm: updateCrm,
+    async listPublicPartners() {
+      // Closed projections keep private CRM documents and contacts out of the public catalogue path.
+      const [partners, tenants] = await Promise.all([
+        list(root.collection('tenantCrm').select('id', 'tenantId', 'partnerStatus', 'isFeatured'), publicPartnerRecord),
+        list(root.collection('tenants').select('id', 'status'), tenantRecord),
+      ]);
+      const activeIds = new Set(tenants.filter(value => value.status === 'active').map(value => value.id));
+      return partners.filter(value => value.partnerStatus === 'active' && activeIds.has(value.tenantId));
+    },
     getPlatformSubscription: id => read(subscription(id), subscriptionRecord),
     listPlatformSubscriptions: () => list(root.collection('platformSubscriptions'), subscriptionRecord),
     putPlatformSubscription: (id, value) => updateSubscription(id, () => value),
