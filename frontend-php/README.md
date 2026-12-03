@@ -4,7 +4,9 @@ Destino: **https://piritur.com.br/piria/**. PiriTour é a plataforma; PirIA é s
 
 O foco é a apresentação dos benefícios para os estabelecimentos, com foto de Pirenópolis e seis ilustrações próprias. A busca no catálogo público funciona como demonstração secundária. O site principal do PiriTour, a conversa por IA, as reservas automáticas e as integrações de cada empresa dependem da respectiva implementação, configuração e homologação; a página não deve apresentá-las como já ativas. O envio ao WhatsApp é iniciado pelo visitante no botão de contato e não dispara mensagens automaticamente. Esta revisão não altera o backend.
 
-Na revisão v3, a seção **“Menos procura. Mais encontros.”** mostra três etapas de uma conversa ilustrativa entre turista e PirIA, interligadas às fotografias reais de Pirenópolis. Ao percorrer a seção, a imagem ativa acompanha a etapa. A conversa é uma demonstração roteirizada no frontend; não há chat LLM ao vivo, nova API ou requisições extras para essa apresentação. O destaque comercial e o contato B2B do início continuam presentes. Os mesmos 29 arquivos da revisão anterior compõem a entrega, sem novos assets.
+Na seção **“Menos procura. Mais encontros.”**, três etapas de uma conversa ilustrativa entre turista e PirIA estão interligadas às fotografias reais de Pirenópolis. Ao percorrer a seção, a imagem ativa acompanha a etapa. A conversa é uma demonstração roteirizada no frontend; não há chat LLM ao vivo, nova API ou requisições extras para essa apresentação. O destaque comercial e o contato B2B do início continuam presentes.
+
+Na revisão unificada v9, o cabeçalho orgânico e flutuante segue a referência visual, com a curva adaptada sob a marca e layout responsivo. O fundo e a marca à esquerda são preservados; a página continua em PHP no mesmo domínio e caminho. A abertura ocupa a altura da tela, sem card externo. A copy aparece livre sobre a composição, sem placa de fundo, com hierarquia clara, alinhamento e botões organizados. No desktop, o mascote aparece maior, ancorado à base e com o corpo cortado pelo enquadramento, transmitindo a aparência de estar em pé. No celular, a capa ocupa a tela, com o mascote grande alcançando a base e o rosto livre na parte superior. A mensagem e os botões ficam sobre a parte inferior da capa, com tons azul-marinho/azul e um gradiente suave para garantir a leitura. O cenário é uma montagem ilustrativa gerada a partir de referências reais da Matriz, da Ponte do Carmo, da Cachoeira do Abade e do casario. Essa imagem reúne marcos de lugares diferentes; **não é uma fotografia panorâmica de um local geográfico existente**. Há versões próprias para desktop e celular e os créditos acompanham a página. A fotografia anterior continua no pacote como referência. São esperados 34 arquivos, incluindo `assets/header.css`, `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, com os mesmos módulos e cache; não há nova seção, nova API nem alteração do backend.
 
 ## Hospedagem
 
@@ -33,17 +35,17 @@ Depois dos arquivos finais de identidade e layout estarem aprovados, gere:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v3/piria/
-output/PiriTour-PirIA-Hostinger-v3.zip
+output/PiriTour-PirIA-Hostinger-v9/piria/
+output/PiriTour-PirIA-Hostinger-v9.zip
 ```
 
-O destino padrão desta revisão é `output/PiriTour-PirIA-Hostinger-v3`. As entregas anteriores em `output/PiriTour-PirIA-Hostinger` e `output/PiriTour-PirIA-Hostinger-v2` permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v9`. A entrega atual unifica os ajustes; v1–v3 permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v4
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v10
 ```
 
-O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios a foto `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
+O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios o estilo `assets/header.css`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
 
 ## Subir na Hostinger
 
@@ -70,7 +72,9 @@ Se já existir uma página em `/piria`, conserve uma cópia antes de substituir 
 
 ## Verificar após a publicação
 
-- `/piria/`: página comercial com logo, foto de Pirenópolis, seis benefícios, tipografia e imagens corretas no desktop e no celular.
+- `/piria/`: página comercial com logo, abertura sem card externo, texto sem placa de fundo, montagem ilustrativa adequada ao desktop ou celular, seis benefícios, tipografia e imagens corretas. No desktop, conferir o mascote maior ancorado à base; no celular, conferir a capa inteira com o mascote grande até a base, rosto livre acima e mensagem e botões sobre a parte inferior, com gradiente suave e contraste legível.
+- Cabeçalho: forma orgânica flutuante com a curva sob a marca, marca à esquerda, fundo preservado e navegação legível no desktop e no celular. Conferir que `assets/header.css`, `assets/header-shape.svg` e `assets/header-shape-mobile.svg` carregam sem erro.
+- Créditos: conferir a identificação da montagem gerada com referências reais e das fotografias, sem apresentar a montagem como panorama documental de um local existente.
 - Seção “Menos procura. Mais encontros.”: percorrer as três etapas e conferir a troca de fotografia, os textos da conversa ilustrativa, a leitura no celular e a alternativa com movimento reduzido. A demonstração deve estar identificada e não deve iniciar requisições para IA.
 - Botões de contato: abrir o WhatsApp comercial `556282253764`, com a mensagem revisável pelo visitante. Nenhuma mensagem é enviada somente ao abrir a página.
 - Demonstração do catálogo: abrir o diálogo, escolher categoria, buscar um nome, abrir uma ficha e voltar à lista. Conferir que o catálogo permanece secundário ao convite comercial.

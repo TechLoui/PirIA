@@ -61,3 +61,18 @@ Domínio público declarado pelo titular via Public Domain Mark 1.0: https://cre
 Conversão WebP; enquadramento responsivo no layout.
 
 Ícones dos benefícios: descoberta, vitrine, atendimento, reservas, integrações e oportunidades. Geração original 3D por image_gen com fundo transparente, paleta azul/branca PirIA. Não representam sistemas terceiros nem garantem resultados comerciais.
+
+
+Hero full-screen — montagem ilustrativa gerada
+Arquivos: photos/hero-piri-panorama.webp e photos/hero-piri-panorama-mobile.webp
+Composição criada com image_gen mesclando referências reais de lugares distintos; não é uma fotografia documental de um único ponto de vista. Variante mobile recomposta em retrato.
+Centro Histórico — casario — Augusto Miranda/MTur — Public Domain Mark 1.0
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg
+Igreja Matriz Nossa Senhora do Rosário — Augusto Miranda/MTur — Public Domain Mark 1.0
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg
+Ponte do Carmo — Fronteira — CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg
+Cachoeira do Abade — Tiago Caramuru — CC BY-SA 3.0
+https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg
+Composição derivada disponibilizada sob CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
+A mascote é um asset de marca separado, sobreposto pelo layout.

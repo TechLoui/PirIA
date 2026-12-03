@@ -20,7 +20,7 @@ A entrega atual é uma página separada da assistente, escrita em **PHP**, dentr
 
 A apresentação se organiza em seis vantagens: **Descoberta, Vitrine, Atendimento, Reservas, Integrações e Oportunidades**. Descoberta e vitrine usam informações públicas revisadas; atendimento conversacional, reservas automáticas e conexões comerciais dependem do desenvolvimento, das permissões e da homologação de cada fornecedor. Essas vantagens não constituem garantia de alcance, disponibilidade, vendas ou resultado financeiro.
 
-A identidade usa branco, azuis e tipografia Manrope/Inter. O hero combina a **fotografia real do Centro Histórico de Pirenópolis** (`hero-pirenopolis.webp`, origem Augusto Miranda/MTur) com a mascote **à esquerda** e a mensagem principal **à direita**. O crédito e a fidelidade da paisagem/arquitetura devem ser preservados.
+A identidade usa branco, azuis e tipografia Manrope/Inter. Na versão visual atual, preparada para a Hostinger, o hero ocupa a tela inteira de ponta a ponta, **sem card**. O fundo é uma **montagem ilustrativa de Pirenópolis**, criada com image_gen a partir de quatro fotografias reais de referência: casario, fachada frontal da Matriz, Ponte do Carmo e Cachoeira do Abade. A montagem não representa uma vista geográfica existente nem uma fotografia documental única. São usados `hero-piri-panorama.webp` no desktop e `hero-piri-panorama-mobile.webp`, em orientação vertical, no celular. No desktop, a mascote aparece maior **à esquerda**, ancorada à base e cortada pelo enquadramento; a mensagem fica solta **à direita**, sem placa. No celular, ela preenche a capa até a base, com copy e ações sobre o tecido claro na parte inferior, mantendo o rosto livre. O header flutuante usa a curva orgânica fornecida, com marca e menu adaptados. A identificação da montagem e os créditos das referências devem ser preservados.
 
 O CTA principal é o contato comercial autorizado pelo **WhatsApp `556282253764`**, em **`https://wa.me/556282253764`**. Ele abre uma conversa para conhecer a proposta; não cria contrato, assinatura, reserva ou conta de cliente. A página não deve inventar preços, clientes, depoimentos ou resultados.
 
@@ -78,7 +78,7 @@ O backend permanece em Node no Railway, com Firebase compartilhado `fut-ia-97aeb
 
 ## Sequência de entrega
 
-1. Preparar a página PHP B2B da PirIA em `/piria/`, com as seis vantagens, hero real, contato comercial e demonstração secundária do catálogo.
+1. Preparar a página PHP B2B da PirIA em `/piria/`, com as seis vantagens, hero identificado como montagem ilustrativa, contato comercial e demonstração secundária do catálogo.
 2. Validar DNS/configuração na Hostinger e publicar essa página no domínio `piritur.com.br`.
 3. Construir o site principal do PiriTour, com presença de empresas e pesquisa por nichos.
 4. Integrar a conversa da PirIA à descoberta pública e aos atendimentos individuais autorizados.

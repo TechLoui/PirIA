@@ -6,7 +6,7 @@ Direção de produto registrada em **03/12/2026**. O domínio informado pelo res
 
 A entrega atual prepara a página própria da **PirIA**, assistente de Pirenópolis do PiriTour, em **`https://piritur.com.br/piria/`**. O frontend é PHP e tem foco na apresentação da proposta para empresas: **“Tenha seu negócio na IA de Pirenópolis”**. A página explica os benefícios pretendidos, a participação do estabelecimento e o caminho para conversar sobre uma parceria.
 
-A identidade mantém branco, azuis e tipografia Manrope/Inter. O hero usa uma **fotografia real do Centro Histórico de Pirenópolis**, com casario, comércio e calçamento de pedra, e a mascote sobreposta **à esquerda**, com a mensagem principal **à direita**. O asset `hero-pirenopolis.webp` deriva da fotografia de Augusto Miranda/MTur, com crédito e origem preservados; não se reconstrói a cidade nem se altera a arquitetura para compor o fundo.
+A identidade mantém branco, azuis e tipografia Manrope/Inter. Na versão visual atual, preparada para a Hostinger, o hero ocupa a tela inteira de ponta a ponta, **sem card**. O fundo é uma composição criada com image_gen, baseada em quatro fotografias reais de referência: casario, fachada frontal da Matriz, Ponte do Carmo e Cachoeira do Abade. A composição deve ser identificada como **“montagem ilustrativa de Pirenópolis”**: os pontos turísticos foram reunidos em uma imagem e não constituem uma vista geográfica existente ou uma fotografia documental única. A versão desktop é `hero-piri-panorama.webp`; a versão vertical para celular é `hero-piri-panorama-mobile.webp`. No desktop, a mascote aparece maior **à esquerda**, ancorada à base e cortada pelo enquadramento; o texto fica solto **à direita**, sem placa. No celular, a figura preenche a capa até a base, com texto azul-marinho e ações sobre a parte inferior do tecido claro, mantendo o rosto livre. O header flutuante tem a curva orgânica fornecida, com versões adaptadas. A identificação da montagem e a origem/créditos das quatro referências são preservados.
 
 As seis vantagens organizam a apresentação sem prometer módulos que ainda não estão operacionais:
 
@@ -72,7 +72,8 @@ O núcleo foi publicado anteriormente no Railway e os testes de QA criaram apena
 - A página identifica PiriTour como plataforma e PirIA como assistente integrada.
 - A mensagem principal é “Tenha seu negócio na IA de Pirenópolis”, dirigida às empresas, com as seis vantagens e contato comercial autorizado.
 - O caminho previsto é `/piria/`; o portal principal por nichos continua uma etapa posterior.
-- O hero preserva a fotografia real do Centro Histórico, mantém o crédito e organiza mascote à esquerda/texto à direita sem prejudicar a leitura no celular.
+- O hero ocupa a tela inteira, de ponta a ponta e sem card, com a composição desktop e sua versão vertical para celular; mantém mascote à esquerda/texto à direita e leitura adequada nos dois formatos.
+- A composição é identificada como “montagem ilustrativa de Pirenópolis”, com créditos das quatro referências reais; não é apresentada como fotografia documental única ou vista geográfica existente.
 - As ações secundárias de demonstração retornam conteúdo publicado real e distinguem busca guiada de conversa de IA.
 - Atendimento conversacional, reservas e integrações pendentes são apresentados como capacidades em desenvolvimento ou sujeitas à homologação.
 - O CTA abre `https://wa.me/556282253764`; a página não cria contas, contratos ou cobranças ao clicar.

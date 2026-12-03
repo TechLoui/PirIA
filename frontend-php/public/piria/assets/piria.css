@@ -104,3 +104,127 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
 @media(max-width:374px){.conversation-photo-meta{min-height:75px;gap:10px}.conversation-photo-meta strong{font-size:9px}.conversation-photo-meta small{font-size:6px}.piria-bubble{padding-inline:17px}.piria-bubble>p{font-size:12px;line-height:1.85}.tourist-bubble h3{font-size:14px}.conversation-step{min-height:410px}}
 @media(prefers-reduced-motion:reduce){.conversation-photo-frame{transform:none}.conversation-image{transition:none}.conversation-step::before{transition:none}}
 @media(max-width:600px){.conversation-media::before{content:'';position:absolute;inset:-18px -8px -5px;background:#f7faff;z-index:-1;pointer-events:none}}
+/* The opening panorama fills the first viewport, edge to edge. */
+.business-hero{
+ --hero-header-height:89px;
+ width:100%;max-width:none;margin:0;
+ min-height:calc(100vh - var(--hero-header-height));
+ min-height:calc(100svh - var(--hero-header-height));
+ border:0;border-radius:0;box-shadow:none;
+ padding-inline:max(5%,calc((100% - 1300px)/2));
+}
+.hero-picture{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden}
+.hero-picture>.hero-photo{z-index:0}
+@media(max-width:1000px){.business-hero{--hero-header-height:81px;padding-inline:24px}}
+@media(max-width:800px){.business-hero{--hero-header-height:75px;padding-inline:19px}}
+@media(max-width:600px){.business-hero{--hero-header-height:68px;padding-inline:14px}.hero-photo-credit{right:13px;bottom:9px}}
+.hero-photo-shade{background:linear-gradient(90deg,#03205000 0%,#06327726 32%,#082c6b5c 56%,#041c457a 100%)}
+@media(max-width:600px){.hero-photo-shade{background:linear-gradient(90deg,#05235400,#08387935 44%,#05234c80 100%)}.hero-secondary,.hero-note{text-shadow:0 1px 7px #05234fbd}}
+/* Let the words sit directly on the panorama. */
+.hero-copy{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.hero-copy h1{text-shadow:0 2px 16px #03275485}
+.hero-eyebrow,.hero-description,.hero-secondary,.hero-note{text-shadow:0 1px 7px #03244ec4}
+/* Anchor the character to the panorama base; the lower gown continues off-screen. */
+.hero-copy{grid-column:2}
+.hero-visual{position:absolute;left:0;top:auto;bottom:-17%;width:54%;height:116%;margin:0;z-index:2}
+.hero-visual>.hero-mascot{inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;filter:none;animation:none;transform:none}
+@media(max-width:600px){
+ .hero-visual{left:-4%;bottom:-18.72vw;width:78%;height:auto;aspect-ratio:5/6}
+ .hero-actions{top:295px;bottom:auto}
+ .hero-note{top:256px;bottom:auto}
+}
+/* A composed invitation: place first, business context and one clear next step. */
+.hero-eyebrow{font-size:9px;letter-spacing:.14em;margin-bottom:23px}
+.hero-copy h1{display:flex;flex-direction:column;align-items:start;gap:6px}
+.hero-copy h1>span:first-child{font-size:clamp(46px,4.25vw,60px);font-weight:700;line-height:1.12;letter-spacing:-.045em}
+.hero-copy h1>span:nth-child(2){font-size:clamp(32px,2.85vw,42px);font-weight:500;line-height:1.15;letter-spacing:-.035em}
+.hero-copy h1>em{font-size:clamp(64px,5.8vw,82px);font-weight:800;line-height:1.02;letter-spacing:-.058em}
+.hero-description{max-width:400px;font-size:15px;line-height:1.75;margin-top:24px}
+.hero-actions{flex-direction:row;align-items:center;flex-wrap:wrap;gap:12px 24px;margin-top:27px}
+.business-hero .button-primary{min-height:54px;padding:13px 20px;font-size:13px;line-height:1.4;gap:16px}
+.business-hero .button-primary>span{font-size:20px;line-height:1}
+.hero-secondary{display:inline-flex;align-items:center;min-height:44px;padding:0;font-size:11px;font-weight:700;gap:13px}
+.hero-secondary>span{font-size:18px}
+@media(min-width:601px) and (max-width:1000px){
+ .hero-copy h1>span:first-child{font-size:clamp(32px,4.25vw,46px)}
+ .hero-copy h1>span:nth-child(2){font-size:28px}
+ .hero-copy h1>em{font-size:clamp(42px,6vw,60px)}
+ .hero-description{font-size:13px}.hero-actions{gap:8px 18px}
+ .business-hero .button-primary{font-size:11px;padding-inline:17px}.hero-secondary{font-size:10px}
+}
+@media(max-width:600px){
+ .hero-eyebrow{font-size:8px;letter-spacing:.075em;margin-bottom:18px}
+ .hero-copy h1{gap:3px}
+ .hero-copy h1>span:first-child{font-size:clamp(23px,6.4vw,25px);line-height:1.1}
+ .hero-copy h1>span:nth-child(2){font-size:21px;line-height:1.15}
+ .hero-copy h1>em{font-size:clamp(28px,7.8vw,31px);line-height:1.04}
+ .hero-description{font-size:12px;line-height:1.75;margin-top:18px}
+ .hero-actions{flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:8px;margin-top:0}
+ .business-hero .button-primary{width:100%;min-height:54px;font-size:12px;padding:13px 18px;justify-content:space-between}
+ .hero-secondary{min-height:36px;font-size:11px;justify-content:center;gap:14px}
+}
+/* Share the shaped header's flow slot without changing the approved hero art. */
+.business-hero{--hero-header-height:var(--piria-header-slot,89px)}
+@media(max-width:600px){.hero-actions{top:calc(363px - var(--hero-header-height));bottom:auto}}
+/* Mobile is a vertical composition: portrait, message, then unobstructed actions. */
+@media(max-width:600px){
+ .business-hero{
+  --mobile-visual-height:clamp(170px,30svh,240px);
+  display:flex;flex-direction:column;justify-content:center;align-items:stretch;
+  gap:0;height:auto;padding:0 16px 25px;
+ }
+ .hero-photo-shade{background:linear-gradient(180deg,#04225014 0%,#052b5d40 28%,#04264cb3 52%,#031c40e0 100%)}
+ .hero-visual{
+  position:relative;inset:auto;bottom:auto;left:auto;
+  width:100%;height:var(--mobile-visual-height);aspect-ratio:auto;
+  flex:0 0 auto;margin:0;overflow:hidden;pointer-events:none;
+ }
+ .hero-visual>.hero-mascot{
+  inset:auto;top:0;left:50%;width:clamp(280px,88vw,330px);height:auto;
+  aspect-ratio:5/6;object-fit:contain;object-position:center top;
+  transform:translateX(-50%);filter:none;animation:none;
+ }
+ .hero-copy{position:relative;grid-column:auto;flex:0 0 auto;padding:13px 0 0;text-align:center}
+ .hero-eyebrow{display:none}
+ .hero-copy h1{display:block;gap:0;font-size:24px;line-height:1.15;text-align:center}
+ .hero-copy h1>span:first-child,.hero-copy h1>span:nth-child(2){display:inline;font-size:clamp(22px,6.2vw,25px);font-weight:650;line-height:1.15;letter-spacing:-.04em;white-space:nowrap}
+ .hero-copy h1>em{display:block;font-size:clamp(36px,9.6vw,40px);line-height:1.03;letter-spacing:-.055em;margin-top:4px}
+ .hero-description{max-width:340px;font-size:13px;line-height:1.5;margin:12px auto 0;color:#edf5ffe8}
+ .hero-actions{position:static;inset:auto;top:auto;bottom:auto;display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:5px;margin-top:17px;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none}
+ .business-hero .button-primary{min-height:54px;width:100%;font-size:12px;padding:13px 18px;justify-content:space-between}
+ .hero-secondary{min-height:32px;font-size:11px;justify-content:center;gap:14px;padding:0}
+ .hero-photo-credit{right:11px;bottom:7px;font-size:5.5px;padding:4px 6px}
+}
+@media(max-width:340px){
+ .business-hero{padding-inline:14px}
+ .hero-copy{padding-top:10px}
+ .hero-description{font-size:12px;line-height:1.5;margin-top:10px}
+ .hero-actions{margin-top:14px;gap:4px}
+ .hero-copy h1>em{font-size:36px}
+}
+/* Mobile editorial cover: the continuous gown is the canvas for the invitation. */
+@media(max-width:600px){
+ .business-hero{display:block;padding:0;height:auto}
+ .hero-visual{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;overflow:hidden}
+ .hero-visual>.hero-mascot{inset:auto;left:50%;top:auto;bottom:-14%;height:110%;width:auto;max-width:none;aspect-ratio:5/6;object-fit:contain;object-position:center bottom;transform:translateX(-50%)}
+ .hero-copy{position:absolute;inset:60% 16px 22px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;grid-column:auto;padding:0;margin:0;isolation:isolate;color:var(--navy);text-align:center}
+ .hero-copy::before{content:'';position:absolute;inset:-14px -16px -22px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#f8fbff00,#f8fbff35 30%,#f8fbff4d 70%,#f8fbff22)}
+ .hero-copy h1{color:var(--navy);text-shadow:0 1px 8px #ffffffad}
+ .hero-copy h1>em{color:var(--blue)}
+ .hero-description{font-size:13px;line-height:1.5;max-width:330px;margin:10px auto 0;color:#244978;text-shadow:0 1px 6px #ffffffa6}
+ .hero-actions{position:static;inset:auto;top:auto;bottom:auto;flex:0 0 auto;gap:5px;margin-top:auto;padding:0;background:none;backdrop-filter:none}
+ .business-hero .button-primary{min-height:54px;background:var(--blue);color:#fff;box-shadow:0 8px 25px #06318120;font-size:12px}
+ .business-hero .button-primary:hover{background:#034ed2}
+ .hero-secondary{min-height:32px;color:var(--navy);text-shadow:0 1px 6px #ffffffa6}
+}
+@media(max-width:600px) and (max-height:680px){
+ .hero-copy{inset:57% 14px 18px}
+ .hero-copy::before{inset:-12px -14px -18px}
+ .hero-copy h1{font-size:22px;line-height:1.15}
+ .hero-copy h1>span:first-child,.hero-copy h1>span:nth-child(2){font-size:22px;line-height:1.15}
+ .hero-copy h1>em{font-size:28px;line-height:1.04;margin-top:4px}
+ .hero-description{font-size:12px;line-height:1.5;margin-top:8px;max-width:300px}
+ .hero-actions{gap:4px}
+ .business-hero .button-primary{min-height:50px;padding:11px 16px;font-size:12px}
+ .hero-secondary{min-height:30px;font-size:10px}
+}

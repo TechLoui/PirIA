@@ -41,14 +41,16 @@ $questions = [
   <meta property="og:title" content="Seu negócio na IA de Pirenópolis | PirIA · PiriTour">
   <meta property="og:description" content="Apresente seu negócio, conecte sua operação e faça parte da próxima descoberta de quem visita Piri. Conheça a proposta da PirIA.">
   <meta property="og:url" content="https://piritur.com.br/piria/">
-  <meta property="og:image" content="https://piritur.com.br/piria/assets/photos/hero-pirenopolis.webp">
+  <meta property="og:image" content="https://piritur.com.br/piria/assets/photos/hero-piri-panorama.webp">
+  <meta property="og:image:alt" content="Montagem ilustrativa de Pirenópolis.">
   <meta property="og:locale" content="pt_BR">
   <link rel="canonical" href="https://piritur.com.br/piria/">
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=3">
-  <script src="assets/piria.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/piria.css?v=9">
+  <link rel="stylesheet" href="assets/header.css?v=9">
+  <script src="assets/piria.js?v=9" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · PiriTour</title>
 </head>
 <body>
@@ -60,12 +62,12 @@ $questions = [
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="#beneficios">As vantagens</a><a href="#conversa">A experiência</a><a href="#como-funciona">Como participar</a><a href="#integracoes">Conexões</a><a class="button button-blue button-small" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="conteudo">
-    <section class="business-hero wide-shell" aria-labelledby="hero-title">
-      <img class="hero-photo" src="assets/photos/hero-pirenopolis.webp" alt="" width="1800" height="1100" fetchpriority="high" decoding="async">
+    <section class="business-hero" aria-labelledby="hero-title">
+      <picture class="hero-picture"><source media="(max-width:600px)" srcset="assets/photos/hero-piri-panorama-mobile.webp" width="960" height="1440"><img class="hero-photo" src="assets/photos/hero-piri-panorama.webp" alt="Montagem ilustrativa de Pirenópolis." width="1774" height="887" fetchpriority="high" decoding="async"></picture>
       <div class="hero-photo-shade" aria-hidden="true"></div>
-      <div class="hero-visual" aria-hidden="true"><div class="hero-aura"></div><div class="hero-orbit"></div><img class="hero-mascot" src="assets/brand/piria-mascot.webp" alt="" width="1050" height="1260" fetchpriority="high" decoding="async"><span class="hero-visual-caption">A identidade de Piri.<br>Um novo jeito de se conectar.</span></div>
-      <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> PIRITOUR APRESENTA</p><h1 id="hero-title"><span>Seu negócio</span><span>na IA de</span><em>Pirenópolis.</em></h1><p class="hero-description">Quem visita Piri tem muito para descobrir.<br class="desktop-break"> Vamos colocar o seu negócio nessa conversa?</p><div class="hero-actions"><a class="button button-white button-primary" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio na PirIA <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#beneficios">Conheça as vantagens <span aria-hidden="true">↓</span></a></div><p class="hero-note">Uma nova experiência está sendo construída.<br>Faça parte desde o começo.</p></div>
-      <a class="hero-photo-credit" href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Pirenópolis de verdade. Ver créditos ↗</a>
+      <div class="hero-visual" aria-hidden="true"><img class="hero-mascot" src="assets/brand/piria-mascot.webp" alt="" width="1050" height="1260" fetchpriority="high" decoding="async"></div>
+      <div class="hero-copy"><p class="eyebrow hero-eyebrow"><span></span> PARA QUEM FAZ PIRI ACONTECER</p><h1 id="hero-title" aria-label="Seu negócio na IA de Pirenópolis."><span>Seu negócio</span> <span>na IA de</span> <em>Pirenópolis.</em></h1><p class="hero-description">Aproxime o que você oferece de quem quer viver Piri.</p><div class="hero-actions"><a class="button button-white button-primary" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio na PirIA <span aria-hidden="true">↗</span></a><a class="hero-secondary" href="#beneficios">Conheça as vantagens <span aria-hidden="true">↓</span></a></div></div>
+      <a class="hero-photo-credit" href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Montagem ilustrativa de Pirenópolis · Créditos ↗</a>
     </section>
     <div class="positioning-strip shell"><span>Pirenópolis na conversa.</span><p>Negócios locais. <strong>Novas conexões.</strong></p><a href="#a-piria" aria-label="Conhecer a PirIA"><span aria-hidden="true">↓</span></a></div>
     <section class="platform-section shell" id="a-piria" aria-labelledby="platform-title"><div class="section-label"><span>01 /</span><p>UMA IDEIA COM A CARA DE PIRI</p></div><div class="platform-grid"><div class="platform-title"><h2 id="platform-title">A cidade tem<br>muito a oferecer.<br><em>Você faz parte disso.</em></h2></div><div class="platform-copy glass-panel"><p class="lead">Uma assistente que aproxima quem visita de quem faz Pirenópolis acontecer.</p><p>O <strong>PiriTour</strong> é a plataforma que estamos construindo para reunir empresas, lugares e experiências da cidade. A <strong>PirIA</strong> é a sua assistente, pensada para transformar essas informações em descobertas que fazem sentido para cada visitante.</p><div class="brand-relationship"><span class="platform-name">Piri<span>Tour</span></span><i aria-hidden="true"></i><img src="assets/brand/piria-logo.webp" alt="PirIA" width="130" height="45" loading="lazy"></div><p class="relationship-caption">Sua empresa na plataforma.<br>Sua história no contexto da conversa.</p></div></div></section>

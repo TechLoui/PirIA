@@ -1,0 +1,53 @@
+/* Floating PirIA navigation, with the brand's asymmetric lower curve. */
+:root{--piria-header-slot:140px;--piria-header-main:80px;--piria-header-shape:112px}
+.site-header{position:sticky;top:0;z-index:40;padding:16px 0 12px;margin:0;border:0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;isolation:isolate}
+.site-header .header-inner{position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:28px;width:min(1480px,calc(100% - 48px));height:var(--piria-header-shape);margin:0 auto;padding:0 34px calc(var(--piria-header-shape) - var(--piria-header-main));border:0;border-radius:0;background:none;box-shadow:none}
+.site-header .header-inner::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url('header-shape.svg') center/100% 100% no-repeat;filter:drop-shadow(0 12px 20px #075be815)}
+.site-header .brand{display:flex;align-items:center;flex:0 0 auto;gap:21px;min-width:0;padding:0}
+.site-header .brand>img{width:174px;height:61px;max-width:none;object-fit:contain}
+.site-header .brand-parent{border-left:1px solid #D6DFEB;padding:0 0 0 21px;font-size:11px;line-height:1.5;color:#7B879A;white-space:nowrap}
+.site-header .brand-parent strong{display:block;font-size:15px;line-height:1.55;font-weight:800;letter-spacing:-.025em;color:var(--navy)}
+.site-header .site-nav{position:static;display:flex;align-items:center;gap:27px;padding:0;margin:0;border:0;background:none;box-shadow:none;backdrop-filter:none;white-space:nowrap}
+.site-header .site-nav>a:not(.button){display:flex;align-items:center;min-height:44px;font-size:clamp(16px,1.35vw,20px);line-height:1.4;font-weight:750;letter-spacing:-.035em;color:var(--navy)}
+.site-header .site-nav>a:not(.button):hover{color:var(--blue)}
+.site-header .site-nav>.button{min-height:54px;gap:23px;padding:14px 22px;border:0;border-radius:19px;background:linear-gradient(130deg,#075BE8,#004DE8);box-shadow:0 6px 16px #075be812;color:white;font-size:clamp(16px,1.35vw,20px);font-weight:800;letter-spacing:-.025em}
+.site-header .site-nav>.button:hover{background:#0049D6;color:white;transform:translateY(-1px)}
+.site-header .site-nav>.button>span{font-size:22px;line-height:1;font-weight:500}
+.site-header .menu-toggle{display:none}
+@media(max-width:1200px){
+ :root{--piria-header-slot:128px;--piria-header-main:74px;--piria-header-shape:104px}
+ .site-header{padding-top:14px;padding-bottom:10px}
+ .site-header .header-inner{gap:20px;padding-inline:27px}
+ .site-header .brand{gap:16px}.site-header .brand>img{width:145px;height:52px}
+ .site-header .brand-parent{padding-left:16px;font-size:10px}.site-header .brand-parent strong{font-size:13px}
+ .site-header .site-nav{gap:18px}.site-header .site-nav>a:not(.button){font-size:12px}
+ .site-header .site-nav>.button{font-size:12px;min-height:49px;padding:13px 18px;gap:18px;border-radius:17px}
+}
+@media(max-width:1020px){
+ :root{--piria-header-slot:118px;--piria-header-main:72px;--piria-header-shape:96px}
+ .site-header{padding-top:12px;padding-bottom:10px}
+ .site-header .header-inner{width:calc(100% - 36px);padding-inline:24px;gap:18px}
+ .site-header .header-inner::before{background-image:url('header-shape-mobile.svg')}
+ .site-header .brand{gap:17px}.site-header .brand>img{width:139px;height:50px}
+ .site-header .brand-parent{padding-left:17px;font-size:10px}.site-header .brand-parent strong{font-size:13px}
+ .site-header .menu-toggle{display:flex;align-items:center;justify-content:center;flex-direction:column;flex:0 0 42px;width:42px;height:42px;gap:6px;margin:0;padding:0;border:1px solid #DCE6F3;border-radius:50%;background:#F7FAFF;color:var(--navy)}
+ .site-header .menu-toggle>span{width:16px;height:1px;background:var(--navy)}
+ .site-header .site-nav{position:absolute;left:0;right:0;top:calc(100% + 5px);display:none;align-items:stretch;flex-direction:column;gap:2px;padding:17px;border:1px solid #D4E1F2;border-radius:23px;background:#FFFFFFF7;box-shadow:0 18px 35px #062F7418;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);white-space:normal}
+ .site-header .site-nav.is-open{display:flex}
+ .site-header .site-nav>a:not(.button){min-height:45px;padding:10px 12px;font-size:13px;line-height:1.5;border-radius:11px}
+ .site-header .site-nav>a:not(.button):hover{background:#F1F6FF}
+ .site-header .site-nav>.button{justify-content:space-between;min-height:48px;margin-top:7px;padding:12px 16px;font-size:13px;border-radius:14px}
+}
+@media(max-width:600px){
+ :root{--piria-header-slot:112px;--piria-header-main:69px;--piria-header-shape:92px}
+ .site-header{padding-top:12px;padding-bottom:8px}
+ .site-header .header-inner{width:calc(100% - 24px);padding-inline:18px;gap:12px}
+ .site-header .brand{gap:12px}.site-header .brand>img{width:113px;height:43px}
+ .site-header .brand-parent{padding-left:12px;font-size:8px;line-height:1.6}.site-header .brand-parent strong{font-size:11px;line-height:1.55}
+ .site-header .menu-toggle{flex-basis:37px;width:37px;height:37px;gap:5px}
+ .site-header .menu-toggle>span{width:14px}
+ .site-header .menu-toggle[aria-expanded=true]>span:first-child{transform:translateY(3px) rotate(45deg)}
+ .site-header .menu-toggle[aria-expanded=true]>span:last-child{transform:translateY(-3px) rotate(-45deg)}
+ .site-header .site-nav{top:calc(100% + 3px);padding:13px;border-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){.site-header .site-nav>.button:hover{transform:none}}

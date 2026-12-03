@@ -89,5 +89,77 @@
     "alt": "Rua de pedra, casario colonial e comércios no Centro Histórico de Pirenópolis.",
     "type": "photograph",
     "modifications": "Conversão WebP; fotografia original sem reconstrução ou recoloração. Recorte de composição responsivo via CSS com camada de contraste do layout."
+  },
+  {
+    "id": "hero-piri-panorama",
+    "asset": "assets/photos/hero-piri-panorama.webp",
+    "type": "generated_composite",
+    "title": "Montagem ilustrativa de Pirenópolis: casario, Matriz, Ponte do Carmo e Cachoeira do Abade",
+    "author": "Composição gerada com image_gen a partir das referências creditadas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "references": [
+      {
+        "title": "Centro Histórico — casario",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Igreja Matriz Nossa Senhora do Rosário",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Ponte do Carmo",
+        "author": "Fronteira",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Cachoeira do Abade",
+        "author": "Tiago Caramuru",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "modifications": "Mesclagem e recomposição generativa de lugares distintos; não retrata uma vista geográfica existente. Variante mobile recomposta em retrato. Conversão otimizada para WebP."
+  },
+  {
+    "id": "hero-piri-panorama-mobile",
+    "asset": "assets/photos/hero-piri-panorama-mobile.webp",
+    "type": "generated_composite",
+    "title": "Montagem ilustrativa de Pirenópolis: casario, Matriz, Ponte do Carmo e Cachoeira do Abade",
+    "author": "Composição gerada com image_gen a partir das referências creditadas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "references": [
+      {
+        "title": "Centro Histórico — casario",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Igreja Matriz Nossa Senhora do Rosário",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Ponte do Carmo",
+        "author": "Fronteira",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Cachoeira do Abade",
+        "author": "Tiago Caramuru",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "modifications": "Mesclagem e recomposição generativa de lugares distintos; não retrata uma vista geográfica existente. Variante mobile recomposta em retrato. Conversão otimizada para WebP."
   }
 ]
