@@ -11,6 +11,7 @@ import { createItauAdapter } from './adapters/itau.js';
 import { createConfiguredGooglePlacesAdapter } from './places.js';
 import { createPaytourAdapter } from './adapters/paytour.js';
 import { createConfiguredIpagBillingAdapter } from './adapters/ipag-billing.js';
+import { createConfiguredIpagBoletoAdapter } from './adapters/ipag-boleto.js';
 import { createFirestorePublicChatBudget, createMemoryPublicChatBudget } from './public-chat-budget.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
@@ -30,9 +31,10 @@ const vault = createVault({ masterKey: demo ? randomBytes(32) : env.NAGABOT_ENCR
 const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, publicUrl, demo });
 const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: { paytour: createPaytourAdapter() } };
 const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
+const boletoAdapter = createConfiguredIpagBoletoAdapter({ env, demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
 const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
-const { app, publicChat } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, placesAdapter, publicUrl, publicChatOptions: { env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app, publicChat } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, publicUrl, publicChatOptions: { env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Modo local: dados em memória, sem vendas; chat externo somente com credencial PirIA configurada.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');

@@ -124,6 +124,20 @@
         isFeatured: el('input', { type: 'checkbox', checked: profile.isFeatured === true && profile.partnerStatus === 'active' }),
         paymentMethod: select(paymentMethods, profile.paymentMethod || 'not_defined')
       };
+      const savedAddress = profile.billingAddress && typeof profile.billingAddress === 'object' ? profile.billingAddress : {};
+      const addressControls = Object.fromEntries([
+        ['street', { maxLength: 120, autocomplete: 'address-line1', placeholder: 'Rua, avenida ou logradouro' }],
+        ['number', { maxLength: 20, placeholder: 'Número ou S/N' }],
+        ['complement', { maxLength: 80, autocomplete: 'address-line2', placeholder: 'Apartamento, sala, lote…' }],
+        ['district', { maxLength: 80, placeholder: 'Bairro' }],
+        ['city', { maxLength: 100, autocomplete: 'address-level2', placeholder: 'Cidade' }],
+        ['state', { maxLength: 2, minLength: 2, autocomplete: 'address-level1', placeholder: 'GO', pattern: '(?:AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)' }],
+        ['zipcode', { maxLength: 9, autocomplete: 'postal-code', inputMode: 'numeric', placeholder: '00000-000', pattern: '[0-9]{5}-?[0-9]{3}' }]
+      ].map(([key, attributes]) => [key, el('input', { value: typeof savedAddress[key] === 'string' ? savedAddress[key] : '', ...attributes })]));
+      const addressValues = () => Object.fromEntries(Object.entries(addressControls).map(([key, control]) => [key, key === 'zipcode' ? control.value.replace(/\D/g, '') : key === 'state' ? control.value.trim().toUpperCase() : control.value.trim()]));
+      const initialAddress = JSON.stringify(addressValues());
+      addressControls.state.addEventListener('input', () => { addressControls.state.value = addressControls.state.value.toUpperCase(); });
+      addressControls.zipcode.addEventListener('input', () => { addressControls.zipcode.value = addressControls.zipcode.value.replace(/[^\d-]/g, ''); });
       const nameText = el('span');
       const documentText = el('span');
       const documentNote = el('span', { class: 'field-note' });
@@ -155,11 +169,14 @@
       controls.partnerStatus.addEventListener('change', syncPartnership);
       syncDocument(); syncPartnership(); syncPhone(); syncName();
       const identity = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Confira quem é o cliente e como falar com ele.'), field('Tipo de cadastro', controls.personType), field(nameText, controls.legalName), el('label', {}, documentText, controls.document, documentNote), clearDocument, field('Pessoa de contato', controls.contactName), el('div', { class: 'form-grid' }, field('E-mail', controls.email), field('Telefone', controls.phone, 'DDD e número. Para telefone fixo, inclua 55.')));
+      const address = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Informe o endereço usado na cobrança. Você pode concluir o CRM com estes campos em branco; a emissão de boleto exige o endereço completo.'), field('Rua ou avenida (opcional)', addressControls.street), el('div', { class: 'form-grid' }, field('Número (opcional)', addressControls.number), field('Complemento (opcional)', addressControls.complement)), field('Bairro (opcional)', addressControls.district), field('Cidade (opcional)', addressControls.city), el('div', { class: 'form-grid crm-address-short' }, field('UF (opcional)', addressControls.state, 'Sigla do estado, com duas letras.'), field('CEP (opcional)', addressControls.zipcode, '8 dígitos.')));
       const commercial = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Defina o momento da relação e o próximo passo da conversa.'), field('Etapa do relacionamento', controls.stage), field('Próximo contato', controls.nextContactDate, 'Deixe em branco se ainda não houver uma data combinada.'), field('Notas internas', controls.notes, 'Registre apenas o necessário para acompanhar o relacionamento.'));
       const partnershipPanel = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Organize a parceria e a preferência de pagamento.'), field('Situação da parceria', controls.partnerStatus), el('label', { class: 'crm-checkbox crm-featured-choice' }, controls.isFeatured, el('span', {}, el('strong', {}, 'Destacar na página inicial'), el('small', {}, 'Disponível para parceiros ativos.'))), field('Forma de pagamento preferida', controls.paymentMethod), el('div', { class: 'crm-billing-note' }, el('strong', {}, 'Este cadastro não gera cobrança.'), el('p', {}, 'Boleto, Pix e cartão são preferências. Gerencie o plano, a assinatura e os vencimentos na área Financeiro.')));
-      const form = dialog.guidedForm([{ label: 'Cadastro', panel: identity }, { label: 'Comercial', panel: commercial }, { label: 'Parceria', panel: partnershipPanel }], 'Salvar relacionamento', async () => {
+      const form = dialog.guidedForm([{ label: 'Cadastro', panel: identity }, { label: 'Endereço de cobrança', panel: address }, { label: 'Comercial', panel: commercial }, { label: 'Parceria', panel: partnershipPanel }], 'Salvar relacionamento', async () => {
         const data = Object.fromEntries(['personType', 'legalName', 'contactName', 'email', 'phone', 'stage', 'nextContactDate', 'notes', 'partnerStatus', 'paymentMethod'].map(key => [key, controls[key].value.trim()]));
         data.isFeatured = controls.partnerStatus.value === 'active' && controls.isFeatured.checked;
+        const billingAddress = addressValues();
+        if (JSON.stringify(billingAddress) !== initialAddress) data.billingAddress = billingAddress;
         if (controls.removeDocument.checked) data.document = '';
         else if (controls.document.value.trim()) data.document = controls.document.value.trim();
         await api('/admin/tenants/' + encodeURIComponent(profile.tenantId) + '/crm', { method: 'PUT', data });

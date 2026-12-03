@@ -18,7 +18,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'contacts'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
+    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'contacts'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], boletos: ['Boletos', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -106,7 +106,7 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'financeiro', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
+    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'financeiro', 'boletos', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
     if (tenant) {
       if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
       else {
@@ -134,6 +134,7 @@
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
       else if (state.page === 'financeiro' && isSuper()) { const data = await api('/admin/billing'); if (ticket !== state.ticket) return; content = billingPage(data); }
+      else if (state.page === 'boletos' && isSuper()) { const [data, billing] = await Promise.all([api('/admin/boletos'), api('/admin/billing')]); if (ticket !== state.ticket) return; state.billingSubscriptions = billing.subscriptions || []; content = boletosPage(data); }
       else if (state.page === 'perfil' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/profile'); if (ticket !== state.ticket) return; content = profilePage(data.profile); }
       else if (state.page === 'assinatura' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/billing'); if (ticket !== state.ticket) return; content = subscriptionPage(data.subscription); }
       else if (state.page === 'integracoes' || state.page === 'checkout') {
@@ -257,11 +258,21 @@
       if (!tenants.length) grid.append(empty('Nenhum cliente nesta seleção.', 'Ajuste os filtros para visualizar as mensalidades.', 'clients'));
     };
     query.addEventListener('input', draw); status.addEventListener('change', draw); draw();
-    const management = node('div', {},
+    const management = node('div', {}, financeNavigation('financeiro'),
       !data.provider?.configured ? node('div', { class: 'notice' }, 'A conexão iPag da plataforma ainda está em preparação. Os planos podem ser cadastrados; a sincronização depende das credenciais no servidor.') : null,
       node('div', { class: 'billing-toolbar' }, query, status), grid,
       node('p', { class: 'field-note billing-footnote' }, 'Estas são as mensalidades de uso do Piritur. Os recebimentos das reservas de cada estabelecimento são gerenciados nas suas próprias integrações.'));
     return platformAdminPage('financeiro', management);
+  }
+  function financeNavigation(active) {
+    return node('nav', { class: 'finance-navigation', 'aria-label': 'Áreas do Financeiro' }, [['financeiro', 'Mensalidades'], ['boletos', 'Boletos']].map(([page, label]) => button(label, () => navigate(page), 'secondary', { class: 'button finance-tab' + (active === page ? ' active' : ''), ...(active === page ? { 'aria-current': 'page' } : {}) })));
+  }
+  function boletosPage(data) {
+    if (!window.PiriturBoletos) return empty('Atualize a central.', 'Atualize a página para carregar a gestão de boletos.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
+    return window.PiriturBoletos.create({ ...data, api, tenants: state.tenants, selectedTenant: state.selected, subscriptions: state.billingSubscriptions, navigation: financeNavigation('boletos'), dialog: { open: openDialog, close: closeDialog }, toast,
+      demo: state.session?.demo === true, isCurrent: () => state.page === 'boletos' && isSuper(), onSaved: async () => { window.PiriturAdmin?.clearCache(); if (state.page === 'boletos') await renderPage(); },
+      openCRM: id => { state.selected = id; navigate('crm'); }
+    });
   }
   function subscriptionCard(tenant, subscription, admin = false, provider) {
     if (!hasBillingPlan(subscription)) subscription = null;
