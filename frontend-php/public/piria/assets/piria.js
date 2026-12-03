@@ -48,6 +48,7 @@
     dialog.scrollTop = 0; query.focus({ preventScroll: true }); load();
   }
   document.querySelectorAll('[data-explore]').forEach(button => button.addEventListener('click', () => openExplore(button.dataset.category || '', button, button.dataset.query || '')));
+  document.querySelectorAll('[data-open-piria]').forEach(button => button.addEventListener('click', () => document.getElementById('assistant-launcher')?.click()));
   dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
   dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); dialog.close(); } });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });

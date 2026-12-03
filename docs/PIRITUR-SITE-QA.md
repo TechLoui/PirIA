@@ -26,6 +26,8 @@ Não há reservas, disponibilidade ou preços ao vivo, cadastro financeiro de re
 
 ## Pacote final
 
+A seção de descoberta passa a “Piri tem muito para você viver”, com fotos completas sem sobreposição e ações diretas para busca e PirIA. Os handlers reais do JavaScript foram executados offline com transporte simulado: as três buscas abriram com categoria/consulta corretas e o novo botão de sugestão acionou o launcher uma vez, sem requisições no carregamento. HTTP 200 da página e quatro recursos confirmados, além da sintaxe PHP/JS. Isso não substitui a revisão visual em navegador, que permanece pendente.
+
 Na revisão de simplificação, foram removidos os quatro trechos indicados: selo “Conexões em preparação”, crédito sobreposto à capa, aviso de preparação do atendimento e texto/selo ao lado do título da conversa. O cabeçalho de atendimento usa uma coluna. Sintaxe PHP e HTTP 200 confirmaram a ausência dos quatro elementos e a preservação dos títulos. Os créditos gerais permanecem no rodapé. A revisão visual no navegador continua pendente.
 
 `output/PiriTur-Site-Hostinger-v6.zip`: 68 entradas, 5.059.071 bytes. SHA-256: `423bfb7dcddc0a485a2f37cc49bf049480bfc057e3e1ec235550c05ebc70add7`. Conteúdo da raiz pública mais a pasta piria, com gateways compartilhados somente em piria/_app. Conferido por lista, tamanho e hashes, sem credenciais. Inclui a seção visual da plataforma, além das melhorias anteriores; os pacotes anteriores foram preservados. O pacote deve ser extraído diretamente em public_html.

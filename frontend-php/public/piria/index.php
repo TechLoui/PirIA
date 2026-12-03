@@ -57,7 +57,8 @@ $questions = [
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=1">
   <link rel="stylesheet" href="assets/platform.css?v=1">
-  <script src="assets/piria.js?v=14" defer></script>
+  <link rel="stylesheet" href="assets/discovery.css?v=1">
+  <script src="assets/piria.js?v=15" defer></script>
   <script src="assets/assistant.js?v=15" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
@@ -197,7 +198,30 @@ $questions = [
         </div>
       </div>
     </section>
-    <section class="catalog-demo shell" aria-labelledby="catalog-title"><div class="catalog-demo-copy"><p class="eyebrow">A CIDADE É O NOSSO PONTO DE PARTIDA</p><h2 id="catalog-title">Mais de Piri <br>para <em>descobrir.</em></h2><p>Conheça uma amostra do catálogo público de Pirenópolis.</p><button class="button button-outline" type="button" data-explore>Explorar o catálogo <span aria-hidden="true">↗</span></button><small>Para pedir sugestões, abra o balão da PirIA.</small></div><div class="catalog-photo-composition"><figure class="catalog-city"><img src="assets/photos/cidade.webp" alt="Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis, com a fachada completa." width="1200" height="800" loading="lazy" decoding="async"></figure><figure class="catalog-nature"><img src="assets/photos/natureza.webp" alt="Cachoeira do Abade, em Pirenópolis, com sua queda e vegetação naturais." width="1200" height="800" loading="lazy" decoding="async"></figure><span>Pirenópolis, Goiás. <br><strong>Uma cidade de possibilidades.</strong></span><a href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das fotos ↗</a></div></section>
+    <section class="catalog-demo shell" id="explore-piri" aria-labelledby="catalog-title">
+      <div class="catalog-demo-copy">
+        <p class="eyebrow">VIVA PIRENÓPOLIS</p>
+        <h2 id="catalog-title">Piri tem muito<br><em>para você viver.</em></h2>
+        <p>Entre cachoeiras e ruas de pedra, encontre o próximo lugar da sua viagem.</p>
+        <div class="discovery-actions">
+          <button class="button button-blue" type="button" data-explore>Explorar Pirenópolis</button>
+          <button class="discovery-ask" type="button" data-open-piria>Pedir uma sugestão</button>
+        </div>
+      </div>
+      <div class="discovery-visual">
+        <div class="discovery-gallery" aria-label="Dois caminhos para descobrir Piri">
+          <button class="discovery-place" type="button" data-explore data-category="passeios" data-query="Centro Histórico" aria-label="Explorar história e cultura no Centro Histórico de Pirenópolis">
+            <img src="assets/photos/cidade.webp" alt="Fachada completa da Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis." width="1400" height="935" loading="lazy" decoding="async">
+            <span class="discovery-place-copy"><strong>História e cultura</strong><span>Matriz do Rosário</span></span>
+          </button>
+          <button class="discovery-place" type="button" data-explore data-category="passeios" data-query="cachoeira" aria-label="Explorar cachoeiras e passeios em Pirenópolis">
+            <img src="assets/photos/natureza.webp" alt="Queda e vegetação da Cachoeira do Abade, em Pirenópolis." width="1280" height="853" loading="lazy" decoding="async">
+            <span class="discovery-place-copy"><strong>Natureza e passeios</strong><span>Cachoeira do Abade</span></span>
+          </button>
+        </div>
+        <a class="discovery-credits" href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das fotos</a>
+      </div>
+    </section>
     <section class="participate-section shell" id="participar" aria-labelledby="participate-title"><div class="participate-panel"><div><p class="eyebrow">A PRÓXIMA CONVERSA PODE COMEÇAR AQUI</p><h2 id="participate-title">Seu negócio <br>na IA de <em>Piri.</em></h2><p>Vamos conhecer seu negócio <br>e planejar o próximo passo.</p></div><div class="participate-actions"><a class="button button-white" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero meu negócio na PirIA <span aria-hidden="true">↗</span></a><span>Converse com a equipe. <br><strong>+55 62 8225-3764</strong></span></div><svg class="participate-circuit" viewBox="0 0 500 230" fill="none" aria-hidden="true"><path d="M0 200h120l80-80h140l100-100h60M0 225h140l80-80h140l100-100h40"/><circle cx="340" cy="120" r="6"/><circle cx="440" cy="20" r="6"/></svg></div></section>
     <section class="faq-section shell" aria-labelledby="faq-title"><div class="faq-intro"><p class="eyebrow">PODE PERGUNTAR</p><h2 id="faq-title">Vamos tirar <br>suas <em>dúvidas.</em></h2></div><div class="faq-list"><?php foreach ($questions as [$question, $answer]): ?><details><summary><?= esc($question) ?><span aria-hidden="true"></span></summary><p><?= esc($answer) ?></p></details><?php endforeach; ?></div></section>
   </main>
