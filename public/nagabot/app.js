@@ -18,7 +18,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Visão geral', 'overview'], cidade: ['Conhecimento de Piri', 'home'], clientes: ['Parceiros e clientes', 'clients'], usuarios: ['Usuários', 'users'], financeiro: ['Assinaturas', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
+    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -79,18 +79,18 @@
     }
     return value;
   }
-  function showLogin() { state.session = null; state.tenantState = null; state.paymentWizard = null; state.billingSubscriptions = []; if ($('editor-dialog').open) closeDialog(); $('page-content').replaceChildren(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
+  function showLogin() { state.session = null; state.tenantState = null; state.paymentWizard = null; state.billingSubscriptions = []; window.PiriturAdmin?.clearCache(); if ($('editor-dialog').open) closeDialog(); $('page-content').replaceChildren(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
   async function refreshSession() {
     const session = await api('/session', { allowUnauthorized: true });
     $('demo-entry').hidden = !session.demo;
     if (!session.authenticated) { showLogin(); return false; }
-    state.session = session; state.tenants = Array.isArray(session.tenants) ? session.tenants : [];
+    state.session = session; state.tenants = Array.isArray(session.tenants) ? session.tenants : []; window.PiriturAdmin?.clearCache();
     if (session.providers) state.providers = session.providers;
     else { const catalog = await api('/providers'); state.providers = catalog.providers || { payments: [], pms: [] }; }
     if (state.selected && !selectedTenant()) state.selected = '';
     if (!isSuper() && !state.selected) state.selected = state.tenants[0]?.id || '';
     $('initial-loading').hidden = true; $('login-view').hidden = true; $('app-view').hidden = false; $('demo-banner').hidden = !session.demo;
-    const email = session.user?.email || 'Equipe PirIA'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
+    const email = session.user?.email || 'Equipe Piritur'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
     renderChrome(); return true;
   }
   function renderChrome() {
@@ -106,28 +106,29 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) group('Administração PirIA', ['overview', 'cidade', 'clientes', 'usuarios', 'financeiro', 'integracoes']);
+    if (isSuper()) { group('Gestão do Piritur', ['overview', 'clientes', 'financeiro', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
     if (tenant) {
       if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
       else {
         group('O dia a dia', ['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key]));
-        const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key]); if (business.length) group('Gestão do cliente', business);
+        const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key] && !(key === 'relatorios' && isSuper())); if (business.length) group('Gestão do cliente', business);
         if (canManageTenant()) group('Meu negócio', isSuper() ? ['perfil'] : ['perfil', 'assinatura', 'integracoes']);
       }
     }
     $('breadcrumb').textContent = navItems[state.page]?.[0] || 'Visão geral';
   }
-  function navigate(page) { state.page = page; document.body.classList.remove('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', 'false'); $('nav-shade').hidden = true; renderChrome(); renderPage(); }
+  function navigate(page) { const changed = state.page !== page; state.page = page; if (changed) { window.scrollTo({ top: 0, behavior: 'instant' }); $('page-content').scrollTop = 0; } document.body.classList.remove('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', 'false'); $('nav-shade').hidden = true; renderChrome(); renderPage(); }
   function heading(eyebrow, title, description, actions = []) { return node('div', { class: 'page-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, eyebrow), node('h1', {}, title), node('p', {}, description)), actions.length ? node('div', { class: 'heading-actions' }, actions) : null); }
   function empty(title, description, glyph, action) { return node('div', { class: 'empty-state' }, node('div', { class: 'empty-icon' }, icon(glyph)), node('h2', {}, title), node('p', {}, description), action || null); }
   function section(title, subtitle = '') { return node('div', { class: 'section-title' }, node('h2', {}, title), subtitle ? node('p', {}, subtitle) : null); }
   function statusTag(status) { return status === 'active' ? tag('Ativo', 'green') : status === 'suspended' ? tag('Suspenso', 'red') : tag('Em preparação'); }
   async function renderPage() {
-    const ticket = ++state.ticket; const main = $('page-content'); main.replaceChildren(node('div', { class: 'loading-content', role: 'status' }, node('span', { class: 'loading-dot' }), 'Carregando sua central…')); hideError();
+    const ticket = ++state.ticket; const main = $('page-content'); main.setAttribute('aria-busy', 'true'); if (!main.childElementCount) main.replaceChildren(node('div', { class: 'loading-content', role: 'status' }, node('span', { class: 'loading-dot' }), 'Carregando sua central…')); hideError();
     try {
       let content;
       if (selectedTenant()?.status === 'suspended' && !isSuper() && (state.page !== 'assinatura' || !canManageTenant())) content = node('div', {}, heading('CONTA DA EMPRESA', 'Acesso suspenso.', 'Os módulos desta empresa estão temporariamente indisponíveis.'), empty('Fale com a equipe PirIA.', 'O administrador da empresa pode consultar o plano e verificar as informações de pagamento.', 'lock', canManageTenant() ? button('Consultar meu plano', () => navigate('assinatura'), 'primary') : null));
-      else if (state.page === 'overview') content = overviewPage();
+      else if (state.page === 'overview') content = isSuper() ? platformAdminPage('overview') : overviewPage();
+      else if (state.page === 'relatorios' && isSuper()) content = platformAdminPage('relatorios');
       else if (state.page === 'cidade' && isSuper()) content = window.PiriaCatalogue.create({ admin: true, tenants: state.tenants });
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
@@ -140,7 +141,15 @@
       } else content = modulePage(state.page);
       if (ticket !== state.ticket || !state.session) return;
       main.replaceChildren(content);
-    } catch (error) { if (ticket !== state.ticket || !state.session) return; main.replaceChildren(empty('Não foi possível carregar.', 'A central encontrou uma falha ao consultar os dados. Tente novamente em instantes.', 'clock', button('Tentar novamente', renderPage))); showError(error); }
+    } catch (error) { if (ticket !== state.ticket || !state.session) return; if (!main.childElementCount || main.querySelector('.loading-content')) main.replaceChildren(empty('Não foi possível carregar.', 'A central encontrou uma falha ao consultar os dados. Tente novamente em instantes.', 'clock', button('Tentar novamente', renderPage))); showError(error); }
+    finally { if (ticket === state.ticket) main.setAttribute('aria-busy', 'false'); }
+  }
+  function platformAdminPage(page, management = null) {
+    if (!window.PiriturAdmin) return empty('A central precisa ser atualizada.', 'Atualize a página para carregar o painel do Piritur.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
+    return window.PiriturAdmin.create({ page, api, tenants: state.tenants, selectedTenant: state.selected, icon, management, actions: {
+      addClient: () => openTenant(), addBilling: () => openBilling(), openCatalogue: () => navigate('cidade'),
+      viewClient: id => { state.selected = id; navigate('perfil'); }, reportClient: id => { state.selected = id; navigate('relatorios'); },
+    } });
   }
   function overviewPage() {
     const tenants = state.tenants, active = tenants.filter(t => t.status === 'active').length, checkout = tenants.filter(t => t.modules?.checkout).length;
@@ -158,7 +167,12 @@
     return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name)), reviewProfile ? tag('Perfil para revisar', 'amber') : null), node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Abrir espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null));
   }
   function clientsPage() {
-    return node('div', {}, heading('CADA OPERAÇÃO TEM O SEU JEITO', 'Clientes da plataforma.', 'Escolha quem pode acessar e o que cada empresa pode usar.', [button('Adicionar cliente', () => openTenant(), 'primary')]), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(tenantCard)) : empty('Nenhum cliente cadastrado.', 'Comece com o nome da empresa e os módulos que deseja liberar.', 'clients', button('Adicionar cliente', () => openTenant(), 'primary')));
+    const query = node('input', { type: 'search', placeholder: 'Buscar cliente', 'aria-label': 'Buscar cliente' });
+    const situation = select([['', 'Todos os clientes'], ['active', 'Ativos'], ['suspended', 'Suspensos']], ''); situation.setAttribute('aria-label', 'Situação do cliente');
+    const list = node('div', { class: 'grid-two pa-client-grid' });
+    function draw() { const term = query.value.trim().toLocaleLowerCase('pt-BR'), tenants = state.tenants.filter(tenant => (!situation.value || tenant.status === situation.value) && (!term || tenant.name?.toLocaleLowerCase('pt-BR').includes(term))); list.replaceChildren(...tenants.map(tenantCard)); if (!tenants.length) list.append(empty(state.tenants.length ? 'Nenhum cliente nesta seleção.' : 'Seu primeiro cliente começa aqui.', state.tenants.length ? 'Ajuste a busca ou a situação para encontrar o cliente.' : 'Cadastre a empresa, escolha os módulos e prepare seu espaço no Piritur.', 'clients', button('Adicionar cliente', () => openTenant(), 'primary'))); }
+    query.addEventListener('input', draw); situation.addEventListener('change', draw); draw();
+    return node('div', { class: 'pa-clients-page' }, heading('CLIENTES DO PIRITUR', 'Cada negócio, seu espaço.', 'Gerencie os cadastros, as permissões e os módulos disponíveis para cada empresa.', [button('Adicionar cliente', () => openTenant(), 'primary')]), node('div', { class: 'pa-client-toolbar' }, query, situation), list);
   }
   function usersPage() {
     const rows = state.users.map(user => node('tr', {}, node('td', {}, node('strong', {}, user.email || 'Usuário sem e-mail'), node('small', {}, user.uid)), node('td', {}, user.platformRole === 'superadmin' ? 'Administrador geral' : 'Equipe do cliente'), node('td', {}, Object.entries(user.memberships || {}).length + ' espaço(s)'), node('td', {}, statusTag(user.status)), node('td', {}, button('Editar acesso', () => openUser(user), 'secondary small'))));
@@ -234,13 +248,11 @@
       if (!tenants.length) grid.append(empty('Nenhum cliente nesta seleção.', 'Ajuste os filtros para visualizar as mensalidades.', 'clients'));
     };
     query.addEventListener('input', draw); status.addEventListener('change', draw); draw();
-    const summary = data.summary || {};
-    const metric = (label, value, note) => node('div', { class: 'metric' }, node('p', {}, label), node('strong', {}, value), node('small', {}, note));
-    return node('div', {}, heading('FINANCEIRO DA PLATAFORMA', 'Assinaturas da PirIA.', 'Gerencie os planos mensais dos clientes e acompanhe a situação informada pela iPag.', [button('Vincular mensalidade', () => openBilling(), 'primary', { disabled: !state.tenants.length })]),
-      node('div', { class: 'metrics billing-metrics' }, metric('Mensalidades cadastradas', money(summary.monthlyAmountCents), 'Soma dos valores dos planos; não é receita liquidada'), metric('Assinaturas vinculadas', summary.configured ?? subscriptions.filter(item => item.externalSubscriptionId).length, 'Com vínculo externo cadastrado'), metric('Em atraso', summary.overdue ?? subscriptions.filter(item => item.status === 'overdue').length, 'Situação retornada na última consulta')),
+    const management = node('div', {},
       !data.provider?.configured ? node('div', { class: 'notice' }, 'A conexão iPag da plataforma ainda está em preparação. Os planos podem ser cadastrados; a sincronização depende das credenciais no servidor.') : null,
       node('div', { class: 'billing-toolbar' }, query, status), grid,
-      node('p', { class: 'field-note billing-footnote' }, 'Estas são as mensalidades de uso da PirIA. Os recebimentos das reservas de cada estabelecimento são gerenciados nas suas próprias integrações.'));
+      node('p', { class: 'field-note billing-footnote' }, 'Estas são as mensalidades de uso do Piritur. Os recebimentos das reservas de cada estabelecimento são gerenciados nas suas próprias integrações.'));
+    return platformAdminPage('financeiro', management);
   }
   function subscriptionCard(tenant, subscription, admin = false, provider) {
     if (!hasBillingPlan(subscription)) subscription = null;
@@ -251,7 +263,7 @@
     const actions = node('div', { class: 'subscription-actions' });
     if (admin) actions.append(button(subscription ? 'Gerenciar plano' : 'Configurar plano', () => openBilling(tenant, subscription), 'secondary small'), button('Sincronizar iPag', event => syncBilling(tenant.id, event.currentTarget), 'secondary small', { disabled: !subscription?.externalSubscriptionId || provider?.configured === false }));
     else if (subscription?.paymentUrl && !['requires_review', 'inactive'].includes(subscription.status)) actions.append(officialLink('Ver pagamento na iPag', subscription.paymentUrl, ['ipag.com.br']));
-    return node('article', { class: 'card subscription-card' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'MENSALIDADE PIRIA'), node('h2', {}, tenant.name)), subscriptionTag(subscription)), node('p', { class: 'subscription-amount' }, Number.isSafeInteger(subscription?.amountCents) ? money(subscription.amountCents) : 'Plano a definir', Number.isSafeInteger(subscription?.amountCents) ? node('small', {}, '/ mês') : null), details,
+    return node('article', { class: 'card subscription-card' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'MENSALIDADE PIRITUR'), node('h2', {}, tenant.name)), subscriptionTag(subscription)), node('p', { class: 'subscription-amount' }, Number.isSafeInteger(subscription?.amountCents) ? money(subscription.amountCents) : 'Plano a definir', Number.isSafeInteger(subscription?.amountCents) ? node('small', {}, '/ mês') : null), details,
       node('div', { class: 'subscription-meta' }, tag(subscription?.environment === 'production' ? 'Produção' : subscription ? 'Sandbox' : 'Sem vínculo'), node('span', {}, syncedAt ? 'Consultado em ' + shortDate(syncedAt) : 'Ainda não sincronizada')), subscription?.lastSync?.status === 'failed' ? node('p', { class: 'form-error spaced' }, subscription.lastSync.message || 'Não foi possível concluir a última sincronização.') : null, actions);
   }
   function subscriptionPage(subscription) {
@@ -276,13 +288,13 @@
       const amountCents = Math.round(numeric * 100);
       if (!Number.isFinite(numeric) || !Number.isSafeInteger(amountCents) || amountCents < 0) throw new Error('Informe uma mensalidade válida em reais.');
       await api('/admin/tenants/' + ids(tenant.value) + '/billing', { method: 'PUT', data: { planName: plan.value.trim(), amountCents, environment: environment.value, ...Object.fromEntries(Object.entries(externalFields).map(([key, entry]) => [key, entry.input.value.trim()])) } });
-      closeDialog(); if (state.page === 'financeiro') await renderPage(); toast('Mensalidade salva. Sincronize para consultar a situação na iPag.');
+      window.PiriturAdmin?.clearCache(); closeDialog(); if (state.page === 'financeiro') await renderPage(); toast('Mensalidade salva. Sincronize para consultar a situação na iPag.');
     });
     openDialog(existing ? 'Gerenciar mensalidade' : 'Vincular mensalidade', form, 'ASSINATURAS DA PIRIA');
   }
   async function syncBilling(tenantId, control) {
     control.disabled = true;
-    try { await api('/admin/tenants/' + ids(tenantId) + '/billing/sync', { method: 'POST', data: {} }); await renderPage(); toast('Consulta iPag concluída. Confira a situação da assinatura.'); }
+    try { await api('/admin/tenants/' + ids(tenantId) + '/billing/sync', { method: 'POST', data: {} }); window.PiriturAdmin?.clearCache(); await renderPage(); toast('Consulta iPag concluída. Confira a situação da assinatura.'); }
     catch (error) { showError(error); }
     finally { control.disabled = false; }
   }
@@ -532,7 +544,7 @@
     syncProviders();
     const identity = node('div', { class: 'stack' }, field('Nome do cliente', name), field('Perfil da operação', mode), field('Status do cliente', status));
     const permissions = node('fieldset', { class: 'form-section' }, node('legend', {}, 'Módulos liberados'), node('p', {}, 'Escolha o que a empresa poderá usar. Reservas e checkout dependem dos conectores disponíveis.'), moduleGrid);
-    const connections = node('div', { class: 'stack' }, node('fieldset', { class: 'form-section' }, node('legend', {}, 'Recebimentos da empresa'), node('p', {}, 'Bancos disponíveis para as vendas do estabelecimento. A mensalidade da PirIA é gerenciada em Assinaturas.'), paymentGrid), node('fieldset', { class: 'form-section' }, node('legend', {}, 'Sistemas de reserva permitidos'), node('p', {}, 'As opções seguem o perfil da operação. Habilite reservas para escolher; a liberação não substitui a homologação.'), pmsGrid));
+    const connections = node('div', { class: 'stack' }, node('fieldset', { class: 'form-section' }, node('legend', {}, 'Recebimentos da empresa'), node('p', {}, 'Bancos disponíveis para as vendas do estabelecimento. A mensalidade do Piritur é gerenciada em Financeiro.'), paymentGrid), node('fieldset', { class: 'form-section' }, node('legend', {}, 'Sistemas de reserva permitidos'), node('p', {}, 'As opções seguem o perfil da operação. Habilite reservas para escolher; a liberação não substitui a homologação.'), pmsGrid));
     const form = guidedForm([{ label: 'Empresa', panel: identity }, { label: 'Módulos', panel: permissions }, { label: 'Conexões', panel: connections }], existing ? 'Salvar configurações' : 'Criar cliente', async () => {
       const data = { name: name.value.trim(), mode: mode.value, status: status.value, modules: Object.fromEntries(Object.entries(moduleInputs).map(([key, input]) => [key, input.checked])), paymentProviders: Object.keys(paymentInputs).filter(key => paymentInputs[key].checked), pmsProviders: Object.keys(pmsInputs).filter(key => pmsInputs[key].checked) };
       await api(existing ? '/admin/tenants/' + ids(existing.id) : '/admin/tenants', { method: existing ? 'PATCH' : 'POST', data });
@@ -591,7 +603,7 @@
   $('menu-toggle').append(icon('menu'));
   $('menu-toggle').addEventListener('click', () => { const opened = document.body.classList.toggle('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', String(opened)); $('nav-shade').hidden = !opened; });
   $('nav-shade').addEventListener('click', () => { document.body.classList.remove('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', 'false'); $('nav-shade').hidden = true; });
-  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; state.paymentWizard = null; navigate(state.selected ? (selectedTenant()?.status === 'suspended' && !isSuper() && canManageTenant() ? 'assinatura' : ['integracoes', 'checkout', 'perfil', 'assinatura'].includes(state.page) ? state.page : 'atendimento') : 'overview'); });
+  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; state.paymentWizard = null; if (isSuper() && ['overview', 'financeiro', 'relatorios', 'clientes', 'cidade', 'usuarios'].includes(state.page)) { navigate(state.page); return; } navigate(state.selected ? (selectedTenant()?.status === 'suspended' && !isSuper() && canManageTenant() ? 'assinatura' : ['integracoes', 'checkout', 'perfil', 'assinatura'].includes(state.page) ? state.page : 'atendimento') : 'overview'); });
   $('dialog-close').addEventListener('click', closeDialog);
   $('editor-dialog').addEventListener('close', () => $('dialog-body').replaceChildren());
   $('dismiss-error').addEventListener('click', hideError);
