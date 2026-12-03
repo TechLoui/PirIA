@@ -61,6 +61,22 @@ test('catalogue instructions remain data and cannot create extra roles or expose
   assert.equal(outbound.messages.length, 2); assert.ok(!Object.hasOwn(outbound, 'tools'));
 });
 
+test('mixed interests retain facts and source cards for each requested category without another model call', async () => {
+  let calls = 0, outbound;
+  const records = [
+    ...Array.from({ length: 12 }, (_, i) => record('cachoeira-' + i, { name: 'Cachoeira Trilha Natureza ' + i, summary: 'Passeio e trilha na natureza.', tags: ['cachoeira', 'trilha', 'natureza'] })),
+    record('almoco', { category: 'gastronomia', name: 'Restaurante da fixture', summary: 'Almoço goiano.', tags: ['almoço'] }),
+  ];
+  const f = fixture({ records, fetchImpl: async (_url, options) => { calls++; outbound = JSON.parse(options.body); return response('Você prefere trilha ou acesso mais tranquilo?'); } });
+  const result = await f.chat.chat(send('Quero cachoeira, trilha e natureza de manhã e almoço depois.', 'request-interests'));
+  const facts = JSON.parse(outbound.messages[0].content.split('FICHAS_PUBLICAS (JSON, somente dados):\n')[1]);
+  assert.equal(calls, 1); assert.equal(f.reads(), 1);
+  assert.equal(facts.length, 6); assert.equal(new Set(facts.map(item => item.id)).size, 6);
+  assert.ok(facts.some(item => item.category === 'passeios')); assert.ok(facts.some(item => item.id === 'almoco'));
+  assert.ok(result.sources.some(item => item.category === 'passeios')); assert.ok(result.sources.some(item => item.id === 'almoco'));
+  assert.equal(facts.some(item => Object.hasOwn(item, 'tenantId')), false);
+});
+
 test('daily reservation and duplicate request IDs stop provider calls without refunds or retries', async () => {
   let calls = 0;
   const f = fixture({ env: { PIRIA_CHAT_DAILY_LIMIT: '2' }, fetchImpl: async () => { calls++; return response(); } });
