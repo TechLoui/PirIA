@@ -1,6 +1,16 @@
 # Conferência da página comercial PHP — 03/12/2026
 
-Revisão atual: v10, com header fixo e transparente sobre a capa e superfície ao rolar. A conferência visual local foi concluída. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+Revisão atual: v11, com composição 3D dos fornecedores em torno da PirIA. A validação visual local da seção foi concluída. A conferência do header e da capa na v10 está registrada abaixo. Nenhum cliente, reserva, cobrança ou mensagem foi criado nos testes registrados; o backend e as chaves existentes não foram alterados.
+
+## Conexões na revisão v11
+
+- Artax, Hsystem, Tô de Férias e Paytour representados por imagens 3D transparentes, em `assets/brand/integrations/`, em torno da PirIA.
+- Estilo isolado em `assets/integrations.css`; nomes como legendas acessíveis separadas das imagens; flutuação discreta com alternativa para movimento reduzido.
+- Estado visível **“Conexões em preparação”** preservado. A alteração visual não ativa APIs, reservas nem homologações.
+- Quatro WebPs de 400×400, 75.220 bytes no total; canal alfa verificado em cada imagem. Referências de marca e prompts ficam em [ASSETS.md](ASSETS.md).
+- Navegador: 320×568, 360×740, 390×844, 768×1024, 1024×768 e 1366×900. Todas as imagens carregaram; nomes legíveis e ícones dentro do painel, sem sobreposição entre fornecedores nem transbordamento horizontal. Console sem erros na conferência.
+- No celular, a ordem visual foi conferida: título, composição 3D, descrição e contato. O conjunto mede 245px, 277px e 307px nas três telas móveis verificadas. Flutuação ativa por `transform`; regra CSS de movimento reduzido desativa a animação. A composição usa arquivos locais, sem consultar APIs dos fornecedores.
+- O tamanho temporário de teste foi restaurado e a prévia local ficou aberta na seção atualizada.
 
 ## Layout da revisão v10
 
@@ -27,14 +37,14 @@ A seção “Menos procura. Mais encontros.” mostra três trocas ilustrativas:
 
 O catálogo continua como demonstração secundária. O gateway PHP preserva destino fixo, filtragem pública, lock e cache de 60 segundos. Seus oito testes offline foram aprovados sem chamadas externas; seu código não mudou nesta revisão visual. A consulta real e a paginação foram verificadas com 130 fichas. Links comerciais mantêm o WhatsApp autorizado `556282253764`, sem envio automático.
 
-Os arquivos PHP e JavaScript alterados da v10 passaram na verificação de sintaxe. A hero não faz requisições ao catálogo durante carregamento ou rolagem.
+PHP e JavaScript passaram na verificação de sintaxe na revisão atual. A hero e a composição dos fornecedores não fazem requisições ao catálogo durante carregamento ou rolagem.
 
 ## Pacote e publicação
 
-A entrega atual é `output/PiriTour-PirIA-Hostinger-v10.zip`, com uma única pasta `piria/`. O empacotador confere arquivos obrigatórios, lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no novo cabeçalho.
+A entrega atual é `output/PiriTour-PirIA-Hostinger-v11.zip`, com uma única pasta `piria/` e **39 arquivos verificados**, incluindo o novo CSS e os quatro símbolos 3D. O empacotador conferiu arquivos obrigatórios, lista, tamanhos e hashes. As entregas anteriores permanecem preservadas. O SVG mobile anterior segue incluído por compatibilidade, sem uso no cabeçalho atual.
 
-Pacote v10 conferido: **34 arquivos**, **3.111.871 bytes**, SHA-256 `3f8215e9b774cfb3ca4689123c6dfdeb88033f3332a303bec8cdb8e2e627c6d5`. Lista, tamanho e conteúdo de cada entrada do ZIP correspondem aos arquivos finais de origem.
+Pacote v11: **3.190.423 bytes**, SHA-256 `48bdf79eb99b00a12af75f62d4572a40d78ce46a1003d48546c8e7b07f0da969`. Lista, tamanho e conteúdo de cada entrada do ZIP correspondem à origem final.
 
-A conferência da v10 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
+A conferência visual da v11 foi concluída localmente. O upload na Hostinger e a conferência de HTTPS e das regras de bloqueio de `_app`/arquivos ocultos precisam ocorrer no servidor final. O PHP local não aplica `.htaccess`. Não copiar credenciais ou o repositório inteiro para a pasta pública.
 
 Requisitos e upload em [README.md](README.md). Fontes, licenças e prompts em [ASSETS.md](ASSETS.md).

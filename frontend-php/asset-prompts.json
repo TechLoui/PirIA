@@ -82,5 +82,49 @@
     "mode": "built-in image_gen",
     "transparent_background": false,
     "prompt": "Use case: compositing. Asset type: portrait mobile full-screen hero photographic background for PirIA, Pirenópolis tourism.\nInput image 1 is the approved wide conceptual photographic montage. Recompose the SAME montage into a tall portrait composition, approximately 2:3 or 9:16, keeping the recognizable real landmarks together and natural. Upper-left/center background: the complete frontal Igreja Matriz Nossa Senhora do Rosário from the reference, white facade, dark timber lines, blue doors/windows, two square flat-roof towers and central cross (no steeples, dome or changed architectural style). Upper-right/middle distance: the single tall Cachoeira do Abade with its real dark layered cliff and rich greenery. Lower center foreground: the red-and-white wooden Ponte do Carmo with white X braces, leading the eye through the scene over the river. Keep a suggestion of the original white/red casario and cobblestone street at the lower left. Blend these different locations as the same elegant conceptual tourism montage; do not present a real-world geographic view.\nKeep the approved natural daytime photographic lighting, warm greenery, stone and wood textures, realistic subtle depth. All major elements should remain identifiable in a portrait mobile crop, avoiding the extremely wide horizontal spacing of the reference. No separate picture panels, no seams, no frames, no rounded card, no UI, no lettering or logos, no mascot (mascot is added separately in HTML), no people, no circuits, no futuristic scenery, no invented cascades, no suspension cables on the bridge. This is a cohesive beautiful photo montage based on actual Pirenópolis places, not a fantasy illustration. Keep detail and framing slightly calmer in the outer upper-right where website text will be overlaid. Fully opaque image filling the entire frame."
+  },
+  {
+    "key": "piria_provider_artax_3d",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "references": [
+      "output/piria-provider-references/artax-official-symbol.png",
+      "public/piria/assets/brand/benefits/integracoes.webp"
+    ],
+    "output": "public/piria/assets/brand/integrations/artax-3d.webp",
+    "prompt": "Use case: stylized-concept. Asset type: one transparent 3D brand-symbol cutout for the integration constellation on the PirIA / PiriTour tourism website. Input image 1 is the official symbol identity reference. Input image 2 is a materials and lighting reference only; do NOT copy its chain links. Turn ONLY the official symbol in image 1 into a premium, tangible 3D sculptural object. Preserve its exact recognizable silhouette, relative proportions, negative spaces, and original brand colors. Soft rounded bevels, tasteful shallow extrusion, satin enamel and polished ceramic-like surfaces, realistic soft highlights, slight three-quarter perspective (about 8 degrees so the face remains immediately recognizable), floating object. Center the entire object on a square transparent canvas with about 12% clear margin around every edge, object large enough to read as a website icon. Real transparent alpha background; no opaque rectangle, floor, horizon, pedestal, extra shapes, wires, UI, lettering, shadow plate, invented branding or watermark. A subtle natural self-shadow within the object is fine. Do not include other brands or icons. Brand: Artax / Artaxnet. Reproduce the blue curved lowercase-a ribbon over the teal/cyan rounded diamond from the official reference. Preserve the swooping blue ribbon, layered curved bands, dark-blue lower curve and cyan backdrop. Do not turn it into a generic letter A or invent a new app icon."
+  },
+  {
+    "key": "piria_provider_hsystem_3d",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "references": [
+      "output/piria-provider-references/hsystem-official-favicon.webp",
+      "public/piria/assets/brand/benefits/integracoes.webp"
+    ],
+    "output": "public/piria/assets/brand/integrations/hsystem-3d.webp",
+    "prompt": "Use case: stylized-concept. Asset type: one transparent 3D brand-symbol cutout for the integration constellation on the PirIA / PiriTour tourism website. Input image 1 is the official symbol identity reference. Input image 2 is a materials and lighting reference only; do NOT copy its chain links. Turn ONLY the official symbol in image 1 into a premium, tangible 3D sculptural object. Preserve its exact recognizable silhouette, relative proportions, negative spaces, and original brand colors. Soft rounded bevels, tasteful shallow extrusion, satin enamel and polished ceramic-like surfaces, realistic soft highlights, slight three-quarter perspective (about 8 degrees so the face remains immediately recognizable), floating object. Center the entire object on a square transparent canvas with about 12% clear margin around every edge, object large enough to read as a website icon. Real transparent alpha background; no opaque rectangle, floor, horizon, pedestal, extra shapes, wires, UI, lettering, shadow plate, invented branding or watermark. A subtle natural self-shadow within the object is fine. Do not include other brands or icons. Brand: HSystem. Reproduce the cyan H with its separate small square at upper right, in the cyan outlined rounded-square frame with a white interior. These distinctive straight/right-angle pixel geometry and the detached square must remain exact. Make the cyan mark and frame subtly raised 3D enamel over the white inset. No wordmark, no other dots, no substitute letter."
+  },
+  {
+    "key": "piria_provider_todeferias_3d",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "references": [
+      "output/piria-provider-references/to-de-ferias-icon-180.png",
+      "public/piria/assets/brand/benefits/integracoes.webp"
+    ],
+    "output": "public/piria/assets/brand/integrations/todeferias-3d.webp",
+    "prompt": "Use case: stylized-concept. Asset type: one transparent 3D brand-symbol cutout for the integration constellation on the PirIA / PiriTour tourism website. Input image 1 is the official symbol identity reference. Input image 2 is a materials and lighting reference only; do NOT copy its chain links. Turn ONLY the official symbol in image 1 into a premium, tangible 3D sculptural object. Preserve its exact recognizable silhouette, relative proportions, negative spaces, and original brand colors. Soft rounded bevels, tasteful shallow extrusion, satin enamel and polished ceramic-like surfaces, realistic soft highlights, slight three-quarter perspective (about 8 degrees so the face remains immediately recognizable), floating object. Center the entire object on a square transparent canvas with about 12% clear margin around every edge, object large enough to read as a website icon. Real transparent alpha background; no opaque rectangle, floor, horizon, pedestal, extra shapes, wires, UI, lettering, shadow plate, invented branding or watermark. A subtle natural self-shadow within the object is fine. Do not include other brands or icons. Brand: Tô de Férias. The official symbol is the round orange/yellow sun shape with the flowing cyan and blue waves along its lower third. Preserve the exact simple sun/wave silhouette and two blue shades, with the sun gradient yellow at left to orange at right. Create a softly extruded sculptural badge of this exact symbol. No rays, palm trees, airplane or invented scenery. No words."
+  },
+  {
+    "key": "piria_provider_paytour_3d",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "references": [
+      "output/piria-provider-references/paytour-official-icon.png",
+      "public/piria/assets/brand/benefits/integracoes.webp"
+    ],
+    "output": "public/piria/assets/brand/integrations/paytour-3d.webp",
+    "prompt": "Use case: stylized-concept. Asset type: one transparent 3D brand-symbol cutout for the integration constellation on the PirIA / PiriTour tourism website. Input image 1 is the official symbol identity reference. Input image 2 is a materials and lighting reference only; do NOT copy its chain links. Turn ONLY the official symbol in image 1 into a premium, tangible 3D sculptural object. Preserve its exact recognizable silhouette, relative proportions, negative spaces, and original brand colors. Soft rounded bevels, tasteful shallow extrusion, satin enamel and polished ceramic-like surfaces, realistic soft highlights, slight three-quarter perspective (about 8 degrees so the face remains immediately recognizable), floating object. Center the entire object on a square transparent canvas with about 12% clear margin around every edge, object large enough to read as a website icon. Real transparent alpha background; no opaque rectangle, floor, horizon, pedestal, extra shapes, wires, UI, lettering, shadow plate, invented branding or watermark. A subtle natural self-shadow within the object is fine. Do not include other brands or icons. Brand: Paytour. Use ONLY the distinctive violet/lilac OPEN loop/map-pin stylized P symbol at the LEFT of image 1. Ignore and completely OMIT the Paytour text to the right. Preserve the original open-loop silhouette, hollow center, rounded diagonal taper and gap, purple/lilac gradient. The official mark itself becomes the softly extruded satin 3D object, no tile around it. No text, no location-dot inserted into the loop."
   }
 ]

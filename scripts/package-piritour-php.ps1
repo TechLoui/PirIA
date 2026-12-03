@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v10',
+    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v11',
     [switch]$Check
 )
 
@@ -16,7 +16,7 @@ $piritourUtf8 = New-Object System.Text.UTF8Encoding($false)
 $piritourPrivatePolicy = "Require all denied" + [Environment]::NewLine
 
 if (!$piritourOutput.StartsWith($piritourOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v11 para outra versão.'
+    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v12 para outra versão.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -31,7 +31,7 @@ function Get-PiriTourDigest([byte[]]$Bytes) {
 function Get-PiriTourInputs {
     $piritourRequired = @(
         'index.php', '.htaccess', '.user.ini', 'api/catalogue.php',
-        'assets/piria.css', 'assets/piria.js', 'assets/header.css',
+        'assets/piria.css', 'assets/piria.js', 'assets/header.css', 'assets/integrations.css',
         'assets/header-shape.svg', 'assets/header-shape-mobile.svg',
         'assets/fonts/manrope-latin.woff2',
         'assets/fonts/manrope-OFL.txt',
@@ -40,6 +40,8 @@ function Get-PiriTourInputs {
         'assets/brand/benefits/descoberta.webp', 'assets/brand/benefits/vitrine.webp',
         'assets/brand/benefits/atendimento.webp', 'assets/brand/benefits/reservas.webp',
         'assets/brand/benefits/integracoes.webp', 'assets/brand/benefits/oportunidades.webp',
+        'assets/brand/integrations/artax-3d.webp', 'assets/brand/integrations/hsystem-3d.webp',
+        'assets/brand/integrations/todeferias-3d.webp', 'assets/brand/integrations/paytour-3d.webp',
         'assets/brand/icons/cultura.webp', 'assets/brand/icons/natureza.webp',
         'assets/brand/icons/ponte.webp', 'assets/brand/icons/artesanato.webp',
         'assets/photos/cidade.webp', 'assets/photos/natureza.webp',
@@ -135,7 +137,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piritourOutput) -or (Test-Path -LiteralPath $piritourZip)) {
-    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v11 para gerar outra.'
+    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v12 para gerar outra.'
 }
 $piritourTarget = Join-Path $piritourOutput 'piria'
 [System.IO.Directory]::CreateDirectory($piritourTarget) | Out-Null

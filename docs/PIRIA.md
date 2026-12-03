@@ -24,6 +24,8 @@ A identidade usa branco, azuis e tipografia Manrope/Inter. Na versão visual atu
 
 O CTA principal é o contato comercial autorizado pelo **WhatsApp `556282253764`**, em **`https://wa.me/556282253764`**. Ele abre uma conversa para conhecer a proposta; não cria contrato, assinatura, reserva ou conta de cliente. A página não deve inventar preços, clientes, depoimentos ou resultados.
 
+Na revisão visual v11, a seção **“Seu sistema. Novas conexões.”** reúne os símbolos de Artax, Hsystem, Tô de Férias e Paytour em versões 3D com transparência, dispostos ao redor da PirIA. Os nomes ficam como texto acessível e a animação de flutuação respeita movimento reduzido. Essa composição apresenta os fornecedores em estudo; o estado visível continua **“Conexões em preparação”**. A presença de uma marca na apresentação não significa API operacional, homologação concluída ou parceria comercial. As referências de marca, os prompts e os arquivos estão documentados em `frontend-php/ASSETS.md`.
+
 A busca guiada sobre a base pública revisada aparece como **demonstração secundária**. Essa consulta não é uma conversa com modelo de IA, não simula respostas de um bot e não confirma disponibilidade ou reservas. O comportamento disponível precisa ficar compreensível no texto e nas ações da interface.
 
 O site principal do PiriTour será uma **etapa posterior**. Ele reunirá a presença das empresas, pesquisa completa por nichos e a PirIA integrada à jornada do turista. A página da assistente não deve ser apresentada como se esse portal inteiro já estivesse construído. A preparação e publicação PHP estão detalhadas em [PIRITOUR-PIRIA-PHP.md](PIRITOUR-PIRIA-PHP.md).

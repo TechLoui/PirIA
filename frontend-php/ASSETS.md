@@ -45,3 +45,16 @@ A composição mescla o casario do Centro Histórico e a Matriz (Augusto Miranda
 É uma **montagem ilustrativa gerada de lugares distintos**, sem pretensão de retratar um ponto de vista geográfico existente. Essa identificação aparece no site. A mascote permanece separada, sobreposta à esquerda pelo HTML/CSS; não faz parte dos arquivos de fundo. A seção de conversa continua usando as fotografias reais originais e seus créditos próprios.
 
 O header usa geometria vetorial própria em `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, com estilos em `assets/header.css`, adaptando o modelo fornecido pelo responsável. São elementos de interface editáveis, preservando a logo existente. No desktop a mascote permanece à esquerda e cortada pela base; no celular ela preenche a capa, com o texto sobre o tecido na parte inferior, sem alterar o arquivo da personagem.
+
+## Sistemas em uma composição 3D
+
+Os quatro arquivos em `public/piria/assets/brand/integrations/` foram gerados com a ferramenta integrada **image_gen**, usando os símbolos oficiais como referência de identidade e `benefits/integracoes.webp` apenas como referência de materiais/iluminação. São interpretações ilustrativas 3D, com cores e silhuetas reconhecíveis, e não novos logotipos oficiais. Marcas pertencem aos respectivos titulares. A apresentação continua identificada como conexões em preparação.
+
+| Arquivo | Referência oficial utilizada |
+| --- | --- |
+| `artax-3d.webp` | [Artaxnet](https://www.artaxnet.com.br/pt/), [símbolo](https://www.artaxnet.com.br/images/newartaxnet/logosotas/Aartaxnet.png). |
+| `hsystem-3d.webp` | [HSystem](https://hsystem.com.br/), [ícone H e quadrado separado](https://hsystem.com.br/wp-content/uploads/2026/02/favicon-300x300.webp). |
+| `todeferias-3d.webp` | [Tô de Férias](https://www.todeferias.com.br/), [ícone oficial para dispositivos](https://www.todeferias.com.br/favicons/apple-icon-180x180.png). Sol amarelo/laranja e ondas azuis. |
+| `paytour-3d.webp` | [Página pública Paytour](https://admin.paytour.com.br/admin), [marca oficial](https://admin.paytour.com.br/frontend/admin/images/icon-paytour.png). Somente o símbolo roxo à esquerda foi usado como referência. |
+
+Saída final: quatro WebPs de **400×400 com alfa real**, totalizando **75.220 bytes**. Redução e compressão preservam a transparência. Prompts completos estão em [asset-prompts.json](asset-prompts.json), chaves `piria_provider_*_3d`, com modo, referências e arquivo final. A constelação e as linhas de conexão são compostas em HTML/CSS/SVG; cada ícone flutua separadamente com movimento suave por `transform`, desativado quando o visitante prefere movimento reduzido. Os nomes são texto HTML, sem depender da leitura da imagem. Não há chamadas aos sistemas para essa ilustração.

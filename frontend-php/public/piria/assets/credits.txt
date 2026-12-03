@@ -76,3 +76,15 @@ Cachoeira do Abade — Tiago Caramuru — CC BY-SA 3.0
 https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg
 Composição derivada disponibilizada sob CC BY-SA 4.0: https://creativecommons.org/licenses/by-sa/4.0/
 A mascote é um asset de marca separado, sobreposto pelo layout.
+
+Conexões — interpretações ilustrativas 3D dos símbolos dos fornecedores
+Arquivos: brand/integrations/artax-3d.webp, hsystem-3d.webp, todeferias-3d.webp e paytour-3d.webp.
+Geração com image_gen usando referências oficiais; volume, materiais e iluminação ilustrativos, com fundo transparente. As marcas pertencem aos respectivos titulares. Não representam logotipos oficiais substitutos nem certificação de parceria; as conexões estão em preparação.
+Artax / Artaxnet: https://www.artaxnet.com.br/pt/
+Referência: https://www.artaxnet.com.br/images/newartaxnet/logosotas/Aartaxnet.png
+HSystem: https://hsystem.com.br/
+Referência: https://hsystem.com.br/wp-content/uploads/2026/02/favicon-300x300.webp
+Tô de Férias: https://www.todeferias.com.br/
+Referência: https://www.todeferias.com.br/favicons/apple-icon-180x180.png
+Paytour: https://admin.paytour.com.br/admin
+Referência: https://admin.paytour.com.br/frontend/admin/images/icon-paytour.png
