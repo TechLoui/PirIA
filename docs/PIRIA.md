@@ -74,7 +74,7 @@ Informações publicadas poderão ser reutilizadas por versão, enquanto ferrame
 
 ## Estado encontrado no projeto
 
-O runtime `src/nagabot` possui fundação multiempresa, usuários, permissões, módulos e configuração de integrações. O repositório foi renomeado para **TechLoui/PirIA**, o painel exibe PirIA e o catálogo municipal já funciona com 19 empresas/lugares pesquisados em fontes oficiais. O guia público está em `/explorar`; a administração na aba **Conhecimento de Piri**, com cadastro em etapas, revisão, publicação, parceria e vínculo opcional com cliente. A [base inicial](../data/pirenopolis/README.md) documenta a procedência.
+O runtime `src/nagabot` possui fundação multiempresa, usuários, permissões, módulos e configuração de integrações. O repositório foi renomeado para **TechLoui/PirIA**, o painel exibe PirIA e o catálogo municipal já funciona com 315 lugares cadastrados, dos quais 45 têm ficha pesquisada e 270 aguardam complementação. O guia público está em `/explorar`; a administração na aba **Conhecimento de Piri**, com cadastro em etapas, revisão, publicação, parceria e vínculo opcional com cliente. A [base inicial](../data/pirenopolis/README.md) documenta a procedência.
 
 IA conversacional da cidade, WhatsApp por cliente, mídia aprovada e reservas ainda não estão operacionais nesse runtime. O catálogo pesquisável é a base de conhecimento a ser integrada a esses canais. Não há promessa de que uma reserva esteja disponível apenas porque a empresa foi cadastrada.
 

@@ -5,13 +5,15 @@ import { fileURLToPath } from 'node:url';
 import { createNagabotService } from './service.js';
 import { providerCatalog } from './providers.js';
 import { createCatalogueService } from './catalogue.js';
+import { createGooglePlacesAdapter } from './places.js';
+import { requireSuperadmin, resolveActor } from './policy.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter() }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
-  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
@@ -39,7 +41,10 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
   api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
+  api.get('/admin/catalogue/providers/google-places', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json({ provider: placesAdapter.status() }); }));
+  api.post('/admin/catalogue/providers/google-places/search', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json(await placesAdapter.search(req.body)); }));
   api.get('/admin/catalogue', run(async (req, res) => res.json(await catalogue.listAdmin(req.actor, req.query))));
+  api.get('/admin/catalogue/summary', run(async (req, res) => res.json(await catalogue.summaryAdmin(req.actor))));
   api.get('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.getAdmin(req.actor, req.params.id) })));
   api.put('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.save(req.actor, req.params.id, req.body) })));
   api.put('/admin/users/:uid', run(async (req, res) => {

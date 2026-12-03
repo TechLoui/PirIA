@@ -32,10 +32,33 @@ test('only active platform superadmins can inspect or change private catalogue r
   for (const actor of ['operator', 'missing']) {
     await assert.rejects(() => catalogue.listAdmin(actor, {}), { status: 403 });
     await assert.rejects(() => catalogue.getAdmin(actor, 'pousada-oficial'), { status: 403 });
+    await assert.rejects(() => catalogue.summaryAdmin(actor), { status: 403 });
     await assert.rejects(() => catalogue.save(actor, 'new', business('new')), { status: 403 });
   }
   await repository.putUser('admin', { uid: 'admin', platformRole: 'superadmin', status: 'suspended' });
   await assert.rejects(() => catalogue.save('admin', 'new', business('new')), { status: 403 });
+});
+
+test('admin coverage summary includes private backlog totals without exposing company notes or bypassing cache', async () => {
+  const pending = { url: 'https://pousada.example/pending.jpg', sourceUrl: 'https://pousada.example/', caption: 'Conferir' };
+  const approved = { ...pending, url: 'https://pousada.example/approved.jpg', attribution: 'Pousada oficial', reviewStatus: 'approved', displayAllowed: true };
+  const seed = [
+    business('published', { mapsUrl: 'https://maps.google.com/?cid=123456', location: { latitude: -15.85, longitude: -48.95 }, photos: [approved] }),
+    business('draft', { category: 'gastronomia', publicationStatus: 'draft', internalNotes: 'private-backlog-note', photos: [pending, { ...approved, provider: 'google_places' }] }),
+    business('archived', { publicationStatus: 'archived', photos: [{ ...approved, displayAllowed: false }] }),
+  ];
+  const { repository } = await fixture({ seed });
+  let reads = 0; const original = repository.listBusinesses;
+  repository.listBusinesses = async () => { reads++; return original(); };
+  const catalogue = createCatalogueService({ repository, seed });
+  const summary = await catalogue.summaryAdmin('admin');
+  assert.deepEqual(Object.fromEntries(Object.entries(summary).filter(([key]) => key !== 'categories')), { total: 3, published: 1, draft: 1, archived: 1, withMaps: 1, withCoordinates: 1, photosPending: 1, photosApproved: 1 });
+  assert.deepEqual(summary.categories.find(category => category.id === 'hospedagem'), { id: 'hospedagem', label: 'Pousadas e hotéis', total: 2, published: 1, draft: 0 });
+  assert.deepEqual(summary.categories.find(category => category.id === 'gastronomia'), { id: 'gastronomia', label: 'Restaurantes e cafés', total: 1, published: 0, draft: 1 });
+  assert.ok(!JSON.stringify(summary).includes('private-backlog-note'));
+  assert.equal((await catalogue.listPublic()).total, 1); assert.equal(reads, 1);
+  await repository.putUser('admin', { uid: 'admin', platformRole: 'superadmin', status: 'suspended' });
+  await assert.rejects(() => catalogue.summaryAdmin('admin'), { status: 403 });
 });
 
 test('editor overrides persist separately, invalidate the shared cache and survive new service instances', async () => {
@@ -78,22 +101,25 @@ test('a catalogue partner cannot enable or modify tenant checkout and public res
   assert.deepEqual(await repository.getTenant('tenant-a'), { id: 'tenant-a', name: 'Cliente parceiro', salesEnabled: false, modules: { checkout: false } });
 });
 
-test('definitive researched base contains 19 sourced businesses and only the confirmed Casa Zanotto partnership', async () => {
+test('researched base grows with sourced drafts while public catalogue contains only reviewed businesses', async () => {
   const records = await loadBundledBusinesses();
-  assert.equal(records.length, 19);
+  assert.ok(records.length >= 19);
   assert.equal(new Set(records.map(record => record.id)).size, records.length);
-  assert.deepEqual(Object.fromEntries(['hospedagem', 'gastronomia', 'passeios', 'compras', 'servicos'].map(category => [category, records.filter(record => record.category === category).length])), { hospedagem: 8, gastronomia: 8, passeios: 3, compras: 0, servicos: 0 });
+  assert.ok(records.filter(record => record.category === 'hospedagem').length >= 8);
+  assert.ok(records.filter(record => record.category === 'gastronomia').length >= 8);
+  assert.ok(records.filter(record => record.category === 'passeios').length >= 3);
   for (const record of records) {
     assert.equal(record.city, 'Pirenópolis'); assert.equal(record.state, 'GO'); assert.ok(record.sources.length > 0);
-    assert.equal(record.publicationStatus, 'published');
-    for (const source of record.sources) { assert.equal(new URL(source.url).protocol, 'https:'); assert.equal(source.checkedAt, '2026-12-02'); }
+    if (record.publicationStatus === 'published') { assert.ok(record.verifiedAt); assert.ok(record.summary.length >= 10); }
+    for (const source of record.sources) { assert.equal(new URL(source.url).protocol, 'https:'); assert.match(source.checkedAt, /^\d{4}-\d{2}-\d{2}$/); }
     assert.equal(record.tenantId, null);
   }
   assert.deepEqual(records.filter(record => record.partner || record.bookingBenefit).map(record => record.id), ['pousada-casa-zanotto']);
   const { repository } = await fixture();
   const catalogue = createCatalogueService({ repository });
   const result = await catalogue.listPublic({ pageSize: 100 });
-  assert.equal(result.total, 19); assert.equal(result.businesses.length, 19);
+  assert.equal(result.total, records.filter(record => record.publicationStatus === 'published').length);
+  assert.equal(result.businesses.length, Math.min(result.total, 100));
   const zanotto = result.businesses.find(record => record.id === 'pousada-casa-zanotto');
   assert.equal(zanotto.partner, true); assert.equal(zanotto.bookingBenefit, true); assert.equal(zanotto.bookingStatus, 'integration_pending');
   assert.ok(!JSON.stringify(result).includes('internalNotes')); assert.ok(!JSON.stringify(result).includes('tenantId'));
@@ -139,10 +165,12 @@ test('HTTP serves sanitized public catalogue without login, with protected edito
   const explore = await fetch(origin + '/explorar'); assert.equal(explore.status, 200); assert.ok(explore.headers.get('content-type').includes('text/html'));
   const exploreMarkup = await explore.text(); assert.match(exploreMarkup, /id="public-catalogue"/); assert.match(exploreMarkup, /catalogue\.js/); assert.match(exploreMarkup, /PirIA/);
   assert.equal((await fetch(origin + '/api/nagabot/admin/catalogue')).status, 401);
+  assert.equal((await fetch(origin + '/api/nagabot/admin/catalogue/summary')).status, 401);
   const login = await fetch(origin + '/api/nagabot/auth/demo', { method: 'POST', headers: { Origin: publicUrl, 'Content-Type': 'application/json' }, body: '{}' });
   const cookie = login.headers.get('set-cookie').split(';')[0];
   const headers = { Cookie: cookie, Origin: publicUrl, 'Content-Type': 'application/json' };
   const editor = await fetch(origin + '/api/nagabot/admin/catalogue', { headers }); assert.equal(editor.status, 200);
+  const summary = await fetch(origin + '/api/nagabot/admin/catalogue/summary', { headers }); assert.equal(summary.status, 200); assert.equal((await summary.json()).total, 1);
   const denied = await fetch(origin + '/api/nagabot/admin/catalogue/added', { method: 'PUT', headers: { ...headers, Origin: 'https://attacker.example' }, body: JSON.stringify(business('added')) }); assert.equal(denied.status, 403);
   const saved = await fetch(origin + '/api/nagabot/admin/catalogue/added', { method: 'PUT', headers, body: JSON.stringify(business('added')) }); assert.equal(saved.status, 200);
   assert.equal((await (await fetch(origin + '/api/piria/catalogue')).json()).total, 2);

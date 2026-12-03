@@ -1,0 +1,75 @@
+# Coleta e localização no catálogo PirIA
+
+A base combina pesquisa em sites próprios e diretórios turísticos oficiais. Links do Google Maps encontrados nessas fontes ajudam a identificar o lugar e a abrir sua localização. Não representam uma extração completa do Maps nem cobertura de todas as empresas de Pirenópolis.
+
+Em 02/12/2026, `data/pirenopolis/import-report.json` registra **315 fichas, 45 publicadas e 270 rascunhos**, com **39 links de mapas, 7 coordenadas e 74 referências de fotos**. Três fotos da Casa Zanotto foram revisadas para exibição no guia; as outras 71 aguardam revisão. O relatório do montador é a referência para atualizar os números.
+
+## Entrada e revisão de uma ficha
+
+1. Descobrir o estabelecimento em site próprio, diretório municipal ou roteiro oficial com link de mapa.
+2. Confirmar nome, categoria, endereço e canais nos materiais da empresa. Registrar URL e data da consulta; omitir o desconhecido.
+3. Escrever um briefing curto com fatos verificáveis, sem inferir preços, horários ou disponibilidade.
+4. Comparar categoria, endereço e canais com fichas existentes. Acrescentar um alias somente com identidade confirmada.
+5. Revisar localização e fotos. Um link de busca não confirma coordenadas; uma foto referenciada ainda precisa de conferência de conteúdo, fonte e crédito.
+6. Publicar pelo painel depois da revisão. Candidatos de diretórios continuam como rascunhos até essa etapa.
+
+Fatos pesquisados individualmente prevalecem sobre informações antigas dos diretórios. A mesclagem conserva a ficha principal e combina fontes, sem trocar seus contatos por contatos antigos. No runtime, as edições salvas pelo administrador prevalecem sobre a base distribuída com o código.
+
+Use coordenadas do marcador ou dados explícitos de localização do site oficial. O centro da janela do Google Maps pode indicar apenas a área visualizada. Endereços e pontos conflitantes ficam pendentes. Sete fichas com coordenadas não tornam as outras localizações exatas.
+
+## Fotografias e evidências
+
+Referências de sites oficiais guardam `url`, `sourceUrl`, legenda, crédito e revisão. Os coletores guardam referências sem baixar imagens. Três fotos da Casa Zanotto foram baixadas separadamente para QA visual em `output/media-review`: deck, varanda e piscina. Foram revisadas para exibição no guia, no contexto dos materiais e autorizações já fornecidos pelo responsável.
+
+Essas três fotos usam `reviewStatus: approved` e `displayAllowed: true`. As outras 71 permanecem com `reviewStatus: pending` e `displayAllowed: false`. É necessário conferir se representam o local, se a URL responde e se fonte e crédito estão adequados. Imagens de avaliações, avatares e fotos genéricas de banco não devem ser tratadas como fotos reais do estabelecimento.
+
+O relatório `data/pirenopolis/media-checks.json` registra 73 URLs de imagem com HTTP 200 e um tempo limite, na referência do Encontro Marcado. A checagem HTTP não baixou imagens. Ela confirma disponibilidade técnica naquele momento; a revisão visual confere o conteúdo e é uma etapa separada.
+
+A base própria usa as fontes registradas em cada ficha. A prévia da Places API fica separada e não é importada automaticamente. Armazenamento e atribuição de conteúdo retornado pelo serviço seguem as [políticas oficiais do Places](https://developers.google.com/maps/documentation/places/web-service/policies).
+
+## Google Places opcional
+
+O adaptador usa **Text Search (New)** quando o administrador geral solicita uma prévia. Está **desativado por ausência de chave**. Não foi criado projeto no Google Cloud, habilitado faturamento ou feita consulta real à API nesta coleta.
+
+O servidor exige chave e controle persistente de consumo. A credencial fica no ambiente do backend, nunca no navegador ou nos arquivos do catálogo:
+
+| Variável do servidor | Uso | Padrão |
+| --- | --- | --- |
+| `NAGABOT_GOOGLE_PLACES_API_KEY` | Credencial do projeto habilitado para Places API | Ausente; integração desativada |
+| `NAGABOT_GOOGLE_PLACES_DAILY_LIMIT` | Teto de solicitações por dia UTC | `10` |
+| `NAGABOT_GOOGLE_PLACES_MIN_INTERVAL_MS` | Intervalo mínimo entre solicitações | `15000` |
+
+Os nomes técnicos `NAGABOT_` e o namespace são mantidos para compatibilidade. Configurar o adaptador não consulta o Google. A demonstração local ignora chaves reais e mantém esse provedor desativado.
+
+Endpoints restritos ao administrador geral:
+
+- `GET /api/nagabot/admin/catalogue/providers/google-places`: informa a configuração.
+- `POST /api/nagabot/admin/catalogue/providers/google-places/search`: recebe busca `q` e `pageSize` de 1 a 5, retornando prévia temporária. Não cria nem altera fichas.
+
+A busca inclui Pirenópolis, Goiás, restringe a região e descarta resultados sem indicação da cidade ou localização válida. Entrega até cinco resultados, sem paginação adicional nem repetição automática em falhas.
+
+A máscara solicita somente identificador, nome, endereço, coordenadas e link do mapa. Não solicita avaliações, fotos, preços, horários ou contatos. A seleção dos campos controla a resposta e influencia a cobrança, conforme [Text Search (New)](https://developers.google.com/maps/documentation/places/web-service/text-search).
+
+O contador diário é persistido no Firestore em `nagabot/main/usage/google_places_AAAA-MM-DD`. Uma transação reserva a solicitação antes do HTTP, inclusive para tentativas que falhem no provedor. Reinícios e réplicas não reiniciam o limite. Esse teto mede solicitações, sem garantir um valor monetário de fatura. Sem controle persistente válido, a busca fica indisponível.
+
+Os resultados são temporários e identificados como Google Maps. Não são gravados automaticamente como base permanente, avaliações ou fotografias. O adaptador atual não faz coleta em massa.
+
+## Atualizar fontes e montar a base
+
+Na raiz do repositório, estes comandos **fazem HTTP externo** e renovam os arquivos de coleta:
+
+~~~sh
+node scripts/collect-pirenopolis-directory.mjs
+node scripts/collect-pirenopolis-guide.mjs
+node scripts/collect-official-media.mjs
+~~~
+
+O primeiro lê a [listagem municipal de hospedagens](https://pirenopolis.go.gov.br/hospedagem/); o segundo, o [Guia de Viagem](https://turismo.pirenopolis.go.gov.br/guia-de-viagem/). O terceiro consulta sites próprios do primeiro lote para localizar links e referências de imagens no HTML. Não usam Places API, consultam Artax ou alteram status de quartos.
+
+Após revisar os resultados, fichas pesquisadas, aliases e enriquecimentos:
+
+~~~sh
+node scripts/build-piria-catalogue.mjs
+~~~
+
+Este último faz **zero requisição externa e zero gravação no Firebase**. Valida e gera `businesses.json` e `import-report.json`. Confira rascunhos, duplicatas, fontes e fotos antes de distribuir uma versão. As alterações salvas pelo painel são preservadas no deploy.

@@ -1,0 +1,627 @@
+[
+  {
+    "id": "encontro-marcado-aravinda",
+    "name": "Restaurante Encontro Marcado & Aravinda Bar",
+    "category": "gastronomia",
+    "summary": "Restaurante e bar na Rua do Lazer, com pratos goianos, carnes, risotos, frutos do mar e opções vegetarianas e veganas.",
+    "address": "Rua do Rosário, 23, Centro Histórico, Pirenópolis – GO, 72980-220",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://encontromarcadoaravinda.com.br/",
+    "photos": [
+      {
+        "url": "https://encontromarcadoaravinda.com.br/wp-content/uploads/2026/10/em-n-caesar.jpg",
+        "caption": "Salada divulgada no cardápio da casa",
+        "sourceUrl": "https://encontromarcadoaravinda.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://encontromarcadoaravinda.com.br/",
+        "title": "Restaurante Encontro Marcado & Aravinda Bar — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha goiana",
+      "bar",
+      "opções vegetarianas",
+      "Rua do Lazer"
+    ],
+    "phone": "+55 62 99350-2039",
+    "whatsapp": "https://wa.me/5562993502039",
+    "mapsUrl": "https://maps.google.com/maps?cid=260011768129432146"
+  },
+  {
+    "id": "marinho-restaurante",
+    "name": "Marinho Restaurante",
+    "category": "gastronomia",
+    "summary": "Restaurante de frutos do mar na Rua Aurora, com cozinha da chef Josi Lobo e pratos como risotos, polvo e camarões.",
+    "address": "Rua Aurora, 27, Centro, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://marinhopirenopolis.com.br/",
+    "photos": [
+      {
+        "url": "https://marinhopirenopolis.com.br/assets/img/josi/salao-mural.jpg",
+        "caption": "Salão do Marinho com mural de ondas",
+        "sourceUrl": "https://marinhopirenopolis.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://marinhopirenopolis.com.br/assets/img/josi/polvo-gratinado.jpg",
+        "caption": "Prato de polvo divulgado pelo restaurante",
+        "sourceUrl": "https://marinhopirenopolis.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://marinhopirenopolis.com.br/",
+        "title": "Marinho Restaurante — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "frutos do mar",
+      "risotos",
+      "Centro Histórico"
+    ],
+    "instagram": "https://www.instagram.com/marinho_pirenopolis/",
+    "mapsUrl": "https://maps.app.goo.gl/mGAsefYDreGf5PJZA",
+    "location": {
+      "latitude": -15.8502805,
+      "longitude": -48.9552176
+    }
+  },
+  {
+    "id": "recanto-carranca",
+    "name": "Recanto Carranca",
+    "category": "gastronomia",
+    "summary": "Espaço de lazer às margens do Rio Dois Irmãos com restaurante de comida goiana, praia fluvial, piscinas e visitação diurna.",
+    "address": "GO-338, Fazenda Carranca, 0, Área Rural, Pirenópolis – GO, 72988-899",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://recantocarranca.com.br/",
+    "photos": [
+      {
+        "url": "https://cdn.omniticketz.com/ingresso-images/189354af-45de-4bdf-8067-c06a775fd7b9/galeria/1781871916188-m3n34.webp",
+        "caption": "Imagem de divulgação do Recanto Carranca",
+        "sourceUrl": "https://recantocarranca.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://recantocarranca.com.br/",
+        "title": "Recanto Carranca — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "comida goiana",
+      "day use",
+      "rio",
+      "piscinas"
+    ],
+    "instagram": "https://www.instagram.com/recantocarranca/",
+    "phone": "+55 61 99674-0492",
+    "whatsapp": "https://wa.me/5561996740492"
+  },
+  {
+    "id": "montserrat-gastronomia",
+    "name": "Montserrat Gastronomia",
+    "category": "gastronomia",
+    "summary": "Restaurante com cardápio variado de carnes, peixes e vegetais, com atendimento para almoço e jantar.",
+    "address": "Rua Ramalhuda, 11, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://montserrat-gastronomia.ueniweb.com/",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://montserrat-gastronomia.ueniweb.com/",
+        "title": "Montserrat Gastronomia — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "restaurante",
+      "cardápio variado"
+    ],
+    "phone": "+55 62 99688-2628",
+    "mapsUrl": "https://maps.google.com/?q=Rua+Ramalhuda+N%C3%BAmero+11%2C+%0APirenopolis%2C+%0AGoi%C3%A1s%2C+%0A72980-000",
+    "location": {
+      "latitude": -15.848113,
+      "longitude": -48.9559548
+    }
+  },
+  {
+    "id": "venda-do-bento",
+    "name": "Venda do Bento",
+    "category": "gastronomia",
+    "summary": "Restaurante rural de cozinha goiana.",
+    "address": "GO-338, km 5, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Venda-do-Bento.jpg",
+        "caption": "Venda do Bento, imagem do portal de turismo",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "attribution": "Portal Visite Pirenópolis / autoria a confirmar",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha goiana",
+      "zona rural"
+    ],
+    "instagram": "https://www.instagram.com/vendadobento/",
+    "phone": "+55 62 98221-7172"
+  },
+  {
+    "id": "detalia-sabores",
+    "name": "D’etalia Sabores",
+    "category": "gastronomia",
+    "summary": "Restaurante de cozinha italiana e massas.",
+    "address": "Rua do Bonfim, 63, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Detalia-Sabores.jpeg",
+        "caption": "D’etalia Sabores, imagem do portal de turismo",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "attribution": "Portal Visite Pirenópolis / autoria a confirmar",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha italiana",
+      "massas"
+    ],
+    "instagram": "https://www.instagram.com/detaliasabores/",
+    "phone": "+55 62 98122-5175"
+  },
+  {
+    "id": "bacalhau-da-bibba",
+    "name": "Restaurante Bacalhau da Bibba",
+    "category": "gastronomia",
+    "summary": "Restaurante de cozinha portuguesa e antiquário.",
+    "address": "Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Bacalhau-da-Bibba.jpg",
+        "caption": "Bacalhau da Bibba, imagem do portal de turismo",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "attribution": "Portal Visite Pirenópolis / autoria a confirmar",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha portuguesa",
+      "antiquário",
+      "Rua do Lazer"
+    ],
+    "phone": "+55 62 3331-2103"
+  },
+  {
+    "id": "martinez-restaurante-contemporaneo",
+    "name": "Martinez Restaurante Contemporâneo",
+    "category": "gastronomia",
+    "summary": "Restaurante com pratos individuais e área externa.",
+    "address": "Avenida Prefeito Luís Gonzaga, 63, Vila Alto do Bonfim, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Martinez.jpg",
+        "caption": "Martinez, imagem do portal de turismo",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "attribution": "Portal Visite Pirenópolis / autoria a confirmar",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha contemporânea",
+      "área externa"
+    ],
+    "instagram": "https://www.instagram.com/martinezrestaurante/",
+    "phone": "+55 62 3331-3856"
+  },
+  {
+    "id": "lara-porto-joias",
+    "name": "Lara Porto Jóias",
+    "category": "compras",
+    "summary": "Ateliê de joalheria em prata 925 e pedras naturais, com criação sob encomenda e visitas agendadas.",
+    "address": "Rua 1, 103, Setor Caxambu, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://laraportojoias.com/",
+    "photos": [
+      {
+        "url": "https://laraportojoias.com/photos/DSC_4902.jpg",
+        "caption": "Peça em prata divulgada pelo ateliê",
+        "sourceUrl": "https://laraportojoias.com/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://laraportojoias.com/photos/DSC_5337.jpg",
+        "caption": "Joalheria do catálogo do ateliê",
+        "sourceUrl": "https://laraportojoias.com/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://laraportojoias.com/",
+        "title": "Lara Porto Jóias — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "prata 925",
+      "sob encomenda"
+    ],
+    "instagram": "https://instagram.com/laraportojoias",
+    "phone": "+55 62 98302-9494",
+    "whatsapp": "https://wa.me/5562983029494"
+  },
+  {
+    "id": "magia-da-prata",
+    "name": "Magia da Prata",
+    "category": "compras",
+    "summary": "Ateliê rural de joias artesanais em prata de Pirenópolis, com loja online e peças autorais.",
+    "address": "Estrada da Antena, km 5, Morro do Frota, Zona Rural, Pirenópolis – GO, 72988-899",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.magiadaprata.com.br/",
+    "photos": [
+      {
+        "url": "https://cdn.dooca.store/148813/products/whatsapp-image-2026-08-15-at-092542-1-ie24x_495x495+crop_center.jpeg?v=1786797349&webp=0",
+        "caption": "Joia divulgada na loja oficial Magia da Prata",
+        "sourceUrl": "https://www.magiadaprata.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.magiadaprata.com.br/",
+        "title": "Magia da Prata — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias artesanais",
+      "prata",
+      "loja online"
+    ],
+    "instagram": "https://www.instagram.com/magiadaprata",
+    "phone": "+55 61 99413-6262",
+    "whatsapp": "https://wa.me/5561994136262"
+  },
+  {
+    "id": "tecelagem-aldeia-da-paz",
+    "name": "Tecelagem Aldeia da Paz",
+    "category": "compras",
+    "summary": "Tecelagem no Bairro do Carmo, listada no roteiro de artesanato e compras de Pirenópolis.",
+    "address": "Rua do Carmo, 19, Bairro do Carmo, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/12/Tecelagem.png",
+        "caption": "Tecelagem Aldeia da Paz, imagem do portal de turismo",
+        "sourceUrl": "https://visitepirenopolis.com.br/artesanatos-e-compras/",
+        "attribution": "Portal Visite Pirenópolis / autoria a confirmar",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/artesanatos-e-compras/",
+        "title": "Portal Visite Pirenópolis — Artesanato e Compras",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "tecelagem",
+      "artesanato"
+    ],
+    "phone": "+55 62 3331-2525"
+  },
+  {
+    "id": "pireneus-turismo",
+    "name": "Pireneus Turismo",
+    "category": "servicos",
+    "summary": "Agência receptiva com roteiros personalizados, guias, passeios de natureza e transfers para Pirenópolis.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pireneusturismo.com.br/",
+    "photos": [
+      {
+        "url": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/ALp7WBjv2aS3xrJ8/152639f3-020b-49d0-b2e0-e50bd3e0c1ac_l0_001-29_06_2025-10_19_23-mk3J6VByJGI5aJvk.jpg",
+        "caption": "Imagem de passeio divulgada pela agência",
+        "sourceUrl": "https://www.pireneusturismo.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pireneusturismo.com.br/",
+        "title": "Pireneus Turismo — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência receptiva",
+      "guias",
+      "transfer",
+      "roteiros personalizados"
+    ],
+    "phone": "+55 62 98165-6409"
+  },
+  {
+    "id": "aquino-turismo",
+    "name": "Aquino Turismo",
+    "category": "servicos",
+    "summary": "Agência especializada em passeios guiados, transfers e roteiros na região de Pirenópolis.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://aquinoturismo.com.br/",
+    "photos": [
+      {
+        "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/b6b829af9b471872d8e9aaa31a29efa2/20241126_123131_optimized.webp",
+        "caption": "Imagem do passeio ao Abade divulgado pela agência",
+        "sourceUrl": "https://aquinoturismo.com.br/passeio/passeio-cachoeira-do-abade",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://aquinoturismo.com.br/",
+        "title": "Aquino Turismo — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/experiencias-turisticas/",
+        "title": "Portal Visite Pirenópolis — agências da Rota dos Pireneus",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência receptiva",
+      "passeios guiados",
+      "transfer"
+    ],
+    "instagram": "https://www.instagram.com/aquinoturismooficial/",
+    "phone": "+55 62 99150-2688",
+    "mapsUrl": "https://maps.google.com/?cid=11138528525377502483"
+  },
+  {
+    "id": "savanah-ecoturismo",
+    "name": "Savanah Ecoturismo",
+    "category": "servicos",
+    "summary": "Agência receptiva e operadora de ecoturismo e aventura, com roteiros de natureza e cultura na região.",
+    "address": "Rua Direita, 57, Centro Histórico, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://savanah.tur.br/",
+    "photos": [
+      {
+        "url": "https://savanah.tur.br/public/images/template/thumbs/2021-01_picoPireneus%282560w1024%29.jpg",
+        "caption": "Pico dos Pireneus em imagem de divulgação da agência",
+        "sourceUrl": "https://savanah.tur.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://savanah.tur.br/",
+        "title": "Savanah Ecoturismo — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "ecoturismo",
+      "aventura",
+      "agência receptiva"
+    ],
+    "phone": "+55 62 99624-1207"
+  },
+  {
+    "id": "cachoeira-do-rosario",
+    "name": "Cachoeira do Rosário",
+    "category": "passeios",
+    "summary": "Atrativo natural com cachoeira de 42 metros, piscinas naturais, trilhas, mirante e área de descanso.",
+    "address": "Fazenda Cachoeira do Rosário, GO-338, saída para Goianésia, Zona Rural, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeiradorosario.com.br/",
+    "photos": [
+      {
+        "url": "https://cachoeiradorosario.com.br/cachoeiradorosario/img/cachoeira-do-rosario-destaque-cachoeira-do-rosario-pirenopolis-goias-67dc93c756734_0.webp",
+        "caption": "Cachoeira do Rosário, imagem de divulgação oficial",
+        "sourceUrl": "https://cachoeiradorosario.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cachoeiradorosario.com.br/",
+        "title": "Cachoeira do Rosário — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "piscinas naturais",
+      "trilhas"
+    ],
+    "instagram": "https://www.instagram.com/cachoeiradorosario/",
+    "phone": "+55 62 99644-6565"
+  },
+  {
+    "id": "cachoeira-paraiso",
+    "name": "Cachoeira Paraíso",
+    "category": "passeios",
+    "summary": "Complexo com cachoeiras, piscinas naturais e artificiais, trilhas, restaurante e estrutura para visitação diurna.",
+    "address": "GO-338, saída para Goianésia, Zona Rural, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeiraspirenopolis.com.br/",
+    "photos": [
+      {
+        "url": "https://cdn.paytour.com.br/assets/images/passeios-1000310/7a67921a2eea45d5860b7ceff1db1b21/WhatsApp%20Image%202025-02-05%20at%2014.42.14_optimized.webp",
+        "caption": "Imagem de divulgação da visitação à Cachoeira Paraíso",
+        "sourceUrl": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+        "title": "Cachoeira Paraíso — página oficial de visitação e mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeiras",
+      "piscinas",
+      "trilhas",
+      "day use"
+    ],
+    "phone": "+55 62 99938-5490",
+    "mapsUrl": "https://maps.google.com/maps?daddr=Cachoeira+Paraiso+GO+338+saida+para+a+cidade+de+Goianesia+Piren%C3%B3polis+-+GO+72980-000%40-15.710292%2C-49.005554&gl=BR&hl=pt-PT&mapclient=embed&num=1&output=embed&q=https%3A%2F%2Fmaps.google.com%2Fmaps%3Fll%3D-15.710292%2C-49.005554&t=m&z=14&z=15",
+    "location": {
+      "latitude": -15.710292,
+      "longitude": -49.005554
+    }
+  }
+]

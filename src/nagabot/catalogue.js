@@ -33,10 +33,37 @@ const date = (value, label, required = false) => {
 };
 const strict = (value, keys, label) => { if (!plain(value) || Object.keys(value).some(key => !keys.includes(key))) throw bad(`${label} contém campos inválidos.`); };
 
+// Approximate proximity guard, not a municipal boundary. The source coordinates
+// refer to the city seat (15°51'09" S, 48°57'33" W) in the municipal technical report:
+// https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf
+export const PIRENOPOLIS_CENTER = Object.freeze({ latitude: -15.8525, longitude: -48.9591666667 });
+export function normalizeBusinessLocation(raw) {
+  if (raw === undefined || raw === null) return null;
+  strict(raw, ['latitude', 'longitude'], 'A localização');
+  const { latitude, longitude } = raw;
+  if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180) throw bad('Informe latitude e longitude numéricas válidas.');
+  const radians = degrees => degrees * Math.PI / 180;
+  const distance = 6371 * 2 * Math.asin(Math.min(1, Math.sqrt(Math.sin(radians(latitude - PIRENOPOLIS_CENTER.latitude) / 2) ** 2 + Math.cos(radians(PIRENOPOLIS_CENTER.latitude)) * Math.cos(radians(latitude)) * Math.sin(radians(longitude - PIRENOPOLIS_CENTER.longitude) / 2) ** 2)));
+  if (distance > 60) throw bad('A localização deve estar na região de Pirenópolis. Confira as coordenadas na fonte oficial.');
+  return { latitude, longitude };
+}
+export function normalizeMapsUrl(raw) {
+  const value = url(raw, 'Google Maps');
+  if (!value) return '';
+  const parsed = new URL(value), host = parsed.hostname;
+  const allowed = ['google.com', 'www.google.com', 'google.com.br', 'www.google.com.br'].includes(host) && /^\/maps(?:\/|$)/.test(parsed.pathname)
+    || host === 'maps.google.com' && (parsed.pathname === '/' || /^\/maps(?:\/|$)/.test(parsed.pathname))
+    || host === 'maps.app.goo.gl' && /^\/[A-Za-z0-9_-]+\/?$/.test(parsed.pathname)
+    || host === 'g.page' && /^\/[A-Za-z0-9_-]+\/?$/.test(parsed.pathname)
+    || host === 'goo.gl' && /^\/maps\/[A-Za-z0-9_-]+\/?$/.test(parsed.pathname);
+  if (!allowed) throw bad('Informe um link válido do Google Maps.');
+  return value;
+}
+
 /** Explicit public facts only: no credentials, conversations, pricing or inventory. */
 export function normalizeBusiness(raw, id) {
   assertId(id, 'Empresa');
-  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'photos', 'sources', 'verifiedAt', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
+  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
   if (raw.id !== undefined && raw.id !== id) throw bad('A empresa não corresponde ao identificador solicitado.');
   const name = string(raw.name, 160, 'Nome'), summary = string(raw.summary, 2400, 'Resumo');
   if (name.length < 2 || !categories.has(raw.category)) throw bad('Informe o nome e uma categoria válida.');
@@ -57,23 +84,33 @@ export function normalizeBusiness(raw, id) {
   if (publicationStatus === 'published' && (!sources.length || !verifiedAt || summary.length < 10)) throw bad('Antes de publicar, informe um resumo, fontes verificadas e a data da verificação.');
   if (!Array.isArray(raw.photos ?? []) || (raw.photos ?? []).length > 12) throw bad('Informe até 12 fotos.');
   const photos = (raw.photos ?? []).map(item => {
-    strict(item, ['url', 'caption', 'sourceUrl'], 'A foto');
-    return { url: url(item.url, 'Foto', true), caption: string(item.caption, 240, 'Legenda'), sourceUrl: url(item.sourceUrl, 'Fonte da foto', true) };
+    strict(item, ['url', 'caption', 'sourceUrl', 'attribution', 'reviewStatus', 'displayAllowed', 'provider'], 'A foto');
+    const reviewStatus = item.reviewStatus ?? 'pending', displayAllowed = item.displayAllowed ?? false, provider = item.provider ?? 'official_website';
+    if (!['pending', 'approved'].includes(reviewStatus) || typeof displayAllowed !== 'boolean' || !['official_website', 'google_places'].includes(provider)) throw bad('Revisão da foto inválida.');
+    const attribution = string(item.attribution, 500, 'Crédito da foto');
+    if (displayAllowed && (reviewStatus !== 'approved' || attribution.length < 2)) throw bad('A foto deve ser aprovada e conter crédito antes de ser exibida.');
+    return { url: url(item.url, 'Foto', true), caption: string(item.caption, 240, 'Legenda'), sourceUrl: url(item.sourceUrl, 'Fonte da foto', true), attribution, reviewStatus, displayAllowed, provider };
   });
   if (!Array.isArray(raw.tags ?? []) || (raw.tags ?? []).length > 16) throw bad('Informe até 16 características.');
   const tags = [...new Set((raw.tags ?? []).map(value => string(value, 60, 'Característica')).filter(Boolean))];
   const phone = string(raw.phone, 60, 'Telefone'), whatsapp = string(raw.whatsapp, 180, 'WhatsApp');
   if (whatsapp && !/^\+?[\d ()-]{7,30}$/.test(whatsapp) && !/^https:\/\/wa\.me\/\d{7,15}\/?$/.test(whatsapp)) throw bad('WhatsApp inválido.');
+  const googlePlaceId = string(raw.googlePlaceId, 255, 'Identificador Google Places');
+  if (googlePlaceId && !/^[A-Za-z0-9_-]{5,255}$/.test(googlePlaceId)) throw bad('Identificador Google Places inválido.');
   return { id, name, category: raw.category, summary, address: string(raw.address, 400, 'Endereço'), city, state,
     website: url(raw.website, 'Site'), instagram: url(raw.instagram, 'Instagram'), phone, whatsapp,
+    mapsUrl: normalizeMapsUrl(raw.mapsUrl), location: normalizeBusinessLocation(raw.location), googlePlaceId,
     photos, sources, verifiedAt, publicationStatus, partner, bookingBenefit, tags, tenantId,
     internalNotes: string(raw.internalNotes, 2400, 'Anotações internas') };
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
 export function publicBusiness(business) {
-  const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'photos', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
-  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
+  const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
+  // Google photo media is transient and must use the live provider attribution
+  // flow before public display. It is never served as a permanently stored URL.
+  const photos = business.photos.filter(photo => photo.provider === 'official_website' && photo.reviewStatus === 'approved' && photo.displayAllowed).map(photo => structuredClone(photo));
+  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos, bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
 }
 
 export async function loadBundledBusinesses(path = new URL('../../data/pirenopolis/businesses.json', import.meta.url)) {
@@ -125,6 +162,27 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   };
   return {
     listPublic: query => list(query),
+    async summaryAdmin(actor) {
+      await admin(actor);
+      const records = await read();
+      const count = predicate => records.filter(predicate).length;
+      const photos = records.flatMap(record => record.photos);
+      return {
+        total: records.length,
+        published: count(record => record.publicationStatus === 'published'),
+        draft: count(record => record.publicationStatus === 'draft'),
+        archived: count(record => record.publicationStatus === 'archived'),
+        withMaps: count(record => Boolean(record.mapsUrl)),
+        withCoordinates: count(record => Boolean(record.location)),
+        photosPending: photos.filter(photo => photo.reviewStatus === 'pending').length,
+        photosApproved: photos.filter(photo => photo.reviewStatus === 'approved' && photo.displayAllowed && photo.provider === 'official_website').length,
+        categories: BUSINESS_CATEGORIES.map(category => ({ ...category,
+          total: count(record => record.category === category.id),
+          published: count(record => record.category === category.id && record.publicationStatus === 'published'),
+          draft: count(record => record.category === category.id && record.publicationStatus === 'draft'),
+        })),
+      };
+    },
     async listAdmin(actor, query) { await admin(actor); return list(query, true); },
     async getAdmin(actor, id) { await admin(actor); assertId(id, 'Empresa'); const record = (await read()).find(value => value.id === id); if (!record) throw failure('Empresa não encontrada.', 'business_not_found', 404); return structuredClone(record); },
     async save(actor, id, raw) {

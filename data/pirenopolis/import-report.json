@@ -1,0 +1,171 @@
+{
+  "total": 315,
+  "published": 45,
+  "draft": 270,
+  "withMaps": 39,
+  "withCoordinates": 7,
+  "photos": 74,
+  "photosApproved": 3,
+  "categories": {
+    "gastronomia": 93,
+    "servicos": 3,
+    "passeios": 22,
+    "hospedagem": 194,
+    "compras": 3
+  },
+  "mergedDuplicates": 38,
+  "duplicates": [
+    {
+      "candidateId": "diretorio-hotel-boutique-casarao-villa-do-imperio",
+      "mergedInto": "casarao-villa-do-imperio"
+    },
+    {
+      "candidateId": "diretorio-hotel-pousada-dos-pireneus-resort",
+      "mergedInto": "pousada-dos-pireneus-resort"
+    },
+    {
+      "candidateId": "diretorio-pousada-arvoredo",
+      "mergedInto": "pousada-arvoredo"
+    },
+    {
+      "candidateId": "diretorio-pousada-casa-grande",
+      "mergedInto": "casagrande-pousada"
+    },
+    {
+      "candidateId": "diretorio-pousada-cavaleiro-dos-pireneus",
+      "mergedInto": "cavaleiro-dos-pireneus"
+    },
+    {
+      "candidateId": "diretorio-pousada-dos-sonhos",
+      "mergedInto": "pousada-dos-sonhos"
+    },
+    {
+      "candidateId": "diretorio-pousada-estancia-maria",
+      "mergedInto": "diretorio-estancia-maria"
+    },
+    {
+      "candidateId": "diretorio-pousada-fenix",
+      "mergedInto": "pousada-fenix"
+    },
+    {
+      "candidateId": "diretorio-pousada-flores-do-cerrado",
+      "mergedInto": "pousada-flores-do-cerrado"
+    },
+    {
+      "candidateId": "diretorio-pousada-rancho-do-ralf",
+      "mergedInto": "pousada-rancho-do-ralf"
+    },
+    {
+      "candidateId": "diretorio-pousada-tajupa",
+      "mergedInto": "pousada-tajupa"
+    },
+    {
+      "candidateId": "diretorio-pousada-taman-baru",
+      "mergedInto": "pousada-taman-baru"
+    },
+    {
+      "candidateId": "diretorio-pousada-vereda-da-serra-eco",
+      "mergedInto": "pousada-vereda-da-serra"
+    },
+    {
+      "candidateId": "diretorio-pousada-villa-bia",
+      "mergedInto": "pousada-villa-bia"
+    },
+    {
+      "candidateId": "diretorio-pousada-villa-das-pedras",
+      "mergedInto": "villa-das-pedras"
+    },
+    {
+      "candidateId": "diretorio-pouso-cafe-e-cultura",
+      "mergedInto": "pouso-cafe-e-cultura"
+    },
+    {
+      "candidateId": "diretorio-pouso-do-so-vigario",
+      "mergedInto": "pouso-do-so-vigario"
+    },
+    {
+      "candidateId": "diretorio-pouso-sol-e-lua",
+      "mergedInto": "diretorio-pousada-pouso-sol-e-lua"
+    },
+    {
+      "candidateId": "guia-mellilotus-emporio-cafe-e-bistro",
+      "mergedInto": "mellilotus-emporio-cafe-bistro"
+    },
+    {
+      "candidateId": "guia-restaurante-encontro-marcado-aravinda-bar",
+      "mergedInto": "encontro-marcado-aravinda"
+    },
+    {
+      "candidateId": "guia-restaurante-emporio-do-cerrado",
+      "mergedInto": "emporio-do-cerrado"
+    },
+    {
+      "candidateId": "guia-forneria-pireneus-cafe",
+      "mergedInto": "forneria-pireneus-cafe"
+    },
+    {
+      "candidateId": "guia-restaurante-bacalhau-da-bibba",
+      "mergedInto": "bacalhau-da-bibba"
+    },
+    {
+      "candidateId": "guia-haikai-jardim-gastronomico",
+      "mergedInto": "haikai-jardim-gastronomico"
+    },
+    {
+      "candidateId": "guia-montserrat-gastronomia-restaurante",
+      "mergedInto": "montserrat-gastronomia"
+    },
+    {
+      "candidateId": "guia-martinez-restaurante-contemporaneo",
+      "mergedInto": "martinez-restaurante-contemporaneo"
+    },
+    {
+      "candidateId": "guia-romaria-bistro-divina-pousada",
+      "mergedInto": "romaria-bistro"
+    },
+    {
+      "candidateId": "guia-detalia-sabores-especiais-antiga-casa-italia",
+      "mergedInto": "detalia-sabores"
+    },
+    {
+      "candidateId": "guia-venda-do-bento",
+      "mergedInto": "venda-do-bento"
+    },
+    {
+      "candidateId": "guia-maiale-emporio-e-restaurante",
+      "mergedInto": "maiale-emporio-restaurante"
+    },
+    {
+      "candidateId": "guia-pe-de-cafe",
+      "mergedInto": "pe-di-cafe"
+    },
+    {
+      "candidateId": "mapa-carranca",
+      "mergedInto": "recanto-carranca"
+    },
+    {
+      "candidateId": "mapa-bonsucesso",
+      "mergedInto": "cachoeiras-bonsucesso"
+    },
+    {
+      "candidateId": "mapa-paraiso",
+      "mergedInto": "cachoeira-paraiso"
+    },
+    {
+      "candidateId": "mapa-rosario",
+      "mergedInto": "cachoeira-do-rosario"
+    },
+    {
+      "candidateId": "mapa-fazenda-babilonia",
+      "mergedInto": "fazenda-babilonia"
+    },
+    {
+      "candidateId": "mapa-parque-do-coqueiro",
+      "mergedInto": "cachoeira-do-coqueiro"
+    },
+    {
+      "candidateId": "mapa-abade",
+      "mergedInto": "cachoeira-do-abade"
+    }
+  ]
+}

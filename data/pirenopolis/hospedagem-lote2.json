@@ -1,0 +1,627 @@
+[
+  {
+    "id": "villa-das-pedras",
+    "name": "Pousada Villa das Pedras",
+    "category": "hospedagem",
+    "summary": "Pousada de inspiração medieval com apartamentos, suítes, chalés e bangalôs. Oferece piscinas aquecidas, spa, sauna, minigolfe, gastronomia e espaços para eventos.",
+    "address": "Rodovia GO-225, km 4",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://villadaspedras.com/",
+    "phone": "+55 62 3604-8486",
+    "whatsapp": "+55 62 99604-4005",
+    "instagram": "https://www.instagram.com/villadaspedras/",
+    "tags": [
+      "piscinas aquecidas",
+      "spa",
+      "sauna",
+      "minigolfe",
+      "eventos"
+    ],
+    "photos": [
+      {
+        "url": "https://villadaspedras.com/wp-content/uploads/2023/08/ezgif.com-gif-maker-5-1024x768.webp",
+        "caption": "Fotografia de apresentação da Villa das Pedras",
+        "sourceUrl": "https://villadaspedras.com/",
+        "attribution": "Pousada Villa das Pedras / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://villadaspedras.com/wp-content/uploads/2023/08/DSC00476-1-e1691001237327.webp",
+        "caption": "Fotografia da galeria oficial",
+        "sourceUrl": "https://villadaspedras.com/",
+        "attribution": "Pousada Villa das Pedras / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://villadaspedras.com/",
+        "title": "Pousada Villa das Pedras — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false
+  },
+  {
+    "id": "pousada-arvoredo",
+    "name": "Pousada Arvoredo",
+    "category": "hospedagem",
+    "summary": "Hospedagem com proposta sustentável, suítes e estúdios, piscina climatizada, área verde, salão com lareira, estacionamento privativo e acolhimento de animais de estimação.",
+    "address": "Avenida Abércio Ramos Godinho, 15",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://arvoredogrupo.com.br/a-pousada/",
+    "phone": "+55 62 3331-3479",
+    "whatsapp": "+55 62 3331-3479",
+    "instagram": "https://www.instagram.com/pousadaarvoredo/",
+    "tags": [
+      "sustentabilidade",
+      "pet friendly",
+      "piscina climatizada",
+      "estacionamento",
+      "área verde"
+    ],
+    "photos": [
+      {
+        "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Master-18-768x576.jpg",
+        "caption": "Suíte Master apresentada pela pousada",
+        "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+        "attribution": "Pousada Arvoredo / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Terreo-5-768x576.jpg",
+        "caption": "Suíte Térreo apresentada pela pousada",
+        "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+        "attribution": "Pousada Arvoredo / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://arvoredogrupo.com.br/a-pousada/",
+        "title": "Pousada Arvoredo — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://arvoredogrupo.com.br/contato-pousada/",
+        "title": "Pousada Arvoredo — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://maps.app.goo.gl/rkpdgM2iJgoV2G3M8"
+  },
+  {
+    "id": "pousada-villa-bia",
+    "name": "Pousada Villa Bia",
+    "category": "hospedagem",
+    "summary": "Pousada no Centro Histórico com suítes de estilos distintos, área verde, redário, piscina aquecida e bar de autosserviço. Algumas acomodações oferecem hidromassagem.",
+    "address": "Rua do Carmo, 36 — Bairro do Carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pousadavillabia.com.br/",
+    "phone": "+55 62 3331-1788",
+    "whatsapp": "+55 62 3331-1788",
+    "instagram": "https://www.instagram.com/pousadavillabia/",
+    "tags": [
+      "centro histórico",
+      "piscina aquecida",
+      "redário",
+      "área verde",
+      "suítes"
+    ],
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/713fcf_f60cd94d225040608d432438c13d2755~mv2.jpg",
+        "caption": "Fotografia das suítes do Bloco Azul",
+        "sourceUrl": "https://www.pousadavillabia.com.br/",
+        "attribution": "Pousada Villa Bia / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://static.wixstatic.com/media/713fcf_e500a578caaf4ddcad6f80b2aa4affc3~mv2.jpg",
+        "caption": "Fotografia das suítes do Bloco Ouro",
+        "sourceUrl": "https://www.pousadavillabia.com.br/",
+        "attribution": "Pousada Villa Bia / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadavillabia.com.br/",
+        "title": "Pousada Villa Bia — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.pousadavillabia.com.br/contato",
+        "title": "Pousada Villa Bia — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false
+  },
+  {
+    "id": "pouso-cafe-e-cultura",
+    "name": "Pouso Café e Cultura",
+    "category": "hospedagem",
+    "summary": "Pousada com chalés e recepção em casarão histórico, biblioteca, jardins, piscina aquecida, jacuzzi, café da manhã à mesa e estacionamento privativo.",
+    "address": "Rua Santa Cruz, 32 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://pousocafeecultura.com/",
+    "phone": "+55 62 3331-3647",
+    "whatsapp": "+55 62 98572-2908",
+    "instagram": "https://www.instagram.com/pousocafeecultura/",
+    "tags": [
+      "centro histórico",
+      "biblioteca",
+      "chalés",
+      "jacuzzi",
+      "piscina aquecida"
+    ],
+    "photos": [
+      {
+        "url": "https://pousocafeecultura.com/wp-content/uploads/2025/05/pousocafeecultura_pirenopolis_fotografia_06__.jpg",
+        "caption": "Fotografia de apresentação da pousada",
+        "sourceUrl": "https://pousocafeecultura.com/",
+        "attribution": "Pouso Café e Cultura / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://pousocafeecultura.com/wp-content/uploads/2025/05/pousocafeecultura_pirenopolis_fotografia_13__.jpg",
+        "caption": "Fotografia da galeria oficial",
+        "sourceUrl": "https://pousocafeecultura.com/",
+        "attribution": "Pouso Café e Cultura / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://pousocafeecultura.com/",
+        "title": "Pouso Café e Cultura — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://www.google.com/maps/dir//pouso+cafe+e+cultura+em+pirenopolis/@-16.2808026,-49.2068449,9z/data=!4m8!4m7!1m0!1m5!1m1!1s0x935c6bf7b9f575b7:0xd41683af8de1417e!2m2!1d-48.9618704!2d-15.8534826",
+    "location": {
+      "latitude": -15.8534826,
+      "longitude": -48.9618704
+    }
+  },
+  {
+    "id": "dadiva-hotel-boutique",
+    "name": "Dádiva Hotel Boutique",
+    "category": "hospedagem",
+    "summary": "Hotel no Centro Histórico instalado em casarão histórico, com treze suítes de decoração individualizada. Recebe exclusivamente adultos maiores de dezoito anos.",
+    "address": "Rua Direita, 36 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://dadivahotel.com.br/",
+    "phone": "+55 62 3142-5866",
+    "instagram": "https://www.instagram.com/dadivahotel/",
+    "tags": [
+      "hotel boutique",
+      "centro histórico",
+      "somente adultos",
+      "suítes"
+    ],
+    "photos": [
+      {
+        "url": "https://dadivahotel.com.br/wp-content/uploads/2023/09/DJI_0549-2-scaled.jpg",
+        "caption": "Fotografia de apresentação do hotel",
+        "sourceUrl": "https://dadivahotel.com.br/",
+        "attribution": "Dádiva Hotel Boutique / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://dadivahotel.com.br/wp-content/uploads/2023/09/Suite_Plus_8-15-768x512.jpeg",
+        "caption": "Suíte Plus apresentada no site oficial",
+        "sourceUrl": "https://dadivahotel.com.br/",
+        "attribution": "Dádiva Hotel Boutique / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://dadivahotel.com.br/",
+        "title": "Dádiva Hotel Boutique — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://dadivahotel.com.br/como-chegar/",
+        "title": "Dádiva Hotel Boutique — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://maps.app.goo.gl/RYRsRXQbCwo1RgRL6",
+    "internalNotes": "Revisão humana: páginas oficiais apresentaram links de spam de terceiros em 02/12/2026. Só dados editoriais claramente da empresa foram extraídos. Conferir domínio antes da publicação; fotos aguardam revisão e autorização."
+  },
+  {
+    "id": "pouso-do-so-vigario",
+    "name": "Pouso do Sô Vigário",
+    "category": "hospedagem",
+    "summary": "Pousada em casarão histórico com acomodações de decoração artística, piscina, sauna, galeria de arte e centro de convenções. Situada no Centro Histórico.",
+    "address": "Rua Nova, 25 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://pousadapousodosovigario.com.br/",
+    "phone": "+55 62 3331-1206",
+    "whatsapp": "+55 62 99476-9528",
+    "tags": [
+      "casarão histórico",
+      "galeria de arte",
+      "centro de convenções",
+      "piscina",
+      "sauna"
+    ],
+    "photos": [
+      {
+        "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-1-scaled.jpg",
+        "caption": "Fotografia de apresentação da pousada",
+        "sourceUrl": "https://pousadapousodosovigario.com.br/",
+        "attribution": "Pouso do Sô Vigário / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-2-scaled.jpg",
+        "caption": "Fotografia da galeria oficial",
+        "sourceUrl": "https://pousadapousodosovigario.com.br/",
+        "attribution": "Pouso do Sô Vigário / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://pousadapousodosovigario.com.br/",
+        "title": "Pouso do Sô Vigário — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://goo.gl/maps/F87EtMi6YHn13no87"
+  },
+  {
+    "id": "casarao-villa-do-imperio",
+    "name": "Casarão Villa do Império",
+    "category": "hospedagem",
+    "summary": "Hotel boutique instalado em casarão do século dezoito no Centro Histórico. Oferece suítes de decoração histórica e recebe exclusivamente adultos maiores de dezoito anos.",
+    "address": "Rua Direita, 79 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://casaraovilladoimperio.com.br/",
+    "phone": "+55 62 3142-5866",
+    "instagram": "https://www.instagram.com/casaraovilladoimperio/",
+    "tags": [
+      "hotel boutique",
+      "centro histórico",
+      "casarão histórico",
+      "somente adultos"
+    ],
+    "photos": [
+      {
+        "url": "https://casaraovilladoimperio.com.br/wp-content/uploads/2023/09/DJI_0529-scaled.jpg",
+        "caption": "Fotografia de apresentação do hotel",
+        "sourceUrl": "https://casaraovilladoimperio.com.br/",
+        "attribution": "Casarão Villa do Império / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://casaraovilladoimperio.com.br/wp-content/uploads/2023/09/Suite-Master-Elizabeth-II-1-1536x1024-1-768x512.jpg",
+        "caption": "Suíte Master Elizabeth II apresentada no site oficial",
+        "sourceUrl": "https://casaraovilladoimperio.com.br/",
+        "attribution": "Casarão Villa do Império / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://casaraovilladoimperio.com.br/",
+        "title": "Casarão Villa do Império — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://casaraovilladoimperio.com.br/como-chegar/",
+        "title": "Casarão Villa do Império — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://goo.gl/maps/eyfBHNy2Ng1AcLGz5",
+    "internalNotes": "Revisão humana: páginas oficiais apresentaram links de spam de terceiros em 02/12/2026. Só dados editoriais claramente da empresa foram extraídos. Conferir domínio antes da publicação; fotos aguardam revisão e autorização."
+  },
+  {
+    "id": "pousada-rancho-do-ralf",
+    "name": "Pousada Rancho do Ralf",
+    "category": "hospedagem",
+    "summary": "Pousada central com cinco mil metros quadrados de área verde, suítes, piscina pré-aquecida por energia solar, salão de jogos, bar e estacionamento próprio.",
+    "address": "Rua Benjamim Constant, 17 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.ranchodoralf.com.br/",
+    "phone": "+55 62 99918-8771",
+    "whatsapp": "+55 62 99918-8771",
+    "instagram": "https://www.instagram.com/ranchodoralf/",
+    "tags": [
+      "centro",
+      "área verde",
+      "piscina",
+      "salão de jogos",
+      "estacionamento"
+    ],
+    "photos": [
+      {
+        "url": "https://www.ranchodoralf.com.br/files/source/67aba251351c2.jpg",
+        "caption": "Piscina da Pousada Rancho do Ralf",
+        "sourceUrl": "https://www.ranchodoralf.com.br/",
+        "attribution": "Pousada Rancho do Ralf / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.ranchodoralf.com.br/files/source/67aba2b7b0d8c.jpg",
+        "caption": "Áreas comuns apresentadas no site da pousada",
+        "sourceUrl": "https://www.ranchodoralf.com.br/",
+        "attribution": "Pousada Rancho do Ralf / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.ranchodoralf.com.br/",
+        "title": "Pousada Rancho do Ralf — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.ranchodoralf.com.br/contato/",
+        "title": "Pousada Rancho do Ralf — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false
+  },
+  {
+    "id": "pousada-gold",
+    "name": "Pousada Gold",
+    "category": "hospedagem",
+    "summary": "Hospedagem no Jardim Taquaral com suítes, piscinas, área de jogos, espaço infantil, estacionamento e café da manhã. Oferece acesso à Reserva Andorinhas mediante consulta.",
+    "address": "Rua José Gabriel, 34 — Jardim Taquaral",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.goldpousada.com.br/",
+    "tags": [
+      "suítes",
+      "piscinas",
+      "espaço infantil",
+      "estacionamento",
+      "café da manhã"
+    ],
+    "photos": [
+      {
+        "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/IMG_6589_tratada-1920w.jpg",
+        "caption": "Quarto apresentado no site oficial",
+        "sourceUrl": "https://www.goldpousada.com.br/",
+        "attribution": "Pousada Gold / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/Vista-1920w.PNG",
+        "caption": "Área de piscina apresentada no site oficial",
+        "sourceUrl": "https://www.goldpousada.com.br/",
+        "attribution": "Pousada Gold / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.goldpousada.com.br/",
+        "title": "Pousada Gold — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "internalNotes": "Telefone exibido em formato antigo foi omitido. Mapa incorporado rotulado Villa Andorinhas: confirmar identidade antes de vincular ao cadastro Gold."
+  },
+  {
+    "id": "pousada-fenix",
+    "name": "Pousada Fênix",
+    "category": "hospedagem",
+    "summary": "Pousada com suítes de diferentes categorias, piscina aquecida, jardins e café da manhã artesanal servido em ambiente com fogão a lenha.",
+    "address": "Rua Luiz Fleury de Campos Curado, Quadra 1, Lote 4 — Vila Pompeu, CEP 72980-655",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://pousadafenix.com.br/",
+    "phone": "+55 62 99622-9826",
+    "instagram": "https://www.instagram.com/pousadafenix/",
+    "tags": [
+      "piscina aquecida",
+      "jardins",
+      "café da manhã",
+      "suítes"
+    ],
+    "photos": [
+      {
+        "url": "https://pousadafenix.com.br/wp-content/uploads/2025/09/pousada-fenix-piscina2-scaled.jpg",
+        "caption": "Piscina apresentada na galeria oficial",
+        "sourceUrl": "https://pousadafenix.com.br/",
+        "attribution": "Pousada Fênix / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://pousadafenix.com.br/wp-content/uploads/2025/09/pousada-fenix-acomodacao-master-scaled.jpg",
+        "caption": "Acomodação Master apresentada no site oficial",
+        "sourceUrl": "https://pousadafenix.com.br/",
+        "attribution": "Pousada Fênix / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://pousadafenix.com.br/",
+        "title": "Pousada Fênix — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://www.google.com.br/maps/place/Pousada+F%C3%AAnix/@-15.842478,-48.9611551,17z/data=!4m9!3m8!1s0x935c695541f065a1:0x8b8718b1ae955294!5m2!4m1!1i2!8m2!3d-15.8415665!4d-48.9618852!16s%2Fg%2F1wyc5dtz",
+    "location": {
+      "latitude": -15.8415665,
+      "longitude": -48.9618852
+    }
+  },
+  {
+    "id": "pousada-vereda-da-serra",
+    "name": "Pousada Vereda da Serra",
+    "category": "hospedagem",
+    "summary": "Ecopousada na Serra dos Pireneus próxima à Cachoeira do Abade, com chalés, bangalôs, suítes, piscina natural, jacuzzi ao ar livre, restaurante e parque infantil.",
+    "address": "Estrada Parque Estadual dos Pireneus, km 12 — Fazenda Abade, Zona Rural, CEP 72988-899",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://pousadaveredadaserra.com.br/",
+    "phone": "+55 62 99328-4592",
+    "whatsapp": "+55 62 99328-4592",
+    "instagram": "https://instagram.com/pousadaveredadaserra",
+    "tags": [
+      "ecopousada",
+      "serra",
+      "jacuzzi",
+      "piscina natural",
+      "restaurante"
+    ],
+    "photos": [
+      {
+        "url": "https://pousadaveredadaserra.com.br/wp-content/uploads/sites/30/2025/07/personalizacao-home-slider-imagens-1uWbOkan1S-hero-1920.webp",
+        "caption": "Fotografia de apresentação da pousada",
+        "sourceUrl": "https://pousadaveredadaserra.com.br/",
+        "attribution": "Pousada Vereda da Serra / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://pousadaveredadaserra.com.br/wp-content/uploads/sites/30/2025/07/acomodacao-imagens-46-OtryoAqpwk-500x333.jpg",
+        "caption": "Acomodação apresentada na galeria oficial",
+        "sourceUrl": "https://pousadaveredadaserra.com.br/",
+        "attribution": "Pousada Vereda da Serra / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://pousadaveredadaserra.com.br/",
+        "title": "Pousada Vereda da Serra — site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "mapsUrl": "https://maps.app.goo.gl/oNswarnhT7cmqviS6"
+  },
+  {
+    "id": "pousada-taman-baru",
+    "name": "Pousada Taman Baru",
+    "category": "hospedagem",
+    "summary": "Pousada na estrada do Parque dos Pireneus com acomodações em área de preservação, decoração balinesa, restaurante e piscina com hidromassagem e vista para a serra.",
+    "address": "Estrada dos Pireneus, km 2 — Zona Rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.tamanbaru.com.br/",
+    "whatsapp": "+55 62 99239-5353",
+    "instagram": "https://www.instagram.com/tamanbarupousada/",
+    "tags": [
+      "natureza",
+      "decoração balinesa",
+      "piscina",
+      "hidromassagem",
+      "restaurante"
+    ],
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/0c1601_89cb949c8fc1439ea12b581337cd008f~mv2.jpg",
+        "caption": "Fotografia de apresentação da Taman Baru",
+        "sourceUrl": "https://www.tamanbaru.com.br/",
+        "attribution": "Pousada Taman Baru / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://static.wixstatic.com/media/0c1601_5e1e65d408ab4cb895ebe0266bdbc64d~mv2.jpg",
+        "caption": "Fotografia da galeria oficial",
+        "sourceUrl": "https://www.tamanbaru.com.br/",
+        "attribution": "Pousada Taman Baru / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.tamanbaru.com.br/",
+        "title": "Pousada Taman Baru — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.tamanbaru.com.br/pousada-em-pirenopolis",
+        "title": "Pousada Taman Baru — localização e contatos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false
+  }
+]

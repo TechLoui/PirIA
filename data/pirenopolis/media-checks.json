@@ -1,0 +1,454 @@
+{
+  "checkedAt": "2026-12-02",
+  "method": "HEAD",
+  "downloadedFiles": 0,
+  "total": 74,
+  "reachableImages": 73,
+  "needsReview": 1,
+  "checks": [
+    {
+      "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Master-18-768x576.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Terreo-5-768x576.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://assets.zyrosite.com/cdn-cgi/image/format=auto,w=1920,fit=crop/ALp7WBjv2aS3xrJ8/152639f3-020b-49d0-b2e0-e50bd3e0c1ac_l0_001-29_06_2025-10_19_23-mk3J6VByJGI5aJvk.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeiradoabade.com.br/wp-content/uploads/2023/08/pirenopolis_cachoeira_do_abade_thumb_.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeiradoabade.com.br/wp-content/uploads/elementor/thumbs/cachoeira_do_abade__-qbcn9mudraomw8bscd0zvkznik2joxnpfultlvlmb8.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeiradorosario.com.br/cachoeiradorosario/img/cachoeira-do-rosario-destaque-cachoeira-do-rosario-pirenopolis-goias-67dc93c756734_0.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeirasbonsucesso.com.br/wp-content/uploads/2025/08/Cachoeira-64-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeirasbonsucesso.com.br/wp-content/uploads/2025/08/Cachoeira-77-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cachoeirasbonsucesso.com.br/wp-content/uploads/2025/08/Sede-37-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://casaraovilladoimperio.com.br/wp-content/uploads/2023/09/DJI_0529-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://casaraovilladoimperio.com.br/wp-content/uploads/2023/09/Suite-Master-Elizabeth-II-1-1536x1024-1-768x512.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cdn.dooca.store/148813/products/whatsapp-image-2026-08-15-at-092542-1-ie24x_495x495+crop_center.jpeg?v=1786797349&webp=0",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cdn.omniticketz.com/ingresso-images/189354af-45de-4bdf-8067-c06a775fd7b9/galeria/1781871916188-m3n34.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cdn.paytour.com.br/assets/images/passeios-1000310/7a67921a2eea45d5860b7ceff1db1b21/WhatsApp%20Image%202025-02-05%20at%2014.42.14_optimized.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/b6b829af9b471872d8e9aaa31a29efa2/20241126_123131_optimized.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://dadivahotel.com.br/wp-content/uploads/2023/09/DJI_0549-2-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://dadivahotel.com.br/wp-content/uploads/2023/09/Suite_Plus_8-15-768x512.jpeg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://encontromarcadoaravinda.com.br/wp-content/uploads/2026/10/em-n-caesar.jpg",
+      "status": null,
+      "reachableImage": false,
+      "error": "TimeoutError"
+    },
+    {
+      "url": "https://fazendababilonia.com.br/static/images/template/banners/1385470532banner_09.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://fazendababilonia.com.br/static/images/template/banners/1385470550banner_02.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://fazendababilonia.com.br/static/images/template/banners/1385470587Banner_01.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/12.9-99886e93-2304w.jpg",
+      "status": 200,
+      "type": "image/jpg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/banner+3-2304w.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/masterplus-7-2304w.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/IMG_6589_tratada-1920w.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/Vista-1920w.PNG",
+      "status": 200,
+      "type": "image/png",
+      "reachableImage": true
+    },
+    {
+      "url": "https://laraportojoias.com/photos/DSC_4902.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://laraportojoias.com/photos/DSC_5337.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://marinhopirenopolis.com.br/assets/img/josi/polvo-gratinado.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://marinhopirenopolis.com.br/assets/img/josi/salao-mural.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadacasazanotto.com/assets/gallery/61-Foto-20-scaled.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadacasazanotto.com/assets/gallery/71-Foto-45-scaled.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadacasazanotto.com/assets/lounge.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadafenix.com.br/wp-content/uploads/2025/09/pousada-fenix-acomodacao-master-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadafenix.com.br/wp-content/uploads/2025/09/pousada-fenix-piscina2-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-1-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-2-scaled.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadaveredadaserra.com.br/wp-content/uploads/sites/30/2025/07/acomodacao-imagens-46-OtryoAqpwk-500x333.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousadaveredadaserra.com.br/wp-content/uploads/sites/30/2025/07/personalizacao-home-slider-imagens-1uWbOkan1S-hero-1920.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousocafeecultura.com/wp-content/uploads/2025/05/pousocafeecultura_pirenopolis_fotografia_06__.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://pousocafeecultura.com/wp-content/uploads/2025/05/pousocafeecultura_pirenopolis_fotografia_13__.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://savanah.tur.br/public/images/template/thumbs/2021-01_picoPireneus%282560w1024%29.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/0c1601_5e1e65d408ab4cb895ebe0266bdbc64d~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/0c1601_89cb949c8fc1439ea12b581337cd008f~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/5350bd_18a381996f0244ec96a4f4217f65f185~mv2.jpg/v1/crop/x_337,y_0,w_1009,h_674/fill/w_550,h_367,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Cachoeira%20do%20Coqueiro.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/6b563b_4fb768be11a24baf928ab8e39b8d5e18~mv2.jpg/v1/fill/w_2500,h_1875,al_c/6b563b_4fb768be11a24baf928ab8e39b8d5e18~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/713fcf_e500a578caaf4ddcad6f80b2aa4affc3~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/713fcf_f60cd94d225040608d432438c13d2755~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/b2cab4_68702b41dee34cdd95b67808ebc326be~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/b2cab4_b917abb946a24a07ac6ef4fd77c108da~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://static.wixstatic.com/media/b2cab4_e05fdeef9fc1485c82c1e074254f9283~mv2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://villadaspedras.com/wp-content/uploads/2023/08/DSC00476-1-e1691001237327.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://villadaspedras.com/wp-content/uploads/2023/08/ezgif.com-gif-maker-5-1024x768.webp",
+      "status": 200,
+      "type": "image/webp",
+      "reachableImage": true
+    },
+    {
+      "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/K66A1966-1.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-15.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-30.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Bacalhau-da-Bibba.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Detalia-Sabores.jpeg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Martinez.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Venda-do-Bento.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/12/Tecelagem.png",
+      "status": 200,
+      "type": "image/png",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.cavaleirodospireneus.com.br/wp-content/uploads/2024/04/suite-master-jardim-4-1-1024x683.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.cavaleirodospireneus.com.br/wp-content/uploads/2024/08/bangalo-Joias-da-Coroa-37-1024x683.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/DSC0409-1.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/DSC0623.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/IMG_7646-1400x933.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadafloresdocerrado.com.br/images/acomodacoes/suite-standard/05_suite_standard_01.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadafloresdocerrado.com.br/images/legado/IMG_5620-2304w.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadafloresdocerrado.com.br/images/legado/IMG_5666-1920w.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadasonhos.com.br/images/SAM_1123.JPG",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadasonhos.com.br/images/SAM_11362.JPG",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.pousadasonhos.com.br/images/SAM_1142.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.ranchodoralf.com.br/files/source/67aba251351c2.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    },
+    {
+      "url": "https://www.ranchodoralf.com.br/files/source/67aba2b7b0d8c.jpg",
+      "status": 200,
+      "type": "image/jpeg",
+      "reachableImage": true
+    }
+  ]
+}
