@@ -34,3 +34,9 @@ O frontend PHP é entregue separadamente para Hostinger. Publicar o backend não
 - Nenhuma cobrança, conta financeira, reserva, mensagem WhatsApp ou alteração de status de quarto foi criada por estes testes.
 
 Em produção o painel requer o administrador geral já cadastrado. A demonstração sem senha só existe quando explicitamente habilitada em localhost; não fica disponível no Railway.
+
+## Publicação verificada
+
+PR [#4](https://github.com/TechLoui/PirIA/pull/4) integrado à main no commit `d688fc1c53f18c4b7836ea5db66ccd1a38507a76`. Deployment Railway `79ce2f80-18fe-449d-bb3e-17dea3e8c764` confirmado como **SUCCESS** em 03/12/2026. A página pública e seus novos assets responderam; a sessão anônima informou `demo:false`; o dashboard privado retornou 401 sem login. O status do chat continuou disponível com limite de 100 solicitações/dia. Não foi criado acesso temporário de produção para testar o dashboard autenticado; os fluxos autenticados foram conferidos na demonstração local e nos testes automatizados.
+
+Entrega PHP separada: `output/PiriTour-PirIA-Hostinger-v14.zip`, 49 entradas verificadas, 3.322.196 bytes. SHA-256: `3e19063f2760cd0a10fd7d61a9acd804302cb752f3d9283eb79cbf0595ac4945`. O pacote mantém somente a pasta `piria/`, para extrair na raiz pública da Hostinger. O upload não foi executado nesta revisão.
