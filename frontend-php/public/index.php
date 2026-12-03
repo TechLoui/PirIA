@@ -43,7 +43,7 @@ $gallery = [
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-2">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=1">
-  <link rel="stylesheet" href="/assets/piritur/carousel.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=1"></script>
   <script defer src="/assets/piritur/explore.js?v=2"></script>
@@ -90,7 +90,7 @@ $gallery = [
 
     <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>
       <div class="container">
-        <div class="pc-heading"><div><p class="eyebrow">UM OLHAR SOBRE PIRENÓPOLIS</p><h2 id="inspiration-title">Tem um mundo<br><em>bem aqui.</em></h2><p class="pc-intro">Das ruas de pedra aos caminhos do Cerrado. Encontre um novo motivo para viver Piri.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button></div></div>
+        <div class="pc-heading"><div><p class="eyebrow">UM OLHAR SOBRE PIRENÓPOLIS</p><h2 id="inspiration-title">Tem um mundo <em>bem aqui.</em></h2><p class="pc-intro">Das ruas de pedra aos caminhos do Cerrado. Encontre um novo motivo para viver Piri.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button></div></div>
         <div class="pc-track" data-pc-track tabindex="0" role="region" aria-label="Fotos de Pirenópolis. Use as setas do teclado ou arraste para navegar.">
           <?php foreach ($gallery as $index => [$id,$kicker,$title,$src,$alt,$width,$height,$credit,$source]): ?>
           <figure class="pc-slide" id="foto-<?= html($id) ?>" data-pc-slide role="group" aria-label="<?= $index + 1 ?> de <?= count($gallery) ?>">
