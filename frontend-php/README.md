@@ -1,3 +1,7 @@
+# Ajuste de copy — 03/12/2026
+
+A legenda sob as marcas na apresentação da plataforma passa a: Seu negócio na IA Pirenopolina. Entregas atualizadas: completo v12 e isolado v24. PHP e HTTP local conferidos.
+
 # Cadastro de clientes — 03/12/2026
 
 O pacote completo PiriTur-Site-Hostinger-v11 inclui `/cadastro/`: formulário em cinco etapas por link individual, com token no fragmento e no cabeçalho da consulta, sem dados fiscais na URL ou no armazenamento do navegador. O PHP encaminha somente para o endpoint fixo da plataforma. O cliente preenche negócio, responsável, CPF/CNPJ, endereço e conferência; a gestão revisa e aprova na central. Nenhum boleto ou acesso é criado por enviar o formulário. A aprovação cria cliente/CRM com acesso ainda pendente de configuração.
@@ -109,14 +113,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v23/piria/
-output/PiriTour-PirIA-Hostinger-v23.zip
+output/PiriTour-PirIA-Hostinger-v24/piria/
+output/PiriTour-PirIA-Hostinger-v24.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v23`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v24`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v24
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v25
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
