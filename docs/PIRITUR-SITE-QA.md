@@ -23,3 +23,7 @@ Não há reservas, disponibilidade ou preços ao vivo, emissão de boleto, cadas
 ## Pacote final
 
 `output/PiriTur-Site-Hostinger-v1.zip`: 62 entradas, 4.921.495 bytes. SHA-256: `1980cfab9cb40fa303700a721e62abfe90f1da01d43c3990deb36c5dff156165`. Conteúdo da raiz pública mais a pasta piria, com gateways compartilhados somente em piria/_app. Conferido por lista, tamanho e hashes, sem credenciais. O pacote deve ser extraído diretamente em public_html.
+
+## Backend publicado
+
+Commit `1f8703fb55f9fcca241a8a0f9c38963c60a6083b` na main, preservado também em `feat/piritur-crm-partners`. Após a publicação automática, a página do Railway passou a carregar `crm.js` e o script respondeu HTTP 200. O CRM recusou consulta anônima com 401; o catálogo manteve 130 fichas e retornou os novos indicadores booleanos de parceria/destaque. O status do chat continuou disponível. Não foi criado cliente de teste em produção e não foi feita chamada financeira.
