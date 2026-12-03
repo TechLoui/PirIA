@@ -6,6 +6,8 @@ use Closure;
 use RuntimeException;
 use Throwable;
 
+require_once __DIR__ . '/BackendConfig.php';
+
 final class RegistrationError extends RuntimeException
 {
     public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message) { parent::__construct($message); }
@@ -14,15 +16,15 @@ final class RegistrationError extends RuntimeException
 /** Fixed registration endpoint. Neither customer data nor bearer tokens are saved in PHP. */
 final class RegistrationGateway
 {
-    public const ENDPOINT = 'https://nagabot-production.up.railway.app/api/piria/registration';
+    public const ENDPOINT = BackendConfig::DEFAULT_BASE_URL . '/api/piria/registration';
     public const LOCAL_ENDPOINT = 'http://127.0.0.1:8093/api/piria/registration';
     public const MAX_BYTES = 24576;
     private readonly string $endpoint;
     private readonly Closure $transport;
     public function __construct(?string $endpoint = null, ?callable $transport = null)
     {
-        $this->endpoint = $endpoint ?? (getenv('PIRITUR_REGISTRATION_BACKEND') ?: self::ENDPOINT);
-        if (!in_array($this->endpoint, [self::ENDPOINT, self::LOCAL_ENDPOINT], true)) throw self::unavailable();
+        $this->endpoint = $endpoint ?? (getenv('PIRITUR_REGISTRATION_BACKEND') ?: BackendConfig::endpoint('/api/piria/registration'));
+        if (!BackendConfig::allowedEndpoint($this->endpoint, '/api/piria/registration')) throw self::unavailable();
         $this->transport = Closure::fromCallable($transport ?? [self::class, 'httpRequest']);
     }
     public static function unavailable(): RegistrationError { return new RegistrationError('REGISTRATION_UNAVAILABLE', 503, 'Não foi possível conectar ao cadastro. Tente novamente em instantes.'); }
@@ -52,7 +54,7 @@ final class RegistrationGateway
     public function request(string $method, string $token, ?array $payload, string $origin): array
     {
         if (!in_array($method, ['GET', 'POST'], true) || !self::validToken($token)) throw new RegistrationError('REGISTRATION_LINK_INVALID', 404, 'Abra o link de cadastro recebido da equipe.');
-        if (!in_array($origin, ['https://piritur.com.br', 'http://localhost:8086'], true)) throw new RegistrationError('ORIGIN_REJECTED', 403, 'Origem não autorizada.');
+        if (!in_array($origin, BackendConfig::allowedOrigins(), true)) throw new RegistrationError('ORIGIN_REJECTED', 403, 'Origem não autorizada.');
         if ($method === 'GET' && $payload !== null) throw self::invalid();
         if ($method === 'POST') {
             if ($payload === null || array_is_list($payload) || array_diff(array_keys($payload), ['businessName','personType','legalName','document','contactName','email','phone','billingAddress','businessCategory','summary','website','instagram','acceptedPrivacy'])) throw self::invalid();
@@ -69,7 +71,8 @@ final class RegistrationGateway
             try { $body = $payload === null ? null : json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR); }
             catch (\JsonException) { throw self::invalid(); }
             if ($body !== null && strlen($body) > self::MAX_BYTES) throw new RegistrationError('BODY_TOO_LARGE', 413, 'Reduza os textos do cadastro.');
-            $response = ($this->transport)($method, $this->endpoint, $token, $body, $origin);
+            $upstreamOrigin = BackendConfig::bridgeKey() !== '' ? BackendConfig::publicOrigin() : $origin;
+            $response = ($this->transport)($method, $this->endpoint, $token, $body, $upstreamOrigin);
             if (!is_array($response) || !is_int($response['status'] ?? null) || !is_string($response['body'] ?? null) || strlen($response['body']) > 65536 || !preg_match('~^application/json(?:\s*;|$)~i', $response['type'] ?? '')) throw self::unavailable();
             $result = json_decode($response['body'], true, 24, JSON_THROW_ON_ERROR);
             if (!is_array($result) || array_is_list($result)) throw self::unavailable();
@@ -104,9 +107,12 @@ final class RegistrationGateway
     }
     private static function httpRequest(string $method, string $url, string $token, ?string $body, string $origin): array
     {
+        if (!BackendConfig::allowedEndpoint($url, '/api/piria/registration') || !in_array($method, ['GET', 'POST'], true)) throw self::unavailable();
         if (!function_exists('curl_init')) throw self::unavailable();
+        if (BackendConfig::bridgeKey() !== '') $origin = BackendConfig::publicOrigin();
+        $headers = array_merge(['Accept: application/json','Content-Type: application/json','Origin: ' . $origin,'X-Registration-Token: ' . $token], BackendConfig::headers());
         $response = ''; $curl = curl_init($url);
-        curl_setopt_array($curl, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_HTTPHEADER => ['Accept: application/json','Content-Type: application/json','Origin: ' . $origin,'X-Registration-Token: ' . $token], CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 20, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$response): int { if (strlen($response) + strlen($chunk) > 65536) return 0; $response .= $chunk; return strlen($chunk); }]);
+        curl_setopt_array($curl, [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_HTTPHEADER => $headers, CURLOPT_PROTOCOLS => $url === self::LOCAL_ENDPOINT ? CURLPROTO_HTTP : CURLPROTO_HTTPS, CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0, CURLOPT_CONNECTTIMEOUT => 5, CURLOPT_TIMEOUT => 20, CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$response): int { if (strlen($response) + strlen($chunk) > 65536) return 0; $response .= $chunk; return strlen($chunk); }]);
         if ($body !== null) curl_setopt($curl, CURLOPT_POSTFIELDS, $body);
         try { if (curl_exec($curl) === false) throw self::unavailable(); return ['status' => (int) curl_getinfo($curl, CURLINFO_RESPONSE_CODE), 'type' => (string) curl_getinfo($curl, CURLINFO_CONTENT_TYPE), 'body' => $response]; }
         finally { curl_close($curl); }

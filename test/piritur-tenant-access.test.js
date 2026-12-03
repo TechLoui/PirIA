@@ -34,7 +34,7 @@ function firebase(now) {
     async updateUser() { throw Error('existing passwords must never be updated'); },
   } };
 }
-async function fixture(repository = createMemoryRepository()) {
+async function fixture(repository = createMemoryRepository(), publicUrl = 'https://painel.example.test') {
   let time = Date.parse('2026-12-03T12:00:00.000Z'); const now = () => time;
   await repository.putUser('root', { status: 'active', platformRole: 'superadmin', memberships: {} });
   await repository.putUser('other', { status: 'active', platformRole: null, memberships: {} });
@@ -43,9 +43,19 @@ async function fixture(repository = createMemoryRepository()) {
   const approved = await registration.approveAdmin('root', form.invitation.id, { confirm: true });
   const provider = firebase(now), auth = { accessIdentity: createTenantAccessIdentityAdapter({ firebaseAuth: provider.sdk, now }) }, audit = [], append = repository.appendAudit.bind(repository);
   repository.appendAudit = async value => { audit.push(value); await append(value); };
-  const service = createTenantAccessService({ repository, auth, publicUrl: 'https://painel.example.test', now });
+  const service = createTenantAccessService({ repository, auth, publicUrl, now });
   return { repository, vault, registration, provider, auth, audit, service, now, advance: ms => { time += ms; }, tenantId: approved.tenantId };
 }
+
+test('activation and successful login URLs retain the public panel subdirectory', async () => {
+  const env = await fixture(createMemoryRepository(), 'https://piritur.com.br/painel');
+  const invite = await env.service.createAdmin('root', env.tenantId, { confirm: true });
+  assert.equal(new URL(invite.activationUrl).pathname, '/painel/ativar/');
+  const preview = await env.service.getPublic(token(invite.activationUrl));
+  assert.equal(preview.loginUrl, 'https://piritur.com.br/painel/');
+  const activated = await env.service.activatePublic(token(invite.activationUrl), { password: 'SenhaDeTeste2027!' });
+  assert.equal(activated.loginUrl, 'https://piritur.com.br/painel/');
+});
 
 test('access link is a one-time-returned fragment for the approved CRM contact, without provider creation or passwords', async () => {
   for (const repository of [createMemoryRepository(), createFirestoreRepository(firestore().db)]) {

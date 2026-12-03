@@ -49,6 +49,8 @@ test('servidor rejeita MIME falso, SVG, base64 inválido, imagem acima de 8 MB/2
 test('upload em memória anexa foto privada e retorna metadados sem caminho/token do storage', async () => {
   const f = await fixture(), before = await f.version(), result = await f.upload();
   assert.notEqual(result.profileVersion, before); assert.equal(result.photoCount, 1); assert.equal(result.photo.attached, true); assert.equal(result.photo.status, 'ready'); assert.equal(result.profile.status, 'draft'); assert.equal(result.profile.photos[0].url, result.photo.url);
+  assert.match(result.photo.url, /^https:\/\/piritur\.com\.br\/painel\/api\/piria\/media\/a\//);
+  assert.equal(result.photo.previewUrl, `/painel/api/nagabot/tenants/a/media/${result.photo.id}/content`);
   assert.ok(!JSON.stringify(result).includes('piritur/tenants/')); assert.ok(!JSON.stringify(result).includes('generation')); assert.ok(!JSON.stringify(result).includes('firebaseStorageDownloadTokens'));
   const content = await f.service.content('owner', 'a', result.photo.id); assert.equal((await sharp(content.bytes).metadata()).format, 'webp'); assert.equal(content.bytes.length, result.photo.sizeBytes); assert.equal(content.contentType, 'image/webp');
   await assert.rejects(f.service.publicContent('a', result.photo.id), { status: 404 });
@@ -74,7 +76,7 @@ test('perfil preserva fotos anexadas ao salvar outros dados e rejeita URLs geren
   const updated = await f.profiles.save('owner', 'a', { summary: 'Resumo editado preservando a imagem existente.', expectedVersion: uploaded.profileVersion }); assert.equal(updated.photos[0].url, uploaded.photo.url);
   await assert.rejects(f.profiles.save('owner', 'a', { summary: 'Conflito', expectedVersion: uploaded.profileVersion }), { code: 'profile_version_changed' });
   const b = await f.repository.getTenant('b');
-  for (const url of [uploaded.photo.url.replace('/media/a/', '/media/b/'), uploaded.photo.url.replace('nagabot-production.up.railway.app', 'evil.example'), uploaded.photo.url.replace(uploaded.photo.id, randomUUID()), uploaded.photo.url + '?token=bad', uploaded.photo.previewUrl.replace('/api', 'https://nagabot-production.up.railway.app/api')]) await assert.rejects(f.profiles.save('other', 'b', { photos: [{ url, sourceUrl: 'https://example.test/fonte', caption: '', attribution: 'Acervo' }], expectedVersion: b.businessProfile.version }), { code: 'tenant_media_invalid' });
+  for (const url of [uploaded.photo.url.replace('/media/a/', '/media/b/'), uploaded.photo.url.replace('piritur.com.br', 'evil.example'), uploaded.photo.url.replace(uploaded.photo.id, randomUUID()), uploaded.photo.url + '?token=bad', new URL(uploaded.photo.previewUrl, 'https://piritur.com.br').href]) await assert.rejects(f.profiles.save('other', 'b', { photos: [{ url, sourceUrl: 'https://example.test/fonte', caption: '', attribution: 'Acervo' }], expectedVersion: b.businessProfile.version }), { code: 'tenant_media_invalid' });
   assert.doesNotThrow(() => validateTenantMediaPhotos('a', [{ url: 'https://example.test/foto.jpg' }], []));
 });
 

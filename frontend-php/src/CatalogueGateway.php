@@ -6,6 +6,8 @@ namespace PiriTour;
 use Closure;
 use RuntimeException;
 
+require_once __DIR__ . '/BackendConfig.php';
+
 final class CatalogueError extends RuntimeException
 {
     public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message)
@@ -17,7 +19,7 @@ final class CatalogueError extends RuntimeException
 /** Public catalogue only. This gateway has no credentials or administrative routes. */
 final class CatalogueGateway
 {
-    public const ENDPOINT = 'https://nagabot-production.up.railway.app/api/piria/catalogue';
+    public const ENDPOINT = BackendConfig::DEFAULT_BASE_URL . '/api/piria/catalogue';
     public const TTL = 60;
     public const MAX_STALE = 3600;
     private const FAILURE_COOLDOWN = 15;
@@ -174,7 +176,7 @@ final class CatalogueGateway
         for ($page = 1; $page <= 10; $page++) {
             $remaining = $deadline - microtime(true);
             if ($remaining <= 0) throw self::unavailable();
-            $url = self::ENDPOINT . '?' . http_build_query(['page' => $page, 'pageSize' => 100], '', '&', PHP_QUERY_RFC3986);
+            $url = BackendConfig::endpoint('/api/piria/catalogue') . '?' . http_build_query(['page' => $page, 'pageSize' => 100], '', '&', PHP_QUERY_RFC3986);
             $response = ($this->transport)($url, $remaining);
             if (!is_array($response) || ($response['status'] ?? null) !== 200 || !is_string($response['body'] ?? null)
                 || strlen($response['body']) > self::MAX_PAGE_BYTES || !preg_match('~^application/json(?:\s*;|$)~i', $response['type'] ?? '')) throw self::unavailable();
@@ -264,14 +266,16 @@ final class CatalogueGateway
     /** HTTPS transport with fixed destination, no redirects, no session or auth. */
     public static function httpGet(string $url, float $remaining): array
     {
-        if (!str_starts_with($url, self::ENDPOINT . '?') || $remaining <= 0) throw self::unavailable();
+        $parts = explode('?', $url, 2);
+        if (count($parts) !== 2 || !BackendConfig::allowedEndpoint($parts[0], '/api/piria/catalogue') || !preg_match('/^page=[1-9][0-9]{0,3}&pageSize=100$/D', $parts[1]) || $remaining <= 0) throw self::unavailable();
+        $headers = array_merge(['Accept: application/json'], BackendConfig::headers());
         $timeout = max(0.1, min(8, $remaining));
         if (function_exists('curl_init')) {
             $body = ''; $overflow = false;
             $handle = curl_init($url);
-            curl_setopt_array($handle, [CURLOPT_HTTPGET => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0, CURLOPT_PROTOCOLS => CURLPROTO_HTTPS,
+            curl_setopt_array($handle, [CURLOPT_HTTPGET => true, CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0, CURLOPT_PROTOCOLS => str_starts_with($url, 'http://127.0.0.1:8093/') ? CURLPROTO_HTTP : CURLPROTO_HTTPS,
                 CURLOPT_CONNECTTIMEOUT_MS => (int) (min(3, $timeout) * 1000), CURLOPT_TIMEOUT_MS => (int) ($timeout * 1000),
-                CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_HTTPHEADER => ['Accept: application/json'], CURLOPT_USERAGENT => 'PiriTour-Catalogue/1.0',
+                CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2, CURLOPT_HTTPHEADER => $headers, CURLOPT_USERAGENT => 'PiriTour-Catalogue/1.0',
                 CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$body, &$overflow): int {
                     if (strlen($body) + strlen($chunk) > self::MAX_PAGE_BYTES) { $overflow = true; return 0; }
                     $body .= $chunk; return strlen($chunk);
@@ -282,7 +286,7 @@ final class CatalogueGateway
             } finally { curl_close($handle); }
         }
         if (!extension_loaded('openssl')) throw self::unavailable();
-        $context = stream_context_create(['http' => ['method' => 'GET', 'header' => "Accept: application/json\r\nUser-Agent: PiriTour-Catalogue/1.0\r\n", 'follow_location' => 0, 'max_redirects' => 0, 'ignore_errors' => true, 'timeout' => $timeout],
+        $context = stream_context_create(['http' => ['method' => 'GET', 'header' => implode("\r\n", array_merge($headers, ['User-Agent: PiriTour-Catalogue/1.0'])) . "\r\n", 'follow_location' => 0, 'max_redirects' => 0, 'ignore_errors' => true, 'timeout' => $timeout],
             'ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false]]);
         $started = microtime(true); $stream = @fopen($url, 'rb', false, $context);
         if ($stream === false) throw self::unavailable();

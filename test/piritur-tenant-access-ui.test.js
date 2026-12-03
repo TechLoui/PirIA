@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFileSync } from 'node:fs';
 const source = readFileSync(new URL('../public/nagabot/activate.js', import.meta.url), 'utf8');
+const pathsSource = readFileSync(new URL('../public/nagabot/panel-paths.js', import.meta.url), 'utf8');
 const settle = () => new Promise(resolve => setImmediate(resolve));
-function harness(hash = '#acesso=' + 'A'.repeat(43)) {
+function harness(hash = '#acesso=' + 'A'.repeat(43), panelBase = '/') {
   class Node {
     constructor(tag = '') { this.tagName = tag.toUpperCase(); this.children = []; this.listeners = {}; this.attributes = {}; this.className = ''; this.type = ''; this.name = ''; this.value = ''; this.hidden = false; this.disabled = false; this._text = ''; }
     get textContent() { return this._text + this.children.map(value => value.textContent).join(''); } set textContent(value) { this.children = []; this._text = String(value); }
@@ -22,10 +23,20 @@ function harness(hash = '#acesso=' + 'A'.repeat(43)) {
   const root = new Node('main'), requests = [];
   const document = { body: { dataset: { activationApi: '/api/piria/access-activation' } }, getElementById: id => id === 'activation-root' ? root : null, createElement: tag => new Node(tag), createTextNode: value => { const child = new Node(); child.textContent = value; return child; } };
   const fetch = (url, options) => new Promise((resolve, reject) => requests.push({ url, options, resolve, reject }));
-  vm.runInNewContext(source, { Node, document, fetch, URL, URLSearchParams, AbortSignal, location: { hash, origin: 'https://painel.example.test', href: 'https://painel.example.test/ativar/' } });
+  document.querySelector = () => ({ content: panelBase }); document.querySelectorAll = () => [];
+  const context = vm.createContext({ Node, document, fetch, URL, URLSearchParams, AbortSignal, window: {}, location: { hash, origin: 'https://painel.example.test', href: 'https://painel.example.test' + panelBase + 'ativar/' } });
+  vm.runInContext(pathsSource, context); vm.runInContext(source, context);
   return { root, requests, respond(index, data, status = 200) { requests[index].resolve({ ok: status >= 200 && status < 300, status, json: async () => data }); }, button(label) { const value = root.querySelectorAll('button').find(value => value.textContent === label); assert.ok(value, 'button exists: ' + label); return value; } };
 }
 const view = { invitation: { businessName: 'Negócio <script>literal</script>', status: 'invited', expiresAt: '2026-12-10T12:00:00Z' }, emailMasked: 'r***@example.test', loginUrl: 'https://painel.example.test/' };
+
+test('activation under the domain subpath uses its own API and keeps the final login in the panel', async () => {
+  const env = harness(undefined, '/painel/');
+  assert.equal(env.requests[0].url, '/painel/api/piria/access-activation');
+  env.respond(0, { ...view, invitation: { ...view.invitation, status: 'activated' }, loginUrl: 'https://painel.example.test/painel/' }); await settle();
+  const link = env.root.querySelector('a');
+  assert.equal(link.attributes.href, 'https://painel.example.test/painel/');
+});
 test('activation token stays in a dedicated header, invalid links make no calls and content is rendered as text', async () => {
   const invalid = harness('#acesso=invalid'); assert.equal(invalid.requests.length, 0);
   const env = harness(); assert.equal(env.requests[0].options.headers['X-Access-Token'], 'A'.repeat(43)); assert.equal(env.requests[0].options.credentials, 'omit'); assert.equal(env.requests[0].options.referrerPolicy, 'no-referrer'); assert.equal(env.requests[0].url.includes('A'.repeat(43)), false);

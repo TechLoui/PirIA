@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import sharp from 'sharp';
 import { assertId, failure, requireTenantRole, resolveActor } from './policy.js';
 import { tenantMediaObjectPath, createUnavailableTenantMediaStorage } from './adapters/tenant-media-storage.js';
+import { DEFAULT_PANEL_PUBLIC_URL, panelApiPath, panelApiUrl, panelPublicBase } from './panel-address.js';
 
 export const TENANT_MEDIA_LIMITS = Object.freeze({ maxPhotos: 12, maxBytes: 8 * 1024 * 1024, maxPixels: 24_000_000, maxEdge: 1600, acceptedMime: ['image/jpeg', 'image/png', 'image/webp'] });
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
@@ -26,7 +27,7 @@ export function validateTenantMediaPhotos(tenantId, photos, mediaFiles = []) {
     if (url.pathname.includes('/api/nagabot/')) throw invalid('Use fotos do seu perfil, sem links de áreas privadas.');
     if (!url.pathname.includes('/api/piria/media')) continue;
     const row = mediaFiles.find(item => owned(tenantId, item) && item.status === 'ready' && item.url === photo.url);
-    if (!row || url.search || url.hash || url.username || url.password || url.pathname !== `/api/piria/media/${tenantId}/${row.id}`) throw invalid('Esta foto não pertence à galeria deste estabelecimento.');
+    if (!row || url.search || url.hash || url.username || url.password || !url.pathname.endsWith(`/api/piria/media/${tenantId}/${row.id}`) || url.pathname !== new URL(row.url).pathname) throw invalid('Esta foto não pertence à galeria deste estabelecimento.');
   }
   return photos;
 }
@@ -47,8 +48,8 @@ export async function processTenantMediaImage({ base64, mime } = {}) {
 }
 
 /** Metadata + profile attachment use the existing tenant transaction; blobs stay private. */
-export function createTenantMediaService({ repository, storage = createUnavailableTenantMediaStorage(), publicUrl = 'https://nagabot-production.up.railway.app', now = Date.now, processImage = processTenantMediaImage, resolvePublishedBusiness } = {}) {
-  let origin; try { const value = new URL(publicUrl); if (value.protocol !== 'https:' || value.username || value.password) throw Error(); origin = value.origin; } catch { throw Error('Configure a origem HTTPS pública das fotos.'); }
+export function createTenantMediaService({ repository, storage = createUnavailableTenantMediaStorage(), publicUrl = DEFAULT_PANEL_PUBLIC_URL, now = Date.now, processImage = processTenantMediaImage, resolvePublishedBusiness } = {}) {
+  try { const value = panelPublicBase(publicUrl); if (value.protocol !== 'https:') throw Error(); publicUrl = value.href; } catch { throw Error('Configure a origem HTTPS pública das fotos.'); }
   const timestamp = () => new Date(now()).toISOString();
   const access = async (actor, tenantId, edit = false) => { const user = await resolveActor(repository, actor); assertId(tenantId, 'Cliente'); const tenant = await repository.getTenant(tenantId); requireTenantRole(user, tenant, edit ? ['admin'] : ['admin', 'operator']); return { user, tenant }; };
   const audit = async (user, tenantId, action, mediaId) => {
@@ -57,7 +58,7 @@ export function createTenantMediaService({ repository, storage = createUnavailab
       catch { /* A persisted upload/attachment is never repeated because an audit write failed. */ }
     }
   };
-  const view = (row, tenant) => ({ id: row.id, url: row.url, previewUrl: `/api/nagabot/tenants/${tenant.id}/media/${row.id}/content`, caption: row.caption, attribution: row.attribution, width: row.width || 0, height: row.height || 0, sizeBytes: row.sizeBytes || 0, mime: 'image/webp', status: row.status, attached: Boolean(tenant.businessProfile?.photos?.some(photo => photo.url === row.url)), uploadedAt: row.uploadedAt, rightsConfirmedAt: row.rightsConfirmedAt });
+  const view = (row, tenant) => ({ id: row.id, url: row.url, previewUrl: panelApiPath(publicUrl, `/api/nagabot/tenants/${tenant.id}/media/${row.id}/content`), caption: row.caption, attribution: row.attribution, width: row.width || 0, height: row.height || 0, sizeBytes: row.sizeBytes || 0, mime: 'image/webp', status: row.status, attached: Boolean(tenant.businessProfile?.photos?.some(photo => photo.url === row.url)), uploadedAt: row.uploadedAt, rightsConfirmedAt: row.rightsConfirmedAt });
   const state = tenant => ({ media: filesOf(tenant).filter(row => owned(tenant.id, row) && row.status === 'ready').map(row => view(row, tenant)), profileVersion: versionOf(tenant), photoCount: tenant.businessProfile?.photos?.length || 0, limits: TENANT_MEDIA_LIMITS, storage: { configured: storage.configured === true, provider: storage.provider || 'firebase', ephemeral: storage.ephemeral === true, reason: storage.reason || '', message: storage.configured === true ? storage.ephemeral ? 'As fotos desta demonstração são temporárias.' : '' : 'O envio de fotos será liberado após a configuração do armazenamento pela gestão.' } });
   const checkVersion = (tenant, expected) => { if (!tenant.businessProfile || typeof expected !== 'string' || !expected || versionOf(tenant) !== expected) throw stale(); };
   const find = (tenant, mediaId) => { if (!uuid(mediaId)) throw missing(); const row = filesOf(tenant).find(value => value.id === mediaId); if (!owned(tenant.id, row) || row.status !== 'ready') throw missing(); return row; };
@@ -71,7 +72,7 @@ export function createTenantMediaService({ repository, storage = createUnavailab
       checkVersion(tenant, raw.expectedVersion);
       const caption = text(raw.caption || '', 240), attribution = text(raw.attribution, 500, true), processed = await processImage(raw);
       if (!Buffer.isBuffer(processed?.bytes) || !processed.bytes.length || processed.bytes.length > TENANT_MEDIA_LIMITS.maxBytes || !Number.isInteger(processed.width) || !Number.isInteger(processed.height) || !/^[a-f0-9]{64}$/.test(processed.sha256)) throw invalid('A foto não pôde ser preparada.');
-      const id = randomUUID(), owner = randomUUID(), at = timestamp(), objectPath = tenantMediaObjectPath(tenantId, id), url = `${origin}/api/piria/media/${tenantId}/${id}`;
+      const id = randomUUID(), owner = randomUUID(), at = timestamp(), objectPath = tenantMediaObjectPath(tenantId, id), url = panelApiUrl(publicUrl, `/api/piria/media/${tenantId}/${id}`);
       const user = (await access(actor, tenantId, true)).user;
       await repository.updateTenant(tenantId, current => {
         requireTenantRole(user, current, ['admin']); checkVersion(current, raw.expectedVersion);

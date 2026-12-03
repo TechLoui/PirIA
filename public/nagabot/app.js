@@ -45,7 +45,7 @@
     if (window.PiriturIcons?.has(name)) return window.PiriturIcons.create(name, 'icon nav-art');
     if (!generatedIcons.has(name)) return vectorIcon(name);
     const image = document.createElement('img');
-    image.className = 'icon nav-art'; image.src = '/assets/icons/' + name + '.webp'; image.alt = ''; image.setAttribute('aria-hidden', 'true'); image.decoding = 'async'; image.width = 40; image.height = 40;
+    image.className = 'icon nav-art'; image.src = window.PiriturPanelPaths?.asset('/assets/icons/' + name + '.webp') || '/assets/icons/' + name + '.webp'; image.alt = ''; image.setAttribute('aria-hidden', 'true'); image.decoding = 'async'; image.width = 40; image.height = 40;
     image.addEventListener('error', () => image.replaceWith(vectorIcon(name)), { once: true });
     return image;
   }
@@ -71,7 +71,7 @@
   function hideError() { $('error-banner').hidden = true; }
   async function api(path, { method = 'GET', data, allowUnauthorized = false } = {}) {
     let response;
-    try { response = await fetch(apiRoot + path, { method, credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(data !== undefined ? { 'Content-Type': 'application/json' } : {}) }, ...(data !== undefined ? { body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(25000) }); }
+    try { response = await fetch(window.PiriturPanelPaths?.api(apiRoot + path) || apiRoot + path, { method, credentials: 'same-origin', redirect: 'error', headers: { Accept: 'application/json', ...(data !== undefined ? { 'Content-Type': 'application/json' } : {}) }, ...(data !== undefined ? { body: JSON.stringify(data) } : {}), signal: AbortSignal.timeout(25000) }); }
     catch { throw new Error('Não foi possível conectar à central. Confira a conexão e tente novamente.'); }
     let value; try { value = await response.json(); } catch { throw new Error('A central não retornou uma resposta válida. Tente novamente.'); }
     if (!response.ok) {

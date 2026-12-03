@@ -7,6 +7,8 @@ use Closure;
 use RuntimeException;
 use Throwable;
 
+require_once __DIR__ . '/BackendConfig.php';
+
 final class ChatError extends RuntimeException
 {
     public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message)
@@ -18,12 +20,11 @@ final class ChatError extends RuntimeException
 /** Fixed public-chat proxy. No model credential or conversation is stored here. */
 final class ChatGateway
 {
-    public const ENDPOINT = 'https://nagabot-production.up.railway.app/api/piria/chat';
+    public const ENDPOINT = BackendConfig::DEFAULT_BASE_URL . '/api/piria/chat';
     public const LOCAL_ENDPOINT = 'http://127.0.0.1:8093/api/piria/chat';
     public const MAX_BODY_BYTES = 16384;
     private const MAX_RESPONSE_BYTES = 65536;
     private const MAX_RATE_BYTES = 131072;
-    private const ORIGINS = ['https://piritur.com.br', 'http://localhost:8086'];
     private const CATEGORIES = ['hospedagem', 'gastronomia', 'passeios', 'compras', 'servicos'];
     private readonly string $endpoint;
     private readonly string $rateDirectory;
@@ -32,8 +33,8 @@ final class ChatGateway
 
     public function __construct(?string $endpoint = null, ?string $rateDirectory = null, ?callable $transport = null, ?callable $clock = null)
     {
-        $destination = $endpoint ?? (getenv('PIRITOUR_CHAT_BACKEND') ?: self::ENDPOINT);
-        if (!in_array($destination, [self::ENDPOINT, self::LOCAL_ENDPOINT], true)) throw self::unavailable();
+        $destination = $endpoint ?? (getenv('PIRITOUR_CHAT_BACKEND') ?: BackendConfig::endpoint('/api/piria/chat'));
+        if (!BackendConfig::allowedEndpoint($destination, '/api/piria/chat')) throw self::unavailable();
         $this->endpoint = $destination;
         $directory = $rateDirectory ?? rtrim(sys_get_temp_dir(), '/\\') . '/piritour-chat-rate-' . substr(hash('sha256', __DIR__), 0, 12);
         if (!preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~', $directory)) throw self::unavailable();
@@ -48,13 +49,11 @@ final class ChatGateway
         $host = strtolower(is_string($server['HTTP_HOST'] ?? null) ? $server['HTTP_HOST'] : '');
         $secure = in_array(strtolower((string) ($server['HTTPS'] ?? '')), ['on', '1'], true)
             || ($server['REQUEST_SCHEME'] ?? '') === 'https';
-        $origin = match (true) {
-            $secure && in_array($host, ['piritur.com.br', 'piritur.com.br:443'], true) => self::ORIGINS[0],
-            !$secure && $host === 'localhost:8086' => self::ORIGINS[1],
-            default => throw self::originRejected(),
-        };
+        $origin = ($secure ? 'https://' : 'http://') . $host;
+        if ($secure && str_ends_with($origin, ':443')) $origin = substr($origin, 0, -4);
+        if (!in_array($origin, BackendConfig::allowedOrigins(), true)) throw self::originRejected();
         $supplied = $server['HTTP_ORIGIN'] ?? null;
-        if (($method === 'POST' && !is_string($supplied)) || ($supplied !== null && $supplied !== $origin)) throw self::originRejected();
+        if (($method !== 'GET' && !is_string($supplied)) || ($supplied !== null && $supplied !== $origin)) throw self::originRejected();
         return $origin;
     }
 
@@ -102,7 +101,8 @@ final class ChatGateway
         self::assertOrigin($origin);
         try {
             $body = $payload === null ? null : json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
-            $response = ($this->transport)($method, $this->endpoint, $body, $origin, 30.0);
+            $upstreamOrigin = BackendConfig::bridgeKey() !== '' ? BackendConfig::publicOrigin() : $origin;
+            $response = ($this->transport)($method, $this->endpoint, $body, $upstreamOrigin, 30.0);
             if (!is_array($response) || !is_int($response['status'] ?? null)) throw self::unavailable();
             if ($response['status'] === 429) throw self::rateLimited();
             if ($response['status'] !== 200) throw self::unavailable();
@@ -189,10 +189,11 @@ final class ChatGateway
     /** No redirects, retries, cookies or authorization headers are used by PHP. */
     public static function httpRequest(string $method, string $url, ?string $body, string $origin, float $timeout): array
     {
-        if (!in_array($url, [self::ENDPOINT, self::LOCAL_ENDPOINT], true) || !in_array($method, ['GET', 'POST'], true)) throw self::unavailable();
+        if (!BackendConfig::allowedEndpoint($url, '/api/piria/chat') || !in_array($method, ['GET', 'POST'], true)) throw self::unavailable();
         self::assertOrigin($origin);
         $timeout = max(.1, min(30, $timeout));
-        $headers = ['Accept: application/json', 'Origin: ' . $origin, 'User-Agent: PiriTour-Chat/1.0'];
+        if (BackendConfig::bridgeKey() !== '') $origin = BackendConfig::publicOrigin();
+        $headers = array_merge(['Accept: application/json', 'Origin: ' . $origin, 'User-Agent: PiriTour-Chat/1.0'], BackendConfig::headers());
         if ($method === 'POST') $headers[] = 'Content-Type: application/json';
         if (function_exists('curl_init')) {
             $received = ''; $overflow = false; $handle = curl_init($url);
@@ -210,7 +211,7 @@ final class ChatGateway
                 return ['status' => (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE), 'type' => (string) curl_getinfo($handle, CURLINFO_CONTENT_TYPE), 'body' => $received];
             } finally { curl_close($handle); }
         }
-        if ($url === self::ENDPOINT && !extension_loaded('openssl')) throw self::unavailable();
+        if ($url !== self::LOCAL_ENDPOINT && !extension_loaded('openssl')) throw self::unavailable();
         $context = stream_context_create(['http' => ['method' => $method, 'header' => implode("\r\n", $headers) . "\r\n", 'content' => $body ?? '',
             'follow_location' => 0, 'max_redirects' => 0, 'ignore_errors' => true, 'timeout' => $timeout],
             'ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false]]);
@@ -234,7 +235,7 @@ final class ChatGateway
         } finally { fclose($stream); }
     }
 
-    private static function assertOrigin(string $origin): void { if (!in_array($origin, self::ORIGINS, true)) throw self::originRejected(); }
+    private static function assertOrigin(string $origin): void { if (!in_array($origin, BackendConfig::allowedOrigins(), true)) throw self::originRejected(); }
     public static function invalid(): ChatError { return new ChatError('INVALID_CHAT_MESSAGE', 422, 'Confira o texto da mensagem e tente novamente.'); }
     public static function tooLarge(): ChatError { return new ChatError('CHAT_MESSAGE_TOO_LARGE', 413, 'A mensagem ficou longa demais. Envie um texto menor.'); }
     public static function unavailable(): ChatError { return new ChatError('CHAT_TEMPORARILY_UNAVAILABLE', 503, 'A PirIA não conseguiu responder agora. Tente novamente em instantes.'); }

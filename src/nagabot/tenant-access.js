@@ -1,5 +1,6 @@
 import { createHash, randomBytes, randomUUID, timingSafeEqual } from 'node:crypto';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
+import { panelPublicBase } from './panel-address.js';
 
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -20,12 +21,12 @@ export const TENANT_ACCESS_PASSWORD_POLICY = Object.freeze({ minLength: 8, maxLe
 /** Invitation activation creates a new identity only; existing accounts are never taken over. */
 export function createTenantAccessService({ repository, auth, publicUrl, now = Date.now, claimMs = 120000 } = {}) {
   let base;
-  try { base = new URL(publicUrl); } catch { throw Error('Configure o endereço público da ativação.'); }
+  try { base = panelPublicBase(publicUrl); } catch { throw Error('Configure o endereço público da ativação.'); }
   if (base.username || base.password || base.protocol !== 'https:' && !(base.protocol === 'http:' && ['localhost','127.0.0.1','[::1]'].includes(base.hostname)) || !Number.isInteger(claimMs) || claimMs < 1000 || claimMs > 300000) throw Error('A ativação exige um endereço seguro e prazo válido.');
   const identity = auth?.accessIdentity || auth;
   const configured = Boolean(identity?.configured !== false && typeof identity?.inspect === 'function' && typeof identity?.create === 'function');
   const at = () => new Date(now()).toISOString();
-  const loginUrl = new URL('/', base).href;
+  const loginUrl = base.href;
   const admin = async actor => { const user = await resolveActor(repository, actor); requireSuperadmin(user); return user; };
   const storage = () => { if (!repository?.getTenantAccessInvite || !repository?.transactTenantAccessInvite) throw failure('Persistência de acesso indisponível.', 'tenant_access_storage_unavailable', 503); };
   const audit = (value, action, actorUid) => repository.appendAudit({ action, tenantId: value.tenantId, accessInviteId: value.id, ...(actorUid ? { actorUid } : {}), at: at() });
@@ -89,7 +90,7 @@ export function createTenantAccessService({ repository, auth, publicUrl, now = D
           ...(previous && previous.status !== 'revoked' ? { previousInvitation: { ...previous, status: 'revoked', revokedAt: timestamp, updatedAt: timestamp, claimId: '', claimUntil: '', lastError: 'replaced' } } : {}) };
       } });
       await audit(value, 'tenant.access_invited', user.uid);
-      const url = new URL('/ativar/', base); url.hash = 'acesso=' + token;
+      const url = new URL('ativar/', base); url.hash = 'acesso=' + token;
       return { invitation: adminView(value), activationUrl: url.href };
     },
     async getAdmin(actor, tenantId) {

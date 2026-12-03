@@ -1,7 +1,7 @@
 Options -Indexes
 DirectoryIndex index.php
 
-<FilesMatch "(?i)^\.(?!well-known)|\.(?:ini|env|log|bak|ps1|mjs|md|pem|key)$">
+<FilesMatch "(?i)^\.(?!well-known)|\.(?:ini|env|log|bak|ps1|mjs|md|pem|key|zip|tar|gz)$">
     Require all denied
 </FilesMatch>
 
