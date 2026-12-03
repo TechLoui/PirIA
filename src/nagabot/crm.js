@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 
-const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'billingAddress'];
+const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'billingAddress', 'commercialStartDate'];
 const stages = ['lead', 'contacted', 'proposal', 'active', 'paused'];
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'invalid_crm_profile');
@@ -13,6 +13,19 @@ const choice = (value, values, label) => {
   if (!values.includes(value)) throw invalid(`Selecione uma opção válida para ${label}.`);
   return value;
 };
+export const CRM_COMMERCIAL_POLICY = Object.freeze({ currency: 'BRL', billingInterval: 'monthly', generalAmountCents: 6000, personAmountCents: 3000, introductoryMonths: 12, clickBillingEnabled: false });
+const validCommercialDate = value => value === '' || typeof value === 'string' && /^20\d{2}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+export function crmCommercialTerms(personType, startDate = '', at = Date.now()) {
+  if (!validCommercialDate(startDate)) throw invalid('Informe uma data válida de início comercial.');
+  let reviewDate = '';
+  if (startDate) {
+    const [year, month, day] = startDate.split('-').map(Number), lastDay = new Date(Date.UTC(year + 1, month, 0)).getUTCDate();
+    reviewDate = `${year + 1}-${String(month).padStart(2, '0')}-${String(Math.min(day, lastDay)).padStart(2, '0')}`;
+  }
+  const parts = Object.fromEntries(new Intl.DateTimeFormat('en-US', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date(at)).map(part => [part.type, part.value]));
+  const today = `${parts.year}-${parts.month}-${parts.day}`;
+  return { amountCents: personType === 'pf' ? 3000 : 6000, interval: 'monthly', introductoryMonths: 12, startDate, reviewDate, reviewRequired: Boolean(reviewDate && reviewDate <= today), clickBillingEnabled: false };
+}
 const emptyAddress = () => ({ street: '', number: '', district: '', city: '', state: '', zipcode: '', complement: '' });
 export function normalizeCrmBillingAddress(raw) {
   if (raw === null) return emptyAddress();
@@ -43,13 +56,14 @@ function validDocument(value, personType) {
   return digits;
 }
 
-const defaults = tenant => ({ id: tenant.id, tenantId: tenant.id, personType: 'pj', legalName: tenant.name || '', contactName: '', email: '', phone: '', stage: 'lead', partnerStatus: 'inactive', isFeatured: false, paymentMethod: 'not_defined', nextContactDate: '', notes: '', billingAddress: emptyAddress(), documentMasked: '', documentVersion: '', sealedDocument: null, createdAt: '', updatedAt: '' });
-const output = (value, tenant) => Object.fromEntries(Object.entries({
+const defaults = tenant => ({ id: tenant.id, tenantId: tenant.id, personType: 'pj', legalName: tenant.name || '', contactName: '', email: '', phone: '', stage: 'lead', partnerStatus: 'inactive', isFeatured: false, paymentMethod: 'not_defined', nextContactDate: '', notes: '', commercialStartDate: '', billingAddress: emptyAddress(), documentMasked: '', documentVersion: '', sealedDocument: null, createdAt: '', updatedAt: '' });
+const output = (value, tenant, at) => Object.fromEntries(Object.entries({
   id: tenant.id, tenantId: tenant.id, tenantName: tenant.name || '', personType: value.personType,
   legalName: value.legalName, documentMasked: value.documentMasked, documentConfigured: Boolean(value.sealedDocument),
   contactName: value.contactName, email: value.email, phone: value.phone, stage: value.stage,
   partnerStatus: value.partnerStatus, isFeatured: value.isFeatured, paymentMethod: value.paymentMethod,
   nextContactDate: value.nextContactDate, notes: value.notes, billingAddress: value.billingAddress ? normalizeCrmBillingAddress(value.billingAddress) : emptyAddress(), updatedAt: value.updatedAt,
+  commercialStartDate: value.commercialStartDate || '', commercialTerms: crmCommercialTerms(value.personType, value.commercialStartDate || '', at),
 }));
 
 export function createTenantCrmService({ repository, vault, now = Date.now }) {
@@ -64,8 +78,8 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
       const [tenants, stored] = await Promise.all([repository.listTenants(), repository.listTenantCrm()]);
       if (tenants.length > 500 || stored.length > 500) throw failure('Este volume exige paginação antes da consulta.', 'PAGINATION_REQUIRED', 503);
       const byId = new Map(stored.map(profile => [profile.tenantId, profile]));
-      const profiles = tenants.map(tenant => output(byId.get(tenant.id) || defaults(tenant), tenant)).sort((a, b) => a.tenantName.localeCompare(b.tenantName, 'pt-BR') || a.tenantId.localeCompare(b.tenantId));
-      return { profiles, summary: {
+      const profiles = tenants.map(tenant => output(byId.get(tenant.id) || defaults(tenant), tenant, now())).sort((a, b) => a.tenantName.localeCompare(b.tenantName, 'pt-BR') || a.tenantId.localeCompare(b.tenantId));
+      return { profiles, commercialPolicy: { ...CRM_COMMERCIAL_POLICY }, summary: {
         total: profiles.length, configured: profiles.filter(profile => profile.updatedAt).length,
         activePartners: profiles.filter(profile => profile.partnerStatus === 'active').length,
         featured: profiles.filter(profile => profile.partnerStatus === 'active' && profile.isFeatured).length,
@@ -74,7 +88,7 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
     },
     async getAdmin(actor, tenantId) {
       await admin(actor); storage(); const tenant = await tenantFor(tenantId);
-      return output(await repository.getTenantCrm(tenantId) || defaults(tenant), tenant);
+      return output(await repository.getTenantCrm(tenantId) || defaults(tenant), tenant, now());
     },
     async saveAdmin(actor, tenantId, raw) {
       const user = await admin(actor); storage(); const tenant = await tenantFor(tenantId);
@@ -83,6 +97,10 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
       const saved = await repository.updateTenantCrm(tenantId, previous => {
         const current = previous || defaults(tenant), next = { ...current };
         if (raw.billingAddress !== undefined) next.billingAddress = normalizeCrmBillingAddress(raw.billingAddress);
+        if (raw.commercialStartDate !== undefined) {
+          if (!validCommercialDate(raw.commercialStartDate)) throw invalid('Informe uma data válida de início comercial.');
+          next.commercialStartDate = raw.commercialStartDate;
+        }
         if (raw.personType !== undefined) next.personType = choice(raw.personType, ['pf', 'pj'], 'tipo de pessoa');
         for (const [name, label, max] of [['legalName', 'nome ou razão social', 160], ['contactName', 'contato', 120], ['email', 'e-mail', 254], ['notes', 'observações', 2000]]) if (raw[name] !== undefined) next[name] = text(raw[name], label, max);
         if (next.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email)) throw invalid('Informe um e-mail válido.');
@@ -115,7 +133,7 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
         return { ...next, createdAt: current.createdAt || at, updatedAt: at, updatedBy: user.uid };
       });
       await repository.appendAudit({ actorUid: user.uid, tenantId, action: 'tenant.crm_saved', at });
-      return output(saved, tenant);
+      return output(saved, tenant, now());
     },
   };
 }

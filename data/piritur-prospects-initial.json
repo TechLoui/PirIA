@@ -1,0 +1,18 @@
+[
+  { "id": "initial-casa-vila-zanotto", "name": "Casa e Vila Zanotto" },
+  { "id": "initial-rancho-do-ralf", "name": "Rancho do Ralf" },
+  { "id": "initial-vila-velha", "name": "Vila Velha" },
+  { "id": "initial-caminho-dos-pireneus", "name": "Caminho dos Pireneus" },
+  { "id": "initial-pousada-lara", "name": "Pousada Lara" },
+  { "id": "initial-vila-rica", "name": "Vila Rica" },
+  { "id": "initial-pousada-fenix", "name": "Pousada Fênix" },
+  { "id": "initial-choupanas-da-lagoa", "name": "Choupanas da Lagoa" },
+  { "id": "initial-vagafogo", "name": "Vagafogo" },
+  { "id": "initial-restaurante-serra-colonial", "name": "Restaurante Serra Colonial" },
+  { "id": "initial-papelaria-santiago", "name": "Papelaria Santiago" },
+  { "id": "initial-real-homecenter", "name": "Real Homecenter" },
+  { "id": "initial-bazar-flor", "name": "Bazar Flor" },
+  { "id": "initial-tora-preco-centro", "name": "Tora Preço Centro" },
+  { "id": "initial-tora-preco-bonfim", "name": "Tora Preço Bonfim" },
+  { "id": "initial-mercado-sao-judas", "name": "Mercado São Judas" }
+]

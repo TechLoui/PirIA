@@ -2,7 +2,7 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const apiRoot = '/api/nagabot';
-  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [], providers: { payments: [], pms: [] }, paymentWizard: null, billingSubscriptions: [] };
+  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [], providers: { payments: [], pms: [] }, paymentWizard: null, billingSubscriptions: [], crmView: 'clients' };
   const modules = { atendimento: 'Atendimento', whatsapp: 'WhatsApp', ia: 'Inteligência artificial', leads: 'Leads', relatorios: 'Relatórios', propriedades: 'Propriedades', reservas: 'Reservas', checkout: 'Checkout' };
   const coreModules = ['atendimento', 'whatsapp', 'ia', 'leads', 'relatorios'];
   const tenantModes = [['atendimento', 'Atendimento'], ['hospedagem', 'Hospedagem'], ['gastronomia', 'Restaurantes e gastronomia'], ['experiencias', 'Passeios e experiências'], ['comercio', 'Comércio e artesanato'], ['servicos', 'Serviços']];
@@ -155,10 +155,12 @@
   }
   function crmPage(data) {
     if (!window.PiriturCRM) return empty('Atualize a central.', 'Atualize a página para carregar os relacionamentos do Piritur.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
+    const ticket = state.ticket;
     return window.PiriturCRM.create({ profiles: data.profiles, api, selectedTenant: state.selected, dialog: { open: openDialog, close: closeDialog, guidedForm }, toast,
+      initialView: state.crmView, onViewChange: view => { state.crmView = view; },
       addClient: () => openTenant(), onSaved: () => state.page === 'crm' ? renderPage() : Promise.resolve(),
       openBilling: id => { state.selected = id; navigate('financeiro'); },
-      clearScope: () => { state.selected = ''; navigate('crm'); }, isCurrent: () => state.page === 'crm' && isSuper()
+      clearScope: () => { state.selected = ''; navigate('crm'); }, isCurrent: () => state.ticket === ticket && state.page === 'crm' && isSuper()
     });
   }
   function overviewPage() {

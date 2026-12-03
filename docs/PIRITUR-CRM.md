@@ -10,7 +10,7 @@ Somente o administrador geral ativo pode consultar e editar o CRM. Cada operaç�
 - `GET /api/nagabot/admin/tenants/:id/crm`: `{ profile }`.
 - `PUT /api/nagabot/admin/tenants/:id/crm`: edição parcial; retorna `{ profile }`.
 
-O perfil retornado contém `id`, `tenantId`, `tenantName`, `personType`, `legalName`, `documentMasked`, `documentConfigured`, `contactName`, `email`, `phone`, `billingAddress`, `stage`, `partnerStatus`, `isFeatured`, `paymentMethod`, `nextContactDate`, `notes` e `updatedAt`. O resumo contém `total`, `configured`, `activePartners`, `featured` e `byStage`.
+O perfil retornado contém `id`, `tenantId`, `tenantName`, `personType`, `legalName`, `documentMasked`, `documentConfigured`, `contactName`, `email`, `phone`, `billingAddress`, `stage`, `partnerStatus`, `isFeatured`, `paymentMethod`, `nextContactDate`, `commercialStartDate`, `commercialTerms`, `notes` e `updatedAt`. O resumo contém `total`, `configured`, `activePartners`, `featured` e `byStage`.
 
 Campos aceitos no PUT:
 
@@ -28,6 +28,7 @@ Campos aceitos no PUT:
 | `isFeatured` | Booleano; exige parceria ativa; inicial `false` |
 | `paymentMethod` | `boleto`, `pix`, `credit_card` ou `not_defined`; inicial `not_defined` |
 | `nextContactDate` | Opcional; data real em `YYYY-MM-DD` |
+| `commercialStartDate` | Opcional; data de adesão em `YYYY-MM-DD`, usada para calcular a revisão comercial após 12 meses |
 | `notes` | Até 2.000 caracteres |
 
 Omitir `document` preserva o documento existente. Enviar `document: ""` remove o documento. Alterar PF/PJ quando há documento exige substituí-lo ou removê-lo explicitamente. Nenhum endpoint devolve o documento integral, mesmo ao administrador geral.
@@ -45,6 +46,8 @@ O documento é cifrado com AES-256-GCM pelo cofre existente. O contexto inclui c
 Ativar uma parceria representa aprovação comercial manual. Não confirma pagamento nem altera o estado financeiro da assinatura. A suspensão do cliente retira sua elegibilidade pública mesmo que a parceria esteja marcada como ativa.
 
 ## Assinaturas e boletos
+
+A proposta inicial é R$ 60 por mês para pessoa jurídica/plano geral ou R$ 30 por mês para pessoa física, durante os primeiros 12 meses de adesão. `commercialTerms` é calculado pelo servidor com valor sugerido, início, data da revisão e sinalização de revisão necessária. O campo é somente leitura: não configura preço no iPag, não modifica contratos existentes e não ativa cobrança por clique ao completar o período. A área **Prospecção** e a agenda de **Retornos** organizam contatos antes da contratação, sem criar tenants ou acessos; consulte [PIRITUR-PROSPECCAO.md](PIRITUR-PROSPECCAO.md).
 
 `paymentMethod` é apenas a preferência comercial de pagamento. Salvar `boleto` não emite boleto, cria cobrança, abre conta ou cria assinatura. A vinculação e consulta de assinaturas existentes permanece na área financeira já implementada; novas configurações financeiras continuam iniciando no ambiente de testes (`sandbox`). Nenhuma integração ou credencial financeira é alterada ao salvar o CRM.
 
