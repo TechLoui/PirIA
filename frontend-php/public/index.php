@@ -32,7 +32,7 @@ $categories = [
   <title>PiriTur · Piri, do seu jeito.</title>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-1">
-  <link rel="stylesheet" href="/assets/piritur/site.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/site.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-1"></script>
   <script defer src="/assets/piritur/site.js?v=1"></script>
   <script defer src="/assets/piritur/explore.js?v=1"></script>
@@ -90,7 +90,18 @@ $categories = [
 
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title">
       <div class="companion-portrait"><span class="companion-orbit" aria-hidden="true"></span><img src="/piria/assets/brand/piria-mascot.webp" alt="A mascote da PirIA, inspirada nos mascarados de Pirenópolis." width="900" height="1080" loading="lazy" decoding="async"><span class="companion-label"><img src="/piria/assets/brand/piria-symbol.png" alt="" width="32" height="32">Pirenópolis na conversa.</span></div>
-      <div class="companion-copy"><p class="eyebrow">UMA COMPANHIA PARA A VIAGEM</p><h2 id="companion-title">Seu Piri começa<br><em>com uma conversa.</em></h2><p>Conte o que você quer viver. A assistente do PiriTur ajuda a encontrar caminhos no catálogo da cidade.</p><div class="conversation-preview" aria-label="Exemplo ilustrativo de conversa"><p class="preview-user">“Quero natureza e um lugar para almoçar.”</p><p class="preview-piria"><img src="/piria/assets/brand/piria-symbol.png" alt="" width="25" height="25">A próxima descoberta pode começar com uma pergunta.</p><span>Exemplo ilustrativo · converse no balão</span></div><button class="button button-forest" type="button" data-open-piria>Conversar com a PirIA</button><small>A PirIA orienta com informações do catálogo. Reservas e pagamentos são confirmados pelos canais de cada negócio.</small></div>
+      <div class="companion-copy">
+        <p class="eyebrow">UMA COMPANHIA PARA A VIAGEM</p>
+        <h2 id="companion-title">O que você quer<br><em>viver em Piri?</em></h2>
+        <p>Cachoeiras, sabores goianos e histórias pelas ruas de pedra. Conte do que você gosta: a PirIA ajuda a descobrir os lugares que combinam com seu ritmo.</p>
+        <div class="conversation-preview" aria-label="Exemplo ilustrativo de conversa">
+          <p class="preview-user">“Quero uma cachoeira de manhã e um almoço gostoso depois.”</p>
+          <p class="preview-piria"><img src="/piria/assets/brand/piria-symbol.png" alt="" width="25" height="25">Você prefere uma trilha ou um acesso mais tranquilo até a cachoeira?</p>
+          <span>Conversa ilustrativa · comece a sua</span>
+        </div>
+        <button class="button button-forest" type="button" data-open-piria>Conversar com a PirIA</button>
+        <small>Horários, valores e reservas devem ser confirmados com cada estabelecimento.</small>
+      </div>
     </section>
 
     <section class="business-section container" aria-labelledby="business-title"><div class="business-invite"><div><p class="eyebrow light">PARA QUEM FAZ PIRI ACONTECER</p><h2 id="business-title">Seu negócio faz parte<br>dessa história.</h2><p>Apresente sua empresa e conheça a proposta de participação no PiriTur.</p></div><a class="button button-cream" href="/piria/">Quero meu negócio no PiriTur</a></div></section>

@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v1',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v2',
     [switch]$Check
 )
 
@@ -15,7 +15,7 @@ $piriturPrivatePolicy = "Require all denied" + [Environment]::NewLine
 $piriturMaxBytes = 50MB
 
 if (!$piriturOutput.StartsWith($piriturOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v2 para outra versao.'
+    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v3 para outra versao.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -200,7 +200,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piriturOutput) -or (Test-Path -LiteralPath $piriturZip)) {
-    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v2 para outra versao.'
+    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v3 para outra versao.'
 }
 [System.IO.Directory]::CreateDirectory($piriturOutput) | Out-Null
 foreach ($piriturInput in $piriturInputs) {
