@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 
-const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes'];
+const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'billingAddress'];
 const stages = ['lead', 'contacted', 'proposal', 'active', 'paused'];
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'invalid_crm_profile');
@@ -13,6 +13,19 @@ const choice = (value, values, label) => {
   if (!values.includes(value)) throw invalid(`Selecione uma opção válida para ${label}.`);
   return value;
 };
+const emptyAddress = () => ({ street: '', number: '', district: '', city: '', state: '', zipcode: '', complement: '' });
+export function normalizeCrmBillingAddress(raw) {
+  if (raw === null) return emptyAddress();
+  const limits = { street: 120, number: 20, district: 80, city: 100, state: 2, zipcode: 10, complement: 80 };
+  if (!plain(raw) || Object.keys(raw).some(key => !Object.hasOwn(limits, key))) throw invalid('Confira o endereço de cobrança.');
+  const address = emptyAddress();
+  for (const [key, max] of Object.entries(limits)) if (raw[key] !== undefined) address[key] = text(raw[key], 'endereço de cobrança', max);
+  address.state = address.state.toUpperCase();
+  if (address.state && !['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'].includes(address.state)) throw invalid('Selecione uma UF brasileira válida.');
+  if (address.zipcode && !/^\d{5}-?\d{3}$/.test(address.zipcode)) throw invalid('Informe o CEP com oito dígitos.');
+  address.zipcode = address.zipcode.replace('-', '');
+  return address;
+}
 
 function validDocument(value, personType) {
   if (typeof value !== 'string' || value.length > 32 || (personType === 'pf' ? /[^\d.\-/\s]/ : /[^A-Za-z\d.\-/\s]/).test(value)) throw invalid('Informe um CPF ou CNPJ válido para o tipo de pessoa selecionado.');
@@ -30,13 +43,13 @@ function validDocument(value, personType) {
   return digits;
 }
 
-const defaults = tenant => ({ id: tenant.id, tenantId: tenant.id, personType: 'pj', legalName: tenant.name || '', contactName: '', email: '', phone: '', stage: 'lead', partnerStatus: 'inactive', isFeatured: false, paymentMethod: 'not_defined', nextContactDate: '', notes: '', documentMasked: '', documentVersion: '', sealedDocument: null, createdAt: '', updatedAt: '' });
+const defaults = tenant => ({ id: tenant.id, tenantId: tenant.id, personType: 'pj', legalName: tenant.name || '', contactName: '', email: '', phone: '', stage: 'lead', partnerStatus: 'inactive', isFeatured: false, paymentMethod: 'not_defined', nextContactDate: '', notes: '', billingAddress: emptyAddress(), documentMasked: '', documentVersion: '', sealedDocument: null, createdAt: '', updatedAt: '' });
 const output = (value, tenant) => Object.fromEntries(Object.entries({
   id: tenant.id, tenantId: tenant.id, tenantName: tenant.name || '', personType: value.personType,
   legalName: value.legalName, documentMasked: value.documentMasked, documentConfigured: Boolean(value.sealedDocument),
   contactName: value.contactName, email: value.email, phone: value.phone, stage: value.stage,
   partnerStatus: value.partnerStatus, isFeatured: value.isFeatured, paymentMethod: value.paymentMethod,
-  nextContactDate: value.nextContactDate, notes: value.notes, updatedAt: value.updatedAt,
+  nextContactDate: value.nextContactDate, notes: value.notes, billingAddress: value.billingAddress ? normalizeCrmBillingAddress(value.billingAddress) : emptyAddress(), updatedAt: value.updatedAt,
 }));
 
 export function createTenantCrmService({ repository, vault, now = Date.now }) {
@@ -69,6 +82,7 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
       const at = new Date(now()).toISOString();
       const saved = await repository.updateTenantCrm(tenantId, previous => {
         const current = previous || defaults(tenant), next = { ...current };
+        if (raw.billingAddress !== undefined) next.billingAddress = normalizeCrmBillingAddress(raw.billingAddress);
         if (raw.personType !== undefined) next.personType = choice(raw.personType, ['pf', 'pj'], 'tipo de pessoa');
         for (const [name, label, max] of [['legalName', 'nome ou razão social', 160], ['contactName', 'contato', 120], ['email', 'e-mail', 254], ['notes', 'observações', 2000]]) if (raw[name] !== undefined) next[name] = text(raw[name], label, max);
         if (next.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(next.email)) throw invalid('Informe um e-mail válido.');

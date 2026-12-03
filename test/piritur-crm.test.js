@@ -3,8 +3,23 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { createMemoryRepository, createFirestoreRepository } from '../src/nagabot/repository.js';
 import { createVault } from '../src/nagabot/vault.js';
-import { createTenantCrmService } from '../src/nagabot/crm.js';
+import { createTenantCrmService, normalizeCrmBillingAddress } from '../src/nagabot/crm.js';
 import { createNagabotApp } from '../src/nagabot/app.js';
+
+test('billing address is optional for CRM, normalized without external CEP lookup and excluded from public partnership data', async () => {
+  const { crm, repository } = await fixture();
+  const address = { street: 'Rua de teste', number: '10', district: 'Centro', city: 'Pirenópolis', state: 'go', zipcode: '72980-000', complement: '' };
+  const profile = await crm.saveAdmin('root', 'a', { billingAddress: address, partnerStatus: 'active', isFeatured: true });
+  assert.deepEqual(profile.billingAddress, { ...address, state: 'GO', zipcode: '72980000' });
+  await crm.saveAdmin('root', 'a', { notes: 'Endereço preservado.' });
+  assert.equal((await crm.getAdmin('root', 'a')).billingAddress.street, 'Rua de teste');
+  assert.ok(!JSON.stringify(await repository.listPublicPartners()).includes('Rua de teste'));
+  assert.throws(() => normalizeCrmBillingAddress({ ...address, zipcode: '123' }), { code: 'invalid_crm_profile' });
+  assert.throws(() => normalizeCrmBillingAddress({ ...address, state: 'XX' }), { code: 'invalid_crm_profile' });
+  assert.throws(() => normalizeCrmBillingAddress({ ...address, providerUrl: 'https://attacker.invalid' }), { code: 'invalid_crm_profile' });
+  const cleared = await crm.saveAdmin('root', 'a', { billingAddress: null });
+  assert.equal(cleared.billingAddress.street, '');
+});
 
 function firestoreFixture() {
   const records = new Map(), accesses = [];

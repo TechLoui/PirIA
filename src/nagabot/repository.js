@@ -55,13 +55,17 @@ function businessRecord(value, id) {
   if (!plain(value) || value.id !== validId(id)) throw identityConflict();
   return value;
 }
-const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
+const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'billingAddress', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
 function crmRecord(value, id) {
   if (!plain(value) || value.id !== validId(id) || value.tenantId !== id) throw identityConflict();
   if (Object.keys(value).some(key => !crmFields.includes(key))) throw invalidRecord();
   if (!['pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'active', 'paused'].includes(value.stage) || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean' || value.isFeatured && value.partnerStatus !== 'active' || !['boleto', 'pix', 'credit_card', 'not_defined'].includes(value.paymentMethod)) throw invalidRecord();
   const sizes = { legalName: 160, contactName: 120, email: 254, phone: 13, nextContactDate: 10, notes: 2000 };
   if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max)) throw invalidRecord();
+  if (value.billingAddress !== undefined) {
+    const address = value.billingAddress, limits = { street: 120, number: 20, district: 80, city: 100, state: 2, zipcode: 8, complement: 80 };
+    if (!plain(address) || Object.keys(address).some(key => !Object.hasOwn(limits, key)) || Object.entries(limits).some(([key, max]) => typeof address[key] !== 'string' || address[key].length > max)) throw invalidRecord();
+  }
   if (value.sealedDocument) {
     const wire = value.sealedDocument;
     if (!plain(wire) || Object.keys(wire).some(key => !['schema', 'algorithm', 'iv', 'tag', 'ciphertext'].includes(key)) || wire.schema !== 1 || wire.algorithm !== 'aes-256-gcm' || ![wire.iv, wire.tag, wire.ciphertext].every(item => typeof item === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(item)) || Buffer.from(wire.iv, 'base64').length !== 12 || Buffer.from(wire.tag, 'base64').length !== 16 || wire.ciphertext.length > 512) throw invalidRecord();
@@ -119,10 +123,50 @@ function mergeBillingEvent(previous, value) {
   return { ...next, firstObservedAt: current.firstObservedAt };
 }
 
+// The local charge key is independent of the provider reference. It remains
+// reserved after an uncertain response, including across processes/restarts.
+const boletoKey = value => createHash('sha256').update(JSON.stringify([value.tenantId, value.period, value.environment])).digest('hex');
+const canonical = value => Array.isArray(value) ? value.map(canonical) : plain(value) ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
+export const platformBoletoProfileHash = (tenant, crm) => createHash('sha256').update(JSON.stringify(canonical([tenant, crm]))).digest('hex');
+const boletoStatuses = ['draft', 'issuing', 'pending', 'requires_review', 'needs_reconciliation'];
+const boletoFields = ['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'customerVersion', 'sealedCustomer', 'profileHash', 'configHash', 'status', 'expiresAt', 'createdAt', 'updatedAt', 'createdBy', 'issuedBy', 'lastErrorCode', 'result'];
+const boletoImmutable = ['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'customerVersion', 'sealedCustomer', 'profileHash', 'configHash', 'expiresAt', 'createdAt', 'createdBy'];
+function boletoRecord(value, id = value?.id, previous) {
+  if (!plain(value) || value.id !== validId(id) || Object.keys(value).some(key => !boletoFields.includes(key))) throw invalidRecord();
+  validId(value.tenantId); validId(value.createdBy); validId(value.customerVersion);
+  if (value.issuedBy !== null) validId(value.issuedBy);
+  if (value.provider !== 'ipag' || !['sandbox', 'production'].includes(value.environment) || !/^20\d{2}-(?:0[1-9]|1[0-2])$/.test(value.period) || !Number.isSafeInteger(value.amountCents) || value.amountCents < 1 || value.amountCents > 100_000_000 || !billingDate(value.dueDate) || !value.dueDate || !boletoStatuses.includes(value.status)) throw invalidRecord();
+  if (typeof value.tenantName !== 'string' || value.tenantName.length > 160 || typeof value.description !== 'string' || value.description.length < 1 || value.description.length > 160 || /[\x00-\x1f\x7f]/.test(value.description) || typeof value.reference !== 'string' || !/^[a-f0-9]{16}$/.test(value.reference)) throw invalidRecord();
+  if (!['profileHash', 'configHash'].every(key => typeof value[key] === 'string' && /^[a-f0-9]{64}$/.test(value[key])) || !['expiresAt', 'createdAt', 'updatedAt'].every(key => observedDate(value[key])) || !['', 'boleto_issue_rejected', 'boleto_reconciliation_required'].includes(value.lastErrorCode)) throw invalidRecord();
+  if (typeof value.documentMasked !== 'string' || !/^(?:\*\*\*\.\*\*\*\.\*\*\*-|\*\*\.\*\*\*\.\*\*\*\/\*\*\*\*-)\d{2}$/.test(value.documentMasked)) throw invalidRecord();
+  const wire = value.sealedCustomer;
+  if (!plain(wire) || Object.keys(wire).some(key => !['schema', 'algorithm', 'iv', 'tag', 'ciphertext'].includes(key)) || wire.schema !== 1 || wire.algorithm !== 'aes-256-gcm' || ![wire.iv, wire.tag, wire.ciphertext].every(item => typeof item === 'string' && /^[A-Za-z0-9+/]+={0,2}$/.test(item)) || Buffer.from(wire.iv, 'base64').length !== 12 || Buffer.from(wire.tag, 'base64').length !== 16 || wire.ciphertext.length > 16000) throw invalidRecord();
+  if (value.result !== null) {
+    const result = value.result, fields = ['externalId', 'paymentUrl', 'digitableLine', 'barcode'];
+    if (!plain(result) || Object.keys(result).some(key => !fields.includes(key)) || fields.some(key => typeof result[key] !== 'string') || !/^[1-9]\d{0,29}$/.test(result.externalId) || result.paymentUrl.length > 2048 || !/^\d{0,60}$/.test(result.digitableLine) || !/^\d{0,60}$/.test(result.barcode)) throw invalidRecord();
+    if (result.paymentUrl) { let url; try { url = new URL(result.paymentUrl); } catch { throw invalidRecord(); } if (url.protocol !== 'https:' || url.username || url.password) throw invalidRecord(); }
+  }
+  if (previous && boletoImmutable.some(key => JSON.stringify(canonical(previous[key])) !== JSON.stringify(canonical(value[key])))) throw identityConflict();
+  return value;
+}
+function reserveBoleto(current, { at, actorUid, profileHash }, tenantValue, crmValue, actor) {
+  if (current.status !== 'draft') return false;
+  if (!actor || actor.uid !== actorUid || actor.status !== 'active' || actor.platformRole !== 'superadmin') throw Object.assign(new Error('Esta ação exige o administrador geral.'), { status: 403, code: 'superadmin_required' });
+  if (!observedDate(at) || current.expiresAt <= at) throw Object.assign(new Error('A prévia expirou. Gere uma nova prévia.'), { status: 422, code: 'boleto_preview_expired' });
+  if (current.profileHash !== profileHash || current.profileHash !== platformBoletoProfileHash(tenantValue, crmValue)) throw Object.assign(new Error('O cadastro foi alterado. Gere uma nova prévia.'), { status: 422, code: 'boleto_preview_changed' });
+  return true;
+}
+function finishBoleto(previous, fn) {
+  if (previous.status !== 'issuing') return previous;
+  const next = record(fn(copy(previous))); boletoRecord(next, previous.id, previous);
+  if (!['draft', 'pending', 'requires_review', 'needs_reconciliation'].includes(next.status)) throw invalidRecord();
+  return next;
+}
+
 /** Only for explicit local demonstration/tests. No disk or external services. */
 export function createMemoryRepository() {
   const tenants = new Map(), users = new Map(), integrations = new Map(), businesses = new Map(), audit = [], revocations = new Map();
-  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map(), tenantCrm = new Map();
+  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map(), tenantCrm = new Map(), boletos = new Map(), boletoBindings = new Map();
   let queue = Promise.resolve();
   const serial = work => { const next = queue.then(work); queue = next.catch(() => {}); return next; };
   const key = (tenantId, kind, provider) => [tenantId, kind, provider].map(validId).join('/');
@@ -177,6 +221,22 @@ export function createMemoryRepository() {
       if (values.length > limit) throw paginationRequired();
       return values.map(value => copy(billingEventRecord(value, value.id))).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
     },
+    async getPlatformBoleto(id) { const value = boletos.get(validId(id)); return value ? copy(boletoRecord(value, id)) : null; },
+    async listPlatformBoletos(options) {
+      const { tenantId, limit } = billingEventOptions(options), values = [...boletos.values()].filter(value => tenantId === undefined || value.tenantId === tenantId);
+      if (values.length > limit) throw paginationRequired();
+      return values.map(value => copy(boletoRecord(value))).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+    },
+    createPlatformBoleto(value) { return serial(() => { const next = record(value); boletoRecord(next); if (next.status !== 'draft') throw invalidRecord(); if (boletos.has(next.id)) throw conflict(); boletos.set(next.id, next); return copy(next); }); },
+    reservePlatformBoleto(id, options) { return serial(() => {
+      validId(id); const value = boletos.get(id); if (!value) throw invalidRecord(); const current = boletoRecord(copy(value), id);
+      if (!reserveBoleto(current, options, tenants.get(current.tenantId), tenantCrm.get(current.tenantId), users.get(options.actorUid))) return { reserved: false, boleto: current };
+      const key = boletoKey(current), binding = boletoBindings.get(key), existing = binding && boletos.get(binding);
+      if (existing && existing.status !== 'draft') return { reserved: false, boleto: copy(boletoRecord(existing)) };
+      const next = { ...current, status: 'issuing', issuedBy: options.actorUid, updatedAt: options.at, lastErrorCode: '' }; boletoRecord(next, id, current);
+      boletoBindings.set(key, id); boletos.set(id, next); return { reserved: true, boleto: copy(next) };
+    }); },
+    finishPlatformBoleto(id, fn) { return serial(() => { const current = boletos.get(validId(id)); if (!current) throw invalidRecord(); boletoRecord(current, id); const next = finishBoleto(current, fn); boletos.set(id, next); return copy(next); }); },
     async appendAudit(value) { audit.push(record({ ...value, id: randomUUID() })); },
     async revokeSession(digest, expiresAt) { revocations.set(validId(digest), expiresAt); },
     async isSessionRevoked(digest) { return revocations.has(validId(digest)); },
@@ -195,6 +255,8 @@ export function createFirestoreRepository(db) {
   const catalogueState = root.collection('catalogueState').doc('main');
   const subscription = id => root.collection('platformSubscriptions').doc(validId(id));
   const crm = id => root.collection('tenantCrm').doc(validId(id));
+  const boleto = id => root.collection('platformBoletos').doc(validId(id));
+  const boletoBinding = value => root.collection('platformBoletoBindings').doc(boletoKey(value));
   let catalogueCache;
   const integration = (tid, kind, provider) => tenant(tid).collection('integrations').doc(`${validId(kind)}_${validId(provider)}`);
   const read = async (ref, validate) => { const doc = await ref.get(); return doc.exists ? validate(doc.data(), doc.id) : null; };
@@ -286,6 +348,38 @@ export function createFirestoreRepository(db) {
       const result = await query.limit(limit + 1).get();
       if (result.size > limit) throw paginationRequired();
       return result.docs.map(doc => billingEventRecord(doc.data(), doc.id)).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
+    },
+    getPlatformBoleto: id => read(boleto(id), boletoRecord),
+    async listPlatformBoletos(options) {
+      const { tenantId, limit } = billingEventOptions(options); let query = root.collection('platformBoletos');
+      if (tenantId !== undefined) query = query.where('tenantId', '==', tenantId);
+      const result = await query.limit(limit + 1).get(); if (result.size > limit) throw paginationRequired();
+      return result.docs.map(doc => boletoRecord(doc.data(), doc.id)).sort((a, b) => b.createdAt.localeCompare(a.createdAt) || a.id.localeCompare(b.id));
+    },
+    createPlatformBoleto(value) {
+      const next = record(value); boletoRecord(next); if (next.status !== 'draft') throw invalidRecord();
+      return db.runTransaction(async tx => { const ref = boleto(next.id), previous = await tx.get(ref); if (previous.exists) throw conflict(); tx.set(ref, next); return next; });
+    },
+    reservePlatformBoleto(id, options) {
+      return db.runTransaction(async tx => {
+        const ref = boleto(id), previous = await tx.get(ref); if (!previous.exists) throw invalidRecord(); const current = boletoRecord(previous.data(), id);
+        if (current.status !== 'draft') return { reserved: false, boleto: current };
+        // All reads precede writes; no transaction spans a provider request.
+        const [tenantSnapshot, crmSnapshot, actorSnapshot, binding] = await Promise.all([tx.get(tenant(current.tenantId)), tx.get(crm(current.tenantId)), tx.get(user(options.actorUid)), tx.get(boletoBinding(current))]);
+        if (!reserveBoleto(current, options, tenantSnapshot.exists ? tenantRecord(tenantSnapshot.data(), current.tenantId) : null, crmSnapshot.exists ? crmRecord(crmSnapshot.data(), current.tenantId) : null, actorSnapshot.exists ? userRecord(actorSnapshot.data(), options.actorUid) : null)) return { reserved: false, boleto: current };
+        if (binding.exists) {
+          const ownerId = validId(binding.data().boletoId), existing = await tx.get(boleto(ownerId));
+          if (!existing.exists) throw invalidRecord();
+          const owned = boletoRecord(existing.data(), ownerId);
+          if (boletoKey(owned) !== boletoKey(current)) throw identityConflict();
+          if (owned.status !== 'draft') return { reserved: false, boleto: owned };
+        }
+        const next = { ...current, status: 'issuing', issuedBy: options.actorUid, updatedAt: options.at, lastErrorCode: '' }; boletoRecord(next, id, current);
+        tx.set(boletoBinding(current), { tenantId: current.tenantId, period: current.period, environment: current.environment, boletoId: id }); tx.set(ref, next); return { reserved: true, boleto: next };
+      });
+    },
+    finishPlatformBoleto(id, fn) {
+      return db.runTransaction(async tx => { const ref = boleto(id), previous = await tx.get(ref); if (!previous.exists) throw invalidRecord(); const current = boletoRecord(previous.data(), id), next = finishBoleto(current, fn); tx.set(ref, next); return next; });
     },
     publicChatUsageAvailable: true,
     async listPublicChatUsage(options) {

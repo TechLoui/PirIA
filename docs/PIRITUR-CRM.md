@@ -10,7 +10,7 @@ Somente o administrador geral ativo pode consultar e editar o CRM. Cada operaç�
 - `GET /api/nagabot/admin/tenants/:id/crm`: `{ profile }`.
 - `PUT /api/nagabot/admin/tenants/:id/crm`: edição parcial; retorna `{ profile }`.
 
-O perfil retornado contém `id`, `tenantId`, `tenantName`, `personType`, `legalName`, `documentMasked`, `documentConfigured`, `contactName`, `email`, `phone`, `stage`, `partnerStatus`, `isFeatured`, `paymentMethod`, `nextContactDate`, `notes` e `updatedAt`. O resumo contém `total`, `configured`, `activePartners`, `featured` e `byStage`.
+O perfil retornado contém `id`, `tenantId`, `tenantName`, `personType`, `legalName`, `documentMasked`, `documentConfigured`, `contactName`, `email`, `phone`, `billingAddress`, `stage`, `partnerStatus`, `isFeatured`, `paymentMethod`, `nextContactDate`, `notes` e `updatedAt`. O resumo contém `total`, `configured`, `activePartners`, `featured` e `byStage`.
 
 Campos aceitos no PUT:
 
@@ -22,6 +22,7 @@ Campos aceitos no PUT:
 | `contactName` | Até 120 caracteres |
 | `email` | Opcional; válido, até 254 caracteres |
 | `phone` | Opcional; 11 a 13 dígitos, aceita formatação brasileira |
+| `billingAddress` | Objeto opcional com `street`, `number`, `district`, `city`, `state`, `zipcode` e `complement`; `null` limpa o endereço |
 | `stage` | `lead`, `contacted`, `proposal`, `active` ou `paused`; inicial `lead` |
 | `partnerStatus` | `inactive` ou `active`; inicial `inactive` |
 | `isFeatured` | Booleano; exige parceria ativa; inicial `false` |
@@ -30,6 +31,8 @@ Campos aceitos no PUT:
 | `notes` | Até 2.000 caracteres |
 
 Omitir `document` preserva o documento existente. Enviar `document: ""` remove o documento. Alterar PF/PJ quando há documento exige substituí-lo ou removê-lo explicitamente. Nenhum endpoint devolve o documento integral, mesmo ao administrador geral.
+
+O endereço comercial aceita rua até 120 caracteres, número até 20, bairro até 80, cidade até 100 e complemento até 80. A UF é normalizada para maiúsculas e deve ser brasileira; o CEP aceita formatação com hífen e é armazenado com oito dígitos. Campos vazios são permitidos no CRM. A emissão de boleto exige endereço completo e respeita limites menores do iPag, detalhados em [IPAG-BOLETO.md](IPAG-BOLETO.md).
 
 A validação do CNPJ alfanumérico segue o [manual técnico da Receita Federal](https://www.gov.br/receitafederal/pt-br/centrais-de-conteudo/publicacoes/documentos-tecnicos/cnpj/manual-dv-cnpj.pdf): conversão dos caracteres por ASCII menos 48 e cálculo módulo 11. Letras minúsculas são normalizadas para maiúsculas antes de cifrar.
 
@@ -43,6 +46,16 @@ Ativar uma parceria representa aprovação comercial manual. Não confirma pagam
 
 ## Assinaturas e boletos
 
-`paymentMethod` é apenas a preferência comercial de pagamento. Salvar `boleto` não emite boleto, cria cobrança, abre conta ou cria assinatura. A emissão remota continua indisponível. A vinculação e consulta de assinaturas existentes permanece na área financeira já implementada; novas configurações financeiras continuam iniciando no ambiente de testes (`sandbox`). Nenhuma integração ou credencial financeira é alterada pelo CRM.
+`paymentMethod` é apenas a preferência comercial de pagamento. Salvar `boleto` não emite boleto, cria cobrança, abre conta ou cria assinatura. A vinculação e consulta de assinaturas existentes permanece na área financeira já implementada; novas configurações financeiras continuam iniciando no ambiente de testes (`sandbox`). Nenhuma integração ou credencial financeira é alterada ao salvar o CRM.
+
+O fluxo administrativo de boleto está implementado em uma ação separada: o administrador geral prepara uma prévia com competência, valor, vencimento e descrição, confere o pagador salvo no CRM e confirma explicitamente a emissão. A prévia expira em 15 minutos, exibe o documento mascarado e não faz chamada financeira. Mudanças no cadastro ou na configuração exigem uma nova prévia. O histórico e as ações de emissão permanecem exclusivos do administrador geral; administradores de estabelecimentos não têm acesso.
+
+A emissão fica bloqueada sem `PIRIA_IPAG_BOLETO_CALLBACK_URL` apontando para um receptor configurado e homologado; produção exige também `PIRIA_IPAG_BOLETO_LIVE_ENABLED=true`. Esta entrega não implementa esse receptor, baixa, conciliação automática ou recorrência. O CNPJ alfanumérico permanece aceito no CRM e bloqueado especificamente na emissão até homologação do método de boleto. A documentação completa das rotas, da configuração e dos limites está em [IPAG-BOLETO.md](IPAG-BOLETO.md).
+
+A reserva exclusiva por cliente, competência e ambiente impede emissões concorrentes ou repetidas. Resultado incerto exige conferência manual no iPag e mantém o bloqueio. Emitir não confirma recebimento: `paymentConfirmed` permanece falso, nenhum evento de receita é criado e parceria/destaque não mudam automaticamente. Não há envio automático de boleto por e-mail ou WhatsApp.
+
+## Validação
+
+A suíte conjunta de backend e descoberta teve 195 testes aprovados. Os testes de boleto usam transporte simulado, incluindo persistência, concorrência e falhas, sem emitir boleto real ou de sandbox. Os handlers da interface foram exercitados offline, sem navegador. O smoke HTTP de demonstração conferiu uma prévia com documento mascarado e zero emissões. A revisão visual dos novos formulários ainda precisa ser realizada no navegador.
 
 Validação local: `node --test test/piritur-crm.test.js`.
