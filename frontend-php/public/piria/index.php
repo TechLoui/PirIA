@@ -52,7 +52,7 @@ $questions = [
   <link rel="stylesheet" href="assets/header.css?v=15">
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
-  <link rel="stylesheet" href="assets/customer-support.css?v=14">
+  <link rel="stylesheet" href="assets/customer-support.css?v=15">
   <link rel="stylesheet" href="assets/assistant.css?v=15">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=1">
@@ -86,7 +86,6 @@ $questions = [
           <a class="hero-secondary" href="#beneficios">Conhecer a proposta</a>
         </div>
       </div>
-      <a class="hero-photo-credit" href="assets/credits.txt" target="_blank" rel="noopener noreferrer">Montagem ilustrativa de Pirenópolis · Créditos ↗</a>
     </section>
     <div class="positioning-strip shell"><span>Pirenópolis na conversa.</span><p>Negócios locais. <strong>Novas conexões.</strong></p><a href="#a-piria" aria-label="Conhecer a PirIA"><span aria-hidden="true">↓</span></a></div>
     <section class="platform-section shell" id="a-piria" aria-labelledby="platform-title">
@@ -134,7 +133,6 @@ $questions = [
     <section class="support-section shell" id="atendimento" aria-labelledby="support-title">
       <div class="support-heading">
         <div><p class="eyebrow">CADA VISITANTE, UMA NOVA CONVERSA</p><h2 id="support-title">Receber bem. <br><em>Ajudar a escolher.</em></h2></div>
-        <div class="support-intro"><span class="support-status"><i aria-hidden="true"></i> Recursos em preparação</span><p>A conversa já funciona pelo balão. Novos recursos para negócios estão em preparação.</p></div>
       </div>
       <div class="support-grid">
         <article class="support-card support-multilingual">
@@ -150,7 +148,7 @@ $questions = [
     </section>
     <section class="conversation-section shell" id="conversa" aria-labelledby="conversation-title">
       <div class="section-label"><span>03 /</span><p>UMA VONTADE VIRA CAMINHO</p></div>
-      <div class="section-heading conversation-heading"><h2 id="conversation-title">Uma conversa. <br>Novas <em>descobertas.</em></h2><div><p>Do Centro Histórico ao Cerrado, <br>Piri tem muito para descobrir.</p><span class="illustrative-label"><i aria-hidden="true"></i> Conversa ilustrativa</span></div></div>
+      <div class="section-heading conversation-heading"><h2 id="conversation-title">Uma conversa. <br>Novas <em>descobertas.</em></h2></div>
       <div class="conversation-layout" id="conversation-story">
         <div class="conversation-steps">
           <?php foreach ($conversations as $index => [$photo, $label, $question, $answer, $caption]): ?>
@@ -185,7 +183,6 @@ $questions = [
           <p class="eyebrow">SEU NEGÓCIO NO PRÓXIMO ROTEIRO</p>
           <h2 id="network-title">Seu sistema. <br><em>Novas conexões.</em></h2>
           <p>Estamos preparando conexões com os sistemas que seu negócio já usa, para apoiar o próximo passo da viagem.</p>
-          <div class="connections-status"><i aria-hidden="true"></i><span>Conexões em preparação</span></div>
           <a class="button button-blue connections-cta" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero conectar meu negócio <span aria-hidden="true">↗</span></a>
           <small>Ativação sujeita ao fornecedor e à sua autorização.</small>
         </div>
