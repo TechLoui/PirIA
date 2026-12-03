@@ -11,6 +11,7 @@ import { createTenantProfileService } from './profile.js';
 import { createPlatformBillingService } from './billing.js';
 import { createConfiguredPublicChat } from './public-chat.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
+import { createTenantCrmService } from './crm.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
@@ -23,6 +24,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
+  const crm = createTenantCrmService({ repository, vault });
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
@@ -49,6 +51,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.get('/admin/tenants', run(async (req, res) => res.json({ tenants: await service.listTenants(req.actor) })));
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
+  api.get('/admin/crm', run(async (req, res) => res.json(await crm.listAdmin(req.actor))));
+  api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
+  api.put('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.saveAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
   api.get('/admin/dashboard', run(async (req, res) => res.json(await dashboard.getAdmin(req.actor, req.query))));
   api.get('/admin/billing', run(async (req, res) => res.json(await billingService().listAdmin(req.actor))));
@@ -121,5 +126,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, billing, publicChat };
+  return { app, service, catalogue, profiles, crm, billing, publicChat };
 }
