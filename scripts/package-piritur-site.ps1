@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v16',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v17',
     [switch]$Check
 )
 
@@ -15,7 +15,7 @@ $piriturPrivatePolicy = "Require all denied" + [Environment]::NewLine
 $piriturMaxBytes = 50MB
 
 if (!$piriturOutput.StartsWith($piriturOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v16 para outra versao.'
+    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v17 para outra versao.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -91,7 +91,7 @@ function Get-PiriTurInputs {
         'index.php', '.htaccess', '.user.ini',
         'cadastro/index.php', 'cadastro/api.php', 'cadastro/assets/client-registration.js', 'cadastro/assets/client-registration.css',
         'assets/piritur/site.css', 'assets/piritur/site.js', 'assets/piritur/explore.js',
-        'assets/piritur/design.css', 'assets/piritur/carousel.css', 'assets/piritur/carousel.js',
+        'assets/piritur/design.css', 'assets/piritur/carousel.css', 'assets/piritur/carousel.js', 'assets/piritur/companion.css',
         'assets/piritur/fonts/fraunces-latin.woff2', 'assets/piritur/fonts/fraunces-OFL.txt',
         'assets/piritur/photos/carousel/ponte-carmo.webp', 'assets/piritur/photos/carousel/parque-pireneus.webp', 'assets/piritur/photos/carousel/anoitecer-pireneus.webp',
         'assets/piritur/brand/piritur.webp', 'assets/piritur/credits.json',
@@ -206,7 +206,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piriturOutput) -or (Test-Path -LiteralPath $piriturZip)) {
-    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v16 para outra versao.'
+    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v17 para outra versao.'
 }
 [System.IO.Directory]::CreateDirectory($piriturOutput) | Out-Null
 foreach ($piriturInput in $piriturInputs) {
