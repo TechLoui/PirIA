@@ -14,6 +14,10 @@ import { createConfiguredIpagBillingAdapter } from './adapters/ipag-billing.js';
 import { createConfiguredIpagBoletoAdapter } from './adapters/ipag-boleto.js';
 import { createFirestorePublicChatBudget, createMemoryPublicChatBudget } from './public-chat-budget.js';
 import { createPlatformWhatsApp } from './platform-whatsapp.js';
+import { createConfiguredTenantMediaStorage } from './adapters/tenant-media-storage.js';
+import { createTenantAi } from './tenant-ai.js';
+import { createTenantWhatsApp } from './tenant-whatsapp.js';
+import { buildTenantReport } from './tenant-report.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
 const env = process.env;
@@ -35,9 +39,12 @@ const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const callbackReady = typeof env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY === 'string' && env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY.length >= 8;
 const boletoAdapter = createConfiguredIpagBoletoAdapter({ env: callbackReady ? env : { ...env, PIRIA_IPAG_BOLETO_CALLBACK_URL: '' }, demo });
 const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo });
+const tenantMediaStorage = await createConfiguredTenantMediaStorage({ env, demo, app: firebase?.app });
+const tenantAI = createTenantAi({ repository, env: demo ? {} : env });
+const tenantWhatsApp = createTenantWhatsApp({ repository, vault, ai: tenantAI, enabled: env.PIRITUR_TENANT_WHATSAPP_ENABLED === 'true', demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
 const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
-const { app, publicChat, communications } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, publicChatOptions: { env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app, publicChat, communications } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Modo local: dados em memória, sem vendas ou envios reais.' : 'PiriTur: cadastro, financeiro e comunicação no namespace privado nagabot/main.');
@@ -53,7 +60,7 @@ const resumeWhatsApp = async () => {
     else console.warn('A conexão do WhatsApp precisa ser conferida na central.');
   }
 };
-server.once('listening', () => { void resumeWhatsApp(); });
+server.once('listening', () => { void resumeWhatsApp(); void tenantWhatsApp.resume().catch(() => { console.warn('Confira as conexões dos clientes na central.'); }); });
 let dispatching = false;
 const dispatchTimer = setInterval(() => {
   if (dispatching) return;
@@ -62,7 +69,7 @@ const dispatchTimer = setInterval(() => {
 }, 15000);
 dispatchTimer.unref();
 let closing = false;
-const close = async () => { if (closing) return; closing = true; clearInterval(dispatchTimer); clearTimeout(resumeTimer); server.close(); await whatsapp.close(); await repository.close(); await firebase?.close(); };
+const close = async () => { if (closing) return; closing = true; clearInterval(dispatchTimer); clearTimeout(resumeTimer); server.close(); await Promise.allSettled([whatsapp.close(), tenantWhatsApp.close()]); await repository.close(); await firebase?.close(); };
 process.once('SIGINT', () => close().then(() => process.exit(0)));
 process.once('SIGTERM', () => close().then(() => process.exit(0)));
 server.once('error', async error => { console.error('Não foi possível iniciar a PirIA:', error.code); await close(); process.exitCode = 1; });

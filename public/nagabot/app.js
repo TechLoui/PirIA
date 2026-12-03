@@ -110,7 +110,7 @@
     if (tenant) {
       if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
       else {
-        group('O dia a dia', ['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key]));
+        group('O dia a dia', [...(!isSuper() ? ['overview'] : []), ...['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key])]);
         const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key] && !(key === 'relatorios' && isSuper())); if (business.length) group('Gestão do cliente', business);
         if (canManageTenant()) group('Meu negócio', isSuper() ? ['perfil'] : ['perfil', 'assinatura', 'integracoes']);
       }
@@ -127,7 +127,7 @@
     try {
       let content;
       if (selectedTenant()?.status === 'suspended' && !isSuper() && (state.page !== 'assinatura' || !canManageTenant())) content = node('div', {}, heading('CONTA DA EMPRESA', 'Acesso suspenso.', 'Os módulos desta empresa estão temporariamente indisponíveis.'), empty('Fale com a equipe PirIA.', 'O administrador da empresa pode consultar o plano e verificar as informações de pagamento.', 'lock', canManageTenant() ? button('Consultar meu plano', () => navigate('assinatura'), 'primary') : null));
-      else if (state.page === 'overview') content = isSuper() ? platformAdminPage('overview') : overviewPage();
+      else if (state.page === 'overview') content = isSuper() ? platformAdminPage('overview') : tenantWorkspacePage('overview', ticket);
       else if (state.page === 'relatorios' && isSuper()) content = platformAdminPage('relatorios');
       else if (state.page === 'cidade' && isSuper()) content = window.PiriaCatalogue.create({ admin: true, tenants: state.tenants });
       else if (state.page === 'crm' && isSuper()) { const data = await api('/admin/crm'); if (ticket !== state.ticket) return; content = crmPage(data); }
@@ -141,9 +141,10 @@
       else if (state.page === 'integracoes' || state.page === 'checkout') {
         if (state.selected) { state.tenantState = await api('/tenants/' + ids(state.selected) + '/state'); if (ticket !== state.ticket) return; const tenant = state.tenantState.tenant; if (tenant) { const at = state.tenants.findIndex(t => t.id === tenant.id); if (at >= 0) state.tenants[at] = tenant; renderChrome(); } }
         content = state.page === 'checkout' ? checkoutPage() : integrationsPage();
-      } else content = modulePage(state.page);
+      } else if (['atendimento', 'leads', 'ia', 'whatsapp', 'propriedades', 'reservas', 'relatorios'].includes(state.page)) content = tenantWorkspacePage(state.page, ticket);
+      else content = modulePage(state.page);
       if (ticket !== state.ticket || !state.session) return;
-      main.replaceChildren(content);
+      main.firstElementChild?.dispose?.(); main.replaceChildren(content);
     } catch (error) { if (ticket !== state.ticket || !state.session) return; if (!main.childElementCount || main.querySelector('.loading-content')) main.replaceChildren(empty('Não foi possível carregar.', 'A central encontrou uma falha ao consultar os dados. Tente novamente em instantes.', 'clock', button('Tentar novamente', renderPage))); showError(error); }
     finally { if (ticket === state.ticket) main.setAttribute('aria-busy', 'false'); }
   }
@@ -153,6 +154,12 @@
       addClient: () => openTenant(), addBilling: () => openBilling(), openCatalogue: () => navigate('cidade'),
       viewClient: id => { state.selected = id; navigate('perfil'); }, reportClient: id => { state.selected = id; navigate('relatorios'); },
     } });
+  }
+  function tenantWorkspacePage(page, ticket) {
+    const tenant = selectedTenant();
+    if (!tenant) return empty('Selecione seu espaço.', 'Escolha o estabelecimento para acompanhar a operação.', 'clients');
+    if (!window.PiriturTenantWorkspace) throw new Error('Atualize a central para carregar o painel do cliente.');
+    return window.PiriturTenantWorkspace.create({ api, tenant, page, isAdmin: canManageTenant(), isCurrent: () => state.ticket === ticket && state.selected === tenant.id && Boolean(state.session), toast, dialog: { open: openDialog, close: closeDialog, guidedForm }, onSaved: async () => { window.PiriturAdmin?.clearCache(); } });
   }
   function crmPage(data) {
     if (!window.PiriturCRM) return empty('Atualize a central.', 'Atualize a página para carregar os relacionamentos do Piritur.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
@@ -177,7 +184,7 @@
   function tenantCard(t) {
     const enabled = Object.entries(modules).filter(([key]) => t.modules?.[key]);
     const reviewProfile = isSuper() && t.profileStatus === 'submitted';
-    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name)), reviewProfile ? tag('Perfil para revisar', 'amber') : null), node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Abrir espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null));
+    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name)), reviewProfile ? tag('Perfil para revisar', 'amber') : null), node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Abrir espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null, isSuper() && t.accessStatus === 'pending_access' ? button('Ativar acesso', () => openAccessInvite(t), 'secondary small') : null));
   }
   function clientsPage() {
     const query = node('input', { type: 'search', placeholder: 'Buscar cliente', 'aria-label': 'Buscar cliente' });
@@ -189,20 +196,52 @@
   }
   function usersPage() {
     const rows = state.users.map(user => node('tr', {}, node('td', {}, node('strong', {}, user.email || 'Usuário sem e-mail'), node('small', {}, user.uid)), node('td', {}, user.platformRole === 'superadmin' ? 'Administrador geral' : 'Equipe do cliente'), node('td', {}, Object.entries(user.memberships || {}).length + ' espaço(s)'), node('td', {}, statusTag(user.status)), node('td', {}, button('Editar acesso', () => openUser(user), 'secondary small'))));
-    return node('div', {}, heading('AS PESSOAS POR TRÁS DAS CONVERSAS', 'Acessos bem cuidados.', 'Vincule usuários existentes no Firebase e defina seus espaços de trabalho.', [button('Vincular usuário', () => openUser(), 'primary')]), node('div', { class: 'notice' }, 'As contas de acesso são gerenciadas no Firebase Authentication. Aqui, o administrador geral autoriza o UID e escolhe o papel em cada empresa. Nenhuma senha é cadastrada neste formulário.'), state.users.length ? node('section', { class: 'card' }, node('div', { class: 'table-scroll' }, node('table', {}, node('thead', {}, node('tr', {}, ['Usuário', 'Papel', 'Empresas', 'Status', ''].map(t => node('th', {}, t)))), node('tbody', {}, rows)))) : empty('Ainda não há usuários vinculados.', 'Após criar a conta no Firebase, informe o UID para conceder acesso à plataforma.', 'users', button('Vincular usuário', () => openUser(), 'primary')));
+    return node('div', {}, heading('AS PESSOAS POR TRÁS DAS CONVERSAS', 'Acessos bem cuidados.', 'Acompanhe quem tem acesso e organize as permissões por empresa.', [button('Vincular usuário', () => openUser(), 'primary')]), node('div', { class: 'notice' }, 'Para o primeiro acesso de um cliente aprovado, abra Clientes e use Ativar acesso. O responsável recebe um link para definir a própria senha. O vínculo por UID abaixo fica disponível para contas de equipe já existentes no Firebase.'), state.users.length ? node('section', { class: 'card' }, node('div', { class: 'table-scroll' }, node('table', {}, node('thead', {}, node('tr', {}, ['Usuário', 'Papel', 'Empresas', 'Status', ''].map(t => node('th', {}, t)))), node('tbody', {}, rows)))) : empty('Ainda não há usuários vinculados.', 'Após criar a conta no Firebase, informe o UID para conceder acesso à plataforma.', 'users', button('Vincular usuário', () => openUser(), 'primary')));
   }
   function profilePage(profile) {
     const tenant = selectedTenant();
-    const submitted = profile?.status === 'submitted';
+    const submitted = profile?.status === 'submitted', published = profile?.status === 'published';
     const actions = [button(profile ? 'Editar informações' : 'Preencher meu perfil', () => openProfile(profile), 'primary')];
-    if (profile && !submitted) actions.push(button('Enviar para revisão', event => submitProfile(tenant.id, event.currentTarget), 'secondary'));
+    if (profile && !submitted && profile.status !== 'published') actions.push(button('Enviar para revisão', event => submitProfile(tenant.id, event.currentTarget), 'secondary'));
+    if (isSuper() && submitted) actions.push(button('Revisar e publicar', () => reviewPublication(tenant.id, profile), 'secondary'));
+    if (isSuper() && tenant.accessStatus === 'pending_access') actions.push(button('Ativar acesso do cliente', () => openAccessInvite(tenant), 'secondary'));
     const contact = (label, value) => node('div', { class: 'business-fact' }, node('span', {}, label), node('strong', {}, value || 'Ainda não informado'));
-    return node('div', {}, heading('SEU ESPAÇO NA PIRIA', 'Seu estabelecimento.', 'Apresente seu negócio e mantenha os canais de atendimento atualizados.', actions),
-      node('section', { class: 'card business-profile-card' }, node('div', { class: 'business-profile-heading' }, node('span', { class: 'tenant-monogram' }, icon('clients')), node('div', {}, node('p', { class: 'eyebrow' }, businessCategories.find(([key]) => key === profile?.businessCategory)?.[1] || modeLabel(tenant.mode)), node('h2', {}, profile?.businessName || tenant.name)), tag(submitted ? 'Enviado para revisão' : profile ? 'Rascunho salvo' : 'Perfil não preenchido', submitted ? 'green' : 'amber')),
+    const gallery = window.PiriturMedia?.create({ api, tenantId: tenant.id, profile, canEdit: canManageTenant(), toast, isCurrent: () => state.page === 'perfil' && state.selected === tenant.id && Boolean(state.session), onSaved: async () => { await refreshSession(); if (state.page === 'perfil' && state.selected === tenant.id) await renderPage(); } });
+    const content = node('div', {}, heading('SEU ESPAÇO NA PIRIA', 'Seu estabelecimento.', 'Apresente seu negócio e mantenha os canais de atendimento atualizados.', actions),
+      node('section', { class: 'card business-profile-card' }, node('div', { class: 'business-profile-heading' }, node('span', { class: 'tenant-monogram' }, icon('clients')), node('div', {}, node('p', { class: 'eyebrow' }, businessCategories.find(([key]) => key === profile?.businessCategory)?.[1] || modeLabel(tenant.mode)), node('h2', {}, profile?.businessName || tenant.name)), tag(published ? 'Publicado no guia' : submitted ? 'Enviado para revisão' : profile ? 'Rascunho salvo' : 'Perfil não preenchido', submitted || published ? 'green' : 'amber')),
         profile?.summary ? node('p', { class: 'business-summary' }, profile.summary) : node('p', { class: 'muted' }, 'Conte o que sua empresa oferece, onde atende e o que torna a experiência especial.'),
         node('div', { class: 'business-profile-grid' }, node('div', {}, contact('Endereço', profile?.address), contact('Telefone', profile?.phone), contact('WhatsApp', profile?.whatsapp)), node('div', {}, contact('Site', profile?.website), contact('Instagram', profile?.instagram), contact('Google Maps', profile?.mapsUrl ? 'Link de localização informado' : ''), contact('Motor de reservas', profile?.reservationUrl))), profile?.reservationUrl ? node('div', { class: 'subscription-actions' }, publicBusinessLink('Abrir site de reservas', profile.reservationUrl)) : null),
-      node('div', { class: 'profile-review-note' }, icon(submitted ? 'check' : 'clock'), node('div', {}, node('h3', {}, submitted ? 'A PirIA recebeu suas informações.' : 'Você preenche. A PirIA revisa.'), node('p', {}, submitted ? 'A equipe pode revisar o conteúdo antes de publicá-lo no guia da cidade. Ao editar novamente, o perfil volta a rascunho para um novo envio.' : 'Salvar mantém um rascunho no espaço da sua empresa. Quando estiver pronto, envie para a revisão do guia.'))),
+      node('div', { class: 'profile-review-note' }, icon(submitted ? 'check' : 'clock'), node('div', {}, node('h3', {}, published ? 'Seu negócio está no guia.' : submitted ? 'A PirIA recebeu suas informações.' : 'Você preenche. A PirIA revisa.'), node('p', {}, published ? 'As informações revisadas já estão disponíveis no catálogo. Uma nova edição mantém a versão publicada até a próxima revisão.' : submitted ? 'A equipe pode revisar o conteúdo antes de publicá-lo no guia da cidade. Ao editar novamente, o perfil volta a rascunho para um novo envio.' : 'Salvar mantém um rascunho no espaço da sua empresa. Quando estiver pronto, envie para a revisão do guia.'))),
+      gallery || null,
       node('section', { class: 'card profile-private-card spaced' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'ATENDIMENTO DA SUA EMPRESA'), node('h2', {}, 'Como a PirIA deve atender.'), node('p', {}, 'Orientações internas, políticas e informações úteis para o atendimento individual.')), icon('brain')), tag(profile?.serviceNotes ? 'Orientações informadas' : 'Ainda não preenchido', profile?.serviceNotes ? 'green' : 'amber'), node('div', { class: 'subscription-actions' }, button('Editar orientações', () => openProfile(profile, 3), 'secondary small'))));
+    content.dispose = () => gallery?.dispose?.(); return content;
+  }
+  async function openAccessInvite(tenant) {
+    const body = node('div', { class: 'stack' }, node('p', {}, 'O link permite que o responsável já informado no cadastro crie a própria senha. A ativação não emite cobrança.'), node('p', { class: 'muted' }, 'Compartilhe o link apenas com o responsável da empresa.'));
+    const error = node('p', { role: 'alert', class: 'form-error', hidden: true });
+    const control = button('Gerar link de ativação', async () => {
+      control.disabled = true; error.hidden = true;
+      try {
+        const result = await api('/admin/tenants/' + ids(tenant.id) + '/access-invites', { method: 'POST', data: { confirm: true } });
+        const link = node('input', { value: result.activationUrl, readOnly: true, 'aria-label': 'Link privado de ativação' });
+        body.replaceChildren(node('h3', {}, 'Acesso pronto para ativar.'), node('p', {}, 'O cliente define a senha ao abrir este link. Ele expira na data informada e aparece somente agora.'), link, button('Copiar link', async () => { try { await navigator.clipboard.writeText(result.activationUrl); toast('Link copiado.'); } catch { link.focus(); link.select(); toast('Selecione e copie o link.'); } }, 'primary'), node('p', { class: 'muted' }, 'Válido até ' + shortDate(result.invitation?.expiresAt)));
+      } catch (failure) { error.textContent = failure.message; error.hidden = false; control.disabled = false; }
+    }, 'primary');
+    body.append(error, control); openDialog('Ativar acesso · ' + tenant.name, body, 'ACESSO DO CLIENTE');
+  }
+  async function reviewPublication(tenantId, profile) {
+    const body = node('div', { class: 'stack' }, node('p', {}, 'Revisando as informações públicas…')); openDialog('Publicar no guia do PiriTur', body, 'REVISÃO DO ESTABELECIMENTO');
+    try {
+      const review = await api('/admin/tenants/' + ids(tenantId) + '/publication');
+      if (!$('editor-dialog').open) return;
+      const business = review.business;
+      body.replaceChildren(node('h3', {}, business?.name || profile.businessName), node('p', {}, business?.summary || profile.summary), node('p', { class: 'muted' }, business?.address || profile.address || 'Endereço não informado'), node('p', {}, 'A publicação inclui somente apresentação, fotos autorizadas e canais públicos. O briefing interno e os dados de cobrança ficam privados.'));
+      for (const blocker of review.blockers || []) body.append(node('p', { class: 'form-error' }, blocker.message));
+      if (review.canPublish) {
+        const error = node('p', { role: 'alert', class: 'form-error', hidden: true });
+        const confirm = button('Confirmar publicação', async () => { confirm.disabled = true; try { await api('/admin/tenants/' + ids(tenantId) + '/publication', { method: 'POST', data: { confirm: true, expectedVersion: review.profileVersion } }); closeDialog(); await refreshSession(); await renderPage(); toast('Perfil publicado no guia.'); } catch (failure) { error.textContent = failure.message; error.hidden = false; confirm.disabled = false; } }, 'primary'); body.append(error, confirm);
+      }
+    } catch (failure) { body.replaceChildren(node('p', { role: 'alert', class: 'form-error' }, failure.message)); }
   }
   function openProfile(existing, initialStep = 0) {
     const tenant = selectedTenant(); if (!tenant || !canManageTenant()) return;
@@ -225,7 +264,7 @@
     const channels = node('div', { class: 'stack' }, field('Site', fields.website), field('Instagram', fields.instagram), field('Link do motor de reservas', fields.reservationUrl, 'Endereço público para encaminhar o visitante ao seu sistema. Este link não conecta uma API nem confirma reservas pelo bot.'));
     const notes = node('div', { class: 'stack' }, field('Orientações de atendimento', fields.serviceNotes, 'Informações privadas da sua equipe e do atendimento da empresa. Este texto não entra no guia público de Pirenópolis.'));
     const form = guidedForm([{ label: 'Seu negócio', panel: about }, { label: 'Contato', panel: contact }, { label: 'Canais', panel: channels }, { label: 'Atendimento', panel: notes }], 'Salvar perfil', async () => {
-      await api('/tenants/' + ids(tenant.id) + '/profile', { method: 'PUT', data: Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value.trim()])) });
+      await api('/tenants/' + ids(tenant.id) + '/profile', { method: 'PUT', data: { ...Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value.trim()])), expectedVersion: existing?.version || '' } });
       closeDialog(); if (state.selected === tenant.id) { navigate('perfil'); toast('Perfil salvo. Você pode enviá-lo para revisão.'); }
     }, initialStep);
     openDialog(existing ? 'Editar seu estabelecimento' : 'Apresente seu estabelecimento', form, tenant.name);
