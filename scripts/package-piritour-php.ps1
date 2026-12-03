@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v15',
+    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v16',
     [switch]$Check
 )
 
@@ -17,7 +17,7 @@ $piritourUtf8 = New-Object System.Text.UTF8Encoding($false)
 $piritourPrivatePolicy = "Require all denied" + [Environment]::NewLine
 
 if (!$piritourOutput.StartsWith($piritourOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v16 para outra versão.'
+    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v17 para outra versão.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -33,7 +33,7 @@ function Get-PiriTourInputs {
     $piritourRequired = @(
         'index.php', '.htaccess', '.user.ini', 'api/catalogue.php', 'api/chat.php',
         'assets/piria.css', 'assets/piria.js', 'assets/header.css', 'assets/integrations.css', 'assets/chat.css',
-        'assets/customer-support.css', 'assets/assistant.css', 'assets/assistant.js',
+        'assets/customer-support.css', 'assets/assistant.css', 'assets/assistant.js', 'assets/mobile.css',
         'assets/header-shape.svg', 'assets/header-shape-mobile.svg',
         'assets/fonts/manrope-latin.woff2',
         'assets/fonts/manrope-OFL.txt',
@@ -151,7 +151,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piritourOutput) -or (Test-Path -LiteralPath $piritourZip)) {
-    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v16 para gerar outra.'
+    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v17 para gerar outra.'
 }
 $piritourTarget = Join-Path $piritourOutput 'piria'
 [System.IO.Directory]::CreateDirectory($piritourTarget) | Out-Null

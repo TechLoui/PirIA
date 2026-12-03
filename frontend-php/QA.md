@@ -1,3 +1,15 @@
+# Validação v16 — textos e títulos mobile
+
+03/12/2026. Copy resumida em introdução, benefícios, atendimento, conversa ilustrativa, etapas, conexões, catálogo, convite e perguntas frequentes. Corrigidos os espaços junto aos br, incluindo Faça parte do Piritur. Os IDs, links, formulários e o chat real foram preservados.
+
+A folha final mobile.css organiza benefícios amplos e etapas centralizadas, sem o recuo da linha lateral. Textos principais em 16px, títulos de seção em 28–32px e legendas maiores; cores de apoio mais contrastadas. Sem reticências ou corte de conteúdo.
+
+Conferência visual no navegador em 320×568 e 390×844: todos os 23 títulos estáticos h2/h3 estavam centralizados e em até duas linhas (abaixo do limite solicitado de três). Nenhuma ocorrência de mais de três linhas ou alinhamento diferente. Documento sem transbordamento horizontal. Card Faça parte do Piritur conferido visualmente após a revisão final. Desktop1366×900 preserva três colunas nas etapas. PHP sem erro de sintaxe. Nenhum modelo, PMS ou serviço financeiro foi consultado nos testes desta revisão.
+
+Pacote output/PiriTour-PirIA-Hostinger-v16.zip: 50 entradas verificadas, 3.323.567 bytes, SHA-256 389b38d06226de26f1b4b09bd12e023a8d58331f54f23b62b98dd85e1b461430. Upload na Hostinger ainda não executado.
+
+---
+
 # Validação v15 — contraste da hero no celular
 
 03/12/2026. Degradê claro acima da camada do mascote, atingindo 92% de opacidade no início do título e 96% abaixo; retiradas as sombras do texto. Descrição aumentada para 16px e 15px na variação de menor altura. Nenhum card foi acrescentado.

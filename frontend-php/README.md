@@ -1,3 +1,9 @@
+# Revisão v16 — leitura mobile
+
+Textos e títulos sintetizados, palavras separadas corretamente junto às quebras e títulos centralizados. A folha final assets/mobile.css mantém títulos de seção em 28–32px, textos principais em 16px, legendas de apoio maiores e contraste reforçado. Benefícios em cards amplos e etapas sem a coluna lateral estreita. O conteúdo não é cortado por line-clamp.
+
+O pacote atual contém 50 arquivos e usa mobile.css?v=16. Conferido em 320×568 e 390×844: todos os títulos estáticos h2/h3 ficaram em até duas linhas, centralizados, sem transbordamento horizontal. A descrição da hero continua em 15px na variação de menor altura. O desktop conserva a composição em três etapas.
+
 # Revisão v15 — contraste da capa mobile
 
 O texto sobre o mascote usa um degradê claro em toda a largura, com opacidade suficiente já no início do título. Sem card, borda ou sombra de texto. A descrição tem 16px (15px em telas baixas), e as ações continuam dentro da capa em 320×568 e 390×844. CSS com versão própria para renovar o cache. Esta alteração é apenas de apresentação; não consulta a IA ou outros provedores.
@@ -53,14 +59,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v15/piria/
-output/PiriTour-PirIA-Hostinger-v15.zip
+output/PiriTour-PirIA-Hostinger-v16/piria/
+output/PiriTour-PirIA-Hostinger-v16.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v15`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v16`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v16
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v17
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
