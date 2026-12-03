@@ -7,6 +7,11 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
 function esc(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $contactUrl = 'https://wa.me/556282253764?text=' . rawurlencode('Olá! Quero saber como integrar meu negócio à PirIA, no Piritur.');
+$desktopCircuit = 'M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885';
+$mobileCircuits = [
+    'M388 0v540l-18 18v520l18 18v604l-22 22v560l22 22v650l-16 16v620l16 16v600l-20 20v670l20 20V6000',
+    'M12 0v800l18 18v570l-18 18v720l22 22v590l-22 22v810l18 18v650l-18 18v770l20 20v600l-20 20V6000',
+];
 $benefits = [
     ['descoberta', '01', 'Seu negócio no roteiro.', 'Apresente seu negócio a quem procura experiências em Piri.'],
     ['vitrine', '02', 'Imagens que convidam.', 'Fotos e localização mostram seu espaço e como você recebe.'],
@@ -61,13 +66,30 @@ $questions = [
   <link rel="stylesheet" href="assets/discovery.css?v=1">
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
   <link rel="stylesheet" href="assets/participation.css?v=1">
+  <link rel="stylesheet" href="assets/circuits.css?v=1">
   <script src="assets/conversation-motion.js?v=1" defer></script>
-  <script src="assets/piria.js?v=16" defer></script>
+  <script src="assets/piria.js?v=17" defer></script>
   <script src="assets/assistant.js?v=15" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>
-  <div class="ambient-background" aria-hidden="true"><div class="ambient-glow glow-one"></div><div class="ambient-glow glow-two"></div><svg class="connected-circuits" viewBox="0 0 1600 4800" preserveAspectRatio="none" fill="none"><g class="circuit-underlay"><path d="M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885"/><path d="M1570 0v650l-145 145v600l-470 470v650l-720 720v455l210 210v895"/><path d="M0 900h175l185 185h310l160 160h350l155-155h265M0 2240h250l120 120h390l160 160h680M1600 3700h-160l-100 100H650l-160 160H0"/></g><g class="circuit-flow"><path pathLength="100" d="M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885"/></g><g class="circuit-nodes"><circle cx="1365" cy="1365" r="8"/><circle cx="895" cy="2485" r="8"/><circle cx="175" cy="900" r="8"/><circle cx="920" cy="2520" r="8"/></g></svg></div>
+  <div class="ambient-background" aria-hidden="true">
+    <div class="ambient-glow glow-one"></div><div class="ambient-glow glow-two"></div>
+    <svg class="connected-circuits connected-circuits--desktop" viewBox="0 0 1600 4800" preserveAspectRatio="none" fill="none">
+      <g class="circuit-underlay"><path d="<?= esc($desktopCircuit) ?>"/><path d="M1570 0v650l-145 145v600l-470 470v650l-720 720v455l210 210v895"/><path d="M0 900h175l185 185h310l160 160h350l155-155h265M0 2240h250l120 120h390l160 160h680M1600 3700h-160l-100 100H650l-160 160H0"/></g>
+      <g class="circuit-flow-halo"><path pathLength="100" d="<?= esc($desktopCircuit) ?>"/></g>
+      <g class="circuit-flow"><path pathLength="100" d="<?= esc($desktopCircuit) ?>"/></g>
+      <g class="circuit-signal"><path pathLength="100" d="<?= esc($desktopCircuit) ?>"/></g>
+      <g class="circuit-nodes"><circle cx="1365" cy="1365" r="6"/><circle cx="895" cy="2485" r="6"/><circle cx="175" cy="900" r="6"/><circle cx="920" cy="2520" r="6"/></g>
+    </svg>
+    <svg class="connected-circuits connected-circuits--mobile" viewBox="0 0 400 6000" preserveAspectRatio="none" fill="none">
+      <g class="circuit-underlay"><?php foreach ($mobileCircuits as $path): ?><path d="<?= esc($path) ?>"/><?php endforeach; ?><path d="M398 0v540l-18 18v520l18 18v604l-22 22v560l22 22v650l-16 16v620l16 16v600l-20 20v670l20 20V6000"/></g>
+      <g class="circuit-flow-halo"><?php foreach ($mobileCircuits as $path): ?><path pathLength="100" d="<?= esc($path) ?>"/><?php endforeach; ?></g>
+      <g class="circuit-flow"><?php foreach ($mobileCircuits as $path): ?><path pathLength="100" d="<?= esc($path) ?>"/><?php endforeach; ?></g>
+      <g class="circuit-signal"><?php foreach ($mobileCircuits as $path): ?><path pathLength="100" d="<?= esc($path) ?>"/><?php endforeach; ?></g>
+      <g class="circuit-nodes"><circle cx="370" cy="558" r="3.5"/><circle cx="12" cy="1406" r="3.5"/><circle cx="388" cy="2304" r="3.5"/><circle cx="30" cy="3588" r="3.5"/><circle cx="388" cy="4916" r="3.5"/></g>
+    </svg>
+  </div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
   <header class="site-header"><div class="shell header-inner">
     <div class="header-brands">

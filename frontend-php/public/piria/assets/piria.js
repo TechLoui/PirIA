@@ -153,8 +153,12 @@
     const scroll = window.scrollY || 0, height = window.innerHeight;
     header.classList.toggle('is-scrolled', scroll > 24);
     if (!reducedMotion.matches) {
-      const available = Math.max(1, document.documentElement.scrollHeight - height);
+      const pageHeight = Math.max(1, document.documentElement.scrollHeight);
+      const scrollRange = Math.max(0, pageHeight - height);
+      const available = Math.max(1, scrollRange);
+      const readingScroll = clamp(scroll, 0, scrollRange);
       document.documentElement.style.setProperty('--page-progress', String(clamp(scroll / available)));
+      document.documentElement.style.setProperty('--circuit-progress', String(scrollRange === 0 || readingScroll >= scrollRange - 1 ? 1 : clamp((readingScroll + height * .58) / pageHeight)));
       document.documentElement.style.setProperty('--hero-shift', Math.min(20, scroll * .045) + 'px');
       document.documentElement.style.setProperty('--hero-photo-shift', Math.min(14, scroll * .025) + 'px');
       if (catalogue) {
@@ -187,7 +191,7 @@
   addEventListener('resize', scheduleScroll, { passive: true });
   reducedMotion.addEventListener('change', () => {
     if (reducedMotion.matches) {
-      ['--hero-shift', '--hero-photo-shift'].forEach(name => document.documentElement.style.removeProperty(name));
+      ['--hero-shift', '--hero-photo-shift', '--circuit-progress'].forEach(name => document.documentElement.style.removeProperty(name));
       document.querySelectorAll('.reveal').forEach(node => node.classList.add('is-visible'));
     }
     scheduleScroll();

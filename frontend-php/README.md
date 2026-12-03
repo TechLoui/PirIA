@@ -1,6 +1,6 @@
 # Painéis no domínio — 03/12/2026
 
-A entrega atual é PiriTur-Site-Hostinger-v21. Site, cadastro, ativação e painéis são servidos pela Hostinger. O acesso público é `/painel/`; os convites usam `/painel/ativar/`, e o navegador consulta `/painel/api/...` na mesma origem. O preview explicitamente autorizado também funciona.
+A entrega atual é PiriTur-Site-Hostinger-v22. Site, cadastro, ativação e painéis são servidos pela Hostinger. O acesso público é `/painel/`; os convites usam `/painel/ativar/`, e o navegador consulta `/painel/api/...` na mesma origem. O preview explicitamente autorizado também funciona.
 
 A configuração privada `.piritur/backend.php` contém somente o destino do worker e a chave interna da ponte, protegidos por `.htaccess`. Firebase, DeepSeek e credenciais de provedores ficam no backend. A opção `-PrivateConfig` do empacotador adiciona essa configuração apenas ao artefato privado de entrega, nunca ao repositório ou ao JavaScript. O ZIP deve ser removido da hospedagem após a extração.
 
