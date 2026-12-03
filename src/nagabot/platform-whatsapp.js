@@ -16,10 +16,26 @@ const defaultSdk = async () => {
   const [baileys, pino, qrcode] = await Promise.all([import('@whiskeysockets/baileys'), import('pino'), import('qrcode')]);
   return { baileys, logger: pino.default({ level: 'silent' }), qrToDataURL: value => qrcode.default.toDataURL(value, { width: 320, margin: 2, errorCorrectionLevel: 'M' }) };
 };
+const inboundText = value => {
+  for(let depth=0;value&&depth<4;depth++){
+    if(value.protocolMessage||value.reactionMessage)return '';
+    if(typeof value.conversation==='string')return value.conversation;
+    if(typeof value.extendedTextMessage?.text==='string')return value.extendedTextMessage.text;
+    value=(value.ephemeralMessage||value.viewOnceMessage||value.viewOnceMessageV2)?.message;
+  }
+  return '';
+};
+const senderPhone = async (key,current) => {
+  const read=jid=>typeof jid==='string'?jid.match(/^([1-9]\d{7,14})(?::\d+)?@s\.whatsapp\.net$/)?.[1]:'';
+  if(read(key?.remoteJid))return read(key.remoteJid);
+  if(!key?.remoteJid?.endsWith('@lid'))return '';
+  if(read(key.remoteJidAlt))return read(key.remoteJidAlt);
+  try{return read(await current.signalRepository?.lidMapping?.getPNForLID?.(key.remoteJid))||'';}catch{return '';}
+};
 
 /** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
 export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
-  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000 } = {}) {
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, normalizeRecipient = personalPhone } = {}) {
   if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
   const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
   const owner = randomUUID();
@@ -133,6 +149,14 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     socket = current; scheduleHeartbeat();
     current.ev.on('creds.update', () => { if (live(generation, current)) void persistence.saveCreds().catch(latch); });
     current.ev.on('connection.update', update => { void handleConnection(update, generation, current, baileys).catch(latch); });
+    if(typeof onMessage==='function')current.ev.on('messages.upsert',({type,messages})=>{
+      if(type!=='notify'||!live(generation,current))return;
+      for(const message of messages||[]){
+        const key=message?.key,content=inboundText(message?.message).trim();
+        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||!content||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
+        void Promise.resolve().then(async()=>{await durable();if(!live(generation,current))return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,name:String(message.pushName||'').slice(0,160)});}).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
+      }
+    });
   };
   const runStart = generation => {
     const running = start(generation).catch(async error => {
@@ -204,7 +228,8 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       return { ...state };
     },
     async sendText({ phone: rawPhone, text, idempotencyKey } = {}) {
-      permitted(); const phone = personalPhone(rawPhone);
+      permitted(); const phone = normalizeRecipient(rawPhone);
+      if(typeof phone!=='string'||!/^\d{8,15}$/.test(phone))throw fault('INVALID_RECIPIENT','Informe uma conversa individual válida.',422);
       if (typeof text !== 'string' || !text.trim() || text.length > 12000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) || typeof idempotencyKey !== 'string' || !idempotencyKey || idempotencyKey.length > 200 || /[\x00-\x1f]/.test(idempotencyKey)) throw fault('INVALID_MESSAGE', 'Confira o destinatário e o texto da mensagem.', 422);
       const current = socket;
       if (!current || state.status !== 'connected' || !desired || closing || failure) throw fault('NOT_CONNECTED', 'Conecte o WhatsApp da plataforma antes de enviar.');

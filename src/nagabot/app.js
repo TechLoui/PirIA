@@ -17,18 +17,26 @@ import { createCrmProspectsService } from './crm-prospects.js';
 import { createClientRegistrationService } from './client-registration.js';
 import { createPlatformCommunicationsService } from './communications.js';
 import { createPlatformBoletoReconciliationService, createIpagBoletoCallbackRouter } from './boleto-reconciliation.js';
+import { createTenantAccessService } from './tenant-access.js';
+import { createTenantMediaService } from './tenant-media.js';
+import { createTenantWorkspaceService } from './tenant-workspace.js';
+import { createTenantPublicationService } from './tenant-publication.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, registrationOptions = {}, communicationsOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
-  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'blob:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
+  const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
+  const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://nagabot-production.up.railway.app' });
+  const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, whatsapp: tenantWhatsApp });
+  const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://nagabot-production.up.railway.app' });
   const crm = createTenantCrmService({ repository, vault });
   const crmProspects = createCrmProspectsService({ repository });
   const boletoReconciliation = createPlatformBoletoReconciliationService({ repository, adapter: boletoAdapter, signatureKey: callbackSignatureKey });
@@ -43,6 +51,13 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const allowedOrigin = new URL(publicUrl).origin;
   api.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
   api.use(rateLimit({ windowMs: 60_000, limit: 180, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Muitas solicitações. Aguarde um minuto.', code: 'RATE_LIMITED' } }));
+  api.post('/tenants/:id/media', run(async (req, res, next) => {
+    if (req.get('origin') !== allowedOrigin || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' });
+    if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' });
+    req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ code: 'AUTH_REQUIRED', error: 'Entre para continuar.' });
+    // Authorize the owner before parsing a large upload or decoding any image.
+    await profiles.get(req.actor, req.params.id); next();
+  }), rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false }), express.json({ limit: '11300kb' }), run(async (req, res) => res.status(201).json(await tenantMedia.upload(req.actor, req.params.id, req.body))));
   api.use(express.json({ limit: '32kb' }));
   api.use((req, res, next) => {
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
@@ -60,6 +75,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
   api.get('/providers', run(async (_req, res) => res.json({ providers: providerCatalog() })));
   api.get('/admin/tenants', run(async (req, res) => res.json({ tenants: await service.listTenants(req.actor) })));
+  api.get('/admin/tenants/:id/access-invites', run(async (req, res) => res.json(await tenantAccess.getAdmin(req.actor, req.params.id))));
+  api.post('/admin/tenants/:id/access-invites', run(async (req, res) => res.status(201).json(await tenantAccess.createAdmin(req.actor, req.params.id, req.body))));
+  api.post('/admin/tenants/:id/access-invites/:inviteId/revoke', run(async (req, res) => res.json(await tenantAccess.revokeAdmin(req.actor, req.params.id, req.params.inviteId, req.body))));
+  api.get('/admin/tenants/:id/publication', run(async (req, res) => res.json(await publication.getAdmin(req.actor, req.params.id))));
+  api.post('/admin/tenants/:id/publication', run(async (req, res) => { const value = await publication.publishAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); res.json(value); }));
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
   api.get('/admin/crm', run(async (req, res) => res.json(await crm.listAdmin(req.actor))));
@@ -108,6 +128,38 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   }));
   api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
   api.get('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.get(req.actor, req.params.id) })));
+  api.get('/tenants/:id/media', run(async (req, res) => res.json(await tenantMedia.list(req.actor, req.params.id))));
+  api.post('/tenants/:id/media/:mid/attach', run(async (req, res) => res.json(await tenantMedia.attach(req.actor, req.params.id, req.params.mid, req.body))));
+  api.post('/tenants/:id/media/:mid/detach', run(async (req, res) => res.json(await tenantMedia.detach(req.actor, req.params.id, req.params.mid, req.body))));
+  const sendMedia = (res, value, isPublic = false) => res.set({ 'Content-Type': value.contentType, ETag: value.etag, 'Cache-Control': isPublic ? 'public, max-age=60' : 'private, no-store', 'X-Content-Type-Options': 'nosniff' }).send(value.bytes);
+  api.get('/tenants/:id/media/:mid/content', run(async (req, res) => sendMedia(res, await tenantMedia.content(req.actor, req.params.id, req.params.mid))));
+  api.get('/tenants/:id/workspace/settings', run(async (req, res) => res.json(await workspace.settings(req.actor, req.params.id))));
+  api.put('/tenants/:id/workspace/settings', run(async (req, res) => res.json(await workspace.saveSettings(req.actor, req.params.id, req.body))));
+  api.get('/tenants/:id/workspace/dashboard', run(async (req, res) => res.json(await workspace.dashboard(req.actor, req.params.id, req.query))));
+  api.get('/tenants/:id/workspace/leads', run(async (req, res) => res.json(await workspace.listLeads(req.actor, req.params.id))));
+  api.post('/tenants/:id/workspace/leads', run(async (req, res) => res.status(201).json(await workspace.createLead(req.actor, req.params.id, req.body))));
+  api.get('/tenants/:id/workspace/leads/:leadId', run(async (req, res) => res.json(await workspace.getLead(req.actor, req.params.id, req.params.leadId))));
+  api.patch('/tenants/:id/workspace/leads/:leadId', run(async (req, res) => res.json(await workspace.saveLead(req.actor, req.params.id, req.params.leadId, req.body))));
+  api.post('/tenants/:id/workspace/leads/:leadId/notes', run(async (req, res) => res.json(await workspace.noteLead(req.actor, req.params.id, req.params.leadId, req.body))));
+  api.get('/tenants/:id/workspace/conversations', run(async (req, res) => res.json(await workspace.listConversations(req.actor, req.params.id))));
+  api.post('/tenants/:id/workspace/conversations', run(async (req, res) => res.status(201).json(await workspace.createConversation(req.actor, req.params.id, req.body))));
+  api.get('/tenants/:id/workspace/conversations/:conversationId', run(async (req, res) => res.json(await workspace.getConversation(req.actor, req.params.id, req.params.conversationId))));
+  api.post('/tenants/:id/workspace/conversations/:conversationId/messages', run(async (req, res) => res.json(await workspace.message(req.actor, req.params.id, req.params.conversationId, req.body))));
+  api.post('/tenants/:id/workspace/conversations/:conversationId/handoff', run(async (req, res) => res.json(await workspace.handoff(req.actor, req.params.id, req.params.conversationId, req.body))));
+  api.post('/tenants/:id/workspace/conversations/:conversationId/close', run(async (req, res) => res.json(await workspace.closeConversation(req.actor, req.params.id, req.params.conversationId, req.body))));
+  api.post('/tenants/:id/workspace/conversations/:conversationId/notes', run(async (req, res) => res.json(await workspace.noteConversation(req.actor, req.params.id, req.params.conversationId, req.body))));
+  api.get('/tenants/:id/workspace/properties', run(async (req, res) => res.json(await workspace.listProperties(req.actor, req.params.id))));
+  api.post('/tenants/:id/workspace/properties', run(async (req, res) => res.status(201).json(await workspace.saveProperty(req.actor, req.params.id, null, req.body))));
+  api.put('/tenants/:id/workspace/properties/:propertyId', run(async (req, res) => res.json(await workspace.saveProperty(req.actor, req.params.id, req.params.propertyId, req.body))));
+  api.post('/tenants/:id/workspace/properties/:propertyId/archive', run(async (req, res) => res.json(await workspace.archiveProperty(req.actor, req.params.id, req.params.propertyId, req.body))));
+  api.get('/tenants/:id/workspace/requests', run(async (req, res) => res.json(await workspace.listRequests(req.actor, req.params.id))));
+  api.post('/tenants/:id/workspace/requests', run(async (req, res) => res.status(201).json(await workspace.createRequest(req.actor, req.params.id, req.body))));
+  api.patch('/tenants/:id/workspace/requests/:requestId', run(async (req, res) => res.json(await workspace.saveRequest(req.actor, req.params.id, req.params.requestId, req.body))));
+  api.post('/tenants/:id/workspace/ai/preview', rateLimit({ windowMs: 60_000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false }), run(async (req, res) => res.json(await workspace.preview(req.actor, req.params.id, req.body))));
+  api.get('/tenants/:id/workspace/whatsapp', run(async (req, res) => res.json(await workspace.whatsappStatus(req.actor, req.params.id))));
+  api.post('/tenants/:id/workspace/whatsapp/connect', run(async (req, res) => res.json(await workspace.connectWhatsApp(req.actor, req.params.id, req.body))));
+  api.post('/tenants/:id/workspace/whatsapp/disconnect', run(async (req, res) => res.json(await workspace.connectWhatsApp(req.actor, req.params.id, req.body, true))));
+  api.get('/tenants/:id/workspace/report.pdf', run(async (req, res) => { const report = await workspace.dashboard(req.actor, req.params.id, req.query); const actor = await resolveActor(repository, req.actor); if (actor.platformRole !== 'superadmin' && !(await repository.getTenant(req.params.id))?.modules?.relatorios) return res.status(403).json({ error: 'Módulo não habilitado.', code: 'module_disabled' }); if (!tenantReport) throw Object.assign(new Error('Exportação indisponível.'), { status: 503, code: 'report_unavailable' }); res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="PiriTur-relatorio.pdf"', 'Cache-Control': 'private, no-store' }).send(await tenantReport(report)); }));
   api.put('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.save(req.actor, req.params.id, req.body) })));
   api.post('/tenants/:id/profile/submit', run(async (req, res) => res.json({ profile: await profiles.submit(req.actor, req.params.id) })));
   api.get('/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().getTenant(req.actor, req.params.id) })));
@@ -122,6 +174,10 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   publicCatalogue.use(rateLimit({ windowMs: 60_000, limit: 90, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de consultar novamente.', code: 'RATE_LIMITED' } }));
   const registrationOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin, new URL(registrationOptions.publicUrl || 'https://piritur.com.br').origin]);
   const registrationToken = req => { if (Object.keys(req.query).length) throw Object.assign(new Error('Use o link de cadastro recebido.'), { status: 422, code: 'registration_invalid' }); return req.get('x-registration-token'); };
+  const activationToken = req => { if (Object.keys(req.query).length) throw Object.assign(new Error('Use o link de ativação recebido.'), { status: 422, code: 'access_invalid' }); return req.get('x-access-token'); };
+  publicCatalogue.get('/access-activation', run(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json(await tenantAccess.getPublic(activationToken(req))); }));
+  publicCatalogue.post('/access-activation', rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }), (req, res, next) => { res.set('Cache-Control', 'no-store'); if (req.get('origin') !== allowedOrigin || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' }); if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' }); next(); }, express.json({ limit: '2kb' }), run(async (req, res) => res.json(await tenantAccess.activatePublic(activationToken(req), req.body))));
+  publicCatalogue.get('/media/:tenantId/:mediaId', run(async (req, res) => sendMedia(res, await tenantMedia.publicContent(req.params.tenantId, req.params.mediaId), true)));
   publicCatalogue.get('/registration', run(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json(await registrations.getPublic(registrationToken(req))); }));
   publicCatalogue.post('/registration', rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }), (req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -164,6 +220,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
   app.get('/explorar', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/nagabot/explorar.html', import.meta.url))));
   app.get('/cadastro/', (_req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(fileURLToPath(new URL('../../public/nagabot/client-registration.html', import.meta.url))); });
+  app.get('/ativar/', (_req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(fileURLToPath(new URL('../../public/nagabot/activate.html', import.meta.url))); });
   app.use(express.static(publicDir, { index: 'index.html', etag: true, maxAge: 0 }));
   app.use((_req, res) => res.status(404).json({ error: 'Página não encontrada.', code: 'NOT_FOUND' }));
   app.use((error, _req, res, _next) => {
@@ -171,5 +228,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat };
+  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
 }

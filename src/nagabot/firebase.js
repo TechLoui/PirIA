@@ -17,5 +17,5 @@ export async function createNagabotFirebase(env = process.env) {
   const { getFirestore } = await import('firebase-admin/firestore');
   const { getAuth } = await import('firebase-admin/auth');
   const app = initializeApp({ projectId, credential: account ? cert(account) : applicationDefault() }, 'nagabot-' + randomUUID());
-  return { db: getFirestore(app), auth: getAuth(app), close: () => deleteApp(app) };
+  return { app, db: getFirestore(app), auth: getAuth(app), close: () => deleteApp(app) };
 }

@@ -37,7 +37,7 @@ const publicIntegration = (integration, tenant) => {
   return { tenantId, kind, provider, environment, credentialVersion, configured: Boolean(integration.sealedCredentials), status: requiresRetest && status === 'verified' ? 'pending_test' : status, lastTest: lastTest ? structuredClone(lastTest) : null, ...(kind === 'payments' && tenant ? { selected: provider === tenant.paymentProvider, requiresRetest } : {}), createdAt, updatedAt };
 };
 const withSelection = tenant => {
-  const { businessProfile, ...safe } = tenant;
+  const { businessProfile, mediaFiles, mediaUploads, ...safe } = tenant;
   return { ...safe, profileStatus: businessProfile?.status || 'not_configured', profileUpdatedAt: businessProfile?.updatedAt || null, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null };
 };
 

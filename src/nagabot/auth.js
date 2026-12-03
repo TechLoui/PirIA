@@ -6,6 +6,56 @@ const denied = () => Object.assign(new Error('Seu acesso está suspenso ou ainda
 const hash = value => createHash('sha256').update(value).digest('hex');
 const invalidAuth = error => /^(?:auth\/)?(?:argument-error|invalid-session-cookie|session-cookie-expired|session-cookie-revoked|id-token-revoked|id-token-expired|invalid-id-token|user-disabled|user-not-found)$/.test(error.code || '');
 
+/** First access only: never updates an existing account or resets a password. */
+export function createTenantAccessIdentityAdapter({ firebaseAuth, demo = false, now = Date.now, timeoutMs = 15000 } = {}) {
+  const accounts = new Map();
+  const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code, status, requestMayHaveSucceeded });
+  const identity = ({ uid, email }) => {
+    if (typeof uid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(uid) || typeof email !== 'string' || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw fault('access_identity_invalid', 'Confira a identidade do acesso.', 422);
+    return { uid, email: email.toLowerCase() };
+  };
+  const safe = user => ({ found: true, uid: user.uid, email: String(user.email || '').toLowerCase(), disabled: Boolean(user.disabled), createdAt: Number.isFinite(Date.parse(user.metadata?.creationTime || user.createdAt || '')) ? new Date(user.metadata?.creationTime || user.createdAt).toISOString() : '' });
+  const deadline = async (work, uncertain = false) => {
+    let timer;
+    try { return await Promise.race([Promise.resolve().then(work), new Promise((_, reject) => { timer = setTimeout(() => reject(fault('access_identity_unavailable', 'Não foi possível confirmar a criação do acesso. Verifique o estado antes de tentar novamente.', 503, uncertain)), timeoutMs); })]); }
+    finally { clearTimeout(timer); }
+  };
+  const configured = demo || Boolean(firebaseAuth?.getUser && firebaseAuth?.getUserByEmail && firebaseAuth?.createUser);
+  const requireProvider = () => { if (!configured) throw fault('access_identity_not_configured', 'A criação de acessos ainda não está configurada.'); };
+  return {
+    configured, demo,
+    async inspect(input) {
+      requireProvider(); const { uid, email } = identity(input);
+      if (demo) { const user = accounts.get(uid); return user ? safe(user) : [...accounts.values()].some(value => value.email === email) ? { found: false, conflict: true } : { found: false, conflict: false }; }
+      try {
+        return await deadline(async () => {
+          try { return safe(await firebaseAuth.getUser(uid)); } catch (error) { if (error.code !== 'auth/user-not-found') throw error; }
+          try { await firebaseAuth.getUserByEmail(email); return { found: false, conflict: true }; } catch (error) { if (error.code !== 'auth/user-not-found') throw error; }
+          return { found: false, conflict: false };
+        });
+      } catch { throw fault('access_identity_unavailable', 'Não foi possível conferir o acesso neste momento.'); }
+    },
+    async create(input) {
+      requireProvider(); const { uid, email } = identity(input), { password, name } = input;
+      if (typeof password !== 'string' || password.length < 8 || password.length > 128 || Buffer.byteLength(password) > 256 || /[\x00-\x1f\x7f]/.test(password) || typeof name !== 'string' || !name.trim() || name.length > 120) throw fault('access_identity_rejected', 'Confira a senha e o nome do responsável.', 422);
+      if (demo) {
+        if (accounts.has(uid) || [...accounts.values()].some(value => value.email === email)) throw fault('access_identity_conflict', 'Este e-mail já tem uma conta. Entre com ela e solicite o vínculo à equipe.', 409);
+        const user = { uid, email, disabled: false, createdAt: new Date(now()).toISOString() }; accounts.set(uid, user); return { ...safe(user), created: true };
+      }
+      try {
+        const user = await deadline(() => firebaseAuth.createUser({ uid, email, password, displayName: name.trim(), emailVerified: false, disabled: false }), true);
+        const result = safe(user);
+        if (result.uid !== uid || result.email !== email || result.disabled || !result.createdAt) throw fault('access_identity_unavailable', 'A criação do acesso precisa de conferência.', 503, true);
+        return { ...result, created: true };
+      } catch (error) {
+        if (['auth/email-already-exists','auth/uid-already-exists'].includes(error.code)) throw fault('access_identity_conflict', 'Este e-mail já tem uma conta. Entre com ela e solicite o vínculo à equipe.', 409);
+        if (['auth/invalid-email','auth/invalid-password','auth/invalid-display-name','auth/invalid-uid'].includes(error.code)) throw fault('access_identity_rejected', 'O provedor recusou os dados de acesso. Confira o cadastro com a equipe.', 422);
+        throw fault('access_identity_unavailable', 'Não foi possível confirmar a criação do acesso. Verifique o estado antes de tentar novamente.', 503, true);
+      }
+    },
+  };
+}
+
 export function createNagabotAuth({ repository, firebaseAuth, env = {}, publicUrl, demo = false, fetchImpl = fetch, now = Date.now }) {
   const url = new URL(publicUrl), secure = url.protocol === 'https:', ttlMs = 8 * 60 * 60 * 1000;
   if (demo && (env.NODE_ENV === 'production' || !['localhost', '127.0.0.1', '[::1]'].includes(url.hostname))) throw new Error('Demonstração permitida apenas localmente.');
@@ -38,6 +88,7 @@ export function createNagabotAuth({ repository, firebaseAuth, env = {}, publicUr
   };
   return {
     demo,
+    accessIdentity: createTenantAccessIdentityAdapter({ firebaseAuth, demo, now }),
     async assertUserExists(uid, email) {
       if (demo) return;
       if (typeof uid !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(uid)) throw Object.assign(new Error('UID inválido.'), { status: 422, code: 'invalid_uid' });

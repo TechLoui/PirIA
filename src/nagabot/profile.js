@@ -1,6 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { normalizeBusiness } from './catalogue.js';
 import { assertId, failure, requireTenantRole, resolveActor } from './policy.js';
+import { validateTenantMediaPhotos } from './tenant-media.js';
 
 const keys = ['businessName', 'businessCategory', 'summary', 'address', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'photos', 'serviceNotes', 'reservationUrl'];
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
@@ -29,10 +30,14 @@ export function createTenantProfileService({ repository, now = Date.now }) {
     async save(actor, tenantId, raw) {
       const { user } = await access(actor, tenantId), at = new Date(now()).toISOString();
       if (!plain(raw)) throw invalid('Informe os dados do estabelecimento.');
+      const { expectedVersion, ...changes } = raw;
       const updated = await repository.updateTenant(tenantId, current => {
         requireTenantRole(user, current, ['admin']);
+        if (expectedVersion !== undefined && (typeof expectedVersion !== 'string' || expectedVersion !== (current.businessProfile?.version || ''))) throw failure('O perfil foi atualizado. Recarregue antes de salvar.', 'profile_version_changed', 409);
         const existing = Object.fromEntries(keys.filter(key => current.businessProfile?.[key] !== undefined).map(key => [key, current.businessProfile[key]]));
-        const fields = normalizeTenantProfile({ ...existing, ...raw }, tenantId);
+        const merged = { ...existing, ...changes };
+        validateTenantMediaPhotos(tenantId, merged.photos || [], current.mediaFiles || []);
+        const fields = normalizeTenantProfile(merged, tenantId);
         return { ...current, businessProfile: { ...fields, status: 'draft', version: randomUUID(), submittedAt: null, createdAt: current.businessProfile?.createdAt || at, updatedAt: at, updatedBy: user.uid }, updatedAt: at };
       });
       await audit(user, tenantId, 'tenant.profile_saved'); return structuredClone(updated.businessProfile);

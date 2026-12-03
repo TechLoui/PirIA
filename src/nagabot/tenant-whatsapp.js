@@ -1,0 +1,77 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { createPlatformWhatsApp } from './platform-whatsapp.js';
+import { assertId, failure } from './policy.js';
+const hash=value=>createHash('sha256').update(value).digest('hex');
+const phoneOf=value=>{
+  if(typeof value!=='string'||value.length>32||/[^\d+().\s-]/.test(value))throw failure('Informe um número individual com DDI e DDD.','tenant_whatsapp_invalid_phone');
+  let digits=value.replace(/\D/g,'');if(!value.trim().startsWith('+')&&/^\d{10,11}$/.test(digits))digits='55'+digits;
+  if(!/^[1-9]\d{7,14}$/.test(digits))throw failure('Informe um número individual válido.','tenant_whatsapp_invalid_phone');return digits;
+};
+const humanRequest=value=>/\b(?:atendente|human\s+agent|atencion\s+humana|atención\s+humana)\b|(?:falar|conversar|talk|speak|hablar).{0,35}\b(?:humano|pessoa|human|person|persona)\b/i.test(value);
+
+export function createTenantWhatsApp({repository,vault,ai,enabled=false,demo=false,loadSdk,now=Date.now,...engineOptions}={}){
+  const engines=new Map(),queues=new Map();
+  const at=()=>new Date(now()).toISOString();
+  const tenantFor=async tid=>{const tenant=await repository.getTenant(assertId(tid));if(!tenant||tenant.status!=='active')throw failure('Cliente inativo.','tenant_suspended',403);if(tenant.modules?.whatsapp!==true)throw failure('WhatsApp não habilitado para este cliente.','module_disabled',403);return tenant;};
+  const update=(tid,kind,id,fn)=>repository.updateTenantWorkspaceRecord(tid,kind,id,fn,{internal:true});
+  const enqueue=(key,work)=>{const previous=queues.get(key)||Promise.resolve(),running=previous.catch(()=>{}).then(work);queues.set(key,running);return running.finally(()=>{if(queues.get(key)===running)queues.delete(key);});};
+  const deliver=async(tid,cid,id,content,mode)=>{
+    if(mode==='assistant'&&(await repository.getTenantWorkspaceRecord(tid,'settings','main'))?.ai?.enabled!==true)return;
+    let allowed=false;
+    const saved=await update(tid,'conversations',cid,previous=>{
+      allowed=false;if(!previous||previous.status!=='open'||previous.mode!==mode)return previous;
+      if(previous.messages.some(value=>value.id===id))return previous;
+      if(previous.messages.length>=100)throw failure('Histórico da conversa completo.','conversation_message_limit',409);
+      allowed=true;return{...previous,messages:[...previous.messages,{id,role:'assistant',text:content,at:at(),delivery:'sending'}],lastMessage:content,updatedAt:at(),updatedBy:'whatsapp'};
+    });
+    if(!allowed)return;
+    let sent=false;
+    try{const current=await repository.getTenantWorkspaceRecord(tid,'conversations',cid);if(current.status==='open'&&current.mode===mode){await sendText(tid,{to:saved.phone,text:content,idempotencyKey:cid+'-'+id});sent=true;}}
+    catch{/* Never repeat uncertain delivery. The operator can review the conversation. */}
+    await update(tid,'conversations',cid,previous=>({...previous,messages:previous.messages.map(value=>value.id===id?{...value,delivery:sent?'sent':'requires_review'}:value),updatedAt:at()}));
+  };
+  const receive=(tid,event)=>enqueue(tid+'-'+event.phone,async()=>{
+    const tenant=await tenantFor(tid);if(tenant.modules?.atendimento!==true)return;
+    if(!event||typeof event.id!=='string'||!event.id||typeof event.text!=='string'||!event.text.trim()||event.text.length>2000||!/^\d{8,15}$/.test(event.phone))return;
+    const cid='wa-'+hash(event.phone),mid='in-'+hash(event.id),settings=await repository.getTenantWorkspaceRecord(tid,'settings','main'),config=settings?.ai||{};
+    let duplicate=false,handoff=false;
+    const conversation=await update(tid,'conversations',cid,(previous,{tenant:currentTenant})=>{
+      duplicate=false;handoff=false;if(currentTenant.modules?.atendimento!==true||currentTenant.modules?.whatsapp!==true)throw failure('Canal não habilitado.','module_disabled',403);
+      const current=previous||{id:cid,tenantId:tid,contactName:event.name||'Contato do WhatsApp',phone:'+'+event.phone,email:'',channel:'whatsapp',status:'open',mode:config.enabled===true&&currentTenant.modules?.ia===true?'assistant':'human',messages:[],notes:[],receipts:{},createdAt:at(),createdBy:'whatsapp',updatedBy:'whatsapp'};
+      if(current.channel!=='whatsapp')throw failure('Conversa incompatível.','workspace_identity_mismatch',409);
+      if(current.messages.some(value=>value.id===mid)){duplicate=true;return current;}
+      if(current.messages.length>=100)throw failure('A conversa atingiu o limite de histórico.','conversation_message_limit',409);
+      handoff=current.mode==='assistant'&&humanRequest(event.text);
+      return{...current,status:'open',...(current.status==='closed'?{closedAt:''}:{}),mode:handoff||config.enabled!==true||currentTenant.modules?.ia!==true?'human':current.mode,messages:[...current.messages,{id:mid,role:'user',text:event.text.trim(),at:at(),delivery:'received'}],lastMessage:event.text.trim(),updatedAt:at()};
+    });
+    if(tenant.modules?.leads===true)await update(tid,'leads',cid,previous=>previous?{...previous,updatedAt:at()}:{id:cid,tenantId:tid,name:event.name||'Contato do WhatsApp',phone:'+'+event.phone,email:'',stage:'new',nextContactAt:'',notes:'',history:[],createdAt:at(),updatedAt:at(),createdBy:'whatsapp',updatedBy:'whatsapp'}).catch(()=>{});
+    if(duplicate)return;
+    if(handoff){const notice=typeof config.handoffText==='string'?config.handoffText.trim():'';if(notice)await deliver(tid,cid,'out-'+hash(mid+'handoff'),notice.slice(0,2000),'human');return;}
+    if(conversation.mode!=='assistant'||config.enabled!==true||tenant.modules?.ia!==true||!ai?.respond)return;
+    try{
+      const history=conversation.messages.slice(0,-1).slice(-6).map(value=>({role:value.role==='user'?'user':'assistant',content:value.text.slice(0,2000)}));
+      const answer=await ai.respond({tenantId:tid,message:event.text,requestId:mid,history});
+      if(typeof answer?.reply==='string'&&answer.reply.trim())await deliver(tid,cid,'out-'+hash(mid),answer.reply.slice(0,6000),'assistant');
+    }catch{
+      await update(tid,'conversations',cid,previous=>previous.mode!=='assistant'?previous:{...previous,mode:'human',notes:previous.notes.length<100?[...previous.notes,{id:randomUUID(),note:'A assistente não confirmou uma resposta. Continue este atendimento pela equipe.',at:at(),actorUid:'whatsapp'}]:previous.notes,updatedAt:at()}).catch(()=>{});
+    }
+  });
+  const engineFor=tid=>{
+    assertId(tid);if(engines.has(tid))return engines.get(tid);
+    const kinds={settings:'whatsapp-settings','whatsapp-auth':'whatsapp-auth'};
+    const scopedRepository={
+      getPlatformCommunicationRecord:(kind,id)=>repository.getTenantWorkspaceRecord(tid,kinds[kind],id),
+      updatePlatformCommunicationRecord:(kind,id,fn,options={})=>repository.updateTenantWorkspaceRecord(tid,kinds[kind],id,async(previous,{tenant})=>{if(tenant.modules?.whatsapp!==true)throw failure('WhatsApp não habilitado.','module_disabled',403);return{...await fn(previous),tenantId:tid};},{internal:true,...(options.lease?{lease:{...options.lease,kind:'whatsapp-settings'}}:{})}),
+    };
+    const scopedVault={seal:(value,context)=>vault.seal(value,{...context,tenantId:tid,provider:'tenant-whatsapp'}),open:(value,context)=>vault.open(value,{...context,tenantId:tid,provider:'tenant-whatsapp'})};
+    const engine=createPlatformWhatsApp({repository:scopedRepository,vault:scopedVault,enabled,demo,now,...(loadSdk?{loadSdk}:{}),...engineOptions,normalizeRecipient:phoneOf,onMessage:event=>receive(tid,event)});engines.set(tid,engine);return engine;
+  };
+  const sendText=async(tid,{to,text,idempotencyKey})=>{await tenantFor(tid);return engineFor(tid).sendText({phone:to,text,idempotencyKey});};
+  return{
+    async status(tid){await tenantFor(tid);return engineFor(tid).status();},
+    async connect(tid){await tenantFor(tid);return engineFor(tid).connect();},
+    async disconnect(tid){await tenantFor(tid);return engineFor(tid).disconnect();},sendText,
+    async resume(){if(!enabled||demo)return;for(const tenant of await repository.listTenants())if(tenant.status==='active'&&tenant.modules?.whatsapp===true)await engineFor(tenant.id).resume().catch(()=>{});},
+    async close(){await Promise.allSettled([...engines.values()].map(engine=>engine.close()));},
+  };
+}

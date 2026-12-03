@@ -1,5 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { createMemoryPlatformRecords, createFirestorePlatformRecords } from './platform-records.js';
+import { createMemoryTenantRecords, createFirestoreTenantRecords } from './tenant-records.js';
+import { createMemoryTenantAiBudget, createFirestoreTenantAiBudget } from './tenant-ai-budget.js';
+import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -239,12 +242,29 @@ export function createMemoryRepository() {
     if (!previous && tenantCrm.size >= 500) throw paginationRequired();
     tenantCrm.set(id, next); return copy(next);
   });
+  const platformRecords = createMemoryPlatformRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord });
+  const workspaceRecords = new Map();
   return {
     provider: 'memory-demo',
-    ...createMemoryPlatformRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord }),
+    ...platformRecords,
+    ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
+    ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
+    ...createMemoryTenantAccessRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord, getRegistration: platformRecords.getClientRegistration }),
     publicChatUsageAvailable: false,
     async listPublicChatUsage(options) { publicChatRange(options); return []; },
     async getTenant(id) { return copy(tenants.get(validId(id))); },
+    publishTenantProfile(id, { actorUid, expectedVersion, build }) { return serial(() => {
+      validId(id); const actor = users.get(validId(actorUid)); prospectActor(actor, actorUid);
+      const current = copy(tenants.get(id)); if (!current) throw missing();
+      const previous = businesses.get('tenant-' + id);
+      if (current.status !== 'active' || current.businessProfile?.version !== expectedVersion) throw Object.assign(new Error('O perfil foi alterado. Atualize a revisão.'), { status: 409, code: 'profile_version_conflict' });
+      if (current.businessProfile.status === 'published' && current.catalogueBusinessId === 'tenant-' + id && previous?.profileVersion === expectedVersion) return { tenant: current, business: copy(previous) };
+      if (current.businessProfile.status !== 'submitted') throw Object.assign(new Error('Envie o perfil para revisão antes de publicar.'), { status: 409, code: 'profile_not_submitted' });
+      const output = build(current), next = record(output.tenant), publicBusiness = record(output.business);
+      tenantRecord(next, id); businessRecord(publicBusiness, 'tenant-' + id);
+      if (next.catalogueBusinessId !== publicBusiness.id || publicBusiness.tenantId !== id || publicBusiness.profileVersion !== expectedVersion) throw identityConflict();
+      tenants.set(id, next); businesses.set(publicBusiness.id, publicBusiness); return copy({ tenant: next, business: publicBusiness });
+    }); },
     async listTenants() { return [...tenants.values()].map(copy); },
     createTenant(value) { return serial(() => { const next = record(value), id = validId(next.id); tenantRecord(next, id); if (tenants.has(id)) throw conflict(); tenants.set(id, next); return copy(next); }); },
     updateTenant(id, fn) { return serial(async () => { validId(id); if (!tenants.has(id)) throw missing(); const current = tenantRecord(copy(tenants.get(id)), id), next = record(await fn(current)); tenantRecord(next, id); tenants.set(id, next); return copy(next); }); },
@@ -355,7 +375,23 @@ export function createFirestoreRepository(db) {
   return {
     provider: 'firestore',
     ...createFirestorePlatformRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
+    ...createFirestoreTenantRecords({ db, root, record }),
+    ...createFirestoreTenantAiBudget({ db, root, record }),
+    ...createFirestoreTenantAccessRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     getTenant: id => read(tenant(id), tenantRecord), listTenants: () => list(root.collection('tenants'), tenantRecord),
+    publishTenantProfile(id, { actorUid, expectedVersion, build }) { return db.runTransaction(async tx => {
+      const canonical = 'tenant-' + validId(id), reference = business(canonical);
+      const [actorSnap, tenantSnap, publicSnap] = await Promise.all([tx.get(user(actorUid)), tx.get(tenant(id)), tx.get(reference)]);
+      prospectActor(actorSnap.exists ? actorSnap.data() : null, actorUid);
+      if (!tenantSnap.exists) throw missing(); const current = tenantRecord(tenantSnap.data(), id), previous = publicSnap.exists ? businessRecord(publicSnap.data(), canonical) : null;
+      if (current.status !== 'active' || current.businessProfile?.version !== expectedVersion) throw Object.assign(new Error('O perfil foi alterado. Atualize a revisão.'), { status: 409, code: 'profile_version_conflict' });
+      if (current.businessProfile.status === 'published' && current.catalogueBusinessId === canonical && previous?.profileVersion === expectedVersion) return { tenant: current, business: previous };
+      if (current.businessProfile.status !== 'submitted') throw Object.assign(new Error('Envie o perfil para revisão antes de publicar.'), { status: 409, code: 'profile_not_submitted' });
+      const output = build(current), next = record(output.tenant), publicBusiness = record(output.business);
+      tenantRecord(next, id); businessRecord(publicBusiness, canonical);
+      if (next.catalogueBusinessId !== canonical || publicBusiness.tenantId !== id || publicBusiness.profileVersion !== expectedVersion) throw identityConflict();
+      tx.set(tenant(id), next); tx.set(reference, publicBusiness); tx.set(catalogueState, { revision: randomUUID(), updatedAt: publicBusiness.updatedAt }); catalogueCache = undefined; return { tenant: next, business: publicBusiness };
+    }); },
     async createTenant(value) { const next = record(value); tenantRecord(next, next.id); try { await tenant(next.id).create(next); return next; } catch (error) { if (error.code === 6 || error.code === 'already-exists') throw conflict(); throw error; } },
     async updateTenant(id, fn) { return db.runTransaction(async tx => { const ref = tenant(id), snapshot = await tx.get(ref); if (!snapshot.exists) throw missing(); const current = tenantRecord(snapshot.data(), id), next = record(await fn(current)); tenantRecord(next, id); tx.set(ref, next); return next; }); },
     getUser: uid => read(user(uid), userRecord), listUsers: () => list(root.collection('users'), userRecord),

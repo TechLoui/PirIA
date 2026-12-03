@@ -155,7 +155,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
       const [base, overrides] = await Promise.all([loadBase(), repository.listBusinesses()]);
       const records = new Map(base.map(value => [value.id, value]));
       for (const value of overrides) {
-        const { createdAt, updatedAt, updatedBy, ...fields } = value;
+        const { createdAt, updatedAt, updatedBy, profileVersion, ...fields } = value;
         records.set(value.id, { ...normalizeBusiness(fields, value.id), ...(createdAt ? { createdAt } : {}), ...(updatedAt ? { updatedAt } : {}), ...(updatedBy ? { updatedBy } : {}) });
       }
       const merged = [...records.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
@@ -182,6 +182,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value, partners.get(value.tenantId))), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
   };
   return {
+    invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
     async summaryAdmin(actor) {
       await admin(actor);

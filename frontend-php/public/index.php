@@ -32,7 +32,7 @@ $categories = [
   <title>PiriTur · Piri, do seu jeito.</title>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-2">
-  <link rel="stylesheet" href="/assets/piritur/site.css?v=3">
+  <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=1"></script>
   <script defer src="/assets/piritur/explore.js?v=1"></script>
@@ -88,18 +88,15 @@ $categories = [
     </section>
 
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title">
-      <div class="companion-portrait"><span class="companion-orbit" aria-hidden="true"></span><img src="/piria/assets/brand/piria-mascot.webp" alt="A mascote da PirIA, inspirada nos mascarados de Pirenópolis." width="900" height="1080" loading="lazy" decoding="async"><span class="companion-label"><img src="/piria/assets/brand/piria-symbol.png" alt="" width="32" height="32">Pirenópolis na conversa.</span></div>
+      <div class="companion-portrait companion-chat-visual"><button class="companion-phone-open" type="button" data-open-piria aria-label="Abrir a conversa com a PirIA"><img src="/assets/piritur/photos/piria-chat-3d.webp" alt="Ilustração de um celular 3D em Pirenópolis mostrando a interface da conversa com a PirIA, com o mesmo avatar, saudação e sugestões do chat do site." width="960" height="960" loading="lazy" decoding="async"><span class="companion-phone-cta" aria-hidden="true">Falar com a PirIA <span>↗</span></span></button></div>
       <div class="companion-copy">
-        <p class="eyebrow">UMA COMPANHIA PARA A VIAGEM</p>
-        <h2 id="companion-title">O que você quer<br><em>viver em Piri?</em></h2>
-        <p>Cachoeiras, sabores goianos e histórias pelas ruas de pedra. Conte do que você gosta: a PirIA ajuda a descobrir os lugares que combinam com seu ritmo.</p>
-        <div class="conversation-preview" aria-label="Exemplo ilustrativo de conversa">
-          <p class="preview-user">“Quero uma cachoeira de manhã e um almoço gostoso depois.”</p>
-          <p class="preview-piria"><img src="/piria/assets/brand/piria-symbol.png" alt="" width="25" height="25">Você prefere uma trilha ou um acesso mais tranquilo até a cachoeira?</p>
-          <span>Conversa ilustrativa · comece a sua</span>
-        </div>
+        <img class="companion-piria-logo" src="/piria/assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async">
+        <p class="eyebrow">SUA ASSISTENTE EM PIRENÓPOLIS</p>
+        <h2 id="companion-title">Piri combina<br><em>com você.</em></h2>
+        <p>Conte o que você quer viver. A PirIA ajuda a encontrar cachoeiras, sabores e lugares com a sua cara.</p>
+        <ul class="companion-topics" aria-label="Assuntos para descobrir com a PirIA"><li>Natureza</li><li>Sabores</li><li>Cultura</li></ul>
         <button class="button button-forest" type="button" data-open-piria>Conversar com a PirIA</button>
-        <small>Horários, valores e reservas devem ser confirmados com cada estabelecimento.</small>
+        <small>Confira horários, valores e reservas nos canais dos lugares.</small>
       </div>
     </section>
 
