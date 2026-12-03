@@ -1,5 +1,9 @@
 # Etapas de implementação do Nagabot
 
+## Direção PirIA — 02/12/2026
+
+O plano passa a contemplar a PirIA como IA de Pirenópolis, apoiada pelo catálogo municipal de empresas e pelo programa de parceiros. Empresas informativas e clientes do Nagabot são conceitos separados; reservas pelo bot exigem parceria válida e capacidades operacionais concedidas. O [briefing da PirIA](PIRIA.md) registra os campos, a integração proposta e as definições ainda necessárias. As etapas técnicas abaixo continuam servindo de base e não comprovam que o atendimento da cidade já esteja operacional.
+
 ## 1. Fundação e gestão — criada nesta entrega
 
 Painel com login, demonstração local, clientes, usuários/papéis, concessão de módulos/provedores, cofre de credenciais, diagnóstico e impedimento de vendas sem teste e homologação. Firebase compartilhado autorizado da Naga Sistemas (`fut-ia-97aeb`) com namespace exclusivo `nagabot/main`, sem tocar na infraestrutura Zanotto ou nos dados dos demais aplicativos. Isolamento entre empresas e autorização de operações cobertos por testes. Authentication e primeiro login real ainda dependem da conclusão e verificação da configuração.
