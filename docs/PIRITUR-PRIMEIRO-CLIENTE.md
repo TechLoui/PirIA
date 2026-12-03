@@ -38,10 +38,10 @@ O limite inicial é de 20 tentativas de resposta por cliente/dia e existe um tet
 
 ## Subir o pacote da Hostinger
 
-Pacote desta entrega: `output/PiriTur-Site-Hostinger-v19.zip`.
+Pacote desta entrega: `output/PiriTur-Site-Hostinger-v20.zip`.
 
 1. Confirme no gerenciador de arquivos que está na raiz pública do domínio **piritur.com.br**. Faça um backup da versão existente antes da substituição.
-2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `.piritur`, `assets`, `painel`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v19` envolvendo tudo. Preserve os arquivos e as pastas que começam com ponto. Remova o ZIP da hospedagem depois da extração.
+2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `.piritur`, `assets`, `painel`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v20` envolvendo tudo. Preserve os arquivos e as pastas que começam com ponto. Remova o ZIP da hospedagem depois da extração.
 3. Use PHP 8.2 ou superior, com cURL e saída HTTPS habilitados. O ZIP leva os arquivos PHP de apoio protegidos por `.htaccess`; não adicione credenciais Firebase ou chaves de API na hospedagem.
 4. Abra `https://piritur.com.br/`, `/piria/`, o formulário com um convite válido e **Acesso das empresas** no rodapé. Esse último abre `https://piritur.com.br/painel/`. O preview autorizado é `https://mutual-antiquewhite-bat-33.hostingersite.com/painel/`.
 5. Confirme as imagens, a busca, o carrossel de seis fotos e a ampliação das imagens. O site PHP usa o backend já publicado no Railway.
@@ -59,4 +59,4 @@ A implantação ocorre em duas fases: a interface direta do worker redireciona p
 
 ## Verificação desta versão
 
-O conjunto do backend PiriTur/PirIA/Nagabot passou em 372 testes; as interfaces PHP passaram em 26 testes, incluindo o preenchimento das sugestões sem envio automático. Os gateways PHP passaram em 28 grupos de teste e o conteúdo do ZIP foi verificado. Os ícones 3D e as fotos têm arquivos locais; os créditos das fotos e as licenças das fontes estão incluídos no site. O novo convite da PirIA e o preenchimento da sugestão foram conferidos no navegador em desktop. A revisão completa das demais telas e tamanhos não faz parte desta verificação pontual.
+A migração foi validada com 409 testes do conjunto PiriTur/PirIA/Nagabot e interfaces, 47 grupos de testes PHP e a verificação do conteúdo do ZIP. Dez testes focados adicionais conferiram o acesso sob /painel/, a ativação e as fotos privadas na origem do preview. A ponte PHP foi testada contra o backend publicado: login, sessão, perfil, status do WhatsApp e PDF retornaram 200; a Vila Rica recebeu 403 no administrador geral. Não foram enviadas mensagens nem feitas consultas à IA nessa validação. Os ícones 3D e as fotos têm arquivos locais; os créditos das fotos e as licenças das fontes estão incluídos no site. O novo convite da PirIA e o preenchimento da sugestão foram conferidos no navegador em desktop. A revisão completa das demais telas e tamanhos não faz parte desta verificação pontual.

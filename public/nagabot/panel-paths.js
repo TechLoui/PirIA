@@ -17,7 +17,9 @@
     if (/^\/api\/(?:nagabot|piria)(?:\/|\?|$)/.test(value)) return api(value);
     try {
       const url = new URL(value, location.href);
-      if (url.origin === location.origin && /^\/api\/(?:nagabot|piria)(?:\/|\?|$)/.test(url.pathname)) return api(url.pathname + url.search + url.hash);
+      const internal = base !== '/' && url.pathname.startsWith(base) ? '/' + url.pathname.slice(base.length) : url.pathname;
+      const ownOrigin = url.origin === location.origin || base === '/painel/' && url.origin === 'https://piritur.com.br';
+      if (ownOrigin && /^\/api\/(?:nagabot|piria)(?:\/|\?|$)/.test(internal)) return api(internal + url.search + url.hash);
     } catch {}
     return value;
   };
