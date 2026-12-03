@@ -1,0 +1,632 @@
+{
+  "city": "Pirenópolis",
+  "state": "GO",
+  "verifiedAt": "2026-12-02",
+  "businesses": [
+    {
+      "id": "pousada-casa-zanotto",
+      "name": "Pousada Casa Zanotto",
+      "category": "hospedagem",
+      "summary": "Pousada no Centro Histórico, junto ao Rio das Almas, com suítes e bangalô, café da manhã, piscina e hidromassagem aquecidas, jardins e estacionamento.",
+      "address": "Rua do Carmo, 16 — Centro Histórico",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://pousadacasazanotto.com/",
+      "instagram": "https://www.instagram.com/pousada_casazanotto/",
+      "phone": "+55 64 98439-8408",
+      "whatsapp": "+55 62 99989-0139",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pousadacasazanotto.com/",
+          "title": "Pousada Casa Zanotto — site oficial, estrutura e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": true,
+      "bookingBenefit": true,
+      "tags": [
+        "centro histórico",
+        "piscina aquecida",
+        "café da manhã",
+        "Rio das Almas",
+        "estacionamento"
+      ],
+      "tenantId": null,
+      "internalNotes": "Parceria informada pelo responsável no briefing da PirIA. Vínculo com cliente e integração operacional pendentes."
+    },
+    {
+      "id": "pousada-dos-pireneus-resort",
+      "name": "Pousada dos Pireneus Resort",
+      "category": "hospedagem",
+      "summary": "Resort no Bairro do Carmo, próximo ao Centro Histórico, com parque aquático, piscinas aquecidas, recreação infantil, gastronomia e estrutura para eventos.",
+      "address": "Rua do Carmo, 80 — Chácara Mata do Sobrado",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.pousadadospireneus.com.br/",
+      "instagram": "",
+      "phone": "+55 62 3331-7300",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.pousadadospireneus.com.br/",
+          "title": "Pousada dos Pireneus Resort — site oficial, estrutura e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "resort",
+        "parque aquático",
+        "piscina aquecida",
+        "recreação infantil",
+        "eventos"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "villa-do-comendador",
+      "name": "Villa do Comendador",
+      "category": "hospedagem",
+      "summary": "Hospedagem com bangalôs e chalés em meio à natureza, piscina climatizada, spa, restaurante, pizzaria, sushi, academia e brinquedoteca.",
+      "address": "GO-431, km 25 — Zona Rural",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://villadocomendador.com.br/",
+      "instagram": "https://www.instagram.com/villadocomendador_/",
+      "phone": "+55 62 3142-5866",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://villadocomendador.com.br/",
+          "title": "Villa do Comendador — estrutura e acomodações",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://villadocomendador.com.br/como-chegar/",
+          "title": "Villa do Comendador — endereço e contatos oficiais",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "bangalôs",
+        "chalés",
+        "spa",
+        "piscina climatizada",
+        "gastronomia"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "cavaleiro-dos-pireneus",
+      "name": "Pousada Cavaleiro dos Pireneus",
+      "category": "hospedagem",
+      "summary": "Pousada na Estrada do Bonsucesso com suítes e bangalôs, opções adaptadas para mobilidade reduzida, spa e o Restaurante Imperador.",
+      "address": "Estrada Bonsucesso, km 1,5 — Zona Rural, CEP 72988-899",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.cavaleirodospireneus.com.br/",
+      "instagram": "https://www.instagram.com/cavaleirodospireneus/",
+      "phone": "+55 62 3602-4280",
+      "whatsapp": "+55 62 3331-1570",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.cavaleirodospireneus.com.br/",
+          "title": "Cavaleiro dos Pireneus — site oficial, acomodações e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "bangalôs",
+        "suítes",
+        "spa",
+        "restaurante",
+        "acomodação acessível"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "pousada-flores-do-cerrado",
+      "name": "Pousada Flores do Cerrado",
+      "category": "hospedagem",
+      "summary": "Pousada no Setor Meia Ponte com jardins, piscina aquecida, café da manhã e diferentes categorias de suítes. O Restaurante Tamarindo funciona dentro da propriedade.",
+      "address": "Rua Tupinambás, Quadra 11, Lotes 15/16 — Setor Meia Ponte (Bonfim), CEP 72982-120",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.pousadafloresdocerrado.com.br/",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "+55 62 98475-9335",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.pousadafloresdocerrado.com.br/",
+          "title": "Flores do Cerrado — site oficial, estrutura e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "jardins",
+        "piscina aquecida",
+        "café da manhã",
+        "restaurante",
+        "suítes"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "pousada-dos-sonhos",
+      "name": "Pousada dos Sonhos",
+      "category": "hospedagem",
+      "summary": "Pousada na entrada da cidade, com área verde, piscinas para crianças e adultos, churrasqueira e estacionamento. Oferece apartamentos para casais, duplos, triplos e quádruplos.",
+      "address": "Avenida Benjamim Constant, 41 — Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.pousadasonhos.com.br/",
+      "instagram": "",
+      "phone": "+55 62 3331-1622",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.pousadasonhos.com.br/",
+          "title": "Pousada dos Sonhos — site oficial, estrutura e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "piscina",
+        "área verde",
+        "churrasqueira",
+        "estacionamento",
+        "famílias"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "pousada-tajupa",
+      "name": "Pousada Tajupá",
+      "category": "hospedagem",
+      "summary": "Pousada com doze suítes, jardins, varandas com rede e Wi-Fi. Possui opção de suíte adaptada e ponto de carregamento para carros elétricos.",
+      "address": "Avenida Neco Mendonça, Quadra 65, Lote 33 — CEP 72980-095",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.pousadatajupa.com.br/",
+      "instagram": "",
+      "phone": "+55 62 3331-1305",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.pousadatajupa.com.br/",
+          "title": "Pousada Tajupá — site oficial, acomodações e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "suítes",
+        "jardins",
+        "varanda",
+        "carro elétrico",
+        "acomodação acessível"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "casagrande-pousada",
+      "name": "CasaGrande Pousada",
+      "category": "hospedagem",
+      "summary": "Hospedagem em casarão colonial no Centro Histórico, com quartos e suítes, piscina, bar, café da manhã e recepção 24 horas.",
+      "address": "Rua Aurora, 41 — Centro Histórico, CEP 72980-000",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.casagrandepousada.com.br/",
+      "instagram": "",
+      "phone": "+55 62 99255-9881",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.casagrandepousada.com.br/",
+          "title": "CasaGrande Pousada — site oficial, estrutura e contatos",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "centro histórico",
+        "casarão colonial",
+        "piscina",
+        "bar",
+        "café da manhã"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "fazenda-babilonia",
+      "name": "Fazenda Babilônia",
+      "category": "gastronomia",
+      "summary": "Fazenda histórica com Café Sertanejo de receitas goianas e visitação ao patrimônio colonial.",
+      "address": "GO 431, km 3, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://fazendababilonia.com.br/",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://fazendababilonia.com.br/",
+          "title": "Fazenda Babilônia — site oficial",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "café sertanejo",
+        "gastronomia goiana",
+        "patrimônio histórico"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "romaria-bistro",
+      "name": "Romaria Bistrô",
+      "category": "gastronomia",
+      "summary": "Bistrô de cozinha brasileira ligado à Divina Pousada.",
+      "address": "Rua Ipê, Alto da Lapa, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://romariabistro.com.br/romaria-bistro-pirenopolis/",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://romariabistro.com.br/romaria-bistro-pirenopolis/",
+          "title": "Romaria Bistrô — site oficial",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cozinha brasileira",
+        "bistrô"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "mellilotus-emporio-cafe-bistro",
+      "name": "Mellilotus — Empório, Café e Bistrô",
+      "category": "gastronomia",
+      "summary": "Cafeteria e bistrô no Centro.",
+      "address": "Avenida Comendador Joaquim Alves de Oliveira, 3A, loja 04, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "+55 62 3331-4197",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cafeteria",
+        "bistrô"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "forneria-pireneus-cafe",
+      "name": "Forneria Pireneus Café",
+      "category": "gastronomia",
+      "summary": "Café com atendimento à la carte.",
+      "address": "Rua dos Pirineus, 41, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "+55 62 3331-3047",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cafeteria"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "haikai-jardim-gastronomico",
+      "name": "Haikai Jardim Gastronômico",
+      "category": "gastronomia",
+      "summary": "Restaurante de culinária asiática na Rua do Rosário.",
+      "address": "Rua do Rosário, 28, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "+55 62 3331-2005",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cozinha asiática"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "maiale-emporio-restaurante",
+      "name": "Maiale Empório e Restaurante",
+      "category": "gastronomia",
+      "summary": "Restaurante à la carte no Centro.",
+      "address": "Rua do Rosário, 34, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "+55 62 3331-1918",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "restaurante",
+        "à la carte"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "pe-di-cafe",
+      "name": "Pé di Café",
+      "category": "gastronomia",
+      "summary": "Cafeteria na Rua Aurora.",
+      "address": "Rua Aurora, 21, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cafeteria"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "emporio-do-cerrado",
+      "name": "Empório do Cerrado",
+      "category": "gastronomia",
+      "summary": "Restaurante à la carte na Rua do Rosário.",
+      "address": "Rua do Rosário, 27, Centro",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "+55 62 3331-3874",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "restaurante",
+        "à la carte"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "cachoeiras-bonsucesso",
+      "name": "Cachoeiras Bonsucesso",
+      "category": "passeios",
+      "summary": "Complexo com seis cachoeiras ligadas por trilha, a cerca de 5 km do Centro Histórico. Dispõe de lanchonete, loja e apoio ao visitante.",
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO, 72988-899",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "instagram": "",
+      "phone": "+55 62 98101-5697",
+      "whatsapp": "https://wa.me/5562981015697",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/",
+          "title": "Cachoeiras Bonsucesso — site oficial",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeiras",
+        "trilhas",
+        "natureza"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "cachoeira-do-coqueiro",
+      "name": "Cachoeira do Coqueiro e Garganta",
+      "category": "passeios",
+      "summary": "Atrativo na Serra dos Pireneus com as cachoeiras Coqueiro e Garganta, poços para banho, trilhas e restaurante.",
+      "address": "BR-070, km 20, Serra dos Pireneus, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://www.cachoeiradocoqueiro.com.br/",
+      "instagram": "https://www.instagram.com/cachoeiradocoqueiro/",
+      "phone": "+55 62 99944-6661",
+      "whatsapp": "https://wa.me/5562999446661",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://www.cachoeiradocoqueiro.com.br/",
+          "title": "Cachoeira do Coqueiro — site oficial",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeiras",
+        "trilhas",
+        "Serra dos Pireneus"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    },
+    {
+      "id": "cachoeira-do-abade",
+      "name": "Reserva Cachoeira do Abade",
+      "category": "passeios",
+      "summary": "Reserva para visitação diurna com quatro cachoeiras, duas trilhas, pontes e mirantes. O site oficial orienta a compra antecipada de ingressos.",
+      "address": "Fazenda Cabaçais, Estrada Parque dos Pireneus, km 17, s/n, Pirenópolis – GO, 72980-000",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeiradoabade.com.br/",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeiradoabade.com.br/",
+          "title": "Reserva Cachoeira do Abade — site oficial",
+          "checkedAt": "2026-12-02"
+        }
+      ],
+      "verifiedAt": "2026-12-02",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeiras",
+        "trilhas",
+        "day use",
+        "ingresso antecipado"
+      ],
+      "tenantId": null,
+      "internalNotes": ""
+    }
+  ]
+}

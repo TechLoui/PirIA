@@ -74,11 +74,13 @@ Informações publicadas poderão ser reutilizadas por versão, enquanto ferrame
 
 ## Estado encontrado no projeto
 
-O runtime `src/nagabot` já possui fundação multiempresa, usuários, permissões, módulos e configuração de integrações. Ele será evoluído como a própria plataforma PirIA. IA, WhatsApp, catálogo geral, fotos e reservas ainda não estão operacionais nesse runtime.
+O runtime `src/nagabot` possui fundação multiempresa, usuários, permissões, módulos e configuração de integrações. O repositório foi renomeado para **TechLoui/PirIA**, o painel exibe PirIA e o catálogo municipal já funciona com 19 empresas/lugares pesquisados em fontes oficiais. O guia público está em `/explorar`; a administração na aba **Conhecimento de Piri**, com cadastro em etapas, revisão, publicação, parceria e vínculo opcional com cliente. A [base inicial](../data/pirenopolis/README.md) documenta a procedência.
+
+IA conversacional da cidade, WhatsApp por cliente, mídia aprovada e reservas ainda não estão operacionais nesse runtime. O catálogo pesquisável é a base de conhecimento a ser integrada a esses canais. Não há promessa de que uma reserva esteja disponível apenas porque a empresa foi cadastrada.
 
 O código herdado em `src/reservapiri` contém peças aproveitáveis de briefing, fotos, atendimento e reserva de hospedagem, mas mantém acoplamentos específicos do produto anterior. Sua entrada está bloqueada no Nagabot. A integração deve migrar as peças necessárias com contexto explícito, sem simplesmente reativar o runtime antigo.
 
-O nome técnico Nagabot nos arquivos e no repositório identifica a base atual do mesmo produto. A integração descrita neste briefing não depende de presumir uma segunda plataforma PirIA separada.
+Os caminhos internos, variáveis `NAGABOT_*`, APIs administrativas `/api/nagabot` e o namespace Firestore `nagabot/main` foram mantidos por compatibilidade com a produção e os usuários existentes. São nomes técnicos do mesmo produto PirIA. Não é uma segunda plataforma nem uma migração destrutiva de dados.
 
 ## Sequência de entrega
 

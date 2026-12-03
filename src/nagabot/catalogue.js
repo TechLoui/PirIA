@@ -1,0 +1,140 @@
+import { readFile } from 'node:fs/promises';
+import { isIP } from 'node:net';
+import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
+
+export const BUSINESS_CATEGORIES = Object.freeze([
+  { id: 'hospedagem', label: 'Pousadas e hotéis' },
+  { id: 'gastronomia', label: 'Restaurantes e cafés' },
+  { id: 'passeios', label: 'Passeios e natureza' },
+  { id: 'compras', label: 'Compras e artesanato' },
+  { id: 'servicos', label: 'Serviços' },
+]);
+const categories = new Set(BUSINESS_CATEGORIES.map(item => item.id));
+const plain = value => value && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
+const bad = message => failure(message, 'invalid_business');
+const string = (value, max, label, fallback = '') => {
+  if (value === undefined || value === null) return fallback;
+  if (typeof value !== 'string' || value.trim().length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f]/.test(value)) throw bad(`${label} inválido.`);
+  return value.trim();
+};
+const url = (value, label = 'Endereço', required = false) => {
+  const text = string(value, 2048, label);
+  if (!text && !required) return '';
+  let parsed;
+  try { parsed = new URL(text); } catch { throw bad(`${label}: informe uma URL HTTPS válida.`); }
+  if (parsed.protocol !== 'https:' || parsed.username || parsed.password || isIP(parsed.hostname.replace(/^\[|\]$/g, '')) || !parsed.hostname.includes('.') || /\.(localhost|local|internal)$/.test(parsed.hostname)) throw bad(`${label}: informe uma URL HTTPS pública.`);
+  return parsed.href;
+};
+const date = (value, label, required = false) => {
+  const text = string(value, 10, label);
+  if (!text && !required) return '';
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text) || !Number.isFinite(Date.parse(text)) || new Date(text).toISOString().slice(0, 10) !== text) throw bad(`${label} inválida.`);
+  return text;
+};
+const strict = (value, keys, label) => { if (!plain(value) || Object.keys(value).some(key => !keys.includes(key))) throw bad(`${label} contém campos inválidos.`); };
+
+/** Explicit public facts only: no credentials, conversations, pricing or inventory. */
+export function normalizeBusiness(raw, id) {
+  assertId(id, 'Empresa');
+  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'photos', 'sources', 'verifiedAt', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
+  if (raw.id !== undefined && raw.id !== id) throw bad('A empresa não corresponde ao identificador solicitado.');
+  const name = string(raw.name, 160, 'Nome'), summary = string(raw.summary, 2400, 'Resumo');
+  if (name.length < 2 || !categories.has(raw.category)) throw bad('Informe o nome e uma categoria válida.');
+  const city = string(raw.city, 80, 'Cidade', 'Pirenópolis'), state = string(raw.state, 2, 'Estado', 'GO');
+  if (city !== 'Pirenópolis' || state !== 'GO') throw bad('Este catálogo é exclusivo de Pirenópolis, GO.');
+  const publicationStatus = raw.publicationStatus ?? 'draft';
+  if (!['draft', 'published', 'archived'].includes(publicationStatus)) throw bad('Situação de publicação inválida.');
+  for (const field of ['partner', 'bookingBenefit']) if (raw[field] !== undefined && typeof raw[field] !== 'boolean') throw bad('Benefícios da parceria devem ser marcados como sim ou não.');
+  const partner = raw.partner ?? false, bookingBenefit = raw.bookingBenefit ?? false;
+  if (bookingBenefit && !partner) throw bad('O benefício de reservas exige uma parceria ativa.');
+  const tenantId = raw.tenantId === undefined || raw.tenantId === null || raw.tenantId === '' ? null : assertId(raw.tenantId, 'Cliente vinculado');
+  if (!Array.isArray(raw.sources ?? []) || (raw.sources ?? []).length > 12) throw bad('Informe até 12 fontes.');
+  const sources = (raw.sources ?? []).map(item => {
+    strict(item, ['url', 'title', 'checkedAt'], 'A fonte');
+    return { url: url(item.url, 'Fonte', true), title: string(item.title, 200, 'Título da fonte'), checkedAt: date(item.checkedAt, 'Data da consulta', true) };
+  });
+  const verifiedAt = date(raw.verifiedAt, 'Data da verificação');
+  if (publicationStatus === 'published' && (!sources.length || !verifiedAt || summary.length < 10)) throw bad('Antes de publicar, informe um resumo, fontes verificadas e a data da verificação.');
+  if (!Array.isArray(raw.photos ?? []) || (raw.photos ?? []).length > 12) throw bad('Informe até 12 fotos.');
+  const photos = (raw.photos ?? []).map(item => {
+    strict(item, ['url', 'caption', 'sourceUrl'], 'A foto');
+    return { url: url(item.url, 'Foto', true), caption: string(item.caption, 240, 'Legenda'), sourceUrl: url(item.sourceUrl, 'Fonte da foto', true) };
+  });
+  if (!Array.isArray(raw.tags ?? []) || (raw.tags ?? []).length > 16) throw bad('Informe até 16 características.');
+  const tags = [...new Set((raw.tags ?? []).map(value => string(value, 60, 'Característica')).filter(Boolean))];
+  const phone = string(raw.phone, 60, 'Telefone'), whatsapp = string(raw.whatsapp, 180, 'WhatsApp');
+  if (whatsapp && !/^\+?[\d ()-]{7,30}$/.test(whatsapp) && !/^https:\/\/wa\.me\/\d{7,15}\/?$/.test(whatsapp)) throw bad('WhatsApp inválido.');
+  return { id, name, category: raw.category, summary, address: string(raw.address, 400, 'Endereço'), city, state,
+    website: url(raw.website, 'Site'), instagram: url(raw.instagram, 'Instagram'), phone, whatsapp,
+    photos, sources, verifiedAt, publicationStatus, partner, bookingBenefit, tags, tenantId,
+    internalNotes: string(raw.internalNotes, 2400, 'Anotações internas') };
+}
+
+/** Never infer commercial readiness from a paid partnership flag. */
+export function publicBusiness(business) {
+  const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'photos', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
+  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
+}
+
+export async function loadBundledBusinesses(path = new URL('../../data/pirenopolis/businesses.json', import.meta.url)) {
+  let content;
+  try { content = await readFile(path, 'utf8'); } catch (error) { if (error.code === 'ENOENT') return []; throw error; }
+  const parsed = JSON.parse(content), records = Array.isArray(parsed) ? parsed : parsed.businesses;
+  if (!Array.isArray(records) || records.length > 10000) throw bad('Base de empresas inválida.');
+  const result = records.map(value => normalizeBusiness(value, value?.id));
+  if (new Set(result.map(value => value.id)).size !== result.length) throw bad('A base contém identificadores repetidos.');
+  return result;
+}
+
+const fold = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
+export function createCatalogueService({ repository, seed, loadSeed = loadBundledBusinesses, now = Date.now, cacheMs = 60000 }) {
+  let basePromise, cache, inFlight, generation = 0;
+  const loadBase = () => basePromise ??= Promise.resolve(seed ?? loadSeed()).then(records => records.map(value => normalizeBusiness(value, value.id)));
+  const read = async () => {
+    if (cache && now() - cache.at < cacheMs) return cache.records;
+    if (inFlight) return inFlight;
+    const version = generation;
+    const request = (async () => {
+      const [base, overrides] = await Promise.all([loadBase(), repository.listBusinesses()]);
+      const records = new Map(base.map(value => [value.id, value]));
+      for (const value of overrides) {
+        const { createdAt, updatedAt, updatedBy, ...fields } = value;
+        records.set(value.id, { ...normalizeBusiness(fields, value.id), ...(createdAt ? { createdAt } : {}), ...(updatedAt ? { updatedAt } : {}), ...(updatedBy ? { updatedBy } : {}) });
+      }
+      const merged = [...records.values()].sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
+      if (version === generation) cache = { at: now(), records: merged };
+      return merged;
+    })();
+    inFlight = request;
+    try { return await request; } finally { if (inFlight === request) inFlight = undefined; }
+  };
+  const admin = async actor => { const user = await resolveActor(repository, actor); requireSuperadmin(user); return user; };
+  const list = async (query = {}, privateView = false) => {
+    strict(query, ['q', 'category', 'page', 'pageSize', ...(privateView ? ['publicationStatus'] : [])], 'A busca');
+    const q = string(query.q, 160, 'Busca');
+    const category = query.category || '';
+    if (typeof category !== 'string' || category && !categories.has(category)) throw bad('Categoria inválida.');
+    const integer = (value, fallback, max) => { if (value === undefined) return fallback; if (!/^[1-9]\d{0,5}$/.test(String(value)) || Number(value) > max) throw bad('Paginação inválida.'); return Number(value); };
+    const page = integer(query.page, 1, 100000), pageSize = integer(query.pageSize, 24, 100);
+    const status = query.publicationStatus || '';
+    if (privateView && !['', 'draft', 'published', 'archived'].includes(status)) throw bad('Situação inválida.');
+    const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published');
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, ...value.tags].join(' ')).includes(term)));
+    return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value)), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
+  };
+  return {
+    listPublic: query => list(query),
+    async listAdmin(actor, query) { await admin(actor); return list(query, true); },
+    async getAdmin(actor, id) { await admin(actor); assertId(id, 'Empresa'); const record = (await read()).find(value => value.id === id); if (!record) throw failure('Empresa não encontrada.', 'business_not_found', 404); return structuredClone(record); },
+    async save(actor, id, raw) {
+      const user = await admin(actor), record = normalizeBusiness(raw, id);
+      if (record.tenantId && !await repository.getTenant(record.tenantId)) throw failure('Cliente vinculado não encontrado.', 'tenant_not_found', 404);
+      const previous = await repository.getBusiness(id), at = new Date(now()).toISOString();
+      const saved = await repository.putBusiness(id, { ...record, createdAt: previous?.createdAt || at, updatedAt: at, updatedBy: user.uid });
+      generation++; cache = undefined; inFlight = undefined;
+      await repository.appendAudit({ action: 'catalogue.saved', actorUid: user.uid, businessId: id, publicationStatus: saved.publicationStatus });
+      return saved;
+    },
+  };
+}

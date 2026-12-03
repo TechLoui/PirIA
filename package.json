@@ -1,14 +1,16 @@
 {
-  "name": "nagabot",
+  "name": "piria",
   "version": "1.0.0",
-  "description": "Plataforma multiempresa de atendimento e vendas pelo WhatsApp",
+  "description": "PirIA — plataforma e inteligência artificial de Pirenópolis",
   "type": "module",
   "main": "src/nagabot/start.js",
   "scripts": {
     "start": "node src/nagabot/start.js",
     "dev": "node --watch src/nagabot/start.js",
     "test:nagabot": "node --test test/nagabot-*.test.js",
-    "test": "node --test"
+    "test": "node --test",
+    "test:piria": "node --test test/nagabot-*.test.js test/piria-*.test.js",
+    "catalogue:build": "node scripts/build-piria-catalogue.mjs"
   },
   "engines": {
     "node": ">=20"

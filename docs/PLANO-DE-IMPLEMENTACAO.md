@@ -39,7 +39,7 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## 5. Publicação e operação
 
-- Repositório privado configurado: [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`.
+- Repositório privado configurado: [TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main`.
 - Projeto, ambiente de produção e serviço Nagabot criados no Railway; domínio atribuído [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app). A conta de serviço Firebase, chave mestra e variáveis privadas do Nagabot estão no Railway. Ainda verificar a implantação final; cadastro de infraestrutura não comprova aplicação operacional.
 - Firestore e Authentication de `fut-ia-97aeb` configurados e verificados em produção. Admin `naga@nagasistemas.com` autorizado por UID privado, login/sessão HTTP 200, logout e revogação validados. Perfil administrativo persistido em `nagabot/main`; zero clientes fictícios criados. Infraestrutura e acesso estão concluídos; conectores operacionais permanecem nas etapas anteriores deste plano.
 - Preservar os demais aplicativos do Firebase compartilhado. O arquivo `deploy/nagabot/firestore.rules.fragment` é referência de fragmento: não publicar como regras completas do projeto nem executar `firebase deploy --only firestore:rules` a partir do template herdado. Qualquer integração deve considerar regras abrangentes e manter as permissões dos demais sistemas.
@@ -52,3 +52,12 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 ## Informações ainda necessárias
 
 Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contratação e credenciais PMS; conclusão do Firebase Authentication, UID real do admin geral e verificação da implantação Railway. O Firebase compartilhado da Naga e a infraestrutura Railway já foram escolhidos e configurados nesta etapa, sem necessidade de novo projeto Firebase. O andamento e os limites estão em [IMPLANTACAO.md](IMPLANTACAO.md). Essas pendências não impedem revisar a fundação local, mas impedem declarar login real, atendimento e vendas prontos para produção.
+
+
+## Entrega do catálogo — 02/12/2026
+
+Concluídos nesta branch: nome PirIA no repositório e painel, guia público `/explorar`, base inicial de 19 lugares de fontes oficiais, busca/categorias/paginação, edição administrativa guiada em três etapas, publicação/arquivamento, parceria e benefício separado da habilitação comercial. Cache de consultas e sobreposição das edições persistidas mantêm os cadastros administrativos após novos deploys.
+
+Validação: 435 testes automatizados aprovados e conferência no navegador do guia, filtros, ficha Casa Zanotto e cadastro em etapas. Código na branch `feat/piria-pirenopolis`; produção ainda usa `main` até publicar a entrega.
+
+Pendentes: ampliar cobertura da cidade, selecionar fotos autorizadas, migrar IA/WhatsApp por cliente, integrar catálogo aos atendimentos e habilitar reservas somente com conectores homologados.

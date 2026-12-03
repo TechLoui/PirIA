@@ -6,5 +6,6 @@ COPY package.json package-lock.json ./
 RUN npm ci --omit=dev && npm cache clean --force
 COPY src ./src
 COPY public ./public
+COPY data/pirenopolis ./data/pirenopolis
 EXPOSE 8093
 CMD ["node", "src/nagabot/start.js"]

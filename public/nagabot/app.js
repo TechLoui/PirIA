@@ -15,7 +15,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Visão geral', 'overview'], clientes: ['Clientes', 'clients'], usuarios: ['Usuários', 'users'], integracoes: ['Integrações', 'plug'],
+    overview: ['Visão geral', 'overview'], cidade: ['Conhecimento de Piri', 'home'], clientes: ['Parceiros e clientes', 'clients'], usuarios: ['Usuários', 'users'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -87,7 +87,7 @@
     if (state.selected && !selectedTenant()) state.selected = '';
     if (!isSuper() && !state.selected) state.selected = state.tenants[0]?.id || '';
     $('initial-loading').hidden = true; $('login-view').hidden = true; $('app-view').hidden = false; $('demo-banner').hidden = !session.demo;
-    const email = session.user?.email || 'Equipe Nagabot'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
+    const email = session.user?.email || 'Equipe PirIA'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
     renderChrome(); return true;
   }
   function renderChrome() {
@@ -103,7 +103,7 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) group('Administração', ['overview', 'clientes', 'usuarios', 'integracoes']);
+    if (isSuper()) group('Administração PirIA', ['overview', 'cidade', 'clientes', 'usuarios', 'integracoes']);
     if (tenant) {
       group('O dia a dia', ['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key]));
       const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key]); if (business.length) group('Gestão do cliente', business);
@@ -121,6 +121,7 @@
     try {
       let content;
       if (state.page === 'overview') content = overviewPage();
+      else if (state.page === 'cidade' && isSuper()) content = window.PiriaCatalogue.create({ admin: true, tenants: state.tenants });
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
       else if (state.page === 'integracoes' || state.page === 'checkout') {
@@ -134,9 +135,9 @@
   function overviewPage() {
     const tenants = state.tenants, active = tenants.filter(t => t.status === 'active').length, checkout = tenants.filter(t => t.modules?.checkout).length;
     const metric = (label, count, note) => node('div', { class: 'metric' }, node('p', {}, label), node('strong', {}, count), node('small', {}, note));
-    return node('div', {}, heading('CONTROLE PARA CRESCER, CUIDADO PARA ATENDER', 'Uma central. Muitas possibilidades.', 'Gerencie os clientes e libere a experiência certa para cada operação.', [button('Adicionar cliente', () => openTenant(), 'primary')]),
+    return node('div', {}, heading('PIRIA · A PLATAFORMA DE PIRENÓPOLIS', 'Uma cidade. Muitas conexões.', 'Organize o conhecimento da cidade e os espaços das empresas parceiras.', [button('Conhecimento de Piri', () => navigate('cidade'), 'primary')]),
       node('div', { class: 'metrics' }, metric('Clientes cadastrados', tenants.length, 'Espaços separados por empresa'), metric('Clientes ativos', active, 'Acesso liberado na plataforma'), metric('Módulo de checkout', checkout, 'Liberação de módulo, sem indicar vendas ativas')),
-      node('div', { class: 'grid-two' }, node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'Cada cliente, seu espaço.'), node('p', {}, 'Permissões alinhadas ao que a empresa precisa.')), icon('clients')), node('p', {}, 'Atendimento por WhatsApp para quem precisa conversar. Propriedades, reservas e checkout somente para os clientes que você habilitar.'), button('Gerenciar clientes', () => navigate('clientes'), 'secondary small')),
+      node('div', { class: 'grid-two' }, node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'O conhecimento de Pirenópolis.'), node('p', {}, 'Pousadas, restaurantes, passeios e serviços.')), icon('home')), node('p', {}, 'Uma base pública com fontes, contatos e localização. No atendimento de uma pousada, a PirIA também poderá sugerir onde comer ou passear.'), button('Gerenciar catálogo', () => navigate('cidade'), 'secondary small')),
         node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'Conectar, verificar, liberar.'), node('p', {}, 'Integrações com etapas claras antes das vendas.')), icon('plug')), node('p', {}, 'Cada empresa usa suas próprias credenciais. Uma chave cadastrada não libera vendas: a integração precisa estar implementada e passar pelas verificações exigidas.'), button('Ver integrações', () => navigate('integracoes'), 'secondary small'))),
       section('Seus clientes', 'Espaços de trabalho'), tenants.length ? node('div', { class: 'grid-three' }, tenants.slice(0, 6).map(t => tenantCard(t))) : empty('Seu próximo cliente começa aqui.', 'Cadastre a empresa e escolha os módulos disponíveis. Você pode começar apenas com atendimento.', 'clients', button('Criar primeiro cliente', () => openTenant(), 'primary')),
       node('div', { class: 'notice spaced' }, node('strong', {}, 'Fundação multiusuário em preparação. '), 'A gestão de clientes e permissões já tem seu espaço. Os conectores de WhatsApp, IA, pagamentos e hospedagem serão ativados após a adaptação e validação de cada integração.'));
@@ -243,8 +244,8 @@
       group.append(node('label', { class: 'account-option' + (input.checked ? ' selected' : '') }, input, node('span', { class: 'account-option-icon' }, icon(glyph)), node('span', {}, node('strong', {}, label), node('small', {}, description))));
     }
     output.append(group);
-    if (flow.accountType === 'new') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Abra sua conta no ambiente oficial.'), bankSteps(onboarding.newAccountSteps, ['Abra o cadastro oficial do banco.', 'Conclua a análise e habilite os produtos necessários.', 'Depois de aprovada, gere as credenciais de integração da conta.']), node('div', { class: 'bank-guide-links' }, officialLink('Abrir cadastro no ' + provider.name, onboarding.signupUrl)), node('p', { class: 'field-note' }, 'O Nagabot não abre nem aprova a conta por este formulário. O cadastro e a análise acontecem diretamente com o fornecedor.')));
-    else if (flow.accountType === 'existing') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Prepare o acesso de integração.'), bankSteps(onboarding.existingAccountSteps, ['Entre no ambiente oficial da sua conta.', 'Confirme que a integração desejada está habilitada.', 'Tenha em mãos as credenciais de API do ambiente escolhido.']), node('div', { class: 'bank-guide-links' }, officialLink('Como obter as credenciais', onboarding.credentialGuideUrl)), node('p', { class: 'field-note' }, 'Use somente credenciais de API. O Nagabot não solicita a senha do internet banking.')));
+    if (flow.accountType === 'new') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Abra sua conta no ambiente oficial.'), bankSteps(onboarding.newAccountSteps, ['Abra o cadastro oficial do banco.', 'Conclua a análise e habilite os produtos necessários.', 'Depois de aprovada, gere as credenciais de integração da conta.']), node('div', { class: 'bank-guide-links' }, officialLink('Abrir cadastro no ' + provider.name, onboarding.signupUrl)), node('p', { class: 'field-note' }, 'A PirIA não abre nem aprova a conta por este formulário. O cadastro e a análise acontecem diretamente com o fornecedor.')));
+    else if (flow.accountType === 'existing') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Prepare o acesso de integração.'), bankSteps(onboarding.existingAccountSteps, ['Entre no ambiente oficial da sua conta.', 'Confirme que a integração desejada está habilitada.', 'Tenha em mãos as credenciais de API do ambiente escolhido.']), node('div', { class: 'bank-guide-links' }, officialLink('Como obter as credenciais', onboarding.credentialGuideUrl)), node('p', { class: 'field-note' }, 'Use somente credenciais de API. A PirIA não solicita a senha do internet banking.')));
     const error = feedback(), next = button(flow.accountType === 'new' ? 'Já abri minha conta, quero conectar' : 'Vincular esta conta', event => {
       const changesBank = tenant.paymentProvider && tenant.paymentProvider !== flow.provider;
       if (changesBank) confirmBankChange(tenant, flow); else savePaymentSelection(tenant, flow, error, event.currentTarget, false);
@@ -304,7 +305,7 @@
     whatsapp: ['Conecte a empresa às conversas.', 'O WhatsApp terá sua própria sessão para este cliente. O pareamento por QR Code será liberado após a adaptação do conector multiusuário.', 'Sessão de WhatsApp isolada', 'Pausa de respostas sem desconectar'],
     propriedades: ['Cada lugar, bem apresentado.', 'As propriedades, fotos e regras serão cadastradas somente neste espaço, sem dados do projeto original.', 'Cadastro e fotos por cliente', 'Integração de hospedagem autorizada'],
     reservas: ['Da primeira dúvida à próxima estadia.', 'O fluxo de reserva será ativado após validar consulta de disponibilidade, tarifas e criação de reserva no sistema escolhido.', 'Disponibilidade e tarifa autoritativas', 'Registro no PMS após pagamento confirmado'],
-    checkout: ['Pagamento com o caminho certo.', 'O checkout do Nagabot será vinculado ao provedor escolhido e testado por este cliente.', 'Credenciais próprias e webhook validado', 'Confirmação autoritativa e proteção contra duplicidade'],
+    checkout: ['Pagamento com o caminho certo.', 'O checkout da PirIA será vinculado ao provedor escolhido e testado por este cliente.', 'Credenciais próprias e webhook validado', 'Confirmação autoritativa e proteção contra duplicidade'],
     relatorios: ['Clareza para cuidar da operação.', 'Os relatórios deste cliente serão preenchidos pelos eventos reais de atendimento e vendas.', 'Métricas baseadas em eventos reais', 'Consultas restritas à empresa']
   };
   function modulePage(key) {
