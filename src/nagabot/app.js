@@ -14,9 +14,12 @@ import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
 import { createCrmProspectsService } from './crm-prospects.js';
+import { createClientRegistrationService } from './client-registration.js';
+import { createPlatformCommunicationsService } from './communications.js';
+import { createPlatformBoletoReconciliationService, createIpagBoletoCallbackRouter } from './boleto-reconciliation.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, registrationOptions = {}, communicationsOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -28,10 +31,14 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const profiles = createTenantProfileService({ repository });
   const crm = createTenantCrmService({ repository, vault });
   const crmProspects = createCrmProspectsService({ repository });
-  const boletos = createPlatformBoletoService({ ...boletoOptions, repository, vault, adapter: boletoAdapter });
+  const boletoReconciliation = createPlatformBoletoReconciliationService({ repository, adapter: boletoAdapter, signatureKey: callbackSignatureKey });
+  const boletos = createPlatformBoletoService({ ...boletoOptions, repository, vault, adapter: boletoAdapter, reconciliation: boletoReconciliation });
+  const registrations = createClientRegistrationService({ repository, vault, publicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...registrationOptions });
+  const communications = createPlatformCommunicationsService({ repository, vault, whatsapp, demo: auth.demo === true, registrationPublicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...communicationsOptions });
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
+  app.use('/api/piria/ipag/callback', createIpagBoletoCallbackRouter({ service: boletoReconciliation }));
   const api = express.Router();
   const allowedOrigin = new URL(publicUrl).origin;
   api.use((_req, res, next) => { res.set('Cache-Control', 'no-store'); next(); });
@@ -65,6 +72,20 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
   api.put('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.saveAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor))));
+  api.post('/admin/tenants/:id/boletos/:boletoId/sync', run(async (req, res) => { if (Object.keys(req.body || {}).length) return res.status(422).json({ code: 'INVALID_INPUT', error: 'A consulta não recebe dados adicionais.' }); res.json({ boleto: await boletoReconciliation.syncAdmin(req.actor, req.params.id, req.params.boletoId) }); }));
+  api.get('/admin/registration-invites', run(async (req, res) => res.json(await registrations.listAdmin(req.actor))));
+  api.post('/admin/registration-invites', run(async (req, res) => res.status(201).json(await registrations.createAdmin(req.actor, req.body))));
+  api.get('/admin/registration-invites/:id', run(async (req, res) => res.json(await registrations.getAdmin(req.actor, req.params.id))));
+  api.post('/admin/registration-invites/:id/revoke', run(async (req, res) => res.json(await registrations.revokeAdmin(req.actor, req.params.id, req.body))));
+  api.post('/admin/registration-invites/:id/approve', run(async (req, res) => res.json(await registrations.approveAdmin(req.actor, req.params.id, req.body))));
+  api.get('/admin/communications/state', run(async (req, res) => res.json(await communications.stateAdmin(req.actor))));
+  api.post('/admin/communications/connection/connect', run(async (req, res) => res.json(await communications.connectAdmin(req.actor, req.body))));
+  api.post('/admin/communications/connection/disconnect', run(async (req, res) => res.json(await communications.disconnectAdmin(req.actor, req.body))));
+  api.put('/admin/communications/templates/:id', run(async (req, res) => res.json(await communications.saveTemplateAdmin(req.actor, req.params.id, req.body))));
+  api.post('/admin/communications/preview', run(async (req, res) => res.json(await communications.previewAdmin(req.actor, req.body))));
+  api.post('/admin/communications/queue', run(async (req, res) => res.json(await communications.queueAdmin(req.actor, req.body))));
+  api.post('/admin/communications/queue/:id/send', run(async (req, res) => res.json(await communications.sendAdmin(req.actor, req.params.id, req.body))));
+  api.post('/admin/communications/queue/:id/cancel', run(async (req, res) => res.json(await communications.cancelAdmin(req.actor, req.params.id, req.body))));
   api.get('/admin/tenants/:id/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor, req.params.id))));
   api.post('/admin/tenants/:id/boletos/preview', run(async (req, res) => res.json(await boletos.previewAdmin(req.actor, req.params.id, req.body))));
   api.post('/admin/tenants/:id/boletos/:previewId/issue', run(async (req, res) => res.json({ boleto: await boletos.issueAdmin(req.actor, req.params.id, req.params.previewId, req.body) })));
@@ -99,6 +120,15 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.use('/api/nagabot', api);
   const publicCatalogue = express.Router();
   publicCatalogue.use(rateLimit({ windowMs: 60_000, limit: 90, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de consultar novamente.', code: 'RATE_LIMITED' } }));
+  const registrationOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin, new URL(registrationOptions.publicUrl || 'https://piritur.com.br').origin]);
+  const registrationToken = req => { if (Object.keys(req.query).length) throw Object.assign(new Error('Use o link de cadastro recebido.'), { status: 422, code: 'registration_invalid' }); return req.get('x-registration-token'); };
+  publicCatalogue.get('/registration', run(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json(await registrations.getPublic(registrationToken(req))); }));
+  publicCatalogue.post('/registration', rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }), (req, res, next) => {
+    res.set('Cache-Control', 'no-store');
+    if (!registrationOrigins.has(req.get('origin')) || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' });
+    if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' });
+    next();
+  }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
@@ -129,10 +159,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const health = await checkHealth();
     res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'PirIA', stage: 'city_catalogue', demo: auth.demo,
       storage: repository.provider, namespace: 'nagabot/main', checkedAt: new Date(health.checkedAt).toISOString(),
-      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { catalogue: true, whatsapp: false, checkout: false, pms: false } });
+      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { catalogue: true, whatsapp: whatsapp?.status?.().configured === true, checkout: false, pms: false } });
   }));
   app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
   app.get('/explorar', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/nagabot/explorar.html', import.meta.url))));
+  app.get('/cadastro/', (_req, res) => { res.set('Cache-Control', 'no-store'); res.sendFile(fileURLToPath(new URL('../../public/nagabot/client-registration.html', import.meta.url))); });
   app.use(express.static(publicDir, { index: 'index.html', etag: true, maxAge: 0 }));
   app.use((_req, res) => res.status(404).json({ error: 'Página não encontrada.', code: 'NOT_FOUND' }));
   app.use((error, _req, res, _next) => {
@@ -140,5 +171,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, publicChat };
+  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat };
 }

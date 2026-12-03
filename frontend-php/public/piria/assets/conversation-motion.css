@@ -1,0 +1,21 @@
+/* Only the answer's opacity changes while typing; its full height stays reserved. */
+#conversation-story .conversation-reply{position:relative;margin-top:14px;min-width:0}
+#conversation-story .conversation-reply>p{margin:0;font-size:16px;line-height:1.75;color:#4d6e99;opacity:1;overflow-wrap:anywhere}
+#conversation-story .conversation-typing{display:none;position:absolute;left:0;top:3px;align-items:center;gap:6px;height:26px;pointer-events:none}
+#conversation-story .conversation-typing>i{display:block;width:7px;height:7px;border-radius:50%;background:#658fc4;animation:piria-story-dot 1s ease-in-out infinite}
+#conversation-story .conversation-typing>i:nth-child(2){animation-delay:.14s}
+#conversation-story .conversation-typing>i:nth-child(3){animation-delay:.28s}
+#conversation-story .is-story-pending .conversation-reply>p,
+#conversation-story .is-typing .conversation-reply>p{opacity:0}
+#conversation-story .is-typing .conversation-typing{display:inline-flex}
+#conversation-story .is-question-pop .tourist-bubble{transform-origin:right bottom;animation:piria-story-question .36s cubic-bezier(.2,.7,.3,1)}
+#conversation-story .is-answer-pop .piria-bubble{transform-origin:left top;animation:piria-story-answer .38s cubic-bezier(.2,.7,.3,1)}
+@keyframes piria-story-dot{0%,65%,100%{transform:translateY(0);opacity:.45}35%{transform:translateY(-4px);opacity:1}}
+@keyframes piria-story-question{0%{opacity:.3;transform:translateY(7px) scale(.96)}72%{opacity:1;transform:translateY(0) scale(1.015)}100%{opacity:1;transform:none}}
+@keyframes piria-story-answer{0%{opacity:.4;transform:translateY(8px) scale(.96)}72%{opacity:1;transform:translateY(0) scale(1.015)}100%{opacity:1;transform:none}}
+@media(max-width:600px){#conversation-story .conversation-reply{margin-top:12px}#conversation-story .conversation-reply>p{font-size:16px;line-height:1.6}}
+@media(prefers-reduced-motion:reduce){
+  #conversation-story .conversation-reply>p{opacity:1!important}
+  #conversation-story .conversation-typing{display:none!important}
+  #conversation-story .tourist-bubble,#conversation-story .piria-bubble,#conversation-story .conversation-typing>i{animation:none!important;transform:none!important}
+}

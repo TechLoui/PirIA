@@ -1,0 +1,165 @@
+[
+  {
+    "id": "cidade",
+    "asset": "assets/photos/cidade.webp",
+    "title": "Vista frontal da Igreja Matriz Nossa Senhora do Rosário em Pirenópolis, com as duas torres e fachada completa.",
+    "author": "Augusto Miranda / MTur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "modifications": "Redução e conversão WebP; enquadramento original preservado.",
+    "type": "photograph",
+    "pageUse": true
+  },
+  {
+    "id": "natureza",
+    "asset": "assets/photos/natureza.webp",
+    "title": "Cachoeira do Abade, em Pirenópolis: queda inteira, rochas e curso d’água em primeiro plano.",
+    "author": "Tiago Caramuru",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "modifications": "Redução e conversão WebP; enquadramento original preservado.",
+    "type": "photograph",
+    "pageUse": true
+  },
+  {
+    "id": "cultura",
+    "asset": "assets/photos/cultura.webp",
+    "title": "Mascarado das Cavalhadas de Pirenópolis ao ar livre, com máscara verde e amarela, flores nos chifres e roupa dourada.",
+    "author": "Rossyni Gomes Pompêo de Pina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "modifications": "Redução e conversão WebP; enquadramento original preservado.",
+    "type": "photograph",
+    "pageUse": true
+  },
+  {
+    "id": "matriz-icon",
+    "asset": "assets/brand/icons/cultura.webp",
+    "title": "Igreja Matriz Nossa Senhora do Rosário — fachada frontal",
+    "author": "Pedro P. Palazzo",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:BR-GO-Pirenopolis-Matriz-fachada-061230-PP-0072.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "type": "generated_derivative",
+    "modifications": "Recorte gerado com image_gen a partir da foto frontal, com remoção de céu, postes, fios e pessoa; redução WebP."
+  },
+  {
+    "id": "ponte-icon",
+    "asset": "assets/brand/icons/ponte.webp",
+    "title": "Ponte do Carmo / Ponte Velha sobre o Rio das Almas, Pirenópolis",
+    "author": "Fronteira",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "type": "generated_derivative",
+    "modifications": "Recorte gerado com image_gen da ponte, removendo cenário e poste isolado frontal; transparência e redução WebP."
+  },
+  {
+    "id": "natureza-icon",
+    "asset": "assets/brand/icons/natureza.webp",
+    "title": "Cachoeira do Abade, em Pirenópolis: queda inteira, rochas e curso d’água em primeiro plano.",
+    "author": "Tiago Caramuru",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "type": "generated_derivative",
+    "modifications": "Recorte/vinheta com transparência gerado com image_gen a partir da fotografia real; redução WebP."
+  },
+  {
+    "id": "artesanato-icon",
+    "asset": "assets/brand/icons/artesanato.webp",
+    "title": "Mascarado das Cavalhadas de Pirenópolis ao ar livre, com máscara verde e amarela, flores nos chifres e roupa dourada.",
+    "author": "Rossyni Gomes Pompêo de Pina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "type": "generated_derivative",
+    "modifications": "Recorte/vinheta com transparência gerado com image_gen a partir da fotografia real; redução WebP."
+  },
+  {
+    "id": "hero-centro-historico",
+    "asset": "assets/photos/hero-pirenopolis.webp",
+    "author": "Augusto Miranda/MTur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Rua de pedra, casario colonial e comércios no Centro Histórico de Pirenópolis.",
+    "type": "photograph",
+    "modifications": "Conversão WebP; fotografia original sem reconstrução ou recoloração. Recorte de composição responsivo via CSS com camada de contraste do layout."
+  },
+  {
+    "id": "hero-piri-panorama",
+    "asset": "assets/photos/hero-piri-panorama.webp",
+    "type": "generated_composite",
+    "title": "Montagem ilustrativa de Pirenópolis: casario, Matriz, Ponte do Carmo e Cachoeira do Abade",
+    "author": "Composição gerada com image_gen a partir das referências creditadas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "references": [
+      {
+        "title": "Centro Histórico — casario",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Igreja Matriz Nossa Senhora do Rosário",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Ponte do Carmo",
+        "author": "Fronteira",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Cachoeira do Abade",
+        "author": "Tiago Caramuru",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "modifications": "Mesclagem e recomposição generativa de lugares distintos; não retrata uma vista geográfica existente. Variante mobile recomposta em retrato. Conversão otimizada para WebP."
+  },
+  {
+    "id": "hero-piri-panorama-mobile",
+    "asset": "assets/photos/hero-piri-panorama-mobile.webp",
+    "type": "generated_composite",
+    "title": "Montagem ilustrativa de Pirenópolis: casario, Matriz, Ponte do Carmo e Cachoeira do Abade",
+    "author": "Composição gerada com image_gen a partir das referências creditadas",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "references": [
+      {
+        "title": "Centro Histórico — casario",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Igreja Matriz Nossa Senhora do Rosário",
+        "author": "Augusto Miranda/MTur",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+        "license": "Public Domain Mark 1.0"
+      },
+      {
+        "title": "Ponte do Carmo",
+        "author": "Fronteira",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+        "license": "CC BY-SA 4.0"
+      },
+      {
+        "title": "Cachoeira do Abade",
+        "author": "Tiago Caramuru",
+        "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+        "license": "CC BY-SA 3.0"
+      }
+    ],
+    "modifications": "Mesclagem e recomposição generativa de lugares distintos; não retrata uma vista geográfica existente. Variante mobile recomposta em retrato. Conversão otimizada para WebP."
+  }
+]

@@ -1,0 +1,135 @@
+(() => {
+  'use strict';
+  const mount = document.getElementById('registration-root');
+  if (!mount) return;
+  const endpoint = document.body.dataset.registrationApi || '/api/piria/registration';
+  const token = new URLSearchParams(location.hash.slice(1)).get('convite') || '';
+  const categories = [['hospedagem', 'Pousadas e hotéis'], ['gastronomia', 'Restaurantes e cafés'], ['passeios', 'Passeios e natureza'], ['compras', 'Compras e artesanato'], ['servicos', 'Serviços']];
+  const states = ['AC','AL','AP','AM','BA','CE','DF','ES','GO','MA','MT','MS','MG','PA','PB','PR','PE','PI','RJ','RN','RS','RO','RR','SC','SP','SE','TO'];
+  const money = cents => new Intl.NumberFormat('pt-BR', {style:'currency',currency:'BRL'}).format(cents / 100);
+  const el = (tag, attrs = {}, ...children) => {
+    const node = document.createElement(tag);
+    for (const [key,value] of Object.entries(attrs)) {
+      if (key.startsWith('on') && typeof value === 'function') node.addEventListener(key.slice(2).toLowerCase(), value);
+      else if (key === 'class') node.className = value;
+      else if (value !== undefined && value !== null && value !== false) { if (key in node && !key.startsWith('aria-')) node[key] = value; else node.setAttribute(key,value === true ? '' : String(value)); }
+    }
+    for (const child of children.flat(Infinity)) if (child !== null && child !== undefined && child !== false) node.append(child instanceof Node ? child : document.createTextNode(String(child)));
+    return node;
+  };
+  async function request(method = 'GET', data) {
+    let response;
+    try { response = await fetch(endpoint, {method,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',headers:{Accept:'application/json','X-Registration-Token':token,...(data ? {'Content-Type':'application/json'} : {})},...(data ? {body:JSON.stringify(data)} : {}),signal:AbortSignal.timeout(20000)}); }
+    catch { throw new Error('Não conseguimos conectar agora. Seus dados continuam nesta tela. Confira a conexão e tente novamente.'); }
+    let value; try { value = await response.json(); } catch { throw new Error('Não recebemos uma resposta válida. Tente novamente em instantes.'); }
+    if (!response.ok) throw Object.assign(new Error(typeof value?.error === 'string' ? value.error : 'Não foi possível concluir. Tente novamente.'), {status:response.status,code:value?.code});
+    return value;
+  }
+  function result(title, message, warning = false, retry = false) {
+    mount.replaceChildren(el('section',{class:'registration-card registration-result'},el('span',{class:'registration-result-symbol'+(warning?' warning':''),'aria-hidden':'true'},warning?'!':'✓'),el('h1',{tabIndex:-1},title),el('p',{},message),retry ? el('button',{type:'button',class:'registration-button primary',onClick:load},'Tentar novamente') : el('a',{href:'https://piritur.com.br/',class:'registration-button primary'},'Conhecer o PiriTur')));
+    mount.querySelector('h1')?.focus({preventScroll:true});
+  }
+  function showStatus(invitation) {
+    if (invitation?.status === 'submitted') { result('Recebemos seu cadastro.', 'A equipe do PiriTur vai conferir as informações e entrar em contato para os próximos passos. Nenhuma cobrança foi gerada.'); return true; }
+    if (invitation?.status === 'approved') { result('Seu cadastro foi aprovado.', 'A equipe orientará seu acesso à central e os próximos passos da parceria.'); return true; }
+    if (['revoked','expired'].includes(invitation?.status)) { result('Este convite não está mais disponível.', 'Peça à equipe do PiriTur um novo link para continuar seu cadastro.',true); return true; }
+    return false;
+  }
+  function wizard(invitation, policy = {}) {
+    let current = 0, busy = false;
+    const controls = {};
+    const input = (name, attrs = {}) => controls[name] = el('input',{name,required:true,maxLength:120,...attrs});
+    const field = (label, control, note) => el('label',{class:'registration-field'},label,control,note ? el('small',{},note) : null);
+    const select = (name, options) => controls[name] = el('select',{name,required:true},el('option',{value:''},'Selecione'),options.map(([value,label])=>el('option',{value},label)));
+    const businessName = input('businessName',{maxLength:160,value:invitation.businessName || '',autoComplete:'organization',placeholder:'Como seu negócio é conhecido'});
+    const category = select('businessCategory',categories);
+    const summary = controls.summary = el('textarea',{name:'summary',maxLength:1200,rows:2,placeholder:'O que seu negócio oferece?'});
+    const contactName = input('contactName',{maxLength:120,autoComplete:'name',placeholder:'Seu nome completo'});
+    const email = input('email',{type:'email',maxLength:80,autoComplete:'email',placeholder:'voce@exemplo.com.br'});
+    const phone = input('phone',{type:'tel',maxLength:25,autoComplete:'tel',inputMode:'tel',placeholder:'DDD + número'});
+    const pf = controls.personTypePf = el('input',{type:'radio',name:'personType',value:'pf',required:true});
+    const pj = controls.personTypePj = el('input',{type:'radio',name:'personType',value:'pj',checked:true,required:true});
+    const personTypes = el('fieldset',{class:'registration-types'},el('legend',{},'Tipo de cadastro'),el('div',{class:'registration-type-cards'},el('label',{class:'registration-type'},pj,el('span',{},el('strong',{},'Pessoa jurídica'),el('small',{},'Com CNPJ'))),el('label',{class:'registration-type'},pf,el('span',{},el('strong',{},'Pessoa física'),el('small',{},'Com CPF')))));
+    const legalName = input('legalName',{maxLength:80,autoComplete:'organization'});
+    const document = input('document',{maxLength:24,autoComplete:'off',placeholder:'CNPJ',spellcheck:false});
+    const zipcode = input('zipcode',{maxLength:9,minLength:8,autoComplete:'postal-code',inputMode:'numeric',pattern:'[0-9]{5}-?[0-9]{3}',placeholder:'00000-000'});
+    const street = input('street',{maxLength:100,autoComplete:'address-line1',placeholder:'Rua, avenida…'});
+    const number = input('number',{maxLength:10,placeholder:'Número ou S/N'});
+    const district = input('district',{maxLength:80,placeholder:'Bairro'});
+    const city = input('city',{maxLength:80,autoComplete:'address-level2',value:'Pirenópolis'});
+    const state = select('state',states.map(value=>[value,value])); state.value = 'GO';
+    const complement = input('complement',{maxLength:50,required:false,autoComplete:'address-line2',placeholder:'Sala, loja…'});
+    const website = input('website',{type:'url',maxLength:300,required:false,placeholder:'https://…',autoComplete:'url'});
+    const instagram = input('instagram',{maxLength:120,required:false,placeholder:'@seunegocio ou link do perfil'});
+    const privacy = controls.acceptedPrivacy = el('input',{type:'checkbox',required:true,name:'acceptedPrivacy'});
+    const review = el('dl',{class:'registration-review'});
+    const privacyLabel = el('label',{class:'registration-privacy'},privacy,el('span',{},'Autorizo o PiriTur a usar estes dados para conferir meu cadastro, entrar em contato e administrar nossa relação comercial. Os dados fiscais e de cobrança não serão publicados no catálogo.'));
+    const stepNames = ['Negócio','Contato','Cadastro','Endereço','Conferir'];
+    const progress = el('ol',{class:'registration-progress','aria-label':'Etapas do cadastro'});
+    const title = el('h1',{},'Vamos apresentar seu negócio.');
+    const lead = el('p',{class:'registration-lead'},'Preencha no seu ritmo. A equipe confere tudo antes dos próximos passos.');
+    const error = el('p',{class:'registration-error',hidden:true,role:'alert'});
+    const policyNote = el('p',{class:'registration-policy'});
+    const panels = [
+      el('section',{class:'registration-step'},field('Nome do negócio',businessName),field('O que você oferece?',category),field('Apresentação breve (opcional)',summary),el('details',{class:'registration-online'},el('summary',{},'Canais online (opcional)'),el('div',{},field('Site',website),field('Instagram',instagram)))),
+      el('section',{class:'registration-step'},el('h2',{},'Com quem vamos conversar?'),field('Nome do responsável',contactName),field('E-mail',email),field('WhatsApp',phone,'Informe o DDD e o número que recebe as mensagens.')),
+      el('section',{class:'registration-step'},personTypes,field('Razão social ou nome completo',legalName),field('CPF ou CNPJ',document),field('CEP de cobrança',zipcode),policyNote),
+      el('section',{class:'registration-step'},el('h2',{},'Endereço de cobrança'),field('Rua ou avenida',street),el('div',{class:'registration-grid'},field('Número',number),field('Bairro',district),field('Cidade',city),field('Estado',state)),field('Complemento (opcional)',complement)),
+      el('section',{class:'registration-step'},el('h2',{},'Está tudo certo?'),review,privacyLabel,el('p',{class:'registration-policy'},'Enviar o cadastro não contrata um plano nem gera boleto. A equipe confirma as condições com você.')),
+    ];
+    const back = el('button',{type:'button',class:'registration-button',onClick:()=>show(current-1)},'Voltar');
+    const next = el('button',{type:'submit',class:'registration-button primary'},'Continuar');
+    const counter = el('p',{class:'registration-step-count'});
+    const form = el('form',{noValidate:true},...panels,error,el('div',{class:'registration-actions'},back,next),counter);
+    const card = el('section',{class:'registration-card'},el('p',{class:'registration-kicker'},'SEU NEGÓCIO NO PIRITUR'),title,lead,progress,form);
+    const person = () => pf.checked ? 'pf':'pj';
+    function price() {
+      const cents = person() === 'pf' ? policy.personAmountCents : policy.generalAmountCents;
+      policyNote.textContent = Number.isSafeInteger(cents) ? `Proposta inicial: ${money(cents)}/mês nos primeiros ${policy.introductoryMonths || 12} meses. Condições conferidas com a equipe antes da adesão.` : 'As condições de participação serão conferidas com a equipe.';
+      document.placeholder = person()==='pf' ? '000.000.000-00' : '00.000.000/0000-00';
+      document.inputMode = person()==='pf' ? 'numeric' : 'text';
+    }
+    const payload = () => ({businessName:businessName.value.trim(),personType:person(),legalName:legalName.value.trim(),document:document.value.trim(),contactName:contactName.value.trim(),email:email.value.trim(),phone:phone.value.trim(),billingAddress:{street:street.value.trim(),number:number.value.trim(),district:district.value.trim(),city:city.value.trim(),state:state.value,zipcode:zipcode.value.trim(),complement:complement.value.trim()},businessCategory:category.value,summary:summary.value.trim(),website:website.value.trim(),instagram:instagram.value.trim().replace(/^@([A-Za-z0-9._]{1,30})$/,'https://www.instagram.com/$1/'),acceptedPrivacy:privacy.checked});
+    function drawReview() {
+      const data = payload(), doc = data.document.replace(/\s/g,'');
+      review.replaceChildren(...[['Seu negócio',`${data.businessName}\n${categories.find(([key])=>key===data.businessCategory)?.[1] || ''}`],['Responsável',`${data.contactName}\n${data.email}\n${data.phone}`],['Cadastro',`${data.legalName}\n${data.personType.toUpperCase()} · documento terminado em ${doc.slice(-2)}`],['Endereço',`${data.billingAddress.street}, ${data.billingAddress.number}\n${data.billingAddress.district} · ${data.billingAddress.city}/${data.billingAddress.state}\nCEP ${data.billingAddress.zipcode}`]].map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value))));
+    }
+    function show(step) {
+      if (busy || step<0 || step>=panels.length) return;
+      current=step; error.hidden=true;
+      panels.forEach((panel,index)=>{panel.hidden=index!==current;panel.querySelectorAll('input,select,textarea').forEach(control=>control.disabled=index!==current);});
+      progress.replaceChildren(...stepNames.map((name,index)=>el('li',{class:index===current?'active':index<current?'complete':'',...(index===current?{'aria-current':'step'}:{})},name)));
+      back.hidden=current===0; next.textContent=current===panels.length-1?'Enviar cadastro':'Continuar';
+      title.textContent=current===0?'Vamos apresentar seu negócio.':current===panels.length-1?'Revise seu cadastro.':stepNames[current]+'.';
+      lead.hidden=current!==0; counter.textContent=`Etapa ${current+1} de ${panels.length}`;
+      if(current===4) drawReview();
+      card.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    function validate() {
+      for (const control of panels[current].querySelectorAll('input,select,textarea')) if (!control.checkValidity()) { control.reportValidity(); return false; }
+      if(current===1 && !/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))) { phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return false; }
+      if(current===2) {
+        const raw=document.value.replace(/[.\-/\s]/g,'').toUpperCase();
+        if(!(person()==='pf'?/^\d{11}$/:/^[A-Z\d]{12}\d{2}$/).test(raw)) { document.setCustomValidity('Confira o CPF ou CNPJ informado.');document.reportValidity();return false; }
+      }
+      return true;
+    }
+    phone.addEventListener('input',()=>phone.setCustomValidity(''));document.addEventListener('input',()=>document.setCustomValidity(''));
+    [pf,pj].forEach(control=>control.addEventListener('change',()=>{document.setCustomValidity('');price();}));
+    form.addEventListener('submit',async event=>{
+      event.preventDefault(); if(busy || !validate()) return;
+      if(current<panels.length-1) {show(current+1);return;}
+      busy=true; next.disabled=true;back.disabled=true;privacy.disabled=true;next.textContent='Enviando…';error.hidden=true;form.setAttribute('aria-busy','true');
+      try {const response=await request('POST',payload());if(!response.received || !response.invitation) throw new Error('Não recebemos a confirmação. Confira a conexão e tente novamente.');showStatus(response.invitation);}
+      catch(failure) {error.textContent=failure.message;error.hidden=false;error.scrollIntoView({block:'nearest'});}
+      finally {busy=false;next.disabled=false;back.disabled=false;privacy.disabled=false;next.textContent='Enviar cadastro';form.setAttribute('aria-busy','false');}
+    });
+    mount.replaceChildren(card); price();show(0);
+  }
+  async function load() {
+    if(!/^[A-Za-z0-9_-]{32,256}$/.test(token)) {result('Abra o link do seu convite.', 'Este cadastro precisa do link enviado pela equipe do PiriTur. Peça seu convite para continuar.',true);return;}
+    try {const data=await request();if(!data.invitation || typeof data.invitation.businessName!=='string') throw new Error('Não foi possível carregar este convite.');if(!showStatus(data.invitation)) wizard(data.invitation,data.commercialPolicy);}
+    catch(failure) {result(failure.status===404?'Convite não encontrado.':'Não conseguimos abrir o cadastro.',failure.status===404?'Confira o link ou peça um novo convite à equipe do PiriTur.':failure.message,true,failure.status!==404);}
+  }
+  load();
+})();

@@ -45,6 +45,8 @@ function invoiceRecord(event, fallback = false) {
     status: invoice.status, amountCents: invoice.amountCents, paidAmountCents: invoice.paidAmountCents, dueDate: isoDate(invoice.dueDate), paidAt: localDay(invoice.paidAt),
     transactionId: typeof invoice.transactionId === 'string' && /^[1-9]\d{0,29}$/.test(invoice.transactionId) ? invoice.transactionId : '', observedAt, fallback };
 }
+const emptyBoletoSummary = (available = false) => ({ available, issued: 0, pendingCount: 0, pendingAmountCents: 0, confirmedAmountCents: 0, confirmedCount: 0, observationBasis: 'first_confirmation' });
+const confirmationDay = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value ? localDay(value) : '';
 
 /** Read-only administrative snapshot. Never calls the billing, PMS or LLM providers. */
 export function createPlatformDashboardService({ repository, catalogue, now = Date.now, chatUsageReader } = {}) {
@@ -65,7 +67,7 @@ export function createPlatformDashboardService({ repository, catalogue, now = Da
         return { id: safeText(tenant.id, 128), name: safeText(tenant.name) || 'Cliente sem nome', status: ['active', 'suspended'].includes(tenant.status) ? tenant.status : 'unknown', mode: safeText(tenant.mode, 40),
           subscriptionStatus: subscription.subscriptionStatus, planName: subscription.planName, monthlyAmount: subscription.monthlyAmount,
           subscriptionEnvironment: subscription.subscriptionEnvironment, nextDueDate: subscription.nextDueDate,
-          receivedAmount: 0, openAmount: 0, overdueAmount: 0, publishedBusinesses: 0, invoicesCount: 0, receivedInvoicesCount: 0, openInvoicesCount: 0, lastPaymentAt: '', chatRequests: null };
+          receivedAmount: 0, openAmount: 0, overdueAmount: 0, publishedBusinesses: 0, invoicesCount: 0, receivedInvoicesCount: 0, openInvoicesCount: 0, lastPaymentAt: '', chatRequests: null, boletoSummary: emptyBoletoSummary() };
       }).sort((a, b) => a.name.localeCompare(b.name, 'pt-BR'));
       const clientById = new Map(clients.map(client => [client.id, client]));
       const series = days(from, to).map(date => ({ date, receivedAmount: 0, openAmount: 0, chatRequests: 0 })), byDate = new Map(series.map(row => [row.date, row]));
@@ -138,6 +140,46 @@ export function createPlatformDashboardService({ repository, catalogue, now = Da
         byDate.get(invoice.paidAt).receivedAmount += invoice.paidAmountCents;
       }
 
+      // Boleto observations have their own basis and are never added to the
+      // subscription receipts/series above. A known subscription transaction
+      // also cannot appear again as a standalone boleto observation.
+      let boletoSummary = emptyBoletoSummary();
+      if (typeof repository.listPlatformBoletos === 'function') {
+        try {
+          const rows = await repository.listPlatformBoletos({ ...(tenantId ? { tenantId } : {}), limit: MAX_EVENTS });
+          if (!Array.isArray(rows) || rows.length > MAX_EVENTS) throw Error('Invalid boleto history');
+          boletoSummary = emptyBoletoSummary(true);
+          for (const client of clients) client.boletoSummary = emptyBoletoSummary(true);
+          const subscriptionTransactions = new Set([...invoices.values()].filter(value => value.transactionId).map(value => value.transactionId));
+          const transactions = new Map(), conflicting = new Set();
+          for (const row of rows) {
+            if (!plain(row) || row.provider !== 'ipag' || row.environment !== 'production' || !clientById.has(row.tenantId) || cents(row.amountCents) === null || row.amountCents < 1 || !plain(row.result) || typeof row.result.externalId !== 'string' || !/^[1-9]\d{0,29}$/.test(row.result.externalId)) continue;
+            const key = row.result.externalId, previous = transactions.get(key);
+            if (subscriptionTransactions.has(key)) { note('Transações já vinculadas a faturas de assinatura não são repetidas nos indicadores separados de boletos.'); continue; }
+            if (previous && previous.tenantId !== row.tenantId) { conflicting.add(key); note('Há uma transação de boleto vinculada a mais de um cliente; ela não compõe os totais até conferência.'); continue; }
+            if (previous && (previous.amountCents !== row.amountCents || previous.dueDate !== row.dueDate)) { conflicting.add(key); note('Há cópias de uma transação de boleto com valores ou vencimentos divergentes; elas não compõem os totais até conferência.'); continue; }
+            const newer = !previous || String(row.updatedAt || '') > String(previous.updatedAt || '');
+            const tiedReversal = previous && row.updatedAt === previous.updatedAt && ['cancelled', 'failed', 'disputed', 'requires_review', 'needs_reconciliation'].includes(row.status);
+            if (newer || tiedReversal) transactions.set(key, row);
+          }
+          for (const [key, row] of transactions) {
+            if (conflicting.has(key) || !['pending', 'paid'].includes(row.status)) continue;
+            const local = clientById.get(row.tenantId).boletoSummary, due = isoDate(row.dueDate), dueInPeriod = due && due >= from && due <= to;
+            const confirmed = row.status === 'paid' && row.reconciliation?.paymentConfirmed === true && row.reconciliation.statusCode === 8 && row.reconciliation.capturedAmountCents === row.amountCents;
+            const observed = confirmed ? confirmationDay(row.reconciliation.firstPaymentConfirmedAt) : '', confirmedInPeriod = observed && observed >= from && observed <= to;
+            if (row.status === 'paid' && !confirmed || row.status === 'pending' && row.reconciliation?.paymentConfirmed === true) continue;
+            if (dueInPeriod || confirmedInPeriod) { local.issued++; boletoSummary.issued++; }
+            if (row.status === 'pending' && dueInPeriod) { local.pendingCount++; local.pendingAmountCents += row.amountCents; boletoSummary.pendingCount++; boletoSummary.pendingAmountCents += row.amountCents; }
+            if (confirmed && !observed) note('Há boletos confirmados sem data válida da primeira conferência; eles não foram atribuídos a um período.');
+            if (confirmedInPeriod) { local.confirmedCount++; local.confirmedAmountCents += row.amountCents; boletoSummary.confirmedCount++; boletoSummary.confirmedAmountCents += row.amountCents; }
+          }
+        } catch {
+          boletoSummary = emptyBoletoSummary(); for (const client of clients) client.boletoSummary = emptyBoletoSummary();
+          note('O histórico de boletos está indisponível; nenhum valor de boleto foi estimado neste relatório.');
+        }
+      } else note('O histórico de boletos não está disponível nesta fonte.');
+      note('Boletos conferidos usam a data da primeira confirmação no PiriTur, no horário de São Paulo; ela não representa a data bancária de pagamento. Valores em aberto usam o vencimento. Esses indicadores ficam separados das faturas de assinatura.');
+
       let chatRequests = 0, chatUsage = false;
       const readChat = chatUsageReader || (repository.publicChatUsageAvailable !== false && typeof repository.listPublicChatUsage === 'function' ? repository.listPublicChatUsage.bind(repository) : null);
       if (tenantId) note('O consumo público da PirIA não possui atribuição por cliente; este relatório não estima consultas individuais.');
@@ -155,7 +197,7 @@ export function createPlatformDashboardService({ repository, catalogue, now = Da
       return { period: { from, to }, currency: 'BRL', amountUnit: 'cents', asOf: new Date(now()).toISOString(),
         metrics: { clientsTotal: clients.length, clientsActive: clients.filter(c => c.status === 'active').length, recurringPlanAmount,
           receivedAmount: sum('receivedAmount'), openAmount: sum('openAmount'), overdueAmount: sum('overdueAmount'), publishedBusinesses: tenantId ? sum('publishedBusinesses') : published.length, chatRequests },
-        series, clients, coverage: { billingHistory: false, billingHistoryMode: ledgerAvailable ? 'observed_invoices' : 'last_invoice', chatUsage, catalogue: catalogueComplete, notes } };
+        series, clients, boletoSummary, coverage: { billingHistory: false, billingHistoryMode: ledgerAvailable ? 'observed_invoices' : 'last_invoice', boletoHistory: boletoSummary.available, chatUsage, catalogue: catalogueComplete, notes } };
     },
   };
 }

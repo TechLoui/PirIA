@@ -1,0 +1,243 @@
+<?php
+declare(strict_types=1);
+
+namespace PiriTour;
+
+use Closure;
+use RuntimeException;
+use Throwable;
+
+final class ChatError extends RuntimeException
+{
+    public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message)
+    {
+        parent::__construct($message);
+    }
+}
+
+/** Fixed public-chat proxy. No model credential or conversation is stored here. */
+final class ChatGateway
+{
+    public const ENDPOINT = 'https://nagabot-production.up.railway.app/api/piria/chat';
+    public const LOCAL_ENDPOINT = 'http://127.0.0.1:8093/api/piria/chat';
+    public const MAX_BODY_BYTES = 16384;
+    private const MAX_RESPONSE_BYTES = 65536;
+    private const MAX_RATE_BYTES = 131072;
+    private const ORIGINS = ['https://piritur.com.br', 'http://localhost:8086'];
+    private const CATEGORIES = ['hospedagem', 'gastronomia', 'passeios', 'compras', 'servicos'];
+    private readonly string $endpoint;
+    private readonly string $rateDirectory;
+    private readonly Closure $transport;
+    private readonly Closure $clock;
+
+    public function __construct(?string $endpoint = null, ?string $rateDirectory = null, ?callable $transport = null, ?callable $clock = null)
+    {
+        $destination = $endpoint ?? (getenv('PIRITOUR_CHAT_BACKEND') ?: self::ENDPOINT);
+        if (!in_array($destination, [self::ENDPOINT, self::LOCAL_ENDPOINT], true)) throw self::unavailable();
+        $this->endpoint = $destination;
+        $directory = $rateDirectory ?? rtrim(sys_get_temp_dir(), '/\\') . '/piritour-chat-rate-' . substr(hash('sha256', __DIR__), 0, 12);
+        if (!preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~', $directory)) throw self::unavailable();
+        $this->rateDirectory = rtrim($directory, '/\\');
+        $this->transport = Closure::fromCallable($transport ?? [self::class, 'httpRequest']);
+        $this->clock = Closure::fromCallable($clock ?? static fn (): int => time());
+    }
+
+    /** Only trusted server host/scheme determine the forwarded origin. */
+    public static function requestOrigin(array $server, string $method): string
+    {
+        $host = strtolower(is_string($server['HTTP_HOST'] ?? null) ? $server['HTTP_HOST'] : '');
+        $secure = in_array(strtolower((string) ($server['HTTPS'] ?? '')), ['on', '1'], true)
+            || ($server['REQUEST_SCHEME'] ?? '') === 'https';
+        $origin = match (true) {
+            $secure && in_array($host, ['piritur.com.br', 'piritur.com.br:443'], true) => self::ORIGINS[0],
+            !$secure && $host === 'localhost:8086' => self::ORIGINS[1],
+            default => throw self::originRejected(),
+        };
+        $supplied = $server['HTTP_ORIGIN'] ?? null;
+        if (($method === 'POST' && !is_string($supplied)) || ($supplied !== null && $supplied !== $origin)) throw self::originRejected();
+        return $origin;
+    }
+
+    /** @return array{message:string,history:array} */
+    public static function validatePayload(mixed $raw): array
+    {
+        if (!is_array($raw) || array_is_list($raw) || array_diff(array_keys($raw), ['message', 'history'])) throw self::invalid();
+        $message = self::text($raw['message'] ?? null, 1000, true);
+        $history = $raw['history'] ?? [];
+        if (!is_array($history) || !array_is_list($history) || count($history) > 8) throw self::invalid();
+        $safe = [];
+        foreach ($history as $entry) {
+            if (!is_array($entry) || array_diff(array_keys($entry), ['role', 'content']) || !in_array($entry['role'] ?? null, ['user', 'assistant'], true)) throw self::invalid();
+            $safe[] = ['role' => $entry['role'], 'content' => self::text($entry['content'] ?? null, 2000, true)];
+        }
+        $result = ['message' => $message, 'history' => $safe];
+        if (strlen(json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) > self::MAX_BODY_BYTES) throw self::tooLarge();
+        return $result;
+    }
+
+    public function status(string $origin): array
+    {
+        $raw = $this->request('GET', null, $origin);
+        if (!is_bool($raw['available'] ?? null) || ($raw['provider'] ?? '') !== 'deepseek') throw self::unavailable();
+        return ['available' => $raw['available'], 'provider' => 'deepseek', 'limits' => ['maxMessageChars' => 1000, 'maxHistoryMessages' => 8]];
+    }
+
+    public function chat(mixed $payload, string $origin, string $clientIp): array
+    {
+        $payload = self::validatePayload($payload);
+        self::assertOrigin($origin);
+        $this->reserveRate($clientIp);
+        $raw = $this->request('POST', $payload, $origin);
+        try {
+            $reply = self::text($raw['reply'] ?? null, 6000, true);
+            $sources = $raw['sources'] ?? [];
+            if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
+            $sources = array_map([self::class, 'publicSource'], $sources);
+        } catch (Throwable) { throw self::unavailable(); }
+        return ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+    }
+
+    private function request(string $method, ?array $payload, string $origin): array
+    {
+        self::assertOrigin($origin);
+        try {
+            $body = $payload === null ? null : json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_THROW_ON_ERROR);
+            $response = ($this->transport)($method, $this->endpoint, $body, $origin, 30.0);
+            if (!is_array($response) || !is_int($response['status'] ?? null)) throw self::unavailable();
+            if ($response['status'] === 429) throw self::rateLimited();
+            if ($response['status'] !== 200) throw self::unavailable();
+            if (!is_string($response['body'] ?? null) || strlen($response['body']) > self::MAX_RESPONSE_BYTES
+                || !is_string($response['type'] ?? null) || !preg_match('~^application/json(?:\s*;|$)~i', $response['type'])) throw self::unavailable();
+            $data = json_decode($response['body'], true, 24, JSON_THROW_ON_ERROR);
+            if (!is_array($data) || array_is_list($data)) throw self::unavailable();
+            return $data;
+        } catch (ChatError $error) { throw $error; }
+        catch (Throwable) { throw self::unavailable(); }
+    }
+
+    private static function publicSource(mixed $raw): array
+    {
+        if (!is_array($raw) || !is_string($raw['id'] ?? null) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $raw['id'])
+            || !in_array($raw['category'] ?? null, self::CATEGORIES, true) || (isset($raw['publicationStatus']) && $raw['publicationStatus'] !== 'published')) throw self::unavailable();
+        $result = ['id' => $raw['id'], 'name' => self::text($raw['name'] ?? null, 160, true), 'category' => $raw['category'],
+            'summary' => self::text($raw['summary'] ?? '', 2400), 'address' => self::text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO'];
+        foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
+        return $result;
+    }
+
+    private static function safeUrl(mixed $value): string
+    {
+        if (!is_string($value) || strlen($value) > 2048 || !filter_var($value, FILTER_VALIDATE_URL)) return '';
+        $parts = parse_url($value); $host = strtolower($parts['host'] ?? '');
+        if (($parts['scheme'] ?? '') !== 'https' || isset($parts['user']) || isset($parts['pass']) || !str_contains($host, '.')
+            || filter_var(trim($host, '[]'), FILTER_VALIDATE_IP) || preg_match('/\.(?:localhost|local|internal)$/D', $host)) return '';
+        return $value;
+    }
+
+    private static function text(mixed $value, int $maximum, bool $required = false): string
+    {
+        if (!is_string($value) || strlen($value) > $maximum * 4 || preg_match('//u', $value) !== 1
+            || preg_match_all('/./us', $value) > $maximum || preg_match('/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/', $value)) throw self::invalid();
+        $value = trim($value);
+        if ($required && $value === '') throw self::invalid();
+        return $value;
+    }
+
+    /** Reserve before the HTTP request, including when the upstream later fails. */
+    private function reserveRate(string $clientIp): void
+    {
+        if (!is_dir($this->rateDirectory) && !@mkdir($this->rateDirectory, 0700, true) && !is_dir($this->rateDirectory)) throw self::unavailable();
+        $directory = realpath($this->rateDirectory);
+        $public = realpath(dirname(__DIR__) . '/public');
+        $documentRoot = is_string($_SERVER['DOCUMENT_ROOT'] ?? null) ? realpath($_SERVER['DOCUMENT_ROOT']) : false;
+        foreach (array_filter([$public, $documentRoot]) as $root) {
+            $resolved = strtolower(str_replace('\\', '/', $directory ?: '')); $prefix = strtolower(str_replace('\\', '/', $root));
+            if ($resolved === $prefix || str_starts_with($resolved, $prefix . '/')) throw self::unavailable();
+        }
+        if ($directory === false || !is_writable($directory)) throw self::unavailable();
+        $path = $directory . '/rate.json';
+        $handle = @fopen($path, 'c+b');
+        if ($handle === false) throw self::unavailable();
+        try {
+            if (!flock($handle, LOCK_EX | LOCK_NB)) throw self::unavailable();
+            @chmod($path, 0600);
+            $stat = fstat($handle);
+            if ($stat === false || $stat['size'] > self::MAX_RATE_BYTES) throw self::unavailable();
+            $bytes = stream_get_contents($handle);
+            if ($bytes === false) throw self::unavailable();
+            $entries = $bytes === '' ? [] : json_decode($bytes, true, 8, JSON_THROW_ON_ERROR);
+            if (!is_array($entries) || count($entries) > 512) throw self::unavailable();
+            $now = ($this->clock)();
+            if (!is_int($now) || $now < 0) throw self::unavailable();
+            foreach ($entries as $key => $entry) {
+                if (!is_array($entry) || !is_int($entry['start'] ?? null) || !is_int($entry['count'] ?? null) || $entry['count'] < 1 || $entry['count'] > 8) throw self::unavailable();
+                if ($now - $entry['start'] >= 60) unset($entries[$key]);
+            }
+            $key = hash('sha256', filter_var($clientIp, FILTER_VALIDATE_IP) ? $clientIp : 'unknown-client');
+            $entry = $entries[$key] ?? ['start' => $now, 'count' => 0];
+            if ($entry['count'] >= 8) throw self::rateLimited();
+            if (!isset($entries[$key]) && count($entries) >= 512) throw self::rateLimited();
+            $entries[$key] = ['start' => $entry['start'], 'count' => $entry['count'] + 1];
+            $json = json_encode($entries, JSON_THROW_ON_ERROR);
+            rewind($handle);
+            if (!ftruncate($handle, 0) || fwrite($handle, $json) !== strlen($json) || !fflush($handle)) throw self::unavailable();
+        } catch (ChatError $error) { throw $error; }
+        catch (Throwable) { throw self::unavailable(); }
+        finally { flock($handle, LOCK_UN); fclose($handle); }
+    }
+
+    /** No redirects, retries, cookies or authorization headers are used by PHP. */
+    public static function httpRequest(string $method, string $url, ?string $body, string $origin, float $timeout): array
+    {
+        if (!in_array($url, [self::ENDPOINT, self::LOCAL_ENDPOINT], true) || !in_array($method, ['GET', 'POST'], true)) throw self::unavailable();
+        self::assertOrigin($origin);
+        $timeout = max(.1, min(30, $timeout));
+        $headers = ['Accept: application/json', 'Origin: ' . $origin, 'User-Agent: PiriTour-Chat/1.0'];
+        if ($method === 'POST') $headers[] = 'Content-Type: application/json';
+        if (function_exists('curl_init')) {
+            $received = ''; $overflow = false; $handle = curl_init($url);
+            $options = [CURLOPT_CUSTOMREQUEST => $method, CURLOPT_FOLLOWLOCATION => false, CURLOPT_MAXREDIRS => 0,
+                CURLOPT_PROTOCOLS => $url === self::LOCAL_ENDPOINT ? CURLPROTO_HTTP : CURLPROTO_HTTPS,
+                CURLOPT_CONNECTTIMEOUT_MS => 3000, CURLOPT_TIMEOUT_MS => (int) ($timeout * 1000), CURLOPT_SSL_VERIFYPEER => true, CURLOPT_SSL_VERIFYHOST => 2,
+                CURLOPT_HTTPHEADER => $headers, CURLOPT_WRITEFUNCTION => static function ($handle, string $chunk) use (&$received, &$overflow): int {
+                    if (strlen($received) + strlen($chunk) > self::MAX_RESPONSE_BYTES) { $overflow = true; return 0; }
+                    $received .= $chunk; return strlen($chunk);
+                }];
+            if ($body !== null) $options[CURLOPT_POSTFIELDS] = $body;
+            curl_setopt_array($handle, $options);
+            try {
+                if (curl_exec($handle) === false || $overflow) throw self::unavailable();
+                return ['status' => (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE), 'type' => (string) curl_getinfo($handle, CURLINFO_CONTENT_TYPE), 'body' => $received];
+            } finally { curl_close($handle); }
+        }
+        if ($url === self::ENDPOINT && !extension_loaded('openssl')) throw self::unavailable();
+        $context = stream_context_create(['http' => ['method' => $method, 'header' => implode("\r\n", $headers) . "\r\n", 'content' => $body ?? '',
+            'follow_location' => 0, 'max_redirects' => 0, 'ignore_errors' => true, 'timeout' => $timeout],
+            'ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false]]);
+        $started = microtime(true); $stream = @fopen($url, 'rb', false, $context);
+        if ($stream === false) throw self::unavailable();
+        try {
+            $received = ''; $status = 0; $type = '';
+            foreach ((stream_get_meta_data($stream)['wrapper_data'] ?? []) as $header) {
+                if (preg_match('~^HTTP/\S+\s+(\d{3})~', $header, $parts)) $status = (int) $parts[1];
+                if (stripos($header, 'Content-Type:') === 0) $type = trim(substr($header, 13));
+            }
+            while (!feof($stream)) {
+                $remaining = $timeout - (microtime(true) - $started);
+                if ($remaining <= 0) throw self::unavailable();
+                stream_set_timeout($stream, (int) $remaining, (int) (($remaining - (int) $remaining) * 1000000));
+                $chunk = fread($stream, 16384);
+                if ($chunk === false || stream_get_meta_data($stream)['timed_out'] || strlen($received) + strlen($chunk) > self::MAX_RESPONSE_BYTES) throw self::unavailable();
+                $received .= $chunk;
+            }
+            return ['status' => $status, 'type' => $type, 'body' => $received];
+        } finally { fclose($stream); }
+    }
+
+    private static function assertOrigin(string $origin): void { if (!in_array($origin, self::ORIGINS, true)) throw self::originRejected(); }
+    public static function invalid(): ChatError { return new ChatError('INVALID_CHAT_MESSAGE', 422, 'Confira o texto da mensagem e tente novamente.'); }
+    public static function tooLarge(): ChatError { return new ChatError('CHAT_MESSAGE_TOO_LARGE', 413, 'A mensagem ficou longa demais. Envie um texto menor.'); }
+    public static function unavailable(): ChatError { return new ChatError('CHAT_TEMPORARILY_UNAVAILABLE', 503, 'A PirIA não conseguiu responder agora. Tente novamente em instantes.'); }
+    private static function rateLimited(): ChatError { return new ChatError('CHAT_RATE_LIMITED', 429, 'Aguarde um instante antes de enviar outra mensagem.'); }
+    private static function originRejected(): ChatError { return new ChatError('CHAT_ORIGIN_REJECTED', 403, 'Abra a conversa na página da PirIA.'); }
+}

@@ -1,0 +1,71 @@
+/* A real place anchors the relationship between the platform and its assistant. */
+#a-piria.platform-section{padding-block:76px 84px}
+#a-piria .platform-heading{display:grid;grid-template-columns:1.1fr .9fr;align-items:end;gap:64px;margin-bottom:38px}
+#a-piria .platform-heading .eyebrow{font-size:12px;line-height:1.5;letter-spacing:.1em;color:#607fa9;margin-bottom:17px}
+#a-piria .platform-heading h2{max-width:620px;margin:0;font-size:clamp(36px,3.8vw,52px);line-height:1.13;letter-spacing:-.045em;color:#082d6b;text-align:left;text-wrap:balance}
+#a-piria .platform-heading>p{max-width:39ch;margin:0 0 3px;font-size:17px;line-height:1.7;color:#536d92}
+#a-piria .platform-overview{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:62px}
+#a-piria .platform-visual{min-width:0;padding:10px;border:1px solid #fff;border-radius:28px;background:#ffffff8a;box-shadow:0 14px 40px #07388708}
+#a-piria .platform-portrait{margin:0;min-width:0}
+#a-piria .platform-portrait>img{display:block;width:100%;height:auto;aspect-ratio:1400/935;object-fit:contain;border-radius:20px;background:#e6eff7}
+#a-piria .platform-portrait figcaption{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 16px;padding:13px 11px 0;font-size:13px;line-height:1.5;color:#587095}
+#a-piria .platform-portrait figcaption>a{text-decoration:underline;text-underline-offset:3px;font-size:13px;min-height:32px;display:inline-flex;align-items:center}
+#a-piria .platform-signatures{padding:17px 18px 14px;margin-top:7px;border-top:1px solid #dde7f3}
+#a-piria .platform-brand-pair{display:flex;align-items:center;justify-content:center;gap:23px;min-width:0}
+#a-piria .platform-brand-pair>a{display:block;min-width:0;flex:0 1 174px;min-height:48px}
+#a-piria .platform-brand-pair>a:last-child{flex-basis:139px}
+#a-piria .platform-brand-pair img{display:block;width:100%;height:48px;object-fit:contain}
+#a-piria .platform-brand-join{width:38px;height:1px;flex:none;background:linear-gradient(90deg,#abc9ec,#075be8);position:relative}
+#a-piria .platform-brand-join::after{content:'';position:absolute;right:0;top:-2px;width:5px;height:5px;border-radius:50%;background:#075be8}
+#a-piria .platform-signatures>p{font-size:14px;line-height:1.6;color:#617b9e;text-align:center;margin:11px 0 0}
+#a-piria .platform-journey{display:grid;gap:0;min-width:0}
+#a-piria .platform-moment{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:center;gap:21px;position:relative;padding:24px 0;border-bottom:1px solid #dce8f5;min-width:0}
+#a-piria .platform-moment:first-child{padding-top:0}
+#a-piria .platform-icon{display:grid;place-items:center;width:86px;height:86px;border-radius:25px;background:radial-gradient(ellipse at 50% 65%,#dceeffcc,#edf5ff00 72%)}
+#a-piria .platform-icon>img{display:block;width:86px;height:86px;max-width:none;object-fit:contain;filter:drop-shadow(0 7px 9px #0631810a)}
+#a-piria .platform-moment h3{font-size:21px;line-height:1.3;font-weight:800;letter-spacing:-.025em;color:#123c79;margin:0 0 9px;text-align:left;text-wrap:balance}
+#a-piria .platform-moment p{font-size:16px;line-height:1.65;color:#546f94;margin:0;max-width:39ch}
+#a-piria .platform-discover-link{display:inline-flex;align-items:center;justify-self:start;min-height:44px;margin-top:15px;padding:5px 0;font-size:14px;font-weight:750;line-height:1.6;color:#075be8;text-decoration:underline;text-decoration-color:#9dc3ed;text-underline-offset:4px}
+#a-piria .platform-discover-link:hover{color:#063181;text-decoration-color:currentColor}
+@media(max-width:1100px){
+  #a-piria .platform-heading{gap:38px}
+  #a-piria .platform-overview{gap:35px}
+  #a-piria .platform-moment{grid-template-columns:72px minmax(0,1fr);gap:16px;padding-block:22px}
+  #a-piria .platform-icon,#a-piria .platform-icon>img{width:72px;height:72px}
+  #a-piria .platform-moment h3{font-size:20px}
+}
+@media(max-width:800px){
+  #a-piria.platform-section{padding-block:60px}
+  #a-piria .platform-heading{grid-template-columns:1fr;gap:19px;margin-bottom:28px;text-align:center}
+  #a-piria .platform-heading .eyebrow{margin-bottom:14px;text-align:center}
+  #a-piria .platform-heading h2{margin-inline:auto;text-align:center;max-width:21ch;font-size:38px}
+  #a-piria .platform-heading>p{margin-inline:auto;font-size:16px;max-width:43ch}
+  #a-piria .platform-overview{grid-template-columns:1fr;gap:30px}
+  #a-piria .platform-visual{max-width:570px;width:100%;margin-inline:auto}
+  #a-piria .platform-journey{max-width:570px;width:100%;margin-inline:auto}
+}
+@media(max-width:600px){
+  #a-piria.platform-section{padding-block:47px 50px}
+  #a-piria .platform-heading{gap:16px;margin-bottom:25px}
+  #a-piria .platform-heading .eyebrow{font-size:12px;line-height:1.5;letter-spacing:.045em;max-width:28ch;margin:0 auto 13px}
+  #a-piria .platform-heading h2{font-size:clamp(27px,7.4vw,32px);line-height:1.16;max-width:none;letter-spacing:-.04em}
+  #a-piria .platform-heading>p{font-size:16px;line-height:1.6;max-width:33ch}
+  #a-piria .platform-visual{padding:7px;border-radius:21px}
+  #a-piria .platform-portrait>img{border-radius:15px}
+  #a-piria .platform-portrait figcaption{padding:11px 8px 0;gap:0 13px;font-size:13px}
+  #a-piria .platform-portrait figcaption>a{font-size:13px}
+  #a-piria .platform-signatures{padding:13px 8px 11px;margin-top:4px}
+  #a-piria .platform-brand-pair{gap:16px}
+  #a-piria .platform-brand-pair>a{flex-basis:138px;min-height:40px}
+  #a-piria .platform-brand-pair>a:last-child{flex-basis:106px}
+  #a-piria .platform-brand-pair img{height:40px}
+  #a-piria .platform-brand-join{width:24px}
+  #a-piria .platform-signatures>p{font-size:14px;line-height:1.5;margin-top:8px}
+  #a-piria .platform-overview{gap:26px}
+  #a-piria .platform-moment{grid-template-columns:64px minmax(0,1fr);gap:14px;padding-block:21px}
+  #a-piria .platform-icon,#a-piria .platform-icon>img{width:64px;height:64px}
+  #a-piria .platform-moment h3{font-size:19px;line-height:1.3;text-align:left;margin-bottom:7px;letter-spacing:-.025em}
+  #a-piria .platform-moment p{font-size:16px;line-height:1.6;text-align:left}
+  #a-piria .platform-discover-link{justify-self:center;text-align:center;margin-top:14px;font-size:14px;line-height:1.6;max-width:31ch}
+}
+@media(prefers-reduced-motion:reduce){#a-piria *{scroll-behavior:auto}}

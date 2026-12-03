@@ -1,0 +1,522 @@
+(() => {
+  'use strict';
+
+  function initializeDiscovery() {
+    const form = document.getElementById('discover-form');
+    const query = document.getElementById('discover-query');
+    const category = document.getElementById('discover-category');
+    const results = document.getElementById('discover-results');
+    const status = document.getElementById('discover-status');
+    const total = document.getElementById('discover-total');
+    const more = document.getElementById('discover-load-more');
+    const empty = document.getElementById('discover-empty');
+    const dialog = document.getElementById('place-dialog');
+    const detail = document.getElementById('place-dialog-content');
+    const close = document.getElementById('place-close');
+    if (![form, query, category, results, status, total, more, dialog, detail, close].every(Boolean)) return;
+
+    const categories = {
+      hospedagem: 'Onde ficar', gastronomia: 'Onde comer', passeios: 'Passeios e natureza',
+      compras: 'Compras e artesanato', servicos: 'Serviços',
+    };
+    const chips = [...document.querySelectorAll('button[data-discover-category]')];
+    const cache = new Map();
+    const pageSize = 9;
+    const cacheLifetime = 60000;
+    const state = {
+      q: '', category: '', audience: 'partners', page: 0, pages: 0, total: 0, items: [], resultKey: null,
+      started: false, loading: false, pendingKey: null, controller: null, ticket: 0, opener: null,
+    };
+    let observer = null;
+    let fallbackFrame = null;
+
+    function node(tag, className, text) {
+      const result = document.createElement(tag);
+      if (className) result.className = className;
+      if (text !== undefined) result.textContent = String(text);
+      return result;
+    }
+
+    function text(value, maximum = 2400) {
+      return typeof value === 'string'
+        ? Array.from(value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim()).slice(0, maximum).join('')
+        : '';
+    }
+
+    function cleanQuery(value) {
+      return text(value, 160).replace(/\s+/g, ' ');
+    }
+
+    function cleanCategory(value) {
+      return Object.hasOwn(categories, value) ? value : '';
+    }
+
+    // The protocol allowlist is HTTPS. Private, local and credential-bearing URLs are never rendered.
+    function httpsUrl(value) {
+      if (typeof value !== 'string' || value.length > 2048 || /[\u0000-\u0020\u007f\\]/.test(value)) return null;
+      try {
+        const url = new URL(value);
+        const host = url.hostname.toLowerCase();
+        if (url.protocol !== 'https:' || url.username || url.password || (url.port && url.port !== '443')
+          || !/^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{1,62}$/i.test(host)
+          || /(?:^|\.)(?:localhost|local|internal|invalid|test|example|home|lan)$/.test(host)) return null;
+        return url.href;
+      } catch { return null; }
+    }
+
+    function externalLink(label, value, className = 'detail-link') {
+      const href = httpsUrl(value);
+      if (!href) return null;
+      const link = node('a', className, label);
+      link.href = href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }
+
+    function validDate(value) {
+      if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return '';
+      const date = new Date(value + 'T12:00:00Z');
+      return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value ? value : '';
+    }
+
+    function dateLabel(value) {
+      return new Intl.DateTimeFormat('pt-BR', { timeZone: 'UTC' }).format(new Date(value + 'T12:00:00Z'));
+    }
+
+    function approvedPhotos(business) {
+      return (Array.isArray(business.photos) ? business.photos : []).filter(photo => photo
+        && photo.reviewStatus === 'approved' && photo.displayAllowed === true && photo.provider === 'official_website'
+        && httpsUrl(photo.url) && httpsUrl(photo.sourceUrl)).slice(0, 12);
+    }
+
+    function photoFigure(business, expanded = false) {
+      const photo = approvedPhotos(business)[0];
+      const figure = node('figure', 'place-photo' + (expanded ? ' detail-photo' : ''));
+      figure.dataset.category = business.category;
+      function useContext() {
+        figure.classList.add('is-context');
+        figure.replaceChildren(node('span', 'place-category-mark', categories[business.category]), node('figcaption', 'place-context-note', 'Informações do catálogo'));
+      }
+      if (!photo) { useContext(); return figure; }
+      const image = node('img');
+      const caption = node('figcaption', 'place-photo-caption');
+      image.width = 640;
+      image.height = 480;
+      image.loading = 'lazy';
+      image.decoding = 'async';
+      image.referrerPolicy = 'no-referrer';
+      image.src = httpsUrl(photo.url);
+      image.alt = text(photo.caption, 240) || business.name;
+      caption.textContent = expanded ? (text(photo.caption, 240) || 'Imagem do estabelecimento') : 'Imagem do estabelecimento';
+      if (expanded) {
+        const attribution = text(photo.attribution, 500);
+        if (attribution) caption.append(node('span', 'place-photo-attribution', attribution));
+        const source = externalLink('Origem da imagem', photo.sourceUrl, 'place-photo-source');
+        if (source) caption.append(source);
+      }
+      image.addEventListener('error', useContext, { once: true });
+      figure.append(image, caption);
+      return figure;
+    }
+
+    function shortSummary(value) {
+      const summary = text(value).replace(/\s+/g, ' ');
+      if (Array.from(summary).length <= 110) return summary;
+      return Array.from(summary).slice(0, 109).join('').replace(/\s+\S*$/, '') + '…';
+    }
+
+    function cardName(fullName) {
+      const separator = fullName.indexOf(' — ');
+      if (Array.from(fullName).length <= 50 || separator === -1) return fullName;
+      const brand = fullName.slice(0, separator).trim();
+      const length = Array.from(brand).length;
+      return length >= 3 && length <= 45 ? brand : fullName;
+    }
+
+    function renderCard(business) {
+      const card = node('article', 'place-card');
+      card.dataset.category = business.category;
+      const body = node('div', 'place-body');
+      const heading = node('h3', 'place-title', cardName(business.name));
+      heading.setAttribute('aria-label', business.name);
+      heading.setAttribute('title', business.name);
+      body.append(node('p', 'place-category', categories[business.category]), heading);
+      if (business.summary) body.append(node('p', 'place-summary', shortSummary(business.summary)));
+      const tags = (Array.isArray(business.tags) ? business.tags : []).map(tag => text(tag, 60)).filter(Boolean).slice(0, 2);
+      if (tags.length) {
+        const list = node('ul', 'place-tags');
+        tags.forEach(tag => list.append(node('li', 'place-tag', tag)));
+        body.append(list);
+      }
+      const button = node('button', 'place-details', 'Conhecer');
+      button.type = 'button';
+      button.setAttribute('aria-label', 'Conhecer ' + business.name);
+      button.setAttribute('aria-haspopup', 'dialog');
+      button.addEventListener('click', () => openDetail(business, button));
+      body.append(button);
+      card.append(photoFigure(business), body);
+      return card;
+    }
+
+    function mapUrl(business) {
+      const supplied = httpsUrl(business.mapsUrl);
+      if (supplied) {
+        const url = new URL(supplied);
+        const host = url.hostname;
+        if ((['www.google.com', 'google.com', 'www.google.com.br', 'google.com.br'].includes(host) && url.pathname.startsWith('/maps'))
+          || ['maps.google.com', 'maps.google.com.br', 'maps.app.goo.gl', 'www.openstreetmap.org', 'openstreetmap.org', 'www.waze.com', 'waze.com'].includes(host)
+          || (host === 'goo.gl' && url.pathname.startsWith('/maps/'))) return supplied;
+      }
+      const location = business.location;
+      if (location && Number.isFinite(location.latitude) && Number.isFinite(location.longitude)
+        && location.latitude >= -17 && location.latitude <= -14 && location.longitude >= -50 && location.longitude <= -47) {
+        return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(location.latitude + ',' + location.longitude);
+      }
+      return business.address
+        ? 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(business.address + ', Pirenópolis GO') : null;
+    }
+
+    function whatsappUrl(value) {
+      if (typeof value !== 'string') return null;
+      if (/^https:\/\/wa\.me\/[0-9]{7,15}\/?$/.test(value)) return value;
+      if (!/^\+?[0-9 ()-]{7,30}$/.test(value)) return null;
+      const digits = value.replace(/\D/g, '');
+      return /^[0-9]{7,15}$/.test(digits) ? 'https://wa.me/' + digits : null;
+    }
+
+    function openDetail(business, opener) {
+      const article = node('article', 'place-detail');
+      const heading = node('h2', 'detail-title', business.name);
+      heading.id = 'place-detail-title';
+      article.append(node('p', 'place-category', categories[business.category]), heading, photoFigure(business, true));
+      if (business.summary) article.append(node('p', 'detail-description', business.summary));
+      if (business.address) {
+        const address = node('div', 'detail-address');
+        address.append(node('h3', '', 'Onde encontrar'), node('p', '', business.address));
+        article.append(address);
+      }
+      const links = node('div', 'detail-links');
+      const contacts = [['Site oficial', business.website], ['WhatsApp', whatsappUrl(business.whatsapp)], ['Abrir no mapa', mapUrl(business)]];
+      const instagram = httpsUrl(business.instagram);
+      if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) contacts.splice(1, 0, ['Instagram', instagram]);
+      for (const [label, href] of contacts) {
+        const link = externalLink(label, href);
+        if (link) links.append(link);
+      }
+      if (links.children.length) {
+        const channels = node('section', 'detail-channels');
+        channels.append(node('h3', '', 'Canais do lugar'), links);
+        article.append(channels);
+      }
+      if (business.phone) article.append(node('p', 'detail-phone', 'Telefone informado: ' + business.phone));
+      const sources = (Array.isArray(business.sources) ? business.sources : []).filter(source => source && httpsUrl(source.url) && validDate(source.checkedAt)).slice(0, 12);
+      const checked = validDate(business.verifiedAt);
+      if (sources.length || checked) {
+        const provenance = node('section', 'detail-provenance');
+        provenance.append(node('h3', '', 'Fontes e informações'));
+        if (checked) provenance.append(node('p', '', 'Informações conferidas em ' + dateLabel(checked) + '.'));
+        if (sources.length) {
+          const list = node('ul', 'detail-sources');
+          sources.forEach(source => {
+            const item = node('li');
+            const link = externalLink(text(source.title, 200) || new URL(source.url).hostname, source.url, 'detail-source-link');
+            item.append(link, node('span', 'detail-source-date', 'Conferida em ' + dateLabel(source.checkedAt)));
+            list.append(item);
+          });
+          provenance.append(list);
+        }
+        article.append(provenance);
+      }
+      article.append(node('p', 'detail-footer', 'Dados do catálogo público do PiriTur. Confirme horários e disponibilidade nos canais do estabelecimento.'));
+      detail.replaceChildren(article);
+      dialog.setAttribute('aria-labelledby', 'place-detail-title');
+      state.opener = opener;
+      if (!dialog.open) {
+        if (typeof dialog.showModal === 'function') dialog.showModal();
+        else { dialog.setAttribute('open', ''); dialog.setAttribute('role', 'dialog'); dialog.setAttribute('aria-modal', 'true'); }
+      }
+      dialog.scrollTop = 0;
+      close.focus({ preventScroll: true });
+    }
+
+    function restoreFocus() {
+      const opener = state.opener;
+      state.opener = null;
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+      else query.focus({ preventScroll: true });
+    }
+
+    function closeDetail() {
+      if (!dialog.open) return;
+      if (typeof dialog.close === 'function') dialog.close();
+      else { dialog.removeAttribute('open'); restoreFocus(); }
+    }
+
+    close.addEventListener('click', closeDetail);
+    dialog.addEventListener('close', restoreFocus);
+    dialog.addEventListener('cancel', event => { event.preventDefault(); closeDetail(); });
+    dialog.addEventListener('click', event => {
+      if (event.target !== dialog) return;
+      const box = dialog.getBoundingClientRect();
+      if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) closeDetail();
+    });
+    dialog.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { event.preventDefault(); closeDetail(); return; }
+      if (event.key !== 'Tab') return;
+      const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex="0"]')]
+        .filter(item => !item.hidden && item.getClientRects().length);
+      const first = focusable[0], last = focusable.at(-1);
+      if (!first) { event.preventDefault(); close.focus(); }
+      else if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+      else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+    });
+
+    function filterKey() { return JSON.stringify([state.q, state.category, state.audience]); }
+
+    function readFilters() {
+      const parameters = new URLSearchParams(window.location.search);
+      return { q: cleanQuery(parameters.get('q') || ''), category: cleanCategory(parameters.get('category') || ''),
+        audience: parameters.get('audience') === 'partners' ? 'partners' : parameters.get('audience') === 'all' || parameters.has('q') || parameters.has('category') ? 'all' : 'partners' };
+    }
+
+    function syncFilters() {
+      query.value = state.q;
+      category.value = state.category;
+      chips.forEach(chip => {
+        const selected = chip.dataset.discoverCategory === state.category;
+        chip.classList.toggle('is-active', selected);
+        chip.setAttribute('aria-pressed', String(selected));
+      });
+      const title = document.getElementById('discover-title'), eyebrow = document.getElementById('discover-eyebrow');
+      if (title) title.textContent = state.audience === 'partners' ? 'Encontros com quem faz parte.' : 'Qual Piri você quer viver?';
+      if (eyebrow) eyebrow.textContent = state.audience === 'partners' ? 'PARCEIROS DO PIRITUR' : 'EXPLORE O CATÁLOGO DE PIRI';
+    }
+
+    function writeFilters(mode = 'push') {
+      const url = new URL(window.location.href);
+      if (state.q) url.searchParams.set('q', state.q); else url.searchParams.delete('q');
+      if (state.category) url.searchParams.set('category', state.category); else url.searchParams.delete('category');
+      if (state.audience === 'all' || state.q || state.category) url.searchParams.set('audience', state.audience); else url.searchParams.delete('audience');
+      url.searchParams.delete('page');
+      url.searchParams.delete('pageSize');
+      if (url.href === window.location.href) return;
+      try { window.history[mode === 'replace' ? 'replaceState' : 'pushState'](null, '', url); } catch { /* Search also works when history is unavailable. */ }
+    }
+
+    function syncMore() {
+      const current = state.resultKey === filterKey();
+      more.hidden = !current || state.page >= state.pages;
+      more.disabled = state.loading || !current || state.page >= state.pages;
+      more.textContent = state.loading && current ? 'Carregando…' : 'Ver mais lugares';
+    }
+
+    function cacheRead(key) {
+      const entry = cache.get(key);
+      if (!entry) return null;
+      cache.delete(key);
+      if (Date.now() - entry.at >= cacheLifetime) return null;
+      cache.set(key, entry);
+      return entry.data;
+    }
+
+    function cacheWrite(key, data) {
+      const now = Date.now();
+      for (const [storedKey, entry] of cache) if (now - entry.at >= cacheLifetime) cache.delete(storedKey);
+      cache.delete(key);
+      cache.set(key, { at: now, data });
+      while (cache.size > 20) cache.delete(cache.keys().next().value);
+    }
+
+    function parsePayload(data, page) {
+      if (!data || !Array.isArray(data.businesses) || !Number.isSafeInteger(data.total) || data.total < 0 || data.total > 1000
+        || data.page !== page || data.pageSize !== pageSize || data.pages !== Math.ceil(data.total / pageSize)
+        || data.businesses.length !== Math.min(pageSize, Math.max(0, data.total - (page - 1) * pageSize))) throw new Error('invalid_catalogue');
+      const seen = new Set();
+      const businesses = data.businesses.map(business => {
+        if (!business || typeof business !== 'object' || typeof business.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(business.id)
+          || !Object.hasOwn(categories, business.category) || typeof business.name !== 'string' || !text(business.name, 160)
+          || seen.has(business.id) || (state.category && business.category !== state.category)
+          || (state.audience === 'partners' && (business.isPartner !== true || business.isFeatured !== true))) throw new Error('invalid_catalogue');
+        seen.add(business.id);
+        return { ...business, name: text(business.name, 160), summary: text(business.summary), address: text(business.address, 400), phone: text(business.phone, 60),
+          ...(business.isPartner === true ? {} : { instagram: '', whatsapp: '', phone: '', photos: [] }) };
+      });
+      return { businesses, page: data.page, pages: data.pages, total: data.total };
+    }
+
+    function showEmpty(isEmpty) {
+      if (empty) empty.hidden = !isEmpty;
+      else if (isEmpty) {
+        const message = node('div', 'discover-empty');
+        message.classList.add('discover-feedback');
+        message.append(node('h3', '', state.audience === 'partners' ? 'Novos encontros estão chegando.' : 'Vamos tentar outro caminho?'), node('p', '', state.audience === 'partners' ? 'Estamos preparando os destaques dos parceiros. Enquanto isso, explore os lugares do catálogo de Piri.' : 'Nenhum lugar encontrado. Tente outro nome ou escolha uma categoria diferente.'));
+        if (state.audience === 'partners') {
+          const explore = node('button', 'button button-forest', 'Explorar todos os lugares'); explore.type = 'button';
+          explore.addEventListener('click', () => applyFilters({ q: '', category: state.category, audience: 'all' })); message.append(explore);
+          const join = node('a', 'empty-partner-link', 'Seu negócio no PiriTur'); join.href = '/piria/'; message.append(join);
+        }
+        results.append(message);
+      }
+    }
+
+    function renderData(data, append, key) {
+      if (append && data.businesses.some(business => state.items.some(current => current.id === business.id))) throw new Error('duplicate_catalogue_page');
+      state.items = append ? [...state.items, ...data.businesses] : data.businesses;
+      state.resultKey = key;
+      state.page = data.page;
+      state.pages = data.pages;
+      state.total = data.total;
+      const cards = data.businesses.map(renderCard);
+      if (append) results.append(...cards); else results.replaceChildren(...cards);
+      showEmpty(data.total === 0);
+      results.classList.remove('is-stale');
+      status.classList.remove('is-error');
+      total.textContent = data.total + (data.total === 1 ? ' lugar' : ' lugares');
+      status.textContent = data.total
+        ? 'Mostrando ' + state.items.length + ' de ' + data.total + (data.total === 1 ? ' lugar.' : ' lugares.')
+        : state.audience === 'partners' ? 'Os destaques desta categoria estão em preparação.' : 'Nenhum lugar encontrado para esta busca.';
+      renderPartnerBanner();
+    }
+
+    function renderPartnerBanner() {
+      const slot = document.getElementById('partner-banner');
+      if (!slot) return;
+      slot.replaceChildren();
+      const featured = state.audience === 'partners' ? state.items.find(item => item.isPartner === true && item.isFeatured === true) : null;
+      slot.hidden = !featured;
+      if (!featured) return;
+      const banner = node('article', 'partner-banner');
+      const content = node('div', 'partner-banner-copy');
+      content.append(node('p', 'eyebrow', 'UM ENCONTRO COM QUEM FAZ PARTE'), node('h3', '', featured.name), node('p', 'partner-banner-summary', text(featured.summary, 180)));
+      const action = node('button', 'button button-cream', 'Conheça este parceiro'); action.type = 'button';
+      action.addEventListener('click', () => openDetail(featured, action)); content.append(action);
+      banner.append(content); slot.append(banner);
+    }
+
+    async function loadPage(page = 1, append = false) {
+      const key = filterKey();
+      if (append && (state.loading || state.resultKey !== key || page !== state.page + 1 || page > state.pages)) return;
+      const parameters = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
+      if (state.q) parameters.set('q', state.q);
+      if (state.category) parameters.set('category', state.category);
+      parameters.set('audience', state.audience);
+      const requestKey = parameters.toString();
+      if (state.loading && state.pendingKey === requestKey) return;
+      state.controller?.abort();
+      const ticket = ++state.ticket;
+      const controller = new AbortController();
+      state.controller = controller;
+      state.pendingKey = requestKey;
+      state.loading = true;
+      results.setAttribute('aria-busy', 'true');
+      results.classList.toggle('is-stale', state.items.length > 0 && state.resultKey !== key);
+      status.classList.remove('is-error');
+      status.textContent = append ? 'Buscando mais lugares…' : 'Buscando lugares para sua seleção…';
+      if (state.items.length && state.resultKey !== key) total.textContent = 'Resultados anteriores';
+      syncMore();
+      let timedOut = false;
+      const timeout = setTimeout(() => { timedOut = true; controller.abort(); }, 15000);
+      try {
+        let data = cacheRead(requestKey);
+        if (!data) {
+          const endpoint = new URL('/piria/api/catalogue.php', window.location.origin);
+          endpoint.search = requestKey;
+          const response = await fetch(endpoint, { method: 'GET', headers: { Accept: 'application/json' }, credentials: 'omit', mode: 'same-origin', redirect: 'error', signal: controller.signal });
+          if (!response.ok) throw new Error('catalogue_unavailable');
+          const payload = await response.json();
+          if (ticket !== state.ticket) return;
+          data = parsePayload(payload, page);
+          cacheWrite(requestKey, data);
+        }
+        if (ticket !== state.ticket) return;
+        renderData(data, append, key);
+      } catch (error) {
+        if (ticket !== state.ticket || (error.name === 'AbortError' && !timedOut)) return;
+        status.classList.add('is-error');
+        status.replaceChildren(node('span', '', 'Não foi possível consultar o catálogo agora. Sua busca continua aqui. '));
+        const retry = node('button', 'discover-retry', 'Tentar novamente');
+        retry.type = 'button';
+        retry.addEventListener('click', () => loadPage(page, append));
+        status.append(retry);
+      } finally {
+        clearTimeout(timeout);
+        if (ticket === state.ticket) {
+          state.loading = false;
+          state.pendingKey = null;
+          state.controller = null;
+          results.setAttribute('aria-busy', 'false');
+          syncMore();
+        }
+      }
+    }
+
+    function stopObserving() {
+      observer?.disconnect();
+      window.removeEventListener('scroll', checkNearby);
+      window.removeEventListener('resize', checkNearby);
+      if (fallbackFrame !== null) { window.cancelAnimationFrame(fallbackFrame); fallbackFrame = null; }
+    }
+
+    function start() {
+      state.started = true;
+      stopObserving();
+      loadPage();
+    }
+
+    function applyFilters(next, historyMode = 'push') {
+      state.q = cleanQuery(next.q);
+      state.category = cleanCategory(next.category);
+      state.audience = next.audience === 'partners' ? 'partners' : 'all';
+      syncFilters();
+      if (historyMode) writeFilters(historyMode);
+      start();
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      applyFilters({ q: query.value, category: category.value });
+    });
+    category.addEventListener('change', () => applyFilters({ q: query.value, category: category.value }));
+    chips.forEach(chip => {
+      chip.type = 'button';
+      chip.addEventListener('click', () => {
+        applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: chip.dataset.discoverAudience === 'all' ? 'all' : state.audience });
+        const target = document.getElementById('explorar');
+        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
+      });
+    });
+    more.addEventListener('click', () => loadPage(state.page + 1, true));
+    window.addEventListener('popstate', () => applyFilters(readFilters(), null));
+
+    function checkNearby() {
+      if (state.started || fallbackFrame !== null) return;
+      fallbackFrame = window.requestAnimationFrame(() => {
+        fallbackFrame = null;
+        const box = results.getBoundingClientRect();
+        if (box.top <= window.innerHeight + 400 && box.bottom >= -400) start();
+      });
+    }
+
+    Object.assign(state, readFilters());
+    syncFilters();
+    writeFilters('replace');
+    results.setAttribute('aria-busy', 'false');
+    more.hidden = true;
+    if (empty) empty.hidden = true;
+    if ('IntersectionObserver' in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting) && !state.started) start();
+      }, { rootMargin: '400px 0px', threshold: 0 });
+      observer.observe(results);
+    } else {
+      window.addEventListener('scroll', checkNearby, { passive: true });
+      window.addEventListener('resize', checkNearby, { passive: true });
+      checkNearby();
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initializeDiscovery, { once: true });
+  else initializeDiscovery();
+})();

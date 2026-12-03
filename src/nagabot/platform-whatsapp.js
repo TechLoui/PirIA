@@ -1,0 +1,239 @@
+import { createHash, randomUUID } from 'node:crypto';
+
+const STATE_ID = 'platform-whatsapp-state';
+const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code: 'PLATFORM_WHATSAPP_' + code, status, requestMayHaveSucceeded });
+const sha = value => createHash('sha256').update(value).digest('hex');
+const context = id => ({ tenantId: 'platform', kind: 'payments', provider: 'platform-whatsapp', environment: 'production', version: id });
+const personalPhone = value => {
+  if (typeof value !== 'string' || value.length > 32 || /[^\d+().\s-]/.test(value)) throw fault('INVALID_RECIPIENT', 'Informe um WhatsApp individual com DDD.', 422);
+  let phone = value.replace(/\D/g, '');
+  if (value.trim().startsWith('+') && !/^55\d{10,11}$/.test(phone)) throw fault('INVALID_RECIPIENT', 'Informe um WhatsApp brasileiro com DDD.', 422);
+  if (/^\d{10,11}$/.test(phone)) phone = '55' + phone;
+  if (!/^55[1-9]\d\d{8,9}$/.test(phone)) throw fault('INVALID_RECIPIENT', 'Informe um WhatsApp brasileiro com DDD.', 422);
+  return phone;
+};
+const defaultSdk = async () => {
+  const [baileys, pino, qrcode] = await Promise.all([import('@whiskeysockets/baileys'), import('pino'), import('qrcode')]);
+  return { baileys, logger: pino.default({ level: 'silent' }), qrToDataURL: value => qrcode.default.toDataURL(value, { width: 320, margin: 2, errorCorrectionLevel: 'M' }) };
+};
+
+/** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
+export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000 } = {}) {
+  if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
+  const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
+  const owner = randomUUID();
+  let state = { status: 'disconnected', qrDataUrl: null, phoneMasked: '', lastError: '', configured }, socket = null, sdk = null, pending = null, connectPending = null;
+  let lease = null, authGeneration = '', localGeneration = 0, desired = false, closing = false, closed = false, failure = null;
+  let heartbeat = null, retry = null, qrTimer = null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
+  const timestamp = at => new Date(at ?? now()).toISOString();
+  const permitted = () => { if (!configured || closed) throw fault('NOT_CONFIGURED', 'Habilite o WhatsApp da plataforma e confira sua persistência.'); };
+  const setState = (status, lastError = '') => { state = { status, qrDataUrl: null, phoneMasked: '', lastError, configured }; };
+  const live = (generation, current) => !closed && !closing && desired && localGeneration === generation && socket === current;
+  const cancelTimer = name => { const value = name === 'heartbeat' ? heartbeat : name === 'retry' ? retry : qrTimer; if (value) timers.clearTimeout(value); if (name === 'heartbeat') heartbeat = null; else if (name === 'retry') retry = null; else qrTimer = null; };
+  const endSocket = (current, message) => { try { current?.end?.(new Error(message)); } catch { /* The durable lease remains the sending boundary. */ } };
+  const stopSocket = () => { const previous = socket; socket = null; endSocket(previous, 'Conexão da plataforma encerrada.'); };
+  const stateRecord = previous => {
+    const value = previous || { id: STATE_ID, desiredConnection: false, authGeneration: randomUUID(), leaseEpoch: 0, lease: null, updatedAt: timestamp() };
+    if (value.id !== STATE_ID || typeof value.desiredConnection !== 'boolean' || typeof value.authGeneration !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(value.authGeneration) || !Number.isSafeInteger(value.leaseEpoch) || value.leaseEpoch < 0 || value.lease && (typeof value.lease.owner !== 'string' || !Number.isSafeInteger(value.lease.epoch) || !Number.isFinite(Date.parse(value.lease.expiresAt)))) throw fault('STATE_INVALID', 'A sessão persistida precisa de conferência.');
+    return value;
+  };
+  const owns = saved => Boolean(lease && saved.lease?.owner === owner && saved.lease.epoch === lease.epoch && Date.parse(saved.lease.expiresAt) > now());
+  const acquire = async () => {
+    const saved = await repository.updatePlatformCommunicationRecord('settings', STATE_ID, previous => {
+      const value = stateRecord(previous);
+      if (value.lease && value.lease.owner !== owner && Date.parse(value.lease.expiresAt) > now()) throw fault('LEASE_HELD', 'Outra instância mantém a conexão WhatsApp. Aguarde a liberação.', 409);
+      const epoch = value.leaseEpoch + 1;
+      return { ...value, desiredConnection: true, leaseEpoch: epoch, lease: { owner, epoch, expiresAt: timestamp(now() + leaseMs) }, updatedAt: timestamp() };
+    });
+    lease = saved.lease; authGeneration = saved.authGeneration; desired = true;
+  };
+  const renew = async () => {
+    const saved = await repository.updatePlatformCommunicationRecord('settings', STATE_ID, previous => {
+      const value = stateRecord(previous);
+      if (!owns(value) || !value.desiredConnection || value.authGeneration !== authGeneration) throw fault('LEASE_LOST', 'A reserva da conexão foi encerrada. Conecte novamente pelo painel.', 409);
+      return { ...value, lease: { ...value.lease, expiresAt: timestamp(now() + leaseMs) }, updatedAt: timestamp() };
+    });
+    lease = saved.lease;
+  };
+  const release = async ({ logout = false, disable = false } = {}) => {
+    if (!lease) return;
+    await repository.updatePlatformCommunicationRecord('settings', STATE_ID, previous => {
+      const value = stateRecord(previous);
+      if (value.lease?.owner !== owner || value.lease.epoch !== lease.epoch) return value;
+      return { ...value, ...(logout || disable ? { desiredConnection: false } : {}), ...(logout ? { authGeneration: randomUUID() } : {}), lease: null, updatedAt: timestamp() };
+    });
+    lease = null;
+  };
+  const guard = () => ({ lease: { id: STATE_ID, owner, epoch: lease?.epoch, at: timestamp() } });
+  const seal = (id, value) => ({ id, sealed: vault.seal(value, context(id)), updatedAt: timestamp() });
+  const readSealed = async id => { const stored = await repository.getPlatformCommunicationRecord('whatsapp-auth', id); if (!stored) return null; if (stored.id !== id || !stored.sealed) throw fault('AUTH_INVALID', 'A sessão privada não pôde ser validada.'); return vault.open(stored.sealed, context(id)); };
+  const writeSealed = (id, value) => repository.updatePlatformCommunicationRecord('whatsapp-auth', id, () => seal(id, value), guard());
+  const latch = error => {
+    if (!failure) failure = fault('PERSISTENCE_FAILED', 'A sessão não pôde ser confirmada. Envios foram bloqueados.');
+    if (closed || closing) return failure;
+    desired = false; localGeneration++; cancelTimer('heartbeat'); cancelTimer('retry'); cancelTimer('qr'); stopSocket(); setState('error', failure.message);
+    return failure;
+  };
+  const durable = async () => { await saveTail; if (failure) throw failure; await renew(); };
+  const queueSave = work => {
+    const running = saveTail.then(async () => { if (failure) throw failure; return work(); }).catch(error => { throw latch(error); });
+    saveTail = running.catch(() => {}); return running;
+  };
+  const scheduleHeartbeat = () => {
+    cancelTimer('heartbeat');
+    heartbeat = timers.setTimeout(() => { heartbeat = null; void renew().then(() => { if (desired && !closed && !closing) scheduleHeartbeat(); }).catch(latch); }, heartbeatMs);
+    heartbeat?.unref?.();
+  };
+  const clearQr = () => { qrRevision++; cancelTimer('qr'); state.qrDataUrl = null; };
+  const makeAuth = async baileys => {
+    if (!baileys?.BufferJSON?.replacer || !baileys.BufferJSON.reviver || typeof baileys.initAuthCreds !== 'function') throw fault('SDK_INVALID', 'O módulo de conexão está indisponível.');
+    const encode = value => {
+      const json = JSON.stringify(value, baileys.BufferJSON.replacer);
+      if (typeof json !== 'string' || Buffer.byteLength(json) > 65000) throw fault('AUTH_TOO_LARGE', 'Uma chave da sessão excedeu o limite seguro.');
+      return json;
+    };
+    const decode = value => JSON.parse(value, (name, item) => item?.type === 'Buffer' && Array.isArray(item.data) ? Buffer.from(item.data) : baileys.BufferJSON.reviver(name, item));
+    const key = (type, id) => {
+      if (typeof type !== 'string' || !/^[A-Za-z0-9_-]{1,80}$/.test(type) || typeof id !== 'string' || !id || id.length > 1000 || /[\x00-\x1f]/.test(id)) throw fault('AUTH_KEY_INVALID', 'Uma chave da sessão é inválida.');
+      return sha(JSON.stringify(['auth', authGeneration, type, id]));
+    };
+    const credsId = key('creds', 'primary'), stored = await readSealed(credsId);
+    const creds = stored ? decode(stored.json) : baileys.initAuthCreds();
+    const saveCreds = () => { try { const json = encode(creds); return queueSave(() => writeSealed(credsId, { json })); } catch (error) { return Promise.reject(latch(error)); } };
+    await saveCreds();
+    return { state: { creds, keys: {
+      async get(type, ids) {
+        await saveTail; if (failure) throw failure;
+        const values = {};
+        for (const id of ids) { const wire = await readSealed(key(type, id)); let value = wire && wire.json !== null ? decode(wire.json) : null; if (type === 'app-state-sync-key' && value && baileys.proto?.Message?.AppStateSyncKeyData?.fromObject) value = baileys.proto.Message.AppStateSyncKeyData.fromObject(value); values[id] = value; }
+        return values;
+      },
+      set(data) {
+        let entries;
+        try { entries = Object.entries(data || {}).flatMap(([type, values]) => Object.entries(values).map(([id, value]) => [key(type, id), value == null ? null : encode(value)])); }
+        catch (error) { return Promise.reject(latch(error)); }
+        return queueSave(async () => { for (const [id, json] of entries) await writeSealed(id, { json }); });
+      },
+    } }, saveCreds };
+  };
+  const start = async generation => {
+    sdk ||= await loadSdk(); const baileys = sdk.baileys || sdk;
+    const makeSocket = baileys.default || baileys.makeWASocket;
+    if (typeof makeSocket !== 'function') throw fault('SDK_INVALID', 'O módulo de conexão está indisponível.');
+    const persistence = await makeAuth(baileys);
+    if (generation !== localGeneration || closed || closing || !desired) return;
+    const getVersion = baileys.fetchLatestWaWebVersion || baileys.fetchLatestBaileysVersion;
+    const version = getVersion ? (await getVersion({ signal: AbortSignal.timeout(12000) }))?.version : undefined;
+    if (getVersion && (!Array.isArray(version) || version.length !== 3 || !version.every(Number.isSafeInteger))) throw fault('VERSION_UNAVAILABLE', 'Não foi possível conferir a versão do WhatsApp. Tente conectar novamente.');
+    if (generation !== localGeneration || closed || closing || !desired) return;
+    await durable();
+    const current = makeSocket({ ...(version ? { version } : {}), logger: sdk.logger, browser: baileys.Browsers?.ubuntu?.('Chrome') || ['PiriTur', 'Chrome', '1.0'], auth: persistence.state,
+      printQRInTerminal: false, markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false, shouldIgnoreJid: jid => !/^[\d:]+@(s\.whatsapp\.net|lid)$/.test(jid), getMessage: async () => undefined, connectTimeoutMs: 20000, defaultQueryTimeoutMs: 20000, qrTimeout: qrTtlMs });
+    socket = current; scheduleHeartbeat();
+    current.ev.on('creds.update', () => { if (live(generation, current)) void persistence.saveCreds().catch(latch); });
+    current.ev.on('connection.update', update => { void handleConnection(update, generation, current, baileys).catch(latch); });
+  };
+  const runStart = generation => {
+    const running = start(generation).catch(async error => {
+      if (generation !== localGeneration || closed || closing) return;
+      desired = false; cancelTimer('heartbeat'); stopSocket(); setState('error', error.code === 'PLATFORM_WHATSAPP_VERSION_UNAVAILABLE' ? error.message : 'Não foi possível iniciar o WhatsApp. Confira a conexão e tente novamente.');
+      await release().catch(() => {});
+    });
+    pending = running; void running.finally(() => { if (pending === running) pending = null; }); return running;
+  };
+  async function handleConnection(update, generation, current, baileys) {
+    if (!live(generation, current)) return;
+    if (update.qr) {
+      const revision = ++qrRevision;
+      const qr = sdk.qrToDataURL ? await sdk.qrToDataURL(update.qr) : await (await import('qrcode')).default.toDataURL(update.qr, { width: 320, margin: 2 });
+      if (!live(generation, current) || revision !== qrRevision) return;
+      state = { status: 'qr', qrDataUrl: qr, phoneMasked: '', lastError: '', configured };
+      cancelTimer('qr'); qrTimer = timers.setTimeout(() => { qrTimer = null; if (revision !== qrRevision || !live(generation, current)) return; clearQr(); state.status = 'connecting'; state.lastError = 'QR Code expirado. Aguarde o próximo ou conecte novamente.'; }, qrTtlMs); qrTimer?.unref?.();
+    }
+    if (update.connection === 'open') {
+      await durable(); if (!live(generation, current)) return; clearQr(); retries = 0;
+      const phone = String(current.user?.id || '').split('@')[0].split(':')[0];
+      state = { status: 'connected', qrDataUrl: null, phoneMasked: /^\d{10,15}$/.test(phone) ? '+** *****-' + phone.slice(-4) : '', lastError: '', configured };
+    }
+    if (update.connection !== 'close') return;
+    clearQr(); socket = null; cancelTimer('heartbeat');
+    const code = Number(update.lastDisconnect?.error?.output?.statusCode || update.lastDisconnect?.error?.statusCode || 0);
+    const terminal = [baileys.DisconnectReason?.loggedOut || 401, baileys.DisconnectReason?.connectionReplaced || 440, baileys.DisconnectReason?.badSession || 500].includes(code);
+    if (terminal || retries >= 4) {
+      desired = false; setState('disconnected', terminal ? 'Sessão encerrada. Conecte novamente pelo QR Code.' : 'Reconexão interrompida após quatro tentativas. Conecte pelo painel.');
+      await release({ logout: code === (baileys.DisconnectReason?.loggedOut || 401), disable: true }); return;
+    }
+    retries++; setState('connecting', 'Conexão interrompida. Tentando reconectar.');
+    const delay = code === (baileys.DisconnectReason?.restartRequired || 515) ? 300 : Math.min(15000, 1000 * 2 ** (retries - 1));
+    retry = timers.setTimeout(() => { retry = null; if (desired && localGeneration === generation && !closed && !closing) void runStart(generation); }, delay); retry?.unref?.();
+  }
+  const connect = async () => {
+    permitted(); if (closing) throw fault('BUSY', 'Aguarde o encerramento da conexão antes de conectar novamente.', 409);
+    if (connectPending) return connectPending;
+    if (pending) { await pending; return { ...state }; }
+    if (socket && desired || retry) return { ...state };
+    failure = null; saveTail = Promise.resolve(); closing = false; retries = 0; setState('connecting');
+    const generation = ++localGeneration;
+    const work = (async () => {
+      try {
+        await acquire();
+        if (closing || closed || generation !== localGeneration) { desired = false; await release(); return { ...state }; }
+        await runStart(generation);
+      } catch (error) { setState('error', error.code === 'PLATFORM_WHATSAPP_LEASE_HELD' ? error.message : 'Não foi possível reservar a sessão WhatsApp.'); throw error; }
+      return { ...state };
+    })();
+    connectPending = work;
+    try { return await work; } finally { if (connectPending === work) connectPending = null; }
+  };
+  return {
+    status: () => ({ ...state }),
+    connect,
+    async resume() {
+      if (!configured || closed) return { ...state };
+      const saved = await repository.getPlatformCommunicationRecord('settings', STATE_ID);
+      if (!saved || !stateRecord(saved).desiredConnection) return { ...state };
+      return connect();
+    },
+    async disconnect() {
+      permitted(); if (closing) throw fault('BUSY', 'Aguarde o encerramento da conexão.', 409);
+      closing = true; desired = false; localGeneration++; clearQr(); cancelTimer('heartbeat'); cancelTimer('retry');
+      const current = socket; socket = null;
+      try { await connectPending; await pending; await saveTail; if (!lease) await acquire(); await release({ logout: true }); await current?.logout?.(); }
+      finally { endSocket(current, 'Desconectado pelo painel.'); desired = false; closing = false; setState('disconnected'); }
+      return { ...state };
+    },
+    async sendText({ phone: rawPhone, text, idempotencyKey } = {}) {
+      permitted(); const phone = personalPhone(rawPhone);
+      if (typeof text !== 'string' || !text.trim() || text.length > 12000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) || typeof idempotencyKey !== 'string' || !idempotencyKey || idempotencyKey.length > 200 || /[\x00-\x1f]/.test(idempotencyKey)) throw fault('INVALID_MESSAGE', 'Confira o destinatário e o texto da mensagem.', 422);
+      const current = socket;
+      if (!current || state.status !== 'connected' || !desired || closing || failure) throw fault('NOT_CONNECTED', 'Conecte o WhatsApp da plataforma antes de enviar.');
+      await durable();
+      const id = sha(JSON.stringify(['send', idempotencyKey])), digest = sha(JSON.stringify([phone, text])); let replay = null;
+      await repository.updatePlatformCommunicationRecord('whatsapp-auth', id, previous => {
+        if (previous) {
+          const stored = vault.open(previous.sealed, context(id));
+          if (stored.digest !== digest) throw fault('IDEMPOTENCY_CONFLICT', 'Esta referência já foi usada em outra mensagem.', 409);
+          if (stored.status === 'accepted') { replay = { messageId: stored.messageId, accepted: true }; return previous; }
+          throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
+        }
+        return seal(id, { status: 'sending', digest, messageId: '', createdAt: timestamp() });
+      }, guard());
+      if (replay) return replay;
+      if (current !== socket || !desired || state.status !== 'connected') throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
+      let result;
+      try {
+        await durable(); result = await current.sendMessage(phone + '@s.whatsapp.net', { text }); await durable();
+        const messageId = result?.key?.id;
+        if (typeof messageId !== 'string' || !/^[A-Za-z0-9_-]{1,200}$/.test(messageId)) throw Error('unconfirmed');
+        await writeSealed(id, { status: 'accepted', digest, messageId, createdAt: timestamp() });
+        return { messageId, accepted: true };
+      } catch { throw fault('SEND_UNCERTAIN', 'O envio precisa de conferência na conversa antes de repetir.', 503, true); }
+    },
+    async close() {
+      if (closed) return; closing = true; desired = false; localGeneration++; clearQr(); cancelTimer('heartbeat'); cancelTimer('retry');
+      const current = socket; socket = null;
+      try { await connectPending; await pending; await saveTail; await release(); } finally { endSocket(current, 'Encerrando a instância da plataforma.'); closed = true; setState('disconnected'); }
+    },
+  };
+}

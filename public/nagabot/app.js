@@ -18,7 +18,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'contacts'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], boletos: ['Boletos', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
+    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'contacts'], comunicacoes: ['Cadastros e WhatsApp', 'phone'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], boletos: ['Boletos', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -106,7 +106,7 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'financeiro', 'boletos', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
+    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'comunicacoes', 'financeiro', 'boletos', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
     if (tenant) {
       if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
       else {
@@ -135,6 +135,7 @@
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
       else if (state.page === 'financeiro' && isSuper()) { const data = await api('/admin/billing'); if (ticket !== state.ticket) return; content = billingPage(data); }
       else if (state.page === 'boletos' && isSuper()) { const [data, billing] = await Promise.all([api('/admin/boletos'), api('/admin/billing')]); if (ticket !== state.ticket) return; state.billingSubscriptions = billing.subscriptions || []; content = boletosPage(data); }
+      else if (state.page === 'comunicacoes' && isSuper()) { if (!window.PiriturCommunications) throw new Error('Atualize a página para carregar a central de cadastros.'); const data = await api('/admin/boletos'); if (ticket !== state.ticket) return; content = window.PiriturCommunications.create({ api, tenants: state.tenants, boletos: data.boletos || [], dialog: { open: openDialog, close: closeDialog }, toast, isCurrent: () => state.ticket === ticket && state.page === 'comunicacoes' && isSuper(), onSaved: async () => { await refreshSession(); } }); }
       else if (state.page === 'perfil' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/profile'); if (ticket !== state.ticket) return; content = profilePage(data.profile); }
       else if (state.page === 'assinatura' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/billing'); if (ticket !== state.ticket) return; content = subscriptionPage(data.subscription); }
       else if (state.page === 'integracoes' || state.page === 'checkout') {

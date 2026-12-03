@@ -61,11 +61,12 @@ function providerResult(raw, saved) {
 }
 const publicBoleto = value => ({
   ...Object.fromEntries(['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'status', 'expiresAt', 'createdAt', 'updatedAt', 'lastErrorCode'].map(key => [key, value[key]])),
-  externalId: value.result?.externalId || '', paymentUrl: value.result?.paymentUrl || '', digitableLine: value.result?.digitableLine || '', barcode: value.result?.barcode || '', paymentConfirmed: false,
+  externalId: value.result?.externalId || '', paymentUrl: value.result?.paymentUrl || '', digitableLine: value.result?.digitableLine || '', barcode: value.result?.barcode || '', paymentConfirmed: value.reconciliation?.paymentConfirmed === true,
+  reconciliation: value.reconciliation ? Object.fromEntries(['at', 'source', 'statusCode', 'capturedAmountCents', 'paymentConfirmed', 'providerUpdatedAt', 'firstPaymentConfirmedAt'].map(key => [key, value.reconciliation[key] ?? ''])) : null,
 });
 
 /** Manual monthly charge workflow. Drafts and status reads perform no financial I/O. */
-export function createPlatformBoletoService({ repository, vault, adapter, now = Date.now, previewTtlMs = 15 * 60_000 } = {}) {
+export function createPlatformBoletoService({ repository, vault, adapter, reconciliation, now = Date.now, previewTtlMs = 15 * 60_000 } = {}) {
   if (!Number.isInteger(previewTtlMs) || previewTtlMs < 1 || previewTtlMs > 15 * 60_000) throw new Error('Validade da prévia inválida.');
   const admin = async actor => { const user = await resolveActor(repository, actor); requireSuperadmin(user); return user; };
   const storage = () => { if (!['getPlatformBoleto', 'listPlatformBoletos', 'createPlatformBoleto', 'reservePlatformBoleto', 'finishPlatformBoleto', 'getTenantCrm'].every(key => typeof repository?.[key] === 'function')) throw unavailable(); };
@@ -74,7 +75,7 @@ export function createPlatformBoletoService({ repository, vault, adapter, now = 
   const provider = () => {
     const reason = adapter?.issuanceBlockedReason || (adapter?.issuanceAvailable === true ? '' : 'not_configured');
     const reasons = { not_configured: 'Configure a conta iPag da plataforma antes de emitir.', callback_not_configured: 'Configure e homologue o endereço de callback iPag antes de emitir.', production_disabled: 'A emissão em produção precisa ser habilitada após a homologação.' };
-    return { id: 'ipag', configured: adapter?.configured === true, environment: adapter?.environment || 'sandbox', issuanceAvailable: adapter?.issuanceAvailable === true, issueEnabled: adapter?.issuanceAvailable === true, liveEnabled: adapter?.liveEnabled === true, reason, disabledReason: reasons[reason] || '', requiredConfiguration: Array.isArray(adapter?.requiredConfiguration) ? adapter.requiredConfiguration.filter(value => /^PIRIA_IPAG_[A-Z_]+$/.test(value)) : [], automaticReconciliationAvailable: false };
+    return { id: 'ipag', configured: adapter?.configured === true, environment: adapter?.environment || 'sandbox', issuanceAvailable: adapter?.issuanceAvailable === true, issueEnabled: adapter?.issuanceAvailable === true, liveEnabled: adapter?.liveEnabled === true, reason, disabledReason: reasons[reason] || '', requiredConfiguration: Array.isArray(adapter?.requiredConfiguration) ? adapter.requiredConfiguration.filter(value => /^PIRIA_IPAG_[A-Z_]+$/.test(value)) : [], automaticReconciliationAvailable: reconciliation?.status?.().automaticReconciliationAvailable === true, manualReconciliationAvailable: reconciliation?.status?.().manualReconciliationAvailable === true, callbackConfigured: reconciliation?.status?.().callbackConfigured === true };
   };
   const store = async work => { try { return await work(); } catch (error) { if (['boleto_preview_expired', 'boleto_preview_changed', 'superadmin_required', 'PAGINATION_REQUIRED'].includes(error?.code)) throw error; throw unavailable(); } };
   const audit = async (user, action, value) => { if (repository.appendAudit) await repository.appendAudit({ actorUid: user.uid, action, tenantId: value.tenantId, boletoId: value.id, at: new Date(now()).toISOString() }); };
@@ -83,7 +84,7 @@ export function createPlatformBoletoService({ repository, vault, adapter, now = 
       await admin(actor); storage(); if (tenantId !== undefined) await tenantFor(tenantId);
       const saved = await store(() => repository.listPlatformBoletos(tenantId ? { tenantId } : undefined));
       const boletos = saved.map(publicBoleto);
-      return { boletos, provider: provider(), summary: { total: boletos.length, drafts: boletos.filter(value => value.status === 'draft').length, pending: boletos.filter(value => value.status === 'pending').length, needsReconciliation: boletos.filter(value => ['issuing', 'requires_review', 'needs_reconciliation'].includes(value.status)).length, paid: 0 } };
+      return { boletos, provider: provider(), summary: { total: boletos.length, drafts: boletos.filter(value => value.status === 'draft').length, pending: boletos.filter(value => value.status === 'pending').length, needsReconciliation: boletos.filter(value => ['issuing', 'requires_review', 'needs_reconciliation'].includes(value.status)).length, paid: boletos.filter(value => value.paymentConfirmed === true).length } };
     },
     async previewAdmin(actor, tenantId, raw) {
       const user = await admin(actor); storage(); const tenant = await tenantFor(tenantId), at = now(), terms = input(raw, at), profile = await repository.getTenantCrm(tenantId), customer = customerFromCrm(profile, vault, tenantId);
