@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const C = Object.freeze({ forest:'#294c3a', green:'#5b8153', clay:'#b65c3c', gold:'#b98c42', ink:'#2d4434', muted:'#65745e', line:'#dce4d5', paper:'#fbf9f0', white:'#ffffff', soft:'#eef4e7' });
 const STAGES = Object.freeze([['new','Novos contatos'],['contacted','Em conversa'],['qualified','Interessados'],['won','Concluídos'],['lost','Sem interesse']]);
-const METRICS = Object.freeze([['leads','Novos contatos','no período escolhido','contacts'],['conversations','Conversas','atendimentos registrados','chat'],['openRequests','Solicitações em aberto','solicitações do período','calendar'],['confirmedExternalRequests','Confirmadas externamente','conferidas pela equipe','home'],['properties','Acomodações ativas','cadastro atual','clients'],['manualInventory','Unidades cadastradas','inventário manual atual','overview']]);
+const METRICS = Object.freeze([['leads','Novos contatos','no período escolhido','contacts'],['conversations','Conversas','atendimentos registrados','chat'],['openRequests','Solicitações em aberto','solicitações do período','calendar'],['confirmedExternalRequests','Confirmadas externamente','conferidas pela equipe','calendar'],['properties','Acomodações ativas','cadastro atual','home'],['manualInventory','Unidades cadastradas','inventário manual atual','overview']]);
 const WIDTH=595.28, HEIGHT=841.89, MARGIN=42, INNER=WIDTH-MARGIN*2;
 const fail = () => Object.assign(new Error('Não foi possível preparar o relatório com os dados informados.'),{code:'TENANT_REPORT_INVALID_DATA',status:422});
 const plain = value => value && typeof value==='object'&&!Array.isArray(value);
@@ -21,7 +21,7 @@ async function assets() {
       sharp(fileURLToPath(new URL('../../public/nagabot/assets/brand/piritur-matriz-assinatura-v10.webp',import.meta.url))).png().toBuffer(),
       readFile(new URL('../../public/nagabot/assets/report-fonts/LiberationSans-Regular.ttf',import.meta.url)),
       readFile(new URL('../../public/nagabot/assets/report-fonts/LiberationSans-Bold.ttf',import.meta.url)),
-      ...METRICS.map(([, , ,name])=>sharp(fileURLToPath(new URL('../../public/nagabot/assets/icons/'+name+'.webp',import.meta.url))).resize(80,80,{fit:'contain'}).png().toBuffer()),
+      ...METRICS.map(([, , ,name])=>{const slots={contacts:3,chat:10,calendar:14,home:13,clients:2,overview:0},slot=slots[name];return sharp(fileURLToPath(new URL('../../public/nagabot/assets/icons/piritur-ui-atlas.webp',import.meta.url))).extract({left:(slot%4)*192,top:Math.floor(slot/4)*192,width:192,height:192}).resize(80,80,{fit:'contain'}).png().toBuffer();}),
     ]);
     return {logo,font,bold,icons};
   })().catch(error=>{assetsPromise=undefined;throw error;});

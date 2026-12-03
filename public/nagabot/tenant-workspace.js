@@ -13,7 +13,7 @@
     for (const child of children.flat(Infinity)) if (child !== undefined && child !== null && child !== false) element.append(child instanceof Node ? child : document.createTextNode(String(child)));
     return element;
   };
-  const art = name => el('img',{class:'tw-art',src:'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
+  const art = name => window.PiriturIcons?.has(name) ? window.PiriturIcons.create(name,'tw-art') : el('img',{class:'tw-art',src:'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
   const button = (label, action, primary = false, attrs = {}) => el('button',{type:'button',class:'button '+(primary?'primary':'secondary'),onClick:action,...attrs},label);
   const field = (label,control,note) => el('label',{class:'tw-field'},label,control,note ? el('small',{},note) : null);
   const input = (attrs={}) => el('input',{maxLength:160,...attrs});

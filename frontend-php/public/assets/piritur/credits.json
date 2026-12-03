@@ -32,5 +32,29 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "alt": "Montagem ilustrativa gerada mesclando o casario, a Matriz, a Ponte do Carmo e a Cachoeira do Abade, em Pirenópolis."
+  },
+  "ponte-carmo": {
+    "author": "Fronteira",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "assets/piritur/photos/carousel/ponte-carmo.webp",
+    "changes": "Redimensionamento e conversão para WebP; sem alteração de conteúdo."
+  },
+  "parque-pireneus": {
+    "author": "Augusto Miranda / MTur (MTur Destinos)",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Parque_Pirineus_Pirenopolis_GO_(25992449197).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "file": "assets/piritur/photos/carousel/parque-pireneus.webp",
+    "changes": "Redimensionamento e conversão para WebP; sem alteração de conteúdo."
+  },
+  "anoitecer-pireneus": {
+    "author": "Pwoli",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Anoitecer_nos_Pireneus_(Piren%C3%B3polis,_GO).jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "file": "assets/piritur/photos/carousel/anoitecer-pireneus.webp",
+    "changes": "Redimensionamento e conversão para WebP; sem alteração de conteúdo."
   }
 }

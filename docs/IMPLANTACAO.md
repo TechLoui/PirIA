@@ -1,6 +1,8 @@
 # Implantação da PirIA
 
-Infraestrutura, Firebase Authentication e painel administrativo publicados e verificados. O deploy Railway terminou com sucesso; login, sessão, persistência e logout foram validados no endereço público. O Firebase permanece no plano Spark, sem upgrade de faturamento. Bot por cliente, checkout e PMS continuam em adaptação.
+O painel administrativo, o espaço do cliente e o backend estão no Railway; o site PHP e o formulário são entregues para a Hostinger. O projeto Firebase Naga Sistemas (`fut-ia-97aeb`) está no Blaze, com armazenamento privado de fotos configurado. O [guia do primeiro cliente](PIRITUR-PRIMEIRO-CLIENTE.md) descreve o acesso, a conexão do WhatsApp por cliente, o acompanhamento das conversas e as pendências comerciais.
+
+As tabelas e seções abaixo preservam o histórico da implantação inicial. Datas, versões, contagens e referências ao Spark dessas etapas não representam o estado mais recente; consulte o guia acima para a operação atual.
 
 ## Recursos configurados
 

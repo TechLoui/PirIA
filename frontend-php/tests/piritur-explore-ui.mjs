@@ -352,7 +352,7 @@ test('partner category URLs preserve the partner audience when revisited', async
 
 test('an empty partner homepage offers an explicit directory search and a real featured partner has a working banner', async () => {
   const ui=harness();ui.observers[0].trigger();ui.requests[0].resolve(payload({total:0}));await settle();
-  const explore=ui.all('button').find(button=>button.textContent==='Explorar todos os lugares');
+  const explore=ui.all('button').find(button=>button.textContent==='Explorar Pirenópolis');
   assert.ok(explore);assert.equal(ui.requests.length,1);explore.dispatch('click');
   assert.equal(ui.requests[1].url.searchParams.get('audience'),'all');
   ui.requests[1].resolve(payload({total:1}));await settle();

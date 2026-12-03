@@ -20,7 +20,7 @@
   const field=(label,control,note)=>el('label',{},label,control,note?el('small',{class:'comm-field-note'},note):null);
   const select=(options,value='')=>{const node=el('select',{},options.map(([id,label])=>el('option',{value:id},label)));node.value=value;return node;};
   const badge=(text,kind='')=>el('span',{class:'comm-badge '+kind},text);
-  const icon=name=>el('img',{class:'comm-art',src:'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
+  const icon=name=>window.PiriturIcons?.has(name)?window.PiriturIcons.create(name,'comm-art'):el('img',{class:'comm-art',src:'/assets/icons/'+name+'.webp',alt:'',width:48,height:48,decoding:'async','aria-hidden':'true'});
   function create({api,dialog,toast,tenants=[],prospects=[],boletos=[],isCurrent=()=>true,initialTab='registration',onSaved=async()=>{}}) {
     let tab=initialTab,busy=false,disposed=false,pollTimer,detailTicket=0;
     let connection={status:'disconnected'},templates=[],queue=[],invitations=[],policy={},provider={},knownProspects=prospects;

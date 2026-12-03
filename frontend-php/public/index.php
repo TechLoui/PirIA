@@ -14,6 +14,14 @@ $categories = [
     ['compras', 'Arte & compras', 'Um pedacinho de Piri.'],
     ['servicos', 'Serviços locais', 'Para facilitar a viagem.'],
 ];
+$gallery = [
+    ['ponte', 'PELOS CAMINHOS DA CIDADE', 'Ponte do Carmo', '/assets/piritur/photos/carousel/ponte-carmo.webp', 'Ponte de madeira vermelha e branca sobre o Rio das Almas, no Centro Histórico de Pirenópolis.', 1600, 1200, 'Fronteira · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg'],
+    ['abade', 'UM RESPIRO NO CERRADO', 'Cachoeira do Abade', '/assets/piritur/photos/natureza.webp', 'Queda da Cachoeira do Abade, com rochas e água em primeiro plano, em Pirenópolis.', 1280, 853, 'Tiago Caramuru · CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg'],
+    ['matriz', 'HISTÓRIA PARA VER DE PERTO', 'Matriz do Rosário', '/assets/piritur/photos/cidade.webp', 'Fachada e torres da Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis.', 1400, 935, 'Augusto Miranda / MTur', 'https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg'],
+    ['pireneus', 'O HORIZONTE SE ABRE', 'Parque dos Pireneus', '/assets/piritur/photos/carousel/parque-pireneus.webp', 'Estrada de terra entre a vegetação do Cerrado e formações rochosas no Parque dos Pireneus.', 1600, 899, 'Augusto Miranda / MTur', 'https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Parque_Pirineus_Pirenopolis_GO_(25992449197).jpg'],
+    ['cavalhadas', 'A CULTURA VIVE AQUI', 'Mascarados de Piri', '/assets/piritur/photos/cultura.webp', 'Mascarado das Cavalhadas de Pirenópolis com máscara verde e amarela e traje dourado.', 1280, 853, 'Rossyni Gomes Pompêo de Pina · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg'],
+    ['anoitecer', 'SEM PRESSA DE IR EMBORA', 'O anoitecer no Cerrado', '/assets/piritur/photos/carousel/anoitecer-pireneus.webp', 'Silhuetas das árvores do Cerrado contra o céu ao anoitecer, perto do Parque dos Pireneus, em Pirenópolis.', 1600, 1200, 'Pwoli · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Anoitecer_nos_Pireneus_(Piren%C3%B3polis,_GO).jpg'],
+];
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -31,11 +39,15 @@ $categories = [
   <link rel="canonical" href="https://piritur.com.br/">
   <title>PiriTur · Piri, do seu jeito.</title>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-2">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
+  <link rel="stylesheet" href="/assets/piritur/design.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/carousel.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=1"></script>
-  <script defer src="/assets/piritur/explore.js?v=1"></script>
+  <script defer src="/assets/piritur/explore.js?v=2"></script>
+  <script defer src="/assets/piritur/carousel.js?v=1"></script>
 </head>
 <body>
   <a class="skip-link" href="#explorar">Pular para a busca</a>
@@ -64,7 +76,7 @@ $categories = [
         <label class="query-field" for="discover-query"><span>SUA PRÓXIMA DESCOBERTA</span><input id="discover-query" name="q" aria-label="Buscar no catálogo" type="search" maxlength="160" placeholder="Um lugar, um sabor, uma vontade…" autocomplete="off"></label>
         <button class="button button-forest search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar</span></button>
       </form>
-      <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">PARCEIROS DO PIRITUR</p><h2 id="discover-title">Encontros com quem faz parte.</h2></div><p>Parceiros para conhecer de perto.<br>Use a busca para explorar toda a cidade.</p></div>
+      <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">ENCONTROS EM PIRENÓPOLIS</p><h2 id="discover-title">Seu próximo encontro em Piri.</h2></div><p>Escolha o que combina com a viagem.<br>O resto é descoberta.</p></div>
       <div class="discovery-categories" role="group" aria-label="Filtrar por categoria">
         <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true"><span>Tudo em Piri</span><small>Deixe a cidade surpreender.</small></button>
         <?php foreach ($categories as [$id,$name,$caption]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false"><span><?= html($name) ?></span><small><?= html($caption) ?></small></button><?php endforeach; ?>
@@ -76,16 +88,21 @@ $categories = [
       <p class="catalogue-note">O catálogo reúne informações públicas. Confira horários, preços e disponibilidade diretamente com cada lugar.</p>
     </section>
 
-    <section class="inspiration-section" id="inspiracao" aria-labelledby="inspiration-title">
+    <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>
       <div class="container">
-        <div class="section-heading"><div><p class="eyebrow">TEM UM MUNDO AQUI</p><h2 id="inspiration-title">Dê espaço para a descoberta.</h2></div><p>Um passeio muda o dia.<br>Um encontro muda a viagem.</p></div>
-        <div class="inspiration-grid">
-          <article class="story-card story-nature"><img src="/assets/piritur/photos/natureza.webp" alt="Queda e paisagem natural da Cachoeira do Abade, em Pirenópolis." width="1280" height="853" loading="lazy" decoding="async"><div class="story-shade" aria-hidden="true"></div><div class="story-content"><span class="story-tag">AO AR LIVRE</span><h3>Um respiro<br>no Cerrado.</h3><p>Água doce, trilhas e novos caminhos.</p><button type="button" class="story-link" data-discover-category="passeios" data-discover-audience="all">Descobrir passeios</button></div><a class="story-credit" href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Cachoeira do Abade · Tiago Caramuru · CC BY-SA 3.0</a></article>
-          <article class="story-card story-city"><img src="/assets/piritur/photos/cidade.webp" alt="Fachada da Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis." width="1400" height="935" loading="lazy" decoding="async"><div class="story-shade" aria-hidden="true"></div><div class="story-content"><span class="story-tag">HISTÓRIA DE PERTO</span><h3>Cada rua,<br>uma história.</h3><p>Encontre Piri nos detalhes.</p><a class="story-link" href="/?category=passeios&amp;q=Centro%20Hist%C3%B3rico#explorar">Explorar o Centro Histórico</a></div><a class="story-credit" href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Matriz do Rosário · Augusto Miranda / MTur</a></article>
-          <article class="story-card story-culture"><img src="/assets/piritur/photos/cultura.webp" alt="Mascarado das Cavalhadas de Pirenópolis, em traje dourado e máscara verde e amarela." width="1280" height="853" loading="lazy" decoding="async"><div class="story-shade" aria-hidden="true"></div><div class="story-content"><span class="story-tag">CULTURA QUE VIVE</span><h3>Piri também<br>é celebração.</h3><p>Tradições que atravessam gerações.</p><button type="button" class="story-link" data-open-piria>Converse sobre Piri</button></div><a class="story-credit" href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Rossyni Gomes Pompêo de Pina · CC BY-SA 4.0</a></article>
+        <div class="pc-heading"><div><p class="eyebrow">UM OLHAR SOBRE PIRENÓPOLIS</p><h2 id="inspiration-title">Tem um mundo<br><em>bem aqui.</em></h2><p class="pc-intro">Das ruas de pedra aos caminhos do Cerrado. Encontre um novo motivo para viver Piri.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button></div></div>
+        <div class="pc-track" data-pc-track tabindex="0" role="region" aria-label="Fotos de Pirenópolis. Use as setas do teclado ou arraste para navegar.">
+          <?php foreach ($gallery as $index => [$id,$kicker,$title,$src,$alt,$width,$height,$credit,$source]): ?>
+          <figure class="pc-slide" id="foto-<?= html($id) ?>" data-pc-slide role="group" aria-label="<?= $index + 1 ?> de <?= count($gallery) ?>">
+            <div class="pc-image"><img src="<?= html($src) ?>" alt="<?= html($alt) ?>" width="<?= $width ?>" height="<?= $height ?>" loading="lazy" decoding="async"><button class="pc-photo-open" type="button" data-pc-open aria-label="Ampliar foto de <?= html($title) ?>" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg></button></div>
+            <figcaption class="pc-caption"><div><span class="pc-kicker"><?= html($kicker) ?></span><h3><?= html($title) ?></h3></div><a class="pc-credit" href="<?= html($source) ?>" target="_blank" rel="noopener noreferrer">Foto: <?= html($credit) ?> ↗</a></figcaption>
+          </figure>
+          <?php endforeach; ?>
         </div>
+        <div class="pc-footer"><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><?= html($title) ?></button><?php endforeach; ?></div></div>
       </div>
     </section>
+
 
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title">
       <div class="companion-portrait companion-chat-visual"><button class="companion-phone-open" type="button" data-open-piria aria-label="Abrir a conversa com a PirIA"><img src="/assets/piritur/photos/piria-chat-3d.webp" alt="Ilustração de um celular 3D em Pirenópolis mostrando a interface da conversa com a PirIA, com o mesmo avatar, saudação e sugestões do chat do site." width="960" height="960" loading="lazy" decoding="async"><span class="companion-phone-cta" aria-hidden="true">Falar com a PirIA <span>↗</span></span></button></div>
@@ -102,7 +119,7 @@ $categories = [
 
     <section class="business-section container" aria-labelledby="business-title"><div class="business-invite"><div><p class="eyebrow light">PARA QUEM FAZ PIRI ACONTECER</p><h2 id="business-title">Seu negócio faz parte<br>dessa história.</h2><p>Apresente sua empresa e conheça a proposta de participação no PiriTur.</p></div><a class="button button-cream" href="/piria/">Quero meu negócio no PiriTur</a></div></section>
   </main>
-  <footer class="travel-footer"><div class="container footer-main"><a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a><p>Encontros, caminhos<br>e um pouco mais de Piri.</p><div><a href="#explorar">Explore a cidade</a><a href="/piria/">Para empresas</a><a href="https://nagabot-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Acesso das empresas</a></div></div><div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens</a><span>Feito para descobrir. Pensado para conectar.</span></div></footer>
+  <footer class="travel-footer"><div class="container footer-main"><a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a><p>Encontros, caminhos<br>e um pouco mais de Piri.</p><div><a href="#explorar">Explore a cidade</a><a href="/piria/">Para empresas</a><a href="https://nagabot-production.up.railway.app/" target="_blank" rel="noopener noreferrer">Acesso das empresas</a></div></div><div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/assets/piritur/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens</a><span>Feito para descobrir. Pensado para conectar.</span></div></footer>
 
   <dialog class="place-dialog" id="place-dialog" aria-label="Detalhes do lugar"><button class="place-close" id="place-close" type="button" aria-label="Fechar detalhes">×</button><div id="place-dialog-content"></div></dialog>
   <button class="assistant-launcher" id="assistant-launcher" data-assistant-base="/piria/" type="button" aria-label="Conversar com a PirIA" aria-haspopup="dialog" aria-controls="assistant-dialog" aria-expanded="false"><span class="assistant-launcher-label" aria-hidden="true">Fale com a PirIA</span><span class="assistant-launcher-portrait"><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="assistant-launcher-spark" aria-hidden="true">✦</span></span></button>

@@ -18,8 +18,8 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Dashboard', 'overview'], cidade: ['PirIA', 'brain'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'contacts'], comunicacoes: ['Cadastros e WhatsApp', 'phone'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'card'], boletos: ['Boletos', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
-    atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
+    overview: ['Dashboard', 'overview'], cidade: ['Guia de Piri', 'city'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'crm'], comunicacoes: ['Cadastros e WhatsApp', 'broadcast'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'finance'], boletos: ['Boletos', 'boleto'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'subscription'], integracoes: ['Integrações', 'plug'],
+    atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'leads'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'checkout'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
     overview: ['M3 3h7v7H3z', 'M14 3h7v7h-7z', 'M3 14h7v7H3z', 'M14 14h7v7h-7z'],
@@ -42,6 +42,7 @@
     return svg;
   }
   function icon(name) {
+    if (window.PiriturIcons?.has(name)) return window.PiriturIcons.create(name, 'icon nav-art');
     if (!generatedIcons.has(name)) return vectorIcon(name);
     const image = document.createElement('img');
     image.className = 'icon nav-art'; image.src = '/assets/icons/' + name + '.webp'; image.alt = ''; image.setAttribute('aria-hidden', 'true'); image.decoding = 'async'; image.width = 40; image.height = 40;
@@ -150,10 +151,16 @@
   }
   function platformAdminPage(page, management = null) {
     if (!window.PiriturAdmin) return empty('A central precisa ser atualizada.', 'Atualize a página para carregar o painel do Piritur.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
-    return window.PiriturAdmin.create({ page, api, tenants: state.tenants, selectedTenant: state.selected, icon, management, actions: {
+    const content = window.PiriturAdmin.create({ page, api, tenants: state.tenants, selectedTenant: state.selected, icon, management, actions: {
       addClient: () => openTenant(), addBilling: () => openBilling(), openCatalogue: () => navigate('cidade'),
       viewClient: id => { state.selected = id; navigate('perfil'); }, reportClient: id => { state.selected = id; navigate('relatorios'); },
     } });
+    if (page === 'overview') {
+      const steps = [ ['01', 'broadcast', 'Enviar cadastro', 'Compartilhe o convite com o responsável.', () => navigate('comunicacoes')], ['02', 'users', 'Liberar acesso', 'Aprove o cadastro e gere o link de acesso.', () => navigate('clientes')], ['03', 'clients', 'Revisar o negócio', 'Confira apresentação, fotos e canais.', () => navigate(state.selected ? 'perfil' : 'clientes')], ['04', 'phone', 'Conectar o WhatsApp', 'Abra o cliente e conecte o número pelo QR Code.', () => navigate(state.selected ? 'whatsapp' : 'clientes')] ];
+      const guide = node('nav', { class: 'piritur-process', 'aria-label': 'Etapas para ativar um cliente' }, steps.map(([number,glyph,title,description,action]) => node('button', { type: 'button', class: 'piritur-process-step', onClick: action }, icon(glyph), node('span', {}, 'ETAPA ' + number), node('strong', {}, title), node('p', {}, description))));
+      content.insertBefore(guide, content.children[1] || null);
+    }
+    return content;
   }
   function tenantWorkspacePage(page, ticket) {
     const tenant = selectedTenant();
@@ -170,16 +177,6 @@
       openBilling: id => { state.selected = id; navigate('financeiro'); },
       clearScope: () => { state.selected = ''; navigate('crm'); }, isCurrent: () => state.ticket === ticket && state.page === 'crm' && isSuper()
     });
-  }
-  function overviewPage() {
-    const tenants = state.tenants, active = tenants.filter(t => t.status === 'active').length, checkout = tenants.filter(t => t.modules?.checkout).length;
-    const metric = (label, count, note) => node('div', { class: 'metric' }, node('p', {}, label), node('strong', {}, count), node('small', {}, note));
-    return node('div', {}, heading('PIRIA · A PLATAFORMA DE PIRENÓPOLIS', 'Uma cidade. Muitas conexões.', 'Organize o conhecimento da cidade e os espaços das empresas parceiras.', [button('Conhecimento de Piri', () => navigate('cidade'), 'primary')]),
-      node('div', { class: 'metrics' }, metric('Clientes cadastrados', tenants.length, 'Espaços separados por empresa'), metric('Clientes ativos', active, 'Acesso liberado na plataforma'), metric('Módulo de checkout', checkout, 'Liberação de módulo, sem indicar vendas ativas')),
-      node('div', { class: 'grid-two' }, node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'O conhecimento de Pirenópolis.'), node('p', {}, 'Pousadas, restaurantes, passeios e serviços.')), icon('home')), node('p', {}, 'Uma base pública com fontes, contatos e localização. No atendimento de uma pousada, a PirIA também poderá sugerir onde comer ou passear.'), button('Gerenciar catálogo', () => navigate('cidade'), 'secondary small')),
-        node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'Conectar, verificar, liberar.'), node('p', {}, 'Integrações com etapas claras antes das vendas.')), icon('plug')), node('p', {}, 'Cada empresa usa suas próprias credenciais. Uma chave cadastrada não libera vendas: a integração precisa estar implementada e passar pelas verificações exigidas.'), button('Ver integrações', () => navigate('integracoes'), 'secondary small'))),
-      section('Seus clientes', 'Espaços de trabalho'), tenants.length ? node('div', { class: 'grid-three' }, tenants.slice(0, 6).map(t => tenantCard(t))) : empty('Seu próximo cliente começa aqui.', 'Cadastre a empresa e escolha os módulos disponíveis. Você pode começar apenas com atendimento.', 'clients', button('Criar primeiro cliente', () => openTenant(), 'primary')),
-      node('div', { class: 'notice spaced' }, node('strong', {}, 'Fundação multiusuário em preparação. '), 'A gestão de clientes e permissões já tem seu espaço. Os conectores de WhatsApp, IA, pagamentos e hospedagem serão ativados após a adaptação e validação de cada integração.'));
   }
   function tenantCard(t) {
     const enabled = Object.entries(modules).filter(([key]) => t.modules?.[key]);
@@ -510,25 +507,7 @@
     if (saved) output.append(node('div', { class: 'bank-test-strip' }, node('div', {}, node('strong', {}, 'Verifique o acesso ao banco.'), node('p', {}, 'O teste de conexão não cria cobrança nem comprova que as vendas estejam homologadas.')), button('Testar conexão', event => testIntegration(tenant.id, 'payments', flow.provider, event.currentTarget), 'secondary')));
     return output;
   }
-  const moduleNotes = {
-    atendimento: ['O cuidado começa na conversa.', 'Os atendimentos deste cliente aparecerão aqui quando o conector de WhatsApp estiver adaptado e ativado.', 'Conector por cliente', 'Histórico e atendimento humano isolados'],
-    leads: ['Cada contato tem sua história.', 'Os leads serão registrados neste espaço a partir dos atendimentos da empresa.', 'Captura de contatos por empresa', 'Responsáveis e acompanhamento isolados'],
-    ia: ['Uma voz que combina com a empresa.', 'As orientações internas podem ser preenchidas no perfil do estabelecimento. O atendimento automatizado será ativado após a integração da IA deste cliente.', 'Briefing próprio no perfil da empresa', 'Atendimento automatizado e limites por empresa'],
-    whatsapp: ['Conecte a empresa às conversas.', 'O WhatsApp terá sua própria sessão para este cliente. O pareamento por QR Code será liberado após a adaptação do conector multiusuário.', 'Sessão de WhatsApp isolada', 'Pausa de respostas sem desconectar'],
-    propriedades: ['Cada lugar, bem apresentado.', 'As propriedades, fotos e regras serão cadastradas somente neste espaço, sem dados do projeto original.', 'Cadastro e fotos por cliente', 'Integração de hospedagem autorizada'],
-    reservas: ['Da primeira conversa à reserva.', 'O fluxo de reserva será ativado após validar disponibilidade, valores e criação da reserva no sistema escolhido para a operação.', 'Disponibilidade e valores do provedor', 'Registro e confirmação no sistema conectado'],
-    checkout: ['Pagamento com o caminho certo.', 'O checkout da PirIA será vinculado ao provedor escolhido e testado por este cliente.', 'Credenciais próprias e webhook validado', 'Confirmação autoritativa e proteção contra duplicidade'],
-    relatorios: ['Clareza para cuidar da operação.', 'Os relatórios deste cliente serão preenchidos pelos eventos reais de atendimento e vendas.', 'Métricas baseadas em eventos reais', 'Consultas restritas à empresa']
-  };
-  function modulePage(key) {
-    const tenant = selectedTenant();
-    if (!tenant) return empty('Escolha um espaço de trabalho.', 'Selecione o cliente no topo para acessar os módulos liberados para a empresa.', 'clients');
-    if (!tenant.modules?.[key]) return empty('Este módulo não está liberado.', 'O administrador geral gerencia os módulos disponíveis para cada cliente.', 'lock');
-    const [title, description, first, second] = moduleNotes[key] || moduleNotes.atendimento;
-    return node('div', { class: 'module-state' }, heading(tenant.name, title, 'Espaço exclusivo da empresa · ' + (modules[key] || 'Atendimento')), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. O servidor mantém os acessos e operações bloqueados.') : null,
-      node('div', { class: 'empty-state' }, node('div', { class: 'empty-icon' }, icon(navItems[key]?.[1] || 'clock')), tag('Aguardando ativação do módulo', 'amber'), node('h2', { class: 'module-title' }, 'Tudo no espaço certo.'), node('p', {}, description), node('ul', { class: 'module-checklist' }, node('li', { class: 'done' }, icon('check'), 'Módulo autorizado para este cliente'), node('li', {}, icon('clock'), first), node('li', {}, icon('clock'), second))),
-      ['reservas', 'checkout'].includes(key) && canManageTenant() ? node('div', { class: 'spaced' }, button('Gerenciar integrações', () => navigate('integracoes'), 'secondary')) : key === 'ia' && canManageTenant() ? node('div', { class: 'spaced' }, button('Preencher orientações da empresa', () => navigate('perfil'), 'secondary')) : null);
-  }
+  function modulePage() { return empty('Escolha uma área do menu.', 'Selecione o estabelecimento e abra uma das áreas disponíveis para o seu perfil.', 'clients'); }
   function field(label, control, note) { return node('label', {}, label, control, note ? node('span', { class: 'field-note' }, note) : null); }
   function select(options, selected) { const el = node('select', {}); for (const [value, name] of options) el.append(node('option', { value }, name)); el.value = selected; return el; }
   function checkbox(label, checked = false, disabled = false) { const input = node('input', { type: 'checkbox', checked, disabled }); return { input, label: node('label', { class: 'checkbox-label module-checkbox' }, input, label) }; }
