@@ -86,6 +86,15 @@ try {
         }
         $tests++;
     }
+    // Homepage selection uses trusted explicit flags and shares the directory snapshot.
+    $calls=0;
+    $rows=[business('partner',['isPartner'=>true,'isFeatured'=>true]),business('not-featured',['isPartner'=>true,'isFeatured'=>false]),business('legacy',['partner'=>true,'isFeatured'=>true]),business('plain')];
+    $gateway=new CatalogueGateway(directory(),static function()use(&$calls,$rows):array{$calls++;return response($rows);});
+    $featured=$gateway->query(['audience'=>'partners']);
+    expect($featured['payload']['total']===1&&$featured['payload']['businesses'][0]['id']==='partner','A capa promoveu uma empresa sem parceria/destaque explícitos.');
+    expect($gateway->query(['audience'=>'all'])['payload']['total']===4&&$calls===1,'A busca completa perdeu fichas públicas ou repetiu a rede.');
+    rejects(static fn()=>$gateway->query(['audience'=>['partners']]),'Público inválido foi aceito.');
+    rejects(static fn()=>$gateway->query(['audience'=>'admin']),'Público administrativo foi aceito.'); $tests++;
     echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;
 } finally {
     foreach ($directories as $dir) {

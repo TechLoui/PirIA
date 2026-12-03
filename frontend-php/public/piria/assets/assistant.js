@@ -16,8 +16,10 @@
   const notice = document.getElementById('assistant-notice');
   const noticeText = document.getElementById('assistant-notice-text');
   const retry = document.getElementById('assistant-retry');
-  const endpoint = new URL('api/chat.php', document.baseURI);
-  const portrait = new URL('assets/brand/chat/piria-avatar.webp', document.baseURI).href;
+  const base = new URL(launcher.dataset.assistantBase || '.', document.baseURI);
+  if (base.origin !== location.origin) return;
+  const endpoint = new URL('api/chat.php', base);
+  const portrait = new URL('assets/brand/chat/piria-avatar.webp', base).href;
   const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0 };
 
   function node(tag, className, text) {

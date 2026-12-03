@@ -44,10 +44,10 @@ final class CatalogueGateway
         $this->clock = Closure::fromCallable($clock ?? static fn (): int => time());
     }
 
-    /** @return array{q:string,category:string,page:int,pageSize:int} */
+    /** @return array{q:string,category:string,audience:string,page:int,pageSize:int} */
     public static function validateQuery(array $raw): array
     {
-        if (array_diff(array_keys($raw), ['q', 'category', 'page', 'pageSize'])) {
+        if (array_diff(array_keys($raw), ['q', 'category', 'audience', 'page', 'pageSize'])) {
             throw self::invalidQuery();
         }
         $q = $raw['q'] ?? '';
@@ -61,7 +61,9 @@ final class CatalogueGateway
             if ((!is_string($value) && !is_int($value)) || !preg_match('/^[1-9][0-9]{0,5}$/D', (string) $value) || (int) $value > $maximum) throw self::invalidQuery();
             return (int) $value;
         };
-        return ['q' => trim($q), 'category' => $category, 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
+        $audience = $raw['audience'] ?? 'all';
+        if (!is_string($audience) || !in_array($audience, ['all', 'partners'], true)) throw self::invalidQuery();
+        return ['q' => trim($q), 'category' => $category, 'audience' => $audience, 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
     }
 
     /** @return array{payload:array,age:int,stale:bool} */
@@ -69,7 +71,7 @@ final class CatalogueGateway
     {
         $query = self::validateQuery($raw);
         $snapshot = $this->snapshot();
-        $all = $snapshot['businesses'];
+        $all = $query['audience'] === 'partners' ? array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true && ($business['isFeatured'] ?? false) === true)) : $snapshot['businesses'];
         $terms = array_values(array_filter(explode(' ', preg_replace('/\s+/u', ' ', self::fold($query['q'])) ?? '')));
         $matching = array_values(array_filter($all, static function (array $business) use ($query, $terms): bool {
             if ($query['category'] !== '' && $business['category'] !== $query['category']) return false;
@@ -216,6 +218,8 @@ final class CatalogueGateway
         $result['googlePlaceId'] = is_string($raw['googlePlaceId'] ?? '') && preg_match('/^[A-Za-z0-9_-]{0,255}$/D', $raw['googlePlaceId'] ?? '') ? ($raw['googlePlaceId'] ?? '') : '';
         $result['verifiedAt'] = self::safeDate($raw['verifiedAt'] ?? '');
         $result['partner'] = ($raw['partner'] ?? false) === true;
+        $result['isPartner'] = ($raw['isPartner'] ?? false) === true;
+        $result['isFeatured'] = $result['isPartner'] && ($raw['isFeatured'] ?? false) === true;
         $result['bookingBenefit'] = $result['partner'] && ($raw['bookingBenefit'] ?? false) === true;
         $result['bookingStatus'] = $result['bookingBenefit'] ? 'integration_pending' : 'not_enabled';
         $result['tags'] = [];
