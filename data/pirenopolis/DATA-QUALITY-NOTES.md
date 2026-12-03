@@ -35,7 +35,7 @@ As referências culturais/naturais abreviadas já identificadas, como Abade, Bon
 
 ## Fotografias
 
-As imagens coletadas são referências de páginas oficiais/institucionais, com origem e crédito registrados. Três fotos da Casa Zanotto (deck, varanda e piscina) foram conferidas visualmente e liberadas para o guia no contexto dos materiais já autorizados pelo responsável. As outras 71 referências aguardam revisão. A verificação HEAD confirmou 73 imagens e um timeout; três arquivos Casa Zanotto foram baixados somente em `output/media-review` para QA.
+As imagens coletadas são referências de páginas oficiais/institucionais, com origem e crédito registrados. Três fotos da Casa Zanotto (deck, varanda e piscina) foram conferidas visualmente e liberadas para o guia no contexto dos materiais já autorizados pelo responsável. As outras 94 referências aguardam revisão. A verificação HEAD registra 96 imagens acessíveis e um timeout; três arquivos Casa Zanotto foram baixados somente em `output/media-review` para QA. O índice editorial separado acrescenta 445 referências ainda não revisadas, sem disponibilizá-las no guia.
 
 Fotos genéricas de bancos de imagem presentes em páginas de apresentação não foram tratadas como fotos reais do estabelecimento. Não foram usadas fotos de avaliações de clientes nem imagens de perfil de terceiros.
 
@@ -47,3 +47,14 @@ Fotos genéricas de bancos de imagem presentes em páginas de apresentação nã
 - [Artesanato e Compras — Visite Pirenópolis](https://visitepirenopolis.com.br/artesanatos-e-compras/)
 
 Os candidatos de diretório devem continuar como rascunhos até a revisão individual de briefing, canais, localização e imagens.
+
+## Ampliação cartográfica e editorial — lote 3
+
+- A cartografia goiás.cc trouxe hotéis classificados como lojas, coordenadas compartilhadas por lugares distintos e links que não correspondem ao estabelecimento. Seus sites e coordenadas propostos ficam em `cartografia-origens.json`, sem promoção automática a fatos conferidos.
+- O Museu da Família Pompeu consta como fechado no cadastro institucional consultado; permanece em rascunho, sem indicação de visita.
+- Centro de Atendimento ao Turista do Centro Histórico e CAT Portal são locais distintos. Duas entradas de pesquisa do CAT Centro foram mescladas explicitamente. Ateliê COEPi e instituição COEPi têm relação, mas representam ofertas de categorias diferentes.
+- Villa do Comendador, Dádiva e Casarão Villa do Império compartilham contato de uma central, mas são propriedades distintas. Telefone igual, sozinho, não autoriza mesclar cadastros.
+- A normalização considera diferenças de grafia e numeração de rua, preservando endereços divergentes como possíveis filiais. Um candidato sem endereço não é atribuído arbitrariamente à primeira filial; a curadoria de um ID prevalece sobre dados brutos.
+- O Portal Piri usa títulos editoriais em muitas páginas. Seus 447 links são um índice de descoberta, sem tratar cada manchete como nome confirmado de empresa. Selos de parceria do Piri Serviços não representam parceria com a PirIA.
+
+As fontes, os créditos e as licenças por registro estão documentados em [FONTES-CARTOGRAFICAS.md](FONTES-CARTOGRAFICAS.md). As divergências e identidades revisadas constam em `cartografia-qa.json` e `lote3-dedup-qa.json`.

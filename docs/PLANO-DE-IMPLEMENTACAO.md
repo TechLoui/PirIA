@@ -56,8 +56,8 @@ Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contra
 
 ## Entrega do catálogo — 02/12/2026
 
-Concluídos nesta branch: nome PirIA no repositório e painel, guia público `/explorar`, base de 315 lugares com fontes, sendo 45 fichas publicadas e 270 rascunhos, busca/categorias/paginação, edição administrativa guiada em cinco etapas, publicação/arquivamento, parceria e benefício separado da habilitação comercial. Cache de consultas e sobreposição das edições persistidas mantêm os cadastros administrativos após novos deploys.
+Concluídos nesta branch: nome PirIA no repositório e painel, guia público `/explorar`, base de 1.272 registros com fontes, sendo 78 publicados e 1.194 rascunhos, busca/categorias/paginação, edição administrativa guiada em cinco etapas, publicação/arquivamento, parceria e benefício separado da habilitação comercial. O lote 3 acrescenta fontes cartográficas, diretórios locais e um índice separado de 447 páginas editoriais. Cache de consultas e sobreposição das edições persistidas mantêm os cadastros administrativos após novos deploys.
 
-Validação: 453 testes automatizados aprovados e conferência no navegador do guia, filtros, ficha Casa Zanotto e cadastro em etapas. Código na branch `feat/piria-pirenopolis`; produção ainda usa `main` até publicar a entrega.
+Validação: 459 testes automatizados aprovados; conferência anterior no navegador do guia, filtros, ficha Casa Zanotto e cadastro em etapas; smoke HTTP do lote ampliado com 78 fichas públicas, 1.272 administrativas e sem vazamento de rascunhos. Código na branch `feat/piria-pirenopolis`; produção ainda usa `main` até publicar a entrega.
 
 Pendentes: ampliar cobertura da cidade, selecionar fotos autorizadas, migrar IA/WhatsApp por cliente, integrar catálogo aos atendimentos e habilitar reservas somente com conectores homologados.

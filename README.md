@@ -6,9 +6,9 @@ Plataforma multiempresa de atendimento e vendas pelo WhatsApp. Cópia independen
 
 A PirIA é a plataforma inteira e a IA de Pirenópolis, construída sobre a base técnica anteriormente chamada Nagabot. O repositório é [TechLoui/PirIA](https://github.com/TechLoui/PirIA). Ela reúne o catálogo da cidade e os espaços privados das empresas. O [briefing da PirIA](docs/PIRIA.md) registra o produto único, o atendimento individual com sugestões entre nichos e os benefícios comerciais.
 
-O catálogo inicial já é funcional: **315 lugares únicos**, com 45 fichas publicadas e 270 cadastros em complementação. `/explorar` abre o guia público pesquisável e paginado; a aba **Conhecimento de Piri** permite ao administrador cadastrar e editar em cinco etapas, revisar fontes, publicar/arquivar e configurar parceria e vínculo com cliente. Casa Zanotto é a única parceira informada neste lote. Consulte a [proveniência e atualização da base](data/pirenopolis/README.md).
+O catálogo já é funcional: **1.272 registros**, com 78 fichas publicadas e 1.194 rascunhos em complementação. `/explorar` abre o guia público pesquisável e paginado; a aba **Conhecimento de Piri** permite ao administrador cadastrar e editar em cinco etapas, revisar fontes, publicar/arquivar e configurar parceria e vínculo com cliente. Casa Zanotto é a única parceira informada nesta base. Consulte a [proveniência e atualização da base](data/pirenopolis/README.md).
 
-A ampliação inclui hospedagens, alimentação, passeios, compras/artesanato e serviços; 39 links oficiais do Maps, 7 localizações numéricas verificadas e 74 referências de fotos. Três fotos da Casa Zanotto já aparecem na galeria; 71 aguardam revisão. O painel acompanha cobertura e filas de complementação. A Places API é opcional e permanece desligada sem chave. Veja o [guia da coleta e dos limites](docs/GOOGLE-MAPS-COLETA.md).
+A ampliação inclui hospedagens, alimentação, passeios, compras/artesanato e serviços; 1.024 registros com endereço, 928 com contato telefônico, 44 links do Maps, 9 localizações numéricas conferidas e 97 referências de fotos oficiais/institucionais. Três fotos da Casa Zanotto já aparecem na galeria; 94 aguardam revisão. Um índice separado preserva 447 páginas comerciais do Portal Piri e 445 referências de imagens editoriais, sem publicá-las automaticamente. O painel acompanha cobertura e filas de complementação. A Places API é opcional e permanece desligada sem chave. Veja o [relatório da ampliação](docs/PESQUISA-AMPLIADA-LOTE3.md) e o [guia da coleta e dos limites](docs/GOOGLE-MAPS-COLETA.md).
 
 ## Estado desta entrega
 
@@ -83,4 +83,4 @@ npm run test:nagabot
 npm test
 ```
 
-A suíte completa passou com **453 testes, zero falhas e zero testes ignorados**. Os testes automatizados Nagabot não conectam a bancos, Firebase ou WhatsApp reais; a suíte herdada permanece como regressão. A implantação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.
+A suíte completa passou com **459 testes, zero falhas e zero testes ignorados**. Os testes automatizados Nagabot não conectam a bancos, Firebase ou WhatsApp reais; a suíte herdada permanece como regressão. A implantação anterior da fundação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.

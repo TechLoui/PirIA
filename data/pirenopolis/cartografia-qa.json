@@ -1,0 +1,4341 @@
+{
+  "reviewedAt": "2026-12-02",
+  "method": "Independent offline audit of the cached municipal cartography export against the existing catalogue and culture batch. No remote websites, Maps, paid APIs or government registries queried in this audit.",
+  "input": "output/research-lote3/goias-map-data.json",
+  "scope": "draft-only candidate ingestion; no website/GPS/contact verification",
+  "summary": {
+    "records": 1100,
+    "existingReviewed": 347,
+    "uniqueSourceIds": 1100,
+    "missingNames": 0,
+    "missingAddresses": 244,
+    "missingPhones": 330,
+    "missingSourceCredits": 0,
+    "missingSourceUrls": 0,
+    "strongAliases": 44,
+    "nameReviewMatches": 192,
+    "duplicateNameGroups": 56,
+    "repeatedPointGroups": 6,
+    "suspiciousLinkCases": 7,
+    "closedLabels": 1,
+    "explicitOtherStateAddresses": 0,
+    "licenseCounts": {
+      "CDLA-Permissive-2.0": 808,
+      "ODbL-1.0; licenças Overture por registro": 223,
+      "CC BY-ND 3.0 (Dados Abertos SUS)": 47,
+      "Dados Abertos ANP": 4,
+      "CC0-1.0": 3,
+      "Apache-2.0": 15
+    },
+    "categoryWarnings": 6
+  },
+  "decisions": [
+    "Keep all new cartography-derived records private drafts.",
+    "Keep raw source ID, category, license, attribution and unconfirmed website/point in provenance.",
+    "Strong aliases concern entity identity only; never copy website, Maps, GPS or privileges from the directory.",
+    "Do not merge by shared phone/domain alone; groups, chains, offices and hospitals can have multiple units.",
+    "No obvious explicit foreign-state address was found by offline syntax scan; municipality remains unverified because wrong points can be inside the boundary.",
+    "CNES source lists CC BY-ND 3.0 for47records; preserve its exact license metadata and review reuse terms before public distribution. No legal conclusion asserted."
+  ],
+  "strongAliases": {
+    "overture:78714c1d-e460-4936-a33c-7dd266aed286": "guia-a-confraria-do-boxexa",
+    "overture:69758925-aca2-4ced-8811-050c2b72a534": "dadiva-hotel-boutique",
+    "osm:node:6658366429": "dadiva-hotel-boutique",
+    "overture:c9e39203-102e-4110-82ce-30b09f370dd7": "casarao-villa-do-imperio",
+    "osm:node:6332028485": "casarao-villa-do-imperio",
+    "overture:f607bd04-fe08-410f-bb0e-5b70099125c1": "diretorio-pousada-jade-boutique",
+    "overture:3272695c-3d7e-4de5-8c4f-2a0c4f17321e": "fazenda-babilonia",
+    "overture:9cdbd0e3-0c8c-43ad-8217-bbf154558849": "fazenda-babilonia",
+    "overture:a7e4052b-eaf2-4ae8-bb92-d42c244aee34": "fazenda-babilonia",
+    "overture:3a845e36-991c-473b-86d9-e5eef3241447": "diretorio-ecocentro-ipec",
+    "overture:4767eac6-94c5-41d7-947e-941ce95b32c9": "cachoeira-do-rosario",
+    "overture:7e441006-ee2c-44e0-9984-4f7af97bfe34": "cachoeira-do-rosario",
+    "overture:a665acfa-bf83-4a2c-9212-22e00d58d518": "cachoeira-paraiso",
+    "overture:e5bd3787-3317-4c6c-9d39-fdd2bf14ceb0": "cachoeira-paraiso",
+    "overture:7fabaabd-3b16-4e6b-bb2a-f75a897fbd4a": "cachoeira-paraiso",
+    "overture:618c7f05-3094-4e17-9b4c-f01baad6460b": "cachoeira-sao-jorge",
+    "overture:1264a13f-9a6e-4d5f-9d62-b6323cd19ab6": "cachoeira-do-abade",
+    "osm:node:6658422690": "cachoeira-do-abade",
+    "overture:95ea0412-28bc-4276-910d-7ae8dedbac9f": "mapa-dragoes",
+    "overture:ff4976e5-28dd-4339-a4d4-67c3a8c799ed": "cachoeiras-veredas",
+    "overture:ddd23bd9-304d-4f5f-8f7f-0f9313347fb6": "cachoeiras-veredas",
+    "overture:ffa344b6-4ba9-4c38-89f0-ac892ff7becb": "mapa-araras",
+    "overture:e4204a21-72d6-433c-9296-fd76b8feb1aa": "mapa-araras",
+    "overture:31818063-5bfd-4850-b6d5-d7bd7ca6d563": "mapa-meia-lua",
+    "overture:a52cb147-dbaf-4133-8af9-a3fd1e045687": "mapa-meia-lua",
+    "overture:b14b5d1a-a30d-4d85-b57f-96cbcf0116ed": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+    "overture:d9617876-df24-45ba-94d2-84329f64d162": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+    "osm:node:4079427117": "mapa-santuario-vagafogo",
+    "overture:d7a857a0-75a5-4865-a6df-7164c4757b64": "mapa-santuario-vagafogo",
+    "overture:ee0d0c75-af32-493d-bfcd-cdaf0006802c": "mapa-santuario-vagafogo",
+    "overture:200422eb-b682-43ad-b96f-9edacd0b6c3a": "coepi-oca-terra",
+    "osm:node:3390275085": "museu-cavalhadas",
+    "osm:way:1075806498": "mapa-museu-lavras-do-ouro",
+    "osm:way:225049035": "mapa-museu-rodas-do-tempo",
+    "osm:way:332076653": "cine-pireneus",
+    "osm:way:332076561": "theatro-sebastiao-pompeu-pina",
+    "osm:node:2635244655": "mirante-ventilador",
+    "overture:d59857d9-dba6-4613-ac6d-fcf6d189714b": "reserva-andorinhas",
+    "overture:31ee1205-07ec-4781-ae31-98e995c64ae9": "mapa-igreja-nosso-senhor-do-bonfim",
+    "overture:7ae05d77-2df1-46c7-a4de-369cfe4212f4": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+    "overture:e01a9b79-da21-4a11-82eb-0dd4a02c8180": "mapa-igreja-nossa-senhora-do-carmo",
+    "osm:node:5340790925": "villa-do-comendador",
+    "overture:8e74733c-b65b-4127-a8de-3a6f6ad2ce1a": "villa-do-comendador",
+    "overture:03459d60-b4b4-4b53-a6c5-979e248c96f6": "pousada-casa-zanotto"
+  },
+  "strongMatches": [
+    {
+      "sourceId": "overture:78714c1d-e460-4936-a33c-7dd266aed286",
+      "existingId": "guia-a-confraria-do-boxexa",
+      "sourceName": "A Confraria do Boxexa",
+      "existingName": "A Confraria do Boxexa",
+      "sourceCategory": "artes-marciais",
+      "existingCategory": "gastronomia",
+      "reason": "Nome distintivo e endereço Rua do Rosário,38 coincidem; categoria artes-marciais é incompatível com a ficha municipal gastronômica.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:69758925-aca2-4ced-8811-050c2b72a534",
+      "existingId": "dadiva-hotel-boutique",
+      "sourceName": "Dádiva Hotel Boutique",
+      "existingName": "Dádiva Hotel Boutique",
+      "sourceCategory": "lojas-de-roupas",
+      "existingCategory": "hospedagem",
+      "reason": "Nome, domínio dadivahotel.com.br e Rua Direita,36 coincidem; não criar loja de roupas.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:6658366429",
+      "existingId": "dadiva-hotel-boutique",
+      "sourceName": "Dádiva",
+      "existingName": "Dádiva Hotel Boutique",
+      "sourceCategory": "hoteis",
+      "existingCategory": "hospedagem",
+      "reason": "Variante curta Dádiva, número36 e ponto a poucos metros do registro com nome completo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:c9e39203-102e-4110-82ce-30b09f370dd7",
+      "existingId": "casarao-villa-do-imperio",
+      "sourceName": "Casarão Villa do Império Hotel Boutique",
+      "existingName": "Casarão Villa do Império",
+      "sourceCategory": "lojas-de-roupas",
+      "existingCategory": "hospedagem",
+      "reason": "Marca, domínio casaraovilladoimperio.com.br e Rua Direita,79; não criar loja de roupas.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:6332028485",
+      "existingId": "casarao-villa-do-imperio",
+      "sourceName": "Casarão Hotel Boutique",
+      "existingName": "Casarão Villa do Império",
+      "sourceCategory": "hoteis",
+      "existingCategory": "hospedagem",
+      "reason": "Variante Casarão Hotel Boutique com o mesmo domínio do hotel e ponto próximo ao registro completo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:f607bd04-fe08-410f-bb0e-5b70099125c1",
+      "existingId": "diretorio-pousada-jade-boutique",
+      "sourceName": "Jade Pousada Boutique",
+      "existingName": "POUSADA JADE BOUTIQUE",
+      "sourceCategory": "lojas-de-roupas",
+      "existingCategory": "hospedagem",
+      "reason": "Nome e Rua Aurora,39A coincidem; categoria loja de roupas incorreta para a ficha de pousada.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:3272695c-3d7e-4de5-8c4f-2a0c4f17321e",
+      "existingId": "fazenda-babilonia",
+      "sourceName": "Fazenda Babilonia",
+      "existingName": "Fazenda Babilônia",
+      "sourceCategory": "cultura",
+      "existingCategory": "gastronomia",
+      "reason": "Nome, domínio próprio e GO431km3 coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:9cdbd0e3-0c8c-43ad-8217-bbf154558849",
+      "existingId": "fazenda-babilonia",
+      "sourceName": "Fazenda Babilônia",
+      "existingName": "Fazenda Babilônia",
+      "sourceCategory": "agropecuarias",
+      "existingCategory": "gastronomia",
+      "reason": "Mesma marca e domínio próprio da Fazenda Babilônia, não uma nova agropecuária.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:a7e4052b-eaf2-4ae8-bb92-d42c244aee34",
+      "existingId": "fazenda-babilonia",
+      "sourceName": "Fazenda Babilônia",
+      "existingName": "Fazenda Babilônia",
+      "sourceCategory": "escolas",
+      "existingCategory": "gastronomia",
+      "reason": "Mesma marca e domínio próprio; classe escolas não justifica outra ficha.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:3a845e36-991c-473b-86d9-e5eef3241447",
+      "existingId": "diretorio-ecocentro-ipec",
+      "sourceName": "Ecocentro IPEC",
+      "existingName": "ECOCENTRO IPEC",
+      "sourceCategory": "servicos-publicos",
+      "existingCategory": "hospedagem",
+      "reason": "Marca distintiva Ecocentro IPEC; categoria pública não altera a identidade da entidade já cadastrada.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:4767eac6-94c5-41d7-947e-941ce95b32c9",
+      "existingId": "cachoeira-do-rosario",
+      "sourceName": "Cachoeira do Rosário",
+      "existingName": "Cachoeira do Rosário",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e domínio próprio coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:7e441006-ee2c-44e0-9984-4f7af97bfe34",
+      "existingId": "cachoeira-do-rosario",
+      "sourceName": "Pirenópolis - Cachoeira Nossa Senhora do Rosário",
+      "existingName": "Cachoeira do Rosário",
+      "sourceCategory": "agencias-de-viagens",
+      "existingCategory": "passeios",
+      "reason": "Variante Nossa Senhora do Rosário vinculada ao mesmo domínio; não copiar endereço/GPS urbano.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:a665acfa-bf83-4a2c-9212-22e00d58d518",
+      "existingId": "cachoeira-paraiso",
+      "sourceName": "Cachoeira Paraiso",
+      "existingName": "Cachoeira Paraíso",
+      "sourceCategory": "hoteis",
+      "existingCategory": "passeios",
+      "reason": "Mesmo atrativo Paraíso e eixo GO338; categoria hotéis não implica hotel novo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:e5bd3787-3317-4c6c-9d39-fdd2bf14ceb0",
+      "existingId": "cachoeira-paraiso",
+      "sourceName": "Cachoeira Paraíso",
+      "existingName": "Cachoeira Paraíso",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Mesmo nome e domínio cachoeiraspirenopolis.com.br.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:7fabaabd-3b16-4e6b-bb2a-f75a897fbd4a",
+      "existingId": "cachoeira-paraiso",
+      "sourceName": "Cachoeira Paraíso e Cachoeira do Lobo",
+      "existingName": "Cachoeira Paraíso",
+      "sourceCategory": "hoteis",
+      "existingCategory": "passeios",
+      "reason": "Nome Paraíso/Lobo e mesmo domínio do complexo; endereço urbano não deve substituir acesso rural.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:618c7f05-3094-4e17-9b4c-f01baad6460b",
+      "existingId": "cachoeira-sao-jorge",
+      "sourceName": "Cachoeira São Jorge",
+      "existingName": "Cachoeira São Jorge",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e domínio próprio coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:1264a13f-9a6e-4d5f-9d62-b6323cd19ab6",
+      "existingId": "cachoeira-do-abade",
+      "sourceName": "Cachoeira do Abade",
+      "existingName": "Reserva Cachoeira do Abade",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome do atrativo, domínio próprio e eixo da Estrada Parque coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:6658422690",
+      "existingId": "cachoeira-do-abade",
+      "sourceName": "Recepção Cachoeira do Abade",
+      "existingName": "Reserva Cachoeira do Abade",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Recepção é subponto do mesmo atrativo, não outra empresa.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:95ea0412-28bc-4276-910d-7ae8dedbac9f",
+      "existingId": "mapa-dragoes",
+      "sourceName": "Cachoeiras dos Dragões",
+      "existingName": "Dragões",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e domínio do atrativo dos Dragões.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:ff4976e5-28dd-4339-a4d4-67c3a8c799ed",
+      "existingId": "cachoeiras-veredas",
+      "sourceName": "Cachoeiras Veredas",
+      "existingName": "Cachoeiras Veredas",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e domínio do complexo; não reconciliar os pontos divergentes automaticamente.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:ddd23bd9-304d-4f5f-8f7f-0f9313347fb6",
+      "existingId": "cachoeiras-veredas",
+      "sourceName": "Cachoeiras Veredas",
+      "existingName": "Cachoeiras Veredas",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e mesmo domínio; representação duplicada do complexo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:ffa344b6-4ba9-4c38-89f0-ac892ff7becb",
+      "existingId": "mapa-araras",
+      "sourceName": "Cachoeira das Araras",
+      "existingName": "Araras",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Atrativo Araras com domínio próprio e GO338; não confundir com ficha de pousada no complexo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:e4204a21-72d6-433c-9296-fd76b8feb1aa",
+      "existingId": "mapa-araras",
+      "sourceName": "Cachoeira das Araras",
+      "existingName": "Araras",
+      "sourceCategory": "guias-de-turismo",
+      "existingCategory": "passeios",
+      "reason": "Mesmo atrativo e domínio; classe guias-de-turismo não cria prestador autônomo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:31818063-5bfd-4850-b6d5-d7bd7ca6d563",
+      "existingId": "mapa-meia-lua",
+      "sourceName": "Cachoeira Meia Lua",
+      "existingName": "Meia Lua",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Mesmo atrativo Meia Lua e domínio homônimo; sem confirmação do ponto.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:a52cb147-dbaf-4133-8af9-a3fd1e045687",
+      "existingId": "mapa-meia-lua",
+      "sourceName": "Cachoeira Meia Lua",
+      "existingName": "Meia Lua",
+      "sourceCategory": "guias-de-turismo",
+      "existingCategory": "passeios",
+      "reason": "Nome completo Cachoeira Meia Lua; não é uma pousada homônima.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:b14b5d1a-a30d-4d85-b57f-96cbcf0116ed",
+      "existingId": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "sourceName": "Cachoeira do Lazaro",
+      "existingName": "Reserva Ecológica Vargem Grande: Cachoeiras Santa Maria e Lázaro",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Lázaro é componente da Reserva Vargem Grande e o URL pertence ao mesmo complexo.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:d9617876-df24-45ba-94d2-84329f64d162",
+      "existingId": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "sourceName": "Cachoeira Santa Maria",
+      "existingName": "Reserva Ecológica Vargem Grande: Cachoeiras Santa Maria e Lázaro",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Santa Maria é componente da ficha existente do mesmo complexo, não outro estabelecimento.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:4079427117",
+      "existingId": "mapa-santuario-vagafogo",
+      "sourceName": "Santuário de Vida Silvestre Fazenda Vagafogo",
+      "existingName": "Santuário Vagafogo",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome distintivo do santuário e domínio vagafogo.com.br.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:d7a857a0-75a5-4865-a6df-7164c4757b64",
+      "existingId": "mapa-santuario-vagafogo",
+      "sourceName": "Vagafogo",
+      "existingName": "Santuário Vagafogo",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Marca Vagafogo e domínio próprio; não promover endereço urbano sem revisão.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:ee0d0c75-af32-493d-bfcd-cdaf0006802c",
+      "existingId": "mapa-santuario-vagafogo",
+      "sourceName": "Vagafogo santuario de vida silvestre",
+      "existingName": "Santuário Vagafogo",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome e domínio do mesmo santuário.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:200422eb-b682-43ad-b96f-9edacd0b6c3a",
+      "existingId": "coepi-oca-terra",
+      "sourceName": "Coepi Pirenopolis",
+      "existingName": "COEPi — Museu Oca da Terra e Centro Cultural",
+      "sourceCategory": "escolas",
+      "existingCategory": "passeios",
+      "reason": "Nome COEPi e domínio institucional coincidem; museu e centro já estão em uma ficha.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:3390275085",
+      "existingId": "museu-cavalhadas",
+      "sourceName": "Museu das Cavalhadas",
+      "existingName": "Museu das Cavalhadas",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome do museu já cadastrado; não substituir coordenadas Ibram por dados cartográficos.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:way:1075806498",
+      "existingId": "mapa-museu-lavras-do-ouro",
+      "sourceName": "Museu Lavras do Ouro",
+      "existingName": "Museu Lavras do Ouro",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome distintivo do museu já cadastrado.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:way:225049035",
+      "existingId": "mapa-museu-rodas-do-tempo",
+      "sourceName": "Museu Rodas do Tempo",
+      "existingName": "Museu Rodas do Tempo",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome distintivo do museu já cadastrado.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:way:332076653",
+      "existingId": "cine-pireneus",
+      "sourceName": "Cine-Pireneus",
+      "existingName": "Cine Pireneus",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome do edifício e Rua Direita coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:way:332076561",
+      "existingId": "theatro-sebastiao-pompeu-pina",
+      "sourceName": "Teatro Sebastião Pompeu de Pina",
+      "existingName": "Theatro Sebastião Pompeu de Pina",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome completo do teatro histórico coincide.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:2635244655",
+      "existingId": "mirante-ventilador",
+      "sourceName": "Mirante do Ventilador",
+      "existingName": "Mirante do Ventilador",
+      "sourceCategory": "cultura",
+      "existingCategory": "passeios",
+      "reason": "Nome distintivo do mirante coincide.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:d59857d9-dba6-4613-ac6d-fcf6d189714b",
+      "existingId": "reserva-andorinhas",
+      "sourceName": "Reserva Andorinhas",
+      "existingName": "Reserva Andorinhas",
+      "sourceCategory": "parques",
+      "existingCategory": "passeios",
+      "reason": "Nome do complexo e cachoeira coincidem com a ficha pesquisada.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:31ee1205-07ec-4781-ae31-98e995c64ae9",
+      "existingId": "mapa-igreja-nosso-senhor-do-bonfim",
+      "sourceName": "Igreja de Nosso Senhor do Bonfim",
+      "existingName": "Igreja Nosso Senhor do Bonfim",
+      "sourceCategory": "locais-de-culto",
+      "existingCategory": "passeios",
+      "reason": "Nome completo do templo e Rua do Bonfim.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:7ae05d77-2df1-46c7-a4de-369cfe4212f4",
+      "existingId": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+      "sourceName": "Igreja Matriz Nossa Senhora do Rosário",
+      "existingName": "Igreja da Matriz Nossa Senhora do Rosário",
+      "sourceCategory": "locais-de-culto",
+      "existingCategory": "passeios",
+      "reason": "Nome completo do templo e Praça da Matriz.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:e01a9b79-da21-4a11-82eb-0dd4a02c8180",
+      "existingId": "mapa-igreja-nossa-senhora-do-carmo",
+      "sourceName": "Igreja Nossa Senhora do Carmo",
+      "existingName": "Igreja Nossa Senhora do Carmo",
+      "sourceCategory": "locais-de-culto",
+      "existingCategory": "passeios",
+      "reason": "Nome do templo e Largo do Carmo coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "osm:node:5340790925",
+      "existingId": "villa-do-comendador",
+      "sourceName": "Villa do Comendador",
+      "existingName": "Villa do Comendador",
+      "sourceCategory": "hoteis",
+      "existingCategory": "hospedagem",
+      "reason": "Marca e domínio próprio coincidem.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:8e74733c-b65b-4127-a8de-3a6f6ad2ce1a",
+      "existingId": "villa-do-comendador",
+      "sourceName": "Pousada de Charme Villa do Comendador",
+      "existingName": "Villa do Comendador",
+      "sourceCategory": "pousadas",
+      "existingCategory": "hospedagem",
+      "reason": "Nome completo e domínio próprio coincidem, preservando endereço oficial já pesquisado.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    },
+    {
+      "sourceId": "overture:03459d60-b4b4-4b53-a6c5-979e248c96f6",
+      "existingId": "pousada-casa-zanotto",
+      "sourceName": "Pousada Casa Zanotto",
+      "existingName": "Pousada Casa Zanotto",
+      "sourceCategory": "pousadas",
+      "existingCategory": "hospedagem",
+      "reason": "Nome completo da Casa Zanotto; não criar nem conceder parceria com base no diretório.",
+      "scope": "entity_identity_only",
+      "doNotCopy": [
+        "website",
+        "mapsUrl",
+        "location",
+        "phone",
+        "address",
+        "publicationStatus",
+        "partner",
+        "bookingBenefit"
+      ]
+    }
+  ],
+  "mustNotMerge": [
+    {
+      "sourceIds": [
+        "overture:e0e53340-d365-41a8-b082-b65dfe87ad48"
+      ],
+      "existingIds": [
+        "diretorio-pousada-chico-de-sa"
+      ],
+      "reason": "Restaurante Chico de Sá na Rua do Rosário,2 não corresponde por nome apenas à pousada na Rua5,28/30. O registro específico Chico de Sá Pousada é outra evidência."
+    },
+    {
+      "sourceIds": [
+        "overture:155d5bec-2045-4db5-9e3c-0b6198f611b4"
+      ],
+      "existingIds": [
+        "diretorio-pousada-casa-ferreira"
+      ],
+      "reason": "Casa Ferreira urbana na Rua Marinheiro não deve ser fundida à Pousada Casa Ferreira rural da Fazenda Mar e Guerra,GO338km47, por remoção da palavra pousada."
+    },
+    {
+      "sourceIds": [
+        "osm:node:3259060236"
+      ],
+      "existingIds": [
+        "diretorio-pousada-serra"
+      ],
+      "reason": "Restaurante Serra e Pousada Serra são categorias e endereços diferentes. Remover as palavras restaurante e pousada produz um falso positivo."
+    },
+    {
+      "sourceIds": [
+        "overture:e77e6f4d-3201-4ea2-9ceb-547256fa04b6"
+      ],
+      "existingIds": [
+        "guia-restaurante-serra"
+      ],
+      "reason": "Pousada Serra não deve ser ligada ao restaurante homônimo."
+    },
+    {
+      "sourceIds": [
+        "overture:2eb9fc6f-ad4d-46f8-8c9d-360dc03bc3ac"
+      ],
+      "existingIds": [
+        "pousada-casa-zanotto"
+      ],
+      "reason": "Villa Zanotto Piri e Casa Zanotto compartilham grupo/domínio, mas são unidades distintas. Não fundir por grupo/telefone nem propagar parceria."
+    },
+    {
+      "sourceIds": [
+        "osm:node:6658400407"
+      ],
+      "existingIds": [
+        "sertao-veredas-turismo"
+      ],
+      "reason": "Sertão Veredas como lanchonete sem endereço pode ser classe errada ou outro negócio; há registro específico de agência. Não usar nome isolado."
+    },
+    {
+      "sourceIds": [
+        "osm:node:13340530103"
+      ],
+      "existingIds": [
+        "cat-centro-historico"
+      ],
+      "reason": "CAT é serviço com dois postos na cidade. Sem endereço não escolher automaticamente Centro Histórico ou portal de entrada."
+    }
+  ],
+  "suspiciousLinks": [
+    {
+      "sourceId": "overture:fd20c642-af32-4c48-8a26-a64cd349afb8",
+      "reason": "O host pirenopolis.go.gov.com.br termina em gov.com.br, não no domínio governamental gov.br. Não tratar como endereço oficial.",
+      "severity": "high",
+      "name": "Secretaria Municipal do Desenvolvimento Social",
+      "url": "http://pirenopolis.go.gov.com.br/",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:31c12470-2c6a-49fc-8ce4-f8aa37973808",
+      "reason": "A Câmara está associada a uma página placeweb.site de diretório, não a um portal institucional autenticado.",
+      "severity": "high",
+      "name": "Câmara Municipal de Pirenópolis",
+      "url": "http://camaramunicipaldepirenopolis1.placeweb.site/",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:764652f2-978f-4ada-8608-ab75675b266e",
+      "reason": "Restaurante Dona Zica usa exatamente o URL de Restaurante Dona Cida; provável associação cruzada a revisar, sem assumir fraude.",
+      "severity": "high",
+      "name": "Restaurante Dona Zica",
+      "url": "http://www.restaurantedonacida.com.br/index.php?option=com_content&view=article&id=55&Itemid=74",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:95d281d6-d22e-4e42-90d7-2e2e0a5b40ac",
+      "reason": "Ateliêr Ser do Cerrado usa o mesmo Linktree Ateliedafiligrana de outro nome de loja. Identidade/canal pendentes.",
+      "severity": "review",
+      "name": "Ateliêr Ser Do Cerrado",
+      "url": "https://linktr.ee/Ateliedafiligrana",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:6b115b25-acbd-496c-9a91-44fdc8a4f1fe",
+      "reason": "Mundo Quintal Café aponta só para a raiz do portal pirenopolis.tur.br; não comprova site próprio.",
+      "severity": "review",
+      "name": "Mundo Quintal Cafe",
+      "url": "http://www.pirenopolis.tur.br/",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:98a39c37-1509-4674-869a-14901a039f55",
+      "reason": "Pouso do Parente aponta só para a raiz do portal pirenopolis.tur.br; não comprova site próprio.",
+      "severity": "review",
+      "name": "pouso do parente",
+      "url": "http://www.pirenopolis.tur.br/",
+      "action": "retain_in_private_provenance_only_until_review"
+    },
+    {
+      "sourceId": "overture:e4090b03-80ac-4f5c-b485-55a1ffa52df4",
+      "reason": "Domínio Refúgio da Serra sem indicação geográfica. Não foi validado remotamente neste audit; homônimos de outras cidades exigem conferência.",
+      "severity": "review",
+      "name": "Refúgio da Serra",
+      "url": "http://www.refugiodaserra.com/",
+      "action": "retain_in_private_provenance_only_until_review"
+    }
+  ],
+  "misleadingLocationExamples": [
+    {
+      "sourceId": "overture:3385da8c-0a72-4745-8ee1-97b44497baf7",
+      "name": "Cidade de Pedra",
+      "candidateAddress": "Rua do Bonfim",
+      "candidatePoint": [
+        -48.9577751159668,
+        -15.850480079650879
+      ],
+      "reason": "Cidade de Pedra aparece com endereço Rua do Bonfim, em vez de acesso rural."
+    },
+    {
+      "sourceId": "overture:69a797c8-eda1-4456-82d1-f78cce15ef19",
+      "name": "Cachoeira do Lázaro",
+      "candidateAddress": "Batista Transporte, Rua Silio de Aquino, 23",
+      "candidatePoint": [
+        -48.95806121826172,
+        -15.850522994995117
+      ],
+      "reason": "Cachoeira do Lázaro aparece em endereço de transportadora urbana, incompatível com a reserva."
+    },
+    {
+      "sourceId": "overture:717389d4-690e-4d38-a743-c63e6f2d811a",
+      "name": "Museu das Cavalhadas",
+      "candidateAddress": "Rodovia Estadual Deputado Frederico Jaime",
+      "candidatePoint": [
+        -49.03498077392578,
+        -15.78695011138916
+      ],
+      "reason": "Museu das Cavalhadas aparece em rodovia; fonte Ibram pesquisada indica Rua Direita,39."
+    },
+    {
+      "sourceId": "overture:10cb59c0-4e5a-4e6a-ae65-db5a0181a3b5",
+      "name": "Pousada dos Pireneus",
+      "candidateAddress": "102/103 Sul",
+      "candidatePoint": [
+        -48.95805740356445,
+        -15.849623680114746
+      ],
+      "reason": "Pousada dos Pireneus tem endereço 102/103 Sul; não substituir Rua do Carmo da ficha oficial."
+    },
+    {
+      "sourceId": "overture:5c2f5c2f-6295-449f-bd24-fb19560fba1e",
+      "name": "Prefeitura Municipal de Pirenópolis",
+      "candidateAddress": "Rodovia Estadual Deputado Frederico Jaime",
+      "candidatePoint": [
+        -49.03498077392578,
+        -15.78695011138916
+      ],
+      "reason": "Prefeitura Municipal aparece em rodovia e ponto distante das outras representações; pode ser unidade/erro, não fundir cegamente."
+    }
+  ],
+  "closedOrInactive": [
+    {
+      "sourceId": "osm:way:1191889622",
+      "name": "Hospital Nossa Senhora do Rosário (temporariamente fcehado",
+      "action": "keep_private_draft_until_current_status_confirmed"
+    }
+  ],
+  "duplicateGroups": [
+    {
+      "name": "Águas Vivas Hotel Fazenda",
+      "sourceIds": [
+        "osm:node:2750113925",
+        "overture:cde1842c-c4b5-40bf-b019-a1d9a51c40dc",
+        "overture:86939a3b-c59c-43f3-976f-c21b7a4fcfc9"
+      ],
+      "differentAddresses": [
+        "GO-338, 39",
+        "GO 338 km 39 , a 10 km do Balão. Principal de Pirenópolis. Zona rural"
+      ],
+      "differentPhones": [
+        "+55 61 99976 1433",
+        "+5561999077070"
+      ],
+      "maxPointDistanceKm": 1.755,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Bradesco",
+      "sourceIds": [
+        "osm:node:5998069485",
+        "overture:89454330-8690-4483-8835-a5ff76b97df6",
+        "overture:8c1e2bea-211d-4cd2-b7b0-159b048f8a9f"
+      ],
+      "differentAddresses": [
+        "R. SIZENANDO JAIME, 05"
+      ],
+      "differentPhones": [
+        "(62) 3331-1044"
+      ],
+      "maxPointDistanceKm": 1.058,
+      "action": "manual_branch_or_institution_review_no_phone_only_merge"
+    },
+    {
+      "name": "Cachoeira do Lazaro",
+      "sourceIds": [
+        "overture:b14b5d1a-a30d-4d85-b57f-96cbcf0116ed",
+        "overture:69a797c8-eda1-4456-82d1-f78cce15ef19",
+        "overture:985d8380-ab2b-4726-9017-e6a233fa58f4"
+      ],
+      "differentAddresses": [
+        "Reserva Ecológica Vargem Grande",
+        "Batista Transporte, Rua Silio de Aquino, 23"
+      ],
+      "differentPhones": [
+        "+5562996526857"
+      ],
+      "maxPointDistanceKm": 6.74,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Fazenda Babilonia",
+      "sourceIds": [
+        "overture:3272695c-3d7e-4de5-8c4f-2a0c4f17321e",
+        "overture:9cdbd0e3-0c8c-43ad-8217-bbf154558849",
+        "overture:a7e4052b-eaf2-4ae8-bb92-d42c244aee34"
+      ],
+      "differentAddresses": [
+        "GO 431 KM 3 Município de Pirenópolis Goiás",
+        "GO-431, s/n"
+      ],
+      "differentPhones": [
+        "+556292941805",
+        "+5562992941805"
+      ],
+      "maxPointDistanceKm": 10.007,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "RPPN Vale da Dhyana",
+      "sourceIds": [
+        "osm:way:1090911534",
+        "osm:way:1090911538",
+        "osm:way:1090911545"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.393,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Aldeia da Paz",
+      "sourceIds": [
+        "osm:way:332179273",
+        "overture:b3995609-9499-4099-adb2-949246e9a34d"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [
+        "+5562984219778"
+      ],
+      "maxPointDistanceKm": 0.516,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Armazém Cerratense",
+      "sourceIds": [
+        "osm:node:6658395832",
+        "overture:fd15a7ee-a2ee-4887-a762-dedd989a46c2"
+      ],
+      "differentAddresses": [
+        "Rua do Fuzil, Centro"
+      ],
+      "differentPhones": [
+        "+5562994509447"
+      ],
+      "maxPointDistanceKm": 5.347,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Banco do Brasil",
+      "sourceIds": [
+        "osm:way:258631104",
+        "overture:fa4f7628-c3ff-430b-82f0-d27199f5009f"
+      ],
+      "differentAddresses": [
+        "R. Sizen Jaime, 05"
+      ],
+      "differentPhones": [
+        "+556233311044"
+      ],
+      "maxPointDistanceKm": 0.047,
+      "action": "manual_branch_or_institution_review_no_phone_only_merge"
+    },
+    {
+      "name": "Cachoeira das Araras",
+      "sourceIds": [
+        "overture:ffa344b6-4ba9-4c38-89f0-ac892ff7becb",
+        "overture:e4204a21-72d6-433c-9296-fd76b8feb1aa"
+      ],
+      "differentAddresses": [
+        "GO-338, Km 18",
+        "Pirenópolis"
+      ],
+      "differentPhones": [
+        "+5562999251040",
+        "+556299731150"
+      ],
+      "maxPointDistanceKm": 1.081,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Cachoeira e Restaurante Bonsucesso",
+      "sourceIds": [
+        "overture:63e58899-24a2-460e-aadb-7cde74126219",
+        "overture:8fad39cd-a6a2-46b0-b6b8-5e20a29d643c"
+      ],
+      "differentAddresses": [
+        "Fazenda Bonsucesso"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 3.049,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Cachoeira Meia Lua",
+      "sourceIds": [
+        "overture:31818063-5bfd-4850-b6d5-d7bd7ca6d563",
+        "overture:a52cb147-dbaf-4133-8af9-a3fd1e045687"
+      ],
+      "differentAddresses": [
+        "Fazenda Meia Lua",
+        "Tv. Pireneus, s/n - km 5"
+      ],
+      "differentPhones": [
+        "+556292769734"
+      ],
+      "maxPointDistanceKm": 1.523,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Cachoeira Paraiso",
+      "sourceIds": [
+        "overture:a665acfa-bf83-4a2c-9212-22e00d58d518",
+        "overture:e5bd3787-3317-4c6c-9d39-fdd2bf14ceb0"
+      ],
+      "differentAddresses": [
+        "Rodovia GO-338 Saida Para a Cidade de Goianesia, KM 23"
+      ],
+      "differentPhones": [
+        "+5562999385490",
+        "+55623311299"
+      ],
+      "maxPointDistanceKm": 17.632,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Cachoeiras Veredas",
+      "sourceIds": [
+        "overture:ff4976e5-28dd-4339-a4d4-67c3a8c799ed",
+        "overture:ddd23bd9-304d-4f5f-8f7f-0f9313347fb6"
+      ],
+      "differentAddresses": [
+        "Cachoeiras Veredas",
+        "Fazenda Veredas"
+      ],
+      "differentPhones": [
+        "+5562998302754",
+        "+5562996787176"
+      ],
+      "maxPointDistanceKm": 13.718,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Câmara municipal de Pirenópolis",
+      "sourceIds": [
+        "osm:node:13340728701",
+        "overture:31c12470-2c6a-49fc-8ce4-f8aa37973808"
+      ],
+      "differentAddresses": [
+        "Av. Neco Mendonça, s/n - Lts/n"
+      ],
+      "differentPhones": [
+        "+5562985930103"
+      ],
+      "maxPointDistanceKm": 0.068,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Cartório de Reg. Civil do Distrito de Lagolândia",
+      "sourceIds": [
+        "overture:6b24719d-b9fe-4a3f-bc7c-d7c5a551eec0",
+        "overture:b834dbf2-061d-46ba-adc5-357be5d6c2b5"
+      ],
+      "differentAddresses": [
+        "Rua Um, nº 06, Setor Central, Lagolândia"
+      ],
+      "differentPhones": [
+        "+556230215019"
+      ],
+      "maxPointDistanceKm": 6.688,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Casa de ferragens São Pedro",
+      "sourceIds": [
+        "overture:1b3a1e10-9803-4e56-afb4-86f472b8db9c",
+        "overture:5035ce4b-5d50-4113-8eb9-1d09af2b4fd7"
+      ],
+      "differentAddresses": [
+        "R do Campo, 26, centro"
+      ],
+      "differentPhones": [
+        "+556233311837"
+      ],
+      "maxPointDistanceKm": 0.474,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Catavento",
+      "sourceIds": [
+        "overture:c5de4653-4ed1-4a8c-ab7e-b77135b9303d",
+        "overture:6558fd96-28a4-4eac-8088-0be729973338"
+      ],
+      "differentAddresses": [
+        "Avenida Meia Lua, S/N° Alto do Bonfim",
+        "Av. Meia Lua"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 25.83,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Colorê Gelateria Artesanal",
+      "sourceIds": [
+        "overture:f65bb0bc-e9fa-438e-87a0-b499a5d2fff1",
+        "overture:f73533bd-0cc7-4cad-91c4-19e010e04dc3"
+      ],
+      "differentAddresses": [
+        "R. do Bonfim, 16",
+        "Rua do Bonfim, 61"
+      ],
+      "differentPhones": [
+        "+5562999497186"
+      ],
+      "maxPointDistanceKm": 0.247,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Delegacia de polícia civil",
+      "sourceIds": [
+        "osm:node:13340456301",
+        "overture:67dd10d3-0a5b-4707-bbac-6d669197eea8"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [
+        "+556233311813"
+      ],
+      "maxPointDistanceKm": 1.055,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Drogarias Ultra Popular",
+      "sourceIds": [
+        "overture:9a27a0da-9239-4e7d-8100-6bbe2a7f1ee4",
+        "cnes:8280762"
+      ],
+      "differentAddresses": [
+        "Av. Benjamin Constant, 24",
+        "AVENIDA BENJAMIM CONSTANT, 24 - -"
+      ],
+      "differentPhones": [
+        "+556233312526",
+        "(62) 3331-2526"
+      ],
+      "maxPointDistanceKm": 0.003,
+      "action": "manual_branch_or_institution_review_no_phone_only_merge"
+    },
+    {
+      "name": "Ecolounge Studios",
+      "sourceIds": [
+        "overture:26e97906-a0f7-4b37-a666-2ed79734352c",
+        "overture:05e1847c-ef5c-42ce-835a-3a68bf761958"
+      ],
+      "differentAddresses": [
+        "Rua 2, 3",
+        "Rua Dois, 2"
+      ],
+      "differentPhones": [
+        "+5562999972266"
+      ],
+      "maxPointDistanceKm": 0.876,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Elemento Zen",
+      "sourceIds": [
+        "osm:node:4080572358",
+        "overture:08161152-0ea1-4db3-8cf8-113242a94343"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [
+        "+556233311250"
+      ],
+      "maxPointDistanceKm": 0.085,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Encontro Restaurante e Chopperia",
+      "sourceIds": [
+        "overture:a291c7bf-9e4f-4447-8ac4-f741caf305cd",
+        "overture:9aa86b24-2079-4c91-8765-21bfb25893a6"
+      ],
+      "differentAddresses": [
+        "R. Des. Luís Campos Curado Fleuri, 1-77",
+        "Rua Luiz Gonzaga Jaime, 144"
+      ],
+      "differentPhones": [
+        "+556233311846"
+      ],
+      "maxPointDistanceKm": 0.618,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Escritório do Tuniquinho",
+      "sourceIds": [
+        "overture:932769a9-6084-4a67-ae45-622a90270d30",
+        "overture:713e7f66-4414-4638-a9d9-29892e2798b2"
+      ],
+      "differentAddresses": [
+        "Fazenda Inter Pirineus"
+      ],
+      "differentPhones": [
+        "+5562992955112"
+      ],
+      "maxPointDistanceKm": 5.878,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Largo de Sant'Ana",
+      "sourceIds": [
+        "osm:way:1138962994",
+        "osm:node:9950231993"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.005,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Morro Alto Turismo",
+      "sourceIds": [
+        "osm:node:3378287710",
+        "overture:1781891f-f462-4e6d-8ddc-b005be4b1cf3"
+      ],
+      "differentAddresses": [
+        "Rua Direita, 27",
+        "Rua Direita, 71"
+      ],
+      "differentPhones": [
+        "+55 62 3331 3348",
+        "+556233313348"
+      ],
+      "maxPointDistanceKm": 0.265,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Museu das Cavalhadas",
+      "sourceIds": [
+        "osm:node:3390275085",
+        "overture:717389d4-690e-4d38-a743-c63e6f2d811a"
+      ],
+      "differentAddresses": [
+        "Rodovia Estadual Deputado Frederico Jaime"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 10.741,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "O-ho Hotel",
+      "sourceIds": [
+        "osm:node:13957881838",
+        "overture:6aef30e5-a1aa-4d79-b169-bb312c5dbfe1"
+      ],
+      "differentAddresses": [
+        "Rodovia GO-431, após o trevo de Pirenópolis",
+        "após o trevo de Pirenópolis - GO-431, 2,34 km à esquerda"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.067,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pé di café",
+      "sourceIds": [
+        "osm:node:5222135322",
+        "overture:ae808151-05d9-49d0-a8f7-9ed356661141"
+      ],
+      "differentAddresses": [
+        "21",
+        "Rua Aurora, 21"
+      ],
+      "differentPhones": [
+        "+556233312183"
+      ],
+      "maxPointDistanceKm": 0.052,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pedreiras",
+      "sourceIds": [
+        "osm:way:225049454",
+        "overture:75f4fc1b-efb5-44a7-8dcf-5ff9e2fa8c62"
+      ],
+      "differentAddresses": [
+        "Rua Santa Luíza"
+      ],
+      "differentPhones": [
+        "+556233311853"
+      ],
+      "maxPointDistanceKm": 2.616,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Piri Farma",
+      "sourceIds": [
+        "osm:node:4080684919",
+        "overture:5a458d3d-09fb-4cc7-9207-4b35d0cfbc81"
+      ],
+      "differentAddresses": [
+        "Av. Pref. Sizenando Jaime, 17"
+      ],
+      "differentPhones": [
+        "+5562986091349"
+      ],
+      "maxPointDistanceKm": 0.178,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Casa Grande",
+      "sourceIds": [
+        "osm:node:4567487889",
+        "overture:834cae36-f14d-4499-a97e-94e1e7ace359"
+      ],
+      "differentAddresses": [
+        "Rua Aurora, 41",
+        "R. Aurora, 41"
+      ],
+      "differentPhones": [
+        "+556233311758"
+      ],
+      "maxPointDistanceKm": 0.053,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada do Abacateiro",
+      "sourceIds": [
+        "osm:node:2963329722",
+        "overture:22b4bc94-6428-48e8-8d73-395e79251e17"
+      ],
+      "differentAddresses": [
+        "Rua Pireneus número 61, 61",
+        "R. Pireneus, 61"
+      ],
+      "differentPhones": [
+        "+55 61 3365 2153",
+        "+556233311401"
+      ],
+      "maxPointDistanceKm": 0.075,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Dona Geni",
+      "sourceIds": [
+        "osm:node:3259068208",
+        "overture:cbbdd796-3386-4ce3-9ee2-106b8cd20a88"
+      ],
+      "differentAddresses": [
+        "Beco Pireneus, 29"
+      ],
+      "differentPhones": [
+        "+5562994705282"
+      ],
+      "maxPointDistanceKm": 0.17,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Encanto dos Anjos",
+      "sourceIds": [
+        "overture:5ddf1af1-7938-4607-96a8-acb1c6349014",
+        "overture:610657b4-b308-4764-9fa8-27030f49f08d"
+      ],
+      "differentAddresses": [
+        "Fazenda Mar e Guerra GO-338 Zona Rural"
+      ],
+      "differentPhones": [
+        "+556292600496"
+      ],
+      "maxPointDistanceKm": 2.169,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Planalto",
+      "sourceIds": [
+        "overture:63d4c9e7-bb42-4528-bfe6-fa7a19a0101f",
+        "overture:a205aeb5-61c2-499a-8b18-9a7ca284eb1a"
+      ],
+      "differentAddresses": [
+        "Av. Benjamin Constant",
+        "Av. Benjamin Constant, 22"
+      ],
+      "differentPhones": [
+        "+5562982666456"
+      ],
+      "maxPointDistanceKm": 0.605,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Rio das almas",
+      "sourceIds": [
+        "overture:28dc3089-01bf-4a65-828e-2c7687a06e8b",
+        "overture:3d250bed-baa0-418e-9e43-8731e324be72"
+      ],
+      "differentAddresses": [
+        "R. Biquinha, 109-147",
+        "Rua Pireneus, 81"
+      ],
+      "differentPhones": [
+        "+5561985977810",
+        "+556233312744"
+      ],
+      "maxPointDistanceKm": 1.182,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pousada Tajupá",
+      "sourceIds": [
+        "overture:a3c6606b-5819-4bda-987a-68990bf4eb7e",
+        "overture:a59362c1-cc1e-44c7-8a3b-cf81c17fc269"
+      ],
+      "differentAddresses": [
+        "R. Quatro",
+        "R. Quatro - Centro"
+      ],
+      "differentPhones": [
+        "+556233311305"
+      ],
+      "maxPointDistanceKm": 0.528,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Pouso do Rio",
+      "sourceIds": [
+        "osm:way:1500337437",
+        "overture:f853f490-9e6a-4d99-8a1e-6ec8927fbe0e"
+      ],
+      "differentAddresses": [
+        "Rua P-2",
+        "Rua Lago das Rosas, 15"
+      ],
+      "differentPhones": [
+        "+5561982142856"
+      ],
+      "maxPointDistanceKm": 24.62,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Praça Sant'Ana",
+      "sourceIds": [
+        "osm:way:1138962995",
+        "osm:node:9950231994"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.001,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Prefeitura Municipal de Pirenópolis",
+      "sourceIds": [
+        "osm:way:225036750",
+        "overture:5c2f5c2f-6295-449f-bd24-fb19560fba1e"
+      ],
+      "differentAddresses": [
+        "Rodovia Estadual Deputado Frederico Jaime"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 11.043,
+      "action": "manual_branch_or_institution_review_no_phone_only_merge"
+    },
+    {
+      "name": "Quinta dos Goyazes",
+      "sourceIds": [
+        "overture:a28f624a-c875-4a1a-b217-e986cae2e132",
+        "overture:dcbab99d-919a-425a-8617-4ee91232ad25"
+      ],
+      "differentAddresses": [
+        "Estrada Pireneus, SN, Quadra 65"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.688,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Recanto do Boia",
+      "sourceIds": [
+        "overture:3ab83885-e4dc-466e-a1b0-4d75fbdb851c",
+        "overture:b2d5a85c-b2b7-4941-9477-60df9b1d4bf7"
+      ],
+      "differentAddresses": [
+        "Rua 3 de Novembro nº 3",
+        "Rua Quinze de Novembro, 3"
+      ],
+      "differentPhones": [
+        "+556284048483"
+      ],
+      "maxPointDistanceKm": 0.775,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Recanto Sant'Ana",
+      "sourceIds": [
+        "overture:2c82123c-1689-4420-b61e-80edcf19790c",
+        "overture:26289c87-5f2e-42a6-8b1f-0115f02ccb49"
+      ],
+      "differentAddresses": [
+        "Rua Principal, SN, Pvoado Capela do rio do peixe"
+      ],
+      "differentPhones": [
+        "+5562999573060"
+      ],
+      "maxPointDistanceKm": 0.27,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Recanto Santa Terezinha",
+      "sourceIds": [
+        "overture:c4c69a69-a90a-43cc-994c-1055377e1469",
+        "overture:206b228d-a029-490d-a925-28a03bd9d9f3"
+      ],
+      "differentAddresses": [
+        "Recanto Santa Terezinha"
+      ],
+      "differentPhones": [
+        "+556291393394"
+      ],
+      "maxPointDistanceKm": 2.383,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Restaurante Encontro Marcado",
+      "sourceIds": [
+        "osm:node:8662966830",
+        "osm:node:8663007723"
+      ],
+      "differentAddresses": [
+        "Rua do Rosário"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.041,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "RPPN Segredos do Cerrado",
+      "sourceIds": [
+        "osm:way:1090911536",
+        "osm:way:1090911540"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.48,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "RPPN Simplicidade",
+      "sourceIds": [
+        "osm:way:1090911541",
+        "osm:way:1090911548"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.445,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Sertão Veredas",
+      "sourceIds": [
+        "osm:node:6658400407",
+        "overture:efc54698-eac5-4d9b-bd06-67ea8936c199"
+      ],
+      "differentAddresses": [
+        "Rua Nossa Senhora do Rosário, 17"
+      ],
+      "differentPhones": [
+        "+556233312046"
+      ],
+      "maxPointDistanceKm": 1.729,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Shambala Piri Casas de Campo para Temporada em Pirenópolis",
+      "sourceIds": [
+        "overture:d602f49f-544a-4e8a-b510-6704142abd0c",
+        "overture:2b6b53b8-0c14-4f20-ae67-997faceb3171"
+      ],
+      "differentAddresses": [
+        "GO 431, KM 20, Shambala Piri",
+        "Avenida Benjamin Constant, 431"
+      ],
+      "differentPhones": [
+        "+5562986319880"
+      ],
+      "maxPointDistanceKm": 1.616,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Sítio da Paz",
+      "sourceIds": [
+        "overture:d93f144f-8389-4442-886b-7454163444c7",
+        "overture:5064f48d-a0bf-4f0a-8dd5-6e31642c3767"
+      ],
+      "differentAddresses": [
+        "Rua Comendador Joaquim Alves, 70",
+        "Rua Direita, 70"
+      ],
+      "differentPhones": [
+        "+5562993302686"
+      ],
+      "maxPointDistanceKm": 13.542,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Skinao Tubos e Conexões",
+      "sourceIds": [
+        "overture:a4d83c35-5297-474a-9663-ebf790511f5d",
+        "overture:c62fc16d-b9c8-4839-b597-d8df24030fd8"
+      ],
+      "differentAddresses": [
+        "Rua 2 Q.1 L 7/8  Loteamento São Francisco"
+      ],
+      "differentPhones": [
+        "+5562991620138"
+      ],
+      "maxPointDistanceKm": 2.857,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "UPA - Pireno'polis",
+      "sourceIds": [
+        "overture:330d8bbf-6ddd-4bcf-8a0a-968b1820d72d",
+        "osm:node:12069888240"
+      ],
+      "differentAddresses": [
+        "R. Virgílio Araújo Godinho - Pirenópolis"
+      ],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.012,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Veredas Frutas",
+      "sourceIds": [
+        "overture:a1caabff-e03c-4265-9d19-53160a40864e",
+        "overture:bf152178-3acd-4d30-897a-adaa924302c4"
+      ],
+      "differentAddresses": [
+        "Fazenda Bonsucesso  S/N Zona Rural"
+      ],
+      "differentPhones": [
+        "+556296051176"
+      ],
+      "maxPointDistanceKm": 3.049,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Yellow Sub",
+      "sourceIds": [
+        "osm:node:4079427119",
+        "osm:node:6658398145"
+      ],
+      "differentAddresses": [],
+      "differentPhones": [],
+      "maxPointDistanceKm": 0.099,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    },
+    {
+      "name": "Zema",
+      "sourceIds": [
+        "overture:69ce14fe-bd1c-464f-a211-da21f1e4d32a",
+        "overture:c6368ed8-e04f-4809-9917-afe791ba38a6"
+      ],
+      "differentAddresses": [
+        "RUA DO CAMPO, 26"
+      ],
+      "differentPhones": [
+        "+556233312911"
+      ],
+      "maxPointDistanceKm": 0.577,
+      "action": "review_source_duplicates_and_conflicting_points_before_any_merge"
+    }
+  ],
+  "repeatedPoints": [
+    {
+      "point": [
+        -48.95838165283203,
+        -15.85377025604248
+      ],
+      "count": 17,
+      "examples": [
+        {
+          "sourceId": "overture:06b01230-a2c5-4ad4-885c-c7bb31265af2",
+          "name": "Academia Alpha Life"
+        },
+        {
+          "sourceId": "overture:b3995609-9499-4099-adb2-949246e9a34d",
+          "name": "Aldeia da Paz"
+        },
+        {
+          "sourceId": "overture:5c414bd8-e242-43b2-bb3d-04b3484ae8ab",
+          "name": "Balneário Bonsucesso"
+        },
+        {
+          "sourceId": "overture:95ea0412-28bc-4276-910d-7ae8dedbac9f",
+          "name": "Cachoeiras dos Dragões"
+        },
+        {
+          "sourceId": "overture:113c7ee7-2b47-40f5-b2ce-0d94ffa94ef3",
+          "name": "Casa Matutina"
+        },
+        {
+          "sourceId": "overture:56990df9-0f16-404d-b0b9-ceb4b4866a01",
+          "name": "Chácara Recanto dos Buritis"
+        },
+        {
+          "sourceId": "overture:c8425c57-0eb2-467d-8e50-97d5cd865aa0",
+          "name": "Dental Art Pirenópolis"
+        },
+        {
+          "sourceId": "overture:20bfbadc-6cbf-416d-81a0-3181a1624dee",
+          "name": "Fazenda Mato escuro"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    },
+    {
+      "point": [
+        -48.95000076293945,
+        -15.850000381469727
+      ],
+      "count": 7,
+      "examples": [
+        {
+          "sourceId": "overture:aad0e5b1-94f7-47c1-bb57-0d2bdd2a3f69",
+          "name": "Agnus Dei Estância Hotel Ltda"
+        },
+        {
+          "sourceId": "overture:d743d8fb-4476-4781-9457-58b7561ec678",
+          "name": "BAZAR FLOR"
+        },
+        {
+          "sourceId": "overture:8fad39cd-a6a2-46b0-b6b8-5e20a29d643c",
+          "name": "Cachoeira e Restaurante Bonsucesso"
+        },
+        {
+          "sourceId": "overture:14354d17-4ead-48e1-9f0d-afcd095a2bad",
+          "name": "Casa ampla 3qrtos 2suites centro Pireno'polis"
+        },
+        {
+          "sourceId": "overture:bbafd731-2237-4d6e-b872-f529e0b35b96",
+          "name": "Piri Rústico"
+        },
+        {
+          "sourceId": "overture:1c980382-0b11-40ea-b13f-3724f6ee0621",
+          "name": "Recanto da Serra"
+        },
+        {
+          "sourceId": "overture:bf152178-3acd-4d30-897a-adaa924302c4",
+          "name": "Veredas Frutas"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    },
+    {
+      "point": [
+        -49.03498077392578,
+        -15.78695011138916
+      ],
+      "count": 6,
+      "examples": [
+        {
+          "sourceId": "overture:ff4976e5-28dd-4339-a4d4-67c3a8c799ed",
+          "name": "Cachoeiras Veredas"
+        },
+        {
+          "sourceId": "overture:fde81fbd-8965-44e5-a32a-fa49b22ec0e6",
+          "name": "Fazenda Boa Vista das Araras"
+        },
+        {
+          "sourceId": "overture:717389d4-690e-4d38-a743-c63e6f2d811a",
+          "name": "Museu das Cavalhadas"
+        },
+        {
+          "sourceId": "overture:2a2f9c9a-1007-4709-9df7-21a7507e834f",
+          "name": "Pousada Alto Astral Piri"
+        },
+        {
+          "sourceId": "overture:5c2f5c2f-6295-449f-bd24-fb19560fba1e",
+          "name": "Prefeitura Municipal de Pirenópolis"
+        },
+        {
+          "sourceId": "overture:8b16a70a-0983-42f9-b7cc-f7d566b4c949",
+          "name": "Recanto Carranca"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    },
+    {
+      "point": [
+        -48.959,
+        -15.852
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "sourceId": "cnes:9908307",
+          "name": "ART Protese Dentaria"
+        },
+        {
+          "sourceId": "cnes:7264429",
+          "name": "Aureo Laboratorio"
+        },
+        {
+          "sourceId": "cnes:1091468",
+          "name": "Clinica Santa ANA Filial"
+        },
+        {
+          "sourceId": "cnes:2534754",
+          "name": "Consultorio Nossa Senhora do Rosario"
+        },
+        {
+          "sourceId": "cnes:9140972",
+          "name": "Ibgh"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    },
+    {
+      "point": [
+        -48.96860885620117,
+        -15.856843948364258
+      ],
+      "count": 5,
+      "examples": [
+        {
+          "sourceId": "overture:f30188d6-57ff-4759-88af-bccc6b5e1f01",
+          "name": "Fazenda Buriti"
+        },
+        {
+          "sourceId": "overture:82b0a142-4709-420d-a7dc-b85e6113e310",
+          "name": "Fazenda Fogaça-Ecovila Pirenópolis"
+        },
+        {
+          "sourceId": "overture:8be55a89-18fa-4781-9607-d8e53659e114",
+          "name": "Pousada Aconchego"
+        },
+        {
+          "sourceId": "overture:8ce28bf3-eb90-4076-953b-ebe83d19a4da",
+          "name": "Pousada Renascer Park"
+        },
+        {
+          "sourceId": "overture:0210bdcf-ed0b-4da0-9a8e-71c94f1b0754",
+          "name": "Pousada vila das oliveiras"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    },
+    {
+      "point": [
+        -49.06366729736328,
+        -15.928281784057617
+      ],
+      "count": 4,
+      "examples": [
+        {
+          "sourceId": "overture:acd12598-b452-463c-8dd2-ac2b1b4ac196",
+          "name": "Chacara Sombra Da Mata"
+        },
+        {
+          "sourceId": "overture:89b2f2e1-5b47-4a51-8a61-a6fd863b20ec",
+          "name": "Fazenda Mata Velha"
+        },
+        {
+          "sourceId": "overture:f89238dd-a966-494e-ab2f-54d239a11252",
+          "name": "Rancho do Juca"
+        },
+        {
+          "sourceId": "overture:5fdb9693-005f-42e3-802b-12bbfc88ed13",
+          "name": "Rancho Rio Das Pedras"
+        }
+      ],
+      "reason": "Ponto idêntico em nomes não relacionados indica centroide, arredondamento ou erro possível. Não usar como coordenada confirmada."
+    }
+  ],
+  "possibleOutsideMunicipality": [],
+  "reviewMatches": [
+    {
+      "sourceId": "osm:node:6658395832",
+      "sourceName": "Armazém Cerratense",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-armazem-cerratense",
+      "existingName": "Armazém Cerratense",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. dos Pirineus, 05 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:fd15a7ee-a2ee-4887-a762-dedd989a46c2",
+      "sourceName": "Armazém Cerratense",
+      "sourceCategory": "bares",
+      "sourceAddress": "Rua do Fuzil, Centro",
+      "existingId": "guia-armazem-cerratense",
+      "existingName": "Armazém Cerratense",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. dos Pirineus, 05 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:214809bf-0708-4f55-878b-33927c6e1fcc",
+      "sourceName": "As Flor",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua Prefeito Sizenando Jayme, 16",
+      "existingId": "guia-restaurante-as-flor",
+      "existingName": "Restaurante As Flôr",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Pref. Sizenando Jaime, 16 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d688f49c-6290-43ca-afcd-4fe36474cc49",
+      "sourceName": "Bambu's Gastrobar",
+      "sourceCategory": "bares",
+      "sourceAddress": "R. do Carmo, 02",
+      "existingId": "guia-bambu-s-gastrobar",
+      "existingName": "Bambu’s Gastrobar",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Carmo, n 02 – Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:926ea896-10ad-4ad5-a475-bb179a396495",
+      "sourceName": "Bar E Lanchonete Aldão",
+      "sourceCategory": "bares",
+      "sourceAddress": "Av. Benjamin Constant, 96",
+      "existingId": "guia-bar-e-lanchonete-aldao",
+      "existingName": "Bar E Lanchonete Aldão",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Benjamin Constant, 96 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e24f1471-61a0-44d5-b691-20b79d462c97",
+      "sourceName": "Barroco Restaurante - choperia",
+      "sourceCategory": "bares",
+      "sourceAddress": "R. Nossa Sra. do Rosário, 20",
+      "existingId": "guia-barroco-choperia-e-restaurante",
+      "existingName": "Barroco Choperia e Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário, 22 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:2656607174",
+      "sourceName": "Beco da Lua",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-beco-da-lua",
+      "existingName": "Restaurante Beco da Lua",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:99e18b3c-2aed-40ef-a32e-eff48b8c9e07",
+      "sourceName": "Bistro Arabe",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. do Bonfim, 44",
+      "existingId": "guia-bistro-arabe",
+      "existingName": "Bistrô Árabe",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Bonfim, 44 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3c2a0123-0b87-41df-b9f7-c472067dd903",
+      "sourceName": "Bistrô do Cheff",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Nossa Sra. do Rosário, 22",
+      "existingId": "guia-bistro-do-cheff",
+      "existingName": "Bistrô Do Cheff",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário, 22 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:560e2f8e-475f-4765-b446-ce739a639ae1",
+      "sourceName": "Boca do Forno Pizzaria",
+      "sourceCategory": "pizzarias",
+      "sourceAddress": "Av. Prefeito Luiz Gonzaga 126 vila alto do bonfim Pirenópolis - GO, 72980-000 , atendimento& - 981147278",
+      "existingId": "guia-boca-do-forno-pizzaria",
+      "existingName": "Boca do Forno Pizzaria",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Prefeito Luiz Gonzaga, 126 – Vila Alto do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658395438",
+      "sourceName": "Casa Aurora",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-casa-aurora",
+      "existingName": "Restaurante Casa Aurora",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário, 35 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:155d5bec-2045-4db5-9e3c-0b6198f611b4",
+      "sourceName": "Casa Ferreira",
+      "sourceCategory": "pensoes-e-hospedarias",
+      "sourceAddress": "R. Marinheiro, Qd 08 - Lt 16",
+      "existingId": "diretorio-pousada-casa-ferreira",
+      "existingName": "POUSADA CASA FERREIRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go 338 Km 47 A Esquerda Fazenda Mar E Guerra",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:113c7ee7-2b47-40f5-b2ce-0d94ffa94ef3",
+      "sourceName": "Casa Matutina",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua Da Prata N°02 - Centro (Praça Emanuel Jaime Lopes)",
+      "existingId": "diretorio-pousada-casa-matutina",
+      "existingName": "POUSADA CASA MATUTINA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Praca Emmanoel Jaime Lopes Numer 02 Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:13340530103",
+      "sourceName": "Cat- centro de atendimento ao turista",
+      "sourceCategory": "cultura",
+      "sourceAddress": "",
+      "existingId": "cat-centro-historico",
+      "existingName": "CAT — Centro de Atendimento ao Turista",
+      "existingCategory": "servicos",
+      "existingAddress": "Rua do Bonfim, s/n — Centro Histórico",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:c994760f-a4b6-4001-9879-de546de755cf",
+      "sourceName": "Cervejaria Casarão",
+      "sourceCategory": "bares",
+      "sourceAddress": "Estrada dos Pirineus",
+      "existingId": "guia-cervejaria-casarao",
+      "existingName": "Cervejaria Casarão",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rod. Parque dos Pirineus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:9c5fc276-ced1-43f5-abf3-8cffa3d4f974",
+      "sourceName": "Cervejaria Santa Dica",
+      "sourceCategory": "bares",
+      "sourceAddress": "R. Aurora, 31",
+      "existingId": "guia-cervejaria-santa-dica",
+      "existingName": "Cervejaria Santa Dica",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. Aurora, 31 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a76dfe25-667a-4282-b5f9-8efd336a5388",
+      "sourceName": "Chalés Terraviva",
+      "sourceCategory": "pensoes-e-hospedarias",
+      "sourceAddress": "Rua Padre Bernardo, Qd P1A",
+      "existingId": "diretorio-chales-terraviva",
+      "existingName": "CHALÉS TERRAVIVA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Padre Bernardo, S/N – Parque Jardim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e0e53340-d365-41a8-b082-b65dfe87ad48",
+      "sourceName": "Chico de Sá",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Nossa Sra. do Rosário, 2",
+      "existingId": "diretorio-pousada-chico-de-sa",
+      "existingName": "POUSADA CHICO DE SÁ",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua 05 Número 28/30 Vila Matutina",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:4ad4b215-340e-4ea5-9699-42592913265b",
+      "sourceName": "Chico de Sá Pousada",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. 05, 28",
+      "existingId": "diretorio-pousada-chico-de-sa",
+      "existingName": "POUSADA CHICO DE SÁ",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua 05 Número 28/30 Vila Matutina",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3385da8c-0a72-4745-8ee1-97b44497baf7",
+      "sourceName": "Cidade de Pedra",
+      "sourceCategory": "parques",
+      "sourceAddress": "Rua do Bonfim",
+      "existingId": "cidade-pedra",
+      "existingName": "Cidade de Pedra",
+      "existingCategory": "passeios",
+      "existingAddress": "Zona rural de Pirenópolis",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e6e5b67a-048c-46a8-8149-77fcc9b5fb21",
+      "sourceName": "Cozinha de Quintal",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua Luiz Gonzaga Jayme, 126",
+      "existingId": "guia-cozinha-de-quintal",
+      "existingName": "Cozinha de Quintal",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Pref. Luís Gonzaga, 84 – Vila Alto do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:80125cc5-e2e6-4fe3-a743-439dbc8c64b0",
+      "sourceName": "DOn Zé Pizzaria",
+      "sourceCategory": "pizzarias",
+      "sourceAddress": "R. 21 de Abril",
+      "existingId": "guia-don-ze-pizzaria-e-restaurante",
+      "existingName": "Don Zé Pizzaria e Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. 21 de Abril – Vila Anduzeiro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:2469274925",
+      "sourceName": "Dona Cida",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua do Carmo, 22A",
+      "existingId": "guia-dona-cida-restaurante",
+      "existingName": "Dona Cida Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Carmo, 22 – Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658395961",
+      "sourceName": "Empadão Goiano",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "2",
+      "existingId": "guia-empadao-goiano",
+      "existingName": "Empadão Goiano",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. Direita, 2 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:8313366317",
+      "sourceName": "Empório do Cerrado",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua do Rosário, 27",
+      "existingId": "emporio-do-cerrado",
+      "existingName": "Empório do Cerrado",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Rosário, 27, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a291c7bf-9e4f-4447-8ac4-f741caf305cd",
+      "sourceName": "Encontro Restaurante e Chopperia",
+      "sourceCategory": "bares",
+      "sourceAddress": "R. Des. Luís Campos Curado Fleuri, 1-77",
+      "existingId": "guia-encontro-restaurante-e-chopperia",
+      "existingName": "Encontro Restaurante E Chopperia",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Meia Lua, qd19 – lt 01 – Jardim Pirineus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:9aa86b24-2079-4c91-8765-21bfb25893a6",
+      "sourceName": "Encontro Restaurante e Chopperia",
+      "sourceCategory": "bares",
+      "sourceAddress": "Rua Luiz Gonzaga Jaime, 144",
+      "existingId": "guia-encontro-restaurante-e-chopperia",
+      "existingName": "Encontro Restaurante E Chopperia",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Meia Lua, qd19 – lt 01 – Jardim Pirineus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:4080572359",
+      "sourceName": "Espaço Eco",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-espaco-eco",
+      "existingName": "Restaurante Espaço Eco",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. Rui Barbosa, 3 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d8523838-a276-4742-bd27-c49e3fcc278b",
+      "sourceName": "Espaço Morro do Frota",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Abercio Ramos, R. Virgílio Godinho, Lote 6",
+      "existingId": "diretorio-pousada-espaco-morro-do-frota",
+      "existingName": "POUSADA ESPAÇO MORRO DO FROTA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Jardim Taquaral",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:27c8163c-bc44-4bbc-9ad6-5c27ace4f417",
+      "sourceName": "esquinaorestaurante",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rodovia GO 431•Km 01• Alto da Lapa",
+      "existingId": "guia-esquinao-restaurante",
+      "existingName": "Esquinão Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rodovia Go 431, SN Km 01 – Vila Boa",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:69c13006-005b-4065-b721-1eaeeadbf521",
+      "sourceName": "Estalagem Alter Real",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Bonsucesso, 03",
+      "existingId": "diretorio-pousada-estalagem-alter-real",
+      "existingName": "POUSADA ESTALAGEM ALTER REAL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Estrada Bom Sucesso, Km 03",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:7b101294-2368-4b6f-9c93-7501e73983ce",
+      "sourceName": "Estância dos Nobres",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-estancia-dos-nobres",
+      "existingName": "POUSADA ESTANCIA DOS NOBRES",
+      "existingCategory": "hospedagem",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:2ac5d1c2-c105-4d00-9018-bcc65eaeb373",
+      "sourceName": "Estancia Maria",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rodovia Jarbas Jayme - GO-431 Km 19",
+      "existingId": "diretorio-estancia-maria",
+      "existingName": "ESTÂNCIA MARIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go-431, 19",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ec89fd2a-6f1d-43ae-b6c3-fabc07788de4",
+      "sourceName": "Estrela d'Alva Pousada",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz Abadia de Pina",
+      "existingId": "diretorio-pousada-estrela-d-alva",
+      "existingName": "POUSADA ESTRELA D ALVA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luiz Abadia De Pina Qd 04 Lt 13 – Jardim Estrela D Alva",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:bb819f84-4ae3-4279-9896-7f4f231928d9",
+      "sourceName": "Forneria Pireneus Café",
+      "sourceCategory": "cafeterias",
+      "sourceAddress": "R. Pireneus, 41",
+      "existingId": "forneria-pireneus-cafe",
+      "existingName": "Forneria Pireneus Café",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua dos Pirineus, 41, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658377763",
+      "sourceName": "Garagem Comedoria",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-garagem-comedoria",
+      "existingName": "Garagem Comedoria",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário Galeria, Vila dos Mouros, 07",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:143155dd-1179-4d15-bf3d-3c1fb81a3b12",
+      "sourceName": "Haikai Jardim Gastronômico",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Nossa Sra. do Rosário, 28",
+      "existingId": "haikai-jardim-gastronomico",
+      "existingName": "Haikai Jardim Gastronômico",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Rosário, 28, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3596819478",
+      "sourceName": "Hostel Rua Direita",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-hostel-rua-direita",
+      "existingName": "HOSTEL RUA DIREITA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Direita, 68 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:804c1b25-fc96-4f3c-8df6-a5e4b48f9370",
+      "sourceName": "Ikabana Pousada",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Dom Emanuel",
+      "existingId": "diretorio-pousada-ikabana",
+      "existingName": "POUSADA IKABANA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Dom Emanuel, Qd. 3 Lote 4",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:16736902-0cd2-458b-ad2c-df7d05c4c358",
+      "sourceName": "joia do cerrado ecoturismo",
+      "sourceCategory": "agencias-de-viagens",
+      "sourceAddress": "R. JK, 41",
+      "existingId": "joia-cerrado-ecoturismo",
+      "existingName": "Joia do Cerrado Ecoturismo",
+      "existingCategory": "servicos",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:8df26ec8-c616-4205-928b-9d70d1c1dc38",
+      "sourceName": "La Chica",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua Aurora n0, 09",
+      "existingId": "guia-la-chica",
+      "existingName": "La Chica",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Centro Histórico, R. Aurora, 09 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658349561",
+      "sourceName": "Lá em Casa",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-la-em-casa",
+      "existingName": "Lá em Casa",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Rosário – n° 32 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1df1e11e-7952-48da-a304-19d69813f0a3",
+      "sourceName": "Maiale Empório e Restaurante",
+      "sourceCategory": "emporios-e-produtos-naturais",
+      "sourceAddress": "Rua do Rosário, 34",
+      "existingId": "maiale-emporio-restaurante",
+      "existingName": "Maiale Empório e Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Rosário, 34, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e79d5ea0-5f40-4115-aed2-ee723053f875",
+      "sourceName": "Marinho Restaurante",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua do Karmo, 32",
+      "existingId": "marinho-restaurante",
+      "existingName": "Marinho Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Aurora, 27, Centro, Pirenópolis – GO, 72980-000",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:350be569-d142-4701-a46f-b0feffc2fd97",
+      "sourceName": "Montserrat Gastronomia Restaurante",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Ramalhuda, 11",
+      "existingId": "montserrat-gastronomia",
+      "existingName": "Montserrat Gastronomia",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Ramalhuda, 11, Pirenópolis – GO, 72980-000",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3378287710",
+      "sourceName": "Morro Alto Turismo",
+      "sourceCategory": "agencias-de-viagens",
+      "sourceAddress": "Rua Direita, 27",
+      "existingId": "morro-alto-turismo",
+      "existingName": "Morro Alto Turismo",
+      "existingCategory": "servicos",
+      "existingAddress": "Rua Olivia de Pina, quadra 10, lote 4 — Vila Zizito Pompeu",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1781891f-f462-4e6d-8ddc-b005be4b1cf3",
+      "sourceName": "Morro Alto Turismo",
+      "sourceCategory": "agencias-de-viagens",
+      "sourceAddress": "Rua Direita, 71",
+      "existingId": "morro-alto-turismo",
+      "existingName": "Morro Alto Turismo",
+      "existingCategory": "servicos",
+      "existingAddress": "Rua Olivia de Pina, quadra 10, lote 4 — Vila Zizito Pompeu",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:717389d4-690e-4d38-a743-c63e6f2d811a",
+      "sourceName": "Museu das Cavalhadas",
+      "sourceCategory": "cultura",
+      "sourceAddress": "Rodovia Estadual Deputado Frederico Jaime",
+      "existingId": "museu-cavalhadas",
+      "existingName": "Museu das Cavalhadas",
+      "existingCategory": "passeios",
+      "existingAddress": "Rua Direita, 39 — Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:7dabf098-7142-436e-87bc-caa8f75d934d",
+      "sourceName": "Orla Morada do Sol",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Chacara João Leite, SN",
+      "existingId": "diretorio-pousada-orla-morada-do-sol",
+      "existingName": "POUSADA ORLA MORADA DO SOL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Chacara João Leite, Sn",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ad5430f9-34a8-446c-8d74-caa9d4878b1a",
+      "sourceName": "Passiflora Cantina Vegetariana",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. do Bonfim, 25",
+      "existingId": "guia-passiflora-cantina-vegetariana",
+      "existingName": "Passiflora Cantina Vegetariana",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Bonfim, 35 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:5222135322",
+      "sourceName": "Pé di café",
+      "sourceCategory": "cafeterias",
+      "sourceAddress": "21",
+      "existingId": "pe-di-cafe",
+      "existingName": "Pé di Café",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Aurora, 21, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ae808151-05d9-49d0-a8f7-9ed356661141",
+      "sourceName": "Pé di Café",
+      "sourceCategory": "cafeterias",
+      "sourceAddress": "Rua Aurora, 21",
+      "existingId": "pe-di-cafe",
+      "existingName": "Pé di Café",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Aurora, 21, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:way:225049454",
+      "sourceName": "Pedreiras",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "mapa-pedreiras",
+      "existingName": "Pedreiras",
+      "existingCategory": "passeios",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:75f4fc1b-efb5-44a7-8dcf-5ff9e2fa8c62",
+      "sourceName": "Pedreiras",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua Santa Luíza",
+      "existingId": "mapa-pedreiras",
+      "existingName": "Pedreiras",
+      "existingCategory": "passeios",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ea143981-9262-4328-ab6a-bd10f5a414bb",
+      "sourceName": "Pedreiras Restaurante",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rodovia dos Pirineus - Siga pelo anel viário por 4km",
+      "existingId": "mapa-pedreiras",
+      "existingName": "Pedreiras",
+      "existingCategory": "passeios",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:acaf5352-0cf4-4e42-be74-a8e963b4f100",
+      "sourceName": "Pillares",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Fazenda Lavras do Abade zona rural",
+      "existingId": "mapa-pillares",
+      "existingName": "Pillares",
+      "existingCategory": "passeios",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a34450dc-aba9-46a0-98ef-3ca4a671c5b1",
+      "sourceName": "Piriadventure",
+      "sourceCategory": "guias-de-turismo",
+      "sourceAddress": "Av. Meia Lua, Qd 1, Lt 26",
+      "existingId": "piriadventure",
+      "existingName": "PiriAdventure",
+      "existingCategory": "servicos",
+      "existingAddress": "Avenida Meia Lua, quadra 01, lote 26 — Jardim Pireneus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:4079427116",
+      "sourceName": "Pitoresco Café",
+      "sourceCategory": "cafeterias",
+      "sourceAddress": "",
+      "existingId": "guia-pitoresco-cafe",
+      "existingName": "Pitoresco Café",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Rui Barbosa – 110 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:869d6536-ba06-4f60-b54c-8df91e755e4a",
+      "sourceName": "Pizzaria do Alemão",
+      "sourceCategory": "pizzarias",
+      "sourceAddress": "R. Pireneus, 33",
+      "existingId": "guia-pizzaria-do-alemao",
+      "existingName": "Pizzaria do Alemão",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. dos Pirineus, 33",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:40aee207-8fec-4998-a63e-2c655fbbeb52",
+      "sourceName": "Pizzas Trotamundus",
+      "sourceCategory": "pizzarias",
+      "sourceAddress": "R. Nossa Sra. do Rosário",
+      "existingId": "guia-pizzas-trotamundus",
+      "existingName": "Pizzas Trotamundus",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Rosário – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:7053562a-6480-475a-9dfb-25caa60e3acf",
+      "sourceName": "Pousada Aliança",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Residencial Morro de - R. três, R. Santa Bárbara",
+      "existingId": "diretorio-pousada-alianca",
+      "existingName": "POUSADA ALIANÇA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua 3 Qd. 04 Lt.16 Residencial Morro De Santa Barbara",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:aba85922-723f-4af5-a647-c6884c874596",
+      "sourceName": "Pousada Aliany Lobo",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Pref. Luís Gonzaga, 48",
+      "existingId": "diretorio-pousada-aliany-lobo",
+      "existingName": "POUSADA ALIANY LOBO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Av. Pref. Luís Gonzaga, 48 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:7e7b8575-ad7b-4cce-9ba7-57a144ca1405",
+      "sourceName": "Pousada Arraial das Cores",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Tapajós, Quadra 15, Lote 4, Setor Meia Ponte",
+      "existingId": "diretorio-pousada-arraial-das-cores",
+      "existingName": "POUSADA ARRAIAL DAS CORES",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Caetés, 01 – Q.15 Lt – St. Meia Ponte",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e23e6d8a-2004-4888-80f1-2d817f6181b1",
+      "sourceName": "Pousada Arvorear",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rodovia  GO - 225, Km  7,7",
+      "existingId": "diretorio-pousada-arvorear",
+      "existingName": "POUSADA ARVOREAR",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go 225 Km 7.7 Morro Alto",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3b402c99-a33a-40c2-ace1-208f2bdbb559",
+      "sourceName": "Pousada Arvoredo",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Abércio Ramos Godinho, 15 - Quadra 07, Lote",
+      "existingId": "pousada-arvoredo",
+      "existingName": "Pousada Arvoredo",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Abércio Ramos Godinho, 15",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:6a68a21a-5cff-49c3-9af1-edcfe60611b7",
+      "sourceName": "Pousada Auxiliadora Jaime",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Benjamin Constant, n. 3",
+      "existingId": "diretorio-pousada-auxiliadora-jaime",
+      "existingName": "POUSADA AUXILIADORA JAIME",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Av. Benjamin Constant, N. 3 – Centro,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:c0d6568d-d94f-4e08-b686-ae0a8689e59f",
+      "sourceName": "Pousada Batihá",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Ramalhuda, 112",
+      "existingId": "diretorio-pousada-batiha",
+      "existingName": "POUSADA BATIHÁ",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Ramalhuda, 112 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d379d8b1-7152-462e-bb9d-cbba4b561363",
+      "sourceName": "Pousada Betta",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Gerdeão de Siqueira - Quadra 10 - Lote 7",
+      "existingId": "diretorio-pousada-betta",
+      "existingName": "POUSADA BETTA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Gerdeão De Siqueira – Quadra 10 – Lote 7",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:89a0c2fd-9915-4e6d-8a3e-7c9759a912e3",
+      "sourceName": "Pousada Bougainville",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Hilário Amorim, Quadra 1 - Lote 15",
+      "existingId": "diretorio-pousada-bougainville",
+      "existingName": "POUSADA BOUGAINVILLE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Hilario De Amorim, Qd 01 Lt 15,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:2c838bb1-8d62-452e-9d8b-abc0e5069b59",
+      "sourceName": "Pousada Canto dos Passaros",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Abércio Ramos, 493-569",
+      "existingId": "diretorio-pousada-canto-dos-passaros",
+      "existingName": "POUSADA CANTO DOS PASSAROS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Abercio Ramos Godinho Qd 09 Lt 08 Jardim Taquaral",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e17c35ba-9bd8-43f5-86be-1fc1cd896026",
+      "sourceName": "Pousada Carvalho",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-carvalho",
+      "existingName": "POUSADA CARVALHO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua L Qd.01 Lt.09 Vila Matutina,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ddbdd2d3-fab0-409f-bae8-070a32464551",
+      "sourceName": "Pousada Casa Ferreira",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Fazenda Mar e Guerra Go-338 Km 47 Zona Rural",
+      "existingId": "diretorio-pousada-casa-ferreira",
+      "existingName": "POUSADA CASA FERREIRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go 338 Km 47 A Esquerda Fazenda Mar E Guerra",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:4567487889",
+      "sourceName": "Pousada Casa Grande",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua Aurora, 41",
+      "existingId": "casagrande-pousada",
+      "existingName": "CasaGrande Pousada",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Aurora, 41 — Centro Histórico, CEP 72980-000",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:834cae36-f14d-4499-a97e-94e1e7ace359",
+      "sourceName": "Pousada Casa Grande",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Aurora, 41",
+      "existingId": "casagrande-pousada",
+      "existingName": "CasaGrande Pousada",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Aurora, 41 — Centro Histórico, CEP 72980-000",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e800feca-f679-4a90-9efb-7f0daff2ec13",
+      "sourceName": "Pousada Cascata de Pedra",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "GO-225",
+      "existingId": "diretorio-pousada-cascata-de-pedra",
+      "existingName": "POUSADA CASCATA DE PEDRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go225",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3c3ced3c-3976-48c2-accb-884fe2fd6796",
+      "sourceName": "Pousada Casebre",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Teodomiro da Veiga",
+      "existingId": "diretorio-pousada-casebre",
+      "existingName": "POUSADA CASEBRE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Teodomiro Da Veiga, Qd. 4 Lt. 11",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:8512103c-88d3-4553-b858-b4bcbe65a53b",
+      "sourceName": "Pousada Cavaleiro dos Pireneus",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Estrada do Bonsucesso - Km.2, 0",
+      "existingId": "cavaleiro-dos-pireneus",
+      "existingName": "Pousada Cavaleiro dos Pireneus",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Estrada Bonsucesso, km 1,5 — Zona Rural, CEP 72988-899",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:cbe8c880-3916-4505-b937-b0478a627f74",
+      "sourceName": "Pousada Corte Dei Fiori",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Dário Mendonça, qd. 8, lt. 1 (Jardim Taquaral)",
+      "existingId": "diretorio-pousada-corte-dei-fiori",
+      "existingName": "POUSADA CORTE DEI FIORI",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Dario Menonca, Quadra 8 N°01",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:40c7445c-b910-406a-bb06-833f23717d33",
+      "sourceName": "Pousada da Mata",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Chácara Córrego do Coelho Rodovia Parque dos Pirineus, s/n Morro dos, R. dos Pirineus",
+      "existingId": "diretorio-pousada-da-mata",
+      "existingName": "POUSADA DA MATA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Chácara Córrego Do Coelho",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658419821",
+      "sourceName": "Pousada das Cavalhadas",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-das-cavalhadas",
+      "existingName": "POUSADA DAS CAVALHADAS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Praça Da Matriz, 1",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:54b21598-1bfb-4a89-9e61-f76f9e73e766",
+      "sourceName": "Pousada Das Orquídeas",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Aurora , 49 A",
+      "existingId": "diretorio-pousada-das-orquideas",
+      "existingName": "POUSADA DAS ORQUÍDEAS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Aurora, 49 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:fe81367c-37e4-45c0-bef9-6308b3368120",
+      "sourceName": "Pousada Delícias do Mar",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-delicias-do-mar",
+      "existingName": "POUSADA DELÍCIAS DO MAR",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Niquelandia, Qd 3 Lt 24",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:2963329722",
+      "sourceName": "Pousada do Abacateiro",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua Pireneus número 61, 61",
+      "existingId": "diretorio-pousada-do-abacateiro",
+      "existingName": "POUSADA DO ABACATEIRO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Dos Pirineus, 61 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:22b4bc94-6428-48e8-8d73-395e79251e17",
+      "sourceName": "Pousada do Abacateiro",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Pireneus, 61",
+      "existingId": "diretorio-pousada-do-abacateiro",
+      "existingName": "POUSADA DO ABACATEIRO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Dos Pirineus, 61 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:83058e9a-dffb-43f9-9b39-53c4a55fd22a",
+      "sourceName": "Pousada do Irlandês",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Tupi",
+      "existingId": "diretorio-pousada-do-irlandes",
+      "existingName": "POUSADA DO IRLANDÊS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Tupi, Q. 6, L. 9 Ao 12, S/N,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658420330",
+      "sourceName": "Pousada do Mestre",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-do-mestre",
+      "existingName": "POUSADA DO MESTRE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Bomsucesso, Q1, Lt 01",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:f967afe2-f2c6-44d0-8e82-72b7ed7eb9fc",
+      "sourceName": "Pousada do Professor",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Jaraguá, Quadra 4 lote 1",
+      "existingId": "diretorio-pousada-do-professor",
+      "existingName": "POUSADA DO PROFESSOR",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Jaraguá Q P-4 L 1, Jardim Brasília,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:52d08964-4209-4cb8-ad1e-8d6d00cd0ea7",
+      "sourceName": "Pousada do Sobrado",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Rui Barbosa, s/n",
+      "existingId": "diretorio-pousada-do-sobrado",
+      "existingName": "POUSADA DO SOBRADO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Rui Barbosa, S/N – Centro,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:62bc99c4-fa66-4f6e-9bfc-88645e944244",
+      "sourceName": "Pousada Dois Anjos",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Tiradentes Quadra, 6",
+      "existingId": "diretorio-pousada-dois-anjos",
+      "existingName": "POUSADA DOIS ANJOS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Tiradentes, Qd 06 Lt02 – Vila Cintra",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:accf2ae4-6bfe-4892-b9e1-82f7e9084f4a",
+      "sourceName": "Pousada Dona Bili",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "GO 338 Fazenda Barro Branco/Barbosa",
+      "existingId": "diretorio-pousada-dona-bili",
+      "existingName": "POUSADA DONA BILI",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go 338 Fazenda Barco Branco (Antes Do Posto Policial) Br, Go-338",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3259068208",
+      "sourceName": "Pousada Dona Geni",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-dona-geni",
+      "existingName": "POUSADA DONA GENI",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pireneus 29",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:cbbdd796-3386-4ce3-9ee2-106b8cd20a88",
+      "sourceName": "Pousada Dona Geni",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Beco Pireneus, 29",
+      "existingId": "diretorio-pousada-dona-geni",
+      "existingName": "POUSADA DONA GENI",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pireneus 29",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:94e81082-0f5a-4be2-9e71-2929e9c4deda",
+      "sourceName": "Pousada dos Sonhos",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Benjamin Constant, 41",
+      "existingId": "pousada-dos-sonhos",
+      "existingName": "Pousada dos Sonhos",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Benjamim Constant, 41 — Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:be79b4df-bffc-48e0-850c-c2dc98e9c6c5",
+      "sourceName": "Pousada e Camping Beira Rio",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Pousada e Camping Beira Rio",
+      "existingId": "diretorio-pousada-e-camping-beira-rio",
+      "existingName": "POUSADA E CAMPING BEIRA RIO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:5ddf1af1-7938-4607-96a8-acb1c6349014",
+      "sourceName": "Pousada Encanto dos Anjos",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Fazenda Mar e Guerra GO-338 Zona Rural",
+      "existingId": "diretorio-pousada-encanto-dos-anjos",
+      "existingName": "POUSADA ENCANTO DOS ANJOS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Mar E Guerra, 07 G0 338 Zona Rural",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:610657b4-b308-4764-9fa8-27030f49f08d",
+      "sourceName": "Pousada Encanto dos Anjos",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Fazenda Mar e Guerra GO-338 Zona Rural",
+      "existingId": "diretorio-pousada-encanto-dos-anjos",
+      "existingName": "POUSADA ENCANTO DOS ANJOS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Mar E Guerra, 07 G0 338 Zona Rural",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:41487852-a399-4c87-842f-59080b5a25ef",
+      "sourceName": "Pousada Estrela Guia",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua José Hermano da Conceicao, Q.3",
+      "existingId": "diretorio-pousada-estrela-guia",
+      "existingName": "POUSADA ESTRELA GUIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Hermano Da Conceição N 17",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a7329b87-08b4-4b51-998f-3aad43938183",
+      "sourceName": "Pousada Estrela Matutina",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. da Prata",
+      "existingId": "diretorio-pousada-estrela-matutina",
+      "existingName": "POUSADA ESTRELA MATUTINA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Da Prata, S/N,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3d46293c-3efd-4308-882c-9b3cad64cf75",
+      "sourceName": "Pousada Fênix",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Luiz Fleury de Campos Curado, 01 - Lote 04, Quadra 01",
+      "existingId": "pousada-fenix",
+      "existingName": "Pousada Fênix",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luiz Fleury de Campos Curado, Quadra 1, Lote 4 — Vila Pompeu, CEP 72980-655",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1a3639c4-f682-43c0-966c-cafc909e3932",
+      "sourceName": "Pousada Flores do Carmo",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Maj. Sebastião Pompeu, Quadra 2 Lote 12",
+      "existingId": "diretorio-pousada-flores-do-carmo",
+      "existingName": "POUSADA FLORES DO CARMO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Maj. Sebastião Pompeu, Quadra 2 – Lote 12 – Vila Pompeu",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:b9d4a5cc-4b2f-45eb-a88b-e5076e3b2128",
+      "sourceName": "Pousada Flores do Cerrado",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Caparaó",
+      "existingId": "pousada-flores-do-cerrado",
+      "existingName": "Pousada Flores do Cerrado",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Tupinambás, Quadra 11, Lotes 15/16 — Setor Meia Ponte (Bonfim), CEP 72982-120",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658419416",
+      "sourceName": "Pousada Floresta",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-floresta",
+      "existingName": "POUSADA FLORESTA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luiz Gonzaga Jayme 63c Setor Alto Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:007ce564-743f-48de-a105-189273b74217",
+      "sourceName": "Pousada Gold",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua José Gabriel, 34",
+      "existingId": "pousada-gold",
+      "existingName": "Pousada Gold",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua José Gabriel, 34 — Jardim Taquaral",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:f810ef6e-a23e-4c9e-bf7e-5e4ab7f2542a",
+      "sourceName": "Pousada Havila",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Pernambuco Quadra 07 Lote 17/18 morro Santa Barbara no fundo da igreja catolica Igreja, Av. Santa Bárbara",
+      "existingId": "diretorio-pousada-havila",
+      "existingName": "POUSADA HAVILA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pernambuco Quadra 07 Lote 17/18 Morro Santa Barbara No Fundo Da Igreja Catolica Igreja Santa Barbara",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:b5f4a2df-1fe5-4ffc-83ed-898800359328",
+      "sourceName": "Pousada Haylon",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua dos Pireneus, 53",
+      "existingId": "diretorio-pousada-haylon",
+      "existingName": "POUSADA HAYLON",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pireneus N. 53",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:8751334217",
+      "sourceName": "Pousada Jardim das Flores",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-jardim-das-flores",
+      "existingName": "POUSADA JARDIM DAS FLORES",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Situada No Município De Pirenópolis, No Povoado De Radiolândia/Go.Nossa Pousada Está No Caminho De Cora Coralina.",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:00d27e57-8ce0-4876-9f41-396ceb464757",
+      "sourceName": "Pousada Jb",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Benjamim Constant, QUADRA28",
+      "existingId": "diretorio-pousada-jb",
+      "existingName": "POUSADA JB",
+      "existingCategory": "hospedagem",
+      "existingAddress": "7, Av. Benjamin Constant, 1 – Vila Anduzeiro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d7b72ba3-425a-4fee-a08a-e03c921a6f7c",
+      "sourceName": "Pousada La Luna dos Pireneus",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Jaraguá, Quadra P4, Lote 02, s/n",
+      "existingId": "diretorio-pousada-la-luna-dos-pireneus",
+      "existingName": "POUSADA LA LUNA DOS PIRENEUS –",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Jaraguá Quadra P4 Lote 2 Park Jardim Brasília",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:086b1c39-72ad-41a2-a3d6-531e2405bfb1",
+      "sourceName": "Pousada Lara",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Direita, 11",
+      "existingId": "diretorio-pousada-lara",
+      "existingName": "POUSADA LARA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Direita N11 Centro Historico (Proximo A Igreja Matriz)",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ed046b14-125f-4fd2-9482-cc195d947075",
+      "sourceName": "Pousada Luna Zen",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rodovia GO 225 KM 04",
+      "existingId": "diretorio-pousada-luna-zen",
+      "existingName": "POUSADA LUNA ZEN",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rodovia Go-225, Km 04, Lote 1, S/N – Zona Rural, Saída Para Corumbá",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:5c552234-4bf1-43b9-b3d4-e500e8cf7175",
+      "sourceName": "Pousada Luz do Oriente",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Santa Luzia, Qd. A - Lt. 04",
+      "existingId": "diretorio-pousada-luz-do-oriente",
+      "existingName": "POUSADA LUZ DO ORIENTE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Santa Luzia, Qd. A – Lt. 04 – Res. Santa Luzia",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:32fe1e7b-7b18-4b9c-a405-c6895abca5d9",
+      "sourceName": "Pousada Miranda",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Radiolândia",
+      "existingId": "diretorio-pousada-miranda",
+      "existingName": "POUSADA MIRANDA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Cidade: Radiolândia-Pirenopolis, Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:0c306be0-75a1-4043-ba0f-73b7e1a79881",
+      "sourceName": "Pousada Morais",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz Gonzaga Jaime",
+      "existingId": "diretorio-pousada-morais",
+      "existingName": "POUSADA MORAIS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Av. Pref. Luís Gonzaga, 46 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a2ffe204-24de-4cb1-9722-fb7d58fd77a4",
+      "sourceName": "Pousada Morro do Frota",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Travessa Sergio Mota Qd0 Lt3",
+      "existingId": "diretorio-pousada-morro-do-frota",
+      "existingName": "POUSADA MORRO DO FROTA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Travessa Sérgio Mota Qd Única Lt 3,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d13ded0d-b36a-467f-b0d9-260cd332c51b",
+      "sourceName": "Pousada Muralha",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Matutina, 24",
+      "existingId": "diretorio-pousada-muralha",
+      "existingName": "POUSADA MURALHA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Matutina, 24 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:623d6085-8bef-4281-84a3-3864d0c6cf65",
+      "sourceName": "Pousada Orla Morada Do Sol",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Osman Leite, 3",
+      "existingId": "diretorio-pousada-orla-morada-do-sol",
+      "existingName": "POUSADA ORLA MORADA DO SOL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Chacara João Leite, Sn",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:63d4c9e7-bb42-4528-bfe6-fa7a19a0101f",
+      "sourceName": "Pousada Planalto",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Benjamin Constant",
+      "existingId": "diretorio-pousada-planalto",
+      "existingName": "POUSADA PLANALTO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "22 Avenida Benjamin Constant",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a205aeb5-61c2-499a-8b18-9a7ca284eb1a",
+      "sourceName": "Pousada Planalto",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Av. Benjamin Constant, 22",
+      "existingId": "diretorio-pousada-planalto",
+      "existingName": "POUSADA PLANALTO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "22 Avenida Benjamin Constant",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:0e20cb1a-2a8a-46b8-a8b8-b2f4c3c98d72",
+      "sourceName": "Pousada Pollyana",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz D Abadia de Pina",
+      "existingId": "diretorio-pousada-pollyana",
+      "existingName": "POUSADA POLLYANA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luiz D Abadia De Pina, S/N Quadra 04 Lote 08",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3635aca9-0c76-40d7-956d-17fc2c12ecf3",
+      "sourceName": "Pousada Por do Sol",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Gedeao de Siqueira - Quadra, 10",
+      "existingId": "diretorio-pousada-por-do-sol",
+      "existingName": "POUSADA POR DO SOL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Benedito Pompeu De Pina Esquina",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:95936381-5bba-4c79-a372-7fda57d61770",
+      "sourceName": "Pousada Pouso do Sô Vigário",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Nova, 25",
+      "existingId": "pouso-do-so-vigario",
+      "existingName": "Pouso do Sô Vigário",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Nova, 25 — Centro Histórico",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:513f1ee6-5c27-4cff-b0c3-c7201048f02b",
+      "sourceName": "Pousada Pouso Vitoria",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-pouso-vitoria",
+      "existingName": "POUSADA POUSO VITORIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua São Judas Tadeu 20 Quadra 29, Lote 0",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:4d94f042-c094-41c7-9b99-976bdefae725",
+      "sourceName": "Pousada Raio de Luz",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "GO-338, km 44",
+      "existingId": "diretorio-pousada-raio-de-luz",
+      "existingName": "POUSADA RAIO DE LUZ",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Go 338, Km 5",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d2287344-0c78-4f00-9c46-9036fcd5caa1",
+      "sourceName": "Pousada Rancho do João",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luis Gonzaga Jayme, Q.2 L.14",
+      "existingId": "diretorio-pousada-rancho-do-joao",
+      "existingName": "POUSADA RANCHO DO JOÃO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luis Gonzaga Jayme, Q.2 L.14,",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1c2864b7-cb55-4ead-817b-cac259ade091",
+      "sourceName": "Pousada Rancho do Ralf",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Benjamin Constant, 17",
+      "existingId": "pousada-rancho-do-ralf",
+      "existingName": "Pousada Rancho do Ralf",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Benjamim Constant, 17 — Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1d7171c4-0857-49d4-bfbb-a608c39a95b6",
+      "sourceName": "Pousada Recanto",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-recanto",
+      "existingName": "POUSADA RECANTO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua São Judas Tadeu, 04",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:721f415d-abb8-4bee-9743-f75279429846",
+      "sourceName": "Pousada Recanto do Boia",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Casa 2 Rua Goiabal - Residencial Sta Luzia",
+      "existingId": "diretorio-pousada-recanto-do-boia",
+      "existingName": "POUSADA RECANTO DO BOIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Goiás – Alto Da Lapa",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:6aaa930b-0678-42a9-974b-75d7268747da",
+      "sourceName": "Pousada Recanto Dos Leões",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. 8, s/n",
+      "existingId": "diretorio-pousada-recanto-dos-leoes",
+      "existingName": "POUSADA RECANTO DOS LEÕES",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua 8 Quadra C Lote 11",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3ffe8e32-1c26-42d4-81ef-96c2883d6422",
+      "sourceName": "Pousada Recanto dos Manacás",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-recanto-dos-manacas",
+      "existingName": "POUSADA RECANTO DOS MANACÁS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Br 070",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d88b4801-b13a-4166-af3a-7df8da0c3172",
+      "sourceName": "Pousada Recanto dos Pássaros",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz Gonzaga Jaime",
+      "existingId": "diretorio-pousada-recanto-dos-passaros",
+      "existingName": "POUSADA RECANTO DOS PÁSSAROS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Luiz Gonzaga Jayme Quadra 01, Lote 01, Alto Do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:8f79002f-5acf-482f-b36b-7d27148e2e85",
+      "sourceName": "Pousada Reis",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "pousada Reis - Rua Asdrúbal Jaime Qd. 01 It. 09",
+      "existingId": "diretorio-pousada-reis",
+      "existingName": "POUSADA REIS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Asdrúbal Jaime Qd. 01 It. 09 Pousada Reis",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:70a359ea-ba27-4b14-a335-53e7f58bff43",
+      "sourceName": "Pousada Rex Hotel",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Praça da Matriz, 15",
+      "existingId": "diretorio-hotel-rex",
+      "existingName": "HOTEL REX",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Praça Da Matriz, 15 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:28dc3089-01bf-4a65-828e-2c7687a06e8b",
+      "sourceName": "Pousada Rio das almas",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Biquinha, 109-147",
+      "existingId": "diretorio-pousada-rio-das-almas",
+      "existingName": "POUSADA RIO DAS ALMAS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pireneus, No 81 Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3d250bed-baa0-418e-9e43-8731e324be72",
+      "sourceName": "Pousada Rio das Almas",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Pireneus, 81",
+      "existingId": "diretorio-pousada-rio-das-almas",
+      "existingName": "POUSADA RIO DAS ALMAS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Pireneus, No 81 Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e77e6f4d-3201-4ea2-9ceb-547256fa04b6",
+      "sourceName": "Pousada Serra",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz Gonzaga Jaime, 2",
+      "existingId": "diretorio-pousada-serra",
+      "existingName": "POUSADA SERRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Prefeito Luís Gonzaga Jayme 83 – Vila Alto Do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e77e6f4d-3201-4ea2-9ceb-547256fa04b6",
+      "sourceName": "Pousada Serra",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Luiz Gonzaga Jaime, 2",
+      "existingId": "guia-restaurante-serra",
+      "existingName": "Restaurante Serra",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. dos Pirineus, 19 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1a9900d1-6ed0-4ea7-b328-ba415bb32988",
+      "sourceName": "Pousada Suprema",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Virgílio Godinho, s/n",
+      "existingId": "diretorio-pousada-suprema",
+      "existingName": "POUSADA SUPREMA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Virgílio Godinho, S/N – Jardim Taquaral",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a3c6606b-5819-4bda-987a-68990bf4eb7e",
+      "sourceName": "Pousada Tajupá",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Quatro",
+      "existingId": "pousada-tajupa",
+      "existingName": "Pousada Tajupá",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Neco Mendonça, Quadra 65, Lote 33 — CEP 72980-095",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a59362c1-cc1e-44c7-8a3b-cf81c17fc269",
+      "sourceName": "Pousada Tajupá",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Quatro - Centro",
+      "existingId": "pousada-tajupa",
+      "existingName": "Pousada Tajupá",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Neco Mendonça, Quadra 65, Lote 33 — CEP 72980-095",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:107f3f39-294e-4c03-8336-9fb1e2ffc540",
+      "sourceName": "Pousada Templários",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Carajás",
+      "existingId": "diretorio-pousada-templarios",
+      "existingName": "POUSADA TEMPLÁRIOS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Carajás Quadra 10 Lote 01 Setor Meia Ponte",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:9a20bac9-6242-4416-8118-d5d7f347c0c6",
+      "sourceName": "Pousada Tia Côca",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-tia-coca",
+      "existingName": "POUSADA TIA CÔCA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Hilario De Amorim, Qd. 1 Lote 10",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:ee325030-1fec-413a-8e53-a673dafd8091",
+      "sourceName": "Pousada Tia Ilda",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Ipe S/N, Quadra, 1",
+      "existingId": "diretorio-pousada-tia-ilda",
+      "existingName": "POUSADA TIA ILDA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Ipê S/N, Quadra 1, Lote 22/23",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:13873e4d-3227-4c3f-8417-d1044f7cca82",
+      "sourceName": "Pousada Tião da Morena",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Major Sebastião Pompeu",
+      "existingId": "diretorio-pousada-tiao-da-morena",
+      "existingName": "POUSADA TIÃO DA MORENA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Major Sebastião Pompeu, Qd. 3 Lote 11",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:eeb00f49-b602-4004-bb0c-36426622bdd7",
+      "sourceName": "Pousada Trilha do Sol",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Angico Lote 02 Quadra 07",
+      "existingId": "diretorio-pousada-trilha-do-sol",
+      "existingName": "POUSADA TRILHA DO SOL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Angico Residencial Santa Luzia, Lote 02, Quadra 07",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:5c97b7c3-004d-4079-b586-4f39ff1d6959",
+      "sourceName": "Pousada Tropical",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Goiás Quadra 13 Lote 11",
+      "existingId": "diretorio-pousada-tropical",
+      "existingName": "POUSADA TROPICAL",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Goiás Quadra 13 Lote 11 – Residencial Morro Santa Bárbara",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:85115512-e5b6-4a37-b070-a4d1392d1720",
+      "sourceName": "Pousada Verdes Encantos",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Rua Hilário Amorim",
+      "existingId": "diretorio-pousada-verdes-encantos",
+      "existingName": "POUSADA VERDES ENCANTOS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Hilário Amorim, Q.5 L. 28 – 29 – Vila Alto Do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:5545b763-b4ce-44a4-823a-d97cacf8c835",
+      "sourceName": "Pousada Vila Cintra",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Mato do Sobrado Quadra1 lote2A bairro",
+      "existingId": "diretorio-pousada-vila-cintra",
+      "existingName": "POUSADA VILA CINTRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Mato Do Sobrado Quadra1 Lote2a Bairro Vila Cintra",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:926408d2-f978-40f4-bdeb-afbd03f50d1a",
+      "sourceName": "Pousada Villa Bia",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua do Carmo Quadra, 36",
+      "existingId": "pousada-villa-bia",
+      "existingName": "Pousada Villa Bia",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua do Carmo, 36 — Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:500fc740-8965-4920-a11e-91efc7994521",
+      "sourceName": "Pousada Villa das Pedras",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rodovia GO-225, km 4 s/n Zona Rural",
+      "existingId": "villa-das-pedras",
+      "existingName": "Pousada Villa das Pedras",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rodovia GO-225, km 4",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:aa2b1a8b-ef08-4e7d-8788-666bf943ae50",
+      "sourceName": "Pousada Villa do Comendador",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "villa-do-comendador",
+      "existingName": "Villa do Comendador",
+      "existingCategory": "hospedagem",
+      "existingAddress": "GO-431, km 25 — Zona Rural",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:60a3cc32-4f7a-4165-9ca0-b3fa45f0a143",
+      "sourceName": "Pousada Villa Mariana",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Benedito Pina, 8",
+      "existingId": "diretorio-pousada-villa-mariana",
+      "existingName": "POUSADA VILLA MARIANA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Benedito De Pina, 8",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:fbcd5940-35c2-488b-8c06-4874427440fe",
+      "sourceName": "Pousada Vivenda Verde",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua do Rosário, 14",
+      "existingId": "diretorio-pousada-vivenda-verde",
+      "existingName": "POUSADA VIVENDA VERDE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Do Rosário, 14 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:6e53c992-52a0-45bd-895a-01747215e505",
+      "sourceName": "Pousada Zoe",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. Tônico Pina, qd 8 - lt 3",
+      "existingId": "diretorio-pousada-zoe",
+      "existingName": "POUSADA ZOE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Tunico De Pina, Quadra 8, Lote 3 Vila Zizito Pompeu",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:f2fb3867-10c4-46e9-810f-d1b1d75676b8",
+      "sourceName": "Pouse no Jardim",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-pouse-no-jardim",
+      "existingName": "POUSADA POUSE NO JARDIM",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Manoel Jaime Lopes 1ª",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:c02925e5-b5c6-465f-8e20-f7d93321fff6",
+      "sourceName": "Pouso 22",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Santa Cruz, 22",
+      "existingId": "diretorio-pouso-22",
+      "existingName": "POUSO 22",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Tv. Santa Cruz, 22 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658424463",
+      "sourceName": "Pouso Café e Cultura",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Travessa Santa Cruz, 32",
+      "existingId": "pouso-cafe-e-cultura",
+      "existingName": "Pouso Café e Cultura",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Santa Cruz, 32 — Centro Histórico",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:d6abdaf9-ee57-4e79-aab9-79fdc7a21fce",
+      "sourceName": "Pouso do Frade",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "R. do Bonfim, 37",
+      "existingId": "diretorio-pouso-do-frade",
+      "existingName": "POUSO DO FRADE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Do Bonfim, Nº 37Centro Histórico",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:way:1500337437",
+      "sourceName": "Pouso do Rio",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua P-2",
+      "existingId": "diretorio-pouso-do-rio",
+      "existingName": "POUSO DO RIO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua P-2, Quadra 5, Lote 18 – Vila Pireneus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:f853f490-9e6a-4d99-8a1e-6ec8927fbe0e",
+      "sourceName": "Pouso do Rio",
+      "sourceCategory": "parques",
+      "sourceAddress": "Rua Lago das Rosas, 15",
+      "existingId": "diretorio-pouso-do-rio",
+      "existingName": "POUSO DO RIO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua P-2, Quadra 5, Lote 18 – Vila Pireneus",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:1c6a73ec-b089-4e08-8090-a614a76d8473",
+      "sourceName": "Pouso Sol E Lua",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-pouso-sol-e-lua",
+      "existingName": "POUSADA POUSO SOL E LUA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Goias Q12 L 9",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:29a3ca9c-6d54-468c-a609-2e6829bee1fb",
+      "sourceName": "Pub Beira Rio restaurante",
+      "sourceCategory": "bares",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-e-pub-beira-rio",
+      "existingName": "Restaurante e Pub Beira Rio",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rod. Bernardo Sayão, n°0 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:c0685784-ca61-4e55-a943-aaad31884404",
+      "sourceName": "Rainha das Panelinhas",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. do Bonfim, 16",
+      "existingId": "guia-rainha-das-panelinhas",
+      "existingName": "Rainha Das Panelinhas",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Bonfim, 16 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:8b16a70a-0983-42f9-b7cc-f7d566b4c949",
+      "sourceName": "Recanto Carranca",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "GO-338 Km 24 Saída pelo Aeroporto",
+      "existingId": "recanto-carranca",
+      "existingName": "Recanto Carranca",
+      "existingCategory": "gastronomia",
+      "existingAddress": "GO-338, Fazenda Carranca, 0, Área Rural, Pirenópolis – GO, 72988-899",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3ab83885-e4dc-466e-a1b0-4d75fbdb851c",
+      "sourceName": "Recanto do Boia",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua 3 de Novembro nº 3",
+      "existingId": "diretorio-pousada-recanto-do-boia",
+      "existingName": "POUSADA RECANTO DO BOIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Goiás – Alto Da Lapa",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:b2d5a85c-b2b7-4941-9477-60df9b1d4bf7",
+      "sourceName": "Recanto do Boia",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua Quinze de Novembro, 3",
+      "existingId": "diretorio-pousada-recanto-do-boia",
+      "existingName": "POUSADA RECANTO DO BOIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Goiás – Alto Da Lapa",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:f882e18e-39ec-41d9-a32d-35405a3ffc40",
+      "sourceName": "Recanto dos manacas",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-recanto-dos-manacas",
+      "existingName": "POUSADA RECANTO DOS MANACÁS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Br 070",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:0bffcee0-271a-4930-8e7a-5875587330f1",
+      "sourceName": "Recanto São Judas Tadeu",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Unnamed Road",
+      "existingId": "diretorio-pousada-recanto-sao-judas-tadeu",
+      "existingName": "POUSADA RECANTO SÃO JUDAS TADEU",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Recanto São Judas Tadeu 5km De Jaranapolis",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:e4090b03-80ac-4f5c-b485-55a1ffa52df4",
+      "sourceName": "Refúgio da Serra",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Estrada dos Pireneus, Km 12",
+      "existingId": "diretorio-pousada-refugio-da-serra",
+      "existingName": "POUSADA REFÚGIO DA SERRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Estrada Dos Pireneus Km 12",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:b8750e58-960d-4fae-930e-fac26f008489",
+      "sourceName": "Restaurante Bacalhau da Bibba",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Rua do lazer, 42",
+      "existingId": "bacalhau-da-bibba",
+      "existingName": "Restaurante Bacalhau da Bibba",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:2639648915",
+      "sourceName": "Restaurante Central",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-central",
+      "existingName": "Restaurante Central",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Praça Emanuel Jaime Lopes, 13 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:a58031a5-6e99-4d31-b94f-0053a802f8ea",
+      "sourceName": "Restaurante Dona Cida",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-dona-cida-restaurante",
+      "existingName": "Dona Cida Restaurante",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. do Carmo, 22 – Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:764652f2-978f-4ada-8608-ab75675b266e",
+      "sourceName": "Restaurante Dona Zica",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. do Carmo, 14",
+      "existingId": "guia-restaurante-dona-zica",
+      "existingName": "Restaurante Dona Zica",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua do Carmo – nº 14 – Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:615df6d6-0844-49bf-aafa-ca2689b05e42",
+      "sourceName": "Restaurante Naves",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "Av. Benjamin Constant, 100",
+      "existingId": "guia-restaurante-naves",
+      "existingName": "Restaurante Naves",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Benjamin Constant, 100 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3259060236",
+      "sourceName": "Restaurante Serra",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-serra",
+      "existingName": "POUSADA SERRA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Avenida Prefeito Luís Gonzaga Jayme 83 – Vila Alto Do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3259060236",
+      "sourceName": "Restaurante Serra",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-serra",
+      "existingName": "Restaurante Serra",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. dos Pirineus, 19 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:35dfcb50-9deb-4af1-bdd8-74653ed277dd",
+      "sourceName": "Restaurante Tempero do Rosário",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Comendador Joaquim Alves, 27",
+      "existingId": "guia-restaurante-tempero-do-rosario",
+      "existingName": "Restaurante Tempero do Rosário",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. Comendador Joaquim Alves, 27 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:48a9043d-daa6-405a-933f-553f6d653c77",
+      "sourceName": "Rex Hotel",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rua Aristides Jayme, 11",
+      "existingId": "diretorio-hotel-rex",
+      "existingName": "HOTEL REX",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Praça Da Matriz, 15 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:24f9a169-6d7c-4f2d-8ccb-014235c33183",
+      "sourceName": "Romaria Bistrô",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "R. Ipê",
+      "existingId": "romaria-bistro",
+      "existingName": "Romaria Bistrô",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Rua Ipê, Alto da Lapa, Pirenópolis – GO",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658400407",
+      "sourceName": "Sertão Veredas",
+      "sourceCategory": "lanches",
+      "sourceAddress": "",
+      "existingId": "sertao-veredas-turismo",
+      "existingName": "Sertão Veredas",
+      "existingCategory": "servicos",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:efc54698-eac5-4d9b-bd06-67ea8936c199",
+      "sourceName": "Sertaoveredas",
+      "sourceCategory": "agencias-de-viagens",
+      "sourceAddress": "Rua Nossa Senhora do Rosário, 17",
+      "existingId": "sertao-veredas-turismo",
+      "existingName": "Sertão Veredas",
+      "existingCategory": "servicos",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:0e78b23b-4b7c-4091-8df6-51f3dd6ab6f5",
+      "sourceName": "Suites Vitória",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-suites-vitoria",
+      "existingName": "SUITES VITÓRIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:3536b629-7af3-4654-ab9a-ee36afd102ae",
+      "sourceName": "Taman Baru Pousada",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Rod. Parque dos Pirineus, S/n",
+      "existingId": "pousada-taman-baru",
+      "existingName": "Pousada Taman Baru",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Estrada dos Pireneus, km 2 — Zona Rural",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:2639648916",
+      "sourceName": "Tempero do Rosário",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "guia-restaurante-tempero-do-rosario",
+      "existingName": "Restaurante Tempero do Rosário",
+      "existingCategory": "gastronomia",
+      "existingAddress": "R. Comendador Joaquim Alves, 27 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:c5c28b8a-b84e-486a-b0e7-0585fa556e1a",
+      "sourceName": "Trapiche Benedictus",
+      "sourceCategory": "pizzarias",
+      "sourceAddress": "Avenida Luiz Gonzaga Jaime n0, 32",
+      "existingId": "guia-trapiche-benedictus",
+      "existingName": "Trapiche Benedictus",
+      "existingCategory": "gastronomia",
+      "existingAddress": "Av. Meia Lua, 145 – Vila Alto do Bonfim",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6338708586",
+      "sourceName": "Tsu Jiro Sushi",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "ROD GO-431",
+      "existingId": "guia-tsu-jiro-sushi",
+      "existingName": "Tsu Jiro Sushi",
+      "existingCategory": "gastronomia",
+      "existingAddress": "GO-431, km 25",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:3390275087",
+      "sourceName": "Venda do Bento",
+      "sourceCategory": "restaurantes",
+      "sourceAddress": "",
+      "existingId": "venda-do-bento",
+      "existingName": "Venda do Bento",
+      "existingCategory": "gastronomia",
+      "existingAddress": "GO-338, km 5, Pirenópolis – GO",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:df7932cc-262b-4f90-beb1-d4a3fcb1e669",
+      "sourceName": "Verde do Mato",
+      "sourceCategory": "pensoes-e-hospedarias",
+      "sourceAddress": "GO-338, 10",
+      "existingId": "diretorio-pousada-verde-do-mato",
+      "existingName": "POUSADA VERDE DO MATO",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rodovia Go-338, Km 8, Saída Do Aeroporto",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:65d7f24b-f672-417f-96ef-02520ad3e53a",
+      "sourceName": "Vila Santa Maria",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "Rua do Carmo Quadra, 9",
+      "existingId": "diretorio-pousada-vila-santa-maria",
+      "existingName": "POUSADA VILA SANTA MARIA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Goiânia Quadra 09, Lote 24",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658349574",
+      "sourceName": "Villa Bia",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "pousada-villa-bia",
+      "existingName": "Pousada Villa Bia",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua do Carmo, 36 — Bairro do Carmo",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:8b108a7c-e144-4944-8976-44d7334c846d",
+      "sourceName": "Villa dos Pireneus",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-villa-dos-pireneus",
+      "existingName": "POUSADA VILLA DOS PIRENEUS",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rod. Parque Estadual Dos Pireneus, Km 10 – Zona Rural",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "overture:abd2ec28-1752-4eab-ad3b-e6f051e0ad68",
+      "sourceName": "Villa Serena Pousada",
+      "sourceCategory": "pousadas",
+      "sourceAddress": "Avenida Santa Barbára, 2",
+      "existingId": "diretorio-pousada-villa-serena",
+      "existingName": "POUSADA VILLA SERENA",
+      "existingCategory": "hospedagem",
+      "existingAddress": "Rua Goiabal, Lt2 Casa 2, Residencial Sta Luzia",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    },
+    {
+      "sourceId": "osm:node:6658379251",
+      "sourceName": "Vivenda Verde",
+      "sourceCategory": "hoteis",
+      "sourceAddress": "",
+      "existingId": "diretorio-pousada-vivenda-verde",
+      "existingName": "POUSADA VIVENDA VERDE",
+      "existingCategory": "hospedagem",
+      "existingAddress": "R. Do Rosário, 14 – Centro",
+      "reason": "Semelhança de nome apenas; pode ser mudança, unidade, endereço impreciso ou negócio distinto. Não aplicar alias automaticamente."
+    }
+  ],
+  "categoryWarnings": [
+    {
+      "sourceId": "overture:c9e39203-102e-4110-82ce-30b09f370dd7",
+      "name": "Casarão Villa do Império Hotel Boutique",
+      "sourceCategory": "lojas-de-roupas",
+      "proposedCategory": "hospedagem",
+      "reason": "A expressão Boutique no nome parece ter induzido classificação comercial incorreta; manter candidato em rascunho e conferir instituição própria."
+    },
+    {
+      "sourceId": "overture:69758925-aca2-4ced-8811-050c2b72a534",
+      "name": "Dádiva Hotel Boutique",
+      "sourceCategory": "lojas-de-roupas",
+      "proposedCategory": "hospedagem",
+      "reason": "A expressão Boutique no nome parece ter induzido classificação comercial incorreta; manter candidato em rascunho e conferir instituição própria."
+    },
+    {
+      "sourceId": "overture:f607bd04-fe08-410f-bb0e-5b70099125c1",
+      "name": "Jade Pousada Boutique",
+      "sourceCategory": "lojas-de-roupas",
+      "proposedCategory": "hospedagem",
+      "reason": "A expressão Boutique no nome parece ter induzido classificação comercial incorreta; manter candidato em rascunho e conferir instituição própria."
+    },
+    {
+      "sourceId": "overture:1711c130-f185-44ae-a5e5-de7c162caa41",
+      "name": "Pousada Boutique Mirante d'Italia",
+      "sourceCategory": "lojas-de-roupas",
+      "proposedCategory": "hospedagem",
+      "reason": "A expressão Boutique no nome parece ter induzido classificação comercial incorreta; manter candidato em rascunho e conferir instituição própria."
+    },
+    {
+      "sourceId": "overture:b0503ff9-f630-43cb-9210-164546a3393b",
+      "name": "Villa Santorini Boutique & Hotel | Pirenópolis Pousadas",
+      "sourceCategory": "lojas-de-roupas",
+      "proposedCategory": "hospedagem",
+      "reason": "A expressão Boutique no nome parece ter induzido classificação comercial incorreta; manter candidato em rascunho e conferir instituição própria."
+    },
+    {
+      "sourceId": "overture:78714c1d-e460-4936-a33c-7dd266aed286",
+      "name": "A Confraria do Boxexa",
+      "sourceCategory": "artes-marciais",
+      "proposedCategory": "gastronomia",
+      "reason": "Nome e endereço coincidem com o restaurante da lista municipal; não é evidência de academia de luta."
+    }
+  ]
+}

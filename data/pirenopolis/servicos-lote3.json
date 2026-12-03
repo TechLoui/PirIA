@@ -1,0 +1,1064 @@
+[
+  {
+    "id": "luciana-figueiredo-odontologia",
+    "name": "Dra. Luciana Figueiredo — Odontologia",
+    "category": "servicos",
+    "summary": "Clínica odontológica no Centro, com canais próprios para informações e agendamento.",
+    "address": "Avenida Benjamin Constant, 22, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://dralucianaodontologia.com.br/wp-content/uploads/2024/01/Dra.-Luciana.jpg",
+        "caption": "Imagem profissional divulgada no site da clínica",
+        "sourceUrl": "https://dralucianaodontologia.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://dralucianaodontologia.com.br/",
+        "title": "Dra. Luciana Figueiredo — Odontologia — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Informações profissionais públicas conferidas no canal próprio/institucional. Horários, preços e disponibilidade não foram presumidos.",
+    "website": "https://dralucianaodontologia.com.br/",
+    "phone": "+55 62 3331-2829",
+    "instagram": "https://www.instagram.com/dralucianaodontologia",
+    "mapsUrl": "https://maps.google.com/maps?q=luciana%20figueiredo%20odontologia%20piren%C3%B3polis&t=m&z=14&output=embed&iwloc=near"
+  },
+  {
+    "id": "lavanderia-imperial",
+    "name": "Lavanderia Imperial",
+    "category": "servicos",
+    "summary": "Lavanderia industrial voltada à higienização de enxovais, com coleta e entrega para estabelecimentos da região.",
+    "address": "Rodovia GO-431, km 1, Fazenda Bom Jesus ou Jaicós, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://www.lavanderiaimperial.com.br/images/slides/slide1.jpg",
+        "caption": "Imagem de apresentação da lavanderia no site oficial",
+        "sourceUrl": "https://www.lavanderiaimperial.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.lavanderiaimperial.com.br/",
+        "title": "Lavanderia Imperial — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://linktr.biz/lavanderiaimperial",
+        "title": "Lavanderia Imperial — links oficiais e mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "lavanderia",
+      "enxovais",
+      "hotelaria"
+    ],
+    "internalNotes": "Informações profissionais públicas conferidas no canal próprio/institucional. Horários, preços e disponibilidade não foram presumidos.",
+    "website": "https://www.lavanderiaimperial.com.br/",
+    "phone": "+55 62 99603-0391",
+    "instagram": "https://www.instagram.com/lavanderia.imperial/",
+    "mapsUrl": "https://maps.app.goo.gl/vMZUP7JT2CBzKd6z5?g_st=iw"
+  },
+  {
+    "id": "inspira-yoga-e-terapias",
+    "name": "Inspira Yôga e Terapias",
+    "category": "servicos",
+    "summary": "Espaço de yôga, meditação e terapias integrativas, com atendimento presencial e canal de agendamento.",
+    "address": "Travessa Luiz Curado, Quadra 50, Lote 22, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://cdn-ai.onspace.ai/onspace/files/ePddysYzNb7NnwSCedtcQt/Picsart_26-01-21_15-03-29-887.jpg",
+        "caption": "Espaço Inspira Yôga e Terapias, conforme apresentação do próprio site",
+        "sourceUrl": "https://inspirayogaeterapia.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://inspirayogaeterapia.com.br/",
+        "title": "Inspira Yôga e Terapias — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "yôga",
+      "meditação",
+      "bem-estar"
+    ],
+    "internalNotes": "Texto, telefone e endereço conferidos no HTML e nos arquivos estáticos do site próprio. Sem afirmação de resultados terapêuticos.",
+    "website": "https://inspirayogaeterapia.com.br/",
+    "phone": "+55 62 99823-0355",
+    "whatsapp": "https://wa.me/5562998230355",
+    "instagram": "https://instagram.com/inspira_yogaeterapias"
+  },
+  {
+    "id": "juary-eletrocar",
+    "name": "Juary Eletrocar",
+    "category": "servicos",
+    "summary": "Empresa de elétrica automotiva, baterias e acessórios para veículos.",
+    "address": "Rua Marinheiro, Jardim Kubitschek, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://juaryeletrocar.com.br/wp-content/uploads/2025/03/juary_eletrocar_pirenopolis_fotografia_01_.jpg",
+        "caption": "Imagem de divulgação da Juary Eletrocar",
+        "sourceUrl": "https://juaryeletrocar.com.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://juaryeletrocar.com.br/",
+        "title": "Juary Eletrocar — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "elétrica automotiva",
+      "baterias",
+      "acessórios automotivos"
+    ],
+    "internalNotes": "O endereço e os contatos estão no site próprio. O link do mapa do rodapé apontava para Hotel CTC em Caldas Novas; foi omitido por incompatibilidade.",
+    "website": "https://juaryeletrocar.com.br/",
+    "phone": "+55 62 3331-1616",
+    "whatsapp": "https://wa.me/5562992153005"
+  },
+  {
+    "id": "ennergia-academia",
+    "name": "Ennergia Academia",
+    "category": "servicos",
+    "summary": "Academia de treinamento físico com musculação e modalidades de artes marciais.",
+    "address": "Avenida Benjamin Constant, Quadra 57, Lote 33, Centro, Pirenópolis – GO, 72980-140",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://ennergiaacademia.com.br/",
+        "title": "Ennergia Academia — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "academia",
+      "musculação",
+      "artes marciais"
+    ],
+    "internalNotes": "Informações profissionais públicas conferidas no canal próprio/institucional. Horários, preços e disponibilidade não foram presumidos. Fotos externas referenciadas pelo site retornaram HTTP 404 e foram excluídas do lote.",
+    "website": "https://ennergiaacademia.com.br/",
+    "phone": "+55 62 99276-8084",
+    "whatsapp": "https://wa.me/5562992768084"
+  },
+  {
+    "id": "casa-boaro-spa",
+    "name": "Casa Boaro Spa",
+    "category": "servicos",
+    "summary": "Spa com canal próprio para informações e agendamentos.",
+    "address": "Rua do Bonfim, 1, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/casaboarospa",
+        "title": "Casa Boaro Spa — canal de links próprio",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "spa",
+      "bem-estar"
+    ],
+    "internalNotes": "Canal próprio indica Rua do Bonfim, 1. Cadastro empresarial de terceiro aponta número 32; confirmar endereço antes da publicação.",
+    "website": "https://linktr.ee/casaboarospa",
+    "instagram": "https://www.instagram.com/casaboarospapirenopolis",
+    "phone": "+55 62 99992-8952",
+    "whatsapp": "https://wa.me/5562999928952"
+  },
+  {
+    "id": "gmcar-pirenopolis",
+    "name": "GMCar Pirenópolis",
+    "category": "servicos",
+    "summary": "Negócio de veículos com canais comerciais próprios e endereço na Avenida Benjamin Constant.",
+    "address": "Avenida Benjamin Constant, Quadra 57, Lote 37, 22, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/gmcarpirenopolis",
+        "title": "GMCar Pirenópolis — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "veículos",
+      "serviços automotivos"
+    ],
+    "internalNotes": "Contato comercial extraído de botão WhatsApp publicado pela empresa; segundo canal comercial no próprio Linktree. Não foram presumidos estoque ou preços.",
+    "website": "https://linktr.ee/gmcarpirenopolis",
+    "phone": "+55 62 99165-5999",
+    "whatsapp": "https://wa.me/5562991655999"
+  },
+  {
+    "id": "hospital-estadual-ernestina-lopes-jaime",
+    "name": "Hospital Estadual de Pirenópolis Ernestina Lopes Jaime",
+    "category": "servicos",
+    "summary": "Unidade hospitalar estadual de Pirenópolis, identificada no portal da Secretaria de Saúde de Goiás.",
+    "address": "Rua dos Pireneus, s/n, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.gov.br/saude/heelj/",
+        "title": "Secretaria de Saúde de Goiás — HEELJ",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/informacoes-turisticas/",
+        "title": "Portal Visite Pirenópolis — informações de saúde",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "hospital",
+      "serviço público",
+      "saúde"
+    ],
+    "internalNotes": "Informações profissionais públicas conferidas no canal próprio/institucional. Horários, preços e disponibilidade não foram presumidos.",
+    "website": "https://goias.gov.br/saude/heelj/",
+    "phone": "+55 62 3331-7500"
+  },
+  {
+    "id": "corpo-de-bombeiros-17-bbm-pirenopolis",
+    "name": "17º Batalhão Bombeiro Militar — Pirenópolis",
+    "category": "servicos",
+    "summary": "Unidade do Corpo de Bombeiros de Goiás em Pirenópolis.",
+    "address": "Travessa Sérgio Motta, Vila Matutina, Centro, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.bombeiros.go.gov.br/acesso-a-informacao/contatos-enderecos-horarios-cargos-e-ocupantes",
+        "title": "17º Batalhão Bombeiro Militar — Pirenópolis — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "serviço público",
+      "bombeiros"
+    ],
+    "internalNotes": "Telefone administrativo da unidade, conforme lista institucional. Não representa canal de agendamento turístico.",
+    "website": "https://www.bombeiros.go.gov.br/acesso-a-informacao/contatos-enderecos-horarios-cargos-e-ocupantes",
+    "phone": "+55 62 3331-2178"
+  },
+  {
+    "id": "cat-portal-pirenopolis",
+    "name": "Centro de Atendimento ao Turista — Portal",
+    "category": "servicos",
+    "summary": "Ponto institucional de informações turísticas no portal de entrada da cidade.",
+    "address": "Portal de entrada da cidade, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/informacoes-turisticas/",
+        "title": "Centro de Atendimento ao Turista — Portal — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "informações turísticas",
+      "serviço público"
+    ],
+    "internalNotes": "Informações profissionais públicas conferidas no canal próprio/institucional. Horários, preços e disponibilidade não foram presumidos.",
+    "website": "https://visitepirenopolis.com.br/informacoes-turisticas/",
+    "phone": "+55 62 3331-1397"
+  },
+  {
+    "id": "ibootcamp-brasil",
+    "name": "IBootcamp Brazil",
+    "category": "servicos",
+    "summary": "Centro de treinamento de artes marciais e condicionamento físico.",
+    "address": "Av. Pref. Sizenando Jaime, 22",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://muaythaipiri.wordpress.com/",
+        "title": "IBootcamp — apresentação própria de treinamento",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "academia",
+      "artes marciais"
+    ],
+    "internalNotes": "Site próprio com conteúdo antigo de treinamento; endereço e contato da descoberta precisam de confirmação atual. Há outro blog da mesma academia; evitar duplicação de marca.",
+    "phone": "+5562993846370",
+    "website": "https://muaythaipiri.wordpress.com/"
+  },
+  {
+    "id": "dental-art-pirenopolis",
+    "name": "Dental Art Pirenópolis",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Rua Anduzeiro, Quadra 08, Lote 09-A, Vila Zizito Pompeu, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório de odontologia em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Endereço e telefone corroborados pelo mapa e diretório odontológico. O domínio dentistapirenopolis.com.br não respondeu nesta conferência; não foi incluído como canal válido.",
+    "phone": "+55 62 3331-1832"
+  },
+  {
+    "id": "raizes-odontologia",
+    "name": "Raízes Odontologia",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Rua da Prata, 47, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório de odontologia em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99463-8020"
+  },
+  {
+    "id": "equilibrio-odontologia",
+    "name": "Equilíbrio Odontologia",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Rua Manoel Jayme Lopes, 18, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório odontológico",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/9933174",
+        "title": "CNES/Dados Abertos SUS — identificação do estabelecimento",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Registro CNES indica Rua Manoel Jayme Lopes, 18; diretório secundário aponta Rua Anduzeiro, 18. Confirmar localização antes de publicar.",
+    "phone": "+55 62 99324-2581"
+  },
+  {
+    "id": "odontologia-pirenopolis",
+    "name": "Odontologia Pirenópolis",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Rua Nova, 12, sala 03, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório de odontologia em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99306-1157"
+  },
+  {
+    "id": "odontoclean",
+    "name": "OdontoClean",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Avenida Prefeito Sizenando Jaime, 40, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório de odontologia em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99163-6261"
+  },
+  {
+    "id": "coa-clinica-odontologica-avancada",
+    "name": "COA — Clínica Odontológica Avançada",
+    "category": "servicos",
+    "summary": "Consultório odontológico listado em Pirenópolis.",
+    "address": "Avenida Benjamin Constant, 65, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://assistenciamedica.com.br/odontologia/pirenopolis-go",
+        "title": "Assistência Médica — diretório de odontologia em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "odontologia"
+    ],
+    "internalNotes": "Diretório atualizado apresenta COA no endereço Benjamin Constant, 65. Fontes antigas usam OdontoCompany no mesmo endereço; confirmar mudança de marca antes de mesclar ou publicar.",
+    "phone": "+55 62 99283-9664"
+  },
+  {
+    "id": "drogaria-pirifarma",
+    "name": "Drogaria Pirifarma",
+    "category": "servicos",
+    "summary": "Farmácia listada no Centro de Pirenópolis.",
+    "address": "Avenida Prefeito Sizenando Jaime, 17, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/pirifarma-tradicao-e-cuidado-no-coracao-de-pirenopolis/",
+        "title": "Portal Piri — Drogaria Pirifarma",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/8243433",
+        "title": "CNES/Dados Abertos SUS — Drogaria Pirifarma",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "farmácia"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 3331-1836"
+  },
+  {
+    "id": "drogaria-do-marcelinho",
+    "name": "Drogaria do Marcelinho",
+    "category": "servicos",
+    "summary": "Farmácia listada em Pirenópolis.",
+    "address": "Avenida Prefeito Sizenando Jaime, 2, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/drogaria-do-marcelinho-confianca-e-praticidade-em-pirenopolis/",
+        "title": "Portal Piri — Drogaria do Marcelinho",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "farmácia"
+    ],
+    "internalNotes": "Portal local indica Sizenando Jaime, 2; mapa de descoberta indica Benjamin Constant, 20. Confirmar se houve mudança ou existem unidades distintas antes de publicar.",
+    "phone": "+55 62 99373-1253"
+  },
+  {
+    "id": "drogaria-pireneus",
+    "name": "Drogaria Pireneus",
+    "category": "servicos",
+    "summary": "Farmácia listada no Centro.",
+    "address": "Rua Comendador Joaquim Alves, 11, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.solutudo.com.br/empresas/go/pirenopolis/farmacias/drogaria-pireneus-22528672",
+        "title": "Solutudo — Drogaria Pireneus",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "farmácia"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 3331-3810"
+  },
+  {
+    "id": "drogaria-eustak-figueiredo",
+    "name": "Drogaria Eustak Figueiredo",
+    "category": "servicos",
+    "summary": "Farmácia listada na Avenida Prefeito Sizenando Jaime.",
+    "address": "Avenida Prefeito Sizenando Jaime, 3, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://farmaciasabertas.com.br/goias/pirenopolis",
+        "title": "Farmácias Abertas — listagem de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "farmácia"
+    ],
+    "internalNotes": "Contatos variam entre diretórios; mantido telefone da listagem consultada, pendente de confirmação pela empresa. Horário não importado.",
+    "phone": "+55 62 3331-3000"
+  },
+  {
+    "id": "bicharada-pet-shop",
+    "name": "Bicharada — Pet Shop",
+    "category": "servicos",
+    "summary": "Estabelecimento de produtos e serviços para animais no Bairro do Carmo.",
+    "address": "Rua São Judas Tadeu, Quadra 29, Lote 13, Bairro do Carmo, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/bicharada-cuida-do-seu-pet-com-carinho-e-excelencia/",
+        "title": "Portal Piri — Bicharada",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "pets"
+    ],
+    "internalNotes": "Não presumir plantão veterinário ou disponibilidade clínica. Há listagens com nome Recanto dos Bichos no mesmo endereço; verificar identidade antes de mesclar."
+  },
+  {
+    "id": "casa-pet-e-jardim",
+    "name": "Casa Pet & Jardim",
+    "category": "servicos",
+    "summary": "Estabelecimento de produtos para animais e jardinagem.",
+    "address": "R. da Prata, 16",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/casa-pet-e-jardim-em-pirenopolis-fortalece-setor-pet-local/",
+        "title": "Portal Piri — Casa Pet e Jardim",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — descoberta de Casa Pet & Jardim",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "pets",
+      "jardinagem"
+    ],
+    "internalNotes": "Domínio casapetejardim.com.br não respondeu na conferência. Contato e endereço do diretório aguardam confirmação em canal próprio.",
+    "phone": "+556233311055"
+  },
+  {
+    "id": "auto-center-goias",
+    "name": "Auto Center Goiás",
+    "category": "servicos",
+    "summary": "Centro automotivo e comércio de peças listado em Pirenópolis.",
+    "address": "Rua 02, s/n, Quadra 03, Lote 21, Vila Francisco de Oliveira, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.diariocidade.com/go/pirenopolis/guia/auto-center-goias-10575878000109/",
+        "title": "Diário Cidade — Auto Center Goiás",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "automotivo",
+      "autopeças"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 3331-3076"
+  },
+  {
+    "id": "borracharia-sbm-pneus",
+    "name": "Borracharia Sbm pneus",
+    "category": "servicos",
+    "summary": "Borracharia listada na Rua Marinheiro.",
+    "address": "R. Marinheiro, Qd 06 - Lt 06",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "automotivo",
+      "pneus"
+    ],
+    "internalNotes": "Descoberta em mapa público; confirmar diretamente com a empresa antes de publicar. Proveniência declarada: Overture Maps Foundation; meta; licença CDLA-Permissive-2.0. Coordenadas do mapa não foram tratadas como confirmação da entrada.",
+    "phone": "+5562981217824"
+  },
+  {
+    "id": "oficina-mecanica-dois-irmaos",
+    "name": "Oficina Mecanica Dois Irmaos",
+    "category": "servicos",
+    "summary": "Oficina mecânica listada em Pirenópolis.",
+    "address": "Rua Sebastião, 1",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "automotivo",
+      "oficina mecânica"
+    ],
+    "internalNotes": "Descoberta em mapa público; confirmar diretamente com a empresa antes de publicar. Proveniência declarada: Overture Maps Foundation; meta; licença CDLA-Permissive-2.0. Coordenadas do mapa não foram tratadas como confirmação da entrada.",
+    "phone": "+556233313409"
+  },
+  {
+    "id": "aline-marks-hair",
+    "name": "Aline Marks Hair",
+    "category": "servicos",
+    "summary": "Salão de beleza listado na Rua Matutina.",
+    "address": "Rua Matutina, 24, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/aline-marks-hair-salao-em-pirenopolis-une-corte-e-terapia-capilar/",
+        "title": "Portal Piri — Aline Marks Hair",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "salão de beleza"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99361-0818"
+  },
+  {
+    "id": "natiele-santos-salao",
+    "name": "Natiele Santos Salão",
+    "category": "servicos",
+    "summary": "Salão de beleza no Alto da Lapa.",
+    "address": "Rua Olavo Bilac, Quadra 1, Lote 16, Alto da Lapa, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/salao-de-beleza-em-pirenopolis-conheca-o-natiele-santos/",
+        "title": "Portal Piri — Natiele Santos Salão",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "salão de beleza"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99377-6033"
+  },
+  {
+    "id": "barbearia-renascer",
+    "name": "Barbearia Renascer",
+    "category": "servicos",
+    "summary": "Barbearia listada no Centro.",
+    "address": "Avenida Prefeito Sizenando Jaime, Quadra 22, Lote 23, sala 1, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "barbearia"
+    ],
+    "internalNotes": "Descoberta em mapa público; confirmar diretamente com a empresa antes de publicar. Proveniência declarada: Overture Maps Foundation; meta; licença CDLA-Permissive-2.0. Coordenadas do mapa não foram tratadas como confirmação da entrada.",
+    "phone": "+5562993427353"
+  },
+  {
+    "id": "chaveiro-piri",
+    "name": "Chaveiro Piri",
+    "category": "servicos",
+    "summary": "Serviço de chaves automotivas e residenciais listado no Jardim Estrela Dalva II.",
+    "address": "Rua José Hermano da Conceição, Quadra 03, Lote 01, Jardim Estrela Dalva II, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/chaveiro-piri-oferece-servicos-automotivos-e-residenciais/",
+        "title": "Portal Piri — Chaveiro Piri",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "chaveiro",
+      "automotivo"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 99106-4299"
+  },
+  {
+    "id": "chaveiro-relojoaria-adonai",
+    "name": "Chaveiro e Relojoaria Adonai",
+    "category": "servicos",
+    "summary": "Serviços de chaveiro e relojoaria listados no Centro.",
+    "address": "Avenida Benjamin Constant, 11, Centro, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/adonai-pirenopolis-chaveiro-relojoaria-e-muito-mais-no-centro/",
+        "title": "Portal Piri — Adonai",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.encontrago.com.br/chaveiros-pirenopolis",
+        "title": "EncontraGO — chaveiros de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "chaveiro",
+      "relojoaria"
+    ],
+    "internalNotes": "Cadastro de descoberta. Conferir canais próprios e endereço antes de publicar; sem confirmação telefônica ou presencial.",
+    "phone": "+55 62 3331-3609"
+  },
+  {
+    "id": "lavanderia-imperial-express",
+    "name": "Lavanderia Imperial Express",
+    "category": "servicos",
+    "summary": "Lavanderia listada na Avenida Benjamin Constant.",
+    "address": "Av. Benjamin Constant, 70",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "lavanderia"
+    ],
+    "internalNotes": "Canal próprio é citado pela Lavanderia Imperial, mas o domínio Express não respondeu nesta conferência. Contatos divergem entre diretórios; confirmar canal atual antes de publicar.",
+    "phone": "+5562994122760"
+  },
+  {
+    "id": "clinica-santa-ana",
+    "name": "Clínica Santa Ana",
+    "category": "servicos",
+    "summary": "Clínica listada na Rua dos Pireneus.",
+    "address": "Rua dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/way/956583559",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "clínica"
+    ],
+    "internalNotes": "O antigo domínio clinicasantaanapiri.com redirecionou para falconcommercialpools.com/locations com conteúdo de apostas em 02/12/2026. URL excluída. Confirmar canal próprio e situação do estabelecimento antes de publicar.",
+    "phone": "+55 62 3331-4338"
+  },
+  {
+    "id": "centro-medico-pireneus",
+    "name": "Centro Médico Pireneus",
+    "category": "servicos",
+    "summary": "Centro médico listado na Avenida Benjamin Constant.",
+    "address": "Av. Benjamin Constant, n 90",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "clínica"
+    ],
+    "internalNotes": "Domínio cmpireneus.com.br não respondeu na conferência; não foi incluído como canal confirmado. Endereço e telefone vêm do mapa público.",
+    "phone": "+556233314069"
+  },
+  {
+    "id": "academia-criston-forca-total",
+    "name": "Academia Criston Força Total",
+    "category": "servicos",
+    "summary": "Academia listada na Rua JK.",
+    "address": "R. JK, Qd 3 - Lt 15",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — mapa de estabelecimentos de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Proveniência declarada no mapa",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "academia"
+    ],
+    "internalNotes": "Domínio academiacriston.com.br não respondeu na conferência. Confirmar endereço e telefone em canal próprio antes de publicar.",
+    "phone": "+5562992989758"
+  }
+]

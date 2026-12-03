@@ -1,0 +1,109 @@
+[
+  {
+    "id": "atelie-coepi-coletivo-criativo",
+    "photos": [
+      {
+        "url": "https://coepi.org.br/wp-content/uploads/2024/07/atelie.jpg",
+        "caption": "Exposição de peças do Ateliê COEPi em registro institucional de 2024",
+        "sourceUrl": "https://coepi.org.br/2024/07/30/atelie-coepi-producao-artesanal-com-historia-e-responsabilidade-socioambiental/",
+        "attribution": "COEPi — Comunidade Educacional de Pirenópolis / site institucional",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://coepi.org.br/wp-content/uploads/2017/06/ceramic_off-300x300.jpg",
+        "caption": "Produção e pintura de cerâmica na oficina da COEPi",
+        "sourceUrl": "https://coepi.org.br/cursos/oficinas/",
+        "attribution": "COEPi — Comunidade Educacional de Pirenópolis / site institucional",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://coepi.org.br/2024/07/30/atelie-coepi-producao-artesanal-com-historia-e-responsabilidade-socioambiental/",
+        "title": "COEPi — Ateliê, produção artesanal e fotografia institucional",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://coepi.org.br/cursos/oficinas/",
+        "title": "COEPi — oficinas e fotografia de produção em cerâmica",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "caminho-cora-pirenopolis",
+    "photos": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/wp-content/uploads/2023/10/Foto-Bike-1.webp",
+        "caption": "Ciclismo no Caminho de Cora Coralina — imagem de apresentação geral do percurso, sem identificação do trecho",
+        "sourceUrl": "https://caminhodecoracoralina.com.br/",
+        "attribution": "Associação Caminho de Cora Coralina / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://caminhodecoracoralina.com.br/wp-content/uploads/2023/10/Foto-a-pe-2.webp",
+        "caption": "Caminhada no Caminho de Cora Coralina — imagem de apresentação geral do percurso, sem identificação do trecho",
+        "sourceUrl": "https://caminhodecoracoralina.com.br/",
+        "attribution": "Associação Caminho de Cora Coralina / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/",
+        "title": "Caminho de Cora Coralina — apresentação oficial das modalidades caminhada e bicicleta",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "cuia-ceramica-artesanal",
+    "photos": [
+      {
+        "url": "https://ugc.production.linktr.ee/c0d2e0c3-442b-4bae-a34e-9d1dc44648c9_Imagem-do-WhatsApp-de-2025-02-08---s--10.11.23-a2656292.jpeg",
+        "caption": "Conjunto de cerâmicas apresentado no catálogo da Cuia",
+        "sourceUrl": "https://linktr.ee/cuiapirenopolis",
+        "attribution": "Cuia — Cerâmica Artesanal / página própria",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://linktr.ee/cuiapirenopolis",
+        "title": "Cuia — fotografia de cerâmicas vinculada ao Catálogo 2025 na página própria",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "hospital-estadual-ernestina-lopes-jaime",
+    "photos": [
+      {
+        "url": "https://goias.gov.br/saude/wp-content/uploads/sites/34/2019/11/ernestina-9d5.png",
+        "caption": "Fachada do Hospital Estadual de Pirenópolis em fotografia institucional publicada em 2019",
+        "sourceUrl": "https://goias.gov.br/saude/heelj/",
+        "attribution": "Secretaria de Estado da Saúde de Goiás / site institucional",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://goias.gov.br/saude/heelj/",
+        "title": "Secretaria de Saúde de Goiás — HEELJ e fotografia institucional da fachada",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+{
+  "checkedAt": "2026-12-02",
+  "scope": {
+    "files": [
+      "hospedagem.json",
+      "gastronomia-passeios.json",
+      "hospedagem-lote2.json",
+      "comercio-gastronomia-lote2.json",
+      "compras-lote3.json",
+      "servicos-lote3.json",
+      "passeios-cultura-lote3.json"
+    ],
+    "curatedRecordsObserved": 149,
+    "publishedObserved": 78,
+    "draftObserved": 71,
+    "notes": "Instantâneo das sete fontes curadas após a consolidação do CAT Centro Histórico pelo agente principal. O lote cartográfico de ampla cobertura não foi tratado como confirmação de identidade."
+  },
+  "method": [
+    "Comparação de nome sem acentos/pontuação, telefone normalizado, endereço normalizado e domínio próprio entre todas as sete fontes curadas.",
+    "Revisão manual dos pares com mesmo telefone, domínio ou endereço, diferenciando unidades físicas e ofertas da mesma instituição.",
+    "Consulta das evidências já registradas nos próprios dados; nenhuma nova chamada a Google Places ou Artax."
+  ],
+  "strongMerges": [
+    {
+      "canonicalId": "cat-centro-historico",
+      "canonicalFile": "passeios-cultura-lote3.json",
+      "duplicateId": "cat-centro-historico-pirenopolis",
+      "duplicateFile": "servicos-lote3.json",
+      "confidence": "strong",
+      "status": "already_merged_in_observed_sources",
+      "reason": "Mesmo posto municipal do Centro Histórico, mesmo endereço Rua do Bonfim, s/n e telefone +55 62 3331-2633. A fonte municipal é a página canônica preferível; a página institucional de informações turísticas complementa a evidência.",
+      "preserve": {
+        "website": "https://turismo.pirenopolis.go.gov.br/",
+        "whatsapp": "https://wa.me/556233312633",
+        "sources": [
+          "https://turismo.pirenopolis.go.gov.br/",
+          "https://visitepirenopolis.com.br/informacoes-turisticas/"
+        ]
+      },
+      "observedResult": "O registro canônico já reúne ambas as fontes e o WhatsApp. O ID duplicado não está mais no arquivo de serviços na leitura final."
+    }
+  ],
+  "unresolved": [
+    {
+      "ids": [
+        "atelie-coepi-coletivo-criativo",
+        "coepi-oca-terra"
+      ],
+      "files": [
+        "compras-lote3.json",
+        "passeios-cultura-lote3.json"
+      ],
+      "classification": "related_offerings_same_institution",
+      "recommendation": "keep_related_do_not_auto_merge",
+      "evidence": [
+        "Mesmo endereço Rua do Carmo, s/n — Alto do Carmo.",
+        "Mesmo domínio coepi.org.br e telefone +55 62 99138-3665.",
+        "O primeiro representa o catálogo/comercialização do coletivo de cerâmica e aponta para instagram.com/atelie.coepi/.",
+        "O segundo representa o museu e centro cultural, inclui biblioteca e Cine COEPi e aponta para instagram.com/coepi.piri/."
+      ],
+      "reason": "São ofertas documentadas da mesma instituição e local, em categorias diferentes. Não há fundamento para apresentá-las como organizações independentes; tampouco se deve apagar a oferta comercial ou cultural por fusão automática num modelo de categoria única.",
+      "editorialOption": "Manter as duas páginas como ofertas relacionadas. Se a regra editorial passar a uma página por organização, consolidar na COEPi preservando as duas ofertas, as fontes e os dois perfis sociais em um modelo de múltiplas categorias.",
+      "sources": [
+        "https://coepi.org.br/",
+        "https://coepi.org.br/wp-content/uploads/2026/02/Boletim-39.pdf",
+        "https://coepi.org.br/institucional/estrutura-fisica/"
+      ]
+    }
+  ],
+  "keepSeparate": [
+    {
+      "ids": [
+        "cat-centro-historico",
+        "cat-portal-pirenopolis"
+      ],
+      "reason": "Unidades diferentes de atendimento ao turista: Centro Histórico na Rua do Bonfim, telefone +55 62 3331-2633; Portal na entrada da cidade, telefone +55 62 3331-1397. Compartilhar a instituição não torna os postos o mesmo local.",
+      "sources": [
+        "https://turismo.pirenopolis.go.gov.br/",
+        "https://visitepirenopolis.com.br/informacoes-turisticas/"
+      ]
+    },
+    {
+      "ids": [
+        "villa-do-comendador",
+        "dadiva-hotel-boutique",
+        "casarao-villa-do-imperio"
+      ],
+      "reason": "Compartilham o telefone +55 62 3142-5866, mas têm nomes, domínios e endereços distintos: GO-431 km 25; Rua Direita 36; Rua Direita 79. Telefone de central não justifica fundir propriedades. A revisão não promove os dois registros em rascunho.",
+      "sharedPhone": "+55 62 3142-5866"
+    }
+  ],
+  "findings": {
+    "additionalExactCuratedNameDuplicates": 0,
+    "otherCuratedPhoneAddressOrOwnDomainMatches": 0,
+    "notes": "Além dos pares documentados acima, a comparação não encontrou outras colisões exatas entre nomes normalizados, telefones, endereços ou domínios próprios nas fontes curadas observadas."
+  },
+  "limitations": [
+    "Nomes parecidos sem evidência de identidade não foram fundidos.",
+    "A ausência de colisão exata não prova ausência de duplicatas semânticas ou rebranding.",
+    "A correspondência com os 1100 candidatos cartográficos não foi validada individualmente nesta revisão. Candidatos de diretórios permanecem sujeitos a confirmação por fonte própria."
+  ]
+}

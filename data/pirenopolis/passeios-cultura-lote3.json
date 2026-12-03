@@ -1,0 +1,1003 @@
+[
+  {
+    "id": "akihiko-turismo",
+    "name": "Akihiko Turismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99555-7180",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "experimente-piri-turismo",
+    "name": "Experimente Piri Turismo",
+    "category": "servicos",
+    "summary": "Organiza experiências de natureza, história e gastronomia em Pirenópolis, incluindo cachoeiras, passeios guiados pelo centro histórico e balonismo. Disponibiliza uma loja de passeios e atendimento para roteiros personalizados.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://experimentepiri.com.br/wp-content/uploads/2025/05/D088280E-9ECA-4B9B-8B22-3092B3AD2A5B.jpeg",
+        "caption": "Fotografia divulgada no site da operadora",
+        "sourceUrl": "https://experimentepiri.com.br/",
+        "attribution": "Experimente Piri / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://experimentepiri.com.br/wp-content/uploads/2025/05/IMG_8103.webp",
+        "caption": "Imagem de experiência apresentada no site da operadora",
+        "sourceUrl": "https://experimentepiri.com.br/",
+        "attribution": "Experimente Piri / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/",
+        "title": "Experimente Piri — site próprio e experiências",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "experiências",
+      "city tour",
+      "ecoturismo",
+      "balonismo"
+    ],
+    "website": "https://experimentepiri.com.br/",
+    "instagram": "https://www.instagram.com/experimentepiri",
+    "whatsapp": "+55 61 98342-2739",
+    "internalNotes": "O WhatsApp do site próprio difere do telefone listado pela Prefeitura; utilizado o canal publicado no site próprio. Fotos apenas candidatas, sem autorização de exibição presumida."
+  },
+  {
+    "id": "indigo-viagens-turismo",
+    "name": "Indigo Viagens e Turismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 3331-3536",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "kairos-turismo",
+    "name": "Kairos Turismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99291-9781",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "morro-alto-turismo",
+    "name": "Morro Alto Turismo",
+    "category": "servicos",
+    "summary": "Agência com roteiros culturais e de natureza em Pirenópolis. O site apresenta passeios históricos, visitas à Fazenda Babilônia, ao Parque dos Pireneus, à Reserva Vargem Grande e à Cidade de Pedra.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://morroalto.tur.br/public/images/empresas/morroalto1.jpg",
+        "caption": "Imagem apresentada na página de contato da agência",
+        "sourceUrl": "https://morroalto.tur.br/informacoes",
+        "attribution": "Morro Alto Turismo / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://morroalto.tur.br/informacoes",
+        "title": "Morro Alto Turismo — contato e roteiros próprios",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "turismo cultural",
+      "trilhas",
+      "passeios guiados"
+    ],
+    "website": "https://morroalto.tur.br/",
+    "address": "Rua Olivia de Pina, quadra 10, lote 4 — Vila Zizito Pompeu",
+    "phone": "+55 62 98166-8911",
+    "internalNotes": "O contato do site próprio difere das listas municipais. A consulta ao site não confirma disponibilidade dos roteiros, vigência cadastral ou tarifas."
+  },
+  {
+    "id": "mtur-transporte-turismo",
+    "name": "MTur Transporte e Turismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 61 99266-9402",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "pirenopolis-com-agencia-artes",
+    "name": "Pirenópolis.com Agência & Artes",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 3331-3323",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "sertao-veredas-turismo",
+    "name": "Sertão Veredas",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99916-9007",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "tilapa-tur",
+    "name": "Tilapa Tur",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99218-0915",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "visite-pirenopolis-agencia",
+    "name": "Visite Pirenópolis",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99644-1525",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "welltur",
+    "name": "Welltur",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura de Pirenópolis — guias e agências de turismo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99215-2152",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "avinu-travels",
+    "name": "Avinu Travels",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — agências turísticas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99139-5287",
+    "internalNotes": "Nome e telefone do guia municipal. A grafia Avinu Experiences encontrada em diretórios pode se referir ao mesmo negócio; confirmar identidade, canais e serviços antes de publicar."
+  },
+  {
+    "id": "cerrado-aventuras",
+    "name": "Cerrado Aventuras",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — agências turísticas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99288-0214",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "padilha-ecoturismo",
+    "name": "Padilha Ecoturismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — agências turísticas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 3331-2998",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "joia-cerrado-ecoturismo",
+    "name": "Joia do Cerrado Ecoturismo",
+    "category": "servicos",
+    "summary": "Agência citada na relação municipal de prestadores turísticos de Pirenópolis. Serviços, canais atuais e condições de atendimento aguardam confirmação individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — agências turísticas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 99366-6267",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar."
+  },
+  {
+    "id": "piriadventure",
+    "name": "PiriAdventure",
+    "category": "servicos",
+    "summary": "Operadora de passeios guiados de quadriciclo em Pirenópolis. Divulga trajetos para o Mirante do Ventilador, o Pico dos Pireneus e as Cachoeiras do Coqueiro e da Garganta, com orientação inicial e equipamentos de proteção.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://piriadventure.com.br/wp-content/uploads/2026/03/mirante-real-800x450.jpg",
+        "caption": "Mirante divulgado entre os roteiros de quadriciclo",
+        "sourceUrl": "https://piriadventure.com.br/",
+        "attribution": "PiriAdventure / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://piriadventure.com.br/wp-content/uploads/2026/03/pico-real-800x450.jpg",
+        "caption": "Paisagem apresentada no roteiro dos Pireneus",
+        "sourceUrl": "https://piriadventure.com.br/",
+        "attribution": "PiriAdventure / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://piriadventure.com.br/",
+        "title": "PiriAdventure — roteiros próprios",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://piriadventure.com.br/contato/",
+        "title": "PiriAdventure — contato e endereço",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "quadriciclo",
+      "passeios guiados",
+      "aventura"
+    ],
+    "website": "https://piriadventure.com.br/",
+    "address": "Avenida Meia Lua, quadra 01, lote 26 — Jardim Pireneus",
+    "phone": "+55 62 99850-2122",
+    "whatsapp": "+55 62 99850-2122"
+  },
+  {
+    "id": "quadritur-pireneus",
+    "name": "Quadritur Pireneus",
+    "category": "servicos",
+    "summary": "Prestador citado pela Prefeitura entre as experiências turísticas de Pirenópolis. A relação institucional informa o nome Quadritur Pireneus e contato na Rua José Ferreira; funcionamento e roteiros aguardam confirmação.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/experiencias-turisticas/",
+        "title": "Prefeitura de Pirenópolis — experiências turísticas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "quadriciclo",
+      "cadastro em conferência"
+    ],
+    "phone": "+55 62 98567-9710",
+    "internalNotes": "Registro descoberto em fonte municipal. Não houve confirmação de operação atual, registro profissional, serviços disponíveis ou tarifas. Conferir diretamente antes de publicar.",
+    "address": "Rua José Ferreira"
+  },
+  {
+    "id": "fly-piri-balonismo",
+    "name": "Fly Piri",
+    "category": "servicos",
+    "summary": "Marca de balonismo com canal próprio de contato e Instagram. A identidade e a operação atual em Pirenópolis precisam ser confirmadas diretamente antes de recomendar ou solicitar um voo.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/flypiri",
+        "title": "Fly Piri — página própria de links",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "balonismo",
+      "cadastro em conferência"
+    ],
+    "website": "https://linktr.ee/flypiri",
+    "instagram": "https://www.instagram.com/flypiri/",
+    "whatsapp": "+55 62 99148-1376",
+    "internalNotes": "A página própria aponta para flynowbalonismo.com, que não respondeu na consulta. Não presumir relação com o contato genérico de voo de balão da Prefeitura. Confirmar base de operação e condições de voo antes de publicar."
+  },
+  {
+    "id": "cat-centro-historico",
+    "name": "Centro de Atendimento ao Turista — Centro Histórico",
+    "category": "servicos",
+    "summary": "Atendimento municipal de orientação ao visitante, com informações sobre os atrativos culturais, naturais e serviços turísticos de Pirenópolis. O posto informado pela Secretaria de Turismo fica na Rua do Bonfim, no Centro Histórico.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/",
+        "title": "Secretaria Municipal de Turismo — CAT",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/informacoes-turisticas/",
+        "title": "Centro de Atendimento ao Turista — Centro Histórico — canal próprio/institucional",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "informação turística",
+      "atendimento municipal",
+      "informações turísticas",
+      "serviço público"
+    ],
+    "website": "https://turismo.pirenopolis.go.gov.br/",
+    "address": "Rua do Bonfim, s/n — Centro Histórico",
+    "phone": "+55 62 3331-2633",
+    "whatsapp": "https://wa.me/556233312633"
+  },
+  {
+    "id": "coepi-oca-terra",
+    "name": "COEPi — Museu Oca da Terra e Centro Cultural",
+    "category": "passeios",
+    "summary": "Centro comunitário de educação, cultura e meio ambiente no Alto do Carmo. Reúne o Museu Oca da Terra, biblioteca, Cine COEPi, ateliê e espaços de formação artística e socioambiental.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://coepi.org.br/wp-content/uploads/2026/06/112-480x222.png",
+        "caption": "Imagem apresentada no site institucional da COEPi",
+        "sourceUrl": "https://coepi.org.br/",
+        "attribution": "COEPi / site institucional",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://coepi.org.br/",
+        "title": "COEPi — apresentação institucional",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://coepi.org.br/institucional/estrutura-fisica/",
+        "title": "COEPi — sede e Museu Oca da Terra",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "educação ambiental",
+      "cultura",
+      "Cerrado"
+    ],
+    "website": "https://coepi.org.br/",
+    "address": "Rua do Carmo, s/n — Alto do Carmo",
+    "phone": "+55 62 99138-3665",
+    "whatsapp": "+55 62 99138-3665",
+    "instagram": "https://www.instagram.com/coepi.piri/"
+  },
+  {
+    "id": "museu-cavalhadas",
+    "name": "Museu das Cavalhadas",
+    "category": "passeios",
+    "summary": "Museu dedicado às Cavalhadas de Pirenópolis e à memória da celebração. Seu acervo reúne trajes, máscaras, fotografias, publicações e objetos relacionados aos cavaleiros e às tradições locais.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/experiencia/museu-das-cavalhadas/",
+        "title": "Prefeitura — acervo das Cavalhadas",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://cadastro.museus.gov.br/museus/museu-das-cavalhadas/",
+        "title": "Ibram MuseusBr — cadastro, endereço e coordenadas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "Cavalhadas",
+      "cultura popular"
+    ],
+    "address": "Rua Direita, 39 — Centro",
+    "phone": "+55 62 3331-1166",
+    "location": {
+      "latitude": -15.852105,
+      "longitude": -48.957675
+    },
+    "internalNotes": "Coordenadas do campo Localização do Ibram, não extraídas de viewport de mapa. Tarifas e horários não importados do cadastro."
+  },
+  {
+    "id": "theatro-sebastiao-pompeu-pina",
+    "name": "Theatro Sebastião Pompeu de Pina",
+    "category": "passeios",
+    "summary": "Teatro histórico do Centro de Pirenópolis, restaurado e reaberto ao público. Recebe apresentações artísticas e atividades culturais; a programação depende dos eventos divulgados pelos responsáveis pelo espaço.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.gov.br/iphan/pt-br/assuntos/noticias/iphan-entrega-theatro-de-pirenopolis-go-restaurado-apos-investimento-de-r-5-1-milhoes",
+        "title": "Iphan — Theatro restaurado",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.sescgo.com.br/noticias/pirenopolis-theatro-sebastiao-pompeu-de-pina-tem-programacao-gratuita-no-mes-de-dezembro/",
+        "title": "Sesc Goiás — atividades e gestão do Theatro",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "teatro",
+      "patrimônio histórico",
+      "cultura"
+    ],
+    "address": "Centro Histórico"
+  },
+  {
+    "id": "cine-pireneus",
+    "name": "Cine Pireneus",
+    "category": "passeios",
+    "summary": "Edifício cultural histórico na Rua Direita, com fachada art déco. É utilizado para mostras, apresentações e encontros culturais; não se deve presumir uma grade diária de cinema.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/about/",
+        "title": "Turismo municipal — patrimônio cultural",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.gov.br/cultura/cinemas-no-interior/",
+        "title": "Secretaria de Cultura de Goiás — Cine Pireneus",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cinema",
+      "cultura",
+      "patrimônio histórico"
+    ],
+    "address": "Rua Direita, 1 — Centro Histórico",
+    "phone": "+55 62 3331-2729"
+  },
+  {
+    "id": "ponte-rio-almas",
+    "name": "Ponte sobre o Rio das Almas",
+    "category": "passeios",
+    "summary": "Ponte histórica e ponto de contemplação do Rio das Almas, integrado à paisagem do Centro Histórico de Pirenópolis. A página municipal destaca seu valor para a visitação e a memória urbana.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/about/",
+        "title": "Turismo municipal — Ponte sobre o Rio das Almas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "paisagem urbana",
+      "patrimônio histórico",
+      "Rio das Almas"
+    ],
+    "address": "Centro Histórico — travessia do Rio das Almas"
+  },
+  {
+    "id": "mirante-ventilador",
+    "name": "Mirante do Ventilador",
+    "category": "passeios",
+    "summary": "Mirante na região da Serra dos Pireneus, a aproximadamente nove quilômetros do Centro, com vista panorâmica do Cerrado e de Pirenópolis. É citado pelo guia municipal como ponto de contemplação do pôr do sol. ",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — contemplação do pôr do sol",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "mirante",
+      "pôr do sol",
+      "Cerrado"
+    ],
+    "address": "Serra dos Pireneus — zona rural"
+  },
+  {
+    "id": "caminho-cora-pirenopolis",
+    "name": "Caminho de Cora Coralina — trechos de Pirenópolis",
+    "category": "passeios",
+    "summary": "Trilha de longo curso para caminhada e bicicleta que atravessa Pirenópolis. O trecho vindo da Serra dos Pireneus percorre paisagens do Cerrado; a continuidade para Caxambu integra antigas rotas e áreas rurais.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/trechos-hospedagem/",
+        "title": "Associação Caminho de Cora Coralina — trechos oficiais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "trilha",
+      "cicloturismo",
+      "caminhada",
+      "turismo rural"
+    ],
+    "website": "https://caminhodecoracoralina.com.br/",
+    "address": "Trechos da Serra dos Pireneus, Pirenópolis e Caxambu",
+    "internalNotes": "Ficha da rota, não de um estabelecimento. Não foram importados contatos de comentários de visitantes nem presumidas condições de acesso às propriedades do trajeto."
+  },
+  {
+    "id": "cidade-pedra",
+    "name": "Cidade de Pedra",
+    "category": "passeios",
+    "summary": "Conjunto de formações rochosas e patrimônio natural da região de Pirenópolis. O documento técnico municipal o reconhece como monumento natural; condições de acesso e condução devem ser confirmadas antes de uma visita.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+        "title": "Prefeitura — relatório técnico, Cidade de Pedra",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "geologia",
+      "patrimônio natural",
+      "Cerrado"
+    ],
+    "address": "Zona rural de Pirenópolis",
+    "internalNotes": "Fonte institucional descritiva; não há confirmação de operador, horários ou autorização de acesso. Não orientar entrada autônoma em propriedade privada."
+  },
+  {
+    "id": "cachoeira-sao-jorge",
+    "name": "Cachoeira São Jorge",
+    "category": "passeios",
+    "summary": "Atrativo natural no Rio Dois Irmãos, próximo à região dos Dragões. O site próprio apresenta cachoeira, trilhas, piscinas naturais, piscina climatizada e restaurante de comida goiana.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [
+      {
+        "url": "https://cachoeirasaojorge.com.br/wp-content/uploads/2021/05/cachoeira_saojorge_pirenopolis_.png",
+        "caption": "Imagem divulgada no site próprio do atrativo",
+        "sourceUrl": "https://cachoeirasaojorge.com.br/",
+        "attribution": "Cachoeira São Jorge / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://cachoeirasaojorge.com.br/wp-content/uploads/2021/05/cachoeirasaojorge_pirenopolis_fotografias.png",
+        "caption": "Fotografia apresentada na galeria do atrativo",
+        "sourceUrl": "https://cachoeirasaojorge.com.br/",
+        "attribution": "Cachoeira São Jorge / site oficial",
+        "provider": "official_website",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cachoeirasaojorge.com.br/",
+        "title": "Cachoeira São Jorge — site próprio, estrutura e acesso",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "trilhas",
+      "piscinas",
+      "restaurante"
+    ],
+    "website": "https://cachoeirasaojorge.com.br/",
+    "instagram": "https://www.instagram.com/cachoeirasaojorgepiri/",
+    "phone": "+55 62 99644-9640",
+    "whatsapp": "+55 62 99644-9640",
+    "address": "Zona rural — acesso pela GO-338, saída do aeroporto sentido Goianésia",
+    "mapsUrl": "https://www.google.com/maps/dir/Piren%C3%B3polis,+GO/cachoeira+sao+jorge+pirenopolis/@-15.7765527,-49.0808182,12z/data=!3m1!4b1!4m13!4m12!1m5!1m1!1s0x935c6bf7ce026fd3:0xb6f6b3e0a2fafbd1!2m2!1d-48.9590795!2d-15.8521031!1m5!1m1!1s0x935c667fa56e0f67:0x31d9c544030acd41!2m2!1d-48.9619247!2d-15.7288178",
+    "internalNotes": "Link de rota copiado do botão Veja no mapa do site próprio. Nenhuma coordenada do viewport foi adotada. O site apresenta horários divergentes; não foram importados."
+  },
+  {
+    "id": "reserva-andorinhas",
+    "name": "Reserva Andorinhas",
+    "category": "passeios",
+    "summary": "Reserva de lazer e ecoturismo com cachoeiras, trilhas, atividades de aventura e área de mirante. O canal próprio divulga day use e experiências em meio ao Cerrado, na região rural de Pirenópolis.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://reservaandorinhas.com/",
+        "title": "Reserva Andorinhas — canal próprio",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://caminhodecoracoralina.com.br/trechos-hospedagem/",
+        "title": "Caminho de Cora Coralina — endereço e Maps da Reserva Andorinhas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeiras",
+      "trilhas",
+      "aventura",
+      "mirante"
+    ],
+    "website": "https://reservaandorinhas.com/",
+    "address": "Fazenda Abade, s/n — zona rural",
+    "phone": "+55 62 99824-4390",
+    "whatsapp": "+55 62 99824-4390",
+    "mapsUrl": "https://maps.app.goo.gl/YTWkbrGkQhWn1goo6",
+    "internalNotes": "Link Maps publicado pela Associação Caminho de Cora Coralina. Informações do canal próprio verificadas por conteúdo indexado; acesso direto falhou na consulta. Confirmar produtos disponíveis e funcionamento antes de reservar."
+  },
+  {
+    "id": "cachoeiras-veredas",
+    "name": "Cachoeiras Veredas",
+    "category": "passeios",
+    "summary": "Complexo natural citado no relatório municipal entre os atrativos de Pirenópolis. Está na região rural da Capela do Rio do Peixe; circuitos, operador, acesso e situação atual precisam de conferência individual.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+        "title": "Prefeitura — relatório técnico e mapa de atrativos",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeiras",
+      "turismo rural",
+      "cadastro em conferência"
+    ],
+    "address": "Região da Capela do Rio do Peixe — zona rural",
+    "internalNotes": "O domínio cachoeirasveredas.com.br não respondeu na consulta. Não importar números, horários ou preços de terceiros até confirmar com o operador."
+  },
+  {
+    "id": "museu-familia-pompeu",
+    "name": "Museu da Família Pompeu",
+    "category": "passeios",
+    "summary": "Acervo histórico em casarão ligado à circulação do jornal Matutina Meiapontense, com fotografias, jornais e objetos da história regional. O cadastro do Ibram informa status fechado; não oferecer visita sem confirmação de reabertura.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cadastro.museus.gov.br/museus/museu-da-familia-pompeu/",
+        "title": "Ibram MuseusBr — Museu da Família Pompeu",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "museu",
+      "história",
+      "verificar reabertura"
+    ],
+    "address": "Rua Nova, 31 — Centro",
+    "location": {
+      "latitude": -15.851146,
+      "longitude": -48.95888
+    },
+    "internalNotes": "Fonte Ibram consultada informa Fechado, com cadastro atualizado em 26/03/2024. Mantido em rascunho. Endereço e coordenadas são os do registro institucional, sem presumir visitação atual."
+  },
+  {
+    "id": "apizoom-apiario",
+    "name": "Apiário Apizoom",
+    "category": "passeios",
+    "summary": "Experiência rural ligada à apicultura em Pirenópolis. O estudo da Goiás Turismo descreve visitas guiadas ao apiário e atividades de formação; é necessário confirmar a realização e o agendamento diretamente com o responsável.",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goiasturismo.go.gov.br/ebooks/material-promocional/ebooks/turismo-rural.pdf",
+        "title": "Goiás Turismo — Apiário Apizoom",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.goiasturismo.go.gov.br/pt/atracoes/pirenopolis/apizoom-mel",
+        "title": "Goiás Turismo — Apizoom Mel",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "apicultura",
+      "turismo rural",
+      "visita guiada"
+    ],
+    "internalNotes": "Endereços e telefones diferem entre o estudo rural e a ficha de Apizoom Mel. Não foi presumido que o ponto urbano da ficha seja o local de visita ao apiário; contato e geolocalização aguardam conciliação."
+  }
+]
