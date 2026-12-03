@@ -1,6 +1,8 @@
-# Clientes e mensalidades da PirIA
+# Clientes e mensalidades do PiriTour
 
-Implementação preparada em 03/12/2026, na branch `feat/piria-pirenopolis`. Os fluxos novos foram testados localmente; esta entrega não configura contas financeiras, cria cobranças reais ou publica o código no Railway.
+Os fluxos de clientes e mensalidades foram preparados e publicados no núcleo em 03/12/2026; a implantação está registrada em [IMPLANTACAO.md](IMPLANTACAO.md). A definição de produto vigente é **PiriTour como plataforma e PirIA como assistente integrada**. O cadastro de clientes e a mensalidade pertencem ao PiriTour; a página própria da assistente em PHP não cria outra plataforma, outra conta de cliente ou outra assinatura.
+
+O código técnico e as variáveis existentes conservam seus nomes por compatibilidade. A publicação da página PHP em `piritur.com.br/piria/` é uma etapa separada da hospedagem do backend no Railway. Esta preparação não configura contas financeiras nem cria cobranças reais.
 
 ## Gestão da plataforma
 
@@ -20,11 +22,11 @@ O link do motor é um endereço público para encaminhamento. Ele não permite c
 
 ## Mensalidade da plataforma
 
-Em **Assinaturas**, o administrador geral define nome e valor mensal do plano, ambiente e os IDs externos da conta iPag da PirIA. Os valores ficam em centavos, com BRL e periodicidade mensal. A interface distingue a soma prevista dos planos dos pagamentos confirmados; não trata previsão de mensalidades como receita liquidada.
+Em **Assinaturas**, o administrador geral define nome e valor mensal do plano, ambiente e os IDs externos da conta iPag da plataforma PiriTour. Os valores ficam em centavos, com BRL e periodicidade mensal. A interface distingue a soma prevista dos planos dos pagamentos confirmados; não trata previsão de mensalidades como receita liquidada. Essa mensalidade é separada do pagamento de uma hospedagem, passeio ou serviço reservado pelo turista.
 
 A assinatura é criada na conta iPag da plataforma. Depois de vinculada à empresa, **Sincronizar iPag** faz consulta autenticada e confere identidade, valor, plano, periodicidade e ambiente. O cliente vê somente sua mensalidade em **Meu plano**, com o link hospedado do provedor quando retornado e validado. Cartão e CVV são informados no ambiente iPag, sem campos locais de captura. O administrador de um cliente suspenso pode consultar a mensalidade, sem restaurar os módulos operacionais.
 
-As variáveis `PIRIA_IPAG_BILLING_*` pertencem ao servidor da plataforma. Os segredos das integrações dos estabelecimentos continuam no cofre separado por cliente. Não há reutilização de contas ou credenciais do Zanotto. A demonstração local ignora credenciais reais e não faz chamadas a fornecedores.
+As variáveis técnicas `PIRIA_IPAG_BILLING_*` pertencem ao servidor da plataforma PiriTour e permanecem com esse prefixo por compatibilidade. Os segredos das integrações dos estabelecimentos continuam no cofre separado por cliente. Não há reutilização de contas ou credenciais do Zanotto. A demonstração local ignora credenciais reais e não faz chamadas a fornecedores.
 
 As mensalidades ficam em `nagabot/main/platformSubscriptions`, com vínculo exclusivo em `platformBillingBindings`. Uma assinatura externa permanece associada ao cliente original mesmo depois de desvinculada, protegendo seu histórico contra transferência por formulário. Transações e versão de configuração protegem sincronizações concorrentes. O intervalo mínimo limita novas consultas, inclusive depois de falhas.
 

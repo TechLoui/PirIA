@@ -1,0 +1,96 @@
+<?php
+declare(strict_types=1);
+
+require dirname(__DIR__) . '/src/CatalogueGateway.php';
+use PiriTour\CatalogueError;
+use PiriTour\CatalogueGateway;
+
+$tests = 0; $directories = [];
+function expect(bool $condition, string $message): void { if (!$condition) throw new RuntimeException($message); }
+function rejects(callable $work, string $message): void {
+    try { $work(); } catch (CatalogueError) { return; }
+    throw new RuntimeException($message);
+}
+function directory(): string {
+    global $directories;
+    $path = sys_get_temp_dir() . '/piritour-test-' . bin2hex(random_bytes(8));
+    mkdir($path, 0700); $directories[] = $path; return $path;
+}
+function business(string $id = 'cafe-serra', array $changes = []): array {
+    return array_replace(['id'=>$id,'name'=>'Café da Serra','category'=>'gastronomia','summary'=>'Café artesanal em Pirenópolis com vista para a serra.','address'=>'Rua Aurora, 10','city'=>'Pirenópolis','state'=>'GO','website'=>'https://example.org/cafe','instagram'=>'https://www.instagram.com/example/','phone'=>'(62) 99999-0000','whatsapp'=>'+55 62 99999-0000','mapsUrl'=>'https://maps.app.goo.gl/Example123','location'=>null,'googlePlaceId'=>'','verifiedAt'=>'2026-12-03','partner'=>false,'bookingBenefit'=>false,'tags'=>['Café artesanal'],'sources'=>[['url'=>'https://example.org/','title'=>'Site próprio','checkedAt'=>'2026-12-03']],'photos'=>[]],$changes);
+}
+function response(array $businesses, int $page = 1, ?int $total = null): array {
+    $total ??= count($businesses);
+    return ['status'=>200,'type'=>'application/json; charset=utf-8','body'=>json_encode(['businesses'=>$businesses,'total'=>$total,'page'=>$page,'pageSize'=>100,'pages'=>(int)ceil($total/100)],JSON_THROW_ON_ERROR)];
+}
+try {
+    // User-supplied URLs, pagination arrays and oversized searches stop before transport.
+    $calls=0; $gateway=new CatalogueGateway(directory(),static function() use (&$calls) { $calls++; return response([business()]); });
+    foreach ([['url'=>'https://127.0.0.1/'],['q'=>['x']],['q'=>str_repeat('á',161)],['category'=>'../admin'],['page'=>'0'],['pageSize'=>'101'],['pageSize'=>true],['q'=>"a\0b"]] as $query) rejects(static fn()=>$gateway->query($query),'Consulta inválida foi aceita.');
+    expect($calls===0,'Uma busca inválida acessou a rede.'); $tests++;
+
+    // All filters share one snapshot; public fields/URLs and photos are re-whitelisted.
+    $now=2000; $calls=0;
+    $approved=['url'=>'https://example.org/photo.jpg','sourceUrl'=>'https://example.org/','caption'=>'Fachada','attribution'=>'Café','reviewStatus'=>'approved','displayAllowed'=>true,'provider'=>'official_website'];
+    $payload=business('cafe-serra',['internalNotes'=>'secret-tenant-note','tenantId'=>'private-customer','sealedCredentials'=>'never-public','website'=>'https://user:secret@example.org/','photos'=>[$approved,['url'=>'https://example.org/pending.jpg','sourceUrl'=>'https://example.org/','reviewStatus'=>'pending','displayAllowed'=>true,'provider'=>'official_website'],array_replace($approved,['url'=>'https://example.org/google.jpg','provider'=>'google_places'])]]);
+    $gateway=new CatalogueGateway(directory(),static function(string $url) use (&$calls,$payload):array { $calls++; expect(str_starts_with($url,CatalogueGateway::ENDPOINT.'?page=1&pageSize=100'),'Destino não é o catálogo fixo.'); expect(!str_contains($url,'q='),'Texto de busca foi enviado ao provedor.'); return response([$payload]); },static function() use (&$now):int{return $now;});
+    $first=$gateway->query(['q'=>'CAFE serra']); expect($first['payload']['total']===1,'Busca sem acento/case falhou.');
+    $public=$first['payload']['businesses'][0]; expect($public['website']===''&&count($public['photos'])===1,'URL ou imagem não aprovada vazou.');
+    expect(!str_contains(json_encode($public),'private-customer')&&!str_contains(json_encode($public),'secret'),'Campo privado vazou.');
+    $gateway->query(['category'=>'passeios']); $gateway->query(['q'=>'outro termo']); expect($calls===1,'Filtros diferentes repetiram HTTP no TTL.');
+    expect($first['payload']['categories'][1]['count']===1,'Contagem da categoria está incorreta.'); $tests++;
+
+    // Pagination is complete and snapshot refreshes atomically, including after TTL.
+    $now=3000; $calls=0; $rows=array_map(static fn(int $i):array=>business('id-'.$i),range(1,101));
+    $gateway=new CatalogueGateway(directory(),static function(string $url)use(&$calls,$rows):array{$calls++;parse_str(parse_url($url,PHP_URL_QUERY),$query);$page=(int)$query['page'];return response(array_slice($rows,($page-1)*100,100),$page,101);},static function()use(&$now):int{return $now;});
+    $result=$gateway->query(['page'=>'2','pageSize'=>'100']);expect($result['payload']['total']===101&&count($result['payload']['businesses'])===1&&$calls===2,'Paginação não reúne todas as páginas.');
+    $now+=61; $gateway->query([]); expect($calls===4,'Snapshot expirado não foi renovado.'); $tests++;
+
+    // Transient failures reuse a bounded stale snapshot and a shared cooldown.
+    $now=4000;$calls=0;$fail=false;
+    $gateway=new CatalogueGateway(directory(),static function()use(&$calls,&$fail):array{$calls++;if($fail)throw new RuntimeException('private-upstream-message');return response([business()]);},static function()use(&$now):int{return $now;});
+    $gateway->query([]);$now+=61;$fail=true;
+    expect($gateway->query([])['stale']===true,'Falha transitória descartou snapshot público válido.');
+    $gateway->query(['q'=>'café']);expect($calls===2,'Falha repetida não respeitou cooldown.');
+    $now+=CatalogueGateway::MAX_STALE;rejects(static fn()=>$gateway->query([]),'Conteúdo antigo demais foi servido.');$tests++;
+
+    // Readers do not launch another fetch while a different PHP worker refreshes.
+    $now=5000;$calls=0;$dir=directory();
+    $gateway=new CatalogueGateway($dir,static function()use(&$calls):array{$calls++;return response([business()]);},static function()use(&$now):int{return $now;});
+    $gateway->query([]);$now+=61;$lock=fopen($dir.'/snapshot.lock','c');flock($lock,LOCK_EX);
+    try { expect($gateway->query([])['stale']===true&&$calls===1,'Lock não impediu outra atualização.'); }
+    finally {flock($lock,LOCK_UN);fclose($lock);} $tests++;
+
+    // An incomplete or unexpectedly large source never becomes a valid snapshot.
+    foreach ([response([business()],1,101),response([business(),business()],1,2),response([],1,1001),['status'=>200,'type'=>'application/json','body'=>str_repeat('x',1048577)],response([business('x',['publicationStatus'=>'draft'])])] as $bad) {
+        $gateway=new CatalogueGateway(directory(),static fn():array=>$bad);rejects(static fn()=>$gateway->query([]),'Fonte inválida foi publicada.');
+    } $tests++;
+
+    // Local/cache files cannot be configured under the public document root.
+    $cachePath=dirname(__DIR__).'/public/piria/cache-must-not-be-public';
+    $gateway=new CatalogueGateway($cachePath,static fn():array=>response([business()]));
+    rejects(static fn()=>$gateway->query([]),'Cache foi aceito em pasta pública.');
+    if (is_dir($cachePath)) rmdir($cachePath); $tests++;
+
+    // Current reviewed city records pass the PHP contract without leaking their
+    // private provenance notes or allowing pending media into the response.
+    $bundlePath=dirname(__DIR__,2).'/data/pirenopolis/businesses.json';
+    if (is_file($bundlePath)) {
+        $bundle=json_decode(file_get_contents($bundlePath),true,32,JSON_THROW_ON_ERROR);
+        $public=array_values(array_filter($bundle['businesses'],static fn(array $row):bool=>$row['publicationStatus']==='published'));
+        $safe=array_map([CatalogueGateway::class,'sanitizeBusiness'],$public);
+        expect(count($safe)>=100,'A base revista está incompleta.');
+        foreach($safe as $row) {
+            expect(!isset($row['internalNotes'])&&!isset($row['tenantId'])&&!isset($row['publicationStatus']),'Campo privado sobreviveu à sanitização da base.');
+            foreach($row['photos'] as $photo)expect($photo['reviewStatus']==='approved'&&$photo['displayAllowed']===true,'Foto pendente da base foi exibida.');
+        }
+        $tests++;
+    }
+    echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;
+} finally {
+    foreach ($directories as $dir) {
+        foreach (['snapshot.json','snapshot.lock','last-attempt'] as $file) if (is_file($dir.'/'.$file)) unlink($dir.'/'.$file);
+        foreach (glob($dir.'/.snapshot-*')?:[] as $file) if(is_file($file))unlink($file);
+        if (is_dir($dir)) rmdir($dir);
+    }
+}
