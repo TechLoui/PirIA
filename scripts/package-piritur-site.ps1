@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v19',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v20',
     [string]$PrivateConfig = '',
     [switch]$Check
 )
