@@ -1,94 +1,86 @@
-# PirIA — plataforma e IA de Pirenópolis
+# PiriTour e PirIA — plataforma e assistente de Pirenópolis
 
-Direção de produto informada em 02/12/2026. Este documento registra o briefing e a integração proposta; não representa funcionalidades já implementadas ou publicadas.
+Definição de produto atualizada em **03/12/2026** conforme a orientação do responsável. A definição vigente substitui o briefing inicial de 02/12, que usava PirIA para nomear a plataforma inteira. As entregas técnicas anteriores continuam preservadas.
 
-## Produto
+## Produto e marcas
 
-A **PirIA é a plataforma inteira e a IA de Pirenópolis**. O projeto atualmente identificado como Nagabot é a base técnica desse mesmo produto. Cadastro, gestão das empresas, atendimento, recomendações, integrações e reservas pertencem à PirIA.
+**PiriTour é a plataforma de descoberta e relacionamento turístico. PirIA é a assistente de Pirenópolis integrada ao PiriTour.** Cadastro e gestão de empresas, catálogo, pesquisa por nichos, parceiros, planos e integrações pertencem ao PiriTour. A PirIA ajuda o visitante a entender o que procura, descobrir opções e chegar à empresa correspondente.
 
-A plataforma será abastecida com informações das empresas da cidade: briefing, fotos, localização, Instagram, contatos e conteúdo comercial aprovado. O Grupo Zanotto é um exemplo de cliente da PirIA, com sua ficha, conteúdo e integrações vinculados ao cadastro da empresa.
+| Nome | Responsabilidade |
+| --- | --- |
+| PiriTour | Plataforma, presença das empresas, descoberta por nichos, clientes e administração geral |
+| PirIA | Assistente turística do PiriTour, com página própria e futura conversa integrada à descoberta |
+| Cliente/empresa | Conteúdo, usuários, atendimento e integrações comerciais do próprio estabelecimento |
 
-Uma empresa pode fazer parte da base informativa sem ser parceira. A parceria habilita benefícios comerciais; o benefício já definido é receber reservas pelo bot. Os demais benefícios ainda serão especificados pelo responsável do projeto.
+O domínio informado é **`piritur.com.br`**, com essa grafia. Enquanto não existe domínio próprio da PirIA, sua página será **`https://piritur.com.br/piria/`**. Isso não cria outra plataforma ou outra base de clientes. Os dados e a administração existentes serão reutilizados.
 
-## Cadastro e conteúdo das empresas
+## Etapa atual: página PHP da PirIA
 
-Cada empresa terá uma ficha própria, com:
+A entrega atual é uma página separada da assistente, escrita em **PHP**, dentro do domínio do PiriTour. Seu foco é **B2B**, apresentando a ideia às empresas com a mensagem **“Tenha seu negócio na IA de Pirenópolis”**. Ela explica a relação da PirIA com a plataforma, a participação do estabelecimento e os benefícios pretendidos, sem apresentar a operação futura como já concluída.
 
-- Nome, categoria e apresentação.
-- Briefing, serviços, perguntas frequentes, horários e orientações relevantes ao atendimento.
-- Endereço, coordenadas e link de localização.
-- Fotos com descrição, categoria e referência da empresa correspondente.
-- Contatos, Instagram, site e demais canais oficiais.
-- Origem das informações, data da atualização e estado de revisão/publicação.
-- Situação da parceria e benefícios habilitados.
-- Vínculo ao contexto de cliente/tenant responsável pela operação comercial dentro da própria PirIA, quando aplicável.
+A apresentação se organiza em seis vantagens: **Descoberta, Vitrine, Atendimento, Reservas, Integrações e Oportunidades**. Descoberta e vitrine usam informações públicas revisadas; atendimento conversacional, reservas automáticas e conexões comerciais dependem do desenvolvimento, das permissões e da homologação de cada fornecedor. Essas vantagens não constituem garantia de alcance, disponibilidade, vendas ou resultado financeiro.
 
-O objetivo é abranger as empresas de Pirenópolis. O cadastro será abastecido progressivamente com os materiais disponíveis. Não há um levantamento completo da cidade realizado nesta etapa.
+A identidade usa branco, azuis e tipografia Manrope/Inter. O hero combina a **fotografia real do Centro Histórico de Pirenópolis** (`hero-pirenopolis.webp`, origem Augusto Miranda/MTur) com a mascote **à esquerda** e a mensagem principal **à direita**. O crédito e a fidelidade da paisagem/arquitetura devem ser preservados.
 
-A IA consultará somente conteúdo publicado. Alterações poderão ser preparadas e revisadas antes de substituir a informação usada no atendimento. Briefings e fotos de uma empresa não devem ser atribuídos a outra.
+O CTA principal é o contato comercial autorizado pelo **WhatsApp `556282253764`**, em **`https://wa.me/556282253764`**. Ele abre uma conversa para conhecer a proposta; não cria contrato, assinatura, reserva ou conta de cliente. A página não deve inventar preços, clientes, depoimentos ou resultados.
 
-## Base pública e contexto privado
+A busca guiada sobre a base pública revisada aparece como **demonstração secundária**. Essa consulta não é uma conversa com modelo de IA, não simula respostas de um bot e não confirma disponibilidade ou reservas. O comportamento disponível precisa ficar compreensível no texto e nas ações da interface.
 
-O catálogo da cidade e os dados privados dos clientes são partes da mesma plataforma, com permissões diferentes. Somente os campos aprovados para apresentação pública entram no conhecimento compartilhado da PirIA.
+O site principal do PiriTour será uma **etapa posterior**. Ele reunirá a presença das empresas, pesquisa completa por nichos e a PirIA integrada à jornada do turista. A página da assistente não deve ser apresentada como se esse portal inteiro já estivesse construído. A preparação e publicação PHP estão detalhadas em [PIRITOUR-PIRIA-PHP.md](PIRITOUR-PIRIA-PHP.md).
 
-Conversas privadas, usuários, credenciais, dados bancários e informações internas de um cliente não compõem o conhecimento público da cidade. O vínculo entre a ficha pública e o tenant permite encaminhar uma ação comercial para a empresa correta.
+## Jornada prevista no PiriTour
 
-O namespace técnico existente do Nagabot será a base de persistência da PirIA no Firebase compartilhado já escolhido pelo projeto. A criação do catálogo não exige migrar dados de outros aplicativos ou substituir suas regras globais.
+1. O turista entra no PiriTour e pesquisa por nicho, localização ou interesse.
+2. A PirIA ajuda a refinar a intenção e sugere opções pertinentes do catálogo público aprovado.
+3. O visitante conhece a empresa, suas imagens, informações e canais oficiais.
+4. Quando houver parceria, benefício e conector efetivamente habilitados, a jornada pode seguir para cotação ou reserva no contexto da empresa escolhida.
+5. A confirmação identifica o estabelecimento contratado e depende do retorno autoritativo do fornecedor; sugestão, solicitação, pagamento pendente e reserva confirmada são estados distintos.
 
-## Site e atendimento individual
+Uma empresa pode constar na base informativa sem ser parceira. A parceria e os benefícios são controlados pela administração do PiriTour. O cliente não pode se promover a parceiro, conceder permissões ou habilitar vendas por meio do próprio perfil.
 
-A PirIA terá atendimento pelo site, com descoberta e recomendações de empresas da cidade, e atendimento individual pelos canais dos clientes, incluindo WhatsApp.
+## Conteúdo e cadastro das empresas
 
-No atendimento individual, o cliente que está recebendo a conversa mantém seu contexto comercial. A PirIA também pode consultar o catálogo público da cidade e sugerir empresas de outros nichos conforme o interesse do visitante. Por exemplo, um hóspede atendido pelo Zanotto pode receber sugestões de restaurantes, passeios, lojas e serviços locais.
+Cada empresa pode manter nome, categoria, apresentação, briefing, serviços, perguntas frequentes, orientações de atendimento, contatos, Instagram, site, endereço, mapas e referências de imagens. As fichas conservam origem das informações, datas, revisão, publicação e vínculo ao cliente responsável quando aplicável.
 
-As recomendações devem considerar o pedido, a localização e as informações já compartilhadas pela pessoa. A conversa pode oferecer sugestões pertinentes e continuar o atendimento original sem exigir que o hóspede procure separadamente o site.
+O objetivo é ampliar progressivamente a cobertura de Pirenópolis. A base atual não representa todas as empresas do município nem garante funcionamento, disponibilidade ou atendimento de cada candidato. Fotos, briefings e contatos de uma empresa não devem ser atribuídos a outra.
 
-Essa consulta utiliza conteúdo público aprovado das outras empresas. Dados privados e integrações comerciais continuam vinculados aos respectivos clientes. Cada reserva identifica o estabelecimento contratado e usa suas próprias condições e integrações.
+O administrador da empresa salva conteúdo no seu espaço privado e pode enviá-lo à revisão. Somente fatos aprovados para publicação entram no conhecimento compartilhado da cidade. O fluxo disponível está em [CLIENTES-ASSINATURAS.md](CLIENTES-ASSINATURAS.md).
 
-### Exemplo: Grupo Zanotto como cliente
+## Base pública e contextos privados
 
-A ficha do Grupo Zanotto reunirá apresentação, propriedades, fotos, Instagram, localização e informações de atendimento. Suas integrações permitirão consultar condições e disponibilidade e conduzir a reserva quando o conector estiver operacional.
+O catálogo da cidade e os espaços privados dos clientes pertencem ao PiriTour, com permissões diferentes. A PirIA poderá consultar o catálogo público aprovado na descoberta geral e, quando autorizado, o contexto privado da empresa que mantém um atendimento individual.
 
-Durante a mesma conversa individual, a PirIA poderá orientar o hóspede sobre o que fazer em Pirenópolis e apresentar outros negócios e experiências pertinentes ao seu pedido. O atendimento do site também poderá descobrir o Zanotto e apresentar suas informações e opções de reserva.
+Conversas, usuários, credenciais, dados bancários e orientações internas de um cliente não compõem a base pública. O vínculo ao cliente encaminha a ação comercial para a empresa correta; não transforma informações privadas em conteúdo compartilhável.
 
-## Parceiros e reservas
+No atendimento individual futuro, o contexto comercial da empresa permanece definido. A PirIA também poderá sugerir outros nichos com base no catálogo público. Por exemplo, um hóspede atendido por uma pousada poderá conhecer restaurantes, passeios e artesanato, sem que os dados privados dessas empresas sejam misturados.
 
-A gestão da plataforma controla a situação da parceria e seus benefícios. O cliente pode manter seu conteúdo dentro das permissões concedidas, mas não se promover a parceiro nem ampliar seus próprios benefícios.
+O Grupo Zanotto continua um exemplo de estabelecimento a integrar nessa jornada. A existência de sua ficha ou parceria informativa não comprova uma conta comercial ativa, integração de reserva pronta ou dados de hóspedes disponíveis no PiriTour.
 
-A disponibilidade de uma reserva pelo bot depende da combinação de:
+## Mensalidades, parceiros e reservas
 
-1. Empresa publicada e parceria ativa.
-2. Benefício de reservas pelo bot habilitado.
-3. Módulos e permissões efetivas do cliente na PirIA.
-4. Conector operacional correspondente, com preço, disponibilidade e execução validados quando aplicáveis.
+As empresas contratarão a **plataforma PiriTour**. A mensalidade usa a conta iPag da plataforma, separada dos recebimentos das reservas e das contas comerciais de cada estabelecimento. A marca da assistente não cria uma segunda assinatura, outro cadastro de clientes ou uma conta financeira separada.
 
-Uma parceria comercial não torna um conector ainda pendente operacional. O atendimento deverá distinguir consulta, solicitação e reserva confirmada. Cada venda usa o contexto e as integrações da empresa selecionada.
+Uma reserva pela PirIA depende, em conjunto, de empresa publicada, parceria/benefício concedidos, módulos e permissões efetivas do cliente e conector operacional homologado para o nicho. Pagamento da mensalidade não substitui essas condições. Os contratos disponíveis e as pendências estão em [INTEGRACOES-RESERVAS.md](INTEGRACOES-RESERVAS.md) e [INTEGRACOES-IPAG.md](INTEGRACOES-IPAG.md).
 
-Os benefícios adicionais, critérios de destaque, ofertas, eventuais planos, cobranças e regras de entrada ou saída da parceria estão pendentes de definição. Não foram presumidos neste briefing.
+## Consulta e consumo
 
-## Consulta pela IA e consumo
+A descoberta deve consultar somente categorias, locais e serviços pertinentes ao pedido, sem enviar todos os briefings e imagens da cidade a cada interação. Conteúdo público pode ser reutilizado por versão/cache. A busca guiada atual consulta o catálogo salvo; não percorre sites, motores de reserva ou APIs pagas a cada visita.
 
-O atendimento deve identificar a intenção e consultar empresas pertinentes por categoria, local ou serviço. Não é necessário enviar os briefings e todas as fotos da cidade a cada mensagem.
+Preços, capacidade, inventário e validade de uma cotação continuam no fornecedor operacional da empresa. Ausência de resposta não pode virar disponibilidade ou preço demonstrativo.
 
-Informações publicadas poderão ser reutilizadas por versão, enquanto ferramentas comerciais consultam a empresa correta. Fotos serão selecionadas conforme o contexto. Preços e disponibilidade de uma reserva seguirão as validações e a validade da fonte operacional.
+## Estado técnico e preservação
 
-## Estado encontrado no projeto
+O núcleo existente em `src/nagabot` possui fundação multiempresa, usuários, permissões, módulos, catálogo e preparação de integrações. Esse núcleo foi publicado no Railway em 03/12/2026, conforme [IMPLANTACAO.md](IMPLANTACAO.md). A nova página PHP é uma camada pública separada; sua publicação em `piritur.com.br/piria/` depende da hospedagem do domínio.
 
-O runtime `src/nagabot` possui fundação multiempresa, usuários, permissões, módulos e configuração de integrações. O repositório foi renomeado para **TechLoui/PirIA**, o painel exibe PirIA e o catálogo municipal já funciona com 1.451 registros, dos quais 130 estão publicados e 1.321 aguardam complementação. A base foi importada e conferida no Firestore real em 03/12/2026; esta branch ainda precisa ser publicada para disponibilizar a interface nova na produção. O índice de descoberta editorial preserva outras 447 páginas para pesquisa, sem importá-las como empresas confirmadas. O guia público está em `/explorar`; a administração na aba **Conhecimento de Piri**, com cadastro em etapas, revisão, publicação, parceria e vínculo opcional com cliente. A [documentação da base](../data/pirenopolis/README.md) registra a procedência e as limitações.
+A base consolidada tem 1.451 registros, com 130 publicados e 1.321 rascunhos, segundo o fechamento atual. O guia técnico existente está em `/explorar`; ele não representa a futura página principal completa do PiriTour. A [documentação da base](../data/pirenopolis/README.md) conserva fontes e limitações. IA conversacional, WhatsApp por cliente e reservas automáticas ainda não estão operacionais nesse runtime.
 
-IA conversacional da cidade, WhatsApp por cliente e reservas ainda não estão operacionais nesse runtime. O catálogo pesquisável e a galeria inicial com três fotos revisadas da Casa Zanotto são a base de conhecimento a ser integrada a esses canais; as demais imagens ainda aguardam revisão. Não há promessa de que uma reserva esteja disponível apenas porque a empresa foi cadastrada.
-
-A preparação de clientes inclui os perfis hospedagem, experiências, gastronomia, comércio e serviços, com conteúdo privado do estabelecimento e orientações de atendimento. O financeiro da plataforma possui cadastro de planos e consulta de assinaturas iPag separada das vendas dos estabelecimentos. A conexão Paytour implementa apenas autenticação/leitura, enquanto o acesso técnico do Tô de Férias confirmado (`www.todeferias.com.br`) e da Hsystem continua pendente. Os fluxos e limites estão em [CLIENTES-ASSINATURAS.md](CLIENTES-ASSINATURAS.md).
-
-O código herdado em `src/reservapiri` contém peças aproveitáveis de briefing, fotos, atendimento e reserva de hospedagem, mas mantém acoplamentos específicos do produto anterior. Sua entrada está bloqueada no Nagabot. A integração deve migrar as peças necessárias com contexto explícito, sem simplesmente reativar o runtime antigo.
-
-Os caminhos internos, variáveis `NAGABOT_*`, APIs administrativas `/api/nagabot` e o namespace Firestore `nagabot/main` foram mantidos por compatibilidade com a produção e os usuários existentes. São nomes técnicos do mesmo produto PirIA. Não é uma segunda plataforma nem uma migração destrutiva de dados.
+O backend permanece em Node no Railway, com Firebase compartilhado `fut-ia-97aeb` e namespace **`nagabot/main`**. O repositório técnico continua **`TechLoui/PirIA`** nesta etapa. Caminhos `src/nagabot`, variáveis `NAGABOT_*`, APIs `/api/nagabot` e variáveis já usadas por integrações são mantidos por compatibilidade. Alterar a arquitetura de marca não autoriza renomear coleções, rotacionar credenciais, migrar dados ou reativar o runtime legado do Zanotto.
 
 ## Sequência de entrega
 
-1. Consolidar o produto PirIA nessa base técnica e definir os benefícios comerciais.
-2. Criar o catálogo municipal e o fluxo de cadastro, mídia, revisão e publicação.
-3. Implementar a consulta do conteúdo publicado no atendimento do site e nos atendimentos individuais, incluindo recomendações entre nichos.
-4. Vincular parceiros aos clientes e aplicar as permissões dos benefícios no servidor.
-5. Habilitar reservas por tipo de empresa e conector efetivamente operacional.
-6. Validar atendimento de várias empresas, atualização das informações, revogação da parceria e separação dos dados privados.
+1. Preparar a página PHP B2B da PirIA em `/piria/`, com as seis vantagens, hero real, contato comercial e demonstração secundária do catálogo.
+2. Validar DNS/configuração na Hostinger e publicar essa página no domínio `piritur.com.br`.
+3. Construir o site principal do PiriTour, com presença de empresas e pesquisa por nichos.
+4. Integrar a conversa da PirIA à descoberta pública e aos atendimentos individuais autorizados.
+5. Homologar conectores e ações comerciais por cliente, nicho e fornecedor.
+6. Validar atualização de conteúdo, privacidade, revogação de benefícios, pagamento e confirmação de reserva sem confundir seus estados.

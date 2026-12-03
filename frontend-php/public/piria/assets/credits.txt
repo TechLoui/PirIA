@@ -1,0 +1,63 @@
+PiriTour · PirIA — Créditos das imagens
+
+assets/photos/cidade.webp
+Vista frontal da Igreja Matriz Nossa Senhora do Rosário em Pirenópolis, com as duas torres e fachada completa.
+Crédito: Augusto Miranda / MTur
+Fonte: https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg
+Condições: Domínio público — https://creativecommons.org/publicdomain/mark/1.0/
+Alterações: Redução e conversão WebP; enquadramento original preservado.
+
+assets/photos/natureza.webp
+Cachoeira do Abade, em Pirenópolis: queda inteira, rochas e curso d’água em primeiro plano.
+Crédito: Tiago Caramuru
+Fonte: https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg
+Condições: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Alterações: Redução e conversão WebP; enquadramento original preservado.
+
+assets/photos/cultura.webp
+Mascarado das Cavalhadas de Pirenópolis ao ar livre, com máscara verde e amarela, flores nos chifres e roupa dourada.
+Crédito: Rossyni Gomes Pompêo de Pina
+Fonte: https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg
+Condições: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: Redução e conversão WebP; enquadramento original preservado.
+
+assets/brand/icons/cultura.webp
+Igreja Matriz Nossa Senhora do Rosário — fachada frontal
+Crédito: Pedro P. Palazzo
+Fonte: https://commons.wikimedia.org/wiki/File:BR-GO-Pirenopolis-Matriz-fachada-061230-PP-0072.jpg
+Condições: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: Recorte gerado com image_gen a partir da foto frontal, com remoção de céu, postes, fios e pessoa; redução WebP.
+
+assets/brand/icons/ponte.webp
+Ponte do Carmo / Ponte Velha sobre o Rio das Almas, Pirenópolis
+Crédito: Fronteira
+Fonte: https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg
+Condições: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: Recorte gerado com image_gen da ponte, removendo cenário e poste isolado frontal; transparência e redução WebP.
+
+assets/brand/icons/natureza.webp
+Cachoeira do Abade, em Pirenópolis: queda inteira, rochas e curso d’água em primeiro plano.
+Crédito: Tiago Caramuru
+Fonte: https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg
+Condições: CC BY-SA 3.0 — https://creativecommons.org/licenses/by-sa/3.0/
+Alterações: Recorte/vinheta com transparência gerado com image_gen a partir da fotografia real; redução WebP.
+
+assets/brand/icons/artesanato.webp
+Mascarado das Cavalhadas de Pirenópolis ao ar livre, com máscara verde e amarela, flores nos chifres e roupa dourada.
+Crédito: Rossyni Gomes Pompêo de Pina
+Fonte: https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg
+Condições: CC BY-SA 4.0 — https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: Recorte/vinheta com transparência gerado com image_gen a partir da fotografia real; redução WebP.
+
+Marca e mascote PirIA: referência de identidade fornecida pelo responsável. Derivados gerados com image_gen. Manrope: licença SIL Open Font License em fonts/manrope-OFL.txt.
+
+As licenças de compartilhamento aplicam-se aos assets identificados, sem mudar a licença do código ou dos demais arquivos.
+
+
+Hero — Centro Histórico de Pirenópolis
+Foto: Augusto Miranda/MTur
+Fonte: https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg
+Domínio público declarado pelo titular via Public Domain Mark 1.0: https://creativecommons.org/publicdomain/mark/1.0/
+Conversão WebP; enquadramento responsivo no layout.
+
+Ícones dos benefícios: descoberta, vitrine, atendimento, reservas, integrações e oportunidades. Geração original 3D por image_gen com fundo transparente, paleta azul/branca PirIA. Não representam sistemas terceiros nem garantem resultados comerciais.

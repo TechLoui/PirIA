@@ -1,0 +1,30 @@
+{
+  "cidade": {
+    "author": "Augusto Miranda / MTur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Vista frontal da Igreja Matriz Nossa Senhora do Rosário em Pirenópolis, com as duas torres e fachada completa."
+  },
+  "natureza": {
+    "author": "Tiago Caramuru",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "alt": "Cachoeira do Abade, em Pirenópolis: queda inteira, rochas e curso d’água em primeiro plano."
+  },
+  "cultura": {
+    "author": "Rossyni Gomes Pompêo de Pina",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+    "alt": "Mascarado das Cavalhadas de Pirenópolis ao ar livre, com máscara verde e amarela, flores nos chifres e roupa dourada."
+  },
+  "hero": {
+    "author": "Augusto Miranda/MTur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Rua de pedra, casario colonial e comércios no Centro Histórico de Pirenópolis."
+  }
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "key": "piria_mascot",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: identity-preserve. Asset type: transparent website hero mascot cutout for PirIA, inside PiriTour. Input image 1 is the exact brand identity reference, not a collage to reproduce. Isolate and faithfully reproduce ONLY the large white-and-royal-blue festival bull-mask mascot on the right of the reference: curved wide white horns with royal-blue circuit traces, dark navy rosettes across the horns, cobalt-blue satin ribbons, sculptural white bull mask with one cyan glowing eye visible, flowing white cloak with cobalt trim. Premium polished 3D sculptural render, three-quarter view matching the reference, friendly and elegant, highly detailed material and fabric. Entire horn tips, ribbons and cloak contained within the frame, generous small transparent margin. Portrait composition. Truly transparent background with alpha. No white rectangle, no scenery, no floor, no text, no UI, no brand board, no extra objects, no new character. Preserve mask identity, shapes, color palette and rosettes from reference. This is a reusable production website image."
+  },
+  {
+    "key": "piria_logo",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: logo-brand. Production brand asset for PirIA website, transparent background. Reference image is the supplied PirIA brand board. Reproduce the clean FLAT horizontal emblem and wordmark from the white card in the lower center, not the entire board: on the left a white stylized festival bull mask outlined in dark royal blue, two curved wide horns, five round blue rosette disks following the horn line, thin blue circuit paths on the cheeks and long cobalt blue side ribbons. On the right the exact text \"PirIA\" spelled capital P lowercase i lowercase r capital I capital A, bold elegant rounded Manrope-style dark navy wordmark. Emblem and text horizontally aligned. Navy #062D7D, royal blue #075BE8, white. Clean flat logo shapes and sharp edges, no scene or mockup. Only this logo, generous transparent margins, wide horizontal canvas, truly transparent alpha background. No subtitle, slogan, card, border, photograph, extra lettering or shadow."
+  },
+  {
+    "key": "piria_cultura_frontal",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: background-extraction. Asset type: transparent landmark icon for a real Pirenópolis tourism website. Edit target: the attached actual frontal photograph of Igreja Matriz Nossa Senhora do Rosário, by Pedro P. Palazzo. Remove only the background sky, foreground poles, wires and passing person; isolate the entire church facade. Preserve exactly this real facade, its frontal angle, proportions, two square towers with tiled roof edges (no steeples), central gable and cross, circular oculus, all six blue windows and the blue central doorway, white plaster and dark brown timber geometry. Keep the photographic natural textures and colors. Center the complete building, including both tower roofs and foundation, as a clean high-quality cutout with transparent space around every edge. No invented architecture, no 3D miniature, no base/pedestal, no circuits, no technology, no blue color grading, no illustration style, no text, no shadow rectangle. The real subject must remain immediately recognizable and faithful to the photo."
+  },
+  {
+    "key": "piria_artesanato_real",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: background-extraction. Asset type: small transparent icon of an authentic craft object for a Pirenópolis tourism website. Edit target: attached real Cavalhadas photograph by Rossyni Gomes Pompêo de Pina. Isolate only the actual bull mask with its black curved horns and all the pale green handmade rosettes from this photograph. Preserve the original lime green/yellow and black painted mask, black ears, horn curvature, natural handcrafted textures and every visible rosette. Remove sky, person body/golden clothing, horse, feather, building. Crop the subject faithfully as a photographic cutout of the full mask and the full visible horn decoration, with ample transparent padding, sharp fine edges. Do not reinvent the mask or change colors; no futuristic or technological features, no circuits, no blue palette, no glossy 3D toy, no text, no badge or background."
+  },
+  {
+    "key": "piria_natureza_final",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: background-extraction. Asset type: transparent photographic icon of a real waterfall for the Pirenópolis tourism site. Edit target: attached real photograph of Cachoeira do Abade by Tiago Caramuru. Create a carefully isolated natural vignette of the ACTUAL waterfall at the right of the photo, preserving the single tall vertical white fall, the exact visible horizontal dark rock ledges, modest green foliage around the top and edges, and a small portion of the natural pool at its base. Keep its real proportions and natural earthy green/brown/white colors. Use an irregular natural outline following the visible foliage and rocks, transparent background all around. Preserve the photographed site; do not invent more cascades or make rocks into a rounded pedestal or miniature island. No rectangular photo border, no extra scene, no text, no synthetic blue water, no circuits, no technology, no illustration or 3D-render style. High clarity and a full visible waterfall from crest to pool in a compact clean icon."
+  },
+  {
+    "key": "piria_ponte_real",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: background-extraction. Asset type: transparent photographic landmark icon for a tourism site about Pirenópolis. Edit target: attached real frontal photograph of Ponte do Carmo (Ponte Velha sobre o Rio das Almas), Pirenópolis, by Fronteira. Isolate the actual red-and-white wooden bridge, preserving its exact photographed frontal perspective, paired red posts, white X-shaped cross-braces, timber plank deck and natural colors. Keep the complete photographed crossing from the near entrance to the far end. Remove sky, trees, lamps, background colonial house, riverbank and the separate red bollard standing in the extreme foreground. Transparent backdrop and ample padding around the visible bridge. Clean detailed photographic cutout with natural wood texture and worn paint, not a new design. Do not invent towers, suspension cables, arches, curved hump, blue parts, futuristic or technological details, circuits, mini-island, decorative pedestal, text or logos. Preserve the real bridge rather than making a generic bridge icon."
+  },
+  {
+    "key": "benefit_descoberta",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for the PirIA business landing page. Design system: one clear sculptural symbol with gently rounded forms, matte white ceramic and rich cobalt blue (#075BE8), navy recesses, small translucent frosted-blue glass accents. Premium editorial product-render quality, crisp silhouette, soft studio light, three-quarter view with natural dimensionality. Center object in a square composition, ample transparent padding. No lettering, numbers, UI screen, watermark, text, scenery, colored square background or pedestal. Genuinely transparent background, no broad glow, no ornamental clutter. This is one asset in a coherent six-icon set. Primary request: communicate that a local business becomes discoverable by tourists. A distinctive cobalt location pin with a white circular center, paired with a small precise magnifying glass angled in front. Simple confident composition, symbol readable at 90px."
+  },
+  {
+    "key": "benefit_vitrine",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for the PirIA business landing page. Design system: one clear sculptural symbol with gently rounded forms, matte white ceramic and rich cobalt blue (#075BE8), navy recesses, small translucent frosted-blue glass accents. Premium editorial product-render quality, crisp silhouette, soft studio light, three-quarter view with natural dimensionality. Center object in a square composition, ample transparent padding. No lettering, numbers, UI screen, watermark, text, scenery, colored square background or pedestal. Genuinely transparent background, no broad glow, no ornamental clutter. This is one asset in a coherent six-icon set. Primary request: communicate a rich visual presentation for a local business. A freestanding white rounded picture frame containing a tiny cobalt storefront with an awning, and one translucent photo tile offset behind. Make it a sculptural representation of a business showcase, not a computer device. No invented tourist landmark, no text."
+  },
+  {
+    "key": "benefit_atendimento",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for PirIA. Reference image 1 is STYLE ONLY: match its matte cobalt blue and white ceramic, frosted pale-blue glass, rounded dimensional shapes and soft studio lighting. Do not copy its location pin or magnifying glass. A clear sculptural symbol, readable at 90px, centered with ample transparent padding, premium editorial product render. No text, letters, digits, interface screen, label, scenery, background rectangle, broad glow or pedestal. True transparent background. Primary request: helpful informed conversations. Two rounded sculptural chat bubbles, larger cobalt bubble behind and smaller white ceramic bubble in front with three small cobalt round dots. A small subtle white sparkle on the upper corner. Calm approachable composition, not a robot face."
+  },
+  {
+    "key": "benefit_reservas",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for PirIA. Reference image 1 is STYLE ONLY: match its matte cobalt blue and white ceramic, frosted pale-blue glass, rounded dimensional shapes and soft studio lighting. Do not copy its location pin or magnifying glass. A clear sculptural symbol, readable at 90px, centered with ample transparent padding, premium editorial product render. No text, letters, digits, interface screen, label, scenery, background rectangle, broad glow or pedestal. True transparent background. Primary request: booking connection and scheduling. A white rounded desk-calendar object with cobalt blue top binding and two white loops, three small orderly cobalt date tiles without digits, and one prominent cobalt check-mark on a small white circular disc in front. Simple complete calendar with a clear confirmed-booking symbol."
+  },
+  {
+    "key": "benefit_integracoes",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for PirIA. Reference image 1 is STYLE ONLY: match its matte cobalt blue and white ceramic, frosted pale-blue glass, rounded dimensional shapes and soft studio lighting. Do not copy its location pin or magnifying glass. A clear sculptural symbol, readable at 90px, centered with ample transparent padding, premium editorial product render. No text, letters, digits, interface screen, label, scenery, background rectangle, broad glow or pedestal. True transparent background. Primary request: connect the business's existing systems. Two substantial rounded interlocking chain links, one matte cobalt blue and one white ceramic with a tiny frosted glass accent, overlapping diagonally with a precise visible join. A confident clean sculpture of a connection, beautifully finished and simple."
+  },
+  {
+    "key": "benefit_oportunidades",
+    "mode": "built-in image_gen",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Production transparent 3D benefit icon for PirIA. Reference image 1 is STYLE ONLY: match its matte cobalt blue and white ceramic, frosted pale-blue glass, rounded dimensional shapes and soft studio lighting. Do not copy its location pin or magnifying glass. A clear sculptural symbol, readable at 90px, centered with ample transparent padding, premium editorial product render. No text, letters, digits, interface screen, label, scenery, background rectangle, broad glow or pedestal. True transparent background. Primary request: related recommendations between local businesses, connecting a visitor to more experiences. One central white ceramic circular hub with a cobalt center, branching into three short curved cobalt paths ending in three distinct small frosted blue circular destinations, arranged as a harmonious fork. One small arrow on a path indicates discovery. A compact dimensional symbol of one visitor finding several nearby opportunities; no money, no growth-chart promises, no generic robot."
+  }
+]

@@ -1,6 +1,16 @@
-# Nagabot: arquitetura e adaptação multiusuário
+# PiriTour e PirIA: arquitetura e adaptação multiusuário
 
 Levantamento em 02/12/2026, a partir do Agente Zanotto `51291aa`. Este documento descreve a arquitetura pretendida e as diferenças do legado; não atesta que os conectores de produção já estão implementados ou homologados. O arquivo de integrações separa capacidades documentadas das que dependem de documentação ou liberação dos fornecedores.
+
+## Direção atual de produto e apresentação pública
+
+Em 03/12/2026, o responsável definiu **PiriTour como a plataforma** e **PirIA como sua assistente de Pirenópolis**. A PirIA terá uma página própria em PHP em `https://piritur.com.br/piria/`, usando a identidade fornecida. O site principal do PiriTour, com descoberta de empresas por nichos e a assistente integrada, será construído em etapa posterior. A página da assistente não deve simular um portal inteiro ou uma conversa de IA já operacional.
+
+Nesta etapa, a camada pública PHP pode oferecer busca guiada no catálogo revisado por meio de um gateway público restrito. O backend atual continua em Node no Railway. A hospedagem do domínio PHP precisa ser confirmada antes da publicação; o pacote planejado entra em `public_html/piria`, sem substituir outras páginas do domínio. Os detalhes estão em [PIRITOUR-PIRIA-PHP.md](PIRITOUR-PIRIA-PHP.md).
+
+A jornada prevista é PiriTour → pesquisa por nicho/interesse → orientação da PirIA → empresa correspondente → cotação/reserva pelo fornecedor quando houver parceria, benefício, autorização e conector homologado. Conversa da IA e ação comercial são serviços diferentes; o visitante conhecer uma opção não significa que uma reserva foi criada.
+
+A arquitetura de marcas não exige separar bancos ou criar outro SaaS. Clientes, permissões, catálogo e administração pertencem ao PiriTour. Mensalidades usam a conta iPag da plataforma; recebimentos dos hóspedes continuam no contexto e nas integrações de cada estabelecimento. `TechLoui/PirIA`, `src/nagabot`, `/api/nagabot`, `NAGABOT_*` e `nagabot/main` permanecem nomes técnicos de compatibilidade. A alteração pública de nomes não autoriza migrações ou rotação de credenciais.
 
 ## Produto e responsabilidades
 
@@ -36,7 +46,7 @@ O código legado foi copiado como referência. Uma importação direta dos módu
 
 Usar Firestore no backend, no **projeto compartilhado da Naga Sistemas `fut-ia-97aeb`**, escolhido expressamente pelo usuário, com namespace exclusivo **`nagabot/main`**. Não é requisito criar outro projeto Firebase. A configuração de conta de serviço e a chave de criptografia do Nagabot são próprias do novo runtime e ficam no Railway. Nesta duplicação não há autorização para ler/migrar dados dos demais aplicativos do Firebase compartilhado nem clientes, conversas, usuários ou segredos do Zanotto.
 
-A leitura de verificação ao namespace vazio foi autorizada pelo Firestore (HTTP 200). Esse resultado verifica conectividade/leitura do backend, não autenticação dos usuários nem prontidão comercial. A inicialização do Firebase Authentication e a verificação do primeiro acesso administrativo ainda estão pendentes nesta etapa.
+A leitura de verificação ao namespace vazio pertenceu ao levantamento inicial. Firebase Authentication, o primeiro acesso administrativo e a publicação do núcleo foram concluídos posteriormente, conforme [IMPLANTACAO.md](IMPLANTACAO.md). Esse avanço não equivale a homologação dos conectores comerciais nem publicação da nova página PHP.
 
 Exemplo lógico de caminhos (o contrato definitivo pode variar):
 
@@ -81,7 +91,7 @@ Provedores de pagamento: asaas, itau, ipag
 Provedores PMS: hospedin, artax, to-de-ferias, hsystem
 ```
 
-As dependências devem ser explícitas. Disponibilidade exige propriedades e um PMS de consulta verificado. Reserva automática exige hospedagem, pagamentos e escrita PMS homologada. Vendas genéricas sem hospedagem são outro fluxo de negócio; não criar reservas fictícias para representar um atendimento ou um produto não hoteleiro.
+As dependências devem ser explícitas por nicho. Hospedagem exige propriedades e um PMS compatível; experiências usam produto, data, horário e capacidade sem exigir quartos. Reserva automática exige as permissões e capacidades comerciais homologadas para seu modelo de operação. Vendas genéricas sem hospedagem são outro fluxo de negócio; não criar reservas fictícias para representar um atendimento ou um produto não hoteleiro. O registro vigente de provedores e seus limites está em [INTEGRACOES-RESERVAS.md](INTEGRACOES-RESERVAS.md).
 
 Ao retirar concessões, bloquear imediatamente novas cobranças, novas reservas e novas ferramentas correspondentes da IA. Continuar recebendo e conciliando eventos de pagamentos já existentes para não perder confirmações ou estados financeiros. Suspender novas respostas é diferente de apagar sessão WhatsApp; desconexão e pausa são ações separadas.
 
@@ -134,7 +144,7 @@ Revalidar disponibilidade, preço e condições antes de cobrar. Consulta não b
 
 Reaproveitar imediatamente o design e funções puras de validação é adequado. Portar o runtime completo de atendimento exige remover persona/casas/fallbacks, introduzir contexto scoped e migrar autenticação/persistência/sessão WhatsApp. Os adaptadores financeiros precisam de factories livres de configuração global. Hospedin, Tô de Férias, Hsystem, Asaas e iPag exigem contratos oficiais, credenciais de teste e homologação própria; a estrutura Itaú existente não torna os demais integrados.
 
-Este levantamento não substitui os testes no código entregue. O README da nova cópia deve informar quais recursos estão ativos e quais são apenas arquitetura/catálogo. O projeto, ambiente de produção e serviço Railway já foram criados, com origem `TechLoui/Nagabot`, branch `main`, e domínio atribuído `nagabot-production.up.railway.app`. A publicação e o login real continuam sujeitos à verificação final descrita em [IMPLANTACAO.md](IMPLANTACAO.md). Não usar a existência da infraestrutura ou credenciais de produção para encobrir uma dependência ainda pendente.
+Este levantamento não substitui os testes no código entregue. O README deve informar quais recursos estão ativos e quais são apenas arquitetura ou preparação. O projeto, ambiente e serviço Railway existentes usam o repositório técnico `TechLoui/PirIA`, branch `main`, e o domínio `nagabot-production.up.railway.app`. O núcleo, o catálogo e a gestão de clientes foram publicados; o registro de verificação está em [IMPLANTACAO.md](IMPLANTACAO.md). A nova camada PHP tem publicação própria. Não usar a existência da infraestrutura ou credenciais de produção para encobrir uma dependência ainda pendente.
 
 ## Critérios de aceitação para produção
 
