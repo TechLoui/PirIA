@@ -104,21 +104,19 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
 @media(max-width:374px){.conversation-photo-meta{min-height:75px;gap:10px}.conversation-photo-meta strong{font-size:9px}.conversation-photo-meta small{font-size:6px}.piria-bubble{padding-inline:17px}.piria-bubble>p{font-size:12px;line-height:1.85}.tourist-bubble h3{font-size:14px}.conversation-step{min-height:410px}}
 @media(prefers-reduced-motion:reduce){.conversation-photo-frame{transform:none}.conversation-image{transition:none}.conversation-step::before{transition:none}}
 @media(max-width:600px){.conversation-media::before{content:'';position:absolute;inset:-18px -8px -5px;background:#f7faff;z-index:-1;pointer-events:none}}
-/* The opening panorama fills the first viewport, edge to edge. */
+/* The fixed header overlays this edge-to-edge, full-screen opening. */
 .business-hero{
- --hero-header-height:89px;
  width:100%;max-width:none;margin:0;
- min-height:calc(100vh - var(--hero-header-height));
- min-height:calc(100svh - var(--hero-header-height));
+ min-height:100vh;min-height:100svh;
  border:0;border-radius:0;box-shadow:none;
- padding-inline:max(5%,calc((100% - 1300px)/2));
+ padding:110px max(5%,calc((100% - 1300px)/2)) 42px;
 }
 .hero-picture{position:absolute;inset:0;z-index:-2;display:block;overflow:hidden}
 .hero-picture>.hero-photo{z-index:0}
-@media(max-width:1000px){.business-hero{--hero-header-height:81px;padding-inline:24px}}
-@media(max-width:800px){.business-hero{--hero-header-height:75px;padding-inline:19px}}
-@media(max-width:600px){.business-hero{--hero-header-height:68px;padding-inline:14px}.hero-photo-credit{right:13px;bottom:9px}}
-.hero-photo-shade{background:linear-gradient(90deg,#03205000 0%,#06327726 32%,#082c6b5c 56%,#041c457a 100%)}
+@media(max-width:1000px){.business-hero{padding-inline:24px}}
+@media(max-width:800px){.business-hero{padding-inline:19px}}
+@media(max-width:600px){.business-hero{padding-inline:14px}.hero-photo-credit{right:13px;bottom:9px}}
+.hero-photo-shade{background:linear-gradient(180deg,#031a4659,transparent 24%),linear-gradient(90deg,#03205000 0%,#06327726 32%,#082c6b5c 56%,#041c457a 100%)}
 @media(max-width:600px){.hero-photo-shade{background:linear-gradient(90deg,#05235400,#08387935 44%,#05234c80 100%)}.hero-secondary,.hero-note{text-shadow:0 1px 7px #05234fbd}}
 /* Let the words sit directly on the panorama. */
 .hero-copy{background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
@@ -126,7 +124,7 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
 .hero-eyebrow,.hero-description,.hero-secondary,.hero-note{text-shadow:0 1px 7px #03244ec4}
 /* Anchor the character to the panorama base; the lower gown continues off-screen. */
 .hero-copy{grid-column:2}
-.hero-visual{position:absolute;left:0;top:auto;bottom:-17%;width:54%;height:116%;margin:0;z-index:2}
+.hero-visual{position:absolute;left:0;top:auto;bottom:-15%;width:54%;height:108%;margin:0;z-index:2}
 .hero-visual>.hero-mascot{inset:0;width:100%;height:100%;max-width:none;object-fit:contain;object-position:center bottom;filter:none;animation:none;transform:none}
 @media(max-width:600px){
  .hero-visual{left:-4%;bottom:-18.72vw;width:78%;height:auto;aspect-ratio:5/6}
@@ -163,9 +161,6 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
  .business-hero .button-primary{width:100%;min-height:54px;font-size:12px;padding:13px 18px;justify-content:space-between}
  .hero-secondary{min-height:36px;font-size:11px;justify-content:center;gap:14px}
 }
-/* Share the shaped header's flow slot without changing the approved hero art. */
-.business-hero{--hero-header-height:var(--piria-header-slot,89px)}
-@media(max-width:600px){.hero-actions{top:calc(363px - var(--hero-header-height));bottom:auto}}
 /* Mobile is a vertical composition: portrait, message, then unobstructed actions. */
 @media(max-width:600px){
  .business-hero{
@@ -173,7 +168,7 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
   display:flex;flex-direction:column;justify-content:center;align-items:stretch;
   gap:0;height:auto;padding:0 16px 25px;
  }
- .hero-photo-shade{background:linear-gradient(180deg,#04225014 0%,#052b5d40 28%,#04264cb3 52%,#031c40e0 100%)}
+ .hero-photo-shade{background:linear-gradient(180deg,#031a466b 0%,transparent 27%,#052b5d26 55%,#031c4040 100%)}
  .hero-visual{
   position:relative;inset:auto;bottom:auto;left:auto;
   width:100%;height:var(--mobile-visual-height);aspect-ratio:auto;
@@ -204,11 +199,11 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
 }
 /* Mobile editorial cover: the continuous gown is the canvas for the invitation. */
 @media(max-width:600px){
- .business-hero{display:block;padding:0;height:auto}
+ .business-hero{display:block;padding:0;height:100vh;height:100svh;min-height:560px}
  .hero-visual{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;margin:0;overflow:hidden}
- .hero-visual>.hero-mascot{inset:auto;left:50%;top:auto;bottom:-14%;height:110%;width:auto;max-width:none;aspect-ratio:5/6;object-fit:contain;object-position:center bottom;transform:translateX(-50%)}
- .hero-copy{position:absolute;inset:60% 16px 22px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;grid-column:auto;padding:0;margin:0;isolation:isolate;color:var(--navy);text-align:center}
- .hero-copy::before{content:'';position:absolute;inset:-14px -16px -22px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#f8fbff00,#f8fbff35 30%,#f8fbff4d 70%,#f8fbff22)}
+ .hero-visual>.hero-mascot{inset:auto;left:50%;top:auto;bottom:-14%;height:100%;width:auto;max-width:none;aspect-ratio:5/6;object-fit:contain;object-position:center bottom;transform:translateX(-50%)}
+ .hero-copy{position:absolute;inset:60% 16px 20px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;grid-column:auto;padding:0;margin:0;isolation:isolate;color:var(--navy);text-align:center}
+ .hero-copy::before{content:'';position:absolute;inset:-14px -16px -20px;z-index:-1;pointer-events:none;background:linear-gradient(180deg,#f8fbff00,#f8fbff35 30%,#f8fbff4d 70%,#f8fbff22)}
  .hero-copy h1{color:var(--navy);text-shadow:0 1px 8px #ffffffad}
  .hero-copy h1>em{color:var(--blue)}
  .hero-description{font-size:13px;line-height:1.5;max-width:330px;margin:10px auto 0;color:#244978;text-shadow:0 1px 6px #ffffffa6}
@@ -218,8 +213,8 @@ body:has(.explore-dialog[open]){overflow:hidden}.explore-dialog{width:min(1030px
  .hero-secondary{min-height:32px;color:var(--navy);text-shadow:0 1px 6px #ffffffa6}
 }
 @media(max-width:600px) and (max-height:680px){
- .hero-copy{inset:57% 14px 18px}
- .hero-copy::before{inset:-12px -14px -18px}
+ .hero-copy{inset:57% 14px 16px}
+ .hero-copy::before{inset:-12px -14px -16px}
  .hero-copy h1{font-size:22px;line-height:1.15}
  .hero-copy h1>span:first-child,.hero-copy h1>span:nth-child(2){font-size:22px;line-height:1.15}
  .hero-copy h1>em{font-size:28px;line-height:1.04;margin-top:4px}

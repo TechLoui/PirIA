@@ -48,21 +48,21 @@ $questions = [
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=9">
-  <link rel="stylesheet" href="assets/header.css?v=9">
-  <script src="assets/piria.js?v=9" defer></script>
+  <link rel="stylesheet" href="assets/piria.css?v=10">
+  <link rel="stylesheet" href="assets/header.css?v=10">
+  <script src="assets/piria.js?v=10" defer></script>
   <title>Seu negócio na IA de Pirenópolis | PirIA · PiriTour</title>
 </head>
 <body>
   <div class="ambient-background" aria-hidden="true"><div class="ambient-glow glow-one"></div><div class="ambient-glow glow-two"></div><svg class="connected-circuits" viewBox="0 0 1600 4800" preserveAspectRatio="none" fill="none"><g class="circuit-underlay"><path d="M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885"/><path d="M1570 0v650l-145 145v600l-470 470v650l-720 720v455l210 210v895"/><path d="M0 900h175l185 185h310l160 160h350l155-155h265M0 2240h250l120 120h390l160 160h680M1600 3700h-160l-100 100H650l-160 160H0"/></g><g class="circuit-flow"><path pathLength="100" d="M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885"/></g><g class="circuit-nodes"><circle cx="1365" cy="1365" r="8"/><circle cx="895" cy="2485" r="8"/><circle cx="175" cy="900" r="8"/><circle cx="920" cy="2520" r="8"/></g></svg></div>
   <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
-  <header class="site-header" id="inicio"><div class="shell header-inner">
+  <header class="site-header"><div class="shell header-inner">
     <a class="brand" href="#inicio" aria-label="PirIA, uma assistente do PiriTour — início"><img src="assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" fetchpriority="high"><span class="brand-parent">por <strong>PiriTour</strong></span></a>
-    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span></span><span></span></button>
+    <button class="menu-toggle" type="button" aria-label="Abrir menu" aria-controls="site-nav" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
     <nav class="site-nav" id="site-nav" aria-label="Navegação principal"><a href="#beneficios">As vantagens</a><a href="#conversa">A experiência</a><a href="#como-funciona">Como participar</a><a href="#integracoes">Conexões</a><a class="button button-blue button-small" href="<?= esc($contactUrl) ?>" target="_blank" rel="noopener noreferrer">Quero participar <span aria-hidden="true">↗</span></a></nav>
   </div></header>
   <main id="conteudo">
-    <section class="business-hero" aria-labelledby="hero-title">
+    <section class="business-hero" id="inicio" aria-labelledby="hero-title">
       <picture class="hero-picture"><source media="(max-width:600px)" srcset="assets/photos/hero-piri-panorama-mobile.webp" width="960" height="1440"><img class="hero-photo" src="assets/photos/hero-piri-panorama.webp" alt="Montagem ilustrativa de Pirenópolis." width="1774" height="887" fetchpriority="high" decoding="async"></picture>
       <div class="hero-photo-shade" aria-hidden="true"></div>
       <div class="hero-visual" aria-hidden="true"><img class="hero-mascot" src="assets/brand/piria-mascot.webp" alt="" width="1050" height="1260" fetchpriority="high" decoding="async"></div>

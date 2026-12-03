@@ -13,6 +13,7 @@
   const next = document.getElementById('next-page');
   const menuButton = document.querySelector('.menu-toggle');
   const menu = document.getElementById('site-nav');
+  const header = document.querySelector('.site-header');
   const filters = [...document.querySelectorAll('[data-filter]')];
   const names = { hospedagem: 'Onde ficar', gastronomia: 'Onde comer', passeios: 'Natureza & experiências', compras: 'Arte & compras', servicos: 'Serviços' };
   const cache = new Map();
@@ -32,12 +33,12 @@
     const link = element('a', 'button button-outline', label + ' ↗');
     link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
   }
-  function closeMenu() { menu.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu'); }
-  menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menu.classList.toggle('is-open', open); menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
+  function closeMenu() { menu.classList.remove('is-open'); header.classList.remove('is-menu-open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu'); }
+  menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menu.classList.toggle('is-open', open); header.classList.toggle('is-menu-open', open); menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
   document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
-  matchMedia('(min-width: 801px)').addEventListener('change', closeMenu);
+  matchMedia('(min-width: 1021px)').addEventListener('change', closeMenu);
   function setCategory(category) { state.category = Object.hasOwn(names, category) ? category : ''; filters.forEach(button => { const selected = button.dataset.filter === state.category; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); }
   function showList() { listView.hidden = false; detailView.hidden = true; detailView.replaceChildren(); document.getElementById('explore-title').textContent = 'Encontre sua próxima descoberta.'; }
   function openExplore(category, opener, initialQuery = '') {
@@ -148,6 +149,7 @@
   function updateScroll() {
     framePending = false;
     const scroll = window.scrollY || 0, height = window.innerHeight;
+    header.classList.toggle('is-scrolled', scroll > 24);
     if (!reducedMotion.matches) {
       const available = Math.max(1, document.documentElement.scrollHeight - height);
       document.documentElement.style.setProperty('--page-progress', String(clamp(scroll / available)));
