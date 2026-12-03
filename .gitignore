@@ -11,6 +11,7 @@ node_modules/
 .agente/
 .firebase-agente-service-account.json
 data/*
+!data/piritur-prospects-initial.json
 !data/pirenopolis/
 data/pirenopolis/*
 !data/pirenopolis/*.json

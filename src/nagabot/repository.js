@@ -55,13 +55,14 @@ function businessRecord(value, id) {
   if (!plain(value) || value.id !== validId(id)) throw identityConflict();
   return value;
 }
-const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'billingAddress', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
+const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'billingAddress', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'commercialStartDate', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
 function crmRecord(value, id) {
   if (!plain(value) || value.id !== validId(id) || value.tenantId !== id) throw identityConflict();
   if (Object.keys(value).some(key => !crmFields.includes(key))) throw invalidRecord();
   if (!['pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'active', 'paused'].includes(value.stage) || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean' || value.isFeatured && value.partnerStatus !== 'active' || !['boleto', 'pix', 'credit_card', 'not_defined'].includes(value.paymentMethod)) throw invalidRecord();
   const sizes = { legalName: 160, contactName: 120, email: 254, phone: 13, nextContactDate: 10, notes: 2000 };
   if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max)) throw invalidRecord();
+  if (value.commercialStartDate !== undefined && !billingDate(value.commercialStartDate)) throw invalidRecord();
   if (value.billingAddress !== undefined) {
     const address = value.billingAddress, limits = { street: 120, number: 20, district: 80, city: 100, state: 2, zipcode: 8, complement: 80 };
     if (!plain(address) || Object.keys(address).some(key => !Object.hasOwn(limits, key)) || Object.entries(limits).some(([key, max]) => typeof address[key] !== 'string' || address[key].length > max)) throw invalidRecord();
@@ -78,6 +79,36 @@ function publicPartnerRecord(value, id) {
   if (!plain(value) || value.id !== validId(id) || value.tenantId !== id || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean') throw identityConflict();
   return { tenantId: id, partnerStatus: value.partnerStatus, isFeatured: value.isFeatured };
 }
+const prospectFields = ['id', 'name', 'personType', 'contactName', 'email', 'phone', 'stage', 'nextContactAt', 'notes', 'contactHistory', 'contactHistoryCount', 'lastContact', 'source', 'sourceKey', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'];
+const prospectWithSummary = value => ({ ...value, contactHistoryCount: value.contactHistory?.length, lastContact: value.contactHistory?.at(-1) || null });
+const prospectMissing = () => Object.assign(new Error('Contato em prospecção não encontrado.'), { status: 404, code: 'crm_prospect_not_found' });
+const prospectContactAt = value => value === '' || typeof value === 'string' && /^20\d{2}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value) && billingDate(value.slice(0, 10));
+const prospectActor = (actor, uid) => { if (!actor || actor.uid !== uid || actor.status !== 'active' || actor.platformRole !== 'superadmin') throw Object.assign(new Error('Esta ação exige o administrador geral.'), { status: 403, code: 'superadmin_required' }); };
+function prospectRecord(value, id, previous) {
+  if (!plain(value) || value.id !== validId(id) || Object.keys(value).some(key => !prospectFields.includes(key))) throw identityConflict();
+  if (!['not_defined', 'pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'paused', 'won', 'lost'].includes(value.stage) || !['manual', 'user_list_2026-12-03'].includes(value.source)) throw invalidRecord();
+  const sizes = { name: 160, contactName: 120, email: 254, phone: 13, nextContactAt: 16, notes: 2000, sourceKey: 128 };
+  if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value[key])) || !value.name.trim() || !Array.isArray(value.contactHistory) || value.contactHistory.length > 100 || !observedDate(value.createdAt) || !observedDate(value.updatedAt)) throw invalidRecord();
+  if (value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email) || value.phone && !/^\d{10,13}$/.test(value.phone) || value.nextContactAt && (!/^20\d{2}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value.nextContactAt) || !billingDate(value.nextContactAt.slice(0, 10)))) throw invalidRecord();
+  validId(value.createdBy); validId(value.updatedBy);
+  if (value.source === 'user_list_2026-12-03' && value.sourceKey !== value.id || value.source === 'manual' && value.sourceKey !== '') throw invalidRecord();
+  if (value.contactHistoryCount !== value.contactHistory.length || JSON.stringify(value.lastContact) !== JSON.stringify(value.contactHistory.at(-1) || null)) throw invalidRecord();
+  for (const contact of value.contactHistory) {
+    if (!plain(contact) || Object.keys(contact).some(key => !['id', 'note', 'outcome', 'nextContactAt', 'at', 'actorUid'].includes(key)) || typeof contact.note !== 'string' || contact.note.trim().length < 5 || contact.note.length > 2000 || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(contact.note) || !['contacted', 'no_answer', 'rescheduled', 'declined'].includes(contact.outcome) || !observedDate(contact.at) || contact.nextContactAt !== undefined && !prospectContactAt(contact.nextContactAt)) throw invalidRecord();
+    validId(contact.id); validId(contact.actorUid);
+  }
+  if (previous && (['id', 'source', 'sourceKey', 'createdAt', 'createdBy'].some(key => value[key] !== previous[key]) || value.contactHistory.length < previous.contactHistory.length || previous.contactHistory.some((entry, index) => JSON.stringify(entry) !== JSON.stringify(value.contactHistory[index])))) throw identityConflict();
+  return value;
+}
+function prospectSummaryRecord(value, id) {
+  if (!plain(value) || Object.hasOwn(value, 'contactHistory') || !Number.isSafeInteger(value.contactHistoryCount) || value.contactHistoryCount < 0 || value.contactHistoryCount > 100 || Boolean(value.lastContact) !== (value.contactHistoryCount > 0)) throw invalidRecord();
+  const history = value.lastContact ? [value.lastContact] : [];
+  // Validate projected identity/contact fields and the final entry, without loading
+  // all historical notes for every row on the pipeline screen.
+  prospectRecord({ ...value, contactHistory: history, contactHistoryCount: history.length }, id);
+  return { ...value, contactHistory: history };
+}
+const prospectSummary = value => Object.fromEntries(Object.entries(value).filter(([key]) => key !== 'contactHistory'));
 function subscriptionRecord(value, id) {
   if (!plain(value) || value.tenantId !== validId(id) || value.provider !== 'ipag' || !['sandbox', 'production'].includes(value.environment)) throw identityConflict();
   if (value.externalSubscriptionId && (typeof value.externalSubscriptionId !== 'string' || !/^\d{1,30}$/.test(value.externalSubscriptionId))) throw invalidRecord();
@@ -166,7 +197,7 @@ function finishBoleto(previous, fn) {
 /** Only for explicit local demonstration/tests. No disk or external services. */
 export function createMemoryRepository() {
   const tenants = new Map(), users = new Map(), integrations = new Map(), businesses = new Map(), audit = [], revocations = new Map();
-  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map(), tenantCrm = new Map(), boletos = new Map(), boletoBindings = new Map();
+  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map(), tenantCrm = new Map(), boletos = new Map(), boletoBindings = new Map(), prospects = new Map();
   let queue = Promise.resolve();
   const serial = work => { const next = queue.then(work); queue = next.catch(() => {}); return next; };
   const key = (tenantId, kind, provider) => [tenantId, kind, provider].map(validId).join('/');
@@ -207,6 +238,17 @@ export function createMemoryRepository() {
     async listTenantCrm() { if (tenantCrm.size > 500) throw paginationRequired(); return [...tenantCrm.entries()].map(([id, value]) => copy(crmRecord(value, id))); },
     putTenantCrm: (id, value) => updateCrm(id, () => value),
     updateTenantCrm: updateCrm,
+    async listCrmProspects() { if (prospects.size > 500) throw paginationRequired(); return [...prospects.entries()].map(([id, value]) => copy(prospectSummaryRecord(prospectSummary(prospectRecord(value, id)), id))); },
+    async getCrmProspect(id) { const value = prospects.get(validId(id)); return value ? copy(prospectRecord(value, id)) : null; },
+    createCrmProspect(value, { actorUid }) { return serial(() => { prospectActor(users.get(actorUid), actorUid); const next = record(prospectWithSummary(value)); prospectRecord(next, next.id); if (prospects.has(next.id)) throw conflict(); if (prospects.size >= 500) throw paginationRequired(); prospects.set(next.id, next); return copy(next); }); },
+    updateCrmProspect(id, fn, { actorUid }) { return serial(async () => { prospectActor(users.get(actorUid), actorUid); const current = prospects.get(validId(id)); if (!current) throw prospectMissing(); prospectRecord(current, id); const next = record(prospectWithSummary(await fn(copy(current)))); prospectRecord(next, id, current); prospects.set(id, next); return copy(next); }); },
+    importCrmProspects(values, { actorUid }) { return serial(() => {
+      prospectActor(users.get(actorUid), actorUid); const checked = values.map(value => { const next = record(prospectWithSummary(value)); return prospectRecord(next, next.id); });
+      const missing = checked.filter(value => !prospects.has(value.id)); if (prospects.size + missing.length > 500) throw paginationRequired();
+      for (const value of checked) if (prospects.has(value.id)) { const current = prospectRecord(prospects.get(value.id), value.id); if (current.source !== value.source || current.sourceKey !== value.sourceKey) throw identityConflict(); }
+      for (const value of missing) prospects.set(value.id, value);
+      return { created: missing.length, existing: checked.length - missing.length, total: checked.length };
+    }); },
     async listPublicPartners() {
       if (tenantCrm.size > 500 || tenants.size > 500) throw paginationRequired();
       return [...tenantCrm.entries()].map(([id, value]) => publicPartnerRecord(value, id)).filter(value => value.partnerStatus === 'active' && tenants.get(value.tenantId)?.status === 'active');
@@ -255,6 +297,7 @@ export function createFirestoreRepository(db) {
   const catalogueState = root.collection('catalogueState').doc('main');
   const subscription = id => root.collection('platformSubscriptions').doc(validId(id));
   const crm = id => root.collection('tenantCrm').doc(validId(id));
+  const prospect = id => root.collection('crmProspects').doc(validId(id));
   const boleto = id => root.collection('platformBoletos').doc(validId(id));
   const boletoBinding = value => root.collection('platformBoletoBindings').doc(boletoKey(value));
   let catalogueCache;
@@ -324,6 +367,28 @@ export function createFirestoreRepository(db) {
     listTenantCrm: () => list(root.collection('tenantCrm'), crmRecord),
     putTenantCrm: (id, value) => updateCrm(id, () => value),
     updateTenantCrm: updateCrm,
+    listCrmProspects: () => list(root.collection('crmProspects').select(...prospectFields.filter(key => key !== 'contactHistory')), prospectSummaryRecord),
+    getCrmProspect: id => read(prospect(id), prospectRecord),
+    createCrmProspect(value, { actorUid }) { return db.runTransaction(async tx => {
+      const next = record(prospectWithSummary(value)); prospectRecord(next, next.id);
+      const ref = prospect(next.id), [actor, existing, all] = await Promise.all([tx.get(user(actorUid)), tx.get(ref), tx.get(root.collection('crmProspects').select('id').limit(501))]);
+      prospectActor(actor.exists ? userRecord(actor.data(), actorUid) : null, actorUid); if (existing.exists) throw conflict(); if (all.size >= 500) throw paginationRequired();
+      tx.set(ref, next); return next;
+    }); },
+    updateCrmProspect(id, fn, { actorUid }) { return db.runTransaction(async tx => {
+      const ref = prospect(id), [actor, saved] = await Promise.all([tx.get(user(actorUid)), tx.get(ref)]);
+      prospectActor(actor.exists ? userRecord(actor.data(), actorUid) : null, actorUid); if (!saved.exists) throw prospectMissing();
+      const previous = prospectRecord(saved.data(), id), next = record(prospectWithSummary(await fn(copy(previous)))); prospectRecord(next, id, previous); tx.set(ref, next); return next;
+    }); },
+    importCrmProspects(values, { actorUid }) { return db.runTransaction(async tx => {
+      const checked = values.map(value => { const next = record(prospectWithSummary(value)); return prospectRecord(next, next.id); });
+      const [actor, all, ...saved] = await Promise.all([tx.get(user(actorUid)), tx.get(root.collection('crmProspects').select('id').limit(501)), ...checked.map(value => tx.get(prospect(value.id)))]);
+      prospectActor(actor.exists ? userRecord(actor.data(), actorUid) : null, actorUid);
+      const missing = checked.filter((value, index) => !saved[index].exists); if (all.size + missing.length > 500) throw paginationRequired();
+      for (let index = 0; index < saved.length; index++) if (saved[index].exists) { const current = prospectRecord(saved[index].data(), checked[index].id); if (current.source !== checked[index].source || current.sourceKey !== checked[index].sourceKey) throw identityConflict(); }
+      for (const value of missing) tx.set(prospect(value.id), value);
+      return { created: missing.length, existing: checked.length - missing.length, total: checked.length };
+    }); },
     async listPublicPartners() {
       // Closed projections keep private CRM documents and contacts out of the public catalogue path.
       const [partners, tenants] = await Promise.all([

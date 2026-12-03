@@ -13,6 +13,7 @@ import { createConfiguredPublicChat } from './public-chat.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
+import { createCrmProspectsService } from './crm-prospects.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
@@ -26,6 +27,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const crm = createTenantCrmService({ repository, vault });
+  const crmProspects = createCrmProspectsService({ repository });
   const boletos = createPlatformBoletoService({ ...boletoOptions, repository, vault, adapter: boletoAdapter });
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
@@ -54,6 +56,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
   api.get('/admin/crm', run(async (req, res) => res.json(await crm.listAdmin(req.actor))));
+  api.get('/admin/crm/prospects', run(async (req, res) => res.json(await crmProspects.listAdmin(req.actor))));
+  api.get('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.getAdmin(req.actor, req.params.id) })));
+  api.post('/admin/crm/prospects', run(async (req, res) => res.status(201).json({ prospect: await crmProspects.createAdmin(req.actor, req.body) })));
+  api.post('/admin/crm/prospects/import-initial', run(async (req, res) => res.json(await crmProspects.importInitialAdmin(req.actor, req.body))));
+  api.put('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.saveAdmin(req.actor, req.params.id, req.body) })));
+  api.post('/admin/crm/prospects/:id/contacts', run(async (req, res) => res.json({ prospect: await crmProspects.registerContactAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
   api.put('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.saveAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor))));
@@ -132,5 +140,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, crm, billing, boletos, publicChat };
+  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, publicChat };
 }

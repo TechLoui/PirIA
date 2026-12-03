@@ -3,8 +3,22 @@ import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
 import { createMemoryRepository, createFirestoreRepository } from '../src/nagabot/repository.js';
 import { createVault } from '../src/nagabot/vault.js';
-import { createTenantCrmService, normalizeCrmBillingAddress } from '../src/nagabot/crm.js';
+import { createTenantCrmService, normalizeCrmBillingAddress, crmCommercialTerms } from '../src/nagabot/crm.js';
 import { createNagabotApp } from '../src/nagabot/app.js';
+
+test('commercial proposal uses PF/PJ monthly terms for twelve months without changing existing finance', async () => {
+  const { crm, repository } = await fixture();
+  const initial = await crm.getAdmin('root', 'a'); assert.equal(initial.commercialTerms.amountCents, 6000); assert.equal(initial.commercialTerms.reviewDate, '');
+  const saved = await crm.saveAdmin('root', 'a', { personType: 'pf', commercialStartDate: '2024-02-29' });
+  assert.deepEqual(saved.commercialTerms, { amountCents: 3000, interval: 'monthly', introductoryMonths: 12, startDate: '2024-02-29', reviewDate: '2025-02-28', reviewRequired: true, clickBillingEnabled: false });
+  await crm.saveAdmin('root', 'a', { notes: 'Preservar início comercial' }); assert.equal((await crm.getAdmin('root', 'a')).commercialStartDate, '2024-02-29');
+  assert.equal(crmCommercialTerms('pj', '2025-12-03', Date.parse('2026-12-03T01:00:00Z')).reviewRequired, false);
+  assert.equal(crmCommercialTerms('pj', '2025-12-03', Date.parse('2026-12-03T04:00:00Z')).reviewRequired, true);
+  for (const date of ['2026-02-30', '2026-1-01', null, 4]) await assert.rejects(crm.saveAdmin('root', 'a', { commercialStartDate: date }), { code: 'invalid_crm_profile' });
+  await assert.rejects(crm.saveAdmin('root', 'a', { commercialTerms: { amountCents: 1 } }), { code: 'invalid_crm_profile' });
+  assert.equal((await crm.saveAdmin('root', 'a', { commercialStartDate: '' })).commercialTerms.reviewDate, '');
+  assert.equal(await repository.getPlatformSubscription('a'), null); assert.deepEqual(await repository.listPlatformBoletos(), []); assert.deepEqual(await repository.listPublicPartners(), []);
+});
 
 test('billing address is optional for CRM, normalized without external CEP lookup and excluded from public partnership data', async () => {
   const { crm, repository } = await fixture();
