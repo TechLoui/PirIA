@@ -56,7 +56,7 @@ $questions = [
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
   <link rel="stylesheet" href="assets/assistant.css?v=16">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
-  <link rel="stylesheet" href="assets/hero.css?v=2">
+  <link rel="stylesheet" href="assets/hero.css?v=3">
   <link rel="stylesheet" href="assets/platform.css?v=1">
   <link rel="stylesheet" href="assets/discovery.css?v=1">
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
