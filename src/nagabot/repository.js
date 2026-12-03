@@ -1,4 +1,4 @@
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -8,6 +8,11 @@ const validId = value => {
 const conflict = () => Object.assign(new Error('Este cadastro já existe.'), { status: 409, code: 'ALREADY_EXISTS' });
 const missing = () => Object.assign(new Error('Cliente não encontrado.'), { status: 404, code: 'TENANT_NOT_FOUND' });
 const invalidRecord = () => Object.assign(new Error('Registro inválido para persistência.'), { status: 422, code: 'INVALID_RECORD' });
+const publicChatRange = options => {
+  const date = value => typeof value === 'string' && /^20\d\d-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+  if (!options || Object.keys(options).some(key => !['from', 'to'].includes(key)) || !date(options.from) || !date(options.to) || options.from > options.to || (Date.parse(options.to) - Date.parse(options.from)) / 86400000 >= 366) throw invalidRecord();
+  return options;
+};
 const identityConflict = () => Object.assign(new Error('A identidade deste registro não corresponde ao caminho solicitado.'), { status: 409, code: 'IDENTITY_MISMATCH' });
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && [Object.prototype, null].includes(Object.getPrototypeOf(value));
 export const NAGABOT_NAMESPACE = 'nagabot/main';
@@ -57,11 +62,48 @@ function subscriptionRecord(value, id) {
 }
 const billingBindingKey = value => value.externalSubscriptionId ? value.environment + '-' + value.externalSubscriptionId : null;
 const billingLinked = () => Object.assign(new Error('Esta assinatura iPag já está vinculada a outro cliente.'), { status: 409, code: 'billing_subscription_already_linked' });
+const invoiceStatuses = ['pending', 'paid', 'overdue', 'refunded', 'partially_refunded', 'cancelled', 'failed', 'requires_review'];
+const numericReference = value => typeof value === 'string' && /^[1-9]\d{0,19}$/.test(value);
+const billingDate = value => value === '' || typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+const observedDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString() === value;
+const billingEventKey = value => createHash('sha256').update(JSON.stringify(['ipag', value.environment, value.tenantId, value.externalSubscriptionId, value.invoice.number])).digest('hex');
+function billingEventRecord(value, documentId) {
+  if (!plain(value) || value.provider !== 'ipag' || !['sandbox', 'production'].includes(value.environment) || value.source !== 'subscription_sync' || typeof value.configMatched !== 'boolean') throw invalidRecord();
+  validId(value.tenantId);
+  if (!numericReference(value.externalSubscriptionId) || !numericReference(value.externalCustomerId) || value.externalPlanId !== '' && !numericReference(value.externalPlanId) || !observedDate(value.observedAt)) throw invalidRecord();
+  const invoice = value.invoice;
+  if (!plain(invoice) || !Number.isSafeInteger(invoice.number) || invoice.number < 1 || !invoiceStatuses.includes(invoice.status) || invoice.currency !== 'BRL' || !billingDate(invoice.dueDate) || !billingDate(invoice.paidAt) || invoice.transactionId !== '' && !numericReference(invoice.transactionId)) throw invalidRecord();
+  if (![invoice.amountCents, invoice.paidAmountCents].every(amount => Number.isSafeInteger(amount) && amount >= 0 && amount <= 100_000_000)) throw invalidRecord();
+  // Persist a closed schema, never a provider body, CPF, card data or free text.
+  const next = { id: billingEventKey(value), tenantId: value.tenantId, provider: 'ipag', environment: value.environment,
+    externalSubscriptionId: value.externalSubscriptionId, externalCustomerId: value.externalCustomerId, externalPlanId: value.externalPlanId,
+    source: 'subscription_sync', configMatched: value.configMatched,
+    invoice: Object.fromEntries(['number', 'status', 'amountCents', 'paidAmountCents', 'currency', 'dueDate', 'paidAt', 'transactionId'].map(key => [key, invoice[key]])),
+    firstObservedAt: value.firstObservedAt ?? value.observedAt, observedAt: value.observedAt };
+  if (!observedDate(next.firstObservedAt) || next.firstObservedAt > next.observedAt) throw invalidRecord();
+  if (value.id !== undefined && value.id !== next.id || documentId !== undefined && documentId !== next.id) throw identityConflict();
+  return next;
+}
+function billingEventOptions({ tenantId, limit = 1000 } = {}) {
+  if (tenantId !== undefined) validId(tenantId);
+  if (!Number.isInteger(limit) || limit < 1 || limit > 5000) throw invalidRecord();
+  return { tenantId, limit };
+}
+const paginationRequired = () => Object.assign(new Error('Este volume exige paginação antes da consulta.'), { status: 503, code: 'PAGINATION_REQUIRED' });
+function mergeBillingEvent(previous, value) {
+  const next = billingEventRecord(value);
+  if (!previous) return next;
+  const current = billingEventRecord(previous, next.id);
+  if (current.externalCustomerId !== next.externalCustomerId) throw identityConflict();
+  // A slower concurrent sync must not overwrite an observation from the future.
+  if (current.observedAt > next.observedAt) return current;
+  return { ...next, firstObservedAt: current.firstObservedAt };
+}
 
 /** Only for explicit local demonstration/tests. No disk or external services. */
 export function createMemoryRepository() {
   const tenants = new Map(), users = new Map(), integrations = new Map(), businesses = new Map(), audit = [], revocations = new Map();
-  const subscriptions = new Map(), billingBindings = new Map();
+  const subscriptions = new Map(), billingBindings = new Map(), billingEvents = new Map();
   let queue = Promise.resolve();
   const serial = work => { const next = queue.then(work); queue = next.catch(() => {}); return next; };
   const key = (tenantId, kind, provider) => [tenantId, kind, provider].map(validId).join('/');
@@ -76,6 +118,8 @@ export function createMemoryRepository() {
   });
   return {
     provider: 'memory-demo',
+    publicChatUsageAvailable: false,
+    async listPublicChatUsage(options) { publicChatRange(options); return []; },
     async getTenant(id) { return copy(tenants.get(validId(id))); },
     async listTenants() { return [...tenants.values()].map(copy); },
     createTenant(value) { return serial(() => { const next = record(value), id = validId(next.id); tenantRecord(next, id); if (tenants.has(id)) throw conflict(); tenants.set(id, next); return copy(next); }); },
@@ -93,6 +137,12 @@ export function createMemoryRepository() {
     async listPlatformSubscriptions() { return [...subscriptions.entries()].map(([id,value]) => copy(subscriptionRecord(value,id))); },
     putPlatformSubscription: (id, value) => updateSubscription(id, () => value),
     updatePlatformSubscription: updateSubscription,
+    upsertPlatformBillingEvent(value) { return serial(() => { const next = billingEventRecord(value), saved = mergeBillingEvent(billingEvents.get(next.id), next); billingEvents.set(saved.id, copy(saved)); return copy(saved); }); },
+    async listPlatformBillingEvents(options) {
+      const { tenantId, limit } = billingEventOptions(options), values = [...billingEvents.values()].filter(value => tenantId === undefined || value.tenantId === tenantId);
+      if (values.length > limit) throw paginationRequired();
+      return values.map(value => copy(billingEventRecord(value, value.id))).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
+    },
     async appendAudit(value) { audit.push(record({ ...value, id: randomUUID() })); },
     async revokeSession(digest, expiresAt) { revocations.set(validId(digest), expiresAt); },
     async isSessionRevoked(digest) { return revocations.has(validId(digest)); },
@@ -169,6 +219,28 @@ export function createFirestoreRepository(db) {
     listPlatformSubscriptions: () => list(root.collection('platformSubscriptions'), subscriptionRecord),
     putPlatformSubscription: (id, value) => updateSubscription(id, () => value),
     updatePlatformSubscription: updateSubscription,
+    async upsertPlatformBillingEvent(value) {
+      const next = billingEventRecord(value), ref = root.collection('platformBillingEvents').doc(next.id);
+      return db.runTransaction(async tx => { const previous = await tx.get(ref), saved = mergeBillingEvent(previous.exists ? previous.data() : null, next); tx.set(ref, saved); return saved; });
+    },
+    async listPlatformBillingEvents(options) {
+      const { tenantId, limit } = billingEventOptions(options);
+      let query = root.collection('platformBillingEvents');
+      if (tenantId !== undefined) query = query.where('tenantId', '==', tenantId);
+      const result = await query.limit(limit + 1).get();
+      if (result.size > limit) throw paginationRequired();
+      return result.docs.map(doc => billingEventRecord(doc.data(), doc.id)).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
+    },
+    publicChatUsageAvailable: true,
+    async listPublicChatUsage(options) {
+      const { from, to } = publicChatRange(options);
+      const result = await root.collection('publicChatUsage').where('date', '>=', from).where('date', '<=', to).orderBy('date').select('date', 'requests').limit(366).get();
+      return result.docs.map(doc => {
+        const value = doc.data();
+        if (value.date !== doc.id || value.date < from || value.date > to || !Number.isSafeInteger(value.requests) || value.requests < 0) throw invalidRecord();
+        return { date: value.date, requests: value.requests };
+      });
+    },
     async appendAudit(value) { const id = randomUUID(); await root.collection('audit').doc(id).create(record({ ...value, id, at: new Date().toISOString() })); },
     async revokeSession(digest, expiresAt) { await root.collection('authSessionRevocations').doc(validId(digest)).set({ expiresAt }); },
     async isSessionRevoked(digest) { return (await root.collection('authSessionRevocations').doc(validId(digest)).get()).exists; },

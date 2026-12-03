@@ -31,6 +31,8 @@ export function createPlatformBillingService({ repository, adapter, now = Date.n
   const admin = async actor => { const user = await resolveActor(repository, actor); requireSuperadmin(user); return user; };
   const tenantFor = async id => { assertId(id, 'Cliente'); const tenant = await repository.getTenant(id); if (!tenant) throw failure('Cliente não encontrado.', 'tenant_not_found', 404); return tenant; };
   const provider = () => ({ id: 'ipag', configured: adapter?.configured === true, environment: adapter?.environment || 'sandbox', remoteCreationAvailable: false,
+    establishmentOnboardingAvailable: false, splitPaymentsAvailable: false, automaticReconciliationAvailable: false,
+    invoiceHistoryAvailable: typeof repository.upsertPlatformBillingEvent === 'function' && typeof repository.listPlatformBillingEvents === 'function',
     hostedCheckoutSupported: true, setupMode: 'external_ipag', documentationUrl: 'https://developers.ipag.com.br/pt-br/billing/guide',
     setupSteps: ['Cadastre o plano mensal e o cliente na conta iPag da PirIA.', 'Crie a assinatura e use o checkout hospedado retornado pelo iPag para adesão do cliente.', 'Vincule os IDs da assinatura e do cliente à empresa na PirIA e sincronize para conferir os dados.'] });
   const audit = (user, action, tenantId) => repository.appendAudit({ action, actorUid: user.uid || user.id, tenantId, createdAt: new Date(now()).toISOString() });
@@ -99,6 +101,12 @@ export function createPlatformBillingService({ repository, adapter, now = Date.n
           paymentUrl: mismatch ? '' : remote.paymentUrl, nextDueDate: remote.nextDueDate, lastInvoice: remote.lastInvoice,
           lastSync: { at, status: 'success', ...(mismatch ? { code: 'billing_plan_mismatch', message: 'Confira valor, periodicidade e plano da assinatura iPag.' } : {}) } };
       });
+      if (!failed && saved.lastSync?.status === 'success' && remote.lastInvoice && typeof repository.upsertPlatformBillingEvent === 'function') {
+        await repository.upsertPlatformBillingEvent({ tenantId, provider: 'ipag', environment: saved.environment,
+          externalSubscriptionId: saved.externalSubscriptionId, externalCustomerId: saved.externalCustomerId, externalPlanId: remote.externalPlanId || '',
+          source: 'subscription_sync', configMatched: saved.lastSync.code !== 'billing_plan_mismatch' && saved.status !== 'requires_review',
+          invoice: { ...remote.lastInvoice, currency: 'BRL' }, observedAt: at });
+      }
       await audit(user, 'platform_billing.synced', tenantId);
       return publicSubscription(saved, tenantId, provider().environment);
     },

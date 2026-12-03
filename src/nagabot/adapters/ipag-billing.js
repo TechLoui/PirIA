@@ -24,14 +24,17 @@ const safePaymentUrl = (value, environment) => {
   if (parsed.origin !== ORIGINS[environment] || parsed.username || parsed.password || !/^\/(?:vpos|subscriptions)\/?$/.test(parsed.pathname) || /(?:api.?key|authorization|password|secret)/i.test(parsed.search)) throw invalid();
   return parsed.href;
 };
-const invoice = raw => {
+const invoice = (raw, subscriptionId) => {
   if (raw === undefined || raw === null) return null;
   if (typeof raw !== 'object' || Array.isArray(raw) || !Number.isSafeInteger(raw.number) || raw.number < 1) throw invalid();
+  if (raw.subscription_id !== undefined && id(raw.subscription_id) !== subscriptionId || raw.currency !== undefined && raw.currency !== 'BRL') throw invalid();
   const amountCents = cents(raw.amount);
   const payment = raw.payment;
+  if (payment !== undefined && payment !== null && (typeof payment !== 'object' || Array.isArray(payment))) throw invalid();
   const paidAmountCents = payment?.amount !== undefined ? cents(payment.amount) : raw.paid_amount !== undefined ? cents(raw.paid_amount) : 0;
-  const status = ['pending', 'paid', 'overdue'].includes(raw.status) ? raw.status : paidAmountCents >= amountCents && amountCents > 0 ? 'paid' : 'pending';
-  return { number: raw.number, dueDate: date(raw.due_date), status, amountCents, paidAmountCents, paidAt: date(payment?.paid_at || raw.payment_date), transactionId: id(payment?.transaction_id) || '' };
+  // Unknown states (including future provider changes) never imply a payment.
+  const status = ['pending', 'paid', 'overdue', 'refunded', 'partially_refunded', 'cancelled', 'failed'].includes(raw.status) ? raw.status : 'requires_review';
+  return { number: raw.number, dueDate: date(raw.due_date), status, currency: 'BRL', amountCents, paidAmountCents, paidAt: date(payment?.paid_at || raw.payment_date), transactionId: id(payment?.transaction_id) || '' };
 };
 
 async function readJson(response) {
@@ -76,7 +79,7 @@ export function createIpagBillingAdapter({ apiId, apiKey, environment = 'sandbox
           return { externalSubscriptionId: String(subscriptionId), externalCustomerId, externalPlanId: id(attributes.plan?.id) || '',
             amountCents: cents(attributes.amount), currency: 'BRL', monthly: attributes.interval === 'month' && Number(attributes.frequency) === 1,
             isActive: attributes.is_active, status: attributes.is_active ? remoteStatus : 'inactive',
-            paymentUrl: safePaymentUrl(attributes.links?.payment, environment), nextDueDate: date(attributes.next_due_date), lastInvoice: invoice(attributes.last_invoice),
+            paymentUrl: safePaymentUrl(attributes.links?.payment, environment), nextDueDate: date(attributes.next_due_date), lastInvoice: invoice(attributes.last_invoice, String(subscriptionId)),
           };
         };
         return await Promise.race([request(), deadline]);
