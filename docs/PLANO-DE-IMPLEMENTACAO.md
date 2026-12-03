@@ -1,8 +1,8 @@
-# Etapas de implementação do Nagabot
+# Etapas de implementação da PirIA (base Nagabot)
 
 ## Direção PirIA — 02/12/2026
 
-O plano passa a contemplar a PirIA como IA de Pirenópolis, apoiada pelo catálogo municipal de empresas e pelo programa de parceiros. Empresas informativas e clientes do Nagabot são conceitos separados; reservas pelo bot exigem parceria válida e capacidades operacionais concedidas. O [briefing da PirIA](PIRIA.md) registra os campos, a integração proposta e as definições ainda necessárias. As etapas técnicas abaixo continuam servindo de base e não comprovam que o atendimento da cidade já esteja operacional.
+A PirIA é a própria plataforma, usando a base técnica Nagabot: catálogo municipal, gestão de clientes, atendimento pelo site e pelos canais individuais, recomendações e programa de parceiros. O Grupo Zanotto é um dos clientes. Seu atendimento individual poderá recomendar restaurantes, passeios e outros nichos pertinentes ao hóspede, consultando conteúdo público aprovado da cidade. Reservas pelo bot exigem parceria válida e capacidades operacionais concedidas. O [briefing da PirIA](PIRIA.md) registra os campos, as permissões e as definições ainda necessárias. As etapas técnicas abaixo continuam servindo de base e não comprovam que o atendimento da cidade já esteja operacional.
 
 ## 1. Fundação e gestão — criada nesta entrega
 

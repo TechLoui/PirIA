@@ -1,10 +1,10 @@
-# Nagabot
+# PirIA (base técnica Nagabot)
 
 Plataforma multiempresa de atendimento e vendas pelo WhatsApp. Cópia independente do Agente Zanotto em 02/12/2026, a partir do commit `51291aad0d955c37928a5baca314a38550816684`. O original e sua produção permanecem separados.
 
 ## Direção PirIA
 
-A PirIA será incorporada ao Nagabot como a IA de Pirenópolis, com base de empresas, briefings, fotos e localizações. Parceiros poderão receber reservas pelo bot e benefícios concedidos pela plataforma. O briefing, a separação entre catálogo público e dados privados e as etapas da integração estão em [PirIA no Nagabot](docs/PIRIA.md). Essa direção está documentada; o catálogo e o atendimento municipal ainda precisam ser implementados.
+A PirIA é a plataforma inteira e a IA de Pirenópolis, construída sobre esta base técnica identificada como Nagabot. Ela reunirá empresas, briefings, fotos, Instagram e localizações, com reservas pelo bot e benefícios para parceiros. O Grupo Zanotto será um dos clientes conectados. Além do site, o atendimento individual de cada cliente poderá recomendar outros nichos da cidade conforme o interesse do hóspede. O [briefing da PirIA](docs/PIRIA.md) registra o modelo único, as permissões e as etapas da integração. Essa direção está documentada; o catálogo e o atendimento municipal ainda precisam ser implementados.
 
 ## Estado desta entrega
 
