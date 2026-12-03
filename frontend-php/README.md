@@ -1,6 +1,8 @@
-# PirIA no PiriTour — página PHP
+# PirIA no PiriTour — página comercial PHP
 
-Destino: **https://piritur.com.br/piria/**. PiriTour é a plataforma; PirIA é sua assistente turística. Esta entrega implementa a página própria da assistente e a busca no catálogo público. O site principal do PiriTour, a conversa por IA e reservas automáticas são etapas separadas.
+Destino: **https://piritur.com.br/piria/**. PiriTour é a plataforma; PirIA é sua assistente turística. Esta página apresenta o PirIA para negócios de Pirenópolis e convida os responsáveis a conversar sobre participação e integração. O contato comercial autorizado é o WhatsApp **+55 62 8225-3764**, pelo link **https://wa.me/556282253764**.
+
+O foco é a apresentação dos benefícios para os estabelecimentos, com foto de Pirenópolis e seis ilustrações próprias. A busca no catálogo público funciona como demonstração secundária. O site principal do PiriTour, a conversa por IA, as reservas automáticas e as integrações de cada empresa dependem da respectiva implementação, configuração e homologação; a página não deve apresentá-las como já ativas. O envio ao WhatsApp é iniciado pelo visitante no botão de contato e não dispara mensagens automaticamente. Esta revisão não altera o backend.
 
 ## Hospedagem
 
@@ -29,17 +31,17 @@ Depois dos arquivos finais de identidade e layout estarem aprovados, gere:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger/piria/
-output/PiriTour-PirIA-Hostinger.zip
+output/PiriTour-PirIA-Hostinger-v2/piria/
+output/PiriTour-PirIA-Hostinger-v2.zip
 ```
 
-O script não substitui nem apaga entregas existentes. Para uma nova versão:
+O destino padrão desta revisão é `output/PiriTour-PirIA-Hostinger-v2`. A primeira entrega em `output/PiriTour-PirIA-Hostinger` permanece preservada. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v2
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v3
 ```
 
-O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. Referências de licenças das fotografias e da fonte seguem com a página.
+O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios a foto `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.
 
 ## Subir na Hostinger
 
@@ -66,8 +68,9 @@ Se já existir uma página em `/piria`, conserve uma cópia antes de substituir 
 
 ## Verificar após a publicação
 
-- `/piria/`: página com logo, mascote, tipografia e imagens corretas no desktop e no celular.
-- Botões de explorar: abrir o diálogo, escolher categoria, buscar um nome, abrir uma ficha e voltar à lista.
+- `/piria/`: página comercial com logo, foto de Pirenópolis, seis benefícios, tipografia e imagens corretas no desktop e no celular.
+- Botões de contato: abrir o WhatsApp comercial `556282253764`, com a mensagem revisável pelo visitante. Nenhuma mensagem é enviada somente ao abrir a página.
+- Demonstração do catálogo: abrir o diálogo, escolher categoria, buscar um nome, abrir uma ficha e voltar à lista. Conferir que o catálogo permanece secundário ao convite comercial.
 - `https://piritur.com.br/piria/api/catalogue.php?pageSize=2`: resposta JSON pública, com a lista de empresas e os totais.
 - `/piria/_app/` e `/piria/.user.ini`: acesso recusado, sem listagem ou conteúdo de configuração.
 - Links externos: abrir o canal do estabelecimento, sem confirmar reserva ou pagamento dentro da página.

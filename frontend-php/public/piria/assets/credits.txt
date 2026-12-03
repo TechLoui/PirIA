@@ -52,3 +52,12 @@ Alterações: Recorte/vinheta com transparência gerado com image_gen a partir d
 Marca e mascote PirIA: referência de identidade fornecida pelo responsável. Derivados gerados com image_gen. Manrope: licença SIL Open Font License em fonts/manrope-OFL.txt.
 
 As licenças de compartilhamento aplicam-se aos assets identificados, sem mudar a licença do código ou dos demais arquivos.
+
+
+Hero — Centro Histórico de Pirenópolis
+Foto: Augusto Miranda/MTur
+Fonte: https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg
+Domínio público declarado pelo titular via Public Domain Mark 1.0: https://creativecommons.org/publicdomain/mark/1.0/
+Conversão WebP; enquadramento responsivo no layout.
+
+Ícones dos benefícios: descoberta, vitrine, atendimento, reservas, integrações e oportunidades. Geração original 3D por image_gen com fundo transparente, paleta azul/branca PirIA. Não representam sistemas terceiros nem garantem resultados comerciais.

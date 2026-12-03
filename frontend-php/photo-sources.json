@@ -78,5 +78,16 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "type": "generated_derivative",
     "modifications": "Recorte/vinheta com transparência gerado com image_gen a partir da fotografia real; redução WebP."
+  },
+  {
+    "id": "hero-centro-historico",
+    "asset": "assets/photos/hero-pirenopolis.webp",
+    "author": "Augusto Miranda/MTur",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg",
+    "license": "Domínio público",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "alt": "Rua de pedra, casario colonial e comércios no Centro Histórico de Pirenópolis.",
+    "type": "photograph",
+    "modifications": "Conversão WebP; fotografia original sem reconstrução ou recoloração. Recorte de composição responsivo via CSS com camada de contraste do layout."
   }
 ]

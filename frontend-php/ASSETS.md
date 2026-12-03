@@ -29,3 +29,9 @@ Modo utilizado: ferramenta integrada **image_gen**, edição com referências lo
 Prompts finais completos: [asset-prompts.json](asset-prompts.json). Manifesto de fontes: [photo-sources.json](photo-sources.json). As licenças acima aplicam-se aos assets indicados; não alteram a licença do código da aplicação ou dos demais arquivos.
 
 A fonte Manrope é hospedada localmente; sua licença acompanha `assets/fonts/manrope-OFL.txt`.
+
+## Apresentação para negócios
+
+Na revisão B2B, a hero usa `photos/hero-pirenopolis.webp`: [Centro Histórico de Pirenópolis, Augusto Miranda/MTur](https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg). Fotografia profissional real, com casario, comércios e rua de pedra; domínio público declarado pelo titular com [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/), preservando o crédito solicitado. Conversão para WebP, sem geração de cidade ou alteração dos prédios. A sobreposição da mascote existente à esquerda e a camada de contraste são elementos do layout; não foram fundidos à fotografia.
+
+Seis ícones originais foram gerados em 3D com `image_gen`, fundo transparente e materiais azul-cobalto/branco. Estão em `brand/benefits/`: `descoberta.webp` (pin e lupa), `vitrine.webp` (fachada em moldura), `atendimento.webp` (conversa), `reservas.webp` (calendário), `integracoes.webp` (elos) e `oportunidades.webp` (pessoa conectada a experiências). São símbolos de benefícios; não retratam monumentos, interfaces de terceiros ou resultados comerciais garantidos. Todos têm alfa preservado e resolução otimizada de até 400px. Os prompts completos foram acrescentados ao manifesto de prompts acima, com chaves `benefit_*`.

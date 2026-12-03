@@ -4,9 +4,24 @@ Direção de produto registrada em **03/12/2026**. O domínio informado pelo res
 
 ## Escopo desta etapa
 
-A entrega atual prepara a página própria da **PirIA**, assistente de Pirenópolis do PiriTour, em **`https://piritur.com.br/piria/`**. O frontend será PHP e seguirá a referência visual fornecida: branco, azuis, tipografia Manrope/Inter e mascote com máscara, fitas e circuitos.
+A entrega atual prepara a página própria da **PirIA**, assistente de Pirenópolis do PiriTour, em **`https://piritur.com.br/piria/`**. O frontend é PHP e tem foco na apresentação da proposta para empresas: **“Tenha seu negócio na IA de Pirenópolis”**. A página explica os benefícios pretendidos, a participação do estabelecimento e o caminho para conversar sobre uma parceria.
 
-A página deve explicar o que é a assistente, como pode orientar o visitante e como faz parte do PiriTour. Ela poderá oferecer uma busca guiada sobre as fichas públicas revisadas do catálogo. Essa busca consulta dados reais; não deve representar uma conversa de IA simulada, inventar estabelecimentos ou afirmar que preços, disponibilidade e reservas já são confirmados pelo bot.
+A identidade mantém branco, azuis e tipografia Manrope/Inter. O hero usa uma **fotografia real do Centro Histórico de Pirenópolis**, com casario, comércio e calçamento de pedra, e a mascote sobreposta **à esquerda**, com a mensagem principal **à direita**. O asset `hero-pirenopolis.webp` deriva da fotografia de Augusto Miranda/MTur, com crédito e origem preservados; não se reconstrói a cidade nem se altera a arquitetura para compor o fundo.
+
+As seis vantagens organizam a apresentação sem prometer módulos que ainda não estão operacionais:
+
+| Vantagem | Proposta e limite da entrega |
+| --- | --- |
+| Descoberta | Facilitar que o turista encontre o negócio no contexto do que procura; não garantir posição, alcance ou vendas |
+| Vitrine | Reunir apresentação, fotos, serviços e canais oficiais com conteúdo revisado |
+| Atendimento | Preparar informações para orientar o turista; a conversa de IA e o atendimento individual dependem de desenvolvimento |
+| Reservas | Apresentar a jornada comercial prevista, condicionada ao fornecedor e à homologação; o bot ainda não confirma reservas |
+| Integrações | Explicar a conexão planejada com sistemas do estabelecimento, conforme API, acesso e validação de cada fornecedor |
+| Oportunidades | Relacionar interesses e nichos de turismo para ampliar a descoberta de parceiros, sem prometer resultados financeiros |
+
+O CTA principal abre uma conversa no **WhatsApp autorizado `556282253764`**, em **`https://wa.me/556282253764`**. Esse contato é um convite comercial para conhecer a proposta; não equivale a contratação, cobrança, criação de conta ou atendimento automatizado da PirIA. Não publicar preços, clientes, depoimentos ou resultados comerciais não confirmados.
+
+A busca guiada nas fichas públicas revisadas fica como **demonstração secundária** do catálogo real. Não ocupa o papel da apresentação comercial nem deve parecer uma conversa de IA simulada. Ela não inventa estabelecimentos, preços ou disponibilidade e não confirma reservas.
 
 O site principal do PiriTour fica para a próxima etapa. Ele reunirá empresas, pesquisa completa por nichos e a PirIA integrada à descoberta turística. Não é parte desta entrega criar essa página principal, substituir um site que já exista no domínio ou criar uma segunda plataforma chamada PirIA.
 
@@ -15,7 +30,7 @@ O site principal do PiriTour fica para a próxima etapa. Ele reunirá empresas, 
 | Camada | Responsabilidade |
 | --- | --- |
 | PiriTour | Plataforma, empresas, catálogo, pesquisa, parceiros, planos e administração |
-| Página PirIA | Apresentação da assistente e entrada para a descoberta guiada |
+| Página PirIA | Apresentação B2B da proposta, seis vantagens, contato comercial e demonstração secundária do catálogo |
 | Assistente futura | Entender interesses e orientar a escolha com conteúdo aprovado |
 | Empresa/cliente | Conteúdo próprio, usuários, atendimento e integrações comerciais autorizadas |
 | Fornecedor de reserva | Inventário, preço, condições e confirmação operacional quando homologado |
@@ -51,11 +66,14 @@ O núcleo foi publicado anteriormente no Railway e os testes de QA criaram apena
 ## Critérios de conferência
 
 - A página identifica PiriTour como plataforma e PirIA como assistente integrada.
+- A mensagem principal é “Tenha seu negócio na IA de Pirenópolis”, dirigida às empresas, com as seis vantagens e contato comercial autorizado.
 - O caminho previsto é `/piria/`; o portal principal por nichos continua uma etapa posterior.
-- Os assets seguem a identidade fornecida e permanecem legíveis no desktop e no celular.
-- As ações de descoberta retornam conteúdo publicado real e distinguem busca guiada de conversa de IA.
+- O hero preserva a fotografia real do Centro Histórico, mantém o crédito e organiza mascote à esquerda/texto à direita sem prejudicar a leitura no celular.
+- As ações secundárias de demonstração retornam conteúdo publicado real e distinguem busca guiada de conversa de IA.
+- Atendimento conversacional, reservas e integrações pendentes são apresentados como capacidades em desenvolvimento ou sujeitas à homologação.
+- O CTA abre `https://wa.me/556282253764`; a página não cria contas, contratos ou cobranças ao clicar.
 - Links externos usam destinos públicos; nenhum clique é apresentado como reserva confirmada.
 - Respostas, erros, cache e HTML não expõem dados privados ou credenciais.
 - A publicação PHP não altera o backend, o namespace Firebase, o produto Zanotto ou a raiz do domínio.
 
-A página e o gateway estão implementados e foram conferidos localmente. O [relatório de QA](../frontend-php/QA.md) registra os oito testes do gateway, a navegação, os quatro marcos turísticos, o layout e os limites de publicação. O [guia de instalação](../frontend-php/README.md) descreve o pacote próprio da Hostinger. A nova página ainda depende do DNS e do upload no domínio final.
+A página e o gateway estão implementados; o [relatório de QA](../frontend-php/QA.md) registra as verificações executadas e seus limites. A revisão B2B exige conferir o hero, as seis vantagens, o contato comercial e a demonstração secundária nos tamanhos de desktop e celular. O [guia de instalação](../frontend-php/README.md) descreve o pacote próprio da Hostinger. A publicação final depende do DNS e do upload no domínio final.

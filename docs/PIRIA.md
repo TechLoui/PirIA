@@ -16,9 +16,15 @@ O domínio informado é **`piritur.com.br`**, com essa grafia. Enquanto não exi
 
 ## Etapa atual: página PHP da PirIA
 
-A entrega atual é uma página separada da assistente, escrita em **PHP**, dentro do domínio do PiriTour. Ela apresenta a PirIA, sua relação com a plataforma e as formas de ajudar o turista. A identidade usa a referência fornecida: branco, azuis, tipografia Manrope/Inter e a mascote com máscara, fitas e circuitos.
+A entrega atual é uma página separada da assistente, escrita em **PHP**, dentro do domínio do PiriTour. Seu foco é **B2B**, apresentando a ideia às empresas com a mensagem **“Tenha seu negócio na IA de Pirenópolis”**. Ela explica a relação da PirIA com a plataforma, a participação do estabelecimento e os benefícios pretendidos, sem apresentar a operação futura como já concluída.
 
-A página pode consultar a base pública revisada por uma busca guiada de catálogo. Essa consulta não é uma conversa com modelo de IA, não deve simular respostas de um bot e não confirma disponibilidade ou reservas. O comportamento disponível precisa ficar compreensível no texto e nas ações da interface.
+A apresentação se organiza em seis vantagens: **Descoberta, Vitrine, Atendimento, Reservas, Integrações e Oportunidades**. Descoberta e vitrine usam informações públicas revisadas; atendimento conversacional, reservas automáticas e conexões comerciais dependem do desenvolvimento, das permissões e da homologação de cada fornecedor. Essas vantagens não constituem garantia de alcance, disponibilidade, vendas ou resultado financeiro.
+
+A identidade usa branco, azuis e tipografia Manrope/Inter. O hero combina a **fotografia real do Centro Histórico de Pirenópolis** (`hero-pirenopolis.webp`, origem Augusto Miranda/MTur) com a mascote **à esquerda** e a mensagem principal **à direita**. O crédito e a fidelidade da paisagem/arquitetura devem ser preservados.
+
+O CTA principal é o contato comercial autorizado pelo **WhatsApp `556282253764`**, em **`https://wa.me/556282253764`**. Ele abre uma conversa para conhecer a proposta; não cria contrato, assinatura, reserva ou conta de cliente. A página não deve inventar preços, clientes, depoimentos ou resultados.
+
+A busca guiada sobre a base pública revisada aparece como **demonstração secundária**. Essa consulta não é uma conversa com modelo de IA, não simula respostas de um bot e não confirma disponibilidade ou reservas. O comportamento disponível precisa ficar compreensível no texto e nas ações da interface.
 
 O site principal do PiriTour será uma **etapa posterior**. Ele reunirá a presença das empresas, pesquisa completa por nichos e a PirIA integrada à jornada do turista. A página da assistente não deve ser apresentada como se esse portal inteiro já estivesse construído. A preparação e publicação PHP estão detalhadas em [PIRITOUR-PIRIA-PHP.md](PIRITOUR-PIRIA-PHP.md).
 
@@ -72,8 +78,8 @@ O backend permanece em Node no Railway, com Firebase compartilhado `fut-ia-97aeb
 
 ## Sequência de entrega
 
-1. Preparar a página PHP da PirIA em `/piria/`, com a identidade fornecida e busca guiada real do catálogo.
-2. Confirmar a hospedagem e publicar essa página no domínio `piritur.com.br`.
+1. Preparar a página PHP B2B da PirIA em `/piria/`, com as seis vantagens, hero real, contato comercial e demonstração secundária do catálogo.
+2. Validar DNS/configuração na Hostinger e publicar essa página no domínio `piritur.com.br`.
 3. Construir o site principal do PiriTour, com presença de empresas e pesquisa por nichos.
 4. Integrar a conversa da PirIA à descoberta pública e aos atendimentos individuais autorizados.
 5. Homologar conectores e ações comerciais por cliente, nicho e fornecedor.
