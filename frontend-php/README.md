@@ -1,3 +1,7 @@
+# Revisão v15 — contraste da capa mobile
+
+O texto sobre o mascote usa um degradê claro em toda a largura, com opacidade suficiente já no início do título. Sem card, borda ou sombra de texto. A descrição tem 16px (15px em telas baixas), e as ações continuam dentro da capa em 320×568 e 390×844. CSS com versão própria para renovar o cache. Esta alteração é apenas de apresentação; não consulta a IA ou outros provedores.
+
 # Atualização v14
 
 O balão **Fale com a PirIA** já conversa com DeepSeek pelo backend Railway, com fontes do catálogo publicado. A página não exige chave de IA na Hostinger. O proxy privado usa cURL/TLS, sem redirecionamentos ou repetição automática. O carregamento inicial não chama o modelo; a consulta acontece ao enviar uma mensagem.
@@ -49,14 +53,14 @@ Para gerar a entrega final:
 Saídas:
 
 ```text
-output/PiriTour-PirIA-Hostinger-v14/piria/
-output/PiriTour-PirIA-Hostinger-v14.zip
+output/PiriTour-PirIA-Hostinger-v15/piria/
+output/PiriTour-PirIA-Hostinger-v15.zip
 ```
 
-O destino padrão é `output/PiriTour-PirIA-Hostinger-v14`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
+O destino padrão é `output/PiriTour-PirIA-Hostinger-v15`. As entregas anteriores permanecem preservadas. O script não substitui nem apaga entregas existentes. Para uma versão posterior:
 
 ```powershell
-./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v15
+./scripts/package-piritour-php.ps1 -OutDirectory output/PiriTour-PirIA-Hostinger-v16
 ```
 
 O modo `-Check` valida os arquivos de origem sem gravar. Se o ZIP da versão indicada já existir, também confere a lista de entradas, tamanhos e o SHA-256 de cada arquivo. O empacotador inclui os arquivos ocultos e o módulo PHP, rejeita arquivos fora do escopo público e verifica o ZIP após criá-lo. São obrigatórios os estilos `assets/header.css`, `assets/integrations.css`, `assets/chat.css` e `assets/customer-support.css`, os ícones `assets/brand/benefits/{multilingue,apoio-vendas}.webp`, os avatares `assets/brand/chat/{visitor,piria-avatar}.webp`, as formas `assets/header-shape.svg` e `assets/header-shape-mobile.svg`, os quatro arquivos `assets/brand/integrations/{artax,hsystem,todeferias,paytour}-3d.webp`, as montagens `assets/photos/hero-piri-panorama.webp` e `assets/photos/hero-piri-panorama-mobile.webp`, a fotografia anterior `assets/photos/hero-pirenopolis.webp` e os seis benefícios em `assets/brand/benefits/`: descoberta, vitrine, atendimento, reservas, integracoes e oportunidades. Os quatro ícones de marcos, as três fotografias anteriores e os créditos continuam incluídos nesta revisão. Referências de licenças das fotografias e da fonte seguem com a página.

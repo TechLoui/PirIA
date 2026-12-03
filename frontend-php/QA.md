@@ -1,3 +1,13 @@
+# Validação v15 — contraste da hero no celular
+
+03/12/2026. Degradê claro acima da camada do mascote, atingindo 92% de opacidade no início do título e 96% abaixo; retiradas as sombras do texto. Descrição aumentada para 16px e 15px na variação de menor altura. Nenhum card foi acrescentado.
+
+Conferência visual e geometria no navegador: em 320×568, descrição termina em y435 e ações vão de y462 a552, dentro da capa; em 390×844, descrição termina em y635 e ações de y729 a824. Sem transbordamento horizontal. Em 1366×900, texto branco e ausência do degradê mobile confirmados. Não foram feitas consultas ao modelo ou aos fornecedores nesta revisão.
+
+CSS recebe v=15 para atualização de cache. PHP sem erro de sintaxe. Pacote output/PiriTour-PirIA-Hostinger-v15.zip verificado por lista, tamanho e hash das 49 entradas: 3.322.215 bytes, SHA-256 375c5df4bf1c0f27ec729c431aaa17468b3a5da56e6acc4ce26e9bcb046b1e8c. Upload na Hostinger ainda não executado.
+
+---
+
 # Validação v14 — chat real e proxy PHP
 
 03/12/2026. O balão da PirIA foi validado com **uma única consulta real** ao DeepSeek via página PHP local → Railway. Pergunta em inglês sobre a Reserva do Abade, resposta em inglês com dados publicados e fonte oficial; sem preços/disponibilidade inventados ou confirmação de reserva. Abrir/fechar a conversa conserva as mensagens em memória, Escape restaura o foco e a página não chama o modelo ao carregar.

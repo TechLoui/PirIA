@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v14',
+    [string]$OutDirectory = 'output/PiriTour-PirIA-Hostinger-v15',
     [switch]$Check
 )
 
@@ -17,7 +17,7 @@ $piritourUtf8 = New-Object System.Text.UTF8Encoding($false)
 $piritourPrivatePolicy = "Require all denied" + [Environment]::NewLine
 
 if (!$piritourOutput.StartsWith($piritourOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v15 para outra versão.'
+    throw 'A pasta de entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v16 para outra versão.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -151,7 +151,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piritourOutput) -or (Test-Path -LiteralPath $piritourZip)) {
-    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v15 para gerar outra.'
+    throw 'Essa versão de entrega já existe. Nada foi apagado. Use -OutDirectory output/PiriTour-PirIA-Hostinger-v16 para gerar outra.'
 }
 $piritourTarget = Join-Path $piritourOutput 'piria'
 [System.IO.Directory]::CreateDirectory($piritourTarget) | Out-Null

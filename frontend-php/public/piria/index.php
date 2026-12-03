@@ -48,7 +48,7 @@ $questions = [
   <base href="/piria/">
   <link rel="icon" type="image/png" href="assets/brand/piria-symbol.png">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/piria.css?v=14">
+  <link rel="stylesheet" href="assets/piria.css?v=15">
   <link rel="stylesheet" href="assets/header.css?v=14">
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
