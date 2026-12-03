@@ -1,0 +1,1114 @@
+[
+  {
+    "id": "atelie-da-filigrana",
+    "name": "Ateliê da Filigrana",
+    "category": "compras",
+    "summary": "Ateliê de joias artesanais em filigrana com catálogo de anéis, brincos, colares, alianças, pulseiras e peças aromáticas. Mantém loja virtual e canal próprio de atendimento.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://ateliedafiligrana.com.br/",
+    "photos": [
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/04/foto-da-loja-atelie-da-filigrana.jpg",
+        "caption": "Fotografia da loja apresentada no site oficial",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/05/trabalho-artesanal-atelie-da-filigrana-2.png",
+        "caption": "Trabalho artesanal apresentado pelo Ateliê da Filigrana",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/04/colecao-filha-da-lua-joias-em-prata.png",
+        "caption": "Imagem da coleção Filha da Lua",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ateliedafiligrana.com.br/",
+        "title": "Ateliê da Filigrana — catálogo oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/fale-conosco/",
+        "title": "Ateliê da Filigrana — contato oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/historia-do-atelie/",
+        "title": "Ateliê da Filigrana — trajetória ligada a Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias artesanais",
+      "filigrana",
+      "prata",
+      "loja virtual"
+    ],
+    "phone": "+55 62 99438-0182",
+    "internalNotes": "Omitido endereço: fontes secundárias divergem entre números 15 e 17 na Rua do Bonfim; a página atual de contato própria não informa endereço."
+  },
+  {
+    "id": "artesanato-pirenopolis",
+    "name": "Artesanato Pirenópolis",
+    "category": "compras",
+    "summary": "Loja virtual de artesanato com quadros, bonecas, vasos e peças para mesa posta e decoração. O catálogo inclui trabalhos com referências às tradições de Pirenópolis.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://artesanatopirenopolis.com.br/",
+    "photos": [
+      {
+        "url": "https://dcdn-us.mitiendanube.com/stores/007/588/573/themes/rio/2-slide-1780426875785-1132709003-fe9752fdfd32ff42febcc65cd073ac771780426879-480-0.webp?9142812709658394790",
+        "caption": "Imagem de apresentação da loja virtual",
+        "sourceUrl": "https://artesanatopirenopolis.com.br/",
+        "attribution": "Artesanato Pirenópolis / loja oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://artesanatopirenopolis.com.br/",
+        "title": "Artesanato Pirenópolis — loja oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://artesanatopirenopolis.com.br/produtos/",
+        "title": "Artesanato Pirenópolis — categorias do catálogo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "decoração",
+      "quadros",
+      "mesa posta",
+      "loja virtual"
+    ],
+    "phone": "+55 62 99646-3399",
+    "whatsapp": "+55 62 99646-3399",
+    "instagram": "https://instagram.com/artesanato.pirenopolis"
+  },
+  {
+    "id": "cuia-ceramica-artesanal",
+    "name": "Cuia — Cerâmica Artesanal",
+    "category": "compras",
+    "summary": "Marca de cerâmica artesanal produzida em Pirenópolis. Sua página própria reúne o catálogo e o canal de contato para conhecer as peças e consultar encomendas.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://linktr.ee/cuiapirenopolis",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/cuiapirenopolis",
+        "title": "Cuia — página própria de catálogo e WhatsApp",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "artesanato",
+      "catálogo"
+    ],
+    "whatsapp": "+55 62 99939-9073",
+    "internalNotes": "Rua do Rosário, 7 aparece em matérias sobre a loja, mas não consta na página própria consultada; confirmar endereço antes de adicioná-lo."
+  },
+  {
+    "id": "santa-diva-arte",
+    "name": "Santa Diva Arte",
+    "category": "compras",
+    "summary": "Loja de artesanato que reúne peças feitas à mão de Pirenópolis e de outras regiões do Brasil, com contato e endereço publicados na rede institucional Artesol.",
+    "address": "Rua Pirineus, 39 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://redeartesol.org.br/rede/santa-diva/",
+        "title": "Santa Diva — perfil colaborativo institucional da Rede Artesol",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "decoração",
+      "feito à mão"
+    ],
+    "phone": "+55 62 3331-1975",
+    "whatsapp": "+55 62 3331-1975"
+  },
+  {
+    "id": "me-joia-artesanal-prata-ceramica",
+    "name": "ME Joia Artesanal em Prata e Cerâmica",
+    "category": "compras",
+    "summary": "Ateliê de Marisa Pacheco e Eva Rodrigues que combina cerâmica esmaltada e prata em joias artesanais, com formas inspiradas na vegetação e nas cores do Cerrado.",
+    "address": "Rua Direita, 32A — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://mejoiaceramica.wixsite.com/mejoias",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/a43224_24780e7c67c2424a96407af8b2629d2f~mv2.jpg",
+        "caption": "Imagem do catálogo de joias do site oficial",
+        "sourceUrl": "https://mejoiaceramica.wixsite.com/mejoias",
+        "attribution": "ME Joia Artesanal em Prata e Cerâmica / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://mejoiaceramica.wixsite.com/mejoias/sobre",
+        "title": "ME — apresentação, endereço e contato no site próprio",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://mejoiaceramica.wixsite.com/mejoias",
+        "title": "ME — catálogo próprio de joias",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "prata",
+      "cerâmica",
+      "Cerrado"
+    ],
+    "phone": "+55 61 99638-1952"
+  },
+  {
+    "id": "ferragista-pirenopolis",
+    "name": "Ferragista Pirenópolis",
+    "category": "compras",
+    "summary": "Comércio com duas unidades anunciadas em sua página própria: uma na Vila Cintra e outra no Centro. Disponibiliza contatos separados para atendimento de cada loja.",
+    "address": "Avenida Benjamin Constant — Vila Cintra",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://linktr.ee/Ferragista2",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/Ferragista2",
+        "title": "Ferragista Pirenópolis — página própria com unidades e contatos",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "ferragens",
+      "comércio local",
+      "materiais"
+    ],
+    "whatsapp": "+55 62 99321-2763",
+    "instagram": "https://www.instagram.com/ferragistapirenopolis",
+    "internalNotes": "WhatsApp principal corresponde à Loja 1. Loja 2: +55 62 99183-7072. Página própria mostra intervalo 1174–1284 para o endereço da Loja 1; não foi convertido em número exato."
+  },
+  {
+    "id": "feira-das-artes-coreto",
+    "name": "Feira das Artes da Praça do Coreto",
+    "category": "compras",
+    "summary": "Feira de artesanato no Centro Histórico com peças locais, artigos em prata, doces caseiros e alimentação. A programação deve ser confirmada nos canais locais antes da visita.",
+    "address": "Praça do Coreto — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Portal de Turismo da Prefeitura — seção Feira das Artes",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://sapl.pirenopolis.go.leg.br/media/sapl/public/materialegislativa/2023/391/indicacao_118_2023.pdf",
+        "title": "Câmara Municipal — registro da feira e venda de artesanato na Praça do Coreto",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "feira",
+      "artesanato",
+      "prata",
+      "doces",
+      "centro histórico"
+    ]
+  },
+  {
+    "id": "atelie-coepi-coletivo-criativo",
+    "name": "Ateliê COEPi — Coletivo Criativo",
+    "category": "compras",
+    "summary": "Coletivo de cerâmica da COEPi com catálogo de peças inspiradas na cultura de Pirenópolis. Desenvolve produção colaborativa e participa de feiras e ações de comercialização.",
+    "address": "Rua do Carmo, s/n — Alto do Carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://coepi.org.br/",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://coepi.org.br/wp-content/uploads/2026/02/Boletim-39.pdf",
+        "title": "COEPi — boletim próprio, catálogo e comercialização do Ateliê COEPi",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://coepi.org.br/",
+        "title": "COEPi — endereço e contato institucionais",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "coletivo criativo",
+      "artesanato",
+      "cultura"
+    ],
+    "phone": "+55 62 99138-3665",
+    "whatsapp": "+55 62 99138-3665",
+    "instagram": "https://www.instagram.com/atelie.coepi/"
+  },
+  {
+    "id": "estudio-vera-fraga",
+    "name": "Estúdio Vera Fraga",
+    "category": "compras",
+    "summary": "Espaço criativo de Vera Fraga com portfólio e canais próprios de atendimento. Sua página oficial reúne apresentação do trabalho, contato e localização do estúdio.",
+    "address": "Rua do Bonfim, 49 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://linktr.ee/verafra",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/verafra",
+        "title": "Vera Fraga — página própria com portfólio, WhatsApp e localização",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://maps.app.goo.gl/8BLJY1S7DyHSPQnx9?g_st=ic",
+        "title": "Maps indicado no perfil oficial — Estúdio Vera Fraga, Rua do Bonfim 49, Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "arte",
+      "estúdio",
+      "portfólio",
+      "criação"
+    ],
+    "whatsapp": "+55 62 98344-3258",
+    "instagram": "https://instagram.com/estudiocriativoverafraga",
+    "mapsUrl": "https://maps.app.goo.gl/8BLJY1S7DyHSPQnx9?g_st=ic"
+  },
+  {
+    "id": "avoar-livros",
+    "name": "Avoar Livros",
+    "category": "compras",
+    "summary": "",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://mapagoiano.cultura.go.gov.br/espaco/233/",
+        "title": "Avoar Livros — perfil autopublicado institucional",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.jornalopcao.com.br/ultimas-noticias/livraria-em-pirenopolis-atrai-publico-com-galeria-de-arte-colaborativa-587889/",
+        "title": "Jornal Opção — localização citada em reportagem de março de 2024",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "livros",
+      "literatura",
+      "sebo"
+    ],
+    "internalNotes": "Perfil cultural autopublicado descreve o acervo e atendimento virtual em contexto de pandemia. Confirmar endereço e canais atuais antes de publicar; fonte jornalística de 2024 situa a livraria junto à Galeria Co.Labora na Rua do Rosário, 3, loja 4."
+  },
+  {
+    "id": "tapera-artes",
+    "name": "Tapera Artes",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Rui Barbosa, 9 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — endereço da Tapera Artes",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/tapera-artes-artesanato-presentes-e-decoracao/",
+        "title": "Portal Piri — perfil da Tapera Artes",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "presentes",
+      "decoração"
+    ],
+    "internalNotes": "Fontes secundárias apontam variações @tapera_artes e @tapera_artes_. Confirmar canal próprio e atividade antes de publicar.",
+    "instagram": "https://www.instagram.com/tapera_artes_/"
+  },
+  {
+    "id": "galleria-shop-artes-joias",
+    "name": "Galleria Shop Artes & Joias",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim, 18 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — Galleria Shop",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/galleria-shop-arte-em-joias-e-decoracao-em-prata-natural-em-pirenopolis/",
+        "title": "Portal Piri — Galleria Shop",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "prata",
+      "decoração"
+    ],
+    "internalNotes": "Endereço corroborado por dois diretórios. O domínio galleriashop.com.br não respondeu à consulta atual; Instagram encontrado em fonte secundária, pendente de confirmação.",
+    "instagram": "https://www.instagram.com/galleriashop_/"
+  },
+  {
+    "id": "tracos-e-tramas-atelie",
+    "name": "Traços e Tramas Ateliê",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — Traços e Tramas Ateliê",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "tecelagem",
+      "artesanato",
+      "decoração"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação.",
+    "instagram": "https://www.instagram.com/tracosetramas_piri/"
+  },
+  {
+    "id": "ponto-das-artes",
+    "name": "Ponto das Artes",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Santa Cruz, 33 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — loja Ponto das Artes",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "decoração",
+      "presentes"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "via-goyaz-saboaria",
+    "name": "Via Goyaz Saboaria",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Nossa Senhora do Rosário, 15 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — Via Goyaz Saboaria",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "saboaria",
+      "cosméticos artesanais"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "maytrea-mistica-magia",
+    "name": "Maytrea — Mística e Magia",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Rui Barbosa — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://curtamais.com.br/pirenopolis/2023/08/14/artesanato-em-pirenopolis-conheca-as-habilidades-dos-artesaos-locais-e-descubra-as-pecas-unicas-e-tradicionais-produzidas-na-regiao/",
+        "title": "Curta Mais — Maytrea Mística e Magia",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "presentes",
+      "artigos esotéricos"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "amarela-loja-atelie",
+    "name": "Amarela — Loja e Ateliê",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Rui Barbosa, 10 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Amarela Loja e Ateliê",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.waze.com/live-map/directions/br/go/amarela-loja-e-atelie?to=place.ChIJHyp72YJtXJMRy_q9qvCyogE",
+        "title": "Waze — candidato Amarela Loja e Ateliê",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "acessórios",
+      "ateliê"
+    ],
+    "internalNotes": "O domínio atelieamarela.com.br retornou HTTP 404 em 02/12/2026. Fonte antiga menciona endereço na Galeria do Beco; confirmar endereço e contato atuais antes da publicação."
+  },
+  {
+    "id": "adobe-ceramica-cristina-galeao",
+    "name": "Adobe Cerâmica — Cristina Galeão",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua dos Pireneus, 67 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf",
+        "title": "Iphan — oficina-loja Adobe e produção de cerâmica",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/pirenopolis/lojas/",
+        "title": "Diretório goiás.cc — endereço candidato da Adobe",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "arte",
+      "ateliê"
+    ],
+    "internalNotes": "Trabalho e identidade corroborados no guia do Iphan. Endereço veio de listagem comercial; confirmar atividade e canais atuais antes de publicação."
+  },
+  {
+    "id": "donas-de-si-loja-colaborativa",
+    "name": "Donas de Si Loja Colaborativa",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim, 17 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/pirenopolis/lojas/",
+        "title": "Diretório goiás.cc — Donas de Si",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "loja colaborativa",
+      "comércio local"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "rupestre-pirenopolis",
+    "name": "Rupestre Pirenópolis",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Rui Barbosa — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/rupestre-pirenopolis-tapecaria-e-artesanato-no-centro-historico/",
+        "title": "Portal Piri — Rupestre Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "tapeçaria",
+      "artesanato",
+      "decoração"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "boioba-arte-manual",
+    "name": "Boiobá Arte Manual",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Rosário, 44 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.solutudo.com.br/empresas/go/pirenopolis/joias%2Be%2Bbijouterias?mais_buscadas=1",
+        "title": "Solutudo — endereço cadastral da Boiobá",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://guia.melhoresdestinos.com.br/compras-em-pirenopolis-goias.html/",
+        "title": "Melhores Destinos — loja Boiobá em Pirenópolis",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "arte manual",
+      "artesanato"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "torilhe-joalheria",
+    "name": "Torilhe Joalheria",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Pireneus, 21 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.torilhejoalheria.com.br/contato/",
+        "title": "Torilhe — página de contato indexada do site próprio",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "joalheria"
+    ],
+    "internalNotes": "O contato indexado do site próprio informa Rua Pireneus 21, mas a consulta direta atual exibiu 'loja temporariamente fora de serviço'. Isso não confirma encerramento físico. Confirmar canais e funcionamento antes de publicar."
+  },
+  {
+    "id": "ro-regis-joias-prata",
+    "name": "Rô Regis Joias em Prata",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua 24 de Outubro, 20 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://br.todosnegocios.com/pt/r%C3%B4-regis-joias-em-prata-62-98512-3148",
+        "title": "Todos Negócios — Rô Regis Joias em Prata",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias",
+      "prata"
+    ],
+    "internalNotes": "O domínio joiasemprata.com não respondeu à consulta atual. Endereço e nome encontrados em diretório; confirmar fontes próprias antes de publicar."
+  },
+  {
+    "id": "elizane-sabores-da-terra",
+    "name": "Elizane Sabores da Terra",
+    "category": "compras",
+    "summary": "",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.solutudo.com.br/empresas/go/pirenopolis/industrias/elizane-amaral-sabores-da-terra-15163206",
+        "title": "Solutudo — Elizane Amaral Sabores da Terra",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "produtos regionais",
+      "alimentos"
+    ],
+    "internalNotes": "Há divergência de endereço: Rua São Paulo em cadastro empresarial e Rua Rui Barbosa 4 em mapa público. Domínio elizanesaboresdaterra.com não respondeu. Não atribuir endereço até confirmação."
+  },
+  {
+    "id": "tripp-hippie-roupas-acessorios",
+    "name": "Tripp Hippie Roupas e Acessórios",
+    "category": "compras",
+    "summary": "",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Tripp Hippie",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "acessórios"
+    ],
+    "internalNotes": "O domínio tripphippie.com.br não respondeu. Cache cartográfico atribui o mesmo domínio à Loja N7: não unificar os cadastros sem confirmar identidade."
+  },
+  {
+    "id": "psicodelic-pirilove",
+    "name": "Psicodelic Pirilove",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Aurora, 18",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Psicodelic Pirilove",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.cylex.com.br/pirenopolis/roupas/",
+        "title": "Cylex — Psicodelic Pirilove",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "moda"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "loja-radical-multimarcas",
+    "name": "Loja Radical Multimarcas",
+    "category": "compras",
+    "summary": "",
+    "address": "Avenida Benjamin Constant, 38",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Loja Radical",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "multimarcas"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "checkout-loja",
+    "name": "Checkout Loja",
+    "category": "compras",
+    "summary": "",
+    "address": "Galeria do Beco, Rua Rui Barbosa, 11",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Checkout Loja",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "moda"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "bou-chick",
+    "name": "Bou Chick",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua Comendador Joaquim Alves, 3",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Bou Chick",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "moda"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "magazine-carmelo-pirenopolis",
+    "name": "Magazine Carmelo Pirenópolis",
+    "category": "compras",
+    "summary": "",
+    "address": "Avenida Benjamin Constant, 32, sala 5",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.planetabrasileiro.com/pirenopolis/lojas%2Bde%2Broupas",
+        "title": "Planeta Brasileiro — Magazine Carmelo",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "comércio local"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "nandra-tie-dye",
+    "name": "Nandra Tie Dye",
+    "category": "compras",
+    "summary": "",
+    "address": "Galeria Centro Histórico, Rua Nossa Senhora do Rosário, 12, loja 4",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/pirenopolis/lojas/",
+        "title": "Diretório goiás.cc — Nandra Tie Dye",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roupas",
+      "tie dye"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "casagrande-ceramica-artesanal",
+    "name": "Casagrande Cerâmica Artesanal",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim, 15",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/pirenopolis/lojas/",
+        "title": "Diretório goiás.cc — Casagrande Cerâmica Artesanal",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cerâmica",
+      "artesanato"
+    ],
+    "internalNotes": "Loja de cerâmica; não confundir com CasaGrande Pousada. Confirmar contatos e atividade antes de publicar."
+  },
+  {
+    "id": "artes-da-terra",
+    "name": "Artes da Terra",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim, 9",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/pirenopolis/lojas/",
+        "title": "Diretório goiás.cc — Artes da Terra",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://ruas-brasil.openalfa.com/ruas/rua-dos-pireneus-vila-couro-pirenopolis",
+        "title": "OpenAlfa — endereço candidato Rua do Bonfim 9",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato",
+      "arte"
+    ],
+    "internalNotes": "Candidato identificado em fonte pública. Confirmar atividade, endereço e canais próprios antes da publicação."
+  },
+  {
+    "id": "veredas-frutas",
+    "name": "Veredas Frutas",
+    "category": "compras",
+    "summary": "",
+    "address": "Chácara Bonsucesso, s/n — Zona Rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cnpj.biz/09071238000182",
+        "title": "Cadastro empresarial público — Veredas Frutas",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "frutas",
+      "produtos regionais"
+    ],
+    "internalNotes": "Cadastro empresarial confirma atividade de conservas de frutas, mas não atendimento ao visitante. Site veredasfrutas.com.br não respondeu. Confirmar canal comercial, visitas e ponto de venda antes de publicar."
+  },
+  {
+    "id": "piretur-artesanato-local",
+    "name": "Piretur — Artesanato Local",
+    "category": "compras",
+    "summary": "",
+    "address": "Rua do Bonfim — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.agitapirenopolis.com.br/artesanato-em-pirenopolis-31214",
+        "title": "Agita Pirenópolis — Piretur e localização",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://bdm.unb.br/bitstream/10483/29924/1/2021_FlaviaDaCostaFerreiraMendonca_tcc.pdf",
+        "title": "UnB — referência à loja Piretur e comercialização de artesanato local",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artesanato local",
+      "presentes",
+      "cultura"
+    ],
+    "internalNotes": "Identidade e papel no comércio de artesanato corroborados por pesquisa acadêmica; funcionamento e canais próprios atuais ainda precisam ser confirmados."
+  }
+]

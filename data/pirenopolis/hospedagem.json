@@ -1,0 +1,168 @@
+[
+  {
+    "id": "pousada-casa-zanotto",
+    "name": "Pousada Casa Zanotto",
+    "category": "hospedagem",
+    "summary": "Pousada no Centro Histórico, junto ao Rio das Almas, com suítes e bangalô, café da manhã, piscina e hidromassagem aquecidas, jardins e estacionamento.",
+    "address": "Rua do Carmo, 16 — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://pousadacasazanotto.com/",
+    "instagram": "https://www.instagram.com/pousada_casazanotto/",
+    "phone": "+55 64 98439-8408",
+    "whatsapp": "+55 62 99989-0139",
+    "photos": [],
+    "sources": [
+      { "url": "https://pousadacasazanotto.com/", "title": "Pousada Casa Zanotto — site oficial, estrutura e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["centro histórico", "piscina aquecida", "café da manhã", "Rio das Almas", "estacionamento"]
+  },
+  {
+    "id": "pousada-dos-pireneus-resort",
+    "name": "Pousada dos Pireneus Resort",
+    "category": "hospedagem",
+    "summary": "Resort no Bairro do Carmo, próximo ao Centro Histórico, com parque aquático, piscinas aquecidas, recreação infantil, gastronomia e estrutura para eventos.",
+    "address": "Rua do Carmo, 80 — Chácara Mata do Sobrado",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pousadadospireneus.com.br/",
+    "phone": "+55 62 3331-7300",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.pousadadospireneus.com.br/", "title": "Pousada dos Pireneus Resort — site oficial, estrutura e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["resort", "parque aquático", "piscina aquecida", "recreação infantil", "eventos"]
+  },
+  {
+    "id": "villa-do-comendador",
+    "name": "Villa do Comendador",
+    "category": "hospedagem",
+    "summary": "Hospedagem com bangalôs e chalés em meio à natureza, piscina climatizada, spa, restaurante, pizzaria, sushi, academia e brinquedoteca.",
+    "address": "GO-431, km 25 — Zona Rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://villadocomendador.com.br/",
+    "instagram": "https://www.instagram.com/villadocomendador_/",
+    "phone": "+55 62 3142-5866",
+    "photos": [],
+    "sources": [
+      { "url": "https://villadocomendador.com.br/", "title": "Villa do Comendador — estrutura e acomodações", "checkedAt": "2026-12-02" },
+      { "url": "https://villadocomendador.com.br/como-chegar/", "title": "Villa do Comendador — endereço e contatos oficiais", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["bangalôs", "chalés", "spa", "piscina climatizada", "gastronomia"]
+  },
+  {
+    "id": "cavaleiro-dos-pireneus",
+    "name": "Pousada Cavaleiro dos Pireneus",
+    "category": "hospedagem",
+    "summary": "Pousada na Estrada do Bonsucesso com suítes e bangalôs, opções adaptadas para mobilidade reduzida, spa e o Restaurante Imperador.",
+    "address": "Estrada Bonsucesso, km 1,5 — Zona Rural, CEP 72988-899",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.cavaleirodospireneus.com.br/",
+    "instagram": "https://www.instagram.com/cavaleirodospireneus/",
+    "phone": "+55 62 3602-4280",
+    "whatsapp": "+55 62 3331-1570",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.cavaleirodospireneus.com.br/", "title": "Cavaleiro dos Pireneus — site oficial, acomodações e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["bangalôs", "suítes", "spa", "restaurante", "acomodação acessível"]
+  },
+  {
+    "id": "pousada-flores-do-cerrado",
+    "name": "Pousada Flores do Cerrado",
+    "category": "hospedagem",
+    "summary": "Pousada no Setor Meia Ponte com jardins, piscina aquecida, café da manhã e diferentes categorias de suítes. O Restaurante Tamarindo funciona dentro da propriedade.",
+    "address": "Rua Tupinambás, Quadra 11, Lotes 15/16 — Setor Meia Ponte (Bonfim), CEP 72982-120",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pousadafloresdocerrado.com.br/",
+    "whatsapp": "+55 62 98475-9335",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.pousadafloresdocerrado.com.br/", "title": "Flores do Cerrado — site oficial, estrutura e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["jardins", "piscina aquecida", "café da manhã", "restaurante", "suítes"]
+  },
+  {
+    "id": "pousada-dos-sonhos",
+    "name": "Pousada dos Sonhos",
+    "category": "hospedagem",
+    "summary": "Pousada na entrada da cidade, com área verde, piscinas para crianças e adultos, churrasqueira e estacionamento. Oferece apartamentos para casais, duplos, triplos e quádruplos.",
+    "address": "Avenida Benjamim Constant, 41 — Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pousadasonhos.com.br/",
+    "phone": "+55 62 3331-1622",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.pousadasonhos.com.br/", "title": "Pousada dos Sonhos — site oficial, estrutura e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["piscina", "área verde", "churrasqueira", "estacionamento", "famílias"]
+  },
+  {
+    "id": "pousada-tajupa",
+    "name": "Pousada Tajupá",
+    "category": "hospedagem",
+    "summary": "Pousada com doze suítes, jardins, varandas com rede e Wi-Fi. Possui opção de suíte adaptada e ponto de carregamento para carros elétricos.",
+    "address": "Avenida Neco Mendonça, Quadra 65, Lote 33 — CEP 72980-095",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.pousadatajupa.com.br/",
+    "phone": "+55 62 3331-1305",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.pousadatajupa.com.br/", "title": "Pousada Tajupá — site oficial, acomodações e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["suítes", "jardins", "varanda", "carro elétrico", "acomodação acessível"]
+  },
+  {
+    "id": "casagrande-pousada",
+    "name": "CasaGrande Pousada",
+    "category": "hospedagem",
+    "summary": "Hospedagem em casarão colonial no Centro Histórico, com quartos e suítes, piscina, bar, café da manhã e recepção 24 horas.",
+    "address": "Rua Aurora, 41 — Centro Histórico, CEP 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.casagrandepousada.com.br/",
+    "phone": "+55 62 99255-9881",
+    "photos": [],
+    "sources": [
+      { "url": "https://www.casagrandepousada.com.br/", "title": "CasaGrande Pousada — site oficial, estrutura e contatos", "checkedAt": "2026-12-02" }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": ["centro histórico", "casarão colonial", "piscina", "bar", "café da manhã"]
+  }
+]

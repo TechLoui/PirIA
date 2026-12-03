@@ -1,0 +1,26 @@
+{
+  "checkedAt": "2026-12-03",
+  "baselineRecords": 1272,
+  "finalRecords": 1451,
+  "researchRows": 262,
+  "netNewRecords": 179,
+  "canonicalIdsReused": {
+    "gastronomia-la-chica": "geo-47be196c2ac5a76a8f38",
+    "gastronomia-pizzaria-do-alemao": "guia-pizzaria-do-alemao"
+  },
+  "reviewedAliases": {
+    "geo-7c9e239c0905a12188c3": "mapa-museu-rodas-do-tempo",
+    "geo-c2277dc95986c3906357": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia",
+    "geo-c16442ad2d7e6c317cf7": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia",
+    "geo-ae1262cb5e1046355d05": "guia-restaurante-espaco-eco"
+  },
+  "notes": [
+    "La Chica preserva o ID anterior; os telefones divergentes continuam pendentes de confirmação própria.",
+    "Pizzaria do Alemão foi unificada pelo mesmo endereço/número/telefone, apesar de variação Pireneus/Pirineus.",
+    "Espaço Eco foi unificado pelo mesmo endereço e telefone.",
+    "Rodas do Tempo possui mesmo número e telefone no canal próprio. Os dois nomes do Museu do Divino representam o mesmo equipamento cultural.",
+    "Museu das Cavalhadas com endereço de rodovia permanece separado para revisão; não foi mesclado apenas pelo nome.",
+    "Partes internas de complexos naturais são pontos de interesse e não empresas independentes.",
+    "As fichas da gastronomia somam 125 entradas de pesquisa; duas originalmente propostas como novas passaram a reutilizar IDs anteriores após QA central."
+  ]
+}

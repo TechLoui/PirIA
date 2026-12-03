@@ -4,14 +4,23 @@ import rateLimit from 'express-rate-limit';
 import { fileURLToPath } from 'node:url';
 import { createNagabotService } from './service.js';
 import { providerCatalog } from './providers.js';
+import { createCatalogueService } from './catalogue.js';
+import { createGooglePlacesAdapter } from './places.js';
+import { requireSuperadmin, resolveActor } from './policy.js';
+import { createTenantProfileService } from './profile.js';
+import { createPlatformBillingService } from './billing.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000 }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, publicUrl, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter() }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
-  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const service = createNagabotService({ repository, vault, adapters });
+  const catalogue = createCatalogueService({ ...catalogueOptions, repository });
+  const profiles = createTenantProfileService({ repository });
+  const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
+  const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
   const api = express.Router();
   const allowedOrigin = new URL(publicUrl).origin;
@@ -37,6 +46,15 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
   api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
   api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
+  api.get('/admin/billing', run(async (req, res) => res.json(await billingService().listAdmin(req.actor))));
+  api.put('/admin/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().saveSubscriptionAdmin(req.actor, req.params.id, req.body) })));
+  api.post('/admin/tenants/:id/billing/sync', run(async (req, res) => res.json({ subscription: await billingService().syncAdmin(req.actor, req.params.id) })));
+  api.get('/admin/catalogue/providers/google-places', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json({ provider: placesAdapter.status() }); }));
+  api.post('/admin/catalogue/providers/google-places/search', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json(await placesAdapter.search(req.body)); }));
+  api.get('/admin/catalogue', run(async (req, res) => res.json(await catalogue.listAdmin(req.actor, req.query))));
+  api.get('/admin/catalogue/summary', run(async (req, res) => res.json(await catalogue.summaryAdmin(req.actor))));
+  api.get('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.getAdmin(req.actor, req.params.id) })));
+  api.put('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.save(req.actor, req.params.id, req.body) })));
   api.put('/admin/users/:uid', run(async (req, res) => {
     // Provision access for an existing Firebase UID only; never create credentials here.
     if (req.actor.platformRole !== 'superadmin') return res.status(403).json({ error: 'Esta ação exige o administrador geral.', code: 'superadmin_required' });
@@ -44,13 +62,21 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
     res.json({ user: await service.putUser(req.actor, req.params.uid, req.body) });
   }));
   api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
+  api.get('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.get(req.actor, req.params.id) })));
+  api.put('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.save(req.actor, req.params.id, req.body) })));
+  api.post('/tenants/:id/profile/submit', run(async (req, res) => res.json({ profile: await profiles.submit(req.actor, req.params.id) })));
+  api.get('/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().getTenant(req.actor, req.params.id) })));
   api.get('/tenants/:id/payments/onboarding', run(async (req, res) => res.json(await service.paymentOnboarding(req.actor, req.params.id))));
   api.post('/tenants/:id/payments/provider', run(async (req, res) => res.json(await service.selectPaymentProvider(req.actor, req.params.id, req.body))));
   api.put('/tenants/:id/integrations/:kind/:provider', run(async (req, res) => res.json({ integration: await service.saveIntegration(req.actor, req.params.id, req.params.kind, req.params.provider, req.body) })));
   api.post('/tenants/:id/integrations/:kind/:provider/test', run(async (req, res) => res.json({ integration: await service.testIntegration(req.actor, req.params.id, req.params.kind, req.params.provider) })));
   api.post('/tenants/:id/sales/enable', run(async (req, res) => res.json({ tenant: await service.enableSales(req.actor, req.params.id) })));
-  api.use((_req, res) => res.status(404).json({ error: 'Recurso não disponível nesta etapa do Nagabot.', code: 'NOT_IMPLEMENTED' }));
+  api.use((_req, res) => res.status(404).json({ error: 'Recurso não disponível nesta etapa do PirIA.', code: 'NOT_IMPLEMENTED' }));
   app.use('/api/nagabot', api);
+  const publicCatalogue = express.Router();
+  publicCatalogue.use(rateLimit({ windowMs: 60_000, limit: 90, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de consultar novamente.', code: 'RATE_LIMITED' } }));
+  publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
+  app.use('/api/piria', publicCatalogue);
   let healthCheck, lastHealth;
   const checkHealth = () => {
     if (lastHealth && Date.now() - lastHealth.checkedAt < healthCacheMs) return Promise.resolve(lastHealth);
@@ -68,11 +94,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
   };
   app.get('/api/health', run(async (_req, res) => {
     const health = await checkHealth();
-    res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'Nagabot', stage: 'foundation', demo: auth.demo,
+    res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'PirIA', stage: 'city_catalogue', demo: auth.demo,
       storage: repository.provider, namespace: 'nagabot/main', checkedAt: new Date(health.checkedAt).toISOString(),
-      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { whatsapp: false, checkout: false, pms: false } });
+      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { catalogue: true, whatsapp: false, checkout: false, pms: false } });
   }));
   app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
+  app.get('/explorar', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/nagabot/explorar.html', import.meta.url))));
   app.use(express.static(publicDir, { index: 'index.html', etag: true, maxAge: 0 }));
   app.use((_req, res) => res.status(404).json({ error: 'Página não encontrada.', code: 'NOT_FOUND' }));
   app.use((error, _req, res, _next) => {
@@ -80,5 +107,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, publi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service };
+  return { app, service, catalogue, profiles, billing };
 }

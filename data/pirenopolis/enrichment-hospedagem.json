@@ -1,0 +1,299 @@
+[
+  {
+    "id": "pousada-casa-zanotto",
+    "photos": [
+      {
+        "url": "https://pousadacasazanotto.com/assets/gallery/71-Foto-45-scaled.webp",
+        "caption": "Deck com rede à beira do Rio das Almas",
+        "sourceUrl": "https://pousadacasazanotto.com/",
+        "attribution": "Pousada Casa Zanotto / site oficial",
+        "reviewStatus": "approved",
+        "displayAllowed": true
+      },
+      {
+        "url": "https://pousadacasazanotto.com/assets/lounge.webp",
+        "caption": "Varanda com redes da Casa Zanotto",
+        "sourceUrl": "https://pousadacasazanotto.com/",
+        "attribution": "Pousada Casa Zanotto / site oficial",
+        "reviewStatus": "approved",
+        "displayAllowed": true
+      },
+      {
+        "url": "https://pousadacasazanotto.com/assets/gallery/61-Foto-20-scaled.webp",
+        "caption": "Piscina cercada pelos jardins da pousada",
+        "sourceUrl": "https://pousadacasazanotto.com/",
+        "attribution": "Pousada Casa Zanotto / site oficial",
+        "reviewStatus": "approved",
+        "displayAllowed": true
+      }
+    ],
+    "mapsUrl": "https://maps.app.goo.gl/98DxBYfStL1J8Xa16",
+    "sources": [
+      {
+        "url": "https://pousadacasazanotto.com/",
+        "title": "Pousada Casa Zanotto — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-pireneus-resort",
+    "photos": [
+      {
+        "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/IMG_7646-1400x933.jpg",
+        "caption": "Fotografia apresentada na página oficial do resort",
+        "sourceUrl": "https://www.pousadadospireneus.com.br/",
+        "attribution": "Pousada dos Pireneus Resort / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/DSC0623.jpg",
+        "caption": "Fotografia da galeria oficial do resort",
+        "sourceUrl": "https://www.pousadadospireneus.com.br/",
+        "attribution": "Pousada dos Pireneus Resort / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadadospireneus.com.br/wp-content/uploads/DSC0409-1.jpg",
+        "caption": "Fotografia dos espaços do resort apresentada no site oficial",
+        "sourceUrl": "https://www.pousadadospireneus.com.br/",
+        "attribution": "Pousada dos Pireneus Resort / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadadospireneus.com.br/",
+        "title": "Pousada dos Pireneus Resort — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "villa-do-comendador",
+    "photos": [
+      {
+        "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-30.jpg",
+        "caption": "Piscina da Villa do Comendador",
+        "sourceUrl": "https://villadocomendador.com.br/",
+        "attribution": "Villa do Comendador / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/K66A1966-1.jpg",
+        "caption": "Espaços da Villa do Comendador",
+        "sourceUrl": "https://villadocomendador.com.br/",
+        "attribution": "Villa do Comendador / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-15.jpg",
+        "caption": "Piscina apresentada na galeria oficial",
+        "sourceUrl": "https://villadocomendador.com.br/",
+        "attribution": "Villa do Comendador / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "mapsUrl": "https://maps.app.goo.gl/YgNk7eZygW1BdSNs8",
+    "sources": [
+      {
+        "url": "https://villadocomendador.com.br/",
+        "title": "Villa do Comendador — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://villadocomendador.com.br/como-chegar/",
+        "title": "Villa do Comendador — Maps oficial com coordenadas DMS no ponto de destino",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "location": {
+      "latitude": -15.88086111111111,
+      "longitude": -48.984972222222225
+    }
+  },
+  {
+    "id": "cavaleiro-dos-pireneus",
+    "photos": [
+      {
+        "url": "https://www.cavaleirodospireneus.com.br/wp-content/uploads/2024/04/suite-master-jardim-4-1-1024x683.jpg",
+        "caption": "Suíte Master Jardim",
+        "sourceUrl": "https://www.cavaleirodospireneus.com.br/",
+        "attribution": "Pousada Cavaleiro dos Pireneus / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.cavaleirodospireneus.com.br/wp-content/uploads/2024/08/bangalo-Joias-da-Coroa-37-1024x683.jpg",
+        "caption": "Bangalô Joias da Coroa",
+        "sourceUrl": "https://www.cavaleirodospireneus.com.br/",
+        "attribution": "Pousada Cavaleiro dos Pireneus / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "mapsUrl": "https://maps.app.goo.gl/QT4BmgQQXE483o8F9",
+    "sources": [
+      {
+        "url": "https://www.cavaleirodospireneus.com.br/",
+        "title": "Pousada Cavaleiro dos Pireneus — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "pousada-flores-do-cerrado",
+    "photos": [
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/images/legado/IMG_5620-2304w.jpg",
+        "caption": "Piscina da Pousada Flores do Cerrado",
+        "sourceUrl": "https://www.pousadafloresdocerrado.com.br/",
+        "attribution": "Pousada Flores do Cerrado / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/images/legado/IMG_5666-1920w.jpg",
+        "caption": "Jardins da Pousada Flores do Cerrado",
+        "sourceUrl": "https://www.pousadafloresdocerrado.com.br/",
+        "attribution": "Pousada Flores do Cerrado / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/images/acomodacoes/suite-standard/05_suite_standard_01.jpg",
+        "caption": "Suíte Standard",
+        "sourceUrl": "https://www.pousadafloresdocerrado.com.br/",
+        "attribution": "Pousada Flores do Cerrado / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/",
+        "title": "Pousada Flores do Cerrado — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-sonhos",
+    "photos": [
+      {
+        "url": "https://www.pousadasonhos.com.br/images/SAM_11362.JPG",
+        "caption": "Fotografia da pousada apresentada no site oficial",
+        "sourceUrl": "https://www.pousadasonhos.com.br/",
+        "attribution": "Pousada dos Sonhos / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadasonhos.com.br/images/SAM_1123.JPG",
+        "caption": "Fotografia dos espaços da pousada apresentada no site oficial",
+        "sourceUrl": "https://www.pousadasonhos.com.br/",
+        "attribution": "Pousada dos Sonhos / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://www.pousadasonhos.com.br/images/SAM_1142.jpg",
+        "caption": "Fotografia da galeria oficial da Pousada dos Sonhos",
+        "sourceUrl": "https://www.pousadasonhos.com.br/",
+        "attribution": "Pousada dos Sonhos / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadasonhos.com.br/",
+        "title": "Pousada dos Sonhos — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  },
+  {
+    "id": "pousada-tajupa",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/b2cab4_68702b41dee34cdd95b67808ebc326be~mv2.jpg",
+        "caption": "Suíte Jardim — fotografia 0217 apresentada pela pousada",
+        "sourceUrl": "https://www.pousadatajupa.com.br/",
+        "attribution": "Pousada Tajupá / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://static.wixstatic.com/media/b2cab4_e05fdeef9fc1485c82c1e074254f9283~mv2.jpg",
+        "caption": "Suíte Pôr do Sol — fotografia 0375 apresentada pela pousada",
+        "sourceUrl": "https://www.pousadatajupa.com.br/",
+        "attribution": "Pousada Tajupá / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://static.wixstatic.com/media/b2cab4_b917abb946a24a07ac6ef4fd77c108da~mv2.jpg",
+        "caption": "Suíte Jardim Master — fotografia 0267 apresentada pela pousada",
+        "sourceUrl": "https://www.pousadatajupa.com.br/",
+        "attribution": "Pousada Tajupá / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "mapsUrl": "https://www.google.com/maps/dir//Pousada+Tajup%C3%A1+-+R.+Quatro+-+Centro,+Piren%C3%B3polis+-+GO,+72980-000/@-15.85077,-48.967598,13z/data=!4m8!4m7!1m0!1m5!1m1!1s0x935c6bf76173ca45:0x6101332ef7d83676!2m2!1d-48.9640382!2d-15.8523606?hl=pt-BR",
+    "sources": [
+      {
+        "url": "https://www.pousadatajupa.com.br/",
+        "title": "Pousada Tajupá — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "location": {
+      "latitude": -15.8523606,
+      "longitude": -48.9640382
+    }
+  },
+  {
+    "id": "casagrande-pousada",
+    "photos": [
+      {
+        "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/banner+3-2304w.jpg",
+        "caption": "Piscina da CasaGrande Pousada",
+        "sourceUrl": "https://www.casagrandepousada.com.br/",
+        "attribution": "CasaGrande Pousada / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/masterplus-7-2304w.jpg",
+        "caption": "Suíte apresentada no site da CasaGrande Pousada",
+        "sourceUrl": "https://www.casagrandepousada.com.br/",
+        "attribution": "CasaGrande Pousada / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      },
+      {
+        "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/12.9-99886e93-2304w.jpg",
+        "caption": "CasaGrande Pousada — fotografia de apresentação",
+        "sourceUrl": "https://www.casagrandepousada.com.br/",
+        "attribution": "CasaGrande Pousada / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.casagrandepousada.com.br/",
+        "title": "CasaGrande Pousada — fotografias e localização no site oficial",
+        "checkedAt": "2026-12-02"
+      }
+    ]
+  }
+]

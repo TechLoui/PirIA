@@ -1,13 +1,27 @@
-# Nagabot
+# PirIA
 
 Plataforma multiempresa de atendimento e vendas pelo WhatsApp. Cópia independente do Agente Zanotto em 02/12/2026, a partir do commit `51291aad0d955c37928a5baca314a38550816684`. O original e sua produção permanecem separados.
+
+## Direção PirIA
+
+A PirIA é a plataforma inteira e a IA de Pirenópolis, construída sobre a base técnica anteriormente chamada Nagabot. O repositório é [TechLoui/PirIA](https://github.com/TechLoui/PirIA). Ela reúne o catálogo da cidade e os espaços privados das empresas. O [briefing da PirIA](docs/PIRIA.md) registra o produto único, o atendimento individual com sugestões entre nichos e os benefícios comerciais.
+
+O catálogo já é funcional: **1.451 registros**, com 130 fichas publicadas e 1.321 rascunhos em complementação. `/explorar` abre o guia público pesquisável e paginado; a aba **Conhecimento de Piri** permite ao administrador cadastrar e editar em cinco etapas, revisar fontes, publicar/arquivar e configurar parceria e vínculo com cliente. Casa Zanotto é a única parceira informada nesta base. Consulte a [proveniência e atualização da base](data/pirenopolis/README.md).
+
+A ampliação inclui hospedagens, alimentação, passeios, compras/artesanato e serviços; 1.119 registros com endereço, 1.055 com contato telefônico, 383 com briefing, 46 links do Maps, 11 localizações numéricas conferidas e 118 referências de imagens oficiais/institucionais. Três fotos da Casa Zanotto já aparecem na galeria; 115 referências aguardam revisão. Um índice separado preserva 447 páginas comerciais do Portal Piri e 445 referências de imagens editoriais, sem publicá-las automaticamente. O painel acompanha cobertura e filas de complementação. A Places API é opcional e permanece desligada sem chave. Veja o [relatório da ampliação](docs/PESQUISA-AMPLIADA-LOTE4.md) e o [guia da coleta e dos limites](docs/GOOGLE-MAPS-COLETA.md).
+
+Em 03/12/2026, os **1.451 registros foram gravados e conferidos no Firestore real** em `nagabot/main/businesses`, preservando os demais sistemas. O [relatório de importação](data/pirenopolis/firebase-import-2026-12-03.json) registra contagens, manifesto e hash da base. A publicação do frontend/backend dessa branch no Railway continua separada da importação dos dados.
+
+A gestão de clientes agora prepara hospedagem, experiências, gastronomia, comércio e serviços. O administrador do estabelecimento preenche seu perfil e orientações de atendimento; o administrador geral gerencia planos e vínculos de mensalidade iPag em **Assinaturas**. A iPag consulta a assinatura já cadastrada na conta da plataforma e confere a identidade antes de mostrar pagamento; a criação remota automática continua pendente. O Paytour tem teste de autenticação/leitura por loja; os demais conectores exibem seu acesso e implementação necessários. Veja [clientes e mensalidades](docs/CLIENTES-ASSINATURAS.md), [estrutura dos sistemas de reserva](docs/INTEGRACOES-RESERVAS.md) e [integração iPag](docs/INTEGRACOES-IPAG.md).
 
 ## Estado desta entrega
 
 **Fundação multiusuário publicada, com Firebase e login administrativo verificados. Ainda não é a versão operacional de atendimento e vendas.**
 
-- Painel Nagabot, login, demonstração local, cadastro/edição/suspensão de clientes e vínculo de usuários.
-- Identidade Naga Sistemas em azul, logo própria, ícones 3D gerados e login com fundo animado. Masters e prompts em `design/`.
+- Painel PirIA, login, demonstração local, cadastro/edição/suspensão de clientes e vínculo de usuários.
+- Identidade textual PirIA, componentes em azul e ícones da base Naga Sistemas. Masters e prompts anteriores em `design/`.
+- Catálogo público em `/api/piria/catalogue`, com busca sem distinguir acentos, categorias e paginação. Fontes e datas estão disponíveis em cada ficha. Sem scraping por consulta; cache de 60 segundos e revisão compartilhada no Firestore evitam reler todos os cadastros quando o conteúdo continua igual.
+- Gestão do catálogo exclusiva do administrador geral. Rascunhos, cadastros arquivados, notas internas e vínculo com cliente não são expostos pelo endpoint público. Parceria comercial não libera reservas ou cobranças reais.
 - Administrador geral controla módulos, bancos e sistemas de hospedagem disponíveis para cada empresa. Cliente não altera suas próprias permissões.
 - Pagamentos: admin define opções permitidas; cada cliente escolhe **um único banco ativo**, Itaú ou Asaas nesta liberação. O assistente separa escolha, abertura/vínculo e conexão de credenciais. Trocas exigem confirmação e novo teste.
 - Papéis por empresa: administrador e atendente. Verificação no servidor em cada operação e testes de isolamento entre empresas.
@@ -27,13 +41,13 @@ npm ci
 npm start
 ```
 
-Abra `http://localhost:8093`. O botão **Entrar na demonstração** abre o administrador geral local, sem senha. Funciona somente em localhost, não faz conexões externas, não envia WhatsApp e não usa contas bancárias. Dados ficam em memória e são descartados ao encerrar o processo; não há arquivos JSON de dados.
+Abra `http://localhost:8093`. O botão **Entrar na demonstração** abre o administrador geral local, sem senha. Funciona somente em localhost, não faz conexões externas, não envia WhatsApp e não usa contas bancárias. Dados ficam em memória e são descartados ao encerrar o processo; os cadastros de teste não são persistidos em disco. O catálogo público inicial é distribuído como dados versionados.
 
 Os comandos padrão e o Docker iniciam exclusivamente `src/nagabot/start.js`. Os diretórios `src/reservapiri` e `public/reservapiri`, documentos antigos e empacotador Hostinger foram preservados como referência de migração; não são o runtime/publicação do Nagabot. Não execute o start ou empacotamento legado para publicar o novo produto. O README original está em `docs/base-zanotto/README.md`.
 
 ## Usuários reais e Firebase
 
-Os arquivos versionados **não contêm** `.env` privados, conta de serviço, credenciais bancárias, chave DeepSeek, sessões WhatsApp, dados de clientes ou conexão Railway do Zanotto. O Git do Nagabot é independente, com remoto privado [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), na branch `main`.
+Os arquivos versionados **não contêm** `.env` privados, conta de serviço, credenciais bancárias, chave DeepSeek, sessões WhatsApp, dados de clientes ou conexão Railway do Zanotto. O Git do Nagabot é independente, com remoto privado [TechLoui/PirIA](https://github.com/TechLoui/PirIA), na branch `main`.
 
 Por decisão do usuário, o Nagabot usa o **Firebase compartilhado da Naga Sistemas, `fut-ia-97aeb`**, com namespace exclusivo `nagabot/main`. Não é necessário criar outro projeto Firebase. O novo runtime recusa o projeto `grupo-zanotto` para preservar os dados existentes. Produção exige Firebase, chave de criptografia própria do Nagabot, HTTPS e demonstração desativada, sem fallback JSON/memória. Use `.env.nagabot.example` como referência; arquivos locais privados não são versionados.
 
@@ -47,7 +61,7 @@ Use **uma réplica** nesta fase. Coordenação de testes/conexões/vendas ainda 
 
 ## Infraestrutura e painel publicados
 
-O [painel Nagabot está publicado](https://nagabot-production.up.railway.app/) no [projeto Railway](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1), conectado ao [repositório privado TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`. O deploy `5980d18c-4290-4955-8a3e-7bf0f28f92f3`, commit `f723a2d`, terminou com sucesso. O healthcheck respondeu HTTP 200, com `demo=false`, armazenamento Firestore e namespace `nagabot/main`. Conta de serviço, chave mestra e variáveis privadas permanecem no Railway.
+A versão anterior da fundação está [publicada](https://nagabot-production.up.railway.app/) no [projeto Railway](https://railway.com/project/ca45f02b-dd7e-4ea0-afc5-b63b6a2325e1), conectado ao [repositório privado TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main`. A renomeação do GitHub já está aplicada; a entrega do catálogo e do novo painel está na branch `feat/piria-pirenopolis`, validada localmente. A publicação dessa branch não foi realizada nesta entrega. O healthcheck respondeu HTTP 200, com `demo=false`, armazenamento Firestore e namespace `nagabot/main`. Conta de serviço, chave mestra e variáveis privadas permanecem no Railway.
 
 Login, sessão e consultas administrativas retornaram HTTP 200; o cookie usa Secure, HttpOnly e SameSite=Strict. Acesso anônimo foi recusado (401), origem não autorizada foi bloqueada (403), e logout invalidou a sessão para reutilização. Veja [resultados da implantação e limites](docs/IMPLANTACAO.md). Não publique o pacote Hostinger herdado, que pertence ao Agente Zanotto.
 
@@ -73,4 +87,4 @@ npm run test:nagabot
 npm test
 ```
 
-A suíte completa passou com **402 testes, zero falhas e zero testes ignorados**. Os testes automatizados Nagabot não conectam a bancos, Firebase ou WhatsApp reais; a suíte herdada permanece como regressão. A implantação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.
+A suíte completa passou com **488 testes, zero falhas e zero testes ignorados**. Os testes automatizados não conectam a bancos, Firebase, iPag, Paytour ou WhatsApp reais; a suíte herdada permanece como regressão. A importação administrativa anterior verificou o conteúdo dos 1.451 registros no Firestore real, com proteção das edições e prova de idempotência nos testes. A implantação anterior da fundação também teve verificação real de Firebase Auth, sessão e persistência administrativa. Isso não substitui homologação de pagamentos/PMS nem implementa os módulos ainda pendentes.

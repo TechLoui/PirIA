@@ -1,0 +1,433 @@
+{
+  "checkedAt": "2026-12-03",
+  "scope": "Gastronomia e produção alimentar artesanal de Pirenópolis — lote 4",
+  "summary": {
+    "records": 125,
+    "newRecords": 77,
+    "enrichedExisting": 48,
+    "published": 7,
+    "draft": 118,
+    "addresses": 105,
+    "contacts": 102,
+    "instagram": 65,
+    "photoReferences": 8,
+    "photoChecks": 10
+  },
+  "sourceCoverage": {
+    "portalIndividualPagesRead": 115,
+    "portalPagesRepresented": 114,
+    "ownWebsitesReviewed": 7,
+    "ownWebsiteAttempts": 10,
+    "additionalOwnLocationPage": "https://www.adegapiri.com.br/localizacao.php",
+    "culturalProfiles": 12,
+    "culturalSource": "https://mapagoiano.cultura.go.gov.br/",
+    "notes": "Contagens por fase; não representam todas as requisições da pesquisa e das buscas web. Perfis culturais foram lidos do cache compartilhado, sem HTTP adicional desta etapa."
+  },
+  "publishedRecords": [
+    {
+      "id": "gastronomia-galo-branco-pizza-express-unidade-pirenopolis",
+      "name": "Galo Branco Pizza Express — Unidade Pirenópolis",
+      "primarySources": [
+        {
+          "url": "https://galobrancopizzaexpress.com.br/",
+          "title": "Galo Branco Pizza Express — Unidade Pirenópolis — site próprio",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "gastronomia-serra-colonial-bistro-da-serra",
+      "name": "Serra Colonial — Bistrô da Serra",
+      "primarySources": [
+        {
+          "url": "https://serracolonial.com.br/",
+          "title": "Serra Colonial — Bistrô da Serra — site próprio",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "geo-76b794933109217e673e",
+      "name": "Adega Piri",
+      "primarySources": [
+        {
+          "url": "https://www.adegapiri.com.br/localizacao.php",
+          "title": "Adega Piri — localização e telefone próprios",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "url": "https://www.adegapiri.com.br/",
+          "title": "Adega Piri — site próprio",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+          "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://docs.overturemaps.org/guides/places/",
+          "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+          "checkedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "gastronomia-casa-studart-cachacaria",
+      "name": "Casa Studart Cachaçaria",
+      "primarySources": [
+        {
+          "url": "https://www.casastudart.com.br/",
+          "title": "Casa Studart Cachaçaria — site próprio",
+          "checkedAt": "2026-12-03"
+        }
+      ]
+    },
+    {
+      "id": "guia-calliandra-gastronomia-bistro-adega",
+      "name": "Calliandra Empório & Adega",
+      "primarySources": [
+        {
+          "url": "https://www.calliandragastronomia.com.br/emporio-adega",
+          "title": "Calliandra Empório & Adega — site próprio",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "geo-3a778ebd6a002f02fed5",
+      "name": "Piri Lounge",
+      "primarySources": [
+        {
+          "url": "https://www.pirilounge.com.br/",
+          "title": "Piri Lounge — site próprio",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+          "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://docs.overturemaps.org/guides/places/",
+          "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+          "checkedAt": "2026-12-02"
+        }
+      ]
+    },
+    {
+      "id": "guia-cervejaria-santa-dica",
+      "name": "Cervejaria Santa Dica",
+      "primarySources": [
+        {
+          "url": "https://cervejasantadica.webflow.io/",
+          "title": "Cervejaria Santa Dica — site próprio",
+          "checkedAt": "2026-12-03"
+        },
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+          "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+          "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://docs.overturemaps.org/guides/places/",
+          "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+          "checkedAt": "2026-12-02"
+        }
+      ]
+    }
+  ],
+  "mediaChecks": [
+    {
+      "url": "https://www.pirilounge.com.br/images/geral/Pirilounge.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://www.pirilounge.com.br/images/geral/Pirilounge_50.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/997425_10733419ce63453a8492104c6a908dd7~mv2.jpeg/v1/fill/w_113,h_57,al_c,q_80,usm_0.66_1.00_0.01,blur_2,enc_avif,quality_auto/997425_10733419ce63453a8492104c6a908dd7~mv2.jpeg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/997425_778b8cba1567481dbbf0bf420d0d58c2~mv2.jpeg/v1/fill/w_299,h_391,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Vinho%20Calliandra%20Ciclos%20-%20Blend.jpeg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://serracolonial.com.br/wp-content/uploads/2026/03/img1-1024x419.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://serracolonial.com.br/wp-content/uploads/2026/03/cr1-3.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://casastudart.com.br/wp-content/themes/casa-studart-visual-aprovado/assets/img/porao-casa-studart.jpg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://cdn.prod.website-files.com/6194c118e0ffc03b96c096b8/6194c118e0ffc0a264c096dd_WhatsApp%20Image%202019-08-27%20at%2020.34.png",
+      "status": 200,
+      "contentType": "image/png",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/997425_10733419ce63453a8492104c6a908dd7~mv2.jpeg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    },
+    {
+      "url": "https://static.wixstatic.com/media/997425_778b8cba1567481dbbf0bf420d0d58c2~mv2.jpeg",
+      "status": 200,
+      "contentType": "image/jpeg",
+      "checkedAt": "2026-12-03",
+      "method": "HEAD"
+    }
+  ],
+  "identityDecisions": [
+    {
+      "names": [
+        "Bar do Chico",
+        "Chico de Sá"
+      ],
+      "decision": "mesclar na ficha geo-2c5dd64ed3bc311be110",
+      "reason": "Mesmo número 2 da Rua do Rosário, mesmo telefone e mesmo perfil bardochicodesa; preservadas ambas as fontes."
+    },
+    {
+      "names": [
+        "Calliandra Empório & Adega",
+        "Calliandra Experiência Rural"
+      ],
+      "decision": "somente a unidade urbana no catálogo de Pirenópolis",
+      "reason": "O site próprio localiza a experiência rural em Cocalzinho de Goiás. Corrigido contato rural atribuído ao empório urbano."
+    },
+    {
+      "names": [
+        "Villa Piri — Villa Gastronômica",
+        "Vila Piri",
+        "A Vila Cafeteria"
+      ],
+      "decision": "não mesclar automaticamente",
+      "reason": "Villa gastronômica na Avenida Meia Lua; demais referências na Rua Aurora. Vila Piri e A Vila Cafeteria podem ter relação ou sucessão, ainda não comprovada."
+    },
+    {
+      "names": [
+        "DesArts Restaurante e Pizzaria",
+        "Bar dês Arts"
+      ],
+      "decision": "não mesclar",
+      "reason": "DesArts na Avenida Meia Lua; Bar dês Arts aparece na Rua do Bonfim. Não há prova de identidade única."
+    },
+    {
+      "names": [
+        "Encontro Restaurante e Chopperia",
+        "Encontro Marcado & Aravinda"
+      ],
+      "decision": "excluir a página editorial ambígua deste lote",
+      "reason": "O item 3935 do Portal Piri tem cabeçalho na Rua do Rosário23 e texto na Avenida Meia Lua; não promover a descrição a nenhuma das duas operações."
+    },
+    {
+      "names": [
+        "La Chica",
+        "La Chica cartografia"
+      ],
+      "decision": "usar ID anterior geo-47be196c2ac5a76a8f38",
+      "reason": "Nome e Rua Aurora09 correspondem; telefones continuam pendentes de confirmação própria."
+    },
+    {
+      "names": [
+        "Pizzaria do Alemão",
+        "Pizzaria do Alemão guia municipal"
+      ],
+      "decision": "usar ID anterior guia-pizzaria-do-alemao",
+      "reason": "Mesmo telefone e rua/número33, com variante Pireneus/Pirineus."
+    }
+  ],
+  "materialCorrections": [
+    {
+      "id": "geo-3a778ebd6a002f02fed5",
+      "field": "address, phone, website",
+      "reason": "Piri Lounge: fonte cartográfica tinha endereço urbano e DDD11. Canal próprio confirma Fazenda Fogaça GO225km4 e (62)98340-3000. Sky Piri informa pausa de temporada."
+    },
+    {
+      "id": "gastronomia-galo-branco-pizza-express-unidade-pirenopolis",
+      "field": "phone, mapsUrl",
+      "reason": "Portal tinha telefone incompleto e ponto fora da cidade; canal próprio confirma (62)99868-7553 e endereço da unidade de Pirenópolis. Importado link de busca da própria rede, sem geocodificação inventada."
+    },
+    {
+      "id": "gastronomia-pitunay",
+      "field": "phone, whatsapp",
+      "reason": "Contato sugerido no portal conflita com telefone comercial publicado pela Santa Dica; omitido até confirmação."
+    },
+    {
+      "id": "geo-76b794933109217e673e",
+      "field": "phone, address, whatsapp",
+      "reason": "Endereço e telefone confirmados em localizacao.php da Adega Piri; link WhatsApp da home está incompleto, portanto não foi promovido."
+    },
+    {
+      "id": "gastronomia-pequi-de-piri",
+      "field": "address",
+      "reason": "A própria descrição informa atendimento na residência do cliente e ausência de salão fixo; não usado endereço de referência do portal como local aberto ao público."
+    },
+    {
+      "id": "guia-cozinha-de-quintal",
+      "field": "address",
+      "reason": "Página individual informa endereço no Setor Meia Ponte, divergente do antigo guia municipal; mantido draft com alerta."
+    }
+  ],
+  "exclusions": {
+    "failedOwnSites": [
+      "https://cactosbar.com.br/",
+      "https://www.donacidarestaurante.com.br/",
+      "https://nanobar.com.br/"
+    ],
+    "editorialMaps": "Não promovidos a localização verificada ou Maps oficial.",
+    "editorialImages": "Não transformadas em fotografias oficiais nem copiadas para as fichas.",
+    "commercialData": "Sem avaliações, preços, horários, disponibilidade, selos de parceria de terceiros ou benefícios comerciais presumidos.",
+    "personalData": "Perfis culturais limitados a apresentação profissional e telefone explicitamente público; documentos, familiares e endereço residencial excluídos."
+  },
+  "recordAlerts": [
+    {
+      "sourceId": 27491,
+      "id": "gastronomia-pequi-de-piri",
+      "name": "Pequi de Piri",
+      "existing": false,
+      "problems": [
+        "Serviço prestado no domicílio do cliente. O endereço de referência do portal não foi tratado como salão aberto ao público."
+      ]
+    },
+    {
+      "sourceId": 26182,
+      "id": "gastronomia-villa-piri-villa-gastronomica",
+      "name": "Villa Piri — Villa Gastronômica",
+      "existing": false,
+      "problems": [
+        "Villa gastronômica da Avenida Meia Lua; não confundir com Vila Piri/A Vila Cafeteria na Rua Aurora."
+      ]
+    },
+    {
+      "sourceId": 24842,
+      "id": "gastronomia-galo-branco-pizza-express-unidade-pirenopolis",
+      "name": "Galo Branco Pizza Express — Unidade Pirenópolis",
+      "existing": false,
+      "problems": [
+        "Número telefônico incompleto ou em formato incompatível na fonte; não promovido."
+      ]
+    },
+    {
+      "sourceId": 24032,
+      "id": "gastronomia-estacoes-cerrado",
+      "name": "Estações Cerrado",
+      "existing": false,
+      "problems": [
+        "Número telefônico incompleto ou em formato incompatível na fonte; não promovido."
+      ]
+    },
+    {
+      "sourceId": 24006,
+      "id": "gastronomia-casa-88",
+      "name": "Casa 88",
+      "existing": false,
+      "problems": [
+        "Número telefônico incompleto ou em formato incompatível na fonte; não promovido."
+      ]
+    },
+    {
+      "sourceId": 23522,
+      "id": "gastronomia-pitunay",
+      "name": "Pitunay",
+      "existing": false,
+      "problems": [
+        "Número telefônico incompleto ou em formato incompatível na fonte; não promovido.",
+        "Contato proposto no portal conflita com número comercial publicado pela Cervejaria Santa Dica; omitido até confirmação própria."
+      ]
+    },
+    {
+      "sourceId": 18878,
+      "id": "gastronomia-bar-do-chico",
+      "name": "Bar do Chico",
+      "existing": false,
+      "problems": [],
+      "mergedInto": "geo-2c5dd64ed3bc311be110"
+    },
+    {
+      "sourceId": 17215,
+      "id": "gastronomia-cozinha-de-quintal",
+      "name": "Cozinha de Quintal",
+      "existing": false,
+      "problems": [
+        "O guia municipal tem endereço anterior no Alto do Bonfim; página individual informa Rua Margaridas no Setor Meia Ponte. Localização atual exige confirmação."
+      ]
+    },
+    {
+      "sourceId": 5781,
+      "id": "gastronomia-beto-lanches",
+      "name": "Beto Lanches",
+      "existing": false,
+      "problems": [
+        "Página editorial diverge entre Avenida Sizenando Jaime e Rua São Paulo no texto; rua omitida até confirmação."
+      ]
+    },
+    {
+      "sourceId": 4323,
+      "id": "gastronomia-vila-piri",
+      "name": "Vila Piri",
+      "existing": false,
+      "problems": [
+        "Possível relação com A Vila Cafeteria, mesmo número da Rua Aurora; identidade ainda não comprovada. Mantido como rascunho separado."
+      ]
+    },
+    {
+      "sourceId": 2357,
+      "id": "geo-393b024e152862ac1346",
+      "name": "Sorvetes Naturais",
+      "existing": true,
+      "problems": [
+        "Número telefônico incompleto ou em formato incompatível na fonte; não promovido."
+      ]
+    }
+  ],
+  "validation": {
+    "schema": "Todos os registros validados por normalizeBusiness; patches de mídia validados sobre os respectivos registros.",
+    "uniqueIds": true,
+    "photoDownloads": 0,
+    "remoteDatabaseWrites": 0,
+    "artaxCalls": 0,
+    "paidApiCalls": 0
+  }
+}

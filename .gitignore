@@ -10,7 +10,11 @@ node_modules/
 .reservapiri/
 .agente/
 .firebase-agente-service-account.json
-data/
+data/*
+!data/pirenopolis/
+data/pirenopolis/*
+!data/pirenopolis/*.json
+!data/pirenopolis/*.md
 *.log
 *.pem
 *.key

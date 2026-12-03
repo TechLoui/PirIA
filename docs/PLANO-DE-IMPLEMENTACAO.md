@@ -1,4 +1,8 @@
-# Etapas de implementação do Nagabot
+# Etapas de implementação da PirIA (base Nagabot)
+
+## Direção PirIA — 02/12/2026
+
+A PirIA é a própria plataforma, usando a base técnica Nagabot: catálogo municipal, gestão de clientes, atendimento pelo site e pelos canais individuais, recomendações e programa de parceiros. O Grupo Zanotto é um dos clientes. Seu atendimento individual poderá recomendar restaurantes, passeios e outros nichos pertinentes ao hóspede, consultando conteúdo público aprovado da cidade. Reservas pelo bot exigem parceria válida e capacidades operacionais concedidas. O [briefing da PirIA](PIRIA.md) registra os campos, as permissões e as definições ainda necessárias. As etapas técnicas abaixo continuam servindo de base e não comprovam que o atendimento da cidade já esteja operacional.
 
 ## 1. Fundação e gestão — criada nesta entrega
 
@@ -35,7 +39,7 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## 5. Publicação e operação
 
-- Repositório privado configurado: [TechLoui/Nagabot](https://github.com/TechLoui/Nagabot), branch `main`.
+- Repositório privado configurado: [TechLoui/PirIA](https://github.com/TechLoui/PirIA), branch `main`.
 - Projeto, ambiente de produção e serviço Nagabot criados no Railway; domínio atribuído [nagabot-production.up.railway.app](https://nagabot-production.up.railway.app). A conta de serviço Firebase, chave mestra e variáveis privadas do Nagabot estão no Railway. Ainda verificar a implantação final; cadastro de infraestrutura não comprova aplicação operacional.
 - Firestore e Authentication de `fut-ia-97aeb` configurados e verificados em produção. Admin `naga@nagasistemas.com` autorizado por UID privado, login/sessão HTTP 200, logout e revogação validados. Perfil administrativo persistido em `nagabot/main`; zero clientes fictícios criados. Infraestrutura e acesso estão concluídos; conectores operacionais permanecem nas etapas anteriores deste plano.
 - Preservar os demais aplicativos do Firebase compartilhado. O arquivo `deploy/nagabot/firestore.rules.fragment` é referência de fragmento: não publicar como regras completas do projeto nem executar `firebase deploy --only firestore:rules` a partir do template herdado. Qualquer integração deve considerar regras abrangentes e manter as permissões dos demais sistemas.
@@ -47,4 +51,25 @@ Painel com login, demonstração local, clientes, usuários/papéis, concessão 
 
 ## Informações ainda necessárias
 
-Documentação iPag prometida; acesso técnico de Tô de Férias/Hsystem; contratação e credenciais PMS; conclusão do Firebase Authentication, UID real do admin geral e verificação da implantação Railway. O Firebase compartilhado da Naga e a infraestrutura Railway já foram escolhidos e configurados nesta etapa, sem necessidade de novo projeto Firebase. O andamento e os limites estão em [IMPLANTACAO.md](IMPLANTACAO.md). Essas pendências não impedem revisar a fundação local, mas impedem declarar login real, atendimento e vendas prontos para produção.
+Conta iPag da plataforma e homologação das mensalidades; acesso técnico de Tô de Férias/Hsystem; contratação e permissões de cada sistema de reserva; implementação e homologação das operações comerciais. O Firebase compartilhado da Naga, Authentication e o primeiro login da fundação já foram configurados e verificados, conforme [IMPLANTACAO.md](IMPLANTACAO.md). Atendimento por IA/WhatsApp e vendas continuam pendentes de suas etapas próprias.
+
+
+## Entrega do catálogo — 02/12/2026
+
+Concluídos nesta branch: nome PirIA no repositório e painel, guia público `/explorar`, base de 1.272 registros com fontes, sendo 78 publicados e 1.194 rascunhos, busca/categorias/paginação, edição administrativa guiada em cinco etapas, publicação/arquivamento, parceria e benefício separado da habilitação comercial. O lote 3 acrescenta fontes cartográficas, diretórios locais e um índice separado de 447 páginas editoriais. Cache de consultas e sobreposição das edições persistidas mantêm os cadastros administrativos após novos deploys.
+
+Validação: 459 testes automatizados aprovados; conferência anterior no navegador do guia, filtros, ficha Casa Zanotto e cadastro em etapas; smoke HTTP do lote ampliado com 78 fichas públicas, 1.272 administrativas e sem vazamento de rascunhos. Código na branch `feat/piria-pirenopolis`; produção ainda usa `main` até publicar a entrega.
+
+Pendentes: ampliar cobertura da cidade, selecionar fotos autorizadas, migrar IA/WhatsApp por cliente, integrar catálogo aos atendimentos e habilitar reservas somente com conectores homologados.
+
+## Ampliação e persistência — 03/12/2026
+
+O lote 4 acrescentou 262 entradas de pesquisa em natureza/experiências, gastronomia e artesanato/cultura, combinando novas fichas com revisões de IDs existentes. A consolidação tem 1.451 registros (130 publicados e 1.321 rascunhos), com 383 briefings e 118 referências de imagens. O [relatório do lote](PESQUISA-AMPLIADA-LOTE4.md) descreve as fontes e a cobertura ainda parcial.
+
+A importação autorizada gravou e conferiu os 1.451 registros no Firestore `fut-ia-97aeb`, em `nagabot/main/businesses`, usando 30 transações limitadas. Futuras importações só atualizam pesquisas cujo hash e autor continuam intactos; edições administrativas e arquivamentos prevalecem. Editor e importador atualizam uma revisão compartilhada, evitando releituras integrais sem mudança. A suíte passou com 465 testes; após a QA final de aliases, mais 19 verificações direcionadas passaram. O código continua na branch `feat/piria-pirenopolis`; a publicação Railway não foi realizada nesta etapa.
+
+## Clientes e mensalidades — 03/12/2026
+
+Implementados perfis de cliente por nicho, edição guiada do estabelecimento/orientações privadas, envio para revisão, permissões do administrador da empresa e gestão central de mensalidades. A consulta iPag confere cliente/assinatura, ambiente, valor e plano; divergências não confirmam pagamento e removem o link de cobrança. O Paytour possui teste de autenticação/leitura por loja, sem venda. Tô de Férias usa o domínio confirmado `www.todeferias.com.br`; Hsystem e os demais sistemas exibem a documentação e os acessos necessários.
+
+Validação: 488 testes aprovados, QA de desktop/mobile e fluxos em demonstração local com dados fictícios. Nenhuma assinatura, cobrança ou reserva real foi criada. Os próximos passos concretos estão em [CLIENTES-ASSINATURAS.md](CLIENTES-ASSINATURAS.md), [INTEGRACOES-IPAG.md](INTEGRACOES-IPAG.md) e [INTEGRACOES-RESERVAS.md](INTEGRACOES-RESERVAS.md).

@@ -1,0 +1,2151 @@
+{
+  "total": 1451,
+  "researchedRevisions": 262,
+  "published": 130,
+  "draft": 1321,
+  "withMaps": 46,
+  "withCoordinates": 11,
+  "photos": 118,
+  "photosApproved": 3,
+  "categories": {
+    "servicos": 354,
+    "gastronomia": 323,
+    "compras": 204,
+    "hospedagem": 427,
+    "passeios": 143
+  },
+  "mergedDuplicates": 387,
+  "duplicates": [
+    {
+      "candidateId": "diretorio-hotel-boutique-casarao-villa-do-imperio",
+      "mergedInto": "casarao-villa-do-imperio"
+    },
+    {
+      "candidateId": "diretorio-hotel-pousada-dos-pireneus-resort",
+      "mergedInto": "pousada-dos-pireneus-resort"
+    },
+    {
+      "candidateId": "diretorio-pousada-casa-grande",
+      "mergedInto": "casagrande-pousada"
+    },
+    {
+      "candidateId": "diretorio-pousada-cavaleiro-dos-pireneus",
+      "mergedInto": "cavaleiro-dos-pireneus"
+    },
+    {
+      "candidateId": "diretorio-pousada-estancia-maria",
+      "mergedInto": "diretorio-estancia-maria"
+    },
+    {
+      "candidateId": "diretorio-pousada-flores-do-cerrado",
+      "mergedInto": "pousada-flores-do-cerrado"
+    },
+    {
+      "candidateId": "diretorio-pousada-rancho-do-ralf",
+      "mergedInto": "pousada-rancho-do-ralf"
+    },
+    {
+      "candidateId": "diretorio-pousada-vereda-da-serra-eco",
+      "mergedInto": "pousada-vereda-da-serra"
+    },
+    {
+      "candidateId": "diretorio-pousada-villa-bia",
+      "mergedInto": "pousada-villa-bia"
+    },
+    {
+      "candidateId": "diretorio-pousada-villa-das-pedras",
+      "mergedInto": "villa-das-pedras"
+    },
+    {
+      "candidateId": "diretorio-pouso-cafe-e-cultura",
+      "mergedInto": "pouso-cafe-e-cultura"
+    },
+    {
+      "candidateId": "diretorio-pouso-do-so-vigario",
+      "mergedInto": "pouso-do-so-vigario"
+    },
+    {
+      "candidateId": "diretorio-pouso-sol-e-lua",
+      "mergedInto": "diretorio-pousada-pouso-sol-e-lua"
+    },
+    {
+      "candidateId": "guia-mellilotus-emporio-cafe-e-bistro",
+      "mergedInto": "mellilotus-emporio-cafe-bistro"
+    },
+    {
+      "candidateId": "guia-restaurante-encontro-marcado-aravinda-bar",
+      "mergedInto": "encontro-marcado-aravinda"
+    },
+    {
+      "candidateId": "guia-restaurante-tempero-do-rosario",
+      "mergedInto": "guia-restaurante-tempero-do-rosario"
+    },
+    {
+      "candidateId": "guia-restaurante-emporio-do-cerrado",
+      "mergedInto": "emporio-do-cerrado"
+    },
+    {
+      "candidateId": "guia-rosario-26-pub-restaurante",
+      "mergedInto": "guia-rosario-26-pub-restaurante"
+    },
+    {
+      "candidateId": "guia-restaurante-e-pub-beira-rio",
+      "mergedInto": "guia-restaurante-e-pub-beira-rio"
+    },
+    {
+      "candidateId": "guia-buteko-do-chaguinha-pirenopolis",
+      "mergedInto": "guia-buteko-do-chaguinha-pirenopolis"
+    },
+    {
+      "candidateId": "guia-porta-dos-fundos-taberna-1921",
+      "mergedInto": "guia-porta-dos-fundos-taberna-1921"
+    },
+    {
+      "candidateId": "guia-cervejaria-santa-dica",
+      "mergedInto": "guia-cervejaria-santa-dica"
+    },
+    {
+      "candidateId": "guia-restaurante-beco-da-lua",
+      "mergedInto": "guia-restaurante-beco-da-lua"
+    },
+    {
+      "candidateId": "guia-forneria-pireneus-cafe",
+      "mergedInto": "forneria-pireneus-cafe"
+    },
+    {
+      "candidateId": "guia-restaurante-espaco-eco",
+      "mergedInto": "guia-restaurante-espaco-eco"
+    },
+    {
+      "candidateId": "guia-restaurante-bacalhau-da-bibba",
+      "mergedInto": "bacalhau-da-bibba"
+    },
+    {
+      "candidateId": "guia-calliandra-gastronomia-bistro-adega",
+      "mergedInto": "guia-calliandra-gastronomia-bistro-adega"
+    },
+    {
+      "candidateId": "guia-pizzaria-do-alemao",
+      "mergedInto": "guia-pizzaria-do-alemao"
+    },
+    {
+      "candidateId": "guia-barroco-choperia-e-restaurante",
+      "mergedInto": "guia-barroco-choperia-e-restaurante"
+    },
+    {
+      "candidateId": "guia-haikai-jardim-gastronomico",
+      "mergedInto": "haikai-jardim-gastronomico"
+    },
+    {
+      "candidateId": "guia-restaurante-bom-comeco",
+      "mergedInto": "guia-restaurante-bom-comeco"
+    },
+    {
+      "candidateId": "guia-la-chica",
+      "mergedInto": "geo-47be196c2ac5a76a8f38"
+    },
+    {
+      "candidateId": "guia-garagem-comedoria",
+      "mergedInto": "guia-garagem-comedoria"
+    },
+    {
+      "candidateId": "guia-bistro-arabe",
+      "mergedInto": "guia-bistro-arabe"
+    },
+    {
+      "candidateId": "guia-montserrat-gastronomia-restaurante",
+      "mergedInto": "montserrat-gastronomia"
+    },
+    {
+      "candidateId": "guia-martinez-restaurante-contemporaneo",
+      "mergedInto": "martinez-restaurante-contemporaneo"
+    },
+    {
+      "candidateId": "guia-dona-cida-restaurante",
+      "mergedInto": "guia-dona-cida-restaurante"
+    },
+    {
+      "candidateId": "guia-romaria-bistro-divina-pousada",
+      "mergedInto": "romaria-bistro"
+    },
+    {
+      "candidateId": "guia-don-ze-pizzaria-e-restaurante",
+      "mergedInto": "guia-don-ze-pizzaria-e-restaurante"
+    },
+    {
+      "candidateId": "guia-boca-do-forno-pizzaria",
+      "mergedInto": "guia-boca-do-forno-pizzaria"
+    },
+    {
+      "candidateId": "guia-armazem-cerratense",
+      "mergedInto": "guia-armazem-cerratense"
+    },
+    {
+      "candidateId": "guia-cervejaria-stone-house",
+      "mergedInto": "guia-cervejaria-stone-house"
+    },
+    {
+      "candidateId": "guia-detalia-sabores-especiais-antiga-casa-italia",
+      "mergedInto": "detalia-sabores"
+    },
+    {
+      "candidateId": "guia-tsu-jiro-sushi",
+      "mergedInto": "guia-tsu-jiro-sushi"
+    },
+    {
+      "candidateId": "guia-maiale-emporio-e-restaurante",
+      "mergedInto": "maiale-emporio-restaurante"
+    },
+    {
+      "candidateId": "guia-colore-sorveteria",
+      "mergedInto": "guia-colore-sorveteria"
+    },
+    {
+      "candidateId": "guia-catule",
+      "mergedInto": "guia-catule"
+    },
+    {
+      "candidateId": "guia-pe-de-cafe",
+      "mergedInto": "pe-di-cafe"
+    },
+    {
+      "candidateId": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+      "mergedInto": "mapa-igreja-da-matriz-nossa-senhora-do-rosario"
+    },
+    {
+      "candidateId": "mapa-igreja-nosso-senhor-do-bonfim",
+      "mergedInto": "mapa-igreja-nosso-senhor-do-bonfim"
+    },
+    {
+      "candidateId": "mapa-igreja-nossa-senhora-do-carmo",
+      "mergedInto": "mapa-igreja-nossa-senhora-do-carmo"
+    },
+    {
+      "candidateId": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
+      "candidateId": "mapa-museu-lavras-do-ouro",
+      "mergedInto": "mapa-museu-lavras-do-ouro"
+    },
+    {
+      "candidateId": "mapa-museu-rodas-do-tempo",
+      "mergedInto": "mapa-museu-rodas-do-tempo"
+    },
+    {
+      "candidateId": "mapa-carranca",
+      "mergedInto": "recanto-carranca"
+    },
+    {
+      "candidateId": "mapa-pedreiras",
+      "mergedInto": "mapa-pedreiras"
+    },
+    {
+      "candidateId": "mapa-pillares",
+      "mergedInto": "mapa-pillares"
+    },
+    {
+      "candidateId": "mapa-praia-grande",
+      "mergedInto": "mapa-praia-grande"
+    },
+    {
+      "candidateId": "mapa-araras",
+      "mergedInto": "mapa-araras"
+    },
+    {
+      "candidateId": "mapa-bonsucesso",
+      "mergedInto": "cachoeiras-bonsucesso"
+    },
+    {
+      "candidateId": "mapa-dragoes",
+      "mergedInto": "mapa-dragoes"
+    },
+    {
+      "candidateId": "mapa-meia-lua",
+      "mergedInto": "mapa-meia-lua"
+    },
+    {
+      "candidateId": "mapa-paraiso",
+      "mergedInto": "cachoeira-paraiso"
+    },
+    {
+      "candidateId": "mapa-rosario",
+      "mergedInto": "cachoeira-do-rosario"
+    },
+    {
+      "candidateId": "mapa-usina-velha",
+      "mergedInto": "mapa-usina-velha"
+    },
+    {
+      "candidateId": "mapa-fazenda-babilonia",
+      "mergedInto": "fazenda-babilonia"
+    },
+    {
+      "candidateId": "mapa-parque-do-coqueiro",
+      "mergedInto": "cachoeira-do-coqueiro"
+    },
+    {
+      "candidateId": "mapa-parque-dos-pireneus",
+      "mergedInto": "mapa-parque-dos-pireneus"
+    },
+    {
+      "candidateId": "mapa-santuario-vagafogo",
+      "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
+      "candidateId": "mapa-abade",
+      "mergedInto": "cachoeira-do-abade"
+    },
+    {
+      "candidateId": "mapa-avalon",
+      "mergedInto": "mapa-avalon"
+    },
+    {
+      "candidateId": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
+    },
+    {
+      "candidateId": "geo-825048a250fdf63383fb",
+      "mergedInto": "guia-a-confraria-do-boxexa"
+    },
+    {
+      "candidateId": "geo-97c0faa87a7a7e9824fb",
+      "mergedInto": "academia-criston-forca-total"
+    },
+    {
+      "candidateId": "geo-71ff795e3a919cfb1b9d",
+      "mergedInto": "geo-71ff795e3a919cfb1b9d"
+    },
+    {
+      "candidateId": "geo-76b794933109217e673e",
+      "mergedInto": "geo-76b794933109217e673e"
+    },
+    {
+      "candidateId": "geo-e9019875d80003887f30",
+      "mergedInto": "geo-0b68ef0c2ef4c0615514"
+    },
+    {
+      "candidateId": "geo-bea2c3f778b4ccd6d931",
+      "mergedInto": "geo-0b68ef0c2ef4c0615514"
+    },
+    {
+      "candidateId": "geo-31a610915cb4257f5a30",
+      "mergedInto": "geo-be31f5ac961e340628c2"
+    },
+    {
+      "candidateId": "geo-f34530868ddb087cf1ad",
+      "mergedInto": "amarela-loja-atelie"
+    },
+    {
+      "candidateId": "geo-35604985d7fb5aa0b2a6",
+      "mergedInto": "artes-da-terra"
+    },
+    {
+      "candidateId": "geo-a9845d534b9e977096f5",
+      "mergedInto": "guia-restaurante-as-flor"
+    },
+    {
+      "candidateId": "geo-ff86b746ef61cac1e979",
+      "mergedInto": "atelie-da-filigrana"
+    },
+    {
+      "candidateId": "geo-47686f29c968bba1d7f1",
+      "mergedInto": "geo-47686f29c968bba1d7f1"
+    },
+    {
+      "candidateId": "geo-26f52ac3440f1cf31f9b",
+      "mergedInto": "avoar-livros"
+    },
+    {
+      "candidateId": "geo-9d06af9cb6fa75fae9df",
+      "mergedInto": "guia-bambu-s-gastrobar"
+    },
+    {
+      "candidateId": "geo-edc3fead2732ae44d6b5",
+      "mergedInto": "geo-38a339b905171c6fc915"
+    },
+    {
+      "candidateId": "geo-4c95b1c801a70357a5c7",
+      "mergedInto": "geo-4c95b1c801a70357a5c7"
+    },
+    {
+      "candidateId": "geo-bb55ae80fa6d38c91759",
+      "mergedInto": "guia-bar-e-lanchonete-aldao"
+    },
+    {
+      "candidateId": "geo-d20b61e93cff1cbb22fe",
+      "mergedInto": "barbearia-renascer"
+    },
+    {
+      "candidateId": "geo-1a9a78ec1f77bdf38a6b",
+      "mergedInto": "guia-restaurante-beco-da-lua"
+    },
+    {
+      "candidateId": "geo-191f817a11ccde5ceef7",
+      "mergedInto": "guia-bistro-arabe"
+    },
+    {
+      "candidateId": "geo-0b18f8ad3a8780d2b501",
+      "mergedInto": "geo-0b18f8ad3a8780d2b501"
+    },
+    {
+      "candidateId": "geo-da1dd1db648026b0bb33",
+      "mergedInto": "guia-bistro-do-cheff"
+    },
+    {
+      "candidateId": "geo-1c715557d139b15d9033",
+      "mergedInto": "guia-boca-do-forno-pizzaria"
+    },
+    {
+      "candidateId": "geo-4719da2250371f87f57d",
+      "mergedInto": "borracharia-sbm-pneus"
+    },
+    {
+      "candidateId": "geo-880cee27eaab2cb38bdb",
+      "mergedInto": "geo-880cee27eaab2cb38bdb"
+    },
+    {
+      "candidateId": "geo-8f06e25fb88e821a94d2",
+      "mergedInto": "geo-1e40fa7b14a335f43fa4"
+    },
+    {
+      "candidateId": "geo-46128afc9c0f530c5099",
+      "mergedInto": "bou-chick"
+    },
+    {
+      "candidateId": "geo-87452112de9b98cd84b5",
+      "mergedInto": "geo-1b0c6fbf3e3de491dd2a"
+    },
+    {
+      "candidateId": "geo-2f643fbf9128772bc7fb",
+      "mergedInto": "geo-1b0c6fbf3e3de491dd2a"
+    },
+    {
+      "candidateId": "geo-4822d8625705572bdd70",
+      "mergedInto": "guia-buteko-do-chaguinha-pirenopolis"
+    },
+    {
+      "candidateId": "geo-2e792d2e5d824081f400",
+      "mergedInto": "mapa-araras"
+    },
+    {
+      "candidateId": "geo-3a0d644f709bb8717881",
+      "mergedInto": "mapa-araras"
+    },
+    {
+      "candidateId": "geo-e16c1b12296060a14661",
+      "mergedInto": "cachoeira-do-abade"
+    },
+    {
+      "candidateId": "geo-c5ec9dacf189f30e3ffa",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
+    },
+    {
+      "candidateId": "geo-afb32982b29a244984e9",
+      "mergedInto": "geo-afb32982b29a244984e9"
+    },
+    {
+      "candidateId": "geo-3e6894e0f1cceec830f1",
+      "mergedInto": "cachoeira-do-rosario"
+    },
+    {
+      "candidateId": "geo-ab391b374254a62e4e60",
+      "mergedInto": "geo-a12e5673cc375bb6f947"
+    },
+    {
+      "candidateId": "geo-221ca17bb5d8609c0845",
+      "mergedInto": "mapa-meia-lua"
+    },
+    {
+      "candidateId": "geo-4ce1a8ac9de9c6beb5c0",
+      "mergedInto": "mapa-meia-lua"
+    },
+    {
+      "candidateId": "geo-896779afa67d6e10568d",
+      "mergedInto": "cachoeira-paraiso"
+    },
+    {
+      "candidateId": "geo-cd6e2cc23e65ce4d057e",
+      "mergedInto": "cachoeira-paraiso"
+    },
+    {
+      "candidateId": "geo-42925e38417caf5c22d0",
+      "mergedInto": "cachoeira-paraiso"
+    },
+    {
+      "candidateId": "geo-b8c9b29ae1034087a8eb",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
+    },
+    {
+      "candidateId": "geo-df79557a4978f5ebd5c7",
+      "mergedInto": "cachoeira-sao-jorge"
+    },
+    {
+      "candidateId": "geo-7387ec34f891793c6948",
+      "mergedInto": "mapa-usina-velha"
+    },
+    {
+      "candidateId": "geo-3f48432de088ae6a1a00",
+      "mergedInto": "mapa-dragoes"
+    },
+    {
+      "candidateId": "geo-8f8b39debb4c897a4a5b",
+      "mergedInto": "cachoeiras-veredas"
+    },
+    {
+      "candidateId": "geo-9c6e7366127388a5d279",
+      "mergedInto": "cachoeiras-veredas"
+    },
+    {
+      "candidateId": "geo-73189ade4e4b9764eb3d",
+      "mergedInto": "geo-2f8ebf309d16570af031"
+    },
+    {
+      "candidateId": "geo-47407d787e25be2f1c5f",
+      "mergedInto": "geo-9f823bf9967a1d4a4b5e"
+    },
+    {
+      "candidateId": "geo-bf6dd458d2dbe3197af9",
+      "mergedInto": "guia-restaurante-casa-aurora"
+    },
+    {
+      "candidateId": "geo-222145089313609e1380",
+      "mergedInto": "geo-222145089313609e1380"
+    },
+    {
+      "candidateId": "geo-5e51a11ae6cfb1cffdf7",
+      "mergedInto": "geo-6457071568f8f7d704c7"
+    },
+    {
+      "candidateId": "geo-e6b2c8d851aacdc64c9f",
+      "mergedInto": "casa-pet-e-jardim"
+    },
+    {
+      "candidateId": "geo-d0bfefe7d32c41fd484f",
+      "mergedInto": "casagrande-ceramica-artesanal"
+    },
+    {
+      "candidateId": "geo-03d05caa420b1e45b256",
+      "mergedInto": "casarao-villa-do-imperio"
+    },
+    {
+      "candidateId": "geo-d7aa501a200ba9177328",
+      "mergedInto": "casarao-villa-do-imperio"
+    },
+    {
+      "candidateId": "geo-f5977729c5c39240a032",
+      "mergedInto": "centro-medico-pireneus"
+    },
+    {
+      "candidateId": "geo-0d2404da7fa7af83b8eb",
+      "mergedInto": "guia-cervejaria-casarao"
+    },
+    {
+      "candidateId": "geo-80310e0d33ad4bd7f032",
+      "mergedInto": "guia-cervejaria-santa-dica"
+    },
+    {
+      "candidateId": "geo-d5c06f67f1e3c19f054f",
+      "mergedInto": "diretorio-chales-terraviva"
+    },
+    {
+      "candidateId": "geo-704f3919cc14efd601da",
+      "mergedInto": "chaveiro-piri"
+    },
+    {
+      "candidateId": "geo-2c5dd64ed3bc311be110",
+      "mergedInto": "geo-2c5dd64ed3bc311be110"
+    },
+    {
+      "candidateId": "geo-018e205ec26c69d901f6",
+      "mergedInto": "diretorio-pousada-chico-de-sa"
+    },
+    {
+      "candidateId": "geo-79f0a4a78701769e022a",
+      "mergedInto": "cidade-pedra"
+    },
+    {
+      "candidateId": "geo-ca330d00f572c7412cde",
+      "mergedInto": "cine-pireneus"
+    },
+    {
+      "candidateId": "geo-041453b6407a62d1746f",
+      "mergedInto": "clinica-santa-ana"
+    },
+    {
+      "candidateId": "geo-0a931a3bdd7eda4742e0",
+      "mergedInto": "coepi-oca-terra"
+    },
+    {
+      "candidateId": "geo-0e200a2b50810f8bf80b",
+      "mergedInto": "guia-colore-sorveteria"
+    },
+    {
+      "candidateId": "geo-459ae6168694fe7f8fda",
+      "mergedInto": "geo-459ae6168694fe7f8fda"
+    },
+    {
+      "candidateId": "geo-cc24ada8cec3df8254dd",
+      "mergedInto": "dadiva-hotel-boutique"
+    },
+    {
+      "candidateId": "geo-29f64accf23f497a8fe2",
+      "mergedInto": "dadiva-hotel-boutique"
+    },
+    {
+      "candidateId": "geo-acde8deedda040aa6bcf",
+      "mergedInto": "geo-d9bb3ce334274de26317"
+    },
+    {
+      "candidateId": "geo-611ab5774ca80b6a0342",
+      "mergedInto": "dental-art-pirenopolis"
+    },
+    {
+      "candidateId": "geo-cabbdd46dc3bce276ca2",
+      "mergedInto": "geo-cabbdd46dc3bce276ca2"
+    },
+    {
+      "candidateId": "geo-646550916bdce5031893",
+      "mergedInto": "geo-646550916bdce5031893"
+    },
+    {
+      "candidateId": "geo-4958fd719bca2b5a14c4",
+      "mergedInto": "guia-don-ze-pizzaria-e-restaurante"
+    },
+    {
+      "candidateId": "geo-e64329917485779b962f",
+      "mergedInto": "guia-dona-cida-restaurante"
+    },
+    {
+      "candidateId": "geo-f9737d9376f24de5d510",
+      "mergedInto": "donas-de-si-loja-colaborativa"
+    },
+    {
+      "candidateId": "geo-ac3394e40fab528aba30",
+      "mergedInto": "luciana-figueiredo-odontologia"
+    },
+    {
+      "candidateId": "geo-83e5afd1088f6301e03a",
+      "mergedInto": "drogaria-eustak-figueiredo"
+    },
+    {
+      "candidateId": "geo-33e5d71044410baf9fc0",
+      "mergedInto": "drogaria-pirifarma"
+    },
+    {
+      "candidateId": "geo-63cb41eb008bea89d5ce",
+      "mergedInto": "geo-38d7f40f66c613d1cf60"
+    },
+    {
+      "candidateId": "geo-ae1262cb5e1046355d05",
+      "mergedInto": "guia-restaurante-espaco-eco"
+    },
+    {
+      "candidateId": "geo-d8aef941ce24db824b17",
+      "mergedInto": "diretorio-ecocentro-ipec"
+    },
+    {
+      "candidateId": "geo-2860e59a9643d8c9d0bb",
+      "mergedInto": "geo-96afb3d62a9b3922287c"
+    },
+    {
+      "candidateId": "geo-e65046d4eeda1df1e043",
+      "mergedInto": "elizane-sabores-da-terra"
+    },
+    {
+      "candidateId": "geo-792b1145429198808339",
+      "mergedInto": "guia-empadao-goiano"
+    },
+    {
+      "candidateId": "geo-6219752752da3d476c30",
+      "mergedInto": "geo-6219752752da3d476c30"
+    },
+    {
+      "candidateId": "geo-3b03760e28416cd9d935",
+      "mergedInto": "emporio-do-cerrado"
+    },
+    {
+      "candidateId": "geo-8145089caebb296586fc",
+      "mergedInto": "ennergia-academia"
+    },
+    {
+      "candidateId": "geo-6e0824c92a8babc86a71",
+      "mergedInto": "equilibrio-odontologia"
+    },
+    {
+      "candidateId": "geo-f1ae419c536b8775c5ee",
+      "mergedInto": "geo-a8ec2178be4221d01338"
+    },
+    {
+      "candidateId": "geo-0ea6e123218cf6f703fa",
+      "mergedInto": "guia-restaurante-espaco-eco"
+    },
+    {
+      "candidateId": "geo-b3e39bd2720496c1e4d1",
+      "mergedInto": "diretorio-pousada-espaco-morro-do-frota"
+    },
+    {
+      "candidateId": "geo-891a81b7efd90c0167e8",
+      "mergedInto": "diretorio-pousada-estancia-dos-nobres"
+    },
+    {
+      "candidateId": "geo-e728fdcc2c7a5c15ff8f",
+      "mergedInto": "diretorio-estancia-maria"
+    },
+    {
+      "candidateId": "geo-0dc65dccd2f28839d9a0",
+      "mergedInto": "diretorio-pousada-estrela-d-alva"
+    },
+    {
+      "candidateId": "geo-acac2741c7c287f49ec7",
+      "mergedInto": "estudio-vera-fraga"
+    },
+    {
+      "candidateId": "geo-93eb26b8a061b3287263",
+      "mergedInto": "fazenda-babilonia"
+    },
+    {
+      "candidateId": "geo-1e638f6ddd060175b24c",
+      "mergedInto": "fazenda-babilonia"
+    },
+    {
+      "candidateId": "geo-34bcdbf882c32ec1b57d",
+      "mergedInto": "fazenda-babilonia"
+    },
+    {
+      "candidateId": "geo-869ac6237e2e6a9c91cc",
+      "mergedInto": "geo-869ac6237e2e6a9c91cc"
+    },
+    {
+      "candidateId": "geo-4caf9bf998b1aa41d5a1",
+      "mergedInto": "geo-4caf9bf998b1aa41d5a1"
+    },
+    {
+      "candidateId": "geo-b8d5ef0c96fcfadcd4cd",
+      "mergedInto": "guia-garagem-comedoria"
+    },
+    {
+      "candidateId": "geo-be67cece49e6ba882265",
+      "mergedInto": "gmcar-pirenopolis"
+    },
+    {
+      "candidateId": "geo-6cd109e56e19af1a0e0e",
+      "mergedInto": "haikai-jardim-gastronomico"
+    },
+    {
+      "candidateId": "geo-66ba0fc58841a8f83f5f",
+      "mergedInto": "hospital-estadual-ernestina-lopes-jaime"
+    },
+    {
+      "candidateId": "geo-e6d7d2b4cce2b43cbbbe",
+      "mergedInto": "diretorio-hostel-rua-direita"
+    },
+    {
+      "candidateId": "geo-2c8bae86bf868d6478c7",
+      "mergedInto": "ibootcamp-brasil"
+    },
+    {
+      "candidateId": "geo-f46432285bd046692967",
+      "mergedInto": "mapa-igreja-nosso-senhor-do-bonfim"
+    },
+    {
+      "candidateId": "geo-d0b365d8a7b716aef5c9",
+      "mergedInto": "mapa-igreja-da-matriz-nossa-senhora-do-rosario"
+    },
+    {
+      "candidateId": "geo-9af11d9c81f803fc641c",
+      "mergedInto": "mapa-igreja-nossa-senhora-do-carmo"
+    },
+    {
+      "candidateId": "geo-493f11fff0bd78b0c8ef",
+      "mergedInto": "diretorio-pousada-ikabana"
+    },
+    {
+      "candidateId": "geo-6c37cc2fd759f13f1e37",
+      "mergedInto": "diretorio-pousada-jade-boutique"
+    },
+    {
+      "candidateId": "geo-efbd9bb8df41ff3bea1b",
+      "mergedInto": "geo-efbd9bb8df41ff3bea1b"
+    },
+    {
+      "candidateId": "geo-20ed7771448bfafeb2ec",
+      "mergedInto": "joia-cerrado-ecoturismo"
+    },
+    {
+      "candidateId": "geo-47be196c2ac5a76a8f38",
+      "mergedInto": "geo-47be196c2ac5a76a8f38"
+    },
+    {
+      "candidateId": "geo-321ae602bf451b72393f",
+      "mergedInto": "guia-la-em-casa"
+    },
+    {
+      "candidateId": "geo-1bba309803b909dc96e3",
+      "mergedInto": "geo-1bba309803b909dc96e3"
+    },
+    {
+      "candidateId": "geo-45233419d4f67086ce53",
+      "mergedInto": "geo-e7ea729423077bf64420"
+    },
+    {
+      "candidateId": "geo-372d586071f76909d8e2",
+      "mergedInto": "lavanderia-imperial"
+    },
+    {
+      "candidateId": "geo-bc130a18dcef0903bb89",
+      "mergedInto": "lavanderia-imperial-express"
+    },
+    {
+      "candidateId": "geo-986f802d3b36cf7baa5a",
+      "mergedInto": "loja-radical-multimarcas"
+    },
+    {
+      "candidateId": "geo-0d257fcf85e4d5a56fdc",
+      "mergedInto": "magazine-carmelo-pirenopolis"
+    },
+    {
+      "candidateId": "geo-06cb17dfe9cc97aaadc3",
+      "mergedInto": "geo-06cb17dfe9cc97aaadc3"
+    },
+    {
+      "candidateId": "geo-df7b112f6705b076ef0e",
+      "mergedInto": "geo-b32c8e82a4adfc43b6a8"
+    },
+    {
+      "candidateId": "geo-f93170f8be6f0cb56e8d",
+      "mergedInto": "geo-f93170f8be6f0cb56e8d"
+    },
+    {
+      "candidateId": "geo-d3964aa83a58cec670b0",
+      "mergedInto": "geo-d3964aa83a58cec670b0"
+    },
+    {
+      "candidateId": "geo-08726da4697575030b1c",
+      "mergedInto": "mirante-ventilador"
+    },
+    {
+      "candidateId": "geo-9f4ee4f0c1ce33f75279",
+      "mergedInto": "montserrat-gastronomia"
+    },
+    {
+      "candidateId": "geo-b958dc01dd04a8d80b1d",
+      "mergedInto": "museu-cavalhadas"
+    },
+    {
+      "candidateId": "geo-c2277dc95986c3906357",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
+      "candidateId": "geo-c16442ad2d7e6c317cf7",
+      "mergedInto": "mapa-museu-do-divino-e-antiga-casa-de-camara-e-cadeia"
+    },
+    {
+      "candidateId": "geo-e0207b8e608afeceb149",
+      "mergedInto": "mapa-museu-lavras-do-ouro"
+    },
+    {
+      "candidateId": "geo-4b39a207f2d9cbce3d9e",
+      "mergedInto": "mapa-museu-rodas-do-tempo"
+    },
+    {
+      "candidateId": "geo-719aa411ef06c86e40bf",
+      "mergedInto": "nandra-tie-dye"
+    },
+    {
+      "candidateId": "geo-3967b7808533d332c701",
+      "mergedInto": "geo-3967b7808533d332c701"
+    },
+    {
+      "candidateId": "geo-19576ad289d5c45bf621",
+      "mergedInto": "geo-b0419257526a5c747d6d"
+    },
+    {
+      "candidateId": "geo-e86312b78abd91da89bd",
+      "mergedInto": "geo-e86312b78abd91da89bd"
+    },
+    {
+      "candidateId": "geo-054b421a81427b03bca9",
+      "mergedInto": "odontoclean"
+    },
+    {
+      "candidateId": "geo-2710812eae222d8e4906",
+      "mergedInto": "oficina-mecanica-dois-irmaos"
+    },
+    {
+      "candidateId": "geo-2c741c451137d5243611",
+      "mergedInto": "diretorio-pousada-orla-morada-do-sol"
+    },
+    {
+      "candidateId": "geo-8ced0c8e1d4920a955d8",
+      "mergedInto": "mapa-parque-dos-pireneus"
+    },
+    {
+      "candidateId": "geo-1895dcc075c2b3fa1a24",
+      "mergedInto": "pe-di-cafe"
+    },
+    {
+      "candidateId": "geo-1982ff6444035aca5501",
+      "mergedInto": "pe-di-cafe"
+    },
+    {
+      "candidateId": "geo-a7aaa3324387ac658cbb",
+      "mergedInto": "geo-b1997a2f1e7013951455"
+    },
+    {
+      "candidateId": "geo-9177672cb630ab3f2be3",
+      "mergedInto": "geo-9177672cb630ab3f2be3"
+    },
+    {
+      "candidateId": "geo-ca92ee26a4e8277c6a37",
+      "mergedInto": "cachoeira-do-rosario"
+    },
+    {
+      "candidateId": "geo-3a778ebd6a002f02fed5",
+      "mergedInto": "geo-3a778ebd6a002f02fed5"
+    },
+    {
+      "candidateId": "geo-6c399094236e5a358ece",
+      "mergedInto": "piriadventure"
+    },
+    {
+      "candidateId": "geo-c6aa03f8dfdac3283c51",
+      "mergedInto": "geo-6d04ba6e0b68b185919a"
+    },
+    {
+      "candidateId": "geo-b5bbb627cd2dc14d3bb5",
+      "mergedInto": "guia-pitoresco-cafe"
+    },
+    {
+      "candidateId": "geo-3510fc88054e9cbaba58",
+      "mergedInto": "guia-pizzaria-do-alemao"
+    },
+    {
+      "candidateId": "geo-6e3ea1fdf6fc275751e3",
+      "mergedInto": "guia-pizzas-trotamundus"
+    },
+    {
+      "candidateId": "geo-2316fc2d75493f0ba035",
+      "mergedInto": "ponto-das-artes"
+    },
+    {
+      "candidateId": "geo-eff712c0d6146525a134",
+      "mergedInto": "diretorio-pousada-alianca"
+    },
+    {
+      "candidateId": "geo-24420ba4ba1607ac5e57",
+      "mergedInto": "diretorio-pousada-aliany-lobo"
+    },
+    {
+      "candidateId": "geo-ff54ccefb5035da01956",
+      "mergedInto": "pousada-arvoredo"
+    },
+    {
+      "candidateId": "geo-2f662287626dfba18db1",
+      "mergedInto": "diretorio-pousada-auxiliadora-jaime"
+    },
+    {
+      "candidateId": "geo-f2e519490ae1d038eba9",
+      "mergedInto": "diretorio-pousada-batiha"
+    },
+    {
+      "candidateId": "geo-d38c68f8f04047b523a8",
+      "mergedInto": "diretorio-pousada-betta"
+    },
+    {
+      "candidateId": "geo-dafaa544c39194fa0d61",
+      "mergedInto": "diretorio-pousada-bougainville"
+    },
+    {
+      "candidateId": "geo-2981ba58a66879087216",
+      "mergedInto": "diretorio-pousada-carvalho"
+    },
+    {
+      "candidateId": "geo-b2b4c644dcdbc5a247f8",
+      "mergedInto": "casagrande-pousada"
+    },
+    {
+      "candidateId": "geo-5eb9a3b7665db19c5ebf",
+      "mergedInto": "casagrande-pousada"
+    },
+    {
+      "candidateId": "geo-d80f52ef5b2990de9e0d",
+      "mergedInto": "pousada-casa-zanotto"
+    },
+    {
+      "candidateId": "geo-94aabeaaa6ed41148fe3",
+      "mergedInto": "diretorio-pousada-cascata-de-pedra"
+    },
+    {
+      "candidateId": "geo-64bd60847a4a241eec29",
+      "mergedInto": "diretorio-pousada-casebre"
+    },
+    {
+      "candidateId": "geo-adc18c3d6a050abafc0f",
+      "mergedInto": "geo-56249a888783779e088f"
+    },
+    {
+      "candidateId": "geo-e4b0100c6b3f240c55d9",
+      "mergedInto": "diretorio-pousada-corte-dei-fiori"
+    },
+    {
+      "candidateId": "geo-881ffcb117e23567bd92",
+      "mergedInto": "diretorio-pousada-da-mata"
+    },
+    {
+      "candidateId": "geo-12dac2b5c359868706ef",
+      "mergedInto": "diretorio-pousada-das-cavalhadas"
+    },
+    {
+      "candidateId": "geo-257e1235b01e8510500f",
+      "mergedInto": "diretorio-pousada-das-orquideas"
+    },
+    {
+      "candidateId": "geo-7cddc6ecad1aae27919b",
+      "mergedInto": "villa-do-comendador"
+    },
+    {
+      "candidateId": "geo-4cbcbd1dbcf5075db957",
+      "mergedInto": "diretorio-pousada-delicias-do-mar"
+    },
+    {
+      "candidateId": "geo-9af9b692881d31243e1a",
+      "mergedInto": "geo-14dde15febdf6b9f7fb2"
+    },
+    {
+      "candidateId": "geo-540435c30018757d0149",
+      "mergedInto": "diretorio-pousada-do-irlandes"
+    },
+    {
+      "candidateId": "geo-528a0dd1665f32cb1c7d",
+      "mergedInto": "diretorio-pousada-do-mestre"
+    },
+    {
+      "candidateId": "geo-eae6d677630a671a67c6",
+      "mergedInto": "diretorio-pousada-do-professor"
+    },
+    {
+      "candidateId": "geo-ea7d07842112058e318d",
+      "mergedInto": "diretorio-pousada-do-sobrado"
+    },
+    {
+      "candidateId": "geo-9704e429369cad171bdd",
+      "mergedInto": "diretorio-pousada-dois-anjos"
+    },
+    {
+      "candidateId": "geo-46eb881914c1ba06b40a",
+      "mergedInto": "diretorio-pousada-dona-bili"
+    },
+    {
+      "candidateId": "geo-9b1f1b3a38325d0e19ed",
+      "mergedInto": "diretorio-pousada-dona-geni"
+    },
+    {
+      "candidateId": "geo-6494707782d868a75777",
+      "mergedInto": "diretorio-pousada-dona-geni"
+    },
+    {
+      "candidateId": "geo-c1939c4cc7b879e05efc",
+      "mergedInto": "pousada-dos-sonhos"
+    },
+    {
+      "candidateId": "geo-9c16a123fc33be5afb11",
+      "mergedInto": "diretorio-pousada-e-camping-beira-rio"
+    },
+    {
+      "candidateId": "geo-0461458d11a81ca173a7",
+      "mergedInto": "diretorio-pousada-encanto-dos-anjos"
+    },
+    {
+      "candidateId": "geo-e9c79dd878b7855d1784",
+      "mergedInto": "diretorio-pousada-encanto-dos-anjos"
+    },
+    {
+      "candidateId": "geo-e6f83da325d3364a4878",
+      "mergedInto": "diretorio-estancia-maria"
+    },
+    {
+      "candidateId": "geo-b999ccb03cca31713ae0",
+      "mergedInto": "diretorio-pousada-estrela-matutina"
+    },
+    {
+      "candidateId": "geo-3121f6661d8ae48a9027",
+      "mergedInto": "pousada-fenix"
+    },
+    {
+      "candidateId": "geo-c57245110e29c698daba",
+      "mergedInto": "diretorio-pousada-flores-do-carmo"
+    },
+    {
+      "candidateId": "geo-80cdd59aa4bfbb5ae4f3",
+      "mergedInto": "diretorio-pousada-floresta"
+    },
+    {
+      "candidateId": "geo-12d9e3340fe455d99a44",
+      "mergedInto": "pousada-gold"
+    },
+    {
+      "candidateId": "geo-7ef803e44ac643293c7c",
+      "mergedInto": "diretorio-pousada-havila"
+    },
+    {
+      "candidateId": "geo-7731f3537bc2946a0381",
+      "mergedInto": "diretorio-pousada-haylon"
+    },
+    {
+      "candidateId": "geo-a6908ddacb9e7fcd6e4a",
+      "mergedInto": "diretorio-pousada-jardim-das-flores"
+    },
+    {
+      "candidateId": "geo-5adb8b65f8dc7a94b73e",
+      "mergedInto": "diretorio-pousada-la-luna-dos-pireneus"
+    },
+    {
+      "candidateId": "geo-240147d61f027a8d252b",
+      "mergedInto": "diretorio-pousada-lara"
+    },
+    {
+      "candidateId": "geo-4f7ae7fd45f8cabcdb2f",
+      "mergedInto": "diretorio-pousada-luna-zen"
+    },
+    {
+      "candidateId": "geo-d397cb64900d593deae0",
+      "mergedInto": "diretorio-pousada-luz-do-oriente"
+    },
+    {
+      "candidateId": "geo-de75d1ac2faa0044cf5a",
+      "mergedInto": "geo-6c163dbe2a10de199f37"
+    },
+    {
+      "candidateId": "geo-952b7cb62509a3209a0d",
+      "mergedInto": "diretorio-pousada-miranda"
+    },
+    {
+      "candidateId": "geo-344e12c1fe68bd6b5078",
+      "mergedInto": "diretorio-pousada-morais"
+    },
+    {
+      "candidateId": "geo-415c2fb9de15231b3cfa",
+      "mergedInto": "diretorio-pousada-muralha"
+    },
+    {
+      "candidateId": "geo-a073141043600a58b274",
+      "mergedInto": "diretorio-pousada-orla-morada-do-sol"
+    },
+    {
+      "candidateId": "geo-4549e06f2119b48de593",
+      "mergedInto": "diretorio-pousada-planalto"
+    },
+    {
+      "candidateId": "geo-c9f882f9f35362eb0a68",
+      "mergedInto": "diretorio-pousada-planalto"
+    },
+    {
+      "candidateId": "geo-a130521c1a155497d187",
+      "mergedInto": "diretorio-pousada-pollyana"
+    },
+    {
+      "candidateId": "geo-5fc0bfbef9c8537bffc7",
+      "mergedInto": "pouso-do-so-vigario"
+    },
+    {
+      "candidateId": "geo-967aa2c991b30ebbba8a",
+      "mergedInto": "diretorio-pousada-pouso-vitoria"
+    },
+    {
+      "candidateId": "geo-b9f137972a428359292f",
+      "mergedInto": "diretorio-pousada-rancho-do-joao"
+    },
+    {
+      "candidateId": "geo-a8e02c703131f5af0f27",
+      "mergedInto": "pousada-rancho-do-ralf"
+    },
+    {
+      "candidateId": "geo-312e8293a4b031830ca3",
+      "mergedInto": "diretorio-pousada-recanto"
+    },
+    {
+      "candidateId": "geo-f0e4b28c6a538d9275ee",
+      "mergedInto": "diretorio-pousada-recanto-dos-leoes"
+    },
+    {
+      "candidateId": "geo-0ef53784c9ce4994edca",
+      "mergedInto": "diretorio-pousada-recanto-dos-manacas"
+    },
+    {
+      "candidateId": "geo-2b951f552a0494ed032d",
+      "mergedInto": "diretorio-pousada-recanto-dos-passaros"
+    },
+    {
+      "candidateId": "geo-ae4cf07233874d7a11c4",
+      "mergedInto": "diretorio-pousada-reis"
+    },
+    {
+      "candidateId": "geo-1baefcbf4c37fa4994ed",
+      "mergedInto": "diretorio-hotel-rex"
+    },
+    {
+      "candidateId": "geo-4e12f005c95aa058f57a",
+      "mergedInto": "diretorio-pousada-rio-das-almas"
+    },
+    {
+      "candidateId": "geo-1b7bd3a499563be6e824",
+      "mergedInto": "geo-cf683205757cac2b48e6"
+    },
+    {
+      "candidateId": "geo-c2758805113eead5f9ff",
+      "mergedInto": "diretorio-pousada-suprema"
+    },
+    {
+      "candidateId": "geo-32e888e81d2d221cc445",
+      "mergedInto": "geo-e51ec39239cecfb5b96e"
+    },
+    {
+      "candidateId": "geo-6084979f40581248d41e",
+      "mergedInto": "diretorio-pousada-templarios"
+    },
+    {
+      "candidateId": "geo-546f30aaeac56cbf5fcd",
+      "mergedInto": "diretorio-pousada-tia-coca"
+    },
+    {
+      "candidateId": "geo-cb6a5b5b782c1cb538a4",
+      "mergedInto": "diretorio-pousada-tia-ilda"
+    },
+    {
+      "candidateId": "geo-cc4a65b85799494ee322",
+      "mergedInto": "diretorio-pousada-tiao-da-morena"
+    },
+    {
+      "candidateId": "geo-a1f0d2936d21bbd3d06c",
+      "mergedInto": "diretorio-pousada-trilha-do-sol"
+    },
+    {
+      "candidateId": "geo-fa9f11ccaca00160ebc5",
+      "mergedInto": "diretorio-pousada-tropical"
+    },
+    {
+      "candidateId": "geo-fb8cbfbb2d9a9dd2a8f0",
+      "mergedInto": "diretorio-pousada-verdes-encantos"
+    },
+    {
+      "candidateId": "geo-32e3d9540822d891f59b",
+      "mergedInto": "diretorio-pousada-vila-cintra"
+    },
+    {
+      "candidateId": "geo-a2c375095d68d61143db",
+      "mergedInto": "pousada-villa-bia"
+    },
+    {
+      "candidateId": "geo-4346695d04561eeca36b",
+      "mergedInto": "villa-das-pedras"
+    },
+    {
+      "candidateId": "geo-480cf749ea051a34f6ea",
+      "mergedInto": "villa-do-comendador"
+    },
+    {
+      "candidateId": "geo-37020b1b72da393d44d6",
+      "mergedInto": "diretorio-pousada-villa-mariana"
+    },
+    {
+      "candidateId": "geo-5b968a868c7187d1cb31",
+      "mergedInto": "diretorio-pousada-vivenda-verde"
+    },
+    {
+      "candidateId": "geo-09075b949526e1df0dec",
+      "mergedInto": "diretorio-pousada-zoe"
+    },
+    {
+      "candidateId": "geo-d3de02efb581ce36d1ff",
+      "mergedInto": "diretorio-pousada-pouse-no-jardim"
+    },
+    {
+      "candidateId": "geo-aaefef63304a32bcc4b7",
+      "mergedInto": "diretorio-pouso-22"
+    },
+    {
+      "candidateId": "geo-9836a5017cea0ab4a57e",
+      "mergedInto": "pouso-cafe-e-cultura"
+    },
+    {
+      "candidateId": "geo-97d33efe4367944a3825",
+      "mergedInto": "diretorio-pouso-do-frade"
+    },
+    {
+      "candidateId": "geo-6e8e2def0c87df9a97e6",
+      "mergedInto": "diretorio-pouso-do-rio"
+    },
+    {
+      "candidateId": "geo-4643fed08c6c62d5d7c5",
+      "mergedInto": "diretorio-pousada-pouso-sol-e-lua"
+    },
+    {
+      "candidateId": "geo-0ea4b3fe016267148365",
+      "mergedInto": "geo-2859c954b72455702940"
+    },
+    {
+      "candidateId": "geo-17913933c9c147047172",
+      "mergedInto": "geo-e11dfa90f878055e87aa"
+    },
+    {
+      "candidateId": "geo-805b343fc17356079899",
+      "mergedInto": "geo-e11dfa90f878055e87aa"
+    },
+    {
+      "candidateId": "geo-851f550fe93ca11469f9",
+      "mergedInto": "psicodelic-pirilove"
+    },
+    {
+      "candidateId": "geo-7c0cd3165eb173739550",
+      "mergedInto": "guia-restaurante-e-pub-beira-rio"
+    },
+    {
+      "candidateId": "geo-75a6f8b490bd543a9bad",
+      "mergedInto": "geo-f3b35e7eff8a76d6cf04"
+    },
+    {
+      "candidateId": "geo-0a27c96a901336986808",
+      "mergedInto": "geo-0a27c96a901336986808"
+    },
+    {
+      "candidateId": "geo-30a19c904d7e176d382b",
+      "mergedInto": "guia-rainha-das-panelinhas"
+    },
+    {
+      "candidateId": "geo-a561279da3163295e41f",
+      "mergedInto": "raizes-odontologia"
+    },
+    {
+      "candidateId": "geo-0bcc7692bb85c11010cc",
+      "mergedInto": "diretorio-pousada-recanto-dos-manacas"
+    },
+    {
+      "candidateId": "geo-fa6cfdba06de8e837aa7",
+      "mergedInto": "geo-11c48431ef54af9edc75"
+    },
+    {
+      "candidateId": "geo-393b79eb35edf0ba1a88",
+      "mergedInto": "geo-94a45c78ddfa35321409"
+    },
+    {
+      "candidateId": "geo-efe4b513bc94c6f3a294",
+      "mergedInto": "diretorio-pousada-recanto-sao-judas-tadeu"
+    },
+    {
+      "candidateId": "geo-f6379a0f5fb9bccbf7c1",
+      "mergedInto": "cachoeira-do-abade"
+    },
+    {
+      "candidateId": "geo-89de542fac28bae71065",
+      "mergedInto": "mapa-avalon"
+    },
+    {
+      "candidateId": "geo-90f35b62c1e731699132",
+      "mergedInto": "diretorio-pousada-refugio-da-serra"
+    },
+    {
+      "candidateId": "geo-4886a861f7ce0651622c",
+      "mergedInto": "geo-f565afca56027ea582e7"
+    },
+    {
+      "candidateId": "geo-460bbd4189c977bcfd8d",
+      "mergedInto": "reserva-andorinhas"
+    },
+    {
+      "candidateId": "geo-99afe6f69fd0a5656c64",
+      "mergedInto": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro"
+    },
+    {
+      "candidateId": "geo-a9136f1ae3496c9cbf0b",
+      "mergedInto": "geo-a12e5673cc375bb6f947"
+    },
+    {
+      "candidateId": "geo-b5df9a3cf0bfebddf2f9",
+      "mergedInto": "guia-restaurante-central"
+    },
+    {
+      "candidateId": "geo-81263a31b42b5adf274a",
+      "mergedInto": "guia-dona-cida-restaurante"
+    },
+    {
+      "candidateId": "geo-41e327a1ab4881740e1c",
+      "mergedInto": "guia-restaurante-dona-zica"
+    },
+    {
+      "candidateId": "geo-83199d85ad416fe41c8e",
+      "mergedInto": "geo-15225d94e33e2e6a83cb"
+    },
+    {
+      "candidateId": "geo-e6fa811646fffb2e8431",
+      "mergedInto": "geo-15225d94e33e2e6a83cb"
+    },
+    {
+      "candidateId": "geo-56d8ddf12a9edc4deb3b",
+      "mergedInto": "guia-restaurante-naves"
+    },
+    {
+      "candidateId": "geo-a5b31d68d40c4a4a0b31",
+      "mergedInto": "guia-restaurante-serra"
+    },
+    {
+      "candidateId": "geo-50a014988836f814059b",
+      "mergedInto": "guia-restaurante-tempero-do-rosario"
+    },
+    {
+      "candidateId": "geo-82669e388823c8f8424a",
+      "mergedInto": "ro-regis-joias-prata"
+    },
+    {
+      "candidateId": "geo-7c9e239c0905a12188c3",
+      "mergedInto": "mapa-museu-rodas-do-tempo"
+    },
+    {
+      "candidateId": "geo-21741dcddd841f69d01b",
+      "mergedInto": "romaria-bistro"
+    },
+    {
+      "candidateId": "geo-a123682b45ccfaf167b4",
+      "mergedInto": "geo-2968ebd7b8f577646ac8"
+    },
+    {
+      "candidateId": "geo-95665d405e7044edce6f",
+      "mergedInto": "geo-fb2e848dc016265256d8"
+    },
+    {
+      "candidateId": "geo-b81afc1ea50d21e4403f",
+      "mergedInto": "geo-4bdef0e2264ad0814e70"
+    },
+    {
+      "candidateId": "geo-1fc91366b82a3ecc3f92",
+      "mergedInto": "geo-4bdef0e2264ad0814e70"
+    },
+    {
+      "candidateId": "geo-f7f99f8ab53db2c14f69",
+      "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
+      "candidateId": "geo-7790126da080a9c3d129",
+      "mergedInto": "sertao-veredas-turismo"
+    },
+    {
+      "candidateId": "geo-fdeebb14f3cb48673fcc",
+      "mergedInto": "geo-cf683205757cac2b48e6"
+    },
+    {
+      "candidateId": "geo-0c79331c12f4d0eb4adf",
+      "mergedInto": "geo-a0f380d21ecb224f7ea3"
+    },
+    {
+      "candidateId": "geo-843bac6c79fac6012ecb",
+      "mergedInto": "geo-2d94ea051e2221b7420a"
+    },
+    {
+      "candidateId": "geo-393b024e152862ac1346",
+      "mergedInto": "geo-393b024e152862ac1346"
+    },
+    {
+      "candidateId": "geo-6a9e9a6eb562ccec2736",
+      "mergedInto": "diretorio-suites-vitoria"
+    },
+    {
+      "candidateId": "geo-2668286764b273645e9f",
+      "mergedInto": "diretorio-pousada-taman-baru"
+    },
+    {
+      "candidateId": "geo-bdf77a0eaf8b821d7326",
+      "mergedInto": "tapera-artes"
+    },
+    {
+      "candidateId": "geo-a3a238c7676647cb7304",
+      "mergedInto": "geo-a3a238c7676647cb7304"
+    },
+    {
+      "candidateId": "geo-cc0150e73984d2afc256",
+      "mergedInto": "theatro-sebastiao-pompeu-pina"
+    },
+    {
+      "candidateId": "geo-6bc767a32afac919ab4b",
+      "mergedInto": "guia-restaurante-tempero-do-rosario"
+    },
+    {
+      "candidateId": "geo-e85fdb8d3bf2d882c53d",
+      "mergedInto": "geo-e85fdb8d3bf2d882c53d"
+    },
+    {
+      "candidateId": "geo-4ed242f439ed7153bd7b",
+      "mergedInto": "geo-e85fdb8d3bf2d882c53d"
+    },
+    {
+      "candidateId": "geo-ae8b9717a462443b3924",
+      "mergedInto": "geo-ae8b9717a462443b3924"
+    },
+    {
+      "candidateId": "geo-f8775001bef48739be5e",
+      "mergedInto": "guia-tsu-jiro-sushi"
+    },
+    {
+      "candidateId": "geo-09b9587e6b4ac252c6af",
+      "mergedInto": "geo-09b9587e6b4ac252c6af"
+    },
+    {
+      "candidateId": "geo-b16d78be0fe3a21cce16",
+      "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
+      "candidateId": "geo-7dd8fcac58d7cb4be963",
+      "mergedInto": "mapa-santuario-vagafogo"
+    },
+    {
+      "candidateId": "geo-9bdb37e2d311c2be6cdc",
+      "mergedInto": "geo-9bdb37e2d311c2be6cdc"
+    },
+    {
+      "candidateId": "geo-62df647ef40e43f31159",
+      "mergedInto": "veredas-frutas"
+    },
+    {
+      "candidateId": "geo-6aa8d0342df348f63fc3",
+      "mergedInto": "veredas-frutas"
+    },
+    {
+      "candidateId": "geo-44c798e9ff8fae188d24",
+      "mergedInto": "pousada-villa-bia"
+    },
+    {
+      "candidateId": "geo-d7fc9dca07df7b53ebfa",
+      "mergedInto": "villa-do-comendador"
+    },
+    {
+      "candidateId": "geo-c7cdcfe2b20a8a972276",
+      "mergedInto": "diretorio-pousada-villa-dos-pireneus"
+    },
+    {
+      "candidateId": "geo-551b1be18f59e9d48d67",
+      "mergedInto": "diretorio-pousada-vivenda-verde"
+    },
+    {
+      "candidateId": "geo-e75a7e9a06e364295e81",
+      "mergedInto": "geo-c5ac09ec8e6493a418c8"
+    },
+    {
+      "candidateId": "geo-e1fc33a4713dfa236e3b",
+      "mergedInto": "geo-7a71c981f384e7da4ef3"
+    },
+    {
+      "candidateId": "pserv-77fdb79d923ba971ccc1",
+      "mergedInto": "geo-2949941ad821f11db6c1"
+    },
+    {
+      "candidateId": "pserv-e6accd7f802e300022ef",
+      "mergedInto": "ferragista-pirenopolis"
+    },
+    {
+      "candidateId": "pserv-51050ee28a32e3f6b8c1",
+      "mergedInto": "geo-fb680c5767dd9ea67f16"
+    },
+    {
+      "candidateId": "pserv-54643d497ed607bd189e",
+      "mergedInto": "geo-459ae6168694fe7f8fda"
+    },
+    {
+      "candidateId": "pserv-5017b403a05fa91ef7c3",
+      "mergedInto": "geo-e85fdb8d3bf2d882c53d"
+    },
+    {
+      "candidateId": "pserv-120ee02ffbd4204662ed",
+      "mergedInto": "geo-e55180ee1d8fd81930d7"
+    },
+    {
+      "candidateId": "pserv-fb944fcebde4178e5e73",
+      "mergedInto": "geo-777b08fe55ed83567cc2"
+    },
+    {
+      "candidateId": "pserv-5e44e01d112e309bff85",
+      "mergedInto": "pousada-vereda-da-serra"
+    }
+  ],
+  "possibleBranches": [
+    {
+      "candidateId": "diretorio-hotel-rex",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-arvorear",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-arraial-das-cores",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-arvoredo",
+      "otherIds": [
+        "pousada-arvoredo"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-canto-dos-passaros",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-casa-ferreira",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-casa-matutina",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-do-abacateiro",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-dos-sonhos",
+      "otherIds": [
+        "pousada-dos-sonhos"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-estalagem-alter-real",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-estrela-guia",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-fenix",
+      "otherIds": [
+        "pousada-fenix"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-jb",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-morro-do-frota",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-paraiso",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-por-do-sol",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-raio-de-luz",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-recanto-do-boia",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-rio-das-almas",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-serra",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-tajupa",
+      "otherIds": [
+        "pousada-tajupa"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-taman-baru",
+      "otherIds": [
+        "pousada-taman-baru"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-verde-do-mato",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-vila-santa-maria",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "diretorio-pousada-villa-serena",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "guia-trapiche-benedictus",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "guia-encontro-restaurante-e-chopperia",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "guia-passiflora-cantina-vegetariana",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "guia-cozinha-de-quintal",
+      "otherIds": [
+        "gastronomia-cozinha-de-quintal"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "guia-venda-do-bento",
+      "otherIds": [
+        "venda-do-bento"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e1ca86da551962991afe",
+      "otherIds": [
+        "guia-armazem-cerratense"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-641db30120f4b8da69f4",
+      "otherIds": [
+        "guia-armazem-cerratense",
+        "geo-e1ca86da551962991afe"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-822d2a12d03a7f4babfd",
+      "otherIds": [
+        "guia-barroco-choperia-e-restaurante"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-d9393359907eefe7ccbc",
+      "otherIds": [
+        "diretorio-pousada-casa-ferreira"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-4bbc7de29579ea50ca19",
+      "otherIds": [
+        "diretorio-pousada-casa-matutina"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-4d1bf9bedd70af169315",
+      "otherIds": [
+        "guia-colore-sorveteria"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-0b9bca23a371f2fbd89a",
+      "otherIds": [
+        "gastronomia-cozinha-de-quintal",
+        "guia-cozinha-de-quintal"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-518a0deb15110a190d06",
+      "otherIds": [
+        "dental-art-pirenopolis"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-cd010ad73184df31128b",
+      "otherIds": [
+        "drogaria-do-marcelinho"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-a09a682ca1caef112f36",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-f7b5adbf5ef73ce6c76c",
+      "otherIds": [
+        "geo-a09a682ca1caef112f36"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-22b820d0f63c1c9a3352",
+      "otherIds": [
+        "guia-encontro-restaurante-e-chopperia"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-2405556edf2fa1875a1d",
+      "otherIds": [
+        "guia-encontro-restaurante-e-chopperia",
+        "geo-22b820d0f63c1c9a3352"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-2504172b8cfb9f4a0c87",
+      "otherIds": [
+        "diretorio-pousada-estalagem-alter-real"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-21e7217ff20e03b0ad72",
+      "otherIds": [
+        "forneria-pireneus-cafe"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-887acaa29497dab6ed02",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-c628c71d270f1bb18c5f",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-ac38e3c5f1c02826ed14",
+      "otherIds": [
+        "geo-c628c71d270f1bb18c5f"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-c36bc8ab98b9c9db18c3",
+      "otherIds": [
+        "marinho-restaurante"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e775fa47d2806b63fe92",
+      "otherIds": [
+        "morro-alto-turismo"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-bb8f9bb6c171d2b68244",
+      "otherIds": [
+        "morro-alto-turismo",
+        "geo-e775fa47d2806b63fe92"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e68afc604caf00297a87",
+      "otherIds": [
+        "museu-cavalhadas"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-79016bcc3614a755a68f",
+      "otherIds": [
+        "guia-passiflora-cantina-vegetariana"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-268eff96937b6d001700",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-b92f08691a59258297c1",
+      "otherIds": [
+        "geo-268eff96937b6d001700"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-eada5cfcf4550d7c6c1b",
+      "otherIds": [
+        "geo-268eff96937b6d001700",
+        "geo-b92f08691a59258297c1"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-27966ce3f991d96c221e",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-663477f765de34deb017",
+      "otherIds": [
+        "geo-27966ce3f991d96c221e"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-18f7e9b94df6009cfacb",
+      "otherIds": [
+        "diretorio-pousada-arraial-das-cores"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-7b668467e87ee31d9aca",
+      "otherIds": [
+        "diretorio-pousada-arvorear"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-fb0124e3875e6c4e4cd6",
+      "otherIds": [
+        "diretorio-pousada-canto-dos-passaros"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-d76c95b6b7b806f4a923",
+      "otherIds": [
+        "diretorio-pousada-casa-ferreira",
+        "geo-d9393359907eefe7ccbc"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-8c4fe53df3f74bbc9110",
+      "otherIds": [
+        "cavaleiro-dos-pireneus"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-14dde15febdf6b9f7fb2",
+      "otherIds": [
+        "diretorio-pousada-do-abacateiro"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-c43369fa0d8a2e2201d7",
+      "otherIds": [
+        "geo-887acaa29497dab6ed02"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-8944420b10dadd306849",
+      "otherIds": [
+        "diretorio-pousada-estrela-guia"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-7394349aa1cae99ca3e0",
+      "otherIds": [
+        "pousada-flores-do-cerrado"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-165a1a0eb00e6d470a06",
+      "otherIds": [
+        "diretorio-pousada-jb"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-1a04192f898c1acfe596",
+      "otherIds": [
+        "diretorio-pousada-morro-do-frota"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-9b61c4fbbd745b7541e5",
+      "otherIds": [
+        "diretorio-pousada-por-do-sol"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-c0db5b53f6a1efc4e979",
+      "otherIds": [
+        "diretorio-pousada-raio-de-luz"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-3dd7eb94225c2b55dd33",
+      "otherIds": [
+        "diretorio-pousada-recanto-do-boia"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-05ffcb67b77a3e9a44f5",
+      "otherIds": [
+        "diretorio-pousada-rio-das-almas"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-6e553b3806d48b18ab2f",
+      "otherIds": [
+        "diretorio-pousada-serra"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e51ec39239cecfb5b96e",
+      "otherIds": [
+        "pousada-tajupa",
+        "diretorio-pousada-tajupa"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-3b820177ea87b156bafe",
+      "otherIds": [
+        "recanto-carranca"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-ee2fc32e0ec106213774",
+      "otherIds": [
+        "diretorio-pousada-recanto-do-boia",
+        "geo-3dd7eb94225c2b55dd33"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-b94fbebbf4569b4ec570",
+      "otherIds": [
+        "diretorio-pousada-recanto-do-boia",
+        "geo-3dd7eb94225c2b55dd33",
+        "geo-ee2fc32e0ec106213774"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-7b157b2861baf601f213",
+      "otherIds": [
+        "bacalhau-da-bibba"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-d2edef587f2459ff353c",
+      "otherIds": [
+        "diretorio-hotel-rex"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-2cbfa5acbc9ac771bfdd",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-02f5aa557f8f919b8f91",
+      "otherIds": [
+        "geo-2cbfa5acbc9ac771bfdd"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-f37de5b15d5e9e5d69c7",
+      "otherIds": [],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-83d2ee080e5ca08dd438",
+      "otherIds": [
+        "geo-f37de5b15d5e9e5d69c7"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-214b2944f306bc6e37fc",
+      "otherIds": [
+        "torilhe-joalheria"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e6af459200a75cfd725f",
+      "otherIds": [
+        "guia-trapiche-benedictus"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-5cb8bb706c9c2b1e57ea",
+      "otherIds": [
+        "venda-do-bento",
+        "guia-venda-do-bento"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-e310b21d306291c72e68",
+      "otherIds": [
+        "diretorio-pousada-verde-do-mato"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-cad0f049899235e5d7c4",
+      "otherIds": [
+        "diretorio-pousada-vila-santa-maria"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    },
+    {
+      "candidateId": "geo-b844167d88613ee2e109",
+      "otherIds": [
+        "diretorio-pousada-villa-serena"
+      ],
+      "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
+    }
+  ]
+}

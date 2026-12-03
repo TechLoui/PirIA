@@ -8,13 +8,16 @@ import { createVault } from './vault.js';
 import { createNagabotApp } from './app.js';
 import { createAsaasAdapter } from './adapters/asaas.js';
 import { createItauAdapter } from './adapters/itau.js';
+import { createConfiguredGooglePlacesAdapter } from './places.js';
+import { createPaytourAdapter } from './adapters/paytour.js';
+import { createConfiguredIpagBillingAdapter } from './adapters/ipag-billing.js';
 
 dotenv.config({ path: fileURLToPath(new URL('../../.env.nagabot.local', import.meta.url)) });
 const env = process.env;
 const demo = env.NAGABOT_DEMO === 'true' || (env.NODE_ENV !== 'production' && !env.NAGABOT_FIREBASE_PROJECT_ID);
 if (env.NODE_ENV === 'production' && demo) throw new Error('Demonstração não pode ser publicada em produção.');
 const port = Number(env.NAGABOT_PORT || env.PORT || 8093);
-if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Porta Nagabot inválida.');
+if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Porta PirIA inválida.');
 const host = env.NAGABOT_HOST || (demo ? '127.0.0.1' : '0.0.0.0');
 if (demo && !['127.0.0.1', '::1', 'localhost'].includes(host)) throw new Error('Demonstração restrita à interface local.');
 const publicUrl = env.NAGABOT_PUBLIC_URL || (demo ? `http://localhost:${port}` : '');
@@ -24,14 +27,16 @@ const repository = demo ? createMemoryRepository() : createFirestoreRepository(f
 await repository.checkHealth();
 const vault = createVault({ masterKey: demo ? randomBytes(32) : env.NAGABOT_ENCRYPTION_KEY });
 const auth = createNagabotAuth({ repository, firebaseAuth: firebase?.auth, env, publicUrl, demo });
-const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: {} };
-const { app } = createNagabotApp({ repository, vault, auth, adapters, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: createItauAdapter() }, pms: { paytour: createPaytourAdapter() } };
+const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
+const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
+const { app } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, placesAdapter, publicUrl, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
-  console.log(`Nagabot: ${publicUrl}`);
+  console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Demonstração local: dados em memória, sem conexões externas e sem vendas.' : 'Fundação multiempresa: Firebase configurado no namespace nagabot/main; WhatsApp, checkout e PMS aguardam implementação.');
 });
 let closing = false;
 const close = async () => { if (closing) return; closing = true; server.close(); await repository.close(); await firebase?.close(); };
 process.once('SIGINT', () => close().then(() => process.exit(0)));
 process.once('SIGTERM', () => close().then(() => process.exit(0)));
-server.once('error', async error => { console.error('Não foi possível iniciar o Nagabot:', error.code); await close(); process.exitCode = 1; });
+server.once('error', async error => { console.error('Não foi possível iniciar a PirIA:', error.code); await close(); process.exitCode = 1; });

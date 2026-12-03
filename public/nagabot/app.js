@@ -2,9 +2,12 @@
   'use strict';
   const $ = id => document.getElementById(id);
   const apiRoot = '/api/nagabot';
-  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [], providers: { payments: [], pms: [] }, paymentWizard: null };
+  const state = { session: null, tenants: [], selected: '', page: 'overview', ticket: 0, tenantState: null, users: [], providers: { payments: [], pms: [] }, paymentWizard: null, billingSubscriptions: [] };
   const modules = { atendimento: 'Atendimento', whatsapp: 'WhatsApp', ia: 'Inteligência artificial', leads: 'Leads', relatorios: 'Relatórios', propriedades: 'Propriedades', reservas: 'Reservas', checkout: 'Checkout' };
   const coreModules = ['atendimento', 'whatsapp', 'ia', 'leads', 'relatorios'];
+  const tenantModes = [['atendimento', 'Atendimento'], ['hospedagem', 'Hospedagem'], ['gastronomia', 'Restaurantes e gastronomia'], ['experiencias', 'Passeios e experiências'], ['comercio', 'Comércio e artesanato'], ['servicos', 'Serviços']];
+  const businessCategories = [['hospedagem', 'Hospedagem'], ['gastronomia', 'Gastronomia'], ['passeios', 'Passeios e experiências'], ['compras', 'Comércio e artesanato'], ['servicos', 'Serviços']];
+  const modeLabel = mode => tenantModes.find(([id]) => id === mode)?.[1] || 'Atendimento';
   const providers = {
     asaas: { name: 'Asaas', initial: 'A', kind: 'payments', description: 'Pix e cartão pelo provedor selecionado pelo cliente.', fields: [['apiKey', 'Chave da API']] },
     itau: { name: 'Itaú', initial: 'I', kind: 'payments', description: 'Pix com credenciais e certificado próprios da empresa.', fields: [['clientId', 'Client ID'], ['clientSecret', 'Client secret'], ['pixKey', 'Chave Pix'], ['certificatePem', 'Certificado PEM', 'textarea'], ['privateKeyPem', 'Chave privada PEM', 'textarea']] },
@@ -15,7 +18,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Visão geral', 'overview'], clientes: ['Clientes', 'clients'], usuarios: ['Usuários', 'users'], integracoes: ['Integrações', 'plug'],
+    overview: ['Visão geral', 'overview'], cidade: ['Conhecimento de Piri', 'home'], clientes: ['Parceiros e clientes', 'clients'], usuarios: ['Usuários', 'users'], financeiro: ['Assinaturas', 'card'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'card'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'contacts'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'card'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -76,7 +79,7 @@
     }
     return value;
   }
-  function showLogin() { state.session = null; state.tenantState = null; state.paymentWizard = null; if ($('editor-dialog').open) closeDialog(); $('page-content').replaceChildren(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
+  function showLogin() { state.session = null; state.tenantState = null; state.paymentWizard = null; state.billingSubscriptions = []; if ($('editor-dialog').open) closeDialog(); $('page-content').replaceChildren(); $('app-view').hidden = true; $('login-view').hidden = false; $('initial-loading').hidden = true; document.body.classList.remove('sidebar-open'); }
   async function refreshSession() {
     const session = await api('/session', { allowUnauthorized: true });
     $('demo-entry').hidden = !session.demo;
@@ -87,7 +90,7 @@
     if (state.selected && !selectedTenant()) state.selected = '';
     if (!isSuper() && !state.selected) state.selected = state.tenants[0]?.id || '';
     $('initial-loading').hidden = true; $('login-view').hidden = true; $('app-view').hidden = false; $('demo-banner').hidden = !session.demo;
-    const email = session.user?.email || 'Equipe Nagabot'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
+    const email = session.user?.email || 'Equipe PirIA'; $('user-label').textContent = email; $('user-label').title = email; $('user-avatar').textContent = email.slice(0, 1).toUpperCase(); $('user-role').textContent = isSuper() ? 'Administrador geral' : 'Equipe do cliente';
     renderChrome(); return true;
   }
   function renderChrome() {
@@ -103,11 +106,14 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) group('Administração', ['overview', 'clientes', 'usuarios', 'integracoes']);
+    if (isSuper()) group('Administração PirIA', ['overview', 'cidade', 'clientes', 'usuarios', 'financeiro', 'integracoes']);
     if (tenant) {
-      group('O dia a dia', ['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key]));
-      const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key]); if (business.length) group('Gestão do cliente', business);
-      if (!isSuper() && canManageTenant()) group('Configurações', ['integracoes']);
+      if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
+      else {
+        group('O dia a dia', ['atendimento', 'leads', 'ia', 'whatsapp'].filter(key => tenant.modules?.[key]));
+        const business = ['propriedades', 'reservas', 'checkout', 'relatorios'].filter(key => tenant.modules?.[key]); if (business.length) group('Gestão do cliente', business);
+        if (canManageTenant()) group('Meu negócio', isSuper() ? ['perfil'] : ['perfil', 'assinatura', 'integracoes']);
+      }
     }
     $('breadcrumb').textContent = navItems[state.page]?.[0] || 'Visão geral';
   }
@@ -120,9 +126,14 @@
     const ticket = ++state.ticket; const main = $('page-content'); main.replaceChildren(node('div', { class: 'loading-content', role: 'status' }, node('span', { class: 'loading-dot' }), 'Carregando sua central…')); hideError();
     try {
       let content;
-      if (state.page === 'overview') content = overviewPage();
+      if (selectedTenant()?.status === 'suspended' && !isSuper() && (state.page !== 'assinatura' || !canManageTenant())) content = node('div', {}, heading('CONTA DA EMPRESA', 'Acesso suspenso.', 'Os módulos desta empresa estão temporariamente indisponíveis.'), empty('Fale com a equipe PirIA.', 'O administrador da empresa pode consultar o plano e verificar as informações de pagamento.', 'lock', canManageTenant() ? button('Consultar meu plano', () => navigate('assinatura'), 'primary') : null));
+      else if (state.page === 'overview') content = overviewPage();
+      else if (state.page === 'cidade' && isSuper()) content = window.PiriaCatalogue.create({ admin: true, tenants: state.tenants });
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
+      else if (state.page === 'financeiro' && isSuper()) { const data = await api('/admin/billing'); if (ticket !== state.ticket) return; content = billingPage(data); }
+      else if (state.page === 'perfil' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/profile'); if (ticket !== state.ticket) return; content = profilePage(data.profile); }
+      else if (state.page === 'assinatura' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/billing'); if (ticket !== state.ticket) return; content = subscriptionPage(data.subscription); }
       else if (state.page === 'integracoes' || state.page === 'checkout') {
         if (state.selected) { state.tenantState = await api('/tenants/' + ids(state.selected) + '/state'); if (ticket !== state.ticket) return; const tenant = state.tenantState.tenant; if (tenant) { const at = state.tenants.findIndex(t => t.id === tenant.id); if (at >= 0) state.tenants[at] = tenant; renderChrome(); } }
         content = state.page === 'checkout' ? checkoutPage() : integrationsPage();
@@ -134,16 +145,17 @@
   function overviewPage() {
     const tenants = state.tenants, active = tenants.filter(t => t.status === 'active').length, checkout = tenants.filter(t => t.modules?.checkout).length;
     const metric = (label, count, note) => node('div', { class: 'metric' }, node('p', {}, label), node('strong', {}, count), node('small', {}, note));
-    return node('div', {}, heading('CONTROLE PARA CRESCER, CUIDADO PARA ATENDER', 'Uma central. Muitas possibilidades.', 'Gerencie os clientes e libere a experiência certa para cada operação.', [button('Adicionar cliente', () => openTenant(), 'primary')]),
+    return node('div', {}, heading('PIRIA · A PLATAFORMA DE PIRENÓPOLIS', 'Uma cidade. Muitas conexões.', 'Organize o conhecimento da cidade e os espaços das empresas parceiras.', [button('Conhecimento de Piri', () => navigate('cidade'), 'primary')]),
       node('div', { class: 'metrics' }, metric('Clientes cadastrados', tenants.length, 'Espaços separados por empresa'), metric('Clientes ativos', active, 'Acesso liberado na plataforma'), metric('Módulo de checkout', checkout, 'Liberação de módulo, sem indicar vendas ativas')),
-      node('div', { class: 'grid-two' }, node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'Cada cliente, seu espaço.'), node('p', {}, 'Permissões alinhadas ao que a empresa precisa.')), icon('clients')), node('p', {}, 'Atendimento por WhatsApp para quem precisa conversar. Propriedades, reservas e checkout somente para os clientes que você habilitar.'), button('Gerenciar clientes', () => navigate('clientes'), 'secondary small')),
+      node('div', { class: 'grid-two' }, node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'O conhecimento de Pirenópolis.'), node('p', {}, 'Pousadas, restaurantes, passeios e serviços.')), icon('home')), node('p', {}, 'Uma base pública com fontes, contatos e localização. No atendimento de uma pousada, a PirIA também poderá sugerir onde comer ou passear.'), button('Gerenciar catálogo', () => navigate('cidade'), 'secondary small')),
         node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, 'Conectar, verificar, liberar.'), node('p', {}, 'Integrações com etapas claras antes das vendas.')), icon('plug')), node('p', {}, 'Cada empresa usa suas próprias credenciais. Uma chave cadastrada não libera vendas: a integração precisa estar implementada e passar pelas verificações exigidas.'), button('Ver integrações', () => navigate('integracoes'), 'secondary small'))),
       section('Seus clientes', 'Espaços de trabalho'), tenants.length ? node('div', { class: 'grid-three' }, tenants.slice(0, 6).map(t => tenantCard(t))) : empty('Seu próximo cliente começa aqui.', 'Cadastre a empresa e escolha os módulos disponíveis. Você pode começar apenas com atendimento.', 'clients', button('Criar primeiro cliente', () => openTenant(), 'primary')),
       node('div', { class: 'notice spaced' }, node('strong', {}, 'Fundação multiusuário em preparação. '), 'A gestão de clientes e permissões já tem seu espaço. Os conectores de WhatsApp, IA, pagamentos e hospedagem serão ativados após a adaptação e validação de cada integração.'));
   }
   function tenantCard(t) {
     const enabled = Object.entries(modules).filter(([key]) => t.modules?.[key]);
-    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'N'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, t.mode === 'hospedagem' ? 'Atendimento e hospedagem' : 'Atendimento ao cliente'), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name))), node('div', { class: 'tenant-card-bottom' }, button('Abrir espaço', () => { state.selected = t.id; navigate('atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null));
+    const reviewProfile = isSuper() && t.profileStatus === 'submitted';
+    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name)), reviewProfile ? tag('Perfil para revisar', 'amber') : null), node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Abrir espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null));
   }
   function clientsPage() {
     return node('div', {}, heading('CADA OPERAÇÃO TEM O SEU JEITO', 'Clientes da plataforma.', 'Escolha quem pode acessar e o que cada empresa pode usar.', [button('Adicionar cliente', () => openTenant(), 'primary')]), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(tenantCard)) : empty('Nenhum cliente cadastrado.', 'Comece com o nome da empresa e os módulos que deseja liberar.', 'clients', button('Adicionar cliente', () => openTenant(), 'primary')));
@@ -152,6 +164,128 @@
     const rows = state.users.map(user => node('tr', {}, node('td', {}, node('strong', {}, user.email || 'Usuário sem e-mail'), node('small', {}, user.uid)), node('td', {}, user.platformRole === 'superadmin' ? 'Administrador geral' : 'Equipe do cliente'), node('td', {}, Object.entries(user.memberships || {}).length + ' espaço(s)'), node('td', {}, statusTag(user.status)), node('td', {}, button('Editar acesso', () => openUser(user), 'secondary small'))));
     return node('div', {}, heading('AS PESSOAS POR TRÁS DAS CONVERSAS', 'Acessos bem cuidados.', 'Vincule usuários existentes no Firebase e defina seus espaços de trabalho.', [button('Vincular usuário', () => openUser(), 'primary')]), node('div', { class: 'notice' }, 'As contas de acesso são gerenciadas no Firebase Authentication. Aqui, o administrador geral autoriza o UID e escolhe o papel em cada empresa. Nenhuma senha é cadastrada neste formulário.'), state.users.length ? node('section', { class: 'card' }, node('div', { class: 'table-scroll' }, node('table', {}, node('thead', {}, node('tr', {}, ['Usuário', 'Papel', 'Empresas', 'Status', ''].map(t => node('th', {}, t)))), node('tbody', {}, rows)))) : empty('Ainda não há usuários vinculados.', 'Após criar a conta no Firebase, informe o UID para conceder acesso à plataforma.', 'users', button('Vincular usuário', () => openUser(), 'primary')));
   }
+  function profilePage(profile) {
+    const tenant = selectedTenant();
+    const submitted = profile?.status === 'submitted';
+    const actions = [button(profile ? 'Editar informações' : 'Preencher meu perfil', () => openProfile(profile), 'primary')];
+    if (profile && !submitted) actions.push(button('Enviar para revisão', event => submitProfile(tenant.id, event.currentTarget), 'secondary'));
+    const contact = (label, value) => node('div', { class: 'business-fact' }, node('span', {}, label), node('strong', {}, value || 'Ainda não informado'));
+    return node('div', {}, heading('SEU ESPAÇO NA PIRIA', 'Seu estabelecimento.', 'Apresente seu negócio e mantenha os canais de atendimento atualizados.', actions),
+      node('section', { class: 'card business-profile-card' }, node('div', { class: 'business-profile-heading' }, node('span', { class: 'tenant-monogram' }, icon('clients')), node('div', {}, node('p', { class: 'eyebrow' }, businessCategories.find(([key]) => key === profile?.businessCategory)?.[1] || modeLabel(tenant.mode)), node('h2', {}, profile?.businessName || tenant.name)), tag(submitted ? 'Enviado para revisão' : profile ? 'Rascunho salvo' : 'Perfil não preenchido', submitted ? 'green' : 'amber')),
+        profile?.summary ? node('p', { class: 'business-summary' }, profile.summary) : node('p', { class: 'muted' }, 'Conte o que sua empresa oferece, onde atende e o que torna a experiência especial.'),
+        node('div', { class: 'business-profile-grid' }, node('div', {}, contact('Endereço', profile?.address), contact('Telefone', profile?.phone), contact('WhatsApp', profile?.whatsapp)), node('div', {}, contact('Site', profile?.website), contact('Instagram', profile?.instagram), contact('Google Maps', profile?.mapsUrl ? 'Link de localização informado' : ''), contact('Motor de reservas', profile?.reservationUrl))), profile?.reservationUrl ? node('div', { class: 'subscription-actions' }, publicBusinessLink('Abrir site de reservas', profile.reservationUrl)) : null),
+      node('div', { class: 'profile-review-note' }, icon(submitted ? 'check' : 'clock'), node('div', {}, node('h3', {}, submitted ? 'A PirIA recebeu suas informações.' : 'Você preenche. A PirIA revisa.'), node('p', {}, submitted ? 'A equipe pode revisar o conteúdo antes de publicá-lo no guia da cidade. Ao editar novamente, o perfil volta a rascunho para um novo envio.' : 'Salvar mantém um rascunho no espaço da sua empresa. Quando estiver pronto, envie para a revisão do guia.'))),
+      node('section', { class: 'card profile-private-card spaced' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'ATENDIMENTO DA SUA EMPRESA'), node('h2', {}, 'Como a PirIA deve atender.'), node('p', {}, 'Orientações internas, políticas e informações úteis para o atendimento individual.')), icon('brain')), tag(profile?.serviceNotes ? 'Orientações informadas' : 'Ainda não preenchido', profile?.serviceNotes ? 'green' : 'amber'), node('div', { class: 'subscription-actions' }, button('Editar orientações', () => openProfile(profile, 3), 'secondary small'))));
+  }
+  function openProfile(existing, initialStep = 0) {
+    const tenant = selectedTenant(); if (!tenant || !canManageTenant()) return;
+    const defaultCategory = { hospedagem: 'hospedagem', gastronomia: 'gastronomia', experiencias: 'passeios', comercio: 'compras', servicos: 'servicos' }[tenant.mode] || 'servicos';
+    const fields = {
+      businessName: node('input', { required: true, maxLength: 160, value: existing?.businessName || tenant.name, autocomplete: 'organization' }),
+      businessCategory: select(businessCategories, existing?.businessCategory || defaultCategory),
+      summary: node('textarea', { rows: 5, maxLength: 2400, value: existing?.summary || '', placeholder: 'O que você oferece, suas especialidades e o que o visitante deve saber.' }),
+      address: node('textarea', { rows: 2, maxLength: 400, value: existing?.address || '', placeholder: 'Rua, número, bairro ou referência de acesso', autocomplete: 'street-address' }),
+      phone: node('input', { type: 'tel', maxLength: 60, value: existing?.phone || '', placeholder: 'DDD + número', autocomplete: 'tel' }),
+      whatsapp: node('input', { type: 'tel', maxLength: 180, value: existing?.whatsapp || '', placeholder: 'DDD + número ou link wa.me' }),
+      website: node('input', { type: 'url', maxLength: 2048, value: existing?.website || '', placeholder: 'https://seusite.com.br' }),
+      instagram: node('input', { type: 'url', maxLength: 2048, value: existing?.instagram || '', placeholder: 'https://instagram.com/seuperfil' }),
+      reservationUrl: node('input', { type: 'url', maxLength: 2048, value: existing?.reservationUrl || '', placeholder: 'https://endereco-do-seu-motor-de-reservas' }),
+      mapsUrl: node('input', { type: 'url', maxLength: 2048, value: existing?.mapsUrl || '', placeholder: 'Link compartilhado do Google Maps' }),
+      serviceNotes: node('textarea', { rows: 7, maxLength: 8000, value: existing?.serviceNotes || '', placeholder: 'Políticas, serviços oferecidos, cuidados com o atendimento e informações para orientar a conversa.' })
+    };
+    const about = node('div', { class: 'stack' }, field('Nome do estabelecimento', fields.businessName), field('Categoria principal', fields.businessCategory), field('Apresentação', fields.summary, 'Use informações reais. Preços e disponibilidade serão consultados no sistema conectado.'));
+    const contact = node('div', { class: 'stack' }, field('Endereço ou referência', fields.address), node('div', { class: 'form-grid' }, field('Telefone', fields.phone), field('WhatsApp', fields.whatsapp)), field('Localização no Google Maps', fields.mapsUrl));
+    const channels = node('div', { class: 'stack' }, field('Site', fields.website), field('Instagram', fields.instagram), field('Link do motor de reservas', fields.reservationUrl, 'Endereço público para encaminhar o visitante ao seu sistema. Este link não conecta uma API nem confirma reservas pelo bot.'));
+    const notes = node('div', { class: 'stack' }, field('Orientações de atendimento', fields.serviceNotes, 'Informações privadas da sua equipe e do atendimento da empresa. Este texto não entra no guia público de Pirenópolis.'));
+    const form = guidedForm([{ label: 'Seu negócio', panel: about }, { label: 'Contato', panel: contact }, { label: 'Canais', panel: channels }, { label: 'Atendimento', panel: notes }], 'Salvar perfil', async () => {
+      await api('/tenants/' + ids(tenant.id) + '/profile', { method: 'PUT', data: Object.fromEntries(Object.entries(fields).map(([key, control]) => [key, control.value.trim()])) });
+      closeDialog(); if (state.selected === tenant.id) { navigate('perfil'); toast('Perfil salvo. Você pode enviá-lo para revisão.'); }
+    }, initialStep);
+    openDialog(existing ? 'Editar seu estabelecimento' : 'Apresente seu estabelecimento', form, tenant.name);
+  }
+  async function submitProfile(tenantId, control) {
+    control.disabled = true;
+    try { await api('/tenants/' + ids(tenantId) + '/profile/submit', { method: 'POST', data: {} }); if (state.selected === tenantId) await renderPage(); toast('Informações enviadas para revisão.'); }
+    catch (error) { showError(error); }
+    finally { control.disabled = false; }
+  }
+  const subscriptionStatuses = { not_configured: ['Não vinculada', ''], pending: ['Pendente', 'amber'], paid: ['Pagamento informado', 'green'], overdue: ['Em atraso', 'red'], inactive: ['Inativa', ''], requires_review: ['Revisar vínculo', 'amber'] };
+  const money = cents => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format((Number.isSafeInteger(cents) ? cents : 0) / 100);
+  const hasBillingPlan = subscription => Boolean(subscription?.planName || subscription?.createdAt);
+  const shortDate = value => { if (!value) return 'Não informado'; const date = new Date(/^\d{4}-\d{2}-\d{2}$/.test(value) ? value + 'T12:00:00' : value); return Number.isFinite(date.getTime()) ? date.toLocaleDateString('pt-BR') : 'Não informado'; };
+  function subscriptionTag(subscription) {
+    if (subscription?.status === 'paid') return subscription.environment === 'sandbox' ? tag('Pagamento de teste', 'amber') : subscription.paymentConfirmed === true ? tag('Pagamento confirmado', 'green') : tag('Revisar pagamento', 'amber');
+    const [label, style] = subscriptionStatuses[subscription?.status] || subscriptionStatuses.not_configured; return tag(label, style);
+  }
+  function billingPage(data) {
+    const subscriptions = Array.isArray(data.subscriptions) ? data.subscriptions : [];
+    state.billingSubscriptions = subscriptions;
+    const byTenant = new Map(subscriptions.map(entry => [entry.tenantId, entry]));
+    const query = node('input', { type: 'search', placeholder: 'Buscar cliente ou plano', 'aria-label': 'Buscar cliente ou plano' });
+    const status = select([['', 'Todas as situações'], ...Object.entries(subscriptionStatuses).map(([id, [label]]) => [id, label])], ''); status.setAttribute('aria-label', 'Situação da assinatura');
+    const grid = node('div', { class: 'grid-two billing-grid' });
+    const draw = () => {
+      const term = query.value.trim().toLocaleLowerCase('pt-BR');
+      const tenants = state.tenants.filter(tenant => {
+        const subscription = byTenant.get(tenant.id);
+        return (!status.value || (subscription?.status || 'not_configured') === status.value) && (!term || (tenant.name + ' ' + (subscription?.planName || '')).toLocaleLowerCase('pt-BR').includes(term));
+      });
+      grid.replaceChildren(...tenants.map(tenant => subscriptionCard(tenant, byTenant.get(tenant.id), true, data.provider)));
+      if (!tenants.length) grid.append(empty('Nenhum cliente nesta seleção.', 'Ajuste os filtros para visualizar as mensalidades.', 'clients'));
+    };
+    query.addEventListener('input', draw); status.addEventListener('change', draw); draw();
+    const summary = data.summary || {};
+    const metric = (label, value, note) => node('div', { class: 'metric' }, node('p', {}, label), node('strong', {}, value), node('small', {}, note));
+    return node('div', {}, heading('FINANCEIRO DA PLATAFORMA', 'Assinaturas da PirIA.', 'Gerencie os planos mensais dos clientes e acompanhe a situação informada pela iPag.', [button('Vincular mensalidade', () => openBilling(), 'primary', { disabled: !state.tenants.length })]),
+      node('div', { class: 'metrics billing-metrics' }, metric('Mensalidades cadastradas', money(summary.monthlyAmountCents), 'Soma dos valores dos planos; não é receita liquidada'), metric('Assinaturas vinculadas', summary.configured ?? subscriptions.filter(item => item.externalSubscriptionId).length, 'Com vínculo externo cadastrado'), metric('Em atraso', summary.overdue ?? subscriptions.filter(item => item.status === 'overdue').length, 'Situação retornada na última consulta')),
+      !data.provider?.configured ? node('div', { class: 'notice' }, 'A conexão iPag da plataforma ainda está em preparação. Os planos podem ser cadastrados; a sincronização depende das credenciais no servidor.') : null,
+      node('div', { class: 'billing-toolbar' }, query, status), grid,
+      node('p', { class: 'field-note billing-footnote' }, 'Estas são as mensalidades de uso da PirIA. Os recebimentos das reservas de cada estabelecimento são gerenciados nas suas próprias integrações.'));
+  }
+  function subscriptionCard(tenant, subscription, admin = false, provider) {
+    if (!hasBillingPlan(subscription)) subscription = null;
+    const details = node('dl', { class: 'subscription-details' }, node('div', {}, node('dt', {}, 'Plano'), node('dd', {}, subscription?.planName || 'Ainda não definido')), node('div', {}, node('dt', {}, 'Próximo vencimento'), node('dd', {}, shortDate(subscription?.nextDueDate))));
+    const invoice = subscription?.lastInvoice;
+    if (invoice) details.append(node('div', {}, node('dt', {}, 'Última fatura'), node('dd', {}, shortDate(invoice.dueDate) + (Number.isSafeInteger(invoice.amountCents) ? ' · ' + money(invoice.amountCents) : ''))));
+    const syncedAt = typeof subscription?.lastSync === 'string' ? subscription.lastSync : subscription?.lastSync?.at || subscription?.lastSync?.checkedAt;
+    const actions = node('div', { class: 'subscription-actions' });
+    if (admin) actions.append(button(subscription ? 'Gerenciar plano' : 'Configurar plano', () => openBilling(tenant, subscription), 'secondary small'), button('Sincronizar iPag', event => syncBilling(tenant.id, event.currentTarget), 'secondary small', { disabled: !subscription?.externalSubscriptionId || provider?.configured === false }));
+    else if (subscription?.paymentUrl && !['requires_review', 'inactive'].includes(subscription.status)) actions.append(officialLink('Ver pagamento na iPag', subscription.paymentUrl, ['ipag.com.br']));
+    return node('article', { class: 'card subscription-card' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'eyebrow' }, 'MENSALIDADE PIRIA'), node('h2', {}, tenant.name)), subscriptionTag(subscription)), node('p', { class: 'subscription-amount' }, Number.isSafeInteger(subscription?.amountCents) ? money(subscription.amountCents) : 'Plano a definir', Number.isSafeInteger(subscription?.amountCents) ? node('small', {}, '/ mês') : null), details,
+      node('div', { class: 'subscription-meta' }, tag(subscription?.environment === 'production' ? 'Produção' : subscription ? 'Sandbox' : 'Sem vínculo'), node('span', {}, syncedAt ? 'Consultado em ' + shortDate(syncedAt) : 'Ainda não sincronizada')), subscription?.lastSync?.status === 'failed' ? node('p', { class: 'form-error spaced' }, subscription.lastSync.message || 'Não foi possível concluir a última sincronização.') : null, actions);
+  }
+  function subscriptionPage(subscription) {
+    const tenant = selectedTenant();
+    return node('div', {}, heading('SUA ASSINATURA', 'Seu plano na PirIA.', 'Acompanhe sua mensalidade e os dados da última consulta de pagamento.'), subscriptionCard(tenant, subscription), !hasBillingPlan(subscription) ? node('div', { class: 'notice spaced' }, 'A equipe PirIA está preparando seu plano. O cadastro da mensalidade não bloqueia automaticamente seu acesso.') : node('p', { class: 'field-note spaced' }, 'A situação corresponde à última consulta da iPag. Para ajustes no plano, fale com a equipe PirIA.'));
+  }
+  function openBilling(existingTenant, existing) {
+    if (!isSuper()) return;
+    const choices = existingTenant ? [existingTenant] : state.tenants.filter(item => !state.billingSubscriptions.some(entry => entry.tenantId === item.id && hasBillingPlan(entry)));
+    if (!choices.length) { toast('Os clientes já têm um plano cadastrado. Use Gerenciar plano no cartão da empresa.'); return; }
+    const tenant = select(choices.map(item => [item.id, item.name]), existingTenant?.id || (choices.some(item => item.id === state.selected) ? state.selected : choices[0]?.id) || ''); tenant.disabled = Boolean(existingTenant);
+    const plan = node('input', { required: true, maxLength: 120, value: existing?.planName || '', placeholder: 'Ex.: PirIA Parceiro' });
+    const amount = node('input', { type: 'number', required: true, min: '0', max: '1000000', step: '0.01', inputMode: 'decimal', value: Number.isSafeInteger(existing?.amountCents) ? (existing.amountCents / 100).toFixed(2) : '', placeholder: '0,00' });
+    const environment = select([['sandbox', 'Sandbox · testes'], ['production', 'Produção']], existing?.environment || 'sandbox');
+    const externalFields = Object.fromEntries([['externalSubscriptionId', 'ID da assinatura'], ['externalCustomerId', 'ID do cliente iPag'], ['externalPlanId', 'ID do plano iPag']].map(([key, label]) => [key, { label, input: node('input', { maxLength: 20, inputMode: 'numeric', pattern: '[1-9][0-9]{0,19}', value: existing?.[key] || '', placeholder: 'Identificador numérico' }) }]));
+    const requireExternalCustomer = () => { externalFields.externalCustomerId.input.required = Boolean(externalFields.externalSubscriptionId.input.value.trim()); };
+    externalFields.externalSubscriptionId.input.addEventListener('input', requireExternalCustomer); requireExternalCustomer();
+    const info = node('div', { class: 'stack' }, field('Cliente da PirIA', tenant), field('Nome do plano', plan), field('Mensalidade (R$)', amount), node('div', { class: 'notice' }, 'O valor é registrado para a gestão do plano. Salvar este formulário não cria uma cobrança ou assinatura na iPag.'));
+    const integration = node('div', { class: 'stack' }, field('Ambiente iPag', environment), ...Object.values(externalFields).map(({ label, input }) => field(label, input)), node('p', { class: 'field-note' }, 'Use os identificadores da assinatura já existente na conta iPag da plataforma. As credenciais ficam somente no servidor.'));
+    const form = guidedForm([{ label: 'Plano mensal', panel: info }, { label: 'Vínculo iPag', panel: integration }], 'Salvar mensalidade', async () => {
+      const numeric = Number(amount.value);
+      const amountCents = Math.round(numeric * 100);
+      if (!Number.isFinite(numeric) || !Number.isSafeInteger(amountCents) || amountCents < 0) throw new Error('Informe uma mensalidade válida em reais.');
+      await api('/admin/tenants/' + ids(tenant.value) + '/billing', { method: 'PUT', data: { planName: plan.value.trim(), amountCents, environment: environment.value, ...Object.fromEntries(Object.entries(externalFields).map(([key, entry]) => [key, entry.input.value.trim()])) } });
+      closeDialog(); if (state.page === 'financeiro') await renderPage(); toast('Mensalidade salva. Sincronize para consultar a situação na iPag.');
+    });
+    openDialog(existing ? 'Gerenciar mensalidade' : 'Vincular mensalidade', form, 'ASSINATURAS DA PIRIA');
+  }
+  async function syncBilling(tenantId, control) {
+    control.disabled = true;
+    try { await api('/admin/tenants/' + ids(tenantId) + '/billing/sync', { method: 'POST', data: {} }); await renderPage(); toast('Consulta iPag concluída. Confira a situação da assinatura.'); }
+    catch (error) { showError(error); }
+    finally { control.disabled = false; }
+  }
   function catalog(kind) { const value = state.tenantState?.tenant?.id === state.selected ? state.tenantState?.providers?.[kind] : null; return Array.isArray(value) ? value : Array.isArray(state.providers?.[kind]) ? state.providers[kind] : []; }
   function providerDefinition(kind, id) {
     const spec = catalog(kind).find(item => item.id === id); if (!spec) return null;
@@ -159,7 +293,8 @@
     return { ...base, ...spec, id, name: spec.label || base.name || id, initial: base.initial || (spec.label || id).slice(0, 2), kind, fields: spec.fields?.length ? spec.fields.map(f => [f.name, f.label, f.multiline ? 'textarea' : f.required ? 'required' : 'optional', f.required]) : undefined };
   }
   function savedIntegration(kind, id) { return (state.tenantState?.integrations || []).find(item => item.provider === id && item.kind === kind); }
-  function integrationList(tenant) { return (tenant.pmsProviders || []).map(id => ({ id, provider: providerDefinition('pms', id), saved: savedIntegration('pms', id) })).filter(item => item.provider); }
+  function providerSupportsMode(provider, mode) { return Array.isArray(provider?.verticals) ? provider.verticals.includes(mode) : mode === 'hospedagem'; }
+  function integrationList(tenant) { return (tenant.pmsProviders || []).map(id => ({ id, provider: providerDefinition('pms', id), saved: savedIntegration('pms', id) })).filter(item => item.provider && providerSupportsMode(item.provider, tenant.mode)); }
   function paymentOptions(tenant) { return catalog('payments').filter(item => item.released === true && (tenant.paymentProviders || []).includes(item.id)).map(item => providerDefinition('payments', item.id)); }
   function integrationStatus(saved) {
     if (!saved) return tag('Não configurado');
@@ -173,15 +308,15 @@
     const tenant = selectedTenant();
     if (!tenant) return node('div', {}, heading('INTEGRAÇÕES COM CONTROLE', 'Cada empresa, suas conexões.', 'Escolha um cliente para acompanhar seu banco e as integrações liberadas.'), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(t => node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, t.name), node('p', {}, t.paymentProvider ? 'Banco selecionado: ' + (providers[t.paymentProvider]?.name || t.paymentProvider) : 'Nenhum banco selecionado')), statusTag(t.status)), button('Gerenciar integrações', () => { state.selected = t.id; navigate('integracoes'); }, 'secondary small')))) : empty('Primeiro, cadastre um cliente.', 'O administrador libera os provedores permitidos no cadastro de cada empresa.', 'plug', button('Adicionar cliente', () => openTenant(), 'primary')));
     const list = integrationList(tenant);
-    const output = node('div', {}, heading('CADA EMPRESA, SUAS CONEXÕES', 'Integrações de ' + tenant.name + '.', 'Um banco selecionado para receber. Sistemas de hospedagem conforme os módulos da empresa.'), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. As operações continuam bloqueadas no servidor.') : null,
+    const output = node('div', {}, heading('CADA EMPRESA, SUAS CONEXÕES', 'Integrações de ' + tenant.name + '.', 'Recebimentos da empresa e conexões com seus sistemas de reserva.'), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. As operações continuam bloqueadas no servidor.') : null,
       tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
     if (list.length) {
-      output.append(section('Sistemas de hospedagem', 'Disponibilidade, tarifas e reservas'), node('div', { class: 'grid-three' }, list.map(({ id, provider, saved }) => {
+      output.append(section('Sistemas de reserva', 'Hospedagem, passeios e experiências conforme o provedor'), node('div', { class: 'grid-three' }, list.map(({ id, provider, saved }) => {
         const last = saved?.lastTest?.checkedAt || saved?.lastTest?.at || saved?.testedAt || saved?.lastCheckedAt;
         const detail = node('div', { class: 'integration-detail' }, node('div', {}, node('span', {}, 'Ambiente'), node('strong', {}, saved?.environment === 'production' ? 'Produção' : saved ? 'Sandbox' : 'Não selecionado')), node('div', {}, node('span', {}, 'Credenciais'), node('strong', {}, saved ? 'Cadastradas · protegidas' : 'Não cadastradas')), node('div', {}, node('span', {}, 'Última verificação'), node('strong', {}, last && Number.isFinite(Date.parse(last)) ? new Date(last).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : 'Ainda não realizada')));
-        const actions = canManageTenant() ? node('div', { class: 'integration-actions' }, provider.fields ? button(saved ? 'Atualizar credenciais' : 'Configurar', () => openCredentials(tenant.id, id, saved, provider), 'secondary small') : tag('Aguardando contrato da API'), button('Testar conexão', event => testIntegration(tenant.id, provider.kind, id, event.currentTarget), 'secondary small', { disabled: !saved })) : node('div', { class: 'integration-actions' }, tag('Acesso de consulta'));
+        const actions = canManageTenant() ? node('div', { class: 'integration-actions' }, provider.fields ? button(saved ? 'Atualizar credenciais' : 'Configurar', () => openCredentials(tenant.id, id, saved, provider), 'secondary small') : tag('Acesso do fornecedor necessário'), button('Testar conexão', event => testIntegration(tenant.id, provider.kind, id, event.currentTarget), 'secondary small', { disabled: !saved }), officialLink('Documentação do fornecedor', provider.documentation?.url || provider.documentation?.partnerUrl, ['paytour.com.br', 'hsystem.com.br', 'hospedin.com', 'hospedin.com.br', 'todeferias.com', 'todeferias.com.br', 'omnibees.com', 'cloudbeds.com', 'artaxnet.com'])) : node('div', { class: 'integration-actions' }, tag('Acesso de consulta'));
         const testError = saved?.lastTest?.error?.message;
-        return node('article', { class: 'card integration-card' }, node('div', { class: 'integration-logo' }, provider.initial), node('div', { class: 'card-heading' }, node('h3', {}, provider.name), integrationStatus(saved)), node('p', { class: 'provider-type' }, 'SISTEMA DE HOSPEDAGEM'), node('p', {}, provider.description), detail, typeof testError === 'string' ? node('p', { class: 'form-error integration-issue' }, testError) : null, actions);
+        return node('article', { class: 'card integration-card' }, node('div', { class: 'integration-logo' }, provider.initial), node('div', { class: 'card-heading' }, node('h3', {}, provider.name), integrationStatus(saved)), node('p', { class: 'provider-type' }, 'SISTEMA DE RESERVAS'), node('p', {}, provider.documentation?.note || provider.description || 'Conexão com o sistema utilizado pela empresa.'), detail, node('p', { class: 'field-note' }, 'O teste verifica o acesso disponível. Criar reservas depende da implementação e homologação do fluxo completo.'), typeof testError === 'string' ? node('p', { class: 'form-error integration-issue' }, testError) : null, actions);
       })));
     }
     return output;
@@ -191,8 +326,12 @@
     if (!tenant || !tenant.modules?.checkout) return empty('Checkout não liberado.', 'O administrador geral gerencia os módulos disponíveis para cada cliente.', 'lock');
     return node('div', {}, heading('RECEBIMENTOS NO LUGAR CERTO', 'Checkout da sua empresa.', 'Vincule uma conta própria e acompanhe a preparação do recebimento.'), paymentPanel(tenant), node('div', { class: 'notice spaced' }, node('strong', {}, 'Conexão bancária e vendas são etapas diferentes. '), 'O checkout e a confirmação de pagamentos continuam sujeitos à implementação e homologação do fluxo completo. Uma conexão verificada não libera cobranças automaticamente.'));
   }
-  function officialLink(label, value) {
-    try { const url = new URL(value); const domains = ['asaas.com', 'itau.com.br', 'ipag.com.br']; if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' || !domains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) return null; return node('a', { class: 'button secondary small', href: url.href, target: '_blank', rel: 'noopener noreferrer' }, label, node('span', { 'aria-hidden': 'true' }, '↗')); }
+  function officialLink(label, value, domains = ['asaas.com', 'itau.com.br', 'ipag.com.br']) {
+    try { const url = new URL(value); if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' || !domains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) return null; return node('a', { class: 'button secondary small', href: url.href, target: '_blank', rel: 'noopener noreferrer' }, label, node('span', { 'aria-hidden': 'true' }, '↗')); }
+    catch { return null; }
+  }
+  function publicBusinessLink(label, value) {
+    try { const url = new URL(value); if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' || !url.hostname.includes('.') || /^[\d.]+$/.test(url.hostname) || url.hostname.includes(':') || /\.(local|internal|localhost)$/.test(url.hostname)) return null; return node('a', { class: 'button secondary small', href: url.href, target: '_blank', rel: 'noopener noreferrer' }, label, node('span', { 'aria-hidden': 'true' }, '↗')); }
     catch { return null; }
   }
   function bankSteps(items, fallback) { const steps = Array.isArray(items) && items.length ? items.filter(item => typeof item === 'string').slice(0, 8) : fallback; return node('ol', { class: 'bank-instructions' }, steps.map(item => node('li', {}, item))); }
@@ -243,8 +382,8 @@
       group.append(node('label', { class: 'account-option' + (input.checked ? ' selected' : '') }, input, node('span', { class: 'account-option-icon' }, icon(glyph)), node('span', {}, node('strong', {}, label), node('small', {}, description))));
     }
     output.append(group);
-    if (flow.accountType === 'new') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Abra sua conta no ambiente oficial.'), bankSteps(onboarding.newAccountSteps, ['Abra o cadastro oficial do banco.', 'Conclua a análise e habilite os produtos necessários.', 'Depois de aprovada, gere as credenciais de integração da conta.']), node('div', { class: 'bank-guide-links' }, officialLink('Abrir cadastro no ' + provider.name, onboarding.signupUrl)), node('p', { class: 'field-note' }, 'O Nagabot não abre nem aprova a conta por este formulário. O cadastro e a análise acontecem diretamente com o fornecedor.')));
-    else if (flow.accountType === 'existing') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Prepare o acesso de integração.'), bankSteps(onboarding.existingAccountSteps, ['Entre no ambiente oficial da sua conta.', 'Confirme que a integração desejada está habilitada.', 'Tenha em mãos as credenciais de API do ambiente escolhido.']), node('div', { class: 'bank-guide-links' }, officialLink('Como obter as credenciais', onboarding.credentialGuideUrl)), node('p', { class: 'field-note' }, 'Use somente credenciais de API. O Nagabot não solicita a senha do internet banking.')));
+    if (flow.accountType === 'new') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Abra sua conta no ambiente oficial.'), bankSteps(onboarding.newAccountSteps, ['Abra o cadastro oficial do banco.', 'Conclua a análise e habilite os produtos necessários.', 'Depois de aprovada, gere as credenciais de integração da conta.']), node('div', { class: 'bank-guide-links' }, officialLink('Abrir cadastro no ' + provider.name, onboarding.signupUrl)), node('p', { class: 'field-note' }, 'A PirIA não abre nem aprova a conta por este formulário. O cadastro e a análise acontecem diretamente com o fornecedor.')));
+    else if (flow.accountType === 'existing') output.append(node('div', { class: 'bank-account-guide' }, node('h3', {}, 'Prepare o acesso de integração.'), bankSteps(onboarding.existingAccountSteps, ['Entre no ambiente oficial da sua conta.', 'Confirme que a integração desejada está habilitada.', 'Tenha em mãos as credenciais de API do ambiente escolhido.']), node('div', { class: 'bank-guide-links' }, officialLink('Como obter as credenciais', onboarding.credentialGuideUrl)), node('p', { class: 'field-note' }, 'Use somente credenciais de API. A PirIA não solicita a senha do internet banking.')));
     const error = feedback(), next = button(flow.accountType === 'new' ? 'Já abri minha conta, quero conectar' : 'Vincular esta conta', event => {
       const changesBank = tenant.paymentProvider && tenant.paymentProvider !== flow.provider;
       if (changesBank) confirmBankChange(tenant, flow); else savePaymentSelection(tenant, flow, error, event.currentTarget, false);
@@ -300,11 +439,11 @@
   const moduleNotes = {
     atendimento: ['O cuidado começa na conversa.', 'Os atendimentos deste cliente aparecerão aqui quando o conector de WhatsApp estiver adaptado e ativado.', 'Conector por cliente', 'Histórico e atendimento humano isolados'],
     leads: ['Cada contato tem sua história.', 'Os leads serão registrados neste espaço a partir dos atendimentos da empresa.', 'Captura de contatos por empresa', 'Responsáveis e acompanhamento isolados'],
-    ia: ['Uma voz que combina com a empresa.', 'A configuração de personalidade e conhecimento será vinculada exclusivamente a este cliente.', 'Briefing e base de conhecimento próprios', 'Credenciais e limites de uso por empresa'],
+    ia: ['Uma voz que combina com a empresa.', 'As orientações internas podem ser preenchidas no perfil do estabelecimento. O atendimento automatizado será ativado após a integração da IA deste cliente.', 'Briefing próprio no perfil da empresa', 'Atendimento automatizado e limites por empresa'],
     whatsapp: ['Conecte a empresa às conversas.', 'O WhatsApp terá sua própria sessão para este cliente. O pareamento por QR Code será liberado após a adaptação do conector multiusuário.', 'Sessão de WhatsApp isolada', 'Pausa de respostas sem desconectar'],
     propriedades: ['Cada lugar, bem apresentado.', 'As propriedades, fotos e regras serão cadastradas somente neste espaço, sem dados do projeto original.', 'Cadastro e fotos por cliente', 'Integração de hospedagem autorizada'],
-    reservas: ['Da primeira dúvida à próxima estadia.', 'O fluxo de reserva será ativado após validar consulta de disponibilidade, tarifas e criação de reserva no sistema escolhido.', 'Disponibilidade e tarifa autoritativas', 'Registro no PMS após pagamento confirmado'],
-    checkout: ['Pagamento com o caminho certo.', 'O checkout do Nagabot será vinculado ao provedor escolhido e testado por este cliente.', 'Credenciais próprias e webhook validado', 'Confirmação autoritativa e proteção contra duplicidade'],
+    reservas: ['Da primeira conversa à reserva.', 'O fluxo de reserva será ativado após validar disponibilidade, valores e criação da reserva no sistema escolhido para a operação.', 'Disponibilidade e valores do provedor', 'Registro e confirmação no sistema conectado'],
+    checkout: ['Pagamento com o caminho certo.', 'O checkout da PirIA será vinculado ao provedor escolhido e testado por este cliente.', 'Credenciais próprias e webhook validado', 'Confirmação autoritativa e proteção contra duplicidade'],
     relatorios: ['Clareza para cuidar da operação.', 'Os relatórios deste cliente serão preenchidos pelos eventos reais de atendimento e vendas.', 'Métricas baseadas em eventos reais', 'Consultas restritas à empresa']
   };
   function modulePage(key) {
@@ -314,7 +453,7 @@
     const [title, description, first, second] = moduleNotes[key] || moduleNotes.atendimento;
     return node('div', { class: 'module-state' }, heading(tenant.name, title, 'Espaço exclusivo da empresa · ' + (modules[key] || 'Atendimento')), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. O servidor mantém os acessos e operações bloqueados.') : null,
       node('div', { class: 'empty-state' }, node('div', { class: 'empty-icon' }, icon(navItems[key]?.[1] || 'clock')), tag('Aguardando ativação do módulo', 'amber'), node('h2', { class: 'module-title' }, 'Tudo no espaço certo.'), node('p', {}, description), node('ul', { class: 'module-checklist' }, node('li', { class: 'done' }, icon('check'), 'Módulo autorizado para este cliente'), node('li', {}, icon('clock'), first), node('li', {}, icon('clock'), second))),
-      key === 'checkout' && canManageTenant() ? node('div', { class: 'spaced' }, button('Gerenciar integrações', () => navigate('integracoes'), 'secondary')) : null);
+      ['reservas', 'checkout'].includes(key) && canManageTenant() ? node('div', { class: 'spaced' }, button('Gerenciar integrações', () => navigate('integracoes'), 'secondary')) : key === 'ia' && canManageTenant() ? node('div', { class: 'spaced' }, button('Preencher orientações da empresa', () => navigate('perfil'), 'secondary')) : null);
   }
   function field(label, control, note) { return node('label', {}, label, control, note ? node('span', { class: 'field-note' }, note) : null); }
   function select(options, selected) { const el = node('select', {}); for (const [value, name] of options) el.append(node('option', { value }, name)); el.value = selected; return el; }
@@ -328,6 +467,35 @@
     try { await action(); } catch (error) { errorElement.textContent = error.message; errorElement.hidden = false; } finally { if (submit) submit.disabled = false; }
   }
   function formActions(label) { return node('div', { class: 'dialog-actions' }, button('Cancelar', closeDialog), node('button', { class: 'button primary', type: 'submit' }, label)); }
+  function guidedForm(steps, submitLabel, action, initialStep = 0) {
+    let current = 0;
+    const error = feedback(), progress = node('ol', { class: 'client-wizard-progress' + (steps.length > 3 ? ' four-steps' : ''), 'aria-label': 'Etapas do formulário' });
+    const form = node('form', { class: 'stack client-wizard', noValidate: true });
+    const previous = button('Voltar', () => show(current - 1));
+    const next = button('Continuar', () => { if (validStep(current)) show(current + 1); }, 'primary');
+    const save = node('button', { type: 'submit', class: 'button primary' }, submitLabel);
+    const validStep = index => {
+      const invalid = [...steps[index].panel.querySelectorAll('input,select,textarea')].find(control => !control.disabled && !control.checkValidity());
+      if (!invalid) return true;
+      show(index, false); invalid.reportValidity(); return false;
+    };
+    function show(index, focus = true) {
+      current = Math.max(0, Math.min(index, steps.length - 1)); error.hidden = true;
+      steps.forEach((step, i) => { step.panel.hidden = i !== current; });
+      progress.replaceChildren(...steps.map((step, i) => node('li', { class: i === current ? 'current' : i < current ? 'complete' : '', ...(i === current ? { 'aria-current': 'step' } : {}) }, node('span', {}, i < current ? icon('check') : i + 1), node('strong', {}, step.label))));
+      previous.hidden = current === 0; next.hidden = current === steps.length - 1; save.hidden = current !== steps.length - 1;
+      $('editor-dialog').scrollTop = 0;
+      if (focus) steps[current].panel.querySelector('input:not(:disabled),select:not(:disabled),textarea:not(:disabled)')?.focus();
+    }
+    form.append(progress, ...steps.map(step => { step.panel.classList.add('client-wizard-panel'); return step.panel; }), error, node('div', { class: 'client-wizard-actions' }, button('Cancelar', closeDialog), node('div', {}, previous, next, save)));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      if (current < steps.length - 1) { if (validStep(current)) show(current + 1); return; }
+      if (!steps.every((step, i) => validStep(i))) return;
+      submitAction(form, error, action);
+    });
+    show(initialStep, false); return form;
+  }
   async function openTenant(existing) {
     if (!isSuper()) return;
     if (existing && (!Array.isArray(existing.paymentProviders) || !Array.isArray(existing.pmsProviders))) {
@@ -335,7 +503,7 @@
       catch (error) { showError(error); return; }
     }
     const name = node('input', { required: true, maxLength: 120, value: existing?.name || '', placeholder: 'Nome da empresa' });
-    const mode = select([['atendimento', 'Somente atendimento'], ['hospedagem', 'Atendimento e hospedagem']], existing?.mode || 'atendimento');
+    const mode = select(tenantModes, existing?.mode || 'atendimento');
     const status = select([['active', 'Ativo'], ['suspended', 'Suspenso']], existing?.status || 'active');
     const moduleInputs = {}, paymentInputs = {}, pmsInputs = {};
     const moduleGrid = node('div', { class: 'checkbox-grid' });
@@ -346,23 +514,30 @@
     if (!Object.keys(paymentInputs).length) paymentGrid.append(node('p', { class: 'field-note' }, 'Não há bancos liberados no catálogo da plataforma.'));
     function syncProviders() {
       for (const input of Object.values(paymentInputs)) { input.disabled = !moduleInputs.checkout.checked; if (input.disabled) input.checked = false; }
-      for (const input of Object.values(pmsInputs)) { input.disabled = !moduleInputs.propriedades.checked || !moduleInputs.reservas.checked; if (input.disabled) input.checked = false; }
+      let visibleProviders = 0;
+      for (const [id, input] of Object.entries(pmsInputs)) {
+        const provider = possibleProviders.find(item => item.kind === 'pms' && item.id === id);
+        const supported = providerSupportsMode(provider, mode.value);
+        input.closest('label').hidden = !supported; if (supported) visibleProviders++;
+        input.disabled = !supported || !moduleInputs.reservas.checked || mode.value === 'hospedagem' && !moduleInputs.propriedades.checked;
+        if (input.disabled) input.checked = false;
+      }
+      pmsEmpty.hidden = visibleProviders > 0;
     }
-    moduleInputs.propriedades.addEventListener('change', () => { if (!moduleInputs.propriedades.checked) { moduleInputs.reservas.checked = false; if (mode.value === 'hospedagem') moduleInputs.checkout.checked = false; } syncProviders(); });
-    moduleInputs.reservas.addEventListener('change', () => { if (moduleInputs.reservas.checked) moduleInputs.propriedades.checked = true; else if (mode.value === 'hospedagem') moduleInputs.checkout.checked = false; syncProviders(); });
+    const pmsEmpty = node('p', { class: 'field-note' }, 'Ainda não há conector de reservas preparado para este perfil. O atendimento e o perfil da empresa podem ser usados conforme os módulos liberados.'); pmsGrid.append(pmsEmpty);
+    moduleInputs.propriedades.addEventListener('change', () => { if (mode.value === 'hospedagem' && !moduleInputs.propriedades.checked) { moduleInputs.reservas.checked = false; moduleInputs.checkout.checked = false; } syncProviders(); });
+    moduleInputs.reservas.addEventListener('change', () => { if (mode.value === 'hospedagem') { if (moduleInputs.reservas.checked) moduleInputs.propriedades.checked = true; else moduleInputs.checkout.checked = false; } syncProviders(); });
     moduleInputs.checkout.addEventListener('change', () => { if (moduleInputs.checkout.checked && mode.value === 'hospedagem') { moduleInputs.propriedades.checked = true; moduleInputs.reservas.checked = true; } syncProviders(); });
-    mode.addEventListener('change', () => { const lodging = mode.value === 'hospedagem'; moduleInputs.propriedades.checked = lodging; moduleInputs.reservas.checked = lodging; if (!lodging) { moduleInputs.checkout.checked = false; for (const input of [...Object.values(paymentInputs), ...Object.values(pmsInputs)]) input.checked = false; } syncProviders(); });
+    mode.addEventListener('change', () => { const reservations = ['hospedagem', 'experiencias'].includes(mode.value); moduleInputs.propriedades.checked = mode.value === 'hospedagem'; moduleInputs.reservas.checked = reservations; if (!reservations) { moduleInputs.checkout.checked = false; for (const input of [...Object.values(paymentInputs), ...Object.values(pmsInputs)]) input.checked = false; } syncProviders(); });
     syncProviders();
-    const error = feedback();
-    const form = node('form', { class: 'stack' }, node('div', { class: 'form-grid' }, node('div', { class: 'span-two' }, field('Nome do cliente', name)), field('Perfil da operação', mode), field('Status do cliente', status)),
-      node('fieldset', { class: 'form-section' }, node('legend', {}, 'Módulos liberados'), node('p', {}, 'O perfil de atendimento começa sem propriedades, reservas ou checkout. A autorização é aplicada também no servidor.'), moduleGrid),
-      node('fieldset', { class: 'form-section' }, node('legend', {}, 'Bancos que este cliente pode escolher'), node('p', {}, 'Esta lista define as opções disponíveis. No espaço do cliente, será selecionado apenas um banco para novas vendas. Habilite checkout para liberar as opções.'), paymentGrid),
-      node('fieldset', { class: 'form-section' }, node('legend', {}, 'Sistemas de hospedagem permitidos'), node('p', {}, 'Habilite propriedades e reservas para escolher os sistemas.'), pmsGrid), error, formActions(existing ? 'Salvar configurações' : 'Criar cliente'));
-    form.addEventListener('submit', event => { event.preventDefault(); submitAction(form, error, async () => {
+    const identity = node('div', { class: 'stack' }, field('Nome do cliente', name), field('Perfil da operação', mode), field('Status do cliente', status));
+    const permissions = node('fieldset', { class: 'form-section' }, node('legend', {}, 'Módulos liberados'), node('p', {}, 'Escolha o que a empresa poderá usar. Reservas e checkout dependem dos conectores disponíveis.'), moduleGrid);
+    const connections = node('div', { class: 'stack' }, node('fieldset', { class: 'form-section' }, node('legend', {}, 'Recebimentos da empresa'), node('p', {}, 'Bancos disponíveis para as vendas do estabelecimento. A mensalidade da PirIA é gerenciada em Assinaturas.'), paymentGrid), node('fieldset', { class: 'form-section' }, node('legend', {}, 'Sistemas de reserva permitidos'), node('p', {}, 'As opções seguem o perfil da operação. Habilite reservas para escolher; a liberação não substitui a homologação.'), pmsGrid));
+    const form = guidedForm([{ label: 'Empresa', panel: identity }, { label: 'Módulos', panel: permissions }, { label: 'Conexões', panel: connections }], existing ? 'Salvar configurações' : 'Criar cliente', async () => {
       const data = { name: name.value.trim(), mode: mode.value, status: status.value, modules: Object.fromEntries(Object.entries(moduleInputs).map(([key, input]) => [key, input.checked])), paymentProviders: Object.keys(paymentInputs).filter(key => paymentInputs[key].checked), pmsProviders: Object.keys(pmsInputs).filter(key => pmsInputs[key].checked) };
       await api(existing ? '/admin/tenants/' + ids(existing.id) : '/admin/tenants', { method: existing ? 'PATCH' : 'POST', data });
       closeDialog(); await refreshSession(); await renderPage(); toast(existing ? 'Configurações do cliente atualizadas.' : 'Cliente criado. Configure os acessos e integrações.');
-    }); }); openDialog(existing ? 'Configurar cliente' : 'Adicionar cliente', form);
+    }); openDialog(existing ? 'Configurar cliente' : 'Adicionar cliente', form);
   }
   function openUser(existing) {
     if (!isSuper()) return;
@@ -378,7 +553,8 @@
   }
   function openCredentials(tenantId, providerId, saved, catalogProvider) {
     const provider = catalogProvider || providers[providerId]; if (!provider?.fields || !canManageTenant()) return;
-    const environment = select([['sandbox', 'Sandbox · testes'], ['production', 'Produção']], saved?.environment || 'sandbox');
+    const environments = Array.isArray(provider.environments) && provider.environments.length ? provider.environments : ['sandbox', 'production'];
+    const environment = select(environments.map(value => [value, value === 'production' ? 'Produção' : 'Sandbox · testes']), environments.includes(saved?.environment) ? saved.environment : environments[0]);
     const fields = {};
     const credentials = node('div', { class: 'stack' });
     for (const [key, label, type, required] of provider.fields) {
@@ -415,7 +591,7 @@
   $('menu-toggle').append(icon('menu'));
   $('menu-toggle').addEventListener('click', () => { const opened = document.body.classList.toggle('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', String(opened)); $('nav-shade').hidden = !opened; });
   $('nav-shade').addEventListener('click', () => { document.body.classList.remove('sidebar-open'); $('menu-toggle').setAttribute('aria-expanded', 'false'); $('nav-shade').hidden = true; });
-  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; state.paymentWizard = null; navigate(state.selected ? (['integracoes', 'checkout'].includes(state.page) ? state.page : 'atendimento') : 'overview'); });
+  $('tenant-select').addEventListener('change', () => { state.selected = $('tenant-select').value; state.tenantState = null; state.paymentWizard = null; navigate(state.selected ? (selectedTenant()?.status === 'suspended' && !isSuper() && canManageTenant() ? 'assinatura' : ['integracoes', 'checkout', 'perfil', 'assinatura'].includes(state.page) ? state.page : 'atendimento') : 'overview'); });
   $('dialog-close').addEventListener('click', closeDialog);
   $('editor-dialog').addEventListener('close', () => $('dialog-body').replaceChildren());
   $('dismiss-error').addEventListener('click', hideError);

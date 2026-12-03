@@ -1,0 +1,32 @@
+{
+  "import": {
+    "projectId": "fut-ia-97aeb",
+    "namespace": "nagabot/main/businesses",
+    "importId": "research-7756f287-5da7-498f-8027-96b9dbf88ee4",
+    "sourceSha256": "54b5d9107f26359298739d99038507979fabfa8484b100f6cc7351b7bae478bb",
+    "at": "2026-12-03T07:40:45.881Z",
+    "total": 1451,
+    "create": 1451,
+    "update": 0,
+    "unchanged": 0,
+    "preserve": 0,
+    "applied": true,
+    "transactions": 30
+  },
+  "verification": {
+    "checkedAt": "2026-12-03T07:41:44.984Z",
+    "projectId": "fut-ia-97aeb",
+    "namespace": "nagabot/main/businesses",
+    "recordsVerified": 1451,
+    "databaseTotal": 1451,
+    "equalContent": true,
+    "published": 130,
+    "draft": 1321,
+    "manifestVerified": true,
+    "approvedPhotos": 3,
+    "partners": [
+      "pousada-casa-zanotto"
+    ],
+    "writesDuringVerification": 0
+  }
+}

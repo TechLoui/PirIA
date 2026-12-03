@@ -1,0 +1,2270 @@
+[
+  {
+    "id": "mapa-araras",
+    "name": "Cachoeira das Araras",
+    "category": "passeios",
+    "summary": "Complexo natural na GO-338 com cachoeira, área de praia, piscinas, restaurante, bar e redário. O canal próprio apresenta opções de visitação diurna e estrutura de apoio.",
+    "address": "GO-338, km 18 — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.cachoeiradasararas.com.br/",
+    "instagram": "https://www.instagram.com/cachoeiradasararasoficial/",
+    "phone": "+55 62 99925-1040",
+    "whatsapp": "",
+    "mapsUrl": "https://maps.app.goo.gl/BUrzJgESTCBrFfhG8",
+    "location": {
+      "latitude": -15.733303493238164,
+      "longitude": -49.03570865266417
+    },
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://www.cachoeiradasararas.com.br/images/cachoeira-1.avif",
+        "caption": "Cachoeira apresentada no canal próprio",
+        "sourceUrl": "https://www.cachoeiradasararas.com.br/",
+        "attribution": "Cachoeira das Araras",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://www.cachoeiradasararas.com.br/images/praia-1.avif",
+        "caption": "Área de praia apresentada no canal próprio",
+        "sourceUrl": "https://www.cachoeiradasararas.com.br/",
+        "attribution": "Cachoeira das Araras",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.cachoeiradasararas.com.br/",
+        "title": "Cachoeira das Araras — canal próprio",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2022/02/INVENTARIOCAMINHODECORACORALINA-574.pdf",
+        "title": "Goiás Turismo — inventário Caminho de Cora Coralina, Araras",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "day use",
+      "restaurante",
+      "redário",
+      "zona rural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Coordenada e link de mapa extraídos do canal próprio. A URL de WhatsApp no site tem numeração abreviada diferente do contato no inventário estadual; não foi promovida como WhatsApp válido. Telefone preservado da fonte institucional. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-dragoes",
+    "name": "Cachoeiras dos Dragões",
+    "category": "passeios",
+    "summary": "Circuito de oito cachoeiras na região da Várzea do Lobo, junto à área preservada pelo Mosteiro Zen Eishōji. O operador descreve uma caminhada de cerca de 4,5 km, com subidas e trechos pedregosos.",
+    "address": "Várzea do Lobo — acesso pela GO-338 e estrada rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "https://goo.gl/maps/m7Q3MHqxL7jtBPSGA",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/cachoeirasdosdragoes/img/cachoeiras-dos-dragoes-destaque-cachoeiras-dos-dragoes-mais-belas-cachoeiras-de-pirenopolis-goias-faca-sua-reserva-66c51c9d0705a_0.webp",
+        "caption": "Imagem de apresentação do complexo dos Dragões",
+        "sourceUrl": "https://cachoeirasdosdragoes.com.br/",
+        "attribution": "Cachoeiras dos Dragões",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — canal próprio",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeiras",
+      "trilha",
+      "Várzea do Lobo",
+      "mosteiro",
+      "circuito de natureza"
+    ],
+    "tenantId": null,
+    "internalNotes": "Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+    "name": "Reserva Ecológica Vargem Grande",
+    "category": "passeios",
+    "summary": "Reserva particular do Cerrado com as cachoeiras Santa Maria, Lázaro e Véu de Noiva, ligadas por trilhas. O atrativo informa estrutura com lanchonetes, banheiros e estacionamento; não oferece hospedagem ou camping.",
+    "address": "Estrada dos Pireneus, cerca de 11 km do centro — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://vargemgrande.pirenopolis.tur.br/",
+    "instagram": "",
+    "phone": "+55 62 99652-6857",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/nMQWqUaeu4x2AcjF6",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://vargemgrande.pirenopolis.tur.br/images/2023-07_0001.jpg",
+        "caption": "Imagem da reserva apresentada em seu canal próprio",
+        "sourceUrl": "https://vargemgrande.pirenopolis.tur.br/",
+        "attribution": "Reserva Ecológica Vargem Grande",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://vargemgrande.pirenopolis.tur.br/info",
+        "title": "Reserva Ecológica Vargem Grande — informações do atrativo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "RPPN",
+      "cachoeiras",
+      "trilhas",
+      "Cerrado",
+      "lanchonete"
+    ],
+    "tenantId": null,
+    "internalNotes": "Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-santuario-vagafogo",
+    "name": "Santuário Vagafogo",
+    "category": "passeios",
+    "summary": "Santuário natural em uma RPPN de Pirenópolis. Reúne o brunch artesanal com produtos do Cerrado, a Trilha Mãe da Floresta ao longo do Rio Vagafogo e propostas de educação ambiental.",
+    "address": "Rua do Frota, s/n — Alto do Carmo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://vagafogo.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99222-5471",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/XmnBXgxUGyEsUbeg8",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://vagafogo.com.br/assets/hero-1-Bq3bL07N.webp",
+        "caption": "Imagem de apresentação do Santuário Vagafogo",
+        "sourceUrl": "https://vagafogo.com.br/",
+        "attribution": "Santuário Vagafogo",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/4079427117",
+        "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://vagafogo.com.br/",
+        "title": "Santuário Vagafogo — canal próprio",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "RPPN",
+      "brunch",
+      "trilha",
+      "educação ambiental",
+      "Cerrado"
+    ],
+    "tenantId": null,
+    "internalNotes": "O contato do canal próprio prevalece sobre números antigos do diretório municipal. Não foram repetidas atividades de aventura presentes somente em páginas antigas. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-avalon",
+    "name": "Refúgio Avalon",
+    "category": "passeios",
+    "summary": "Chácara agroecológica com visitação diurna, trilhas, jardim sensorial, horta PAIS, áreas de banho e restaurante. O espaço também divulga acomodações próprias para estadias no local.",
+    "address": "Zona rural — saída para as cachoeiras, cerca de 5 km do Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://refugioavalon.com.br/",
+    "instagram": "https://www.instagram.com/refugio.avalon/",
+    "phone": "+55 62 99974-4248",
+    "whatsapp": "+55 62 99974-4248",
+    "mapsUrl": "https://goo.gl/maps/KWLSRShhp7jKU4cz7",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_cachoeira_148-3-qla0gbk4jrzb8n011du880bw50z5bn1oclh2n3z314.jpg",
+        "caption": "Área de banho apresentada pelo Refúgio Avalon",
+        "sourceUrl": "https://refugioavalon.com.br/",
+        "attribution": "Refúgio Avalon",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_jardim_sensorial_016-2-qla0g5x3errlaz87ybegt1r4kpqy1gfabtk5rg7g2g.jpg",
+        "caption": "Jardim sensorial apresentado pelo Refúgio Avalon",
+        "sourceUrl": "https://refugioavalon.com.br/",
+        "attribution": "Refúgio Avalon",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://refugioavalon.com.br/",
+        "title": "Refúgio Avalon — canal próprio",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "agroecologia",
+      "jardim sensorial",
+      "trilhas",
+      "day use",
+      "restaurante"
+    ],
+    "tenantId": null,
+    "internalNotes": "Preserva o mesmo local do candidato municipal Avalon. A hospedagem e o day use são ofertas da mesma propriedade, sem criar empresa duplicada. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-meia-lua",
+    "name": "Cachoeira Meia Lua",
+    "category": "passeios",
+    "summary": "Queda e corredeiras na Fazenda Meia Lua, aos pés da Serra dos Pireneus. O roteiro institucional informa trilha calçada e estrutura de apoio; o Serviço Geológico do Brasil registra o ponto como geossítio no ribeirão do Inferno.",
+    "address": "Fazenda Meia Lua — acesso pela Rodovia Parque dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98520-4700",
+    "whatsapp": "",
+    "mapsUrl": "https://g.page/Cachoeira-Meia-Lua?share",
+    "location": {
+      "latitude": -15.8291666667,
+      "longitude": -48.9208333333
+    },
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Cachoeira-Meia-Lua.jpg",
+        "caption": "Cachoeira Meia Lua no roteiro institucional",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-ecologico/",
+        "attribution": "Visite Pirenópolis — Secretaria de Turismo",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-ecologico/",
+        "title": "Visite Pirenópolis — Cachoeira Meia Lua",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://rigeo.sgb.gov.br/server/api/core/bitstreams/95392d31-65a5-4085-9c47-01f75ed5042e/content",
+        "title": "Serviço Geológico do Brasil — Geoparque Pireneus, geossítio Meia Lua",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "corredeiras",
+      "geossítio",
+      "Serra dos Pireneus"
+    ],
+    "tenantId": null,
+    "internalNotes": "Coordenada convertida dos graus/minutos/segundos publicados pelo SGB:15°49’45”S,48°55’15”W. Não é geocodificação calculada a partir do centro do mapa. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-usina-velha",
+    "name": "Cachoeira Usina Velha",
+    "category": "passeios",
+    "summary": "Conjunto de pequenas quedas e poços no trajeto da Rodovia Parque dos Pireneus. A atração está ligada à antiga usina da região e aparece no roteiro institucional com lanchonete, banheiros e estacionamento.",
+    "address": "Acesso pela Rodovia Parque dos Pireneus — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98520-4700",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/RCcMNJBGqtv1MER49",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://visitepirenopolis.com.br/wp-content/uploads/2023/10/Cachoeira-Usina-Velha.jpg",
+        "caption": "Cachoeira Usina Velha no roteiro institucional",
+        "sourceUrl": "https://visitepirenopolis.com.br/turismo-ecologico/",
+        "attribution": "Visite Pirenópolis — Secretaria de Turismo",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-ecologico/",
+        "title": "Visite Pirenópolis — Cachoeira Usina Velha",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "poços naturais",
+      "Rodovia Parque dos Pireneus"
+    ],
+    "tenantId": null,
+    "internalNotes": "Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-pedreiras",
+    "name": "Pedreiras Balneário",
+    "category": "passeios",
+    "summary": "Balneário citado no guia municipal com piscinas, restaurante, banheiros e estacionamento. O telefone informado é uma referência do diretório; operação e condições de visita precisam ser confirmadas.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99215-3270",
+    "whatsapp": "",
+    "mapsUrl": "https://g.page/restaurante-pedreiras-go?share",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — balneários",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "balneário",
+      "piscinas",
+      "restaurante"
+    ],
+    "tenantId": null,
+    "internalNotes": "Mantido como rascunho de diretório. Não foram assumidos horários, preços ou disponibilidade de visitação. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-pillares",
+    "name": "Pillares Day Use",
+    "category": "passeios",
+    "summary": "Espaço de visitação diurna relacionado no guia municipal com piscinas, redário, restaurante e estacionamento. Canais atuais, acesso e condições de funcionamento ainda exigem confirmação.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99413-9518 / 99330-9052 / 99413-9128",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/f4jjx5nEXhQoL3SXA",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — balneários",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "day use",
+      "balneário",
+      "piscinas"
+    ],
+    "tenantId": null,
+    "internalNotes": "Mantido como rascunho de diretório. Não foram assumidos horários, preços ou disponibilidade de visitação. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-praia-grande",
+    "name": "Balneário Praia Grande",
+    "category": "passeios",
+    "summary": "Balneário relacionado no guia turístico municipal com restaurante, banheiros e estacionamento. O cadastro preserva a referência institucional; operação, endereço detalhado e contato atual precisam ser confirmados.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99629-0044",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/ezXZhijPJZ2WWTJu9",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — balneários",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "balneário",
+      "restaurante",
+      "zona rural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Mantido como rascunho de diretório. Não foram assumidos horários, preços ou disponibilidade de visitação. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "mapa-parque-dos-pireneus",
+    "name": "Parque Estadual dos Pireneus",
+    "category": "passeios",
+    "summary": "Unidade estadual de conservação compartilhada por Pirenópolis, Cocalzinho de Goiás e Corumbá de Goiás. Protege paisagens do Cerrado, nascentes e os Picos dos Pireneus; a Semad é responsável pelas orientações de visitação.",
+    "address": "Serra dos Pireneus — unidade compartilhada por três municípios; acesso pela Rodovia Parque dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://goias.gov.br/meioambiente/parque-estadual-dos-pirineus-pep/",
+    "instagram": "https://www.instagram.com/pep_pireneus/",
+    "phone": "+55 62 98466-5716",
+    "whatsapp": "",
+    "mapsUrl": "https://goo.gl/maps/2Vr3FW8eueirzjRP7",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.gov.br/meioambiente/parque-estadual-dos-pirineus-pep/",
+        "title": "Semad — Parque Estadual dos Pireneus",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.gov.br/meioambiente/wp-content/uploads/sites/33/2021/05/PE_Pirineus_10321-d1b.pdf",
+        "title": "Goiás — lei de criação do parque e extensão por três municípios",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "unidade de conservação",
+      "Cerrado",
+      "parque estadual",
+      "trilha",
+      "região dos Pireneus"
+    ],
+    "tenantId": null,
+    "internalNotes": "O parque ocupa três municípios. A página da Semad informa a sede na Fazenda Abade, Morro dos Pirineus, Cocalzinho de Goiás; isso não foi convertido em endereço de empresa dentro de Pirenópolis. Não foram atribuídos pontos de Cocalzinho ao município de Pirenópolis. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-portao",
+    "name": "Cachoeira Portão do Dragão — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Primeira queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-azul",
+    "name": "Cachoeira Dragão Azul — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Segunda queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-perola",
+    "name": "Cachoeira Pérola do Dragão — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Terceira queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-nuvens",
+    "name": "Cachoeira Nuvens do Dragão — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Quarta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-verdadeiro",
+    "name": "Cachoeira Dragão Verdadeiro — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Quinta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-voador",
+    "name": "Cachoeira Dragão Voador — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Sexta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-ceu",
+    "name": "Cachoeira Dragão do Céu — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Sétima queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "dragoes-cachoeira-rei",
+    "name": "Cachoeira Rei dos Dragões — Complexo dos Dragões",
+    "category": "passeios",
+    "summary": "Oitava queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+    "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeirasdosdragoes.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99854-0044",
+    "whatsapp": "+55 62 99854-0044",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeirasdosdragoes.com.br/",
+        "title": "Cachoeiras dos Dragões — quedas do circuito",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Cachoeiras dos Dragões",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "vargem-grande-santa-maria",
+    "name": "Cachoeira Santa Maria — Vargem Grande",
+    "category": "passeios",
+    "summary": "Queda ligada à trilha curta da reserva. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+    "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://vargemgrande.pirenopolis.tur.br/",
+    "instagram": "",
+    "phone": "+55 62 99652-6857",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://vargemgrande.pirenopolis.tur.br/info",
+        "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Vargem Grande",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "geo-afb32982b29a244984e9",
+    "name": "Cachoeira do Lázaro — Vargem Grande",
+    "category": "passeios",
+    "summary": "Queda ligada à trilha do Lázaro, com caminhada e subida. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+    "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://vargemgrande.pirenopolis.tur.br/",
+    "instagram": "",
+    "phone": "+55 62 99652-6857",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://vargemgrande.pirenopolis.tur.br/info",
+        "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Vargem Grande",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "vargem-grande-veu-noiva",
+    "name": "Cachoeira Véu de Noiva — Vargem Grande",
+    "category": "passeios",
+    "summary": "Queda de poço pequeno e profundo, indicada no material do atrativo para contemplação. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+    "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://vargemgrande.pirenopolis.tur.br/",
+    "instagram": "",
+    "phone": "+55 62 99652-6857",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://vargemgrande.pirenopolis.tur.br/info",
+        "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Vargem Grande",
+      "trilha"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "abade-cachoeira-canion",
+    "name": "Cachoeira do Cânion — Reserva do Abade",
+    "category": "passeios",
+    "summary": "Queda cercada por paredão rochoso no circuito do Abade. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+    "address": "Reserva Cachoeira do Abade — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeiradoabade.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeiradoabade.com.br/",
+        "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Reserva Cachoeira do Abade"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "abade-cachoeira-sossego",
+    "name": "Cachoeira do Sossego — Reserva do Abade",
+    "category": "passeios",
+    "summary": "Queda com poço profundo no circuito da Trilha do Vale. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+    "address": "Reserva Cachoeira do Abade — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeiradoabade.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeiradoabade.com.br/",
+        "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Reserva Cachoeira do Abade"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "abade-cachoeira-landi",
+    "name": "Cachoeira do Landi — Reserva do Abade",
+    "category": "passeios",
+    "summary": "Queda identificada pela árvore Landi junto ao poço. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+    "address": "Reserva Cachoeira do Abade — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://cachoeiradoabade.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://cachoeiradoabade.com.br/",
+        "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Reserva Cachoeira do Abade"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "parque-coqueiro-queda-coqueiro",
+    "name": "Cachoeira do Coqueiro — Parque do Coqueiro",
+    "category": "passeios",
+    "summary": "Queda com praia de areia e poço descrito pelo operador como raso. Faz parte do Parque do Coqueiro, junto à outra cachoeira e aos poços do mesmo complexo; a visitação segue as condições do atrativo principal.",
+    "address": "Parque do Coqueiro — Serra dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.cachoeiradocoqueiro.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.cachoeiradocoqueiro.com.br/",
+        "title": "Parque do Coqueiro — cachoeiras e trilhas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Parque do Coqueiro"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "parque-coqueiro-queda-garganta",
+    "name": "Cachoeira da Garganta — Parque do Coqueiro",
+    "category": "passeios",
+    "summary": "Queda entre rochas com poço profundo descrita no material do operador. Faz parte do Parque do Coqueiro, junto à outra cachoeira e aos poços do mesmo complexo; a visitação segue as condições do atrativo principal.",
+    "address": "Parque do Coqueiro — Serra dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.cachoeiradocoqueiro.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.cachoeiradocoqueiro.com.br/",
+        "title": "Parque do Coqueiro — cachoeiras e trilhas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "integrante de complexo",
+      "Parque do Coqueiro"
+    ],
+    "tenantId": null,
+    "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "voe-balao-piri",
+    "name": "Voe de Balão em Piri",
+    "category": "passeios",
+    "summary": "Operador de passeios de balão em Pirenópolis, com canal próprio de informações e agendamento. O local de encontro e as condições do voo devem ser confirmados com a equipe para a data escolhida.",
+    "address": "GO-431, km 25, s/n — endereço divulgado pelo operador",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://loja.voedebalaoempiri.com.br/",
+    "instagram": "https://www.instagram.com/voedebalaoempiri/",
+    "phone": "+55 62 99924-5800",
+    "whatsapp": "+55 62 99924-5800",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://imagedelivery.net/EafvxYlk8cSUsWEWsetEdQ/19dee99b-1b4c-4845-2155-99627248c200/w=1800",
+        "caption": "Imagem de apresentação na loja do operador",
+        "sourceUrl": "https://loja.voedebalaoempiri.com.br/",
+        "attribution": "Voe de Balão em Piri",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://loja.voedebalaoempiri.com.br/",
+        "title": "Voe de Balão em Piri — loja própria",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://loja.voedebalaoempiri.com.br/contato",
+        "title": "Voe de Balão em Piri — contato e endereço",
+        "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://pirenopolis.go.gov.br/experiencias-turisticas/",
+        "title": "Prefeitura — experiências turísticas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "2026-12-03",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "balonismo",
+      "passeio de balão",
+      "experiência",
+      "agendamento"
+    ],
+    "tenantId": null,
+    "internalNotes": "Cadastro informativo do operador; não houve validação de autorização aeronáutica, contratação ou reserva pela PirIA. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "espaco-hipico-bonsucesso-experiencia",
+    "name": "Espaço Hípico Bonsucesso — experiências equestres",
+    "category": "passeios",
+    "summary": "Espaço da Fazenda Bonsucesso relacionado pela Prefeitura entre as experiências turísticas de Pirenópolis. O telefone é o contato institucional divulgado; modalidades e condições de atendimento ainda exigem confirmação com o responsável.",
+    "address": "Fazenda Bonsucesso — zona rural",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99922-9298",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/experiencias-turisticas/",
+        "title": "Prefeitura — experiências turísticas",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "experiência equestre",
+      "turismo rural",
+      "Fazenda Bonsucesso",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Oferta de experiência distinta da ficha de hospedagem Pousada Espaço Hípico Bonsucesso. Não afirmar agenda de cavalgadas ou funcionamento sem confirmação própria. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "cipo-ecotur",
+    "name": "Cipó Ecotur",
+    "category": "servicos",
+    "summary": "Prestador de cicloturismo citado pelo guia turístico municipal, que associa o nome a roteiros de bicicleta na cidade e no entorno. O canal social divulgado é @cipoecotur; operação atual, equipamentos e roteiros dependem de confirmação.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/cipoecotur/",
+    "phone": "+55 62 9977-0410",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — cicloturismo e agências",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cicloturismo",
+      "bicicleta",
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "O domínio cipoecotur.com.br não respondeu nesta consulta. O número municipal tem oito dígitos locais; foi preservado como pista documental, sem acrescentar dígitos por suposição e sem converter para WhatsApp. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "experiences-in-pirenopolis",
+    "name": "Experiences in Pirenópolis",
+    "category": "servicos",
+    "summary": "Prestador de turismo de experiência em Pirenópolis citado no roteiro institucional da Rota dos Pireneus. O material divulga o canal @experiencesinpirenopolis; roteiros, contatos adicionais e condições atuais precisam ser confirmados.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/experiencesinpirenopolis/",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/experiencias-turisticas/",
+        "title": "Visite Pirenópolis — turismo de experiência e Rota dos Pireneus",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "turismo de experiência",
+      "Rota dos Pireneus",
+      "agência de turismo",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "cachoeira-caxiri-capela",
+    "name": "Cachoeira do Caxiri — Capela do Rio do Peixe",
+    "category": "passeios",
+    "summary": "Ponto natural no córrego Caxiri, na região da Capela do Rio do Peixe, descrito no levantamento do Serviço Geológico do Brasil. Regras atuais, autorização de acesso e condições de visita ainda precisam ser confirmadas.",
+    "address": "Capela do Rio do Peixe — zona rural de Pirenópolis",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://rigeo.sgb.gov.br/server/api/core/bitstreams/95392d31-65a5-4085-9c47-01f75ed5042e/content",
+        "title": "Serviço Geológico do Brasil — Geoparque Pireneus, córrego Caxiri",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "Capela do Rio do Peixe",
+      "ponto natural",
+      "acesso em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Referência geológica/documental, não confirmação de atrativo comercial em operação ou de livre acesso. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "cachoeira-sonrisal",
+    "name": "Cachoeira Sonrisal",
+    "category": "passeios",
+    "summary": "Ponto natural identificado no mapa turístico do relatório técnico municipal. Acesso, localização exata e eventuais restrições do parque precisam de confirmação pela gestão antes de uma visita.",
+    "address": "Região do Parque Estadual dos Pireneus",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+        "title": "Prefeitura — relatório técnico, mapa de povoados e atrativos",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "referência documental",
+      "acesso em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Manter em rascunho. Uma referência em mapa institucional não comprova livre acesso nem operação comercial atual. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "cachoeira-pedra-furada-candidata",
+    "name": "Cachoeira da Pedra Furada — referência municipal",
+    "category": "passeios",
+    "summary": "Nome registrado no mapa de atrativos do relatório municipal de 2022. Não foi localizado canal próprio suficiente para confirmar localização, visitação ou operação comercial.",
+    "address": "Zona rural de Pirenópolis — localização em conferência",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+        "title": "Prefeitura — relatório técnico, mapa de povoados e atrativos",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "referência documental",
+      "acesso em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Manter em rascunho. Uma referência em mapa institucional não comprova livre acesso nem operação comercial atual. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "cachoeira-segredo-candidata",
+    "name": "Cachoeira do Segredo — referência de Pirenópolis",
+    "category": "passeios",
+    "summary": "Nome registrado no mapa de atrativos do relatório municipal de 2022. Identificação, acesso e relação com os complexos naturais da região precisam ser conferidos; não confundir com o atrativo homônimo da Chapada dos Veadeiros.",
+    "address": "Zona rural de Pirenópolis — localização em conferência",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+        "title": "Prefeitura — relatório técnico, mapa de povoados e atrativos",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cachoeira",
+      "referência documental",
+      "acesso em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Manter em rascunho. Uma referência em mapa institucional não comprova livre acesso nem operação comercial atual. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-ariane-mesquita",
+    "name": "Ariane Mesquita",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99266-7260",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-aurelia-oliveira",
+    "name": "Aurélia de Oliveira",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99234-1427",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-cirillo-tovar",
+    "name": "Cirillo Tovar",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99624-1207",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-cristiano-costa",
+    "name": "Cristiano da Costa",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98420-2901",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-deborah-cristina",
+    "name": "Déborah Cristina",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98567-7611",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-fabio-arraes",
+    "name": "Fábio Arraes",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99413-7220",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-flavio-pereira",
+    "name": "Flávio Pereira",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99366-6267",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-gabriel-batista",
+    "name": "Gabriel Batista",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98198-2986",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-henrique-costa",
+    "name": "Henrique da Costa",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99218-0915",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-joao-batista",
+    "name": "João Batista",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99340-5041",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-jose-carlos",
+    "name": "José Carlos",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99661-9146",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-lara-castro",
+    "name": "Lara Castro",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99145-1874",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-maria-eugenia",
+    "name": "Maria Eugênia",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 98487-6705",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-mateus-cosac",
+    "name": "Mateus Cosac",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 61 99321-9389",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-mauro-cruz",
+    "name": "Mauro Cruz",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-3348",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-nicodemos-pireneus",
+    "name": "Nicodemos Pireneus",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99394-9223",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-padilha-fernandes",
+    "name": "Padilha Fernandes",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-2998",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-paulo-aquino",
+    "name": "Paulo Aquino",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99233-2079",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-rogerio-thadeu",
+    "name": "Rogério Thadeu",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99201-5319",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-ronaldo-dinis",
+    "name": "Ronaldo Dinis",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99222-7888",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-rubens-gomes",
+    "name": "Rubens Gomes",
+    "category": "servicos",
+    "summary": "Guia de turismo relacionado pela Prefeitura de Pirenópolis para contato profissional. Especialidades, roteiros e condições de atendimento ainda precisam ser confirmados com o prestador.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99962-6559",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/guias-e-agencias-de-turismo/",
+        "title": "Prefeitura — guias de turismo",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Contato profissional publicado em diretório institucional, sem ligação, validação de credenciamento vigente ou autorização comercial. Não unir automaticamente este cadastro pessoal a agência que compartilhe o telefone. A grafia do nome varia entre listas institucionais em alguns casos. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  },
+  {
+    "id": "guia-turismo-luiz-triers",
+    "name": "Luiz Triers",
+    "category": "servicos",
+    "summary": "Guia relacionado no guia turístico municipal de Pirenópolis para contato profissional. Roteiros, especialidades, credenciamento vigente e condições de atendimento precisam ser confirmados diretamente.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99447-9557",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo municipal — guias turísticos",
+        "checkedAt": "2026-12-03"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "guia de turismo",
+      "prestador local",
+      "cadastro em conferência"
+    ],
+    "tenantId": null,
+    "internalNotes": "Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+  }
+]

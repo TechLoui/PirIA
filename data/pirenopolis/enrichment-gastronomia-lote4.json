@@ -1,0 +1,134 @@
+[
+  {
+    "id": "geo-3a778ebd6a002f02fed5",
+    "photos": [
+      {
+        "url": "https://www.pirilounge.com.br/images/geral/Pirilounge.jpg",
+        "caption": "Entrada do Piri Lounge conforme imagem de apresentação do site próprio",
+        "sourceUrl": "https://www.pirilounge.com.br/",
+        "attribution": "Piri Lounge / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://www.pirilounge.com.br/images/geral/Pirilounge_50.jpg",
+        "caption": "Palco e paisagem apresentados pelo site do Piri Lounge",
+        "sourceUrl": "https://www.pirilounge.com.br/",
+        "attribution": "Piri Lounge / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.pirilounge.com.br/",
+        "title": "Site próprio — referência de mídia para revisão",
+        "checkedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "guia-calliandra-gastronomia-bistro-adega",
+    "photos": [
+      {
+        "url": "https://static.wixstatic.com/media/997425_10733419ce63453a8492104c6a908dd7~mv2.jpeg",
+        "caption": "Imagem de apresentação do Empório & Adega Calliandra na página própria",
+        "sourceUrl": "https://www.calliandragastronomia.com.br/emporio-adega",
+        "attribution": "Empório Adega | Calliandra Gastronomia | Pirenópolis / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://static.wixstatic.com/media/997425_778b8cba1567481dbbf0bf420d0d58c2~mv2.jpeg",
+        "caption": "Vinho Calliandra apresentado no catálogo próprio do empório",
+        "sourceUrl": "https://www.calliandragastronomia.com.br/emporio-adega",
+        "attribution": "Empório Adega | Calliandra Gastronomia | Pirenópolis / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.calliandragastronomia.com.br/emporio-adega",
+        "title": "Site próprio — referência de mídia para revisão",
+        "checkedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-serra-colonial-bistro-da-serra",
+    "photos": [
+      {
+        "url": "https://serracolonial.com.br/wp-content/uploads/2026/03/img1-1024x419.jpg",
+        "caption": "Imagem de apresentação da Serra Colonial no site próprio; conteúdo visual a conferir",
+        "sourceUrl": "https://serracolonial.com.br/",
+        "attribution": "Serra Colonial / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://serracolonial.com.br/wp-content/uploads/2026/03/cr1-3.jpg",
+        "caption": "Imagem da galeria da Serra Colonial; conteúdo visual a conferir",
+        "sourceUrl": "https://serracolonial.com.br/",
+        "attribution": "Serra Colonial / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://serracolonial.com.br/",
+        "title": "Site próprio — referência de mídia para revisão",
+        "checkedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-casa-studart-cachacaria",
+    "photos": [
+      {
+        "url": "https://casastudart.com.br/wp-content/themes/casa-studart-visual-aprovado/assets/img/porao-casa-studart.jpg",
+        "caption": "Porão e barris apresentados pelo site da Casa Studart",
+        "sourceUrl": "https://www.casastudart.com.br/",
+        "attribution": "Casa Studart / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://www.casastudart.com.br/",
+        "title": "Site próprio — referência de mídia para revisão",
+        "checkedAt": "2026-12-03"
+      }
+    ]
+  },
+  {
+    "id": "guia-cervejaria-santa-dica",
+    "photos": [
+      {
+        "url": "https://cdn.prod.website-files.com/6194c118e0ffc03b96c096b8/6194c118e0ffc0a264c096dd_WhatsApp%20Image%202019-08-27%20at%2020.34.png",
+        "caption": "Imagem de galeria publicada pela Cervejaria Santa Dica, identificada na URL como registro de 2019",
+        "sourceUrl": "https://cervejasantadica.webflow.io/",
+        "attribution": "Cervejaria Santa Dica - Pirenópolis Goiás / site próprio",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://cervejasantadica.webflow.io/",
+        "title": "Site próprio — referência de mídia para revisão",
+        "checkedAt": "2026-12-03"
+      }
+    ]
+  }
+]
