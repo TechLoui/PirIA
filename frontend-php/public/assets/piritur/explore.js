@@ -289,7 +289,7 @@
         chip.setAttribute('aria-pressed', String(selected));
       });
       const title = document.getElementById('discover-title'), eyebrow = document.getElementById('discover-eyebrow');
-      if (title) title.textContent = state.audience === 'partners' ? 'Encontros com quem faz parte.' : 'Qual Piri você quer viver?';
+      if (title) title.textContent = state.audience === 'partners' ? 'Seu próximo encontro em Piri.' : 'Qual Piri você quer viver?';
       if (eyebrow) eyebrow.textContent = state.audience === 'partners' ? 'PARCEIROS DO PIRITUR' : 'EXPLORE O CATÁLOGO DE PIRI';
     }
 
@@ -350,11 +350,10 @@
       else if (isEmpty) {
         const message = node('div', 'discover-empty');
         message.classList.add('discover-feedback');
-        message.append(node('h3', '', state.audience === 'partners' ? 'Novos encontros estão chegando.' : 'Vamos tentar outro caminho?'), node('p', '', state.audience === 'partners' ? 'Estamos preparando os destaques dos parceiros. Enquanto isso, explore os lugares do catálogo de Piri.' : 'Nenhum lugar encontrado. Tente outro nome ou escolha uma categoria diferente.'));
+        message.append(node('h3', '', state.audience === 'partners' ? 'Piri tem muito para descobrir.' : 'Vamos tentar outro caminho?'), node('p', '', state.audience === 'partners' ? 'Explore lugares, sabores e experiências no catálogo da cidade.' : 'Nenhum lugar encontrado. Tente outro nome ou escolha uma categoria diferente.'));
         if (state.audience === 'partners') {
-          const explore = node('button', 'button button-forest', 'Explorar todos os lugares'); explore.type = 'button';
+          const explore = node('button', 'button button-forest', 'Explorar Pirenópolis'); explore.type = 'button';
           explore.addEventListener('click', () => applyFilters({ q: '', category: state.category, audience: 'all' })); message.append(explore);
-          const join = node('a', 'empty-partner-link', 'Seu negócio no PiriTur'); join.href = '/piria/'; message.append(join);
         }
         results.append(message);
       }
