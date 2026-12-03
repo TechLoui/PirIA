@@ -74,10 +74,33 @@
     card.append(element('div', { class: 'pa-table-scroll' }, table));
     return card;
   }
+  function boletoCard(data, actions) {
+    const summary = data.boletoSummary || {}, available = summary.available === true;
+    const amount = value => available ? money(value) : '—';
+    const tile = (label, value, note, kind = '') => element('div', { class: 'pa-boleto-tile ' + kind }, element('p', {}, label), element('strong', {}, value), element('small', {}, note));
+    const card = element('section', { class: 'pa-card pa-boletos-card', 'aria-label': 'Boletos conferidos' },
+      element('div', { class: 'pa-section-heading' }, element('div', {}, element('h2', {}, 'Boletos conferidos'), element('p', {}, 'Cobranças avulsas da PiriTur, separadas das faturas de assinatura.'))),
+      element('div', { class: 'pa-boleto-metrics' },
+        tile('Confirmados no período', amount(summary.confirmedAmountCents), available ? count(summary.confirmedCount) + ' com pagamento confirmado em produção' : 'Histórico indisponível', 'confirmed'),
+        tile('Em aberto', amount(summary.pendingAmountCents), available ? count(summary.pendingCount) + ' com vencimento neste período' : 'Nenhum valor estimado'),
+        tile('Emitidos no recorte', available ? count(summary.issued) : '—', 'Por vencimento ou primeira confirmação')),
+      element('p', { class: 'pa-boleto-basis' }, 'Os confirmados usam a data da primeira conferência no PiriTur, e não a data bancária do pagamento. Testes, cancelados e contestados ficam fora dos totais.'));
+    const rows = available && Array.isArray(data.clients) ? data.clients.filter(row => row.boletoSummary?.issued || row.boletoSummary?.confirmedCount || row.boletoSummary?.pendingCount) : [];
+    if (rows.length) {
+      const table = element('table', { class: 'pa-table pa-boleto-table' }, element('thead', {}, element('tr', {}, ['Cliente', 'Conferidos', 'Em aberto', ''].map(label => element('th', { scope: 'col' }, label)))));
+      table.append(element('tbody', {}, rows.map(row => element('tr', {},
+        element('td', {}, element('button', { type: 'button', class: 'pa-client-name', onClick: () => actions.viewClient(row.id) }, row.name || 'Cliente')),
+        element('td', { class: 'pa-amount-positive' }, money(row.boletoSummary.confirmedAmountCents)),
+        element('td', {}, money(row.boletoSummary.pendingAmountCents)),
+        element('td', {}, button('Ver relatório', () => actions.reportClient(row.id), 'secondary small'))))));
+      card.append(element('div', { class: 'pa-table-scroll' }, table));
+    }
+    return card;
+  }
   function csv(data) {
     const escape = value => '"' + String(value ?? '').replace(/^[=+@-]/, text => "'" + text).replace(/"/g, '""') + '"';
     const cash = value => ((Number.isSafeInteger(value) ? value : 0) / 100).toFixed(2).replace('.', ',');
-    const rows = [['Cliente', 'Situação', 'Plano', 'Mensalidade BRL', 'Recebido BRL', 'Em aberto BRL', 'Em atraso BRL', 'Locais publicados', 'Período inicial', 'Período final'], ...(data.clients || []).map(client => [client.name, statusLabels[client.status] || client.status, client.planName, cash(client.monthlyAmount), cash(client.receivedAmount), cash(client.openAmount), cash(client.overdueAmount), client.publishedBusinesses || 0, data.period?.from, data.period?.to])];
+    const rows = [['Cliente', 'Situação', 'Plano', 'Mensalidade BRL', 'Recebido em faturas BRL', 'Em aberto em faturas BRL', 'Em atraso em faturas BRL', 'Boletos confirmados BRL (primeira conferência)', 'Boletos em aberto BRL', 'Boletos confirmados quantidade', 'Locais publicados', 'Período inicial', 'Período final'], ...(data.clients || []).map(client => [client.name, statusLabels[client.status] || client.status, client.planName, cash(client.monthlyAmount), cash(client.receivedAmount), cash(client.openAmount), cash(client.overdueAmount), client.boletoSummary?.available ? cash(client.boletoSummary.confirmedAmountCents) : '', client.boletoSummary?.available ? cash(client.boletoSummary.pendingAmountCents) : '', client.boletoSummary?.available ? client.boletoSummary.confirmedCount : '', client.publishedBusinesses || 0, data.period?.from, data.period?.to])];
     const blob = new Blob(['\uFEFF' + rows.map(row => row.map(escape).join(';')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const href = URL.createObjectURL(blob), link = element('a', { href, download: 'piritur-clientes-' + data.period.from + '-' + data.period.to + '.csv' });
     document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(href), 1000);
@@ -106,6 +129,7 @@
       const scope = client.value ? tenants.find(tenant => tenant.id === client.value)?.name || 'Cliente selecionado' : 'Todos os clientes';
       children.push(element('div', { class: 'pa-scope-summary' }, element('span', {}, scope), element('span', {}, date(data.period?.from) + ' a ' + date(data.period?.to)), element('span', {}, 'Base mensal contratada: ', element('strong', {}, money(metrics.recurringPlanAmount)))));
       const note = coverage(data); if (note) children.push(note);
+      children.push(boletoCard(data, act));
       if (page === 'overview') {
         children.push(element('div', { class: 'pa-dashboard-grid' }, chart(data), element('section', { class: 'pa-card pa-piria-card' }, element('p', { class: 'eyebrow' }, 'PIRIA · A ASSISTENTE DO PIRITUR'), element('h2', {}, 'O conhecimento que recebe Piri.'), element('p', {}, 'Gerencie os lugares, revise as informações e prepare o conteúdo que ajuda cada visitante a descobrir a cidade.'), element('div', { class: 'pa-piria-total' }, element('strong', {}, count(metrics.publishedBusinesses)), element('span', {}, 'locais publicados')), button('Gerenciar a PirIA', act.openCatalogue, 'secondary'))));
       } else if (page === 'relatorios') children.push(element('div', { class: 'pa-dashboard-grid pa-equal-charts' }, chart(data), chart(data, 'chat')));

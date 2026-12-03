@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v10',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v11',
     [switch]$Check
 )
 
@@ -15,7 +15,7 @@ $piriturPrivatePolicy = "Require all denied" + [Environment]::NewLine
 $piriturMaxBytes = 50MB
 
 if (!$piriturOutput.StartsWith($piriturOutputRoot + [System.IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) {
-    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v11 para outra versao.'
+    throw 'A entrega deve ficar dentro de output/. Use -OutDirectory output/PiriTur-Site-Hostinger-v12 para outra versao.'
 }
 
 Add-Type -AssemblyName System.IO.Compression
@@ -46,19 +46,20 @@ function Test-PiriTurPublicEntry([string]$Entry) {
     if ($Entry.Contains('..') -or $Entry.Contains('\') -or $Entry.StartsWith('/')) { return $false }
     $piriturFixed = @(
         'index.php', '.htaccess', '.user.ini',
+        'cadastro/index.php', 'cadastro/api.php',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
         'piria/api/catalogue.php', 'piria/api/chat.php',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
-    return $Entry -cmatch '^(?:assets/piritur|piria/assets)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:css|js|webp|png|jpe?g|svg|woff2?|ico)$' `
+    return $Entry -cmatch '^(?:assets/piritur|piria/assets|cadastro/assets)/(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_.-]+\.(?:css|js|webp|png|jpe?g|svg|woff2?|ico)$' `
         -or $Entry -cmatch '^assets/piritur/fonts/[A-Za-z0-9_-]+-OFL\.txt$'
 }
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/ChatGateway.php', 'piria/_app/.htaccess'
+        'piria/_app/CatalogueGateway.php', 'piria/_app/ChatGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/.htaccess'
     )
 }
 
@@ -88,6 +89,7 @@ function Get-PiriTurInput([string]$Source, [string]$Entry) {
 function Get-PiriTurInputs {
     $piriturRequired = @(
         'index.php', '.htaccess', '.user.ini',
+        'cadastro/index.php', 'cadastro/api.php', 'cadastro/assets/client-registration.js', 'cadastro/assets/client-registration.css',
         'assets/piritur/site.css', 'assets/piritur/site.js', 'assets/piritur/explore.js',
         'assets/piritur/brand/piritur.webp', 'assets/piritur/credits.json',
         'assets/piritur/photos/casario.webp', 'assets/piritur/photos/cidade.webp',
@@ -131,7 +133,7 @@ function Get-PiriTurInputs {
             }
             $piriturRelative = $piriturItem.FullName.Substring($piriturPublic.Length + 1).Replace([char]92, [char]47)
             if ($piriturItem.PSIsContainer) {
-                if ($piriturRelative -cnotmatch '^(?:assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*)$') {
+                if ($piriturRelative -cnotmatch '^(?:assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets)$') {
                     throw ('Pasta fora do escopo publico: ' + $piriturRelative)
                 }
                 $piriturDirectories.Push($piriturItem.FullName)
@@ -143,7 +145,7 @@ function Get-PiriTurInputs {
             $piriturInputs.Add((Get-PiriTurInput $piriturItem.FullName $piriturRelative))
         }
     }
-    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php')) {
+    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'RegistrationGateway.php')) {
         $piriturSource = Join-Path $piriturRoot ('frontend-php/src/' + $piriturGateway)
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))
@@ -201,7 +203,7 @@ if ($Check) {
     return
 }
 if ((Test-Path -LiteralPath $piriturOutput) -or (Test-Path -LiteralPath $piriturZip)) {
-    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v11 para outra versao.'
+    throw 'Essa versao de entrega ja existe. Nada foi apagado. Use -OutDirectory output/PiriTur-Site-Hostinger-v12 para outra versao.'
 }
 [System.IO.Directory]::CreateDirectory($piriturOutput) | Out-Null
 foreach ($piriturInput in $piriturInputs) {

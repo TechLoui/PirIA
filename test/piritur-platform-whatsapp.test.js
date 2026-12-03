@@ -1,0 +1,155 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { EventEmitter } from 'node:events';
+import { randomBytes } from 'node:crypto';
+import { createMemoryRepository } from '../src/nagabot/repository.js';
+import { createVault } from '../src/nagabot/vault.js';
+import { createPlatformWhatsApp } from '../src/nagabot/platform-whatsapp.js';
+
+const settle = async () => { for (let step = 0; step < 4; step++) await new Promise(resolve => setImmediate(resolve)); };
+function clock() {
+  let value = Date.parse('2026-12-03T12:00:00.000Z'), number = 0; const pending = new Map();
+  return { now: () => value, set: next => { value = next; }, timers: { setTimeout(fn, delay) { const id = { number: ++number, unref() {} }; pending.set(id, { fn, at: value + delay }); return id; }, clearTimeout(id) { pending.delete(id); } }, async advance(ms) { value += ms; for (const [id, task] of [...pending]) if (task.at <= value) { pending.delete(id); task.fn(); } await settle(); }, count: () => pending.size };
+}
+function sdkFixture() {
+  const sockets = [], sends = [], loads = []; let sendError = null, createCount = 0;
+  const BufferJSON = { replacer: (_key, value) => Buffer.isBuffer(value) || value instanceof Uint8Array || value?.type === 'Buffer' ? { type: 'Buffer', data: Buffer.from(value?.data || value).toString('base64') } : value, reviver: (_key, value) => value?.type === 'Buffer' ? Buffer.from(value.data, 'base64') : value };
+  const sdk = { logger: { trace() {}, debug() {}, info() {}, warn() {}, error() {}, child() { return this; } }, qrToDataURL: async value => 'data:image/png;base64,' + Buffer.from(value).toString('base64'), baileys: {
+    BufferJSON, initAuthCreds: () => ({ registered: false, privateKey: Buffer.from('private-auth-unit-only'), generation: ++createCount }),
+    proto: { Message: { AppStateSyncKeyData: { fromObject: value => ({ ...value, convertedBySdk: true }) } } },
+    fetchLatestBaileysVersion: async () => ({ version: [2, 3000, 123456] }),
+    Browsers: { ubuntu: value => ['Ubuntu', value, '1.0'] }, DisconnectReason: { loggedOut: 401, connectionReplaced: 440, badSession: 500, restartRequired: 515 },
+    default(options) {
+      const socket = { options, ev: new EventEmitter(), user: { id: '5562999999999:2@s.whatsapp.net' }, ended: 0, loggedOut: 0,
+        async sendMessage(jid, body) { sends.push({ jid, body }); if (sendError) throw sendError; return { key: { id: 'MESSAGE_' + sends.length } }; },
+        async logout() { this.loggedOut++; }, end() { this.ended++; } };
+      sockets.push(socket); return socket;
+    },
+  } };
+  return { sockets, sends, loads, sdk, loadSdk: async () => { loads.push(true); return sdk; }, failSend: value => { sendError = value; }, created: () => createCount };
+}
+function fixture(overrides = {}) {
+  const repository = overrides.repository || createMemoryRepository(), vault = overrides.vault || createVault({ masterKey: randomBytes(32) }), time = overrides.time || clock(), transport = overrides.transport || sdkFixture();
+  const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: true, ...transport, now: time.now, timers: time.timers, ...overrides });
+  return { repository, vault, time, transport, whatsapp };
+}
+async function connected(env) { await env.whatsapp.connect(); env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'open' }); await settle(); assert.equal(env.whatsapp.status().status, 'connected'); }
+
+test('construction, status, disabled/demo and unused resume perform no SDK or network work', async () => {
+  const env = fixture(); assert.equal(env.whatsapp.status().configured, true); assert.equal(env.transport.loads.length, 0);
+  await env.whatsapp.resume(); assert.equal(env.transport.loads.length, 0); assert.equal(env.transport.sockets.length, 0);
+  assert.equal(await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'), null);
+  for (const options of [{ enabled: false }, { demo: true }]) {
+    const whatsapp = createPlatformWhatsApp({ repository: env.repository, vault: env.vault, loadSdk: env.transport.loadSdk, ...options });
+    assert.equal(whatsapp.status().configured, false); await whatsapp.resume(); await assert.rejects(whatsapp.connect(), { code: 'PLATFORM_WHATSAPP_NOT_CONFIGURED' }); await whatsapp.close();
+  }
+  assert.equal(env.transport.loads.length, 0); await env.whatsapp.close();
+});
+
+test('concurrent connect creates one socket and stores encrypted credentials before awaiting a QR code', async () => {
+  const env = fixture(); await Promise.all([env.whatsapp.connect(), env.whatsapp.connect(), env.whatsapp.connect()]);
+  assert.equal(env.transport.loads.length, 1); assert.equal(env.transport.sockets.length, 1);
+  assert.equal(env.whatsapp.status().status, 'connecting');
+  const credentials = await env.repository.listPlatformCommunicationRecords('whatsapp-auth'); assert.equal(credentials.length, 1);
+  assert.equal(JSON.stringify(credentials).includes('private-auth-unit-only'), false);
+  assert.equal(env.transport.sockets[0].options.printQRInTerminal, false); assert.equal(env.transport.sockets[0].options.syncFullHistory, false);
+  await env.whatsapp.close(); assert.equal(env.time.count(), 0);
+});
+
+test('QR remains memory-only, expires, and is cleared after a durable connected event with a masked phone', async () => {
+  const env = fixture({ qrTtlMs: 40 }); await env.whatsapp.connect(); const current = env.transport.sockets[0];
+  current.ev.emit('connection.update', { qr: 'private-qr-unit-only' }); await settle();
+  assert.equal(env.whatsapp.status().status, 'qr'); assert.match(env.whatsapp.status().qrDataUrl, /^data:image\/png;base64,/);
+  assert.equal(JSON.stringify(await env.repository.listPlatformCommunicationRecords('whatsapp-auth')).includes('private-qr-unit-only'), false);
+  await env.time.advance(41); assert.equal(env.whatsapp.status().qrDataUrl, null); assert.equal(env.whatsapp.status().status, 'connecting');
+  current.ev.emit('connection.update', { qr: 'another-private-qr' }); await settle(); current.ev.emit('connection.update', { connection: 'open' }); await settle();
+  assert.equal(env.whatsapp.status().status, 'connected'); assert.equal(env.whatsapp.status().qrDataUrl, null); assert.equal(env.whatsapp.status().phoneMasked, '+** *****-9999');
+  assert.equal(JSON.stringify(env.whatsapp.status()).includes('5562999999999'), false); await env.whatsapp.close();
+});
+
+test('keys and credential Buffers survive an encrypted restart; close releases lease without logging out', async () => {
+  const env = fixture(); await connected(env); const first = env.transport.sockets[0];
+  await first.options.auth.keys.set({ session: { 'unit-key:1': { bytes: Buffer.from([1,2,3]), counter: 2 } }, 'app-state-sync-key': { 'app-key': { keyData: Buffer.from([4,5,6]) } } });
+  first.options.auth.creds.registered = true; first.ev.emit('creds.update', {}); await settle();
+  const initialState = await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state');
+  await env.whatsapp.close(); assert.equal(first.loggedOut, 0); assert.ok(first.ended > 0);
+  const closedState = await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.equal(closedState.desiredConnection, true); assert.equal(closedState.lease, null);
+  const restarted = fixture({ repository: env.repository, vault: env.vault, time: env.time }); await restarted.whatsapp.resume();
+  const next = restarted.transport.sockets[0]; assert.equal(next.options.auth.creds.registered, true); assert.deepEqual(next.options.auth.creds.privateKey, Buffer.from('private-auth-unit-only'));
+  assert.equal(restarted.transport.created(), 0); assert.equal((await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state')).authGeneration, initialState.authGeneration);
+  assert.deepEqual((await next.options.auth.keys.get('session', ['unit-key:1']))['unit-key:1'].bytes, Buffer.from([1,2,3]));
+  const appKey = (await next.options.auth.keys.get('app-state-sync-key', ['app-key']))['app-key']; assert.equal(appKey.convertedBySdk, true); assert.deepEqual(appKey.keyData, Buffer.from([4,5,6]));
+  await next.options.auth.keys.set({ session: { 'unit-key:1': null } }); assert.equal((await next.options.auth.keys.get('session', ['unit-key:1']))['unit-key:1'], null);
+  await restarted.whatsapp.close();
+});
+
+test('durable lease excludes another instance and a later lease fences stale auth writes and sends', async () => {
+  const first = fixture(); await connected(first);
+  const second = fixture({ repository: first.repository, vault: first.vault, time: first.time });
+  await assert.rejects(second.whatsapp.connect(), { code: 'PLATFORM_WHATSAPP_LEASE_HELD' }); assert.equal(second.transport.loads.length, 0);
+  const prior = await first.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); first.time.set(Date.parse(prior.lease.expiresAt) + 1);
+  await second.whatsapp.connect(); second.transport.sockets[0].ev.emit('connection.update', { connection: 'open' }); await settle();
+  await assert.rejects(first.transport.sockets[0].options.auth.keys.set({ session: { stale: { key: Buffer.from([9]) } } }), { code: 'PLATFORM_WHATSAPP_PERSISTENCE_FAILED' });
+  assert.equal(first.whatsapp.status().status, 'error'); assert.ok(first.transport.sockets[0].ended > 0);
+  await assert.rejects(first.whatsapp.sendText({ phone: '62999999999', text: 'Não enviar', idempotencyKey: 'stale-send' })); assert.equal(first.transport.sends.length, 0);
+  assert.equal(second.whatsapp.status().status, 'connected'); await first.whatsapp.close(); await second.whatsapp.close();
+});
+
+test('auth persistence failure blocks connection and later sends without leaking provider errors', async () => {
+  const env = fixture(), update = env.repository.updatePlatformCommunicationRecord.bind(env.repository);
+  env.repository.updatePlatformCommunicationRecord = (kind, ...rest) => { if (kind === 'whatsapp-auth') throw Error('secret raw failure'); return update(kind, ...rest); };
+  await env.whatsapp.connect(); assert.equal(env.transport.sockets.length, 0); assert.equal(env.whatsapp.status().status, 'error'); assert.equal(JSON.stringify(env.whatsapp.status()).includes('secret'), false);
+  await assert.rejects(env.whatsapp.sendText({ phone: '62999999999', text: 'Não enviar', idempotencyKey: 'failed-auth' })); assert.equal(env.transport.sends.length, 0); await env.whatsapp.close();
+});
+
+test('send idempotency is durable, conflicts reject, and the ledger never exposes message text or phone', async () => {
+  const env = fixture(); await connected(env);
+  const input = { phone: '+55 62 99999-9999', text: 'Mensagem privada de teste', idempotencyKey: 'same-send-key' };
+  const parallel = await Promise.allSettled([env.whatsapp.sendText(input), env.whatsapp.sendText(input)]);
+  assert.ok(parallel.some(value => value.status === 'fulfilled')); assert.equal(env.transport.sends.length, 1);
+  const result = await env.whatsapp.sendText(input); assert.deepEqual(result, { messageId: 'MESSAGE_1', accepted: true }); assert.equal(env.transport.sends.length, 1);
+  await assert.rejects(env.whatsapp.sendText({ ...input, text: 'Outro texto' }), { code: 'PLATFORM_WHATSAPP_IDEMPOTENCY_CONFLICT' });
+  const wire = JSON.stringify(await env.repository.listPlatformCommunicationRecords('whatsapp-auth')); assert.equal(wire.includes(input.text), false); assert.equal(wire.includes('5562999999999'), false);
+  for (const phone of ['123@g.us', '+1 212 555 5555', 'abc']) await assert.rejects(env.whatsapp.sendText({ ...input, phone }));
+  assert.equal(env.transport.sends.length, 1); await env.whatsapp.close();
+});
+
+test('uncertain sends remain reserved across restart and are never automatically repeated', async () => {
+  const env = fixture(); await connected(env); env.transport.failSend(Error('wire outcome unknown'));
+  const input = { phone: '62999999999', text: 'Cobrança de teste, sem envio externo', idempotencyKey: 'uncertain' };
+  await assert.rejects(env.whatsapp.sendText(input), { code: 'PLATFORM_WHATSAPP_SEND_UNCERTAIN', requestMayHaveSucceeded: true });
+  await assert.rejects(env.whatsapp.sendText(input), { code: 'PLATFORM_WHATSAPP_SEND_UNCERTAIN' }); assert.equal(env.transport.sends.length, 1);
+  await env.whatsapp.close(); const restarted = fixture({ repository: env.repository, vault: env.vault, time: env.time }); await connected(restarted);
+  await assert.rejects(restarted.whatsapp.sendText(input), { code: 'PLATFORM_WHATSAPP_SEND_UNCERTAIN' }); assert.equal(restarted.transport.sends.length, 0); await restarted.whatsapp.close();
+});
+
+test('explicit disconnect logs out, disables resume and replaces the reachable auth generation', async () => {
+  const env = fixture(); await connected(env); const previous = await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state');
+  await env.whatsapp.disconnect(); assert.equal(env.transport.sockets[0].loggedOut, 1); assert.equal(env.whatsapp.status().status, 'disconnected');
+  const next = await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.equal(next.desiredConnection, false); assert.notEqual(next.authGeneration, previous.authGeneration); assert.equal(next.lease, null);
+  await env.whatsapp.resume(); assert.equal(env.transport.sockets.length, 1); await env.whatsapp.close();
+});
+
+test('reconnect is bounded and terminal logout clears the reachable session without starting another socket', async () => {
+  const env = fixture(); await env.whatsapp.connect();
+  for (const delay of [1000,2000,4000,8000]) { env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 408 } } } }); await settle(); await env.time.advance(delay); }
+  assert.equal(env.transport.sockets.length, 5);
+  env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 408 } } } }); await settle();
+  assert.equal(env.whatsapp.status().status, 'disconnected'); assert.equal((await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state')).desiredConnection, false);
+  await env.time.advance(30000); assert.equal(env.transport.sockets.length, 5); await env.whatsapp.close();
+  const terminal = fixture(); await terminal.whatsapp.connect(); const before = await terminal.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state');
+  terminal.transport.sockets[0].ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 401 } } } }); await settle();
+  const after = await terminal.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.notEqual(after.authGeneration, before.authGeneration); assert.equal(after.desiredConnection, false); assert.equal(terminal.whatsapp.status().status, 'disconnected'); await terminal.whatsapp.close();
+});
+
+test('closing an instance during SDK loading cannot create a late socket or allow a simultaneous reconnect', async () => {
+  const fixtureSdk = sdkFixture(); let release;
+  const barrier = new Promise(resolve => { release = resolve; });
+  const env = fixture({ transport: fixtureSdk, loadSdk: async () => { await barrier; return fixtureSdk.sdk; } });
+  const connecting = env.whatsapp.connect(); await settle();
+  const closing = env.whatsapp.close();
+  await assert.rejects(env.whatsapp.connect(), { code: 'PLATFORM_WHATSAPP_BUSY' });
+  release(); await connecting; await closing;
+  assert.equal(fixtureSdk.sockets.length, 0); assert.equal(env.whatsapp.status().status, 'disconnected'); assert.equal(env.time.count(), 0);
+  const persisted = await env.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.equal(persisted.lease, null); assert.equal(persisted.desiredConnection, true);
+});

@@ -77,7 +77,7 @@ export function createIpagBillingAdapter({ apiId, apiKey, environment = 'sandbox
           if (!externalCustomerId) throw invalid();
           const remoteStatus = ['pending', 'paid', 'overdue'].includes(attributes.status) ? attributes.status : 'requires_review';
           return { externalSubscriptionId: String(subscriptionId), externalCustomerId, externalPlanId: id(attributes.plan?.id) || '',
-            amountCents: cents(attributes.amount), currency: 'BRL', monthly: attributes.interval === 'month' && Number(attributes.frequency) === 1,
+            amountCents: cents(attributes.amount), currency: 'BRL', monthly: attributes.frequency === 'monthly' && [1, '1'].includes(attributes.interval) || attributes.interval === 'month' && [1, '1'].includes(attributes.frequency),
             isActive: attributes.is_active, status: attributes.is_active ? remoteStatus : 'inactive',
             paymentUrl: safePaymentUrl(attributes.links?.payment, environment), nextDueDate: date(attributes.next_due_date), lastInvoice: invoice(attributes.last_invoice, String(subscriptionId)),
           };

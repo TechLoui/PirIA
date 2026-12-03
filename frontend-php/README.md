@@ -1,3 +1,9 @@
+# Cadastro de clientes — 03/12/2026
+
+O pacote completo PiriTur-Site-Hostinger-v11 inclui `/cadastro/`: formulário em cinco etapas por link individual, com token no fragmento e no cabeçalho da consulta, sem dados fiscais na URL ou no armazenamento do navegador. O PHP encaminha somente para o endpoint fixo da plataforma. O cliente preenche negócio, responsável, CPF/CNPJ, endereço e conferência; a gestão revisa e aprova na central. Nenhum boleto ou acesso é criado por enviar o formulário. A aprovação cria cliente/CRM com acesso ainda pendente de configuração.
+
+São 77 arquivos no pacote completo. O módulo RegistrationGateway fica protegido em `piria/_app/`, junto aos demais gateways. Dez grupos de testes PHP e testes de interface/HTTP cobrem os dados públicos, origem, limites e proteção contra duplicação. O backend e a central de WhatsApp são publicados no Railway; o formulário PHP exige o upload da v11 na Hostinger. O pacote isolado da apresentação PirIA permanece na v23.
+
 # Revisão v23 — capa mobile com mais paisagem
 
 A capa mobile reduz o mascarado para 58vw, limitado a 300px, à esquerda e com os chifres inteiros. A montagem de Piri ganha uma área própria no alto; ponte e cachoeira ficam visíveis à direita. Título, descrição e ações são centralizados na base sobre uma transição azul, sem a faixa branca. O balão da assistente passa a 48px quando está próximo da ação principal. A composição de desktop foi preservada.

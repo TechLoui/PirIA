@@ -3,7 +3,7 @@
   "build": {
     "builder": "DOCKERFILE",
     "dockerfilePath": "Dockerfile",
-    "watchPatterns": ["/src/**", "/public/**", "/data/pirenopolis/**", "/package.json", "/package-lock.json", "/Dockerfile", "/railway.json"]
+    "watchPatterns": ["/src/**", "/public/**", "/data/pirenopolis/**", "/data/piritur-prospects-initial.json", "/package.json", "/package-lock.json", "/Dockerfile", "/railway.json"]
   },
   "deploy": {
     "startCommand": "node src/nagabot/start.js",

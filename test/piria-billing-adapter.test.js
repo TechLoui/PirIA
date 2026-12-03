@@ -5,6 +5,12 @@ import { createIpagBillingAdapter, createConfiguredIpagBillingAdapter, verifyIpa
 const config = { apiId: 'example-id', apiKey: 'dummy-secret-key', environment: 'production' };
 const body = { id: 101, resource: 'subscriptions', attributes: { is_active: true, status: 'paid', amount: 99, interval: 'month', frequency: 1, customer: { id: 501, attributes: { cpf_cnpj: 'sensitive-document', email: 'private@example.test' } }, plan: { id: 7 }, creditcard: { token: 'private-card-token' }, last_invoice: { number: 1, status: 'paid', due_date: '2026-12-03', amount: 99, payment: { amount: 99, paid_at: '2026-12-03', transaction_id: 10001 } }, links: { payment: 'https://api.ipag.com.br/vpos?billing=public-checkout-reference' } } };
 const json = data => new Response(JSON.stringify(data), { headers: { 'content-type': 'application/json' } });
+test('periodicidade mensal aceita o contrato atual iPag e o legado sem aceitar semanal ou intervalo maior', async () => {
+  for (const [frequency, interval, monthly] of [['monthly', 1, true], ['monthly', '1', true], [1, 'month', true], ['weekly', 1, false], ['daily', 1, false], ['monthly', 2, false], ['monthly', 0, false], [2, 'month', false], ['monthly', true, false], [true, 'month', false]]) {
+    const adapter = createIpagBillingAdapter({ ...config, fetchImpl: async () => json({ ...body, attributes: { ...body.attributes, frequency, interval } }) });
+    assert.equal((await adapter.getSubscription({ subscriptionId: '101' })).monthly, monthly);
+  }
+});
 test('adaptador usa GET v2 em origem fixa, Basic da plataforma e descarta dados de cliente/cartão', async () => {
   let calls = 0;
   const adapter = createIpagBillingAdapter({ ...config, fetchImpl: async (url, init) => {

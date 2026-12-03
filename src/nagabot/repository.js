@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import { createMemoryPlatformRecords, createFirestorePlatformRecords } from './platform-records.js';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -159,8 +160,8 @@ function mergeBillingEvent(previous, value) {
 const boletoKey = value => createHash('sha256').update(JSON.stringify([value.tenantId, value.period, value.environment])).digest('hex');
 const canonical = value => Array.isArray(value) ? value.map(canonical) : plain(value) ? Object.fromEntries(Object.keys(value).sort().map(key => [key, canonical(value[key])])) : value;
 export const platformBoletoProfileHash = (tenant, crm) => createHash('sha256').update(JSON.stringify(canonical([tenant, crm]))).digest('hex');
-const boletoStatuses = ['draft', 'issuing', 'pending', 'requires_review', 'needs_reconciliation'];
-const boletoFields = ['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'customerVersion', 'sealedCustomer', 'profileHash', 'configHash', 'status', 'expiresAt', 'createdAt', 'updatedAt', 'createdBy', 'issuedBy', 'lastErrorCode', 'result'];
+const boletoStatuses = ['draft', 'issuing', 'pending', 'requires_review', 'needs_reconciliation', 'paid', 'cancelled', 'failed', 'disputed'];
+const boletoFields = ['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'customerVersion', 'sealedCustomer', 'profileHash', 'configHash', 'status', 'expiresAt', 'createdAt', 'updatedAt', 'createdBy', 'issuedBy', 'lastErrorCode', 'result', 'reconciliation', 'reconciliationAttempt'];
 const boletoImmutable = ['id', 'tenantId', 'tenantName', 'provider', 'environment', 'period', 'amountCents', 'dueDate', 'description', 'reference', 'documentMasked', 'customerVersion', 'sealedCustomer', 'profileHash', 'configHash', 'expiresAt', 'createdAt', 'createdBy'];
 function boletoRecord(value, id = value?.id, previous) {
   if (!plain(value) || value.id !== validId(id) || Object.keys(value).some(key => !boletoFields.includes(key))) throw invalidRecord();
@@ -177,6 +178,17 @@ function boletoRecord(value, id = value?.id, previous) {
     if (!plain(result) || Object.keys(result).some(key => !fields.includes(key)) || fields.some(key => typeof result[key] !== 'string') || !/^[1-9]\d{0,29}$/.test(result.externalId) || result.paymentUrl.length > 2048 || !/^\d{0,60}$/.test(result.digitableLine) || !/^\d{0,60}$/.test(result.barcode)) throw invalidRecord();
     if (result.paymentUrl) { let url; try { url = new URL(result.paymentUrl); } catch { throw invalidRecord(); } if (url.protocol !== 'https:' || url.username || url.password) throw invalidRecord(); }
   }
+  if (value.reconciliation !== undefined && value.reconciliation !== null) {
+    const item = value.reconciliation, fields = ['at', 'source', 'statusCode', 'capturedAmountCents', 'paymentConfirmed', 'providerUpdatedAt', 'lastCallbackHash', 'firstPaymentConfirmedAt'];
+    if (!plain(item) || Object.keys(item).some(key => !fields.includes(key)) || !observedDate(item.at) || !['admin', 'callback'].includes(item.source) || !Number.isInteger(item.statusCode) || item.statusCode < 1 || item.statusCode > 99 || !Number.isSafeInteger(item.capturedAmountCents) || item.capturedAmountCents < 0 || item.capturedAmountCents > 100_000_000 || typeof item.paymentConfirmed !== 'boolean' || typeof item.providerUpdatedAt !== 'string' || item.providerUpdatedAt !== '' && !/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}$/.test(item.providerUpdatedAt) || typeof item.lastCallbackHash !== 'string' || !/^(?:[a-f0-9]{64})?$/.test(item.lastCallbackHash)) throw invalidRecord();
+    if (item.paymentConfirmed && (value.environment !== 'production' || value.status !== 'paid' || item.statusCode !== 8 || item.capturedAmountCents !== value.amountCents)) throw invalidRecord();
+    if (item.firstPaymentConfirmedAt !== undefined && item.firstPaymentConfirmedAt !== '' && !observedDate(item.firstPaymentConfirmedAt)) throw invalidRecord();
+  }
+  if (value.status === 'paid' && (!value.reconciliation || value.reconciliation.statusCode !== 8 || value.reconciliation.capturedAmountCents !== value.amountCents)) throw invalidRecord();
+  if (value.reconciliationAttempt !== undefined && value.reconciliationAttempt !== null) {
+    const item = value.reconciliationAttempt;
+    if (!plain(item) || Object.keys(item).some(key => !['token', 'at'].includes(key)) || !observedDate(item.at) || typeof item.token !== 'string' || item.token !== '' && !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(item.token)) throw invalidRecord();
+  }
   if (previous && boletoImmutable.some(key => JSON.stringify(canonical(previous[key])) !== JSON.stringify(canonical(value[key])))) throw identityConflict();
   return value;
 }
@@ -192,6 +204,16 @@ function finishBoleto(previous, fn) {
   const next = record(fn(copy(previous))); boletoRecord(next, previous.id, previous);
   if (!['draft', 'pending', 'requires_review', 'needs_reconciliation'].includes(next.status)) throw invalidRecord();
   return next;
+}
+function updateBoleto(previous, fn) {
+  if (previous.status === 'draft') throw Object.assign(new Error('Emita o boleto antes de consultar a transação.'), { status: 409, code: 'boleto_not_issued' });
+  const next = record(fn(copy(previous)));
+  if (next.status === 'draft' || next.issuedBy !== previous.issuedBy) throw identityConflict();
+  boletoRecord(next, previous.id, previous);
+  return next;
+}
+function boletoReference(reference, environment) {
+  if (typeof reference !== 'string' || !/^[a-f0-9]{16}$/.test(reference) || !['sandbox', 'production'].includes(environment)) throw invalidRecord();
 }
 
 /** Only for explicit local demonstration/tests. No disk or external services. */
@@ -219,6 +241,7 @@ export function createMemoryRepository() {
   });
   return {
     provider: 'memory-demo',
+    ...createMemoryPlatformRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord }),
     publicChatUsageAvailable: false,
     async listPublicChatUsage(options) { publicChatRange(options); return []; },
     async getTenant(id) { return copy(tenants.get(validId(id))); },
@@ -264,6 +287,7 @@ export function createMemoryRepository() {
       return values.map(value => copy(billingEventRecord(value, value.id))).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
     },
     async getPlatformBoleto(id) { const value = boletos.get(validId(id)); return value ? copy(boletoRecord(value, id)) : null; },
+    async findPlatformBoletoByReference(reference, environment) { boletoReference(reference, environment); const values = [...boletos.values()].filter(value => value.reference === reference && value.environment === environment); if (values.length > 1) throw identityConflict(); return values[0] ? copy(boletoRecord(values[0])) : null; },
     async listPlatformBoletos(options) {
       const { tenantId, limit } = billingEventOptions(options), values = [...boletos.values()].filter(value => tenantId === undefined || value.tenantId === tenantId);
       if (values.length > limit) throw paginationRequired();
@@ -279,6 +303,7 @@ export function createMemoryRepository() {
       boletoBindings.set(key, id); boletos.set(id, next); return { reserved: true, boleto: copy(next) };
     }); },
     finishPlatformBoleto(id, fn) { return serial(() => { const current = boletos.get(validId(id)); if (!current) throw invalidRecord(); boletoRecord(current, id); const next = finishBoleto(current, fn); boletos.set(id, next); return copy(next); }); },
+    updatePlatformBoleto(id, fn) { return serial(() => { const current = boletos.get(validId(id)); if (!current) throw invalidRecord(); boletoRecord(current, id); const next = updateBoleto(current, fn); boletos.set(id, next); return copy(next); }); },
     async appendAudit(value) { audit.push(record({ ...value, id: randomUUID() })); },
     async revokeSession(digest, expiresAt) { revocations.set(validId(digest), expiresAt); },
     async isSessionRevoked(digest) { return revocations.has(validId(digest)); },
@@ -329,6 +354,7 @@ export function createFirestoreRepository(db) {
   });
   return {
     provider: 'firestore',
+    ...createFirestorePlatformRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     getTenant: id => read(tenant(id), tenantRecord), listTenants: () => list(root.collection('tenants'), tenantRecord),
     async createTenant(value) { const next = record(value); tenantRecord(next, next.id); try { await tenant(next.id).create(next); return next; } catch (error) { if (error.code === 6 || error.code === 'already-exists') throw conflict(); throw error; } },
     async updateTenant(id, fn) { return db.runTransaction(async tx => { const ref = tenant(id), snapshot = await tx.get(ref); if (!snapshot.exists) throw missing(); const current = tenantRecord(snapshot.data(), id), next = record(await fn(current)); tenantRecord(next, id); tx.set(ref, next); return next; }); },
@@ -415,6 +441,14 @@ export function createFirestoreRepository(db) {
       return result.docs.map(doc => billingEventRecord(doc.data(), doc.id)).sort((a, b) => b.observedAt.localeCompare(a.observedAt) || a.id.localeCompare(b.id));
     },
     getPlatformBoleto: id => read(boleto(id), boletoRecord),
+    async findPlatformBoletoByReference(reference, environment) {
+      boletoReference(reference, environment);
+      const result = await root.collection('platformBoletos').where('reference', '==', reference).limit(3).get();
+      if (result.size > 2) throw identityConflict();
+      const values = result.docs.map(doc => boletoRecord(doc.data(), doc.id)).filter(value => value.environment === environment);
+      if (values.length > 1) throw identityConflict();
+      return values[0] || null;
+    },
     async listPlatformBoletos(options) {
       const { tenantId, limit } = billingEventOptions(options); let query = root.collection('platformBoletos');
       if (tenantId !== undefined) query = query.where('tenantId', '==', tenantId);
@@ -445,6 +479,9 @@ export function createFirestoreRepository(db) {
     },
     finishPlatformBoleto(id, fn) {
       return db.runTransaction(async tx => { const ref = boleto(id), previous = await tx.get(ref); if (!previous.exists) throw invalidRecord(); const current = boletoRecord(previous.data(), id), next = finishBoleto(current, fn); tx.set(ref, next); return next; });
+    },
+    updatePlatformBoleto(id, fn) {
+      return db.runTransaction(async tx => { const ref = boleto(id), previous = await tx.get(ref); if (!previous.exists) throw invalidRecord(); const current = boletoRecord(previous.data(), id), next = updateBoleto(current, fn); tx.set(ref, next); return next; });
     },
     publicChatUsageAvailable: true,
     async listPublicChatUsage(options) {

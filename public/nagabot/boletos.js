@@ -6,7 +6,7 @@
   const lastDueDay = () => new Date(Date.parse(day()) + 180 * 86400000).toISOString().slice(0, 10);
   const dateLabel = value => /^\d{4}-\d{2}-\d{2}$/.test(value || '') ? new Date(value + 'T12:00:00').toLocaleDateString('pt-BR') : 'Não informado';
   const environmentLabel = value => value === 'production' ? 'Produção' : 'Sandbox · teste';
-  const statusOptions = [['draft', 'Prévia salva'], ['pending', 'Aguardando pagamento'], ['issuing', 'Emissão em andamento'], ['needs_reconciliation', 'Conferir emissão na iPag'], ['requires_review', 'Conferir pagamento na iPag'], ['failed', 'Emissão não concluída'], ['paid', 'Pagamento informado'], ['cancelled', 'Cancelado'], ['expired', 'Expirado']];
+  const statusOptions = [['draft', 'Prévia salva'], ['pending', 'Aguardando pagamento'], ['issuing', 'Emissão em andamento'], ['needs_reconciliation', 'Conferir emissão na iPag'], ['requires_review', 'Conferir pagamento na iPag'], ['failed', 'Pagamento recusado'], ['paid', 'Pagamento informado'], ['cancelled', 'Cancelado'], ['disputed', 'Pagamento em contestação'], ['expired', 'Expirado']];
   const needsReview = record => ['needs_reconciliation', 'issuing', 'requires_review'].includes(record.status);
   function statusLabel(record) {
     if (record.status === 'paid') return record.environment === 'sandbox' ? 'Pagamento de teste' : record.paymentConfirmed === true ? 'Pagamento confirmado' : 'Conferir pagamento';
@@ -67,6 +67,18 @@
 
     function details(record) {
       const output = el('div', { class: 'boleto-payment-actions' });
+      if (record.status !== 'draft' && provider.manualReconciliationAvailable === true) {
+        const sync = button('Conferir na iPag', async () => {
+          if (!isCurrent() || sync.disabled) return;
+          sync.disabled = true; sync.textContent = 'Conferindo…';
+          try {
+            await api('/admin/tenants/' + encodeURIComponent(record.tenantId) + '/boletos/' + encodeURIComponent(record.id) + '/sync', { method: 'POST', data: {} });
+            toast('Situação conferida na iPag.'); await onSaved();
+          } catch (error) { toast(error.message || 'Não foi possível conferir agora.', true); }
+          finally { sync.disabled = false; sync.textContent = 'Conferir na iPag'; }
+        });
+        output.append(sync);
+      }
       if (needsReview(record)) return output;
       const link = paymentLink(record.paymentUrl);
       if (link && record.status !== 'draft' && !needsReview(record)) output.append(link);
