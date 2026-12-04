@@ -138,25 +138,45 @@
     const article = node('article', 'assistant-message is-new assistant-message-' + (role === 'user' ? 'user' : 'piria'));
     if (role !== 'user') { const avatar = node('img', 'assistant-message-avatar'); avatar.src = portrait; avatar.alt = ''; avatar.width = 31; avatar.height = 31; article.append(avatar); }
     const content = node('div', 'assistant-message-content');
-    content.append(node('strong', '', role === 'user' ? 'Você' : 'PirIA'), node('p', '', text));
+    const body=node('p','');
+    if(role==='user')body.textContent=text;
+    else{const parts=String(text).replace(/\\\*/g,'*').split(/(\*\*[^*\n]{1,300}\*\*)/g);for(const part of parts)body.append(part.startsWith('**')&&part.endsWith('**')?node('strong','assistant-inline-strong',part.slice(2,-2)):node('span','',part));}
+    content.append(node('strong', '', role === 'user' ? 'Você' : 'PirIA'),body);
     article.append(content);
     messages.append(article);
     return { article, content };
   }
-  function addSources(content, sources) {
+  function motorUrl(source){
+    if(source?.isPartner!==true||source.category!=='hospedagem'||source.booking?.confirmationMode!=='external_motor')return '';
+    const href=https(source.booking.reservationUrl);if(!href)return '';
+    try{const url=new URL(href),official=new URL(https(source.website));return !url.port&&(url.origin===official.origin||url.hostname.endsWith('.artaxnet.com'))?url.href:'';}catch{return '';}
+  }
+  function addAvailability(content,availability,sources){
+    if(!availability||!Array.isArray(sources))return '';
+    const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
+    if(!url||availability.reservationUrl!==url||availability.currency!=='BRL'||!Array.isArray(availability.rates)||availability.rates.length>4||!/^\d{4}-\d{2}-\d{2}$/.test(availability.arrival||'')||!/^\d{4}-\d{2}-\d{2}$/.test(availability.departure||'')||!Number.isFinite(Date.parse(availability.checkedAt)))return '';
+    const date=value=>value.split('-').reverse().join('/'),quote=node('section','assistant-quote');
+    quote.append(node('span','assistant-partner-label','Parceiro PiriTur'),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
+    for(const rate of availability.rates){if(!Number.isSafeInteger(rate.totalCents)||rate.totalCents<1||rate.totalCents>100000000||typeof rate.roomName!=='string'||typeof rate.rateplanName!=='string')return '';const row=node('div','assistant-quote-rate');row.append(node('span','',rate.roomName.slice(0,160)),node('strong','',new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(rate.totalCents/100)),node('small','',rate.rateplanName.slice(0,160)+' · total da estadia'));quote.append(row);}
+    if(!availability.rates.length)quote.append(node('p','','A consulta não retornou opções para este período.'));
+    quote.append(node('p','assistant-quote-notice','Consulta realizada às '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date(availability.checkedAt))+'. Valores e vagas podem mudar; confirme no motor oficial.'));
+    const action=node('a','assistant-booking-link','Continuar no motor de reservas');action.href=url;action.target='_blank';action.rel='noopener noreferrer';quote.append(action);content.append(quote);return availability.businessId;
+  }
+  function addSources(content, sources,quotedId='') {
     if (!Array.isArray(sources)) return;
     const container = node('div', 'assistant-sources');
     let count = 0;
     const seen = new Set();
     for (const source of sources) {
       if (count === 3) break;
-      if (!source || typeof source.name !== 'string' || !source.name.trim()) continue;
-      const href = https(source.website) || https(source.mapsUrl);
+      if (!source || typeof source.name !== 'string' || !source.name.trim()||source.id===quotedId) continue;
+      const booking=motorUrl(source),href = booking||https(source.website) || https(source.mapsUrl);
       if (!href || seen.has(href)) continue;
       seen.add(href);
       const link = node('a', 'assistant-source');
       link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.append(node('span', '', source.name.slice(0, 160)), node('small', '', 'Conhecer ↗'));
+      const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(node('small','assistant-partner-label','Parceiro PiriTur'));
+      link.append(label, node('small', booking?'assistant-source-booking':'', booking?'Reservar no site oficial':'Conhecer'));
       container.append(link); count++;
     }
     if (count) content.append(container);
@@ -191,7 +211,8 @@
       }
       const reply = data.reply.trim().slice(0, 16000);
       const answer = bubble('assistant', reply);
-      addSources(answer.content, data.sources);
+      const quotedId=addAvailability(answer.content,data.availability,data.sources);
+      addSources(answer.content, data.sources,quotedId);
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       status.textContent = 'Qual é a sua próxima descoberta?';
     } catch (error) {

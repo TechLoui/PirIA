@@ -1,0 +1,91 @@
+const fold = value => typeof value === 'string' ? value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
+  .replace(/\bpousa+da+s?\b/g, 'pousada').replace(/[^a-z0-9]+/g, ' ').trim() : '';
+const canonical = word => ({ casais: 'casal', familias: 'familia', criancas: 'crianca', piscinas: 'piscina', pets: 'pet' })[word] || word;
+const tokens = value => [...new Set(fold(value).split(' ').filter(word => word.length >= 3).map(canonical))];
+const hints = [
+  ['hospedagem', /\b(?:pousad\w*|hote\w*|hosped\w*|acomod\w*|aloj\w*|stay|sleep|accommod\w*)\b/],
+  ['gastronomia', /\b(?:restaur\w*|comer|comida|cafe\w*|coffee|eat|food|jantar|almoc\w*|cenar|desayun\w*)\b/],
+  ['passeios', /\b(?:cachoeir\w*|waterfall\w*|cascad\w*|trilh\w*|nature\w*|naturaleza|passeio\w*|paseo\w*|aventur\w*|experienc\w*)\b/],
+  ['compras', /\b(?:artesan\w*|compr\w*|souvenir\w*|shop\w*|loja\w*|tienda\w*)\b/],
+  ['servicos', /\b(?:servic\w*|guia\w*|guide\w*|farmac\w*|taxi\w*)\b/],
+];
+const stopWords = new Set(('para como onde uma uns que quero queria gostaria indique indica indicar recomende recomendar sugestao sugestoes opcoes opcao ' +
+  'sobre saber informacoes mais boa bom boas bons melhor melhores piri pirenopolis com por dos das meu minha meus minhas estou vamos somos tenho ' +
+  'the and with where what want los las una con puedo qualquer faixa orcamento preco valor tanto faz preferencia').split(' '));
+const broadWords = new Set(('casal familia crianca adulto adultos pessoa pessoas dois duas tres bebe filho filhos romantica romantico ' +
+  'viagem viajar fim semana feriado cidade manha tarde noite depois hoje amanha').split(' '));
+// These describe a type of place, amenity or visitor, rather than a named business.
+// A title like "Suíte para Casal" must not become an explicit-name request.
+const genericNameWords = new Set(('suite suites quarto quartos casa casas chalé chale chales hostel domiciliar destino exclusivo exclusiva ' +
+  'centro historico parque reserva natureza piscina pet estacionamento cafe almoco jantar cultura passeio passeios trilha trilhas cachoeira cachoeiras ' +
+  'hospedagem pousada pousadas hotel hoteis restaurante restaurantes gastronomia compras servicos sem nao informacao publico dados informado confirmar').split(' '));
+const requestedCategories = query => hints.filter(([, pattern]) => pattern.test(query)).map(([category]) => category);
+const genericNameWord = word => stopWords.has(word) || broadWords.has(word) || genericNameWords.has(word) || requestedCategories(word).length > 0;
+
+function familyRequest(query) {
+  const affirmative = query.replace(/\b(?:sem|nao (?:vamos |vou )?(?:levar|temos|tenho)) (?:criancas|filhos|bebe)\b/g, '');
+  return /\b(?:familia\w*|crianca\w*|filho\w*|bebe\w*)\b/.test(affirmative);
+}
+
+function excludesChildren(query) {
+  // Only public affirmative restrictions count. Private tenant policies and
+  // missing information never establish whether a property receives children.
+  const facts = query.replace(/\bnao (?:e |somos )?(?:exclusiv\w*|somente|apenas) (?:para |a )?(?:casais|casal|adultos)\b/g, '');
+  return /\b(?:exclusiv\w*|somente|apenas) (?:para |a )?(?:casais|casal|adultos|maiores de (?:18|dezoito))\b/.test(facts)
+    || /\b(?:casais|casal|adultos) (?:apenas|somente|exclusiv\w*)\b/.test(facts)
+    || /\b(?:nao (?:aceita\w*|recebe\w*|permite\w*|acomoda\w*) (?:a presenca de )?criancas|sem criancas|adults only|18 mais)\b/.test(facts);
+}
+
+/** Select at most six already-projected public records, without consulting tenant data. */
+export function selectPublicChatCandidates(records, input) {
+  const history = Array.isArray(input?.history) ? input.history.filter(message => message?.role === 'user' && typeof message.content === 'string').slice(-2).map(message => message.content) : [];
+  const message = fold(input?.message), currentCategories = requestedCategories(message);
+  // A short answer inherits the visitor's interests. A new explicit category
+  // starts a new request instead of carrying unrelated earlier preferences.
+  const context = (currentCategories.length ? [message] : [...history.map(fold), message]);
+  const query = context.join(' '), requested = currentCategories.length ? currentCategories : requestedCategories(query);
+  const words = tokens(query).filter(word => !stopWords.has(word));
+  const features = words.filter(word => !broadWords.has(word) && !genericNameWords.has(word) && !requestedCategories(word).length);
+  // Amenities are meaningful filters even though they cannot identify a name.
+  for (const word of words) if (['piscina', 'pet', 'estacionamento'].includes(word) && !features.includes(word)) features.push(word);
+  const contextTokens = context.map(value => new Set(tokens(value)));
+  const seen = new Set(), places = [];
+  for (const record of Array.isArray(records) ? records : []) {
+    if (!record || typeof record.id !== 'string' || seen.has(record.id)) continue;
+    seen.add(record.id);
+    const name = tokens(record.name), tags = tokens(Array.isArray(record.tags) ? record.tags.filter(value => typeof value === 'string').join(' ') : ''), summary = tokens(record.summary);
+    places.push({ record, name: new Set(name), tags: new Set(tags), summary: new Set(summary), signature: name.filter(word => !genericNameWord(word)) });
+  }
+  const owners = new Map();
+  for (const place of places) for (const word of place.signature) owners.set(word, (owners.get(word) || 0) + 1);
+  const withChildren = familyRequest(query);
+  const ranked = places.map(place => {
+    const { record, name, tags, summary, signature } = place;
+    // Distinctive tokens support natural abbreviated requests ("Templários",
+    // "Vila Rica"); generic category/audience words never identify a place.
+    let named = 0;
+    contextTokens.forEach((set, index) => {
+      if (signature.length && (signature.every(word => set.has(word)) || signature.some(word => owners.get(word) === 1 && set.has(word)))) named = index + 1;
+    });
+    const score = (requested.includes(record.category) ? 12 : 0) + words.reduce((sum, word) => sum + (name.has(word) ? 6 : 0) + (tags.has(word) ? 4 : 0) + (summary.has(word) ? 2 : 0), 0);
+    const featureMatches = features.filter(word => name.has(word) || tags.has(word) || summary.has(word)).length;
+    const incompatible = withChildren && record.category === 'hospedagem' && excludesChildren(fold([record.summary, ...(Array.isArray(record.tags) ? record.tags : [])].join(' ')));
+    return { record, named, score, featureMatches, incompatible };
+  }).filter(item => (item.named || requested.length ? item.named || requested.includes(item.record.category) : item.score > 0) && (!item.incompatible || item.named))
+    .sort((a, b) => b.named - a.named || b.featureMatches - a.featureMatches
+      || (requested.length ? Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || Number(b.record.booking?.availabilityQueryAvailable === true) - Number(a.record.booking?.availabilityQueryAvailable === true) || b.score - a.score : b.score - a.score || Number(b.record.isPartner === true) - Number(a.record.isPartner === true))
+      || String(a.record.name).localeCompare(String(b.record.name), 'pt-BR') || a.record.id.localeCompare(b.record.id));
+  const selected = ranked.length ? [ranked[0].record] : [];
+  // Cover each interest before filling remaining slots, so source cards as well
+  // as model facts include both a nature outing and lunch, for example.
+  for (const category of requested) {
+    if (selected.some(record => record.category === category)) continue;
+    const match = ranked.find(item => item.record.category === category)?.record;
+    if (match && selected.length < 6) selected.push(match);
+  }
+  for (const { record } of ranked) {
+    if (selected.length >= 6) break;
+    if (!selected.some(item => item.id === record.id)) selected.push(record);
+  }
+  return selected;
+}
