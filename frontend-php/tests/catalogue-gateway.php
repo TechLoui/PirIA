@@ -107,6 +107,15 @@ try {
     expect($gateway->query(['audience'=>'all'])['payload']['total']===2&&$gateway->query([])['payload']['total']===2&&$calls===1,'Parâmetro legado ou público padrão expandiu o site para não parceiros.');
     rejects(static fn()=>$gateway->query(['audience'=>['partners']]),'Público inválido foi aceito.');
     rejects(static fn()=>$gateway->query(['audience'=>'admin']),'Público administrativo foi aceito.'); $tests++;
+    // A logo only travels with a trusted active partner and the fixed public
+    // branding route. Blob metadata, foreign hosts and invalid tones are dropped.
+    $logoId='01234567-89ab-4cde-8fab-0123456789ab';
+    $logo=['id'=>$logoId,'url'=>'https://piritur.com.br/painel/api/piria/branding/client/'.$logoId,'width'=>360,'height'=>110,'attribution'=>'Acervo oficial','displayTone'=>'dark','objectPath'=>'private-bucket-path','generation'=>'private-generation'];
+    $safe=CatalogueGateway::sanitizeBusiness(business('logo',['isPartner'=>true,'logo'=>$logo]));
+    expect($safe['logo']['displayTone']==='dark'&&$safe['logo']['url']===$logo['url'],'Logo oficial do parceiro não foi preservada.');
+    expect(!str_contains(json_encode($safe),'private-bucket')&&!str_contains(json_encode($safe),'generation'),'Metadados privados da logo foram publicados.');
+    foreach([array_replace($logo,['url'=>'https://foreign.example/logo.webp']),array_replace($logo,['url'=>$logo['url'].'?token=private']),array_replace($logo,['url'=>'https://piritur.com.br/painel/api/nagabot/tenants/client/branding/'.$logoId.'/content']),array_replace($logo,['displayTone'=>'invented']),array_replace($logo,['width'=>1601])]as$badLogo)expect(!isset(CatalogueGateway::sanitizeBusiness(business('bad-logo',['logo'=>$badLogo]))['logo']),'Uma logo fora do contrato foi aceita.');
+    expect(!isset(CatalogueGateway::sanitizeBusiness(business('not-partner',['isPartner'=>false,'logo'=>$logo]))['logo']),'Ficha sem parceria recebeu uma logo comercial.');$tests++;
     echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;
 } finally {
     foreach ($directories as $dir) {

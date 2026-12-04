@@ -2,6 +2,8 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createMemoryPlatformRecords, createFirestorePlatformRecords } from './platform-records.js';
 import { createMemoryTenantRecords, createFirestoreTenantRecords } from './tenant-records.js';
 import { createMemoryTenantAiBudget, createFirestoreTenantAiBudget } from './tenant-ai-budget.js';
+import { createMemoryTenantBrandingRecords, createFirestoreTenantBrandingRecords } from './tenant-branding-records.js';
+import { PUBLIC_BRANDING_FIELDS, publicTenantLogo } from './tenant-branding-view.js';
 import { createMemoryProfileAiRevisions, createFirestoreProfileAiRevisions } from './profile-ai-revisions-records.js';
 import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
 import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
@@ -252,6 +254,7 @@ export function createMemoryRepository() {
     ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
+    ...createMemoryTenantBrandingRecords({ serial, record, users, tenants }),
     ...createMemoryProfileAiRevisions({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAccessRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord, getRegistration: platformRecords.getClientRegistration }),
     publicChatUsageAvailable: false,
@@ -298,7 +301,7 @@ export function createMemoryRepository() {
     }); },
     async listPublicPartners() {
       if (tenantCrm.size > 500 || tenants.size > 500) throw paginationRequired();
-      return [...tenantCrm.entries()].map(([id, value]) => publicPartnerRecord(value, id)).filter(value => value.partnerStatus === 'active' && tenants.get(value.tenantId)?.status === 'active');
+      return [...tenantCrm.entries()].map(([id, value]) => publicPartnerRecord(value, id)).filter(value => value.partnerStatus === 'active' && tenants.get(value.tenantId)?.status === 'active').map(value => { const logo = publicTenantLogo(tenants.get(value.tenantId)); return { ...value, ...(logo ? { logo } : {}) }; });
     },
     async getPlatformSubscription(id) { validId(id); const value = subscriptions.get(id); return value ? copy(subscriptionRecord(value, id)) : null; },
     async listPlatformSubscriptions() { return [...subscriptions.entries()].map(([id,value]) => copy(subscriptionRecord(value,id))); },
@@ -382,6 +385,7 @@ export function createFirestoreRepository(db) {
     ...createFirestoreCatalogueTriageRecords({ db, root }),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),
+    ...createFirestoreTenantBrandingRecords({ db, root, record }),
     ...createFirestoreProfileAiRevisions({ db, root, record }),
     ...createFirestoreTenantAccessRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     getTenant: id => read(tenant(id), tenantRecord), listTenants: () => list(root.collection('tenants'), tenantRecord),
@@ -461,10 +465,10 @@ export function createFirestoreRepository(db) {
       // Closed projections keep private CRM documents and contacts out of the public catalogue path.
       const [partners, tenants] = await Promise.all([
         list(root.collection('tenantCrm').select('id', 'tenantId', 'partnerStatus', 'isFeatured'), publicPartnerRecord),
-        list(root.collection('tenants').select('id', 'status'), tenantRecord),
+        list(root.collection('tenants').select('id', 'status', ...PUBLIC_BRANDING_FIELDS), tenantRecord),
       ]);
-      const activeIds = new Set(tenants.filter(value => value.status === 'active').map(value => value.id));
-      return partners.filter(value => value.partnerStatus === 'active' && activeIds.has(value.tenantId));
+      const active = new Map(tenants.filter(value => value.status === 'active').map(value => [value.id, value]));
+      return partners.filter(value => value.partnerStatus === 'active' && active.has(value.tenantId)).map(value => { const logo = publicTenantLogo(active.get(value.tenantId)); return { ...value, ...(logo ? { logo } : {}) }; });
     },
     getPlatformSubscription: id => read(subscription(id), subscriptionRecord),
     listPlatformSubscriptions: () => list(root.collection('platformSubscriptions'), subscriptionRecord),

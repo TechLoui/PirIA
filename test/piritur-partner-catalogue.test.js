@@ -36,3 +36,10 @@ test('website fails closed when partnership confirmation is unavailable', async 
   assert.ok(!JSON.stringify(result).includes('private'));
   assert.equal((await catalogue.listPublic()).total, 1);
 });
+
+test('partner logos come only from the trusted active tenant registry with closed fields and canonical URLs', async () => {
+  const id = '01234567-89ab-4cde-8fab-0123456789ab', logo = { id, url: `https://piritur.com.br/painel/api/piria/branding/tenant-a/${id}`, width: 360, height: 110, attribution: 'Acervo oficial', displayTone: 'dark', objectPath: 'PRIVATE_PATH' };
+  const catalogue = createCatalogueService({ seed: [record('a', 'tenant-a'), record('b', 'tenant-b')], repository: { listBusinesses: async () => [], listPublicPartners: async () => [{ tenantId: 'tenant-a', partnerStatus: 'active', isFeatured: false, logo }, { tenantId: 'tenant-b', partnerStatus: 'active', logo: { ...logo, url: 'https://evil.example/logo.webp' } }] } });
+  const result = await catalogue.listPartners(); assert.equal(result.businesses[0].logo.url, logo.url); assert.equal(result.businesses[0].logo.displayTone, 'dark');
+  assert.equal(result.businesses[1].logo, undefined); assert.ok(!JSON.stringify(result).includes('PRIVATE_PATH')); assert.ok(!JSON.stringify(result).includes('evil.example'));
+});

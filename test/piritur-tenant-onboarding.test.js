@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createMemoryRepository} from '../src/nagabot/repository.js';
 import {createTenantOnboardingService} from '../src/nagabot/tenant-onboarding.js';
+import {tenantMediaObjectPath} from '../src/nagabot/adapters/tenant-media-storage.js';
 
 async function fixture() {
   const repository = createMemoryRepository();
@@ -34,4 +35,20 @@ test('review acknowledgement records the actor, preserves profile and rejects st
   const after=await f.repository.getTenant('a');assert.deepEqual(after.businessProfile,before.businessProfile);assert.equal(after.onboardingRequests[2].completedBy,'owner');
   assert.equal((await f.repository.getTenant('b')).onboardingRequests[2].status,'pending');
   assert.deepEqual(await f.service.acknowledge('owner','a','review-information',f.raw),result);
+});
+
+test('a missing original logo is requested until the managed brand asset is ready',async()=>{
+  const f=await fixture();
+  await f.repository.updateTenant('a',t=>({...t,onboardingRequests:[{id:'logo',label:'Envie a logo oficial',details:'Use o arquivo da sua marca.',action:'branding',status:'pending'},...t.onboardingRequests]}));
+  assert.equal((await f.service.get('owner','a')).requests[0].id,'logo');
+  await assert.rejects(f.service.acknowledge('owner','a','logo',f.raw),{code:'onboarding_logo_required'});
+  await f.repository.updateTenant('a',t=>({...t,branding:{version:'logo-v1',logo:{id:'managed-logo'}}}));
+  assert.equal((await f.service.get('owner','a')).requests[0].id,'logo');
+  await assert.rejects(f.service.acknowledge('owner','a','logo',f.raw),{code:'onboarding_logo_required'});
+  const id='12345678-1234-1234-1234-123456789abc',version='22345678-1234-1234-1234-123456789abc';
+  const logo={id,version,tenantId:'a',status:'ready',objectPath:tenantMediaObjectPath('a',id),sha256:'a'.repeat(64),sizeBytes:100,generation:'1',owner:'32345678-1234-1234-1234-123456789abc',uploadedBy:'owner',width:180,height:130,attribution:'Logo original do estabelecimento',rightsConfirmedAt:'2026-12-04T12:00:00Z',displayTone:'light'};
+  await f.repository.updateTenant('a',t=>({...t,branding:{version,logo,history:[logo]}}));
+  assert.equal((await f.service.get('owner','a')).requests.some(r=>r.id==='logo'),false);
+  await f.service.acknowledge('owner','a','logo',f.raw);
+  assert.equal((await f.repository.getTenant('a')).onboardingRequests[0].status,'resolved');
 });

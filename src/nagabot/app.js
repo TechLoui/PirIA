@@ -21,6 +21,7 @@ import { createPlatformCommunicationsService } from './communications.js';
 import { createPlatformBoletoReconciliationService, createIpagBoletoCallbackRouter } from './boleto-reconciliation.js';
 import { createTenantAccessService } from './tenant-access.js';
 import { createTenantMediaService } from './tenant-media.js';
+import { createTenantBrandingService } from './tenant-branding.js';
 import { createTenantWorkspaceService } from './tenant-workspace.js';
 import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
@@ -34,7 +35,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'blob:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
   app.use(bridge.middleware);
-  const service = createNagabotService({ repository, vault, adapters });
+  const service = createNagabotService({ repository, vault, adapters, publicUrl });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
@@ -44,6 +45,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const profileAiRevisions = createProfileAiRevisionService({ ...profileAiRevisionOptions, repository });
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
   const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
+  const tenantBranding = createTenantBrandingService({ repository, storage: tenantMediaStorage, publicUrl });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, whatsapp: tenantWhatsApp });
   const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const crm = createTenantCrmService({ repository, vault });
@@ -67,6 +69,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     // Authorize the owner before parsing a large upload or decoding any image.
     await profiles.get(req.actor, req.params.id); next();
   }), rateLimit({ windowMs: 60_000, limit: 12, standardHeaders: 'draft-7', legacyHeaders: false }), express.json({ limit: '11300kb' }), run(async (req, res) => res.status(201).json(await tenantMedia.upload(req.actor, req.params.id, req.body))));
+  api.post('/tenants/:id/branding', run(async (req, res, next) => {
+    if (req.get('origin') !== allowedOrigin || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' });
+    if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' });
+    req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ code: 'AUTH_REQUIRED', error: 'Entre para continuar.' });
+    await tenantBranding.authorizeUpload(req.actor, req.params.id); next();
+  }), rateLimit({ windowMs: 60_000, limit: 6, standardHeaders: 'draft-7', legacyHeaders: false }), express.json({ limit: '11300kb' }), run(async (req, res) => { const value = await tenantBranding.upload(req.actor, req.params.id, req.body); catalogue.invalidate(); res.status(201).json(value); }));
   api.use(express.json({ limit: '32kb' }));
   api.use((req, res, next) => {
     if (!['GET', 'HEAD', 'OPTIONS'].includes(req.method)) {
@@ -144,10 +152,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/tenants/:id/profile/ai-revisions/preview', run(async (req, res) => res.json(await profileAiRevisions.preview(req.actor, req.params.id, req.body))));
   api.post('/tenants/:id/profile/ai-revisions/:revisionId/apply', run(async (req, res) => res.json(await profileAiRevisions.apply(req.actor, req.params.id, req.params.revisionId, req.body))));
   api.get('/tenants/:id/media', run(async (req, res) => res.json(await tenantMedia.list(req.actor, req.params.id))));
+  api.get('/tenants/:id/branding', run(async (req, res) => res.json(await tenantBranding.get(req.actor, req.params.id))));
   api.post('/tenants/:id/media/:mid/attach', run(async (req, res) => res.json(await tenantMedia.attach(req.actor, req.params.id, req.params.mid, req.body))));
   api.post('/tenants/:id/media/:mid/detach', run(async (req, res) => res.json(await tenantMedia.detach(req.actor, req.params.id, req.params.mid, req.body))));
   const sendMedia = (res, value, isPublic = false) => res.set({ 'Content-Type': value.contentType, ETag: value.etag, 'Cache-Control': isPublic ? 'public, max-age=60' : 'private, no-store', 'X-Content-Type-Options': 'nosniff' }).send(value.bytes);
   api.get('/tenants/:id/media/:mid/content', run(async (req, res) => sendMedia(res, await tenantMedia.content(req.actor, req.params.id, req.params.mid))));
+  api.get('/tenants/:id/branding/:logoId/content', run(async (req, res) => sendMedia(res, await tenantBranding.content(req.actor, req.params.id, req.params.logoId))));
   api.get('/tenants/:id/workspace/settings', run(async (req, res) => res.json(await workspace.settings(req.actor, req.params.id))));
   api.put('/tenants/:id/workspace/settings', run(async (req, res) => res.json(await workspace.saveSettings(req.actor, req.params.id, req.body))));
   api.get('/tenants/:id/workspace/dashboard', run(async (req, res) => res.json(await workspace.dashboard(req.actor, req.params.id, req.query))));
@@ -193,6 +203,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   publicCatalogue.get('/access-activation', run(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json(await tenantAccess.getPublic(activationToken(req))); }));
   publicCatalogue.post('/access-activation', rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }), (req, res, next) => { res.set('Cache-Control', 'no-store'); if (req.get('origin') !== allowedOrigin || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' }); if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' }); next(); }, express.json({ limit: '2kb' }), run(async (req, res) => res.json(await tenantAccess.activatePublic(activationToken(req), req.body))));
   publicCatalogue.get('/media/:tenantId/:mediaId', run(async (req, res) => sendMedia(res, await tenantMedia.publicContent(req.params.tenantId, req.params.mediaId), true)));
+  publicCatalogue.get('/branding/:tenantId/:logoId', run(async (req, res) => sendMedia(res, await tenantBranding.publicContent(req.params.tenantId, req.params.logoId), true)));
   publicCatalogue.get('/registration', run(async (req, res) => { res.set('Cache-Control', 'no-store'); res.json(await registrations.getPublic(registrationToken(req))); }));
   publicCatalogue.post('/registration', rateLimit({ windowMs: 60_000, limit: 30, standardHeaders: 'draft-7', legacyHeaders: false }), (req, res, next) => {
     res.set('Cache-Control', 'no-store');
@@ -244,5 +255,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
+  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication };
 }

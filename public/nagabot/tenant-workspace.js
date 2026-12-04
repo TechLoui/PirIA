@@ -45,7 +45,7 @@
     const notice=el('div',{class:'tw-error',role:'alert',hidden:true});
     const dynamic=el('div',{class:'tw-dynamic'});
     const onboarding=['overview','atendimento'].includes(page)?window.PiriturClientOnboarding?.create({api,tenantId:tenant.id,tenantName:tenant.name,canEdit:isAdmin,compact:true,isCurrent:active,onAction:onOnboardingAction,dialog,toast}):null;
-    const root=el('div',{class:'tenant-workspace tw-page-'+(PAGE[page]?page:'overview')},el('div',{class:'tw-heading'},el('div',{},el('div',{class:'tw-heading-mark'},art(glyph),el('p',{class:'eyebrow'},tenant.name)),el('h1',{},title),el('p',{},description)),headingActions),onboarding||null,notice,dynamic);
+    const root=el('div',{class:'tenant-workspace tw-page-'+(PAGE[page]?page:'overview')},el('div',{class:'tw-heading'},el('div',{},el('div',{class:'tw-heading-mark'},window.PiriturTenantBranding?.mark(tenant,{className:'tb-context-mark',loading:'eager'})||art(glyph),el('p',{class:'eyebrow'},tenant.name)),el('h1',{},title),el('p',{},description)),headingActions),onboarding||null,notice,dynamic);
     function resetMobileConversationPosition(){if(window.matchMedia?.('(max-width:800px)')?.matches){window.scrollTo?.({top:0,behavior:'instant'});if(root.parentNode)root.parentNode.scrollTop=0;}}
     const reportPath=()=>base+'/report.pdf?'+new URLSearchParams({from:range.from,to:range.to});
     const refresh=button('Atualizar',()=>load(),false,{'aria-label':'Atualizar '+(PAGE[page]?.[1]||'painel')});headingActions.append(refresh);

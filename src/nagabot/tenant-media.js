@@ -33,7 +33,7 @@ export function validateTenantMediaPhotos(tenantId, photos, mediaFiles = []) {
 }
 
 /** Decode first, reject animation/oversized pixels, then re-encode without source metadata. */
-export async function processTenantMediaImage({ base64, mime } = {}) {
+export async function processTenantMediaImage({ base64, mime } = {}, { lossless = false } = {}) {
   if (!TENANT_MEDIA_LIMITS.acceptedMime.includes(mime) || typeof base64 !== 'string' || !base64.length || base64.length % 4 !== 0 || base64.length > Math.ceil(TENANT_MEDIA_LIMITS.maxBytes / 3) * 4 || !/^[A-Za-z0-9+/]+={0,2}$/.test(base64)) throw invalid('Escolha uma foto JPEG, PNG ou WebP com até 8 MB.');
   const input = Buffer.from(base64, 'base64');
   if (!input.length || input.length > TENANT_MEDIA_LIMITS.maxBytes || input.toString('base64') !== base64) throw invalid('O arquivo da foto é inválido ou ultrapassa 8 MB.');
@@ -41,7 +41,7 @@ export async function processTenantMediaImage({ base64, mime } = {}) {
     const options = { limitInputPixels: TENANT_MEDIA_LIMITS.maxPixels, limitInputChannels: 4, failOn: 'warning', sequentialRead: true };
     const metadata = await sharp(input, options).metadata(), expected = { 'image/jpeg': 'jpeg', 'image/png': 'png', 'image/webp': 'webp' }[mime];
     if (metadata.format !== expected || !Number.isInteger(metadata.width) || !Number.isInteger(metadata.height) || metadata.width < 1 || metadata.height < 1 || metadata.width * metadata.height > TENANT_MEDIA_LIMITS.maxPixels || metadata.pages && metadata.pages > 1) throw invalid('A foto precisa ser uma imagem estática de até 24 megapixels.');
-    const { data, info } = await sharp(input, options).rotate().resize({ width: TENANT_MEDIA_LIMITS.maxEdge, height: TENANT_MEDIA_LIMITS.maxEdge, fit: 'inside', withoutEnlargement: true }).webp({ quality: 82, effort: 4 }).timeout({ seconds: 8 }).toBuffer({ resolveWithObject: true });
+    const { data, info } = await sharp(input, options).rotate().resize({ width: TENANT_MEDIA_LIMITS.maxEdge, height: TENANT_MEDIA_LIMITS.maxEdge, fit: 'inside', withoutEnlargement: true }).webp({ quality: lossless === true ? 100 : 82, lossless: lossless === true, effort: 4 }).timeout({ seconds: 8 }).toBuffer({ resolveWithObject: true });
     if (!data.length || data.length > TENANT_MEDIA_LIMITS.maxBytes || info.format !== 'webp') throw invalid('Não foi possível preparar esta foto.');
     return { bytes: data, width: info.width, height: info.height, sha256: createHash('sha256').update(data).digest('hex') };
   } catch (error) { if (error?.code === 'tenant_media_invalid') throw error; throw invalid('A imagem não pôde ser lida. Escolha uma foto JPEG, PNG ou WebP válida de até 24 megapixels.'); }
