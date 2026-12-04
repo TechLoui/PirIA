@@ -76,11 +76,19 @@ final class CatalogueGateway
         $query = self::validateQuery($raw);
         $snapshot = $this->snapshot();
         $all = array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
-        $terms = array_values(array_filter(explode(' ', preg_replace('/\s+/u', ' ', self::fold($query['q'])) ?? '')));
+        $terms = self::searchTerms($query['q']);
         $matching = array_values(array_filter($all, static function (array $business) use ($query, $terms): bool {
             if ($query['category'] !== '' && $business['category'] !== $query['category']) return false;
             $text = self::fold(implode(' ', [$business['name'], $business['summary'], $business['address'], ...$business['tags']]));
-            foreach ($terms as $term) if (!str_contains($text, $term)) return false;
+            $words = null;
+            foreach ($terms as $term) {
+                if (str_contains($text, $term)) continue;
+                // A small lexical relationship, not an inferred menu or category.
+                $pizzaWords = ['pizza', 'pizzas', 'pizzaria', 'pizzarias'];
+                if (!in_array($term, $pizzaWords, true)) return false;
+                $words ??= array_fill_keys(self::searchWords($text), true);
+                if (!array_intersect_key($words, array_fill_keys($pizzaWords, true))) return false;
+            }
             return true;
         }));
         $total = count($matching);
@@ -271,6 +279,24 @@ final class CatalogueGateway
     {
         if (!is_string($value) || !preg_match('/^(\d{4})-(\d{2})-(\d{2})$/D', $value, $parts) || !checkdate((int) $parts[2], (int) $parts[3], (int) $parts[1])) return '';
         return $value;
+    }
+
+    /** @return list<string> */
+    private static function searchWords(string $value): array
+    {
+        preg_match_all('/[\p{L}\p{N}]+/u', self::fold($value), $matches);
+        return array_values(array_unique($matches[0]));
+    }
+
+    /** Keep meaningful terms conjunctive, including negations and restrictions.
+     * Generic words alone retain their literal search instead of selecting all. */
+    private static function searchTerms(string $query): array
+    {
+        $words = self::searchWords($query);
+        if (!$words) return trim($query) === '' ? [] : [self::fold(trim($query))];
+        $fillers = ['a', 'o', 'as', 'os', 'um', 'uma', 'uns', 'umas', 'de', 'do', 'da', 'dos', 'das', 'em', 'no', 'na', 'nos', 'nas', 'ao', 'aos', 'para', 'pra', 'por', 'com', 'e', 'quero', 'queria', 'gostaria', 'procuro', 'procurando', 'busco', 'buscar', 'encontrar', 'onde', 'tem', 'ha', 'existe', 'algum', 'alguma', 'comer', 'estou', 'preciso', 'piri', 'pirenopolis'];
+        $meaningful = array_values(array_filter($words, static fn (string $word): bool => !in_array($word, $fillers, true)));
+        return $meaningful ?: $words;
     }
 
     private static function fold(string $value): string

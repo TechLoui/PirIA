@@ -61,6 +61,7 @@ function harness({ href = 'https://piritur.com.br/', ignoreAborts = false } = {}
       return descendants.filter(child => child.tagName.toLowerCase() === selector);
     }
     focus() { document.activeElement = this; }
+    blur() { if (document.activeElement === this) document.activeElement = null; }
     getClientRects() { return this.hidden ? [] : [{}]; }
     getBoundingClientRect() { return { top: 2000, bottom: 2100, left: 0, right: 100 }; }
     scrollIntoView() { this.scrolled = true; }
@@ -75,7 +76,7 @@ function harness({ href = 'https://piritur.com.br/', ignoreAborts = false } = {}
   };
   document.body = new Element('body');
   const controls = {};
-  const tags = { 'discover-form': 'form', 'discover-query': 'input', 'discover-category': 'select', 'discover-results': 'div', 'discover-status': 'p', 'discover-total': 'p', 'discover-load-more': 'button', 'partner-banner': 'div', 'place-dialog': 'dialog', 'place-dialog-content': 'div', 'place-close': 'button', explorar: 'h2' };
+  const tags = { 'discover-form': 'form', 'discover-query': 'input', 'discover-category': 'input', 'discover-results': 'div', 'discover-status': 'p', 'discover-total': 'p', 'discover-load-more': 'button', 'place-dialog': 'dialog', 'place-dialog-content': 'div', 'place-close': 'button', explorar: 'h2' };
   for (const [id, tag] of Object.entries(tags)) {
     const element = new Element(tag); element.id = id; controls[id] = element;
     const parent = ['place-dialog-content', 'place-close'].includes(id) ? controls['place-dialog'] : document.body;
@@ -363,7 +364,7 @@ test('homepage and searches reject nonpartners while accepting an active unfeatu
   ui.submit('parceiro sem destaque');
   ui.requests[2].resolve(payload({total:1,businesses:[business('partner',{isPartner:true,isFeatured:false})]})); await settle();
   assert.equal(ui.all('.place-card').length,1);
-  assert.equal(ui.controls['partner-banner'].hidden,true);
+  assert.equal(ui.all('.partner-banner').length,0);
 });
 
 test('partner category URLs preserve the partner audience when revisited', async () => {
@@ -377,7 +378,7 @@ test('partner category URLs preserve the partner audience when revisited', async
 });
 
 
-test('an empty selection only offers partners and a real featured partner has a working banner', async () => {
+test('an empty selection only offers partners and a featured partner opens from its card without a duplicate banner', async () => {
   const ui=harness({href:'https://piritur.com.br/?q=antigo&audience=all'});ui.observers[0].trigger();
   assert.equal(ui.requests[0].url.searchParams.get('audience'),'partners');
   assert.equal(ui.window.location.searchParams.get('audience'),'partners');
@@ -389,7 +390,30 @@ test('an empty selection only offers partners and a real featured partner has a 
   assert.equal(ui.requests[1].url.searchParams.get('q'),null);
   ui.requests[1].resolve(payload({total:1}));await settle();
   const home=harness();home.observers[0].trigger();home.requests[0].resolve(payload({total:1,businesses:[business('featured')]}));await settle();
-  assert.equal(home.controls['partner-banner'].hidden,false);
-  const open=home.all('button').find(button=>button.textContent==='Conheça este parceiro');assert.ok(open);open.dispatch('click');
+  assert.equal(home.all('.partner-banner').length,0);
+  const open=home.all('.place-details')[0];assert.ok(open);open.dispatch('click');
   assert.equal(home.controls['place-dialog'].open,true);
+});
+
+test('category buttons immediately render photographic partner cards without scrolling or repeating the active selection',async()=>{
+  const ui=harness(),chip=ui.chips.find(button=>button.dataset.discoverCategory==='gastronomia');
+  chip.dispatch('click');
+  assert.equal(ui.requests.length,1);assert.equal(ui.requests[0].url.searchParams.get('category'),'gastronomia');
+  assert.equal(ui.controls['discover-category'].value,'gastronomia');assert.equal(chip.getAttribute('aria-pressed'),'true');
+  assert.equal(ui.controls.explorar.scrolled,undefined);
+  const photo={url:'https://example.org/pizza.jpg',sourceUrl:'https://example.org/',caption:'Pizza do estabelecimento',attribution:'Acervo do parceiro',reviewStatus:'approved',displayAllowed:true,provider:'official_website'};
+  ui.requests[0].resolve(payload({total:1,businesses:[business('pizza',{name:'Pizza da Serra',category:'gastronomia',photos:[photo]})]}));await settle();
+  assert.equal(ui.all('.place-card').length,1);assert.equal(ui.all('img')[0].src,photo.url);
+  chip.dispatch('click');await settle();assert.equal(ui.requests.length,1);
+});
+
+test('free search submits typed words with the category and clearing the field restores the cached category without extra traffic',async()=>{
+  const ui=harness(),chip=ui.chips.find(button=>button.dataset.discoverCategory==='gastronomia');
+  chip.dispatch('click');ui.requests[0].resolve(payload({total:1,businesses:[business('all-food',{category:'gastronomia'})]}));await settle();
+  const query=ui.controls['discover-query'];query.value='Quero pizza';query.focus();query.dispatch('input');assert.equal(ui.requests.length,1);
+  ui.controls['discover-form'].dispatch('submit');assert.equal(ui.document.activeElement,null);
+  assert.equal(ui.requests[1].url.searchParams.get('q'),'Quero pizza');assert.equal(ui.requests[1].url.searchParams.get('category'),'gastronomia');
+  ui.requests[1].resolve(payload({total:0}));await settle();
+  query.value='';query.dispatch('search');await settle();assert.equal(ui.requests.length,2);
+  assert.equal(ui.window.location.searchParams.get('q'),null);assert.equal(ui.window.location.searchParams.get('category'),'gastronomia');assert.equal(ui.all('.place-card').length,1);
 });

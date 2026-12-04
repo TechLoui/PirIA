@@ -42,12 +42,12 @@ $gallery = [
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-3">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/design.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=2"></script>
-  <script defer src="/assets/piritur/explore.js?v=5"></script>
+  <script defer src="/assets/piritur/explore.js?v=6"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>
 </head>
 <body>
@@ -72,18 +72,19 @@ $gallery = [
     </section>
 
     <section class="discovery-section container" id="explorar" aria-labelledby="discover-title">
-      <form class="discovery-search" id="discover-form" role="search">
-        <label class="category-field" for="discover-category"><span>O QUE COMBINA COM VOCÊ?</span><select id="discover-category" name="category" aria-label="Categoria da busca"><option value="">Tudo em Piri</option><?php foreach ($categories as [$id,$name]): ?><option value="<?= html($id) ?>"><?= html($name) ?></option><?php endforeach; ?></select></label>
-        <label class="query-field" for="discover-query"><span>SUA PRÓXIMA DESCOBERTA</span><input id="discover-query" name="q" aria-label="Buscar no catálogo" type="search" maxlength="160" placeholder="Um lugar, um sabor, uma vontade…" autocomplete="off"></label>
-        <button class="button button-forest search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar</span></button>
-      </form>
-      <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">PARCEIROS DO PIRITUR</p><h2 id="discover-title">Seu próximo encontro em Piri.</h2></div><p>Escolha o que combina com a viagem.<br>Conheça nossos parceiros.</p></div>
-      <div class="discovery-categories" role="group" aria-label="Filtrar por categoria">
-        <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true"><span>Tudo em Piri</span><small>Deixe a cidade surpreender.</small></button>
-        <?php foreach ($categories as [$id,$name,$caption]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false"><span><?= html($name) ?></span><small><?= html($caption) ?></small></button><?php endforeach; ?>
+      <div class="discovery-bar">
+        <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">EXPLORE DO SEU JEITO</p><h2 id="discover-title">Parceiros do PiriTur.</h2></div></div>
+        <form class="discovery-search" id="discover-form" role="search">
+          <input id="discover-category" name="category" type="hidden" value="">
+          <label class="query-field" for="discover-query"><input id="discover-query" name="q" aria-label="Buscar parceiros do PiriTur" type="search" maxlength="160" placeholder="Digite qualquer coisa" autocomplete="off"></label>
+          <button class="button button-forest search-button" type="submit" aria-label="Buscar parceiros do PiriTur"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar</span></button>
+        </form>
+        <div class="discovery-categories" role="group" aria-label="Filtrar parceiros por categoria">
+          <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><span>Tudo em Piri</span></button>
+          <?php foreach ($categories as [$id,$name]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><span><?= html($name) ?></span></button><?php endforeach; ?>
+        </div>
       </div>
-      <div id="partner-banner" hidden></div>
-      <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria ou faça uma busca.</p><span id="discover-total"></span></div>
+      <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria ou faça uma busca.</p><span id="discover-total" hidden></span></div>
       <div class="discover-results" id="discover-results" aria-busy="false"></div>
       <div class="discover-more"><button class="button button-outline" id="discover-load-more" type="button" hidden>Ver mais lugares</button></div>
       <p class="catalogue-note">Conheça os parceiros do PiriTur. Confira horários, preços e disponibilidade diretamente com cada lugar.</p>
@@ -131,7 +132,14 @@ $gallery = [
 
     <section class="business-section container" aria-labelledby="business-title"><div class="business-invite"><div><p class="eyebrow light">PARA QUEM FAZ PIRI ACONTECER</p><h2 id="business-title">Seu negócio faz parte<br>dessa história.</h2><p>Apresente sua empresa e conheça a proposta de participação no PiriTur.</p></div><a class="button button-cream" href="/piria/">Quero meu negócio no PiriTur</a></div></section>
   </main>
-  <footer class="travel-footer"><div class="container footer-main"><a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a><p>Encontros, caminhos<br>e um pouco mais de Piri.</p><div><a href="#explorar">Explore a cidade</a><a href="/piria/">Para empresas</a><a href="/painel/" target="_blank" rel="noopener noreferrer">Acesso das empresas</a></div></div><div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/assets/piritur/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens</a><span>Feito para descobrir. Pensado para conectar.</span></div></footer>
+  <footer class="travel-footer">
+    <div class="container footer-main">
+      <div class="footer-about"><a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a><p>Encontros, caminhos<br>e um pouco mais de Piri.</p></div>
+      <nav class="footer-links" aria-label="Navegação do rodapé"><a href="#explorar">Explorar parceiros</a><a href="/piria/">Conheça a PirIA</a><a href="/painel/" target="_blank" rel="noopener noreferrer">Acesso das empresas</a></nav>
+      <div class="footer-enrollment"><p>Apresente sua empresa ou seu serviço no PiriTur.</p><a class="button button-forest footer-enrollment-cta" href="/piria/#participar">Cadastrar minha empresa</a></div>
+    </div>
+    <div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/assets/piritur/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens</a><span>Feito para descobrir. Pensado para conectar.</span></div>
+  </footer>
 
   <dialog class="place-dialog" id="place-dialog" aria-label="Detalhes do lugar"><button class="place-close" id="place-close" type="button" aria-label="Fechar detalhes">×</button><div id="place-dialog-content"></div></dialog>
   <button class="assistant-launcher assistant-launcher-invite" id="assistant-launcher" data-assistant-base="/piria/" type="button" aria-label="Fale com a PirIA para te ajudar em tudo" aria-haspopup="dialog" aria-controls="assistant-dialog" aria-expanded="false"><span class="assistant-launcher-label" aria-hidden="true"><strong>Fale com a PirIA</strong><small>Pra te ajudar em tudo.</small></span><span class="assistant-launcher-portrait"><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span class="assistant-launcher-spark" aria-hidden="true">✦</span></span></button>

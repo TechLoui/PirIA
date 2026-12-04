@@ -116,6 +116,32 @@ try {
     expect(!str_contains(json_encode($safe),'private-bucket')&&!str_contains(json_encode($safe),'generation'),'Metadados privados da logo foram publicados.');
     foreach([array_replace($logo,['url'=>'https://foreign.example/logo.webp']),array_replace($logo,['url'=>$logo['url'].'?token=private']),array_replace($logo,['url'=>'https://piritur.com.br/painel/api/nagabot/tenants/client/branding/'.$logoId.'/content']),array_replace($logo,['displayTone'=>'invented']),array_replace($logo,['width'=>1601])]as$badLogo)expect(!isset(CatalogueGateway::sanitizeBusiness(business('bad-logo',['logo'=>$badLogo]))['logo']),'Uma logo fora do contrato foi aceita.');
     expect(!isset(CatalogueGateway::sanitizeBusiness(business('not-partner',['isPartner'=>false,'logo'=>$logo]))['logo']),'Ficha sem parceria recebeu uma logo comercial.');$tests++;
+    // Natural phrasing uses only the shared documented snapshot. Meaningful
+    // words remain conjunctive; pizza variants never infer a business category.
+    $calls=0;$rows=[
+        business('pizzaria',['name'=>'Pizzaria do Centro','summary'=>'Massa artesanal e receitas da casa.','tags'=>['Forno a lenha']]),
+        business('vegana',['name'=>'Casa Raízes','summary'=>'Pizza vegana preparada na hora.','tags'=>['Vegano']]),
+        business('cafe',['name'=>'Café do Rio','summary'=>'Café artesanal e pão de queijo.','tags'=>['Café']]),
+        business('excluded',['name'=>'Pizzaria fora da parceria','summary'=>'Pizzas artesanais no Centro.','isPartner'=>false]),
+        business('entregas',['name'=>'Entregas da Praça','category'=>'servicos','summary'=>'Entrega de pizzas em Pirenópolis.','tags'=>['Entrega']]),
+        business('gluten',['name'=>'Raízes da Serra','summary'=>'Pizza sem glúten sob consulta.','tags'=>['Sem glúten']]),
+    ];
+    $gateway=new CatalogueGateway(directory(),static function(string $url)use(&$calls,$rows):array{$calls++;expect(!str_contains($url,'q='),'A frase do visitante foi enviada a um provedor.');return response($rows);});
+    $natural=$gateway->query(['q'=>'Quero comer PÍZZAS, em Piri!','category'=>'gastronomia','pageSize'=>'1']);
+    expect($natural['payload']['total']===3&&$natural['payload']['pages']===3&&$natural['payload']['businesses'][0]['id']==='pizzaria','Frase natural, acentos, variantes ou paginação falharam.');
+    $next=$gateway->query(['q'=>'Quero comer PÍZZAS, em Piri!','category'=>'gastronomia','page'=>'2','pageSize'=>'1']);expect($next['payload']['businesses'][0]['id']==='vegana','A paginação mudou a correspondência da busca.');
+    $vegan=$gateway->query(['q'=>'quero pizza vegana']);expect($vegan['payload']['total']===1&&$vegan['payload']['businesses'][0]['id']==='vegana','Termos relevantes foram tratados como alternativas.');
+    expect($gateway->query(['q'=>'forno vegana'])['payload']['total']===0,'A busca uniu características de estabelecimentos diferentes.');
+    $delivery=$gateway->query(['q'=>'pizza','category'=>'servicos']);expect($delivery['payload']['total']===1&&$delivery['payload']['businesses'][0]['id']==='entregas','A busca deduziu uma categoria em vez de respeitar o botão selecionado.');
+    $cafe=$gateway->query(['q'=>'Onde encontrar CAFÉ?']);expect($cafe['payload']['total']===1&&$cafe['payload']['businesses'][0]['id']==='cafe','Uma frase comum ou pontuação impediu a correspondência documental.');
+    $partial=$gateway->query(['q'=>'pizzar']);expect($partial['payload']['total']===1&&$partial['payload']['businesses'][0]['id']==='pizzaria','A busca parcial de nomes deixou de funcionar.');
+    expect($calls===1,'Frases e filtros diferentes repetiram consultas ao provedor.');$tests++;
+    $restricted=$gateway->query(['q'=>'quero pizza sem glúten']);expect($restricted['payload']['total']===1&&$restricted['payload']['businesses'][0]['id']==='gluten','A busca descartou uma restrição textual relevante.');
+    expect($gateway->query(['q'=>'pizza não vegana'])['payload']['total']===0,'A busca descartou a negação literal.');
+    expect($gateway->query(['q'=>'quero comer'])['payload']['total']===0,'Uma frase sem termos específicos foi expandida para todos os parceiros.');
+    expect($gateway->query(['q'=>'...'])['payload']['total']===0,'Pontuação sozinha foi expandida para todos os parceiros.');
+    expect($gateway->query(['q'=>'pizza não cadastrada'])['payload']['total']===0,'A busca fabricou um resultado para termos ausentes.');
+    expect($calls===1,'A busca restritiva repetiu consultas ao provedor.');$tests++;
     echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;
 } finally {
     foreach ($directories as $dir) {
