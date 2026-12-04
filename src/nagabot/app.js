@@ -22,9 +22,10 @@ import { createTenantMediaService } from './tenant-media.js';
 import { createTenantWorkspaceService } from './tenant-workspace.js';
 import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
+import { createCatalogueTriageService } from './catalogue-triage.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -33,6 +34,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.use(bridge.middleware);
   const service = createNagabotService({ repository, vault, adapters });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
+  const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
@@ -121,6 +123,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/admin/catalogue/providers/google-places/search', run(async (req, res) => { requireSuperadmin(await resolveActor(repository, req.actor)); res.json(await placesAdapter.search(req.body)); }));
   api.get('/admin/catalogue', run(async (req, res) => res.json(await catalogue.listAdmin(req.actor, req.query))));
   api.get('/admin/catalogue/summary', run(async (req, res) => res.json(await catalogue.summaryAdmin(req.actor))));
+  api.get('/admin/catalogue/triage', run(async (req, res) => res.json(await catalogueTriage.getAdmin(req.actor, req.query))));
+  api.post('/admin/catalogue/triage/run', run(async (req, res) => res.status(202).json(await catalogueTriage.startAdmin(req.actor, req.body))));
   api.get('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.getAdmin(req.actor, req.params.id) })));
   api.put('/admin/catalogue/:id', run(async (req, res) => res.json({ business: await catalogue.save(req.actor, req.params.id, req.body) })));
   api.put('/admin/users/:uid', run(async (req, res) => {
@@ -232,5 +236,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
+  return { app, service, catalogue, catalogueTriage, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
 }

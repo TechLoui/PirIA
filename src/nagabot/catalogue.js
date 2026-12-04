@@ -184,6 +184,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
+    async recordsAdmin(actor) { await admin(actor); return structuredClone(await read()); },
     async summaryAdmin(actor) {
       await admin(actor);
       const records = await read();

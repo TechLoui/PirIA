@@ -44,7 +44,7 @@ const tenantAI = createTenantAi({ repository, env: demo ? {} : env });
 const tenantWhatsApp = createTenantWhatsApp({ repository, vault, ai: tenantAI, enabled: env.PIRITUR_TENANT_WHATSAPP_ENABLED === 'true', demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
 const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
-const { app, publicChat, communications } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app, publicChat, communications, catalogueTriage } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, triageOptions: { networkEnabled: !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true', dailyLimit: Number(env.PIRITUR_CATALOGUE_DAILY_SOURCE_LIMIT || 100) }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Modo local: dados em memória, sem vendas ou envios reais.' : 'PiriTur: cadastro, financeiro e comunicação no namespace privado nagabot/main.');
@@ -68,8 +68,16 @@ const dispatchTimer = setInterval(() => {
   void communications.runDue().catch(() => {}).finally(() => { dispatching = false; });
 }, 15000);
 dispatchTimer.unref();
+const catalogueActor = String(env.NAGABOT_SUPERADMIN_UIDS || '').split(',').map(value => value.trim()).find(Boolean);
+let triageTick = false;
+const triageTimer = !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true' && catalogueActor ? setInterval(() => {
+  if (triageTick) return;
+  triageTick = true;
+  void catalogueTriage.runDue(catalogueActor).catch(() => {}).finally(() => { triageTick = false; });
+}, 300000) : null;
+triageTimer?.unref?.();
 let closing = false;
-const close = async () => { if (closing) return; closing = true; clearInterval(dispatchTimer); clearTimeout(resumeTimer); server.close(); await Promise.allSettled([whatsapp.close(), tenantWhatsApp.close()]); await repository.close(); await firebase?.close(); };
+const close = async () => { if (closing) return; closing = true; clearInterval(dispatchTimer); if (triageTimer) clearInterval(triageTimer); clearTimeout(resumeTimer); server.close(); await Promise.allSettled([whatsapp.close(), tenantWhatsApp.close(), catalogueTriage.close()]); await repository.close(); await firebase?.close(); };
 process.once('SIGINT', () => close().then(() => process.exit(0)));
 process.once('SIGTERM', () => close().then(() => process.exit(0)));
 server.once('error', async error => { console.error('Não foi possível iniciar a PirIA:', error.code); await close(); process.exitCode = 1; });

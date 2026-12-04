@@ -38,10 +38,10 @@ O limite inicial é de 20 tentativas de resposta por cliente/dia e existe um tet
 
 ## Subir o pacote da Hostinger
 
-Pacote desta entrega: `output/PiriTur-Site-Hostinger-v23.zip`.
+Pacote desta entrega: `output/PiriTur-Site-Hostinger-v24.zip`.
 
 1. Confirme no gerenciador de arquivos que está na raiz pública do domínio **piritur.com.br**. Faça um backup da versão existente antes da substituição.
-2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `.piritur`, `assets`, `painel`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v23` envolvendo tudo. Preserve os arquivos e as pastas que começam com ponto. Remova o ZIP da hospedagem depois da extração.
+2. Envie o ZIP e extraia seu **conteúdo diretamente nessa raiz pública**. `index.php`, `.htaccess`, `.piritur`, `assets`, `painel`, `piria` e `cadastro` precisam ficar na raiz, sem uma pasta adicional `PiriTur-Site-Hostinger-v24` envolvendo tudo. Preserve os arquivos e as pastas que começam com ponto. Remova o ZIP da hospedagem depois da extração.
 3. Use PHP 8.2 ou superior, com cURL e saída HTTPS habilitados. O ZIP leva os arquivos PHP de apoio protegidos por `.htaccess`; não adicione credenciais Firebase ou chaves de API na hospedagem.
 4. Abra `https://piritur.com.br/`, `/piria/`, o formulário com um convite válido e **Acesso das empresas** no rodapé. Esse último abre `https://piritur.com.br/painel/`. O preview autorizado é `https://mutual-antiquewhite-bat-33.hostingersite.com/painel/`.
 5. Confirme as imagens, a busca, o carrossel de seis fotos e a ampliação das imagens. O site PHP usa o backend já publicado no Railway.

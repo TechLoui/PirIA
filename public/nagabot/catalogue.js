@@ -109,7 +109,17 @@
     }
     const searchForm = el('form', { class: 'city-search', role: 'search' }, search, el('button', { class: 'button primary', type: 'submit' }, 'Buscar'));
     searchForm.addEventListener('submit', event => { event.preventDefault(); state.query = search.value.trim(); state.page = 1; drawFilters(); load(); });
-    const heading = el('div', { class: 'page-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A CIDADE NA SUA CONVERSA'), el('h1', {}, admin ? 'Conhecimento de Pirenópolis' : 'Piri tem muito para descobrir.'), el('p', {}, admin ? 'Empresas, contatos e fontes oficiais em uma base compartilhada.' : 'Encontre onde ficar, comer e passear. Informações reunidas de fontes oficiais.')), admin ? btn('Cadastrar empresa', () => editor(), 'primary') : null);
+    function openTriage() {
+      if (!admin || !window.PiriaCatalogueTriage?.create) return;
+      let box;
+      const panel = window.PiriaCatalogueTriage.create({ request, isCurrent: () => Boolean(box?.open), onApplied: async () => { coverageCache = undefined; await Promise.all([load(), loadCoverage(true)]); }, onOpen: async id => {
+        try { const result = await request('/api/nagabot/admin/catalogue/' + encodeURIComponent(id)); if (box?.open) { box.close(); details(result.business, true, editor); } }
+        catch { if (box?.open) panel.append(el('p', { role: 'alert', class: 'field-note' }, 'Não foi possível abrir o cadastro. Tente novamente.')); }
+      } });
+      box = dialog('Triagem automática', panel);
+      box.classList.add('city-triage-dialog');
+    }
+    const heading = el('div', { class: 'page-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A CIDADE NA SUA CONVERSA'), el('h1', {}, admin ? 'Conhecimento de Pirenópolis' : 'Piri tem muito para descobrir.'), el('p', {}, admin ? 'Empresas, contatos e fontes oficiais em uma base compartilhada.' : 'Encontre onde ficar, comer e passear. Informações reunidas de fontes oficiais.')), admin ? el('div', { class: 'city-heading-actions' }, window.PiriaCatalogueTriage?.create ? btn('Triagem automática', openTriage, 'secondary') : null, btn('Cadastrar empresa', () => editor(), 'primary')) : null);
     root.append(heading); if (admin) root.append(coverage);
     root.append(el('div', { class: 'city-filter-heading' }, el('div', {}, el('h2', {}, 'Explore por categoria'), filterScope), clearFilters), filters, searchForm);
     if (admin) {

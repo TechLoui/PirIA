@@ -1,4 +1,5 @@
 .city-filter-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:26px 0 14px}
+.city-heading-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.city-triage-dialog{width:min(1000px,calc(100% - 28px))}.city-triage-dialog .city-triage{border:0;box-shadow:none;margin:0;padding:0}.city-triage-dialog .city-triage-heading h2{display:none}
 .city-filter-heading h2{margin:0 0 5px;font-size:1.125rem;line-height:1.35;letter-spacing:-.025em;color:var(--ink)}
 .city-filter-scope{margin:0;color:var(--muted);font-size:.875rem;line-height:1.5}
 .city-filter-heading .city-clear-filters{min-height:44px;padding:8px 0;background:transparent;border:0;color:var(--accent);font-size:.875rem;white-space:normal;text-align:right}
