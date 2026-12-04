@@ -2,6 +2,7 @@
   'use strict';
   const categories = [['hospedagem', 'Onde ficar'], ['gastronomia', 'Onde comer'], ['passeios', 'O que fazer'], ['compras', 'Compras'], ['servicos', 'Serviços']];
   const labels = Object.fromEntries(categories);
+  const filterCategories = [['', 'Todos'], ['hospedagem', 'Hospedagens'], ['gastronomia', 'Gastronomia'], ['passeios', 'Passeios'], ['compras', 'Compras'], ['servicos', 'Serviços']];
   let coverageCache;
   const el = (tag, attrs = {}, ...children) => {
     const n = document.createElement(tag);
@@ -63,16 +64,27 @@
       admin ? btn('Editar cadastro', () => { document.querySelector('.city-dialog')?.close(); edit(business); }, 'primary') : null));
   }
   function create({ admin = false, tenants = [] } = {}) {
-    const state = { category: '', query: '', page: 1, publication: admin ? 'published' : '', ticket: 0 };
+    const state = { category: '', query: '', page: 1, publication: admin ? 'published' : '', categoryCounts: null, ticket: 0 };
     const root = el('section', { class: 'city-catalogue' });
     const count = el('p', { class: 'city-count', role: 'status', 'aria-live': 'polite' }, 'Consultando empresas…');
     const content = el('div', { class: 'city-grid' });
     const pager = el('div', { class: 'city-pagination' });
     const search = input('', { type: 'search', placeholder: 'Busque um lugar ou uma experiência', 'aria-label': 'Buscar no catálogo', maxLength: 120 });
-    const filters = el('div', { class: 'city-filters', 'aria-label': 'Categorias' });
+    const filters = el('div', { class: 'city-filters city-category-cards', role: 'group', 'aria-label': 'Filtrar locais por categoria' });
+    const filterScope = el('p', { class: 'city-filter-scope' });
+    const clearFilters = btn('Limpar busca e categoria', () => {
+      state.category = ''; state.query = ''; search.value = ''; state.page = 1;
+      drawFilters(); load();
+    }, 'text-button city-clear-filters', { hidden: true });
+    const categoryControls = filterCategories.map(([value, label]) => {
+      const total = el('strong', { class: 'city-category-total', 'aria-hidden': 'true' }, '—');
+      const control = el('button', { type: 'button', class: 'city-category-card', 'data-category': value, onClick: () => selectCategory(value) }, total, el('span', { class: 'city-category-label' }, label));
+      filters.append(control);
+      return { value, label, total, control };
+    });
     const coverage = el('div', { class: 'city-coverage', 'aria-label': 'Cobertura do catálogo', 'aria-live': 'polite' });
     let publicationSelect;
-    function selectPublication(value) { state.publication = value; if (publicationSelect) publicationSelect.value = value; state.page = 1; load(); }
+    function selectPublication(value) { if (state.publication === value) return; state.publication = value; state.categoryCounts = null; if (publicationSelect) publicationSelect.value = value; state.page = 1; drawFilters(); load(); }
     async function loadCoverage(force = false) {
       if (!admin) return;
       try {
@@ -82,12 +94,24 @@
         coverage.replaceChildren(metric('Empresas mapeadas', stats.total, (stats.withMaps || 0) + ' com link do Maps', () => selectPublication('')), metric('Publicadas', stats.published, 'Disponíveis no guia', () => selectPublication('published'), 'published'), metric('A completar', stats.draft, 'Cadastros em rascunho', () => selectPublication('draft'), 'draft'), metric('Fotos a revisar', stats.photosPending, 'Aguardam conferência para o guia', null, 'photos'));
       } catch { coverage.replaceChildren(el('p', { class: 'field-note' }, 'Cobertura temporariamente indisponível. Os cadastros continuam abaixo.')); }
     }
-    function selectCategory(value) { state.category = value; state.page = 1; drawFilters(); load(); }
-    function drawFilters() { filters.replaceChildren(...[['', 'Tudo em Piri'], ...categories].map(([value, label]) => btn(label, () => selectCategory(value), state.category === value ? 'primary small' : 'secondary small', { 'aria-pressed': String(state.category === value) }))); }
+    function selectCategory(value) { if (state.category === value) return; state.category = value; state.page = 1; drawFilters(); load(); }
+    function drawFilters() {
+      const scope = !admin || state.publication === 'published' ? 'publicados' : state.publication === 'draft' ? 'em rascunho' : state.publication === 'archived' ? 'arquivados' : 'cadastrados';
+      filterScope.textContent = 'Totais de locais ' + scope + ' por categoria';
+      clearFilters.hidden = !state.category && !state.query;
+      for (const { value, label, total, control } of categoryControls) {
+        const amount = state.categoryCounts ? value ? state.categoryCounts[value] : Object.values(state.categoryCounts).reduce((sum, number) => sum + number, 0) : null;
+        total.textContent = amount === null ? '—' : amount.toLocaleString('pt-BR');
+        control.classList.toggle('is-selected', state.category === value);
+        control.setAttribute('aria-pressed', String(state.category === value));
+        control.setAttribute('aria-label', label + (amount === null ? '' : ': ' + amount.toLocaleString('pt-BR') + ' locais ' + scope));
+      }
+    }
     const searchForm = el('form', { class: 'city-search', role: 'search' }, search, el('button', { class: 'button primary', type: 'submit' }, 'Buscar'));
-    searchForm.addEventListener('submit', event => { event.preventDefault(); state.query = search.value.trim(); state.page = 1; load(); });
+    searchForm.addEventListener('submit', event => { event.preventDefault(); state.query = search.value.trim(); state.page = 1; drawFilters(); load(); });
     const heading = el('div', { class: 'page-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A CIDADE NA SUA CONVERSA'), el('h1', {}, admin ? 'Conhecimento de Pirenópolis' : 'Piri tem muito para descobrir.'), el('p', {}, admin ? 'Empresas, contatos e fontes oficiais em uma base compartilhada.' : 'Encontre onde ficar, comer e passear. Informações reunidas de fontes oficiais.')), admin ? btn('Cadastrar empresa', () => editor(), 'primary') : null);
-    root.append(heading); if (admin) root.append(coverage); root.append(searchForm, filters);
+    root.append(heading); if (admin) root.append(coverage);
+    root.append(el('div', { class: 'city-filter-heading' }, el('div', {}, el('h2', {}, 'Explore por categoria'), filterScope), clearFilters), filters, searchForm);
     if (admin) {
       const status = el('select', { 'aria-label': 'Filtrar publicação' }, [['', 'Todos os cadastros'], ['published', 'Publicados'], ['draft', 'Rascunhos'], ['archived', 'Arquivados']].map(([value, text]) => el('option', { value }, text)));
       status.value = state.publication; publicationSelect = status;
@@ -103,7 +127,12 @@
         const query = new URLSearchParams({ q: state.query, category: state.category, page: state.page, pageSize: 12, ...(admin && state.publication ? { publicationStatus: state.publication } : {}) });
         const result = await request((admin ? '/api/nagabot/admin/catalogue' : '/api/piria/catalogue') + '?' + query);
         if (ticket !== state.ticket) return;
-        count.textContent = result.total + (result.total === 1 ? ' lugar encontrado' : ' lugares encontrados');
+        state.categoryCounts = Object.fromEntries(categories.map(([value]) => {
+          const amount = (result.categories || []).find(category => category.id === value)?.count;
+          return [value, Number.isSafeInteger(amount) && amount >= 0 ? amount : 0];
+        }));
+        drawFilters();
+        count.textContent = result.total + (result.total === 1 ? ' lugar encontrado' : ' lugares encontrados') + (state.category ? ' · ' + (filterCategories.find(([value]) => value === state.category)?.[1] || '') : '') + (state.query ? ' · Busca: “' + state.query + '”' : '');
         content.replaceChildren(...(result.businesses || []).map(b => el('article', { class: 'card city-business' },
           (b.photos || []).some(approvedPhoto) ? photoImage(b.photos.find(approvedPhoto), 'city-card-cover') : null,
           el('div', { class: 'city-business-top' }, badge(labels[b.category] || b.category), admin ? badge({ published: 'Publicado', draft: 'Rascunho', archived: 'Arquivado' }[b.publicationStatus] || 'Publicado', b.publicationStatus === 'published' ? 'green' : '') : b.partner ? badge('Parceiro', 'green') : null),
