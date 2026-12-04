@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 
 const source=readFileSync(new URL('../public/nagabot/tenant-workspace.js',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function harness(page,{admin=true,properties=true}={}){
+function harness(page,{admin=true,properties=true,mobile=false}={}){
   class Node{
     constructor(tag=''){this.tagName=tag.toUpperCase();this.children=[];this.attributes=new Map();this.listeners=new Map();this.value='';this.checked=false;this.disabled=false;this.required=false;this.hidden=false;this.type='';this.name='';this.src='';this.href='';this.className='';this.minLength=0;this.min='';this.max='';this.validationMessage='';this.parentNode=null;this._text='';this.isConnected=true;}
     get childElementCount(){return this.children.filter(child=>child.tagName).length;}
@@ -28,7 +28,7 @@ function harness(page,{admin=true,properties=true}={}){
   }
   const document={hidden:false,createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),createTextNode:text=>{const node=new Node();node.textContent=text;return node;}};
   class ClockDate extends Date{constructor(...args){super(...(args.length?args:['2026-12-03T15:30:00.000Z']));}static now(){return Date.parse('2026-12-03T15:30:00.000Z');}}
-  const window={},requests=[],dialogs=[],toasts=[],timers=new Map();let active=true,uuid=0,closed=0,timerId=0;
+  const scrolls=[],window={matchMedia:()=>({matches:mobile}),scrollTo:value=>scrolls.push(value)},requests=[],dialogs=[],toasts=[],timers=new Map();let active=true,uuid=0,closed=0,timerId=0;
   const api=(path,options)=>new Promise((resolve,reject)=>requests.push({path,options,resolve,reject}));
   const dialog={open(title,body){dialogs.push({title,body});},close(){closed++;}};
   vm.runInNewContext(source,{Node,document,window,Intl,Date:ClockDate,URL,URLSearchParams,crypto:{randomUUID:()=>`request-${++uuid}`},queueMicrotask,setTimeout:callback=>{const id=++timerId;timers.set(id,callback);return id;},clearTimeout:id=>timers.delete(id)});
@@ -36,7 +36,7 @@ function harness(page,{admin=true,properties=true}={}){
   const view=window.PiriturTenantWorkspace.create({api,tenant,page,isAdmin:admin,isCurrent:()=>active,toast:(...values)=>toasts.push(values),dialog});
   const button=(root,title)=>{const result=root.all().find(node=>node.tagName==='BUTTON'&&node.textContent===title);assert.ok(result,'button exists: '+title);return result;};
   const field=(root,title)=>{const label=root.all().find(node=>node.tagName==='LABEL'&&node.children[0]?.textContent===title);assert.ok(label,'field exists: '+title);const control=label.children.find(node=>['INPUT','TEXTAREA','SELECT'].includes(node.tagName));assert.ok(control,'control exists: '+title);return control;};
-  return {view,requests,dialogs,toasts,timers,button,field,document,deactivate(){active=false;},get closed(){return closed;}};
+  return {view,requests,dialogs,toasts,timers,scrolls,button,field,document,deactivate(){active=false;},get closed(){return closed;}};
 }
 const lead={id:'lead-a',name:'Pessoa <script>literal</script>',email:'qa@example.test',phone:'5562999999999',stage:'new',nextContactAt:'2026-12-04T15:00:00.000Z',notes:'Contexto do contato',history:[]};
 const property={id:'property-a',name:'Suíte de teste',category:'Casal',capacity:2,inventory:3,services:['Café da manhã'],status:'active'};
@@ -67,6 +67,11 @@ test('WhatsApp replies require human handoff and private notes use a separate en
 });
 test('AI preview is explicit, deduplicated in flight and treats the provider reply as text',async()=>{
   const h=harness('ia');await settle();h.requests[0].resolve({settings:{ai:{enabled:true,languages:['pt-BR'],dailyLimit:10,handoffText:'Chame a equipe.'}}});await settle();assert.equal(h.requests.length,1);const form=h.view.querySelector('.tw-ai-preview-form');form.querySelector('textarea').value='O que vocês oferecem?';await form.querySelector('textarea').dispatch('input');const preview=form.dispatch('submit'),dupe=form.dispatch('submit');assert.equal(h.requests.length,2);assert.equal(h.requests[1].path,'/tenants/tenant-a/workspace/ai/preview');assert.ok(h.requests[1].options.data.requestId);h.requests[1].resolve({reply:'<script>Texto literal da resposta</script>',provider:'deepseek',sources:[]});await Promise.all([preview,dupe]);assert.match(h.view.textContent,/<script>Texto literal da resposta<\/script>/);assert.equal(h.view.querySelectorAll('script').length,0);assert.match(h.view.textContent,/Não enviada a nenhum cliente/);h.view.dispose();
+});
+
+test('mobile conversation navigation opens a selected thread and returns to the list without sending or losing its draft',async()=>{
+  const h=harness('atendimento',{mobile:true});await settle();h.requests[0].resolve({conversations:[conversation]});await settle();h.requests[1].resolve({conversation});await settle();const inbox=h.view.querySelector('.tw-inbox'),item=h.view.querySelector('.tw-conversation-item');assert.equal(inbox.classList.contains('tw-inbox-thread-mode'),false);assert.equal(item.getAttribute('aria-pressed'),'true');
+  const draft=h.view.querySelector('.tw-reply').querySelector('textarea');draft.value='Resposta ainda não enviada';await draft.dispatch('input');await item.dispatch('click');assert.equal(inbox.classList.contains('tw-inbox-thread-mode'),true);assert.equal(h.requests[2].path,'/tenants/tenant-a/workspace/conversations/conversation-a');h.requests[2].resolve({conversation});await settle();assert.equal(h.view.querySelector('.tw-reply').querySelector('textarea').value,'Resposta ainda não enviada');await h.button(h.view,'Todas as conversas').dispatch('click');assert.equal(inbox.classList.contains('tw-inbox-thread-mode'),false);assert.equal(h.requests.length,3);assert.equal(h.requests.filter(row=>row.options?.method==='POST').length,0);assert.equal(h.scrolls.length,2);assert.ok(h.scrolls.every(value=>value.top===0));h.view.dispose();
 });
 test('operator roles cannot edit AI settings, properties or pair WhatsApp through the UI',async()=>{
   const h=harness('ia',{admin:false});await settle();h.requests[0].resolve({settings:{ai:{enabled:false,languages:['pt-BR'],dailyLimit:10}}});await settle();const form=h.view.querySelector('.tw-ai-settings');assert.ok(form.querySelectorAll('input,textarea,button').every(control=>control.disabled));await form.dispatch('submit');assert.equal(h.requests.length,1);h.view.dispose();

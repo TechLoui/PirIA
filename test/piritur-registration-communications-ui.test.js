@@ -101,3 +101,22 @@ test('messages can be prepared for a prospect before any tenant exists',async()=
   const h=communicationsHarness('queue',{tenants:[]});h.refresh();await settle();await h.button(h.view,'Preparar mensagem').dispatch('click');const form=h.dialogs.at(-1).body;
   assert.equal(form.querySelectorAll('select')[0].value,'prospect:prospect-a');form.querySelector('textarea').value='Vamos conversar?';const preview=form.dispatch('submit');assert.equal(h.requests[2].options.data.prospectId,'prospect-a');assert.equal(Object.hasOwn(h.requests[2].options.data,'tenantId'),false);h.deactivate();h.requests[2].resolve({preview:{id:'preview-prospect',tenantName:'Prospect teste',recipientMasked:'+55 •• •••••-9999',body:'Vamos conversar?',scheduledAt:''}});await preview;h.view.dispose();
 });
+
+test('a compact queue preserves the complete message for review and never sends merely by opening it',async()=>{
+  const h=communicationsHarness('queue'),message='Detalhes para o cliente. '.repeat(90)+'<script>texto literal</script>';
+  h.refresh(0,{queue:[{id:'queued-a',tenantId:'tenant-a',tenantName:'Cliente teste',kind:'boleto',recipientMasked:'+55 •• •••••-9999',body:message,status:'queued',createdAt:'2026-12-04T10:00:00Z'}]});await settle();
+  const details=h.view.querySelector('.comm-message-details');assert.ok(details);assert.equal(details.getAttribute('open'),null);assert.ok(details.textContent.includes(message));
+  assert.equal(h.requests.length,2);await h.button(h.view,'Enviar agora').dispatch('click');
+  const confirmation=h.dialogs.at(-1).body;assert.ok(confirmation.textContent.includes(message));assert.equal(confirmation.querySelectorAll('script').length,0);
+  assert.match(confirmation.textContent,/Cliente teste/);assert.equal(h.requests.length,2,'Reviewing a queue card cannot send');
+  h.view.dispose();
+});
+
+test('template variables stay insertable from their disclosure and saving preserves the complete reviewed message',async()=>{
+  const h=communicationsHarness('templates');h.refresh();await settle();await h.button(h.view,'Editar modelo').dispatch('click');
+  const form=h.dialogs.at(-1).body,picker=form.querySelector('.comm-variable-picker'),body=form.querySelector('textarea');
+  assert.ok(picker);assert.equal(picker.getAttribute('open'),null);assert.equal(h.requests.length,2);
+  const original=body.value;body.selectionStart=body.value.length;body.selectionEnd=body.value.length;await h.button(picker,'{empresa}').dispatch('click');assert.equal(body.value,original+'{empresa}');
+  const save=form.dispatch('submit');assert.equal(h.requests[2].path,'/admin/communications/templates/mensagem');assert.equal(h.requests[2].options.method,'PUT');assert.equal(h.requests[2].options.data.body,original+'{empresa}');
+  h.deactivate();h.requests[2].resolve({template:{id:'mensagem'}});await save;h.view.dispose();
+});

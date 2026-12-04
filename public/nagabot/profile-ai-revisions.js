@@ -10,7 +10,7 @@
     const active=()=>!disposed&&isCurrent();
     const art=window.PiriturIcons?.create('brain','prai-art');
     const start=button('Atualizar informações com a IA',open,true);
-    const card=el('section',{class:'card prai-card'},el('div',{class:'prai-card-copy'},art||null,el('div',{},el('p',{class:'eyebrow'},'ENSINE A PIRIA'),el('h2',{},'O que mudou no seu negócio?'),el('p',{},'Conte com suas palavras. Confira a proposta antes de salvar.'))),start);
+    const card=el('section',{class:'card prai-card'},el('div',{class:'prai-card-copy'},art||null,el('div',{},el('p',{class:'eyebrow'},'ENSINE A PIRIA'),el('h2',{},'Conte à PirIA o que mudou.'),el('p',{},'Conte com suas palavras. Confira a proposta antes de salvar.'))),start);
     async function open(){
       if(!active())return;
       const current=++ticket,path='/tenants/'+encodeURIComponent(tenantId)+'/profile';
@@ -18,10 +18,10 @@
       const instruction=el('textarea',{required:true,minLength:5,maxLength:2000,rows:5,placeholder:'Ex.: O café agora vai até as 10h. Não aceitamos pets. O Wi-Fi está incluído na diária.','aria-label':'Explique o que mudou'});
       const counter=el('span',{class:'prai-counter'},'0 / 2.000');
       const examples=el('div',{class:'prai-examples','aria-label':'Exemplos de atualização'},...['Horários','Políticas','Serviços e comodidades'].map(label=>el('span',{},label)));
-      const introduction=el('div',{class:'prai-instruction'},el('h3',{},'Conte o que a assistente precisa saber.'),el('p',{},'Informe os dados novos e o que deve substituir. Use apenas informações da sua empresa.'),el('label',{class:'prai-field'},'O que você quer atualizar?',instruction,counter),examples,el('p',{class:'prai-note'},'A IA organiza sua instrução nos campos do perfil. Nada é alterado nesta primeira etapa.'));
+      const introduction=el('div',{class:'prai-instruction'},el('h3',{},'O que você quer atualizar?'),el('p',{},'Informe os dados novos e o que deve substituir.'),el('label',{class:'prai-field'},'Explique a mudança',instruction,counter),examples,el('p',{class:'prai-note'},'A IA prepara uma proposta. Você confere antes de salvar.'));
       const review=el('div',{class:'prai-review',hidden:true}),progress=el('ol',{class:'prai-steps','aria-label':'Etapas da atualização'}),status=el('p',{class:'prai-status',role:'status'},'Carregando a versão atual do perfil…'),error=el('p',{class:'form-error',role:'alert',hidden:true});
       const cancel=button('Cancelar',()=>{if(!pending){ticket++;dialog.close();}}),back=button('Editar instrução',()=>{if(!pending){phase='instruction';preview=undefined;id=requestId();paint();}}),submit=el('button',{type:'submit',class:'button primary',disabled:true},'Preparar proposta');
-      const form=el('form',{class:'prai-dialog',noValidate:true},progress,introduction,review,status,error,el('div',{class:'prai-actions'},cancel,el('div',{},back,submit)));
+      const form=el('form',{class:'prai-dialog',noValidate:true},el('div',{class:'prai-scroll'},progress,introduction,review,status,error),el('div',{class:'prai-actions'},cancel,el('div',{},back,submit)));
       const currentDialog=()=>active()&&current===ticket&&form.isConnected;
       function busy(value,message=''){pending=value;form.setAttribute('aria-busy',String(value));instruction.disabled=value;cancel.disabled=value;back.disabled=value;submit.disabled=value||expectedVersion===undefined;status.textContent=message;status.hidden=!message;}
       function paint(){const second=phase==='review';introduction.hidden=second;review.hidden=!second;back.hidden=!second;submit.textContent=second?'Confirmar e salvar':'Preparar proposta';error.hidden=true;status.hidden=true;progress.replaceChildren(...['Explique','Confira e salve'].map((label,index)=>el('li',{class:index===(second?1:0)?'current':index===0&&second?'complete':'',...(index===(second?1:0)?{'aria-current':'step'}:{})},el('span',{},index+1),label)));}
@@ -54,7 +54,7 @@
         }catch(failure){if(currentDialog()){error.textContent=failure.message||'Não foi possível concluir. Tente novamente.';error.hidden=false;}}
         finally{if(currentDialog())busy(false);}
       });
-      paint();status.hidden=false;dialog.open('Atualizar informações com a IA',form,tenantName||'SEU ESTABELECIMENTO');
+      paint();status.hidden=false;dialog.open('Atualizar a PirIA',form,tenantName||'SEU ESTABELECIMENTO');
       try{const value=await api(path);if(!currentDialog())return;if(value?.profile!==null&&typeof value?.profile?.version!=='string')throw new Error('Não foi possível carregar o perfil atual. Feche e tente novamente.');expectedVersion=value.profile?.version||'';busy(false);instruction.focus();}
       catch(failure){if(currentDialog()){error.textContent=failure.message||'Não foi possível carregar o perfil.';error.hidden=false;status.hidden=true;}}
     }

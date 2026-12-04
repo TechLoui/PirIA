@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 const source=readFileSync(new URL('../public/nagabot/profile-ai-revisions.js',import.meta.url),'utf8');
 const onboardingSource=readFileSync(new URL('../public/nagabot/client-onboarding.js',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function harness({canEdit=true,onboarding=false}={}){
+function harness({canEdit=true,onboarding=false,compact=false}={}){
   class Node{
     constructor(tag=''){this.tagName=tag.toUpperCase();this.children=[];this.listeners=new Map();this.attributes=new Map();this.className='';this.value='';this.disabled=false;this.hidden=false;this.required=false;this.minLength=0;this.maxLength=0;this.isConnected=true;this._text='';}
     get textContent(){return this._text+this.children.map(node=>node.textContent).join('');}set textContent(value){this.children=[];this._text=String(value);}
@@ -23,7 +23,7 @@ function harness({canEdit=true,onboarding=false}={}){
   const window={};vm.runInNewContext(onboarding?onboardingSource:source,{document,window,URL,queueMicrotask,crypto:{randomUUID:()=>`11111111-1111-4111-8111-${String(++uuid).padStart(12,'0')}`}});
   const api=(path,options)=>new Promise((resolve,reject)=>requests.push({path,options,resolve,reject}));
   const dialog={open(title,body){dialogs.push({title,body});},close(){closed++;const last=dialogs.at(-1);if(last){last.body.isConnected=false;last.body.all().forEach(node=>node.isConnected=false);}}};
-  const card=(onboarding?window.PiriturClientOnboarding:window.PiriturProfileAI).create({api,tenantId:'tenant-a',tenantName:'Empresa A',canEdit,dialog,isCurrent:()=>active,toast:message=>toasts.push(message),onSaved:async()=>{saved++;},onAction:item=>actions.push(item)});
+  const card=(onboarding?window.PiriturClientOnboarding:window.PiriturProfileAI).create({api,tenantId:'tenant-a',tenantName:'Empresa A',canEdit,compact,dialog,isCurrent:()=>active,toast:message=>toasts.push(message),onSaved:async()=>{saved++;},onAction:item=>actions.push(item)});
   const find=(root,tag,label)=>{const value=root.all().find(node=>node.tagName===tag&&(!label||node.textContent===label));assert.ok(value,tag+' '+(label||''));return value;};
   async function open(){const opening=find(card,'BUTTON','Atualizar informações com a IA').dispatch('click');assert.equal(requests[0].path,'/tenants/tenant-a/profile');requests[0].resolve({profile:{version:'profile-v1'}});await opening;return dialogs.at(-1).body;}
   return {card,requests,dialogs,toasts,actions,find,open,dialog,deactivate(){active=false;},get saved(){return saved;},get closed(){return closed;}};
@@ -87,4 +87,9 @@ test('confirming a channel requires explicit review and server acknowledgement w
 test('completed requests disappear and invalid actions or unsafe channels cannot be acknowledged',async()=>{
   const h=harness({onboarding:true});await settle();h.requests[0].resolve({...onboardingModel,profile:{website:'javascript:alert(1)'},requests:[onboardingModel.requests[1],{id:'bad',label:'Wrong',action:'admin'}]});await settle();assert.match(h.card.textContent,/1 pendência/);assert.equal(h.card.all().some(node=>node.tagName==='BUTTON'&&node.textContent==='Confirmar canal'),false);assert.equal(h.card.textContent.includes('Wrong'),false);
   const reload=h.card.reload();await settle();h.requests[1].resolve({...onboardingModel,requests:[]});await reload;assert.equal(h.card.hidden,true);assert.equal(h.card.textContent,'');h.card.dispose();
+});
+
+test('the first-screen checklist stays compact until requested without additional provider or API calls',async()=>{
+  const h=harness({onboarding:true,compact:true});await settle();h.requests[0].resolve(onboardingModel);await settle();assert.match(h.card.textContent,/3 pendências/);assert.doesNotMatch(h.card.textContent,/Envie fotos do seu estabelecimento/);const toggle=h.find(h.card,'BUTTON','Ver pendências');assert.equal(toggle.attributes.get('aria-expanded'),'false');
+  await toggle.dispatch('click');assert.match(h.card.textContent,/Envie fotos do seu estabelecimento/);assert.equal(h.requests.length,1);await h.find(h.card,'BUTTON','Recolher').dispatch('click');assert.doesNotMatch(h.card.textContent,/Envie fotos do seu estabelecimento/);assert.equal(h.requests.length,1);h.card.dispose();
 });
