@@ -309,9 +309,6 @@
         chip.classList.toggle('is-active', selected);
         chip.setAttribute('aria-pressed', String(selected));
       });
-      const title = document.getElementById('discover-title'), eyebrow = document.getElementById('discover-eyebrow');
-      if (title) title.textContent = 'Seu próximo encontro em Piri.';
-      if (eyebrow) eyebrow.textContent = 'PARCEIROS DO PIRITUR';
     }
 
     function writeFilters(mode = 'push') {
@@ -395,22 +392,6 @@
       status.textContent = data.total
         ? 'Mostrando ' + state.items.length + ' de ' + data.total + (data.total === 1 ? ' lugar.' : ' lugares.')
         : 'Nenhum parceiro encontrado para esta seleção.';
-      renderPartnerBanner();
-    }
-
-    function renderPartnerBanner() {
-      const slot = document.getElementById('partner-banner');
-      if (!slot) return;
-      slot.replaceChildren();
-      const featured = state.items.find(item => item.isPartner === true && item.isFeatured === true);
-      slot.hidden = !featured;
-      if (!featured) return;
-      const banner = node('article', 'partner-banner');
-      const content = node('div', 'partner-banner-copy');
-      content.append(node('p', 'eyebrow', 'UM ENCONTRO COM QUEM FAZ PARTE'), node('h3', '', featured.name), node('p', 'partner-banner-summary', text(featured.summary, 180)));
-      const action = node('button', 'button button-cream', 'Conheça este parceiro'); action.type = 'button';
-      action.addEventListener('click', () => openDetail(featured, action)); content.append(action);
-      banner.append(content); slot.append(banner);
     }
 
     async function loadPage(page = 1, append = false) {
@@ -494,16 +475,17 @@
 
     form.addEventListener('submit', event => {
       event.preventDefault();
+      query.blur?.();
       applyFilters({ q: query.value, category: category.value });
     });
-    category.addEventListener('change', () => applyFilters({ q: query.value, category: category.value }));
+    query.addEventListener('search', () => {
+      if (!query.value.trim()) applyFilters({ q: '', category: category.value });
+    });
     chips.forEach(chip => {
       chip.type = 'button';
       chip.addEventListener('click', () => {
+        if (state.started && state.resultKey === filterKey() && state.category === chip.dataset.discoverCategory && state.q === cleanQuery(query.value)) return;
         applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: 'partners' });
-        const target = document.getElementById('explorar');
-        const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
-        target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
       });
     });
     more.addEventListener('click', () => loadPage(state.page + 1, true));
