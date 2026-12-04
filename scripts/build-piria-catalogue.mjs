@@ -1,5 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { assembleCatalogue } from '../src/nagabot/catalogue-import.js';
+import { planOpenCataloguePublication } from '../src/nagabot/catalogue-open-publication.js';
 
 const dir = new URL('../data/pirenopolis/', import.meta.url);
 const json = async name => JSON.parse(await readFile(new URL(name, dir), 'utf8'));
@@ -10,7 +11,10 @@ const enrichments = (await Promise.all(manifest.enrichments.map(json))).flat();
 const revisions = (await Promise.all(manifest.revisions.map(json))).flat();
 const partnerships = await json('partnerships.json');
 const aliases = await json('aliases.json');
-const { businesses, report } = assembleCatalogue({ curated, candidates, enrichments, revisions, partnerships, aliases });
+const assembled = assembleCatalogue({ curated, candidates, enrichments, revisions, partnerships, aliases });
+const publication = manifest.publicationPolicy ? planOpenCataloguePublication(assembled.businesses, await json(manifest.publicationPolicy)) : null;
+const businesses = publication ? publication.plans.map(row => row.record) : assembled.businesses;
+const report = { ...assembled.report, ...(publication ? { published: publication.summary.after.published, draft: publication.summary.after.draft, archived: publication.summary.after.archived, publicationPolicy: 'open-directory-v1' } : {}) };
 const verifiedAt = businesses.map(record => record.verifiedAt).sort().at(-1);
 await writeFile(new URL('businesses.json', dir), JSON.stringify({ city: 'Pirenópolis', state: 'GO', verifiedAt, businesses }, null, 2) + '\n');
 await writeFile(new URL('import-report.json', dir), JSON.stringify(report, null, 2) + '\n');

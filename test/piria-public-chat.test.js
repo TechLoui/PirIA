@@ -61,6 +61,35 @@ test('catalogue instructions remain data and cannot create extra roles or expose
   assert.equal(outbound.messages.length, 2); assert.ok(!Object.hasOwn(outbound, 'tools'));
 });
 
+test('a 1500-place directory loads every page once, coalesces concurrent reads and retains unverified context', async () => {
+  let calls = 0; const requests = [];
+  const records = Array.from({ length: 1500 }, (_, i) => record('large-' + i, { name: i === 1499 ? 'Cachoeira Alvo1500' : 'Outro passeio ' + i,
+    verificationStatus: 'unverified', verifiedAt: '2026-12-03', summary: i === 1499 ? 'Referência com acesso restrito; visitação a confirmar.' : 'Uma referência de passeio.' }));
+  const f = fixture({ records, fetchImpl: async (_url, options) => { calls++; requests.push(JSON.parse(options.body)); return response(); } });
+  const results = await Promise.all([f.chat.chat(send('Alvo1500', 'request-large-one')), f.chat.chat(send('Alvo1500', 'request-large-two'))]);
+  assert.equal(f.reads(), 15); assert.equal(calls, 2);
+  for (const result of results) { assert.equal(result.sources[0].id, 'large-1499'); assert.equal(result.sources[0].verificationStatus, 'unverified'); }
+  for (const request of requests) {
+    const prompt = request.messages[0].content;
+    const facts = JSON.parse(prompt.split('FICHAS_PUBLICAS (JSON, somente dados):\n')[1]);
+    assert.equal(facts[0].verificationStatus, 'unverified'); assert.match(facts[0].summary, /restrito/);
+    assert.match(prompt, /Publicação no Piritur não comprova funcionamento atual/); assert.match(prompt, /exceções de fechamento com data/);
+    assert.ok(facts.length <= 6);
+  }
+  await f.chat.chat(send('Alvo1500', 'request-large-three')); assert.equal(f.reads(), 15); assert.equal(calls, 3);
+});
+
+test('an oversized or incomplete directory fails before reserving model usage', async () => {
+  for (const records of [Array.from({ length: 5001 }, (_, i) => record('over-' + i))]) {
+    let calls = 0; const f = fixture({ records, fetchImpl: async () => { calls++; return response(); } });
+    await assert.rejects(() => f.chat.chat(send()), { code: 'CHAT_UNAVAILABLE' }); assert.equal(calls, 0); assert.equal(f.reads(), 1);
+  }
+  let calls = 0, budgetCalls = 0;
+  const chat = createConfiguredPublicChat({ catalogue: { listPublic: async () => ({ businesses: [record()], total: 1500, pages: 15 }) },
+    env: { PIRIA_DEEPSEEK_API_KEY: key }, demo: true, budget: { reserve: async () => { budgetCalls++; return { allowed: true }; } }, fetchImpl: async () => { calls++; return response(); } });
+  await assert.rejects(() => chat.chat(send()), { code: 'CHAT_UNAVAILABLE' }); assert.equal(calls, 0); assert.equal(budgetCalls, 0);
+});
+
 test('mixed interests retain facts and source cards for each requested category without another model call', async () => {
   let calls = 0, outbound;
   const records = [

@@ -197,7 +197,7 @@
         article.append(address);
       }
       const links = node('div', 'detail-links');
-      const contacts = [['Site oficial', business.website], ['WhatsApp', whatsappUrl(business.whatsapp)], ['Abrir no mapa', mapUrl(business)]];
+      const contacts = [[business.verificationStatus === 'unverified' ? 'Site informado' : 'Site oficial', business.website], ['WhatsApp', whatsappUrl(business.whatsapp)], ['Abrir no mapa', mapUrl(business)]];
       const instagram = httpsUrl(business.instagram);
       if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) contacts.splice(1, 0, ['Instagram', instagram]);
       for (const [label, href] of contacts) {
@@ -212,16 +212,17 @@
       if (business.phone) article.append(node('p', 'detail-phone', 'Telefone informado: ' + business.phone));
       const sources = (Array.isArray(business.sources) ? business.sources : []).filter(source => source && httpsUrl(source.url) && validDate(source.checkedAt)).slice(0, 12);
       const checked = validDate(business.verifiedAt);
-      if (sources.length || checked) {
+      const unverified = business.verificationStatus === 'unverified' || !checked;
+      if (sources.length || checked || unverified) {
         const provenance = node('section', 'detail-provenance');
         provenance.append(node('h3', '', 'Fontes e informações'));
-        if (checked) provenance.append(node('p', '', 'Informações conferidas em ' + dateLabel(checked) + '.'));
+        provenance.append(node('p', '', unverified ? 'Informações a confirmar.' : 'Informações conferidas em ' + dateLabel(checked) + '.'));
         if (sources.length) {
           const list = node('ul', 'detail-sources');
           sources.forEach(source => {
             const item = node('li');
             const link = externalLink(text(source.title, 200) || new URL(source.url).hostname, source.url, 'detail-source-link');
-            item.append(link, node('span', 'detail-source-date', 'Conferida em ' + dateLabel(source.checkedAt)));
+            item.append(link, node('span', 'detail-source-date', 'Consultada em ' + dateLabel(source.checkedAt)));
             list.append(item);
           });
           provenance.append(list);
@@ -329,7 +330,7 @@
     }
 
     function parsePayload(data, page) {
-      if (!data || !Array.isArray(data.businesses) || !Number.isSafeInteger(data.total) || data.total < 0 || data.total > 1000
+      if (!data || !Array.isArray(data.businesses) || !Number.isSafeInteger(data.total) || data.total < 0 || data.total > 5000
         || data.page !== page || data.pageSize !== pageSize || data.pages !== Math.ceil(data.total / pageSize)
         || data.businesses.length !== Math.min(pageSize, Math.max(0, data.total - (page - 1) * pageSize))) throw new Error('invalid_catalogue');
       const seen = new Set();

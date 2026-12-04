@@ -1,8 +1,8 @@
 {
   "total": 1469,
   "researchedRevisions": 262,
-  "published": 136,
-  "draft": 1333,
+  "published": 1456,
+  "draft": 0,
   "withMaps": 46,
   "withCoordinates": 14,
   "photos": 118,
@@ -2147,5 +2147,7 @@
       ],
       "reason": "Mesmo nome com endereços divergentes ou localização ambígua; preservar para revisão."
     }
-  ]
+  ],
+  "archived": 13,
+  "publicationPolicy": "open-directory-v1"
 }

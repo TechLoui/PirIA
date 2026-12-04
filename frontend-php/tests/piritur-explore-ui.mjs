@@ -159,6 +159,23 @@ test('initial catalogue waits for the viewport, then explicit pagination prevent
   assert.equal(ui.window.location.search, '');
 });
 
+test('a 1500-place directory paginates normally and an unverified detail never claims date-based verification', async () => {
+  const ui = harness(); ui.submit();
+  const rows = payload({ total: 1500 }).businesses;
+  rows[0] = business('unverified', { verificationStatus: 'unverified', verifiedAt: '2026-12-03', website: 'https://pousadacasa.com.br/',
+    sources: [{ url: 'https://pousadacasa.com.br/', checkedAt: '2026-12-03', title: 'Página consultada' }] });
+  ui.requests[0].resolve(payload({ total: 1500, businesses: rows })); await settle();
+  assert.equal(ui.all('.place-card').length, 9); assert.equal(ui.controls['discover-total'].textContent, '1500 lugares');
+  ui.all('.place-details')[0].dispatch('click');
+  assert.match(ui.all('.detail-provenance')[0].textContent, /Informações a confirmar/);
+  assert.doesNotMatch(ui.all('.detail-provenance')[0].textContent, /Informações conferidas em/);
+  assert.ok(ui.all('a').some(link => link.textContent === 'Site informado'));
+  ui.controls['place-close'].dispatch('click');
+  ui.controls['discover-load-more'].dispatch('click');
+  ui.requests[1].resolve(payload({ total: 1500, page: 2 })); await settle();
+  assert.equal(ui.all('.place-card').length, 18); assert.equal(ui.controls['discover-load-more'].hidden, false);
+});
+
 test('a new query aborts its predecessor and an out-of-order response cannot replace current cards', async () => {
   const ui = harness({ ignoreAborts: true });
   ui.observers[0].trigger();

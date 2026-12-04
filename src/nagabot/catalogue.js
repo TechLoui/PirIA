@@ -63,7 +63,7 @@ export function normalizeMapsUrl(raw) {
 /** Explicit public facts only: no credentials, conversations, pricing or inventory. */
 export function normalizeBusiness(raw, id) {
   assertId(id, 'Empresa');
-  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
+  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'verificationStatus', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
   if (raw.id !== undefined && raw.id !== id) throw bad('A empresa não corresponde ao identificador solicitado.');
   const name = string(raw.name, 160, 'Nome'), summary = string(raw.summary, 2400, 'Resumo');
   if (name.length < 2 || !categories.has(raw.category)) throw bad('Informe o nome e uma categoria válida.');
@@ -81,7 +81,10 @@ export function normalizeBusiness(raw, id) {
     return { url: url(item.url, 'Fonte', true), title: string(item.title, 200, 'Título da fonte'), checkedAt: date(item.checkedAt, 'Data da consulta', true) };
   });
   const verifiedAt = date(raw.verifiedAt, 'Data da verificação');
-  if (publicationStatus === 'published' && (!sources.length || !verifiedAt || summary.length < 10)) throw bad('Antes de publicar, informe um resumo, fontes verificadas e a data da verificação.');
+  const verificationStatus = raw.verificationStatus;
+  if (verificationStatus !== undefined && !['documented', 'unverified'].includes(verificationStatus)) throw bad('Situação da verificação inválida.');
+  if (publicationStatus === 'published' && (!sources.length || summary.length < 10)) throw bad('Antes de publicar, informe um resumo e as fontes do cadastro.');
+  if (publicationStatus === 'published' && verificationStatus !== 'unverified' && !verifiedAt) throw bad('Antes de publicar como documentado, informe a data da verificação.');
   if (!Array.isArray(raw.photos ?? []) || (raw.photos ?? []).length > 12) throw bad('Informe até 12 fotos.');
   const photos = (raw.photos ?? []).map(item => {
     strict(item, ['url', 'caption', 'sourceUrl', 'attribution', 'reviewStatus', 'displayAllowed', 'provider'], 'A foto');
@@ -101,7 +104,10 @@ export function normalizeBusiness(raw, id) {
     website: url(raw.website, 'Site'), instagram: url(raw.instagram, 'Instagram'), phone, whatsapp,
     mapsUrl: normalizeMapsUrl(raw.mapsUrl), location: normalizeBusinessLocation(raw.location), googlePlaceId,
     photos, sources, verifiedAt, publicationStatus, partner, bookingBenefit, tags, tenantId,
-    internalNotes: string(raw.internalNotes, 2400, 'Anotações internas') };
+    internalNotes: string(raw.internalNotes, 2400, 'Anotações internas'),
+    // Keep legacy normalized objects byte-compatible with their persisted
+    // research/triage fingerprints. Publication does not fabricate a visit.
+    ...(verificationStatus !== undefined ? { verificationStatus } : {}) };
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
@@ -112,6 +118,7 @@ export function publicBusiness(business, partnership = null) {
   const photos = business.photos.filter(photo => photo.provider === 'official_website' && photo.reviewStatus === 'approved' && photo.displayAllowed).map(photo => structuredClone(photo));
   const isPartner = partnership?.partnerStatus === 'active';
   return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos,
+    verificationStatus: business.verificationStatus ?? (business.verifiedAt ? 'documented' : 'unverified'),
     isPartner, isFeatured: isPartner && partnership.isFeatured === true,
     bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
 }
