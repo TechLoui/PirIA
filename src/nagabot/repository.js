@@ -3,6 +3,7 @@ import { createMemoryPlatformRecords, createFirestorePlatformRecords } from './p
 import { createMemoryTenantRecords, createFirestoreTenantRecords } from './tenant-records.js';
 import { createMemoryTenantAiBudget, createFirestoreTenantAiBudget } from './tenant-ai-budget.js';
 import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
+import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -247,6 +248,7 @@ export function createMemoryRepository() {
   return {
     provider: 'memory-demo',
     ...platformRecords,
+    ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAccessRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord, getRegistration: platformRecords.getClientRegistration }),
@@ -375,6 +377,7 @@ export function createFirestoreRepository(db) {
   return {
     provider: 'firestore',
     ...createFirestorePlatformRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
+    ...createFirestoreCatalogueTriageRecords({ db, root }),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),
     ...createFirestoreTenantAccessRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
