@@ -92,8 +92,10 @@ final class ChatGateway
             $sources = $raw['sources'] ?? [];
             if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
+            $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            if (isset($raw['availability'])) $result['availability'] = self::publicAvailability($raw['availability'], $sources, ($this->clock)());
         } catch (Throwable) { throw self::unavailable(); }
-        return ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+        return $result;
     }
 
     private function request(string $method, ?array $payload, string $origin): array
@@ -120,16 +122,78 @@ final class ChatGateway
         if (!is_array($raw) || !is_string($raw['id'] ?? null) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $raw['id'])
             || !in_array($raw['category'] ?? null, self::CATEGORIES, true) || (isset($raw['publicationStatus']) && $raw['publicationStatus'] !== 'published')) throw self::unavailable();
         $result = ['id' => $raw['id'], 'name' => self::text($raw['name'] ?? null, 160, true), 'category' => $raw['category'],
-            'summary' => self::text($raw['summary'] ?? '', 2400), 'address' => self::text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO'];
+            'summary' => self::text($raw['summary'] ?? '', 2400), 'address' => self::text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO',
+            'isPartner' => ($raw['isPartner'] ?? false) === true];
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
+        $booking = $raw['booking'] ?? null;
+        if ($result['isPartner'] && $result['category'] === 'hospedagem' && is_array($booking) && !array_is_list($booking)
+            && ($booking['confirmationMode'] ?? '') === 'external_motor' && is_bool($booking['availabilityQueryAvailable'] ?? null)) {
+            $url = self::safeUrl($booking['reservationUrl'] ?? '');
+            $parts = parse_url($url); $website = parse_url($result['website']);
+            $host = strtolower($parts['host'] ?? '');
+            // The upstream is fixed, but booking destinations are still tied to the
+            // published official site or the supported external motor.
+            if ($url !== '' && !isset($parts['port']) && (str_ends_with($host, '.artaxnet.com')
+                || ($host !== '' && $host === strtolower($website['host'] ?? '') && !isset($website['port'])))) {
+                $result['booking'] = ['reservationUrl' => $url, 'availabilityQueryAvailable' => $booking['availabilityQueryAvailable'], 'confirmationMode' => 'external_motor'];
+            }
+        }
         return $result;
+    }
+
+    /** A read-only quote belongs to one returned official source, never a tenant id. */
+    private static function publicAvailability(mixed $raw, array $sources, int $now): array
+    {
+        if (!is_array($raw) || array_is_list($raw)) throw self::unavailable();
+        $source = null;
+        foreach ($sources as $candidate) if ($candidate['id'] === ($raw['businessId'] ?? null)) $source = $candidate;
+        if ($source === null || !isset($source['booking']) || !$source['booking']['availabilityQueryAvailable']
+            || ($raw['reservationUrl'] ?? '') !== $source['booking']['reservationUrl'] || ($raw['currency'] ?? '') !== 'BRL'
+            || !is_bool($raw['available'] ?? null) || !is_int($raw['adults'] ?? null) || $raw['adults'] < 1 || $raw['adults'] > 30
+            || !is_int($raw['kids'] ?? null) || $raw['kids'] < 0 || $raw['kids'] > 10
+            || !is_array($raw['ages'] ?? null) || !array_is_list($raw['ages']) || count($raw['ages']) !== $raw['kids']
+            || !is_array($raw['rates'] ?? null) || !array_is_list($raw['rates']) || count($raw['rates']) > 4
+            || $raw['available'] !== (count($raw['rates']) > 0)) throw self::unavailable();
+        foreach ($raw['ages'] as $age) if (!is_int($age) || $age < 0 || $age > 17) throw self::unavailable();
+        $arrival = self::stayDate($raw['arrival'] ?? null); $departure = self::stayDate($raw['departure'] ?? null);
+        $nights = (int) (($departure->getTimestamp() - $arrival->getTimestamp()) / 86400);
+        if ($nights < 1 || $nights > 30 || ($raw['nights'] ?? null) !== $nights) throw self::unavailable();
+        $checkedAt = self::quoteTimestamp($raw['checkedAt'] ?? null); $expiresAt = self::quoteTimestamp($raw['expiresAt'] ?? null);
+        if ($checkedAt > $now + 1 || $checkedAt < $now - 300 || $expiresAt <= $now || $expiresAt > $checkedAt + 300) throw self::unavailable();
+        $rates = [];
+        foreach ($raw['rates'] as $rate) {
+            if (!is_array($rate) || array_is_list($rate) || !is_int($rate['totalCents'] ?? null) || $rate['totalCents'] < 1 || $rate['totalCents'] > 100000000) throw self::unavailable();
+            $rates[] = ['roomName' => self::text($rate['roomName'] ?? null, 160, true), 'rateplanName' => self::text($rate['rateplanName'] ?? null, 160, true), 'totalCents' => $rate['totalCents']];
+        }
+        $totalOffers = $raw['totalOffers'] ?? count($rates);
+        if (!is_int($totalOffers) || $totalOffers < count($rates) || $totalOffers > 200 || ($totalOffers > 0) !== $raw['available']) throw self::unavailable();
+        return ['businessId' => $source['id'], 'name' => $source['name'], 'currency' => 'BRL', 'arrival' => $raw['arrival'], 'departure' => $raw['departure'],
+            'adults' => $raw['adults'], 'kids' => $raw['kids'], 'ages' => $raw['ages'], 'nights' => $nights, 'available' => $raw['available'], 'rates' => $rates,
+            'checkedAt' => $raw['checkedAt'], 'expiresAt' => $raw['expiresAt'], 'reservationUrl' => $source['booking']['reservationUrl'], 'totalOffers' => $totalOffers];
+    }
+
+    private static function stayDate(mixed $value): \DateTimeImmutable
+    {
+        if (!is_string($value) || !preg_match('/^20\d{2}-\d{2}-\d{2}$/D', $value)) throw self::unavailable();
+        $date = \DateTimeImmutable::createFromFormat('!Y-m-d', $value, new \DateTimeZone('UTC'));
+        if (!$date || $date->format('Y-m-d') !== $value) throw self::unavailable();
+        return $date;
+    }
+
+    private static function quoteTimestamp(mixed $value): int
+    {
+        if (!is_string($value) || !preg_match('/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?Z$/D', $value)) throw self::unavailable();
+        $timestamp = strtotime($value);
+        if ($timestamp === false) throw self::unavailable();
+        return $timestamp;
     }
 
     private static function safeUrl(mixed $value): string
     {
         if (!is_string($value) || strlen($value) > 2048 || !filter_var($value, FILTER_VALIDATE_URL)) return '';
-        $parts = parse_url($value); $host = strtolower($parts['host'] ?? '');
-        if (($parts['scheme'] ?? '') !== 'https' || isset($parts['user']) || isset($parts['pass']) || !str_contains($host, '.')
+        $parts = parse_url($value); $host = strtolower(rtrim($parts['host'] ?? '', '.'));
+        if (($parts['scheme'] ?? '') !== 'https' || isset($parts['user']) || isset($parts['pass'])
+            || !preg_match('/^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z][a-z0-9-]*$/D', $host)
             || filter_var(trim($host, '[]'), FILTER_VALIDATE_IP) || preg_match('/\.(?:localhost|local|internal)$/D', $host)) return '';
         return $value;
     }

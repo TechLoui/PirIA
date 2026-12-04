@@ -12,6 +12,7 @@ import { createTenantOnboardingService } from './tenant-onboarding.js';
 import { createProfileAiRevisionService } from './profile-ai-revisions.js';
 import { createPlatformBillingService } from './billing.js';
 import { createConfiguredPublicChat } from './public-chat.js';
+import { createPublicBookingService } from './public-booking.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -40,7 +41,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const service = createNagabotService({ repository, vault, adapters, publicUrl });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
-  const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
+  const publicBooking = createPublicBookingService({ repository, pms: tenantPms });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });

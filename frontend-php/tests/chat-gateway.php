@@ -156,6 +156,22 @@ try {
     check($calls === 0, 'Rate state público ou sem lock atingiu a rede.');
     $tests++;
 
+    // Booking is a reviewed partner action; quote fields are tied to that source.
+    $motor='https://pousada-vila-rica.artaxnet.com/'; $time=strtotime('2026-12-04T15:00:00Z');
+    $hotel=source(['id'=>'tenant-a','name'=>'Vila Rica','category'=>'hospedagem','website'=>$motor,'isPartner'=>true,'booking'=>['reservationUrl'=>$motor,'availabilityQueryAvailable'=>true,'confirmationMode'=>'external_motor']]);
+    $quote=['businessId'=>'tenant-a','currency'=>'BRL','arrival'=>'2026-12-11','departure'=>'2026-12-13','adults'=>2,'kids'=>0,'ages'=>[],'nights'=>2,'available'=>true,'rates'=>[['roomName'=>'Suíte Jardim','rateplanName'=>'Básica','totalCents'=>150050,'privateField'=>'SECRET']], 'checkedAt'=>'2026-12-04T15:00:00.000Z','expiresAt'=>'2026-12-04T15:01:00.000Z','reservationUrl'=>$motor,'totalOffers'=>1,'tenantId'=>'PRIVATE-TENANT'];
+    $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$hotel],'availability'=>$quote])),clock:static fn()=>$time);
+    $result=$gateway->chat(['message'=>'Vila Rica'],'https://piritur.com.br','203.0.113.24');
+    check($result['sources'][0]['booking']['reservationUrl']===$motor&&$result['availability']['rates'][0]['totalCents']===150050,'Motor ou total não foi preservado.');
+    check(!str_contains(json_encode($result),'PRIVATE')&&!str_contains(json_encode($result),'SECRET'),'Dado privado vazou na cotação.');$tests++;
+    foreach ([array_replace($quote,['businessId'=>'tenant-b']),array_replace($quote,['reservationUrl'=>'https://evil.example/book']),array_replace($quote,['expiresAt'=>'2026-12-04T14:59:00Z'])] as $badQuote) {
+        $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$hotel],'availability'=>$badQuote])),clock:static fn()=>$time);
+        rejection(static fn()=>$gateway->chat(['message'=>'Vila Rica'],'https://piritur.com.br','203.0.113.25'),503);
+    }$tests++;
+    $badHotel=array_replace($hotel,['isPartner'=>false]);
+    $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$badHotel]])));
+    check(!isset($gateway->chat(['message'=>'Pousada'],'https://piritur.com.br','203.0.113.26')['sources'][0]['booking']),'Não parceiro recebeu botão de reservas.');$tests++;
+
     echo json_encode(['tests' => $tests, 'passed' => $tests, 'externalRequests' => 0], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . PHP_EOL;
 } finally {
     foreach ($directories as $dir) {

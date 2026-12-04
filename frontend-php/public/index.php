@@ -40,12 +40,12 @@ $gallery = [
   <title>PiriTur · Piri, do seu jeito.</title>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-3">
+  <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-booking-1">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
-  <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
+  <script defer src="/piria/assets/assistant.js?v=piritur-booking-1"></script>
   <script defer src="/assets/piritur/site.js?v=2"></script>
   <script defer src="/assets/piritur/explore.js?v=6"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>

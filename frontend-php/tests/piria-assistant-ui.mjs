@@ -167,3 +167,19 @@ test('responses do not pull a reader away from older messages and hostile text r
   assert.equal(answer.querySelector('.assistant-message-content').textContent, 'PirIA<img src=x onerror=alert(1)>');
   assert.equal(answer.querySelectorAll('.assistant-source').length, 0);
 });
+
+test('partner cards offer the official booking engine without claiming vacancies from a capability flag',async()=>{
+  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Pousada para casal');
+  const url='https://pousada-vila-rica.artaxnet.com/';
+  h.requests[1].resolve({reply:'Conheça a **Vila Rica**. Me diga as datas para consultar vagas.',sources:[{id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}}]});await settle();
+  const answer=h.elements.messages.children[2],link=answer.querySelector('.assistant-source');assert.equal(link.href,url);assert.match(link.textContent,/Parceiro PiriTur/);assert.match(link.textContent,/Reservar no site oficial/);assert.equal(answer.querySelectorAll('.assistant-quote').length,0);assert.equal(answer.querySelectorAll('.assistant-inline-strong').length,1);assert.doesNotMatch(answer.textContent,/\*\*/);
+});
+
+test('a matched quote shows exact stay totals and its motor action; foreign or unmatched motor links never become booking buttons',async()=>{
+  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Vila Rica em dezembro');const url='https://pousada-vila-rica.artaxnet.com/';
+  const source={id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};
+  h.requests[1].resolve({reply:'Uma opção para o período.',sources:[source],availability:{businessId:'tenant-a',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',checkedAt:'2026-12-04T15:00:00Z',reservationUrl:url,rates:[{roomName:'Suíte Jardim',rateplanName:'Básica',totalCents:150050}]}});await settle();
+  const answer=h.elements.messages.children[2],quote=answer.querySelector('.assistant-quote');assert.ok(quote);assert.match(quote.textContent,/11\/12\/2026 a 13\/12\/2026/);assert.match(quote.textContent,/1\.500,50/);assert.equal(quote.querySelector('.assistant-booking-link').href,url);assert.equal(answer.querySelectorAll('.assistant-source').length,0);
+  h.submit('Outro local');h.requests[2].resolve({reply:'Confira o canal oficial.',sources:[{...source,id:'tenant-b',booking:{...source.booking,reservationUrl:'https://evil.example/book'}}],availability:{businessId:'tenant-b',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',checkedAt:'2026-12-04T15:00:00Z',reservationUrl:'https://evil.example/book',rates:[]}});await settle();
+  const bad=h.elements.messages.children[4];assert.equal(bad.querySelectorAll('.assistant-booking-link').length,0);assert.equal(bad.querySelectorAll('.assistant-quote').length,0);assert.equal(bad.querySelector('.assistant-source').href,url);assert.doesNotMatch(bad.textContent,/Reservar no site oficial/);
+});

@@ -120,7 +120,7 @@ test('whole-city answers prioritize trusted active partners among equally releva
   assert.equal(facts[0].isPartner, true);
   assert.ok(facts.slice(1).every(item => item.isPartner === false));
   assert.match(outbound.messages[0].content, /Você pode informar sobre toda a cidade/);
-  assert.match(outbound.messages[0].content, /Entre opções igualmente adequadas/);
+  assert.match(outbound.messages[0].content, /apresente primeiro os parceiros adequados/);
   assert.equal(facts.some(item => Object.hasOwn(item, 'isFeatured') || Object.hasOwn(item, 'partner')), false);
 });
 
