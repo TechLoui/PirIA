@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkCatalogueSource, qualifyCatalogueEvidence } from '../src/nagabot/catalogue-evidence.js';
+import { checkCatalogueSource, qualifyCatalogueEvidence, inspectArchivedCatalogueSource } from '../src/nagabot/catalogue-evidence.js';
 
 const now = Date.parse('2026-12-03T21:00:00Z');
 const record = (patch = {}) => ({ id: 'pousada-da-serra', name: 'Pousada da Serra', category: 'hospedagem', city: 'Pirenópolis', state: 'GO', website: 'https://pousadadaserra.com.br/', phone: '', instagram: '', address: '', ...patch });
@@ -8,6 +8,119 @@ const page = (content, options = {}) => new Response(content, { status: 200, hea
 const publicDns = async () => [{ address: '93.184.216.34', family: 4 }];
 const options = fetchImpl => ({ fetchImpl, resolveHost: publicDns, now });
 const html = `<html><head><title>Pousada da Serra | Pirenópolis</title><meta property="og:description" content="A Pousada da Serra recebe visitantes em Pirenópolis, com acomodações no Centro Histórico."></head><body><h1>Pousada da Serra</h1><p>Hospedagem em Pirenópolis, Goiás.</p><a href="tel:+5562999998888">Contato</a><a href="https://www.instagram.com/pousadadaserra/">Instagram</a></body></html>`;
+
+test('archived inspection is synchronous, preserves its original date and performs no transport work', () => {
+  let calls = 0;
+  const archive = Object.freeze({ url: record().website, html, checkedAt: '2026-12-02', status: 200 });
+  const result = inspectArchivedCatalogueSource(record(), archive, { now, fetchImpl: () => { calls++; throw Error('HTTP forbidden'); }, resolveHost: () => { calls++; throw Error('DNS forbidden'); } });
+  assert.equal(result instanceof Promise, false); assert.equal(calls, 0);
+  assert.equal(result.transport, 'archive'); assert.equal(result.checkedAt, '2026-12-02T00:00:00.000Z'); assert.equal(result.checkedAtPrecision, 'date');
+  assert.equal(result.kind, 'official'); assert.equal(result.identityConfirmed, true); assert.equal(result.localityConfirmed, true);
+  assert.equal(result.fields.phone, '+5562999998888'); assert.equal(Object.hasOwn(result, 'status'), false); assert.equal(result.errorCode, undefined);
+  assert.equal(archive.checkedAt, '2026-12-02');
+  const withOffset = inspectArchivedCatalogueSource(record(), { ...archive, checkedAt: '2026-12-02T18:20:00-03:00', status: null, successfulFetch: true }, { now });
+  assert.equal(withOffset.checkedAt, '2026-12-02T21:20:00.000Z'); assert.equal(withOffset.checkedAtPrecision, 'instant'); assert.equal(withOffset.identityConfirmed, true); assert.equal(Object.hasOwn(withOffset, 'status'), false);
+});
+
+test('archived inspection requires documented date and successful fetch, without accepting contradictory status', () => {
+  const archive = { url: record().website, html, checkedAt: '2026-12-02', status: 200 };
+  for (const checkedAt of [undefined, null, '', 'yesterday', '2026-02-30', '2026-12-02T24:00:00Z', '2026-12-02T18:99:00Z']) {
+    const result = inspectArchivedCatalogueSource(record(), { ...archive, checkedAt }, { now });
+    assert.equal(result.errorCode, 'SOURCE_ARCHIVE_DATE_INVALID'); assert.equal(result.identityConfirmed, false);
+  }
+  for (const patch of [{ status: null }, { status: undefined, successfulFetch: false }, { status: undefined, successfulFetch: 'true' }]) {
+    assert.equal(inspectArchivedCatalogueSource(record(), { ...archive, ...patch }, { now }).errorCode, 'SOURCE_ARCHIVE_PROVENANCE_MISSING');
+  }
+  assert.equal(inspectArchivedCatalogueSource(record(), { ...archive, status: 404, successfulFetch: true }, { now }).errorCode, 'SOURCE_HTTP_404');
+  assert.equal(inspectArchivedCatalogueSource(record(), { ...archive, status: '200', successfulFetch: true }, { now }).errorCode, 'SOURCE_ARCHIVE_STATUS_INVALID');
+  assert.equal(inspectArchivedCatalogueSource(record(), { ...archive, status: undefined, successfulFetch: true }, { now }).identityConfirmed, true);
+  assert.equal(inspectArchivedCatalogueSource(record(), null, { now }).errorCode, 'SOURCE_ARCHIVE_PROVENANCE_MISSING');
+});
+
+test('archived dates are never relabeled as today and stale or future evidence stays unqualified', () => {
+  const archive = { url: record().website, html, status: 200 };
+  const future = inspectArchivedCatalogueSource(record(), { ...archive, checkedAt: '2026-12-04' }, { now });
+  assert.equal(future.errorCode, 'SOURCE_ARCHIVE_DATE_FUTURE'); assert.equal(future.checkedAt, '2026-12-04T00:00:00.000Z');
+  const stale = inspectArchivedCatalogueSource(record(), { ...archive, checkedAt: '2026-01-01' }, { now });
+  assert.equal(stale.errorCode, 'SOURCE_ARCHIVE_STALE'); assert.equal(stale.checkedAt, '2026-01-01T00:00:00.000Z'); assert.equal(stale.identityConfirmed, false);
+});
+
+test('archived evidence uses the same page checks and qualifier without trusting a generic or unsafe URL', () => {
+  const business = record({ address: 'Rua Aurora, 100, Pirenópolis, GO', phone: '+5562999998888' });
+  const body = '<h1>Pousada da Serra</h1><p>Hospedagem em Pirenópolis. Rua Aurora, 100, Pirenópolis, GO</p><p>Contato: +55 62 99999-8888</p>';
+  const archive = { url: 'https://piri.com.br/melhor-de-piri/pousada-da-serra/', html: body, checkedAt: '2026-12-02', status: 200 };
+  const result = inspectArchivedCatalogueSource(business, archive, { now: () => now });
+  assert.equal(result.kind, 'independent'); assert.equal(result.trustedIndividual, true); assert.equal(result.transport, 'archive');
+  assert.equal(inspectArchivedCatalogueSource(business, { ...archive, url: 'https://piri.com.br/melhor-de-piri/' }, { now }).errorCode, 'SOURCE_NOT_INDIVIDUAL_OR_TRUSTED');
+  for (const url of ['https://127.0.0.1/', 'https://secret.internal/', 'https://user:secret@pousadadaserra.com.br/']) {
+    const rejected = inspectArchivedCatalogueSource(business, { ...archive, url }, { now });
+    assert.equal(rejected.errorCode, 'SOURCE_URL_UNSAFE'); assert.equal(rejected.url, '');
+  }
+  const spam = inspectArchivedCatalogueSource(business, { ...archive, html: '<title>Casino Slots</title>' + body }, { now });
+  assert.equal(spam.errorCode, 'SOURCE_SPAM'); assert.deepEqual(spam.warnings, ['spam_detected']); assert.equal(spam.trustedIndividual, undefined);
+});
+
+test('archive body allowance is bounded to four MiB and does not expand live fetch limits', () => {
+  const archive = { url: record().website, html: html + '<!--' + 'a'.repeat(600 * 1024) + '-->', checkedAt: '2026-12-02', status: 200 };
+  const result = inspectArchivedCatalogueSource(record(), archive, { now });
+  assert.equal(result.identityConfirmed, true); assert.equal(result.errorCode, undefined);
+  const tooLarge = inspectArchivedCatalogueSource(record(), { ...archive, html: '<html>' + 'a'.repeat(4 * 1024 * 1024) + '</html>' }, { now });
+  assert.equal(tooLarge.errorCode, 'SOURCE_ARCHIVE_TOO_LARGE');
+  for (const body of ['not html', '{"html":"<h1>Pousada da Serra</h1>"}', '', new Uint8Array([1,2,3])]) {
+    assert.equal(inspectArchivedCatalogueSource(record(), { ...archive, html: body }, { now }).errorCode, 'SOURCE_ARCHIVE_NOT_HTML');
+  }
+});
+
+test('a candidate website needs a coherent business brand and a corroborated known contact or address', async () => {
+  const business = record({ phone: '+55 62 99999-8888', address: 'Rua Aurora, 100, Pirenópolis, GO' });
+  const source = { url: business.website, candidateWebsite: true };
+  const branded = '<meta property="og:site_name" content="Pousada da Serra">' + html;
+  const byPhone = await checkCatalogueSource(business, source, options(async () => page(branded)));
+  assert.equal(byPhone.kind, 'official'); assert.equal(byPhone.errorCode, undefined); assert.equal(byPhone.identityConfirmed, true); assert.equal(byPhone.localityConfirmed, true);
+  const byAddress = await checkCatalogueSource(record({ address: business.address }), source, options(async () => page('<h1>Pousada da Serra</h1><p>Hospedagem em Pirenópolis. Rua Aurora, 100, Pirenópolis, GO</p>')));
+  assert.equal(byAddress.kind, 'official'); assert.equal(byAddress.fields.address, business.address); assert.equal(byAddress.errorCode, undefined);
+  const noKnownFact = await checkCatalogueSource(record(), source, options(async () => page(branded)));
+  assert.equal(noKnownFact.errorCode, 'SOURCE_OWNERSHIP_UNCONFIRMED'); assert.equal(noKnownFact.kind, 'unqualified'); assert.equal(noKnownFact.identityConfirmed, true); assert.equal(noKnownFact.localityConfirmed, true); assert.deepEqual(noKnownFact.fields, {});
+});
+
+test('candidate articles, different publisher brands and foreign schema URLs cannot become official sources', async () => {
+  const business = record({ phone: '+5562999998888' });
+  const article = 'https://pousadadaserra.com.br/noticias/pousada-da-serra/';
+  const cases = [
+    { url: article, html },
+    { url: business.website, html: '<meta property="og:site_name" content="Guia de destinos do Cerrado">' + html },
+    { url: article, html: `<script type="application/ld+json">${JSON.stringify({ '@type': 'Hotel', name: business.name, telephone: business.phone, url: 'https://outrosite.com.br/' })}</script>` + html },
+    { url: article, html: `<script type="application/ld+json">${JSON.stringify({ '@type': 'Article', name: business.name, url: article })}</script>` + html },
+  ];
+  for (const item of cases) {
+    const result = await checkCatalogueSource(business, { url: item.url, candidateWebsite: true }, options(async () => page(item.html)));
+    assert.equal(result.errorCode, 'SOURCE_OWNERSHIP_UNCONFIRMED'); assert.equal(result.kind, 'unqualified'); assert.deepEqual(result.fields, {});
+  }
+  const own = { '@type': 'Hotel', name: business.name, telephone: business.phone, url: business.website };
+  const accepted = await checkCatalogueSource(business, { url: article, candidateWebsite: true }, options(async () => page(`<script type="application/ld+json">${JSON.stringify(own)}</script>` + html)));
+  assert.equal(accepted.kind, 'official'); assert.equal(accepted.errorCode, undefined); assert.equal(accepted.fields.phone, business.phone);
+});
+
+test('archived website candidates use the same ownership guard and keep their original evidence time', () => {
+  const business = record({ phone: '+5562999998888' });
+  const archive = { url: business.website, html, checkedAt: '2026-12-02', status: 200, candidateWebsite: true };
+  const good = inspectArchivedCatalogueSource(business, archive, { now });
+  assert.equal(good.kind, 'official'); assert.equal(good.errorCode, undefined); assert.equal(good.checkedAt, '2026-12-02T00:00:00.000Z'); assert.equal(good.transport, 'archive');
+  const bad = inspectArchivedCatalogueSource(business, { ...archive, html: '<meta property="og:site_name" content="Diário de viagens">' + html }, { now });
+  assert.equal(bad.errorCode, 'SOURCE_OWNERSHIP_UNCONFIRMED'); assert.equal(bad.kind, 'unqualified'); assert.equal(bad.identityConfirmed, true); assert.equal(bad.localityConfirmed, true);
+});
+
+test('a website hint cannot relabel a known guide or institutional page as the business official site', async () => {
+  const business = record({ phone: '+5562999998888', address: 'Rua Aurora, 100, Pirenópolis, GO' });
+  const content = '<h1>Pousada da Serra</h1><p>Hospedagem em Pirenópolis. Rua Aurora, 100, Pirenópolis, GO</p><p>Telefone +55 62 99999-8888</p>';
+  for (const [url, kind] of [['https://piri.com.br/melhor-de-piri/pousada-da-serra/', 'independent'], ['https://turismo.pirenopolis.go.gov.br/atracoes/pousada-da-serra/', 'institutional']]) {
+    const hinted = { ...business, website: url };
+    const live = await checkCatalogueSource(hinted, { url, candidateWebsite: true }, options(async () => page(content)));
+    assert.equal(live.kind, kind); assert.equal(live.identityConfirmed, true); assert.equal(live.localityConfirmed, true);
+    const archived = inspectArchivedCatalogueSource(hinted, { url, html: content, checkedAt: '2026-12-02', successfulFetch: true, candidateWebsite: true }, { now });
+    assert.equal(archived.kind, kind); assert.equal(archived.identityConfirmed, true);
+  }
+});
 
 test('own source needs real identity and locality and confirms only observed fields', async () => {
   let calls = 0;
