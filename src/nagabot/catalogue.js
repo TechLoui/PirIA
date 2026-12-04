@@ -1,4 +1,5 @@
 import { readFile } from 'node:fs/promises';
+import { safePublicTenantLogo } from './tenant-branding-view.js';
 import { isIP } from 'node:net';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 
@@ -117,9 +118,10 @@ export function publicBusiness(business, partnership = null) {
   // flow before public display. It is never served as a permanently stored URL.
   const photos = business.photos.filter(photo => photo.provider === 'official_website' && photo.reviewStatus === 'approved' && photo.displayAllowed).map(photo => structuredClone(photo));
   const isPartner = partnership?.partnerStatus === 'active';
+  const logo = isPartner ? safePublicTenantLogo(partnership.logo, business.tenantId) : null;
   return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos,
     verificationStatus: business.verificationStatus ?? (business.verifiedAt ? 'documented' : 'unverified'),
-    isPartner, isFeatured: isPartner && partnership.isFeatured === true,
+    isPartner, isFeatured: isPartner && partnership.isFeatured === true, ...(logo ? { logo } : {}),
     bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
 }
 
@@ -145,7 +147,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
         const rows = typeof repository.listPublicPartners === 'function' ? await repository.listPublicPartners() : [];
         if (!Array.isArray(rows) || rows.length > 500) throw new Error('invalid_public_partners');
         records = new Map(rows.filter(row => plain(row) && typeof row.tenantId === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(row.tenantId) && row.partnerStatus === 'active')
-          .map(row => [row.tenantId, { partnerStatus: 'active', isFeatured: row.isFeatured === true }]));
+          .map(row => [row.tenantId, { partnerStatus: 'active', isFeatured: row.isFeatured === true, logo: safePublicTenantLogo(row.logo, row.tenantId) }]));
       } catch { /* A missing CRM snapshot cannot promote an unconfirmed business. */ }
       partnerCache = { at: now(), records };
       return records;

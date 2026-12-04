@@ -33,14 +33,14 @@ final class PanelGateway
         [$path, $query] = array_pad(explode('?', $uri, 2), 2, '');
         if (!str_starts_with($path, '/painel/api/') || str_contains($path, '..') || str_contains($path, '//') || str_contains($path, '%')) self::reject();
         $path = substr($path, strlen('/painel'));
-        if (!preg_match('~^/api/(?:nagabot(?:/[A-Za-z0-9_.-]+)*|piria/(?:access-activation|ipag/callback|media/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+))$~D', $path)) self::reject(404);
+        if (!preg_match('~^/api/(?:nagabot(?:/[A-Za-z0-9_.-]+)*|piria/(?:access-activation|ipag/callback|(?:media|branding)/[A-Za-z0-9_-]+/[A-Za-z0-9_-]+))$~D', $path)) self::reject(404);
         $callback = $path === '/api/piria/ipag/callback';
         if ($callback && $method !== 'POST') self::reject(405);
         try { $origin = ChatGateway::requestOrigin($server, $callback ? 'GET' : $method); } catch (Throwable) { self::reject(403); }
         if (preg_match('/%(?![0-9a-fA-F]{2})/', $query) || preg_match('/%0[ad]/i', $query)) self::reject();
-        $binary = preg_match('~^/api/(?:piria/media/|nagabot/tenants/[A-Za-z0-9_-]+/(?:media/[A-Za-z0-9_-]+/content|workspace/report\.pdf)$)~', $path) === 1;
+        $binary = preg_match('~^/api/(?:piria/(?:media|branding)/|nagabot/tenants/[A-Za-z0-9_-]+/(?:(?:media|branding)/[A-Za-z0-9_-]+/content|workspace/report\.pdf)$)~', $path) === 1;
         if ($binary && $method !== 'GET') self::reject(405);
-        $maxBody = $callback ? 262144 : ($path === '/api/piria/access-activation' ? 2048 : ($method === 'POST' && preg_match('~^/api/nagabot/tenants/[A-Za-z0-9_-]+/media$~D', $path) ? self::MAX_BODY_BYTES : 32768));
+        $maxBody = $callback ? 262144 : ($path === '/api/piria/access-activation' ? 2048 : ($method === 'POST' && preg_match('~^/api/nagabot/tenants/[A-Za-z0-9_-]+/(?:media|branding)$~D', $path) ? self::MAX_BODY_BYTES : 32768));
         if (strlen($body) > $maxBody || isset($server['CONTENT_LENGTH']) && (!ctype_digit((string)$server['CONTENT_LENGTH']) || (int)$server['CONTENT_LENGTH'] > $maxBody)) self::reject(413);
         if ($method === 'GET' && $body !== '') self::reject();
         if ($method !== 'GET' && strtolower(trim(explode(';', (string)($server['CONTENT_TYPE'] ?? ''))[0])) !== 'application/json') self::reject(415);

@@ -110,7 +110,7 @@ try {
     panelTest('binary WebP and PDF responses survive byte for byte with private no-store policy', static function(): void {
         $webp="RIFF\x00\xff\x80WEBP\x00\x01\x00";
         $pdf="%PDF-1.7\n\x00\xff\x80\n%%EOF";
-        foreach ([['/painel/api/nagabot/tenants/client/media/photo/content','image/webp',$webp],['/painel/api/piria/media/client/photo','image/webp',$webp],['/painel/api/nagabot/tenants/client/workspace/report.pdf','application/pdf',$pdf]] as [$path,$type,$bytes]) {
+        foreach ([['/painel/api/nagabot/tenants/client/media/photo/content','image/webp',$webp],['/painel/api/piria/media/client/photo','image/webp',$webp],['/painel/api/nagabot/tenants/client/branding/logo/content','image/webp',$webp],['/painel/api/piria/branding/client/logo','image/webp',$webp],['/painel/api/nagabot/tenants/client/workspace/report.pdf','application/pdf',$pdf]] as [$path,$type,$bytes]) {
             $calls=[];$result=panelGateway($calls,panelResponse($bytes,200,$type,['Content-Disposition: attachment; filename="untrusted-name.pdf"']))->forward(panelServer(['REQUEST_URI'=>$path]), '');
             panelCheck($result['body']===$bytes, 'Bytes binários foram corrompidos.');
             panelCheck(panelHeader($result['headers'],'Content-Type')===['Content-Type: '.$type], 'MIME binário incorreto.');
@@ -175,6 +175,15 @@ try {
         panelReject(static fn()=>$gateway->forward($post,$body.' '),413);
         foreach(['',str_repeat('A',42),$token."\r\nX: injected"] as $bad)panelReject(static fn()=>$gateway->forward(array_replace($server,['HTTP_X_ACCESS_TOKEN'=>$bad]),''),422);
         panelCheck(count($calls)===2, 'Ativação inválida acessou o transporte.');
+    });
+    panelTest('branding accepts only its bounded JSON upload route and never forwards arbitrary binary targets', static function(): void {
+        $calls=[];$body=json_encode(['base64'=>str_repeat('A',40000),'mime'=>'image/png','attribution'=>'Acervo oficial','rightsConfirmed'=>true,'expectedVersion'=>''],JSON_THROW_ON_ERROR);
+        $post=panelServer(['REQUEST_METHOD'=>'POST','REQUEST_URI'=>'/painel/api/nagabot/tenants/client/branding','CONTENT_TYPE'=>'application/json']);
+        panelGateway($calls)->forward($post,$body);panelCheck(count($calls)===1,'Logo dentro do limite não foi encaminhada.');
+        panelReject(static fn()=>panelGateway($calls)->forward(array_replace($post,['REQUEST_URI'=>'/painel/api/nagabot/tenants/client/branding/other']),$body),413);
+        panelReject(static fn()=>panelGateway($calls)->forward(array_replace($post,['REQUEST_URI'=>'/painel/api/piria/branding/client/logo']),'{}'),405);
+        panelReject(static fn()=>panelGateway($calls)->forward(array_replace($post,['CONTENT_LENGTH'=>(string)(PanelGateway::MAX_BODY_BYTES+1)]),$body),413);
+        panelCheck(count($calls)===1,'Entrada de logo fora do contrato acessou a rede.');
     });
 } finally {
     foreach($panelPrevious as $name=>$value){$value===false?putenv($name):putenv($name.'='.$value);}

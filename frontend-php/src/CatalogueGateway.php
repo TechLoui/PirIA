@@ -226,6 +226,8 @@ final class CatalogueGateway
         $result['partner'] = ($raw['partner'] ?? false) === true;
         $result['isPartner'] = ($raw['isPartner'] ?? false) === true;
         $result['isFeatured'] = $result['isPartner'] && ($raw['isFeatured'] ?? false) === true;
+        $logo = $result['isPartner'] ? self::safeLogo($raw['logo'] ?? null) : null;
+        if ($logo !== null) $result['logo'] = $logo;
         $result['bookingBenefit'] = $result['partner'] && ($raw['bookingBenefit'] ?? false) === true;
         $result['bookingStatus'] = $result['bookingBenefit'] ? 'integration_pending' : 'not_enabled';
         $result['tags'] = [];
@@ -243,6 +245,16 @@ final class CatalogueGateway
             if ($url !== '' && $source !== '') $result['photos'][] = ['url' => $url, 'caption' => $text($photo['caption'] ?? '', 240), 'sourceUrl' => $source, 'attribution' => $text($photo['attribution'] ?? '', 500), 'reviewStatus' => 'approved', 'displayAllowed' => true, 'provider' => 'official_website'];
         }
         return $result;
+    }
+
+    private static function safeLogo(mixed $raw): ?array
+    {
+        if (!is_array($raw) || !is_string($raw['id'] ?? null) || !preg_match('/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/D', $raw['id'])
+            || !is_string($raw['url'] ?? null) || !preg_match('~^https://piritur\.com\.br/painel/api/piria/branding/[A-Za-z0-9_-]{1,128}/' . $raw['id'] . '$~D', $raw['url'])
+            || !is_int($raw['width'] ?? null) || !is_int($raw['height'] ?? null) || $raw['width'] < 1 || $raw['height'] < 1 || $raw['width'] > 1600 || $raw['height'] > 1600
+            || !is_string($raw['attribution'] ?? null) || strlen($raw['attribution']) > 2000 || preg_match('//u', $raw['attribution']) !== 1 || preg_match_all('/./us', $raw['attribution']) > 500 || strlen(trim($raw['attribution'])) < 2 || preg_match('/[\x00-\x1f\x7f]/', $raw['attribution'])
+            || !in_array($raw['displayTone'] ?? 'light', ['light', 'dark'], true)) return null;
+        return ['id' => $raw['id'], 'url' => $raw['url'], 'width' => $raw['width'], 'height' => $raw['height'], 'attribution' => trim($raw['attribution']), 'displayTone' => $raw['displayTone'] ?? 'light'];
     }
 
     private static function safeUrl(mixed $value): string

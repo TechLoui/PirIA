@@ -90,6 +90,20 @@
         && httpsUrl(photo.url) && httpsUrl(photo.sourceUrl)).slice(0, 12);
     }
 
+    function businessLogo(business, expanded = false) {
+      const src = httpsUrl(business.logo?.url);
+      if (!src) return null;
+      const parsed = new URL(src);
+      if (!['https://piritur.com.br', 'https://www.piritur.com.br', window.location.origin].includes(parsed.origin)
+        || !/^\/painel\/api\/piria\/branding\/[A-Za-z0-9_-]{1,128}\/[a-f0-9-]{36}$/.test(parsed.pathname) || parsed.search || parsed.hash) return null;
+      const badge = node('span', 'place-brand' + (expanded ? ' detail-brand' : '') + (business.logo.displayTone === 'dark' ? ' is-dark' : ''));
+      const image = node('img');
+      image.src = src; image.alt = 'Logo de ' + business.name; image.width = 112; image.height = 64;
+      image.loading = 'lazy'; image.decoding = 'async'; image.referrerPolicy = 'no-referrer';
+      image.addEventListener('error', () => { badge.hidden = true; }, { once: true });
+      badge.append(image); return badge;
+    }
+
     function photoFigure(business, expanded = false) {
       const photo = approvedPhotos(business)[0];
       const figure = node('figure', 'place-photo' + (expanded ? ' detail-photo' : ''));
@@ -141,7 +155,10 @@
       const heading = node('h3', 'place-title', cardName(business.name));
       heading.setAttribute('aria-label', business.name);
       heading.setAttribute('title', business.name);
-      body.append(node('p', 'place-category', categories[business.category]), heading);
+      const logo = businessLogo(business);
+      const identity = node('div', 'place-identity' + (logo ? ' has-logo' : ''));
+      const names = node('div', 'place-identity-copy'); names.append(node('p', 'place-category', categories[business.category]), heading);
+      if (logo) identity.append(logo); identity.append(names); body.append(identity);
       if (business.summary) body.append(node('p', 'place-summary', shortSummary(business.summary)));
       const tags = (Array.isArray(business.tags) ? business.tags : []).map(tag => text(tag, 60)).filter(Boolean).slice(0, 2);
       if (tags.length) {
@@ -189,7 +206,10 @@
       const article = node('article', 'place-detail');
       const heading = node('h2', 'detail-title', business.name);
       heading.id = 'place-detail-title';
-      article.append(node('p', 'place-category', categories[business.category]), heading, photoFigure(business, true));
+      const logo = businessLogo(business, true), identity = node('div', 'detail-identity');
+      const names = node('div'); names.append(node('p', 'place-category', categories[business.category]), heading);
+      if (logo) identity.append(logo); identity.append(names);
+      article.append(identity, photoFigure(business, true));
       if (business.summary) article.append(node('p', 'detail-description', business.summary));
       if (business.address) {
         const address = node('div', 'detail-address');

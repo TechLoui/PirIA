@@ -176,7 +176,7 @@ test('Firestore CRM stays in its namespace, enforces identity, caps reads, and u
   await assert.rejects(repository.updateTenantCrm('a', current => ({ ...current, id: 'b' })), { code: 'IDENTITY_MISMATCH' });
   await assert.rejects(repository.putTenantCrm('absent', { ...stored, id: 'absent', tenantId: 'absent' }), { status: 404 });
   await repository.listPublicPartners();
-  assert.deepEqual(wire.accesses.filter(item => item.projection).map(item => item.projection), [['id', 'tenantId', 'partnerStatus', 'isFeatured'], ['id', 'status']]);
+  assert.deepEqual(wire.accesses.filter(item => item.projection).map(item => item.projection), [['id', 'tenantId', 'partnerStatus', 'isFeatured'], ['id', 'status', 'branding.version', 'branding.logo.id', 'branding.logo.tenantId', 'branding.logo.version', 'branding.logo.status', 'branding.logo.width', 'branding.logo.height', 'branding.logo.attribution', 'branding.logo.displayTone']]);
   assert.ok(wire.accesses.every(item => item.path.startsWith('nagabot/main/')));
   assert.deepEqual(wire.records.get('otherApp/main/private/personal'), { untouched: true });
   wire.records.set('nagabot/main/tenantCrm/a', { ...stored, tenantId: 'b' });

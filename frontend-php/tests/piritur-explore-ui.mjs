@@ -135,6 +135,15 @@ function payload({ page = 1, total = 18, businesses } = {}) {
   return { page, pageSize: 9, pages: Math.ceil(total / 9), total, businesses: businesses ?? Array.from({ length: Math.min(9, Math.max(0, total - (page - 1) * 9)) }, (_, index) => business((page - 1) * 9 + index + 1)) };
 }
 
+test('original partner logos use the managed domain, preserve dark display and fall back safely on failure',async()=>{
+  const ui=harness();ui.observers[0].trigger();
+  const url='https://piritur.com.br/painel/api/piria/branding/tenant-a/4df1bc18-715e-42e4-8d6f-aa6ab3bb7c4e';
+  ui.requests[0].resolve(payload({total:3,businesses:[business('brand',{logo:{url,displayTone:'dark'}}),business('foreign',{logo:{url:url.replace('piritur.com.br','evil.example.org')}}),business('injected',{logo:{url:url+'?redirect=elsewhere'}})]}));await settle();
+  assert.equal(ui.all('.place-brand').length,1);const badge=ui.all('.place-brand')[0];assert.equal(badge.classList.contains('is-dark'),true);assert.equal(badge.children[0].src,url);
+  await ui.all('.place-details')[0].dispatch('click');assert.equal(ui.all('.detail-brand').length,1);
+  await badge.children[0].dispatch('error');assert.equal(badge.hidden,true);assert.equal(ui.all('.place-card').length,3);assert.equal(ui.all('.place-title')[0].textContent,'Lugar brand');
+});
+
 test('initial catalogue waits for the viewport, then explicit pagination prevents duplicate requests', async () => {
   const ui = harness();
   assert.equal(ui.requests.length, 0);

@@ -1,6 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { assertId, failure, normalizeModules, requireSuperadmin, requireTenantRole, resolveActor, TENANT_MODES } from './policy.js';
 import { getProvider, normalizeKind, providerCatalog, validateCredentials } from './providers.js';
+import { safeTenantBranding } from './tenant-branding-view.js';
+import { DEFAULT_PANEL_PUBLIC_URL } from './panel-address.js';
 
 const text = (value, max = 160) => typeof value === 'string' ? value.trim().slice(0, max) : '';
 const timestamp = now => new Date(now()).toISOString();
@@ -36,14 +38,15 @@ const publicIntegration = (integration, tenant) => {
   const requiresRetest = kind === 'payments' && Boolean(tenant) && (!tenant.paymentSelectionVersion || lastTest?.paymentSelectionVersion !== tenant.paymentSelectionVersion);
   return { tenantId, kind, provider, environment, credentialVersion, configured: Boolean(integration.sealedCredentials), status: requiresRetest && status === 'verified' ? 'pending_test' : status, lastTest: lastTest ? structuredClone(lastTest) : null, ...(kind === 'payments' && tenant ? { selected: provider === tenant.paymentProvider, requiresRetest } : {}), createdAt, updatedAt };
 };
-const withSelection = tenant => {
-  const { businessProfile, mediaFiles, mediaUploads, ...safe } = tenant;
-  return { ...safe, profileStatus: businessProfile?.status || 'not_configured', profileUpdatedAt: businessProfile?.updatedAt || null, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null };
+const withSelection = (tenant, publicUrl = DEFAULT_PANEL_PUBLIC_URL) => {
+  const { businessProfile, mediaFiles, mediaUploads, branding, ...safe } = tenant;
+  return { ...safe, branding: safeTenantBranding(tenant, publicUrl), profileStatus: businessProfile?.status || 'not_configured', profileUpdatedAt: businessProfile?.updatedAt || null, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null };
 };
 
-export function createNagabotService({ repository, vault, adapters = {}, now = Date.now, cooldownMs = 60000 } = {}) {
+export function createNagabotService({ repository, vault, adapters = {}, now = Date.now, cooldownMs = 60000, publicUrl = DEFAULT_PANEL_PUBLIC_URL } = {}) {
   if (!repository || !vault?.seal || !vault?.open) throw Error('Nagabot exige repositório e cofre.');
   const queues = new Map(), checks = new Map();
+  const selectTenant = tenant => withSelection(tenant, publicUrl);
   const actorFor = actor => resolveActor(repository, actor);
   const audit = (user, action, tenantId, metadata = {}) => repository.appendAudit({ id: randomUUID(), actorUid: user.uid || user.id, action, tenantId: tenantId || null, metadata, createdAt: timestamp(now) });
   const lock = async (key, work) => {
@@ -122,9 +125,9 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
     },
     async session(uid) {
       const user = await actorFor(uid), all = user.platformRole === 'superadmin' ? await repository.listTenants() : await Promise.all(Object.keys(user.memberships || {}).map(id => repository.getTenant(id)));
-      return { user: publicUser(user), tenants: all.filter(Boolean).map(tenant => ({ id: tenant.id, name: tenant.name, mode: tenant.mode, status: tenant.status, modules: tenant.modules, paymentProviders: tenant.paymentProviders, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null, pmsProviders: tenant.pmsProviders, salesEnabled: tenant.salesEnabled })), providers: providerCatalog() };
+      return { user: publicUser(user), tenants: all.filter(Boolean).map(tenant => ({ id: tenant.id, name: tenant.name, mode: tenant.mode, status: tenant.status, modules: tenant.modules, paymentProviders: tenant.paymentProviders, paymentProvider: tenant.paymentProvider || null, paymentAccountType: tenant.paymentAccountType || null, pmsProviders: tenant.pmsProviders, salesEnabled: tenant.salesEnabled, branding: safeTenantBranding(tenant, publicUrl) })), providers: providerCatalog() };
     },
-    async listTenants(actor) { const user = await actorFor(actor); requireSuperadmin(user); return (await repository.listTenants()).map(withSelection); },
+    async listTenants(actor) { const user = await actorFor(actor); requireSuperadmin(user); return (await repository.listTenants()).map(selectTenant); },
     async createTenant(actor, raw) {
       const user = await actorFor(actor); requireSuperadmin(user);
       const tenant = { ...normalizeTenant(raw), id: randomUUID(), paymentProvider: null, paymentAccountType: null, paymentSelectionVersion: null, salesEnabled: false, createdAt: timestamp(now), updatedAt: timestamp(now) };
@@ -137,7 +140,7 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
         const patch = normalizeTenant(raw, before);
         const changedAccess = JSON.stringify([before.mode, before.status, before.modules, before.paymentProviders, before.pmsProviders]) !== JSON.stringify([patch.mode, patch.status, patch.modules, patch.paymentProviders, patch.pmsProviders]);
         const updated = await repository.updateTenant(id, current => ({ ...current, ...patch, ...(!patch.modules.checkout || !patch.paymentProviders.includes(current.paymentProvider) ? { paymentProvider: null, paymentAccountType: null, paymentSelectionVersion: null } : {}), ...(changedAccess ? { salesEnabled: false } : {}), updatedAt: timestamp(now) }));
-        await audit(user, 'tenant.updated', id, { accessChanged: changedAccess }); return updated;
+        await audit(user, 'tenant.updated', id, { accessChanged: changedAccess }); return selectTenant(updated);
       });
     },
     async listUsers(actor) { const user = await actorFor(actor); requireSuperadmin(user); return (await repository.listUsers()).map(publicUser); },
@@ -159,7 +162,7 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
       const user = await actorFor(actor), tenant = await tenantFor(user, id), role = requireTenantRole(user, tenant);
       const integrations = (await repository.listIntegrations(id)).map(integration => publicIntegration(integration, tenant));
       const salesReady = await salesProof(tenant);
-      return { tenant: { ...withSelection(tenant), salesEnabled: Boolean(tenant.salesEnabled && salesReady) }, role, integrations: role === 'operator' ? [] : integrations, providers: providerCatalog(), salesReady, paymentOnboarding: role === 'operator' ? null : await onboardingFor(tenant, role) };
+      return { tenant: { ...selectTenant(tenant), salesEnabled: Boolean(tenant.salesEnabled && salesReady) }, role, integrations: role === 'operator' ? [] : integrations, providers: providerCatalog(), salesReady, paymentOnboarding: role === 'operator' ? null : await onboardingFor(tenant, role) };
     },
     async paymentOnboarding(actor, tenantId) {
       const user = await actorFor(actor), tenant = await tenantFor(user, tenantId, ['admin']);
@@ -180,7 +183,7 @@ export function createNagabotService({ repository, vault, adapters = {}, now = D
           return { ...current, paymentProvider: raw.provider, paymentAccountType: raw.accountType, paymentSelectionVersion: changed ? selectionVersion : current.paymentSelectionVersion, ...(changed ? { salesEnabled: false } : {}), updatedAt: timestamp(now) };
         });
         await audit(user, 'payment.provider_selected', tenantId, { provider: raw.provider, accountType: raw.accountType, changed: tenant.paymentProvider !== updated.paymentProvider || tenant.paymentAccountType !== updated.paymentAccountType });
-        return { tenant: withSelection(updated), paymentOnboarding: await onboardingFor(updated, requireTenantRole(user, updated, ['admin'])) };
+        return { tenant: selectTenant(updated), paymentOnboarding: await onboardingFor(updated, requireTenantRole(user, updated, ['admin'])) };
       });
     },
     async saveIntegration(actor, tenantId, rawKind, provider, raw) {
