@@ -1,10 +1,11 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { evaluateCatalogueApproval, createCatalogueConflictIndex, CATALOGUE_APPROVAL_POLICY_VERSION, hasUsefulCatalogueLocation } from './catalogue-approval.js';
+import { evaluateCatalogueApproval, createCatalogueConflictIndex, CATALOGUE_APPROVAL_POLICY_VERSION, CATALOGUE_EVIDENCE_MAX_AGE_DAYS, hasUsefulCatalogueLocation } from './catalogue-approval.js';
 import { checkCatalogueSource, qualifyCatalogueEvidence as qualifyCachedEvidence } from './catalogue-evidence.js';
 import { catalogueTriageFingerprint } from './catalogue-triage-records.js';
 import { normalizeBusiness } from './catalogue.js';
 import { requireSuperadmin, resolveActor, failure } from './policy.js';
+import { loadCatalogueWebsiteHints } from './catalogue-website-hints.js';
 
 const POLICY_VERSION = CATALOGUE_APPROVAL_POLICY_VERSION;
 const dayMs = 86400000;
@@ -16,8 +17,8 @@ const publicRun = (run,time) => {
   return safe.status === 'running' && Date.parse(safe.expiresAt) <= time ? { ...safe, status: 'failed', errorCode: 'triage_interrupted' } : safe;
 };
 const fieldReason = (code,label) => ({code,label});
-export function catalogueSourceCandidates(record) {
-  const values = [record.website, ...(record.sources || []).map(source=>source.url), record.instagram];
+export function catalogueSourceCandidates(record,{websites=[]}={}) {
+  const values = [record.website, ...(record.sources || []).map(source=>source.url), ...websites, record.instagram];
   return [...new Set(values.filter(Boolean))].filter(value=>{
     try {
       const url=new URL(value),host=url.hostname.replace(/^www\./,'');
@@ -30,10 +31,13 @@ export function catalogueSourceCandidates(record) {
 }
 const managed = record => Boolean(record.tenantId || record.partner || record.bookingBenefit || record.updatedBy && !['piria-research-import','piria-catalogue-triage'].includes(record.updatedBy));
 const warningReasons = evidence => evidence.flatMap(item=>(item.warnings||[]).filter(code=>['closed_or_paused','spam_detected','locality_conflict'].includes(code)).map(code=>fieldReason(code,({closed_or_paused:'A fonte indica fechamento ou pausa.',spam_detected:'A fonte apresenta conteúdo incompatível com o local.',locality_conflict:'A localização encontrada diverge de Pirenópolis.'})[code])));
-function enrichedRecord(record,evidence) {
+function enrichedRecord(record,evidence,now) {
   const {createdAt,updatedAt,updatedBy,profileVersion,...fields}=record;
   const next=normalizeBusiness(fields,record.id);
-  for(const item of evidence.filter(item=>item.identityConfirmed===true&&item.localityConfirmed===true&&(['official','institutional'].includes(item.kind)||qualifyCachedEvidence(item)?.trustedIndividual===true))){
+  for(const item of evidence.filter(item=>{
+    const checkedAt=Date.parse(item?.checkedAt);
+    return Number.isFinite(checkedAt)&&checkedAt<=now+300000&&now-checkedAt<=CATALOGUE_EVIDENCE_MAX_AGE_DAYS*dayMs&&!item.errorCode&&!item.error&&!(item.warnings||[]).length&&item.identityConfirmed===true&&item.localityConfirmed===true&&(['official','institutional'].includes(item.kind)||qualifyCachedEvidence(item)?.trustedIndividual===true);
+  })){
     for(const key of ['address','phone','whatsapp','website','instagram','mapsUrl','location']) {
       if(key==='address'){if(!hasUsefulCatalogueLocation(next.address)&&hasUsefulCatalogueLocation(item.fields?.address))next.address=item.fields.address;}
       else if(!next[key]&&item.fields?.[key])next[key]=structuredClone(item.fields[key]);
@@ -42,17 +46,39 @@ function enrichedRecord(record,evidence) {
   return normalizeBusiness(next,record.id);
 }
 
-export function createCatalogueTriageService({repository,catalogue,checkSource=checkCatalogueSource,now=Date.now,networkEnabled=false,dailyLimit=100,loadConflictSeeds=async()=>{
+export function assessCatalogueTriageRecord(record,{evidence=[],conflicts=[],now=Date.now()}={}) {
+  const timestamp=typeof now==='function'?Number(now()):Number(now);
+  const warnings=warningReasons(evidence);
+  let candidate=record;
+  try{candidate=enrichedRecord(record,evidence,timestamp);}catch{warnings.push(fieldReason('source_fields_invalid','Os dados encontrados precisam de conferência.'));}
+  let decision=evaluateCatalogueApproval(candidate,{evidence,conflicts:[...conflicts,...warnings],now:timestamp});
+  if(record.publicationStatus==='draft'&&managed(record))decision={...decision,status:'review',reasons:[fieldReason('managed_record','Cadastro vinculado a cliente ou editado pela gestão; preserve a revisão administrativa.')],missingFields:[]};
+  return{candidate,decision};
+}
+
+export function buildCatalogueTriageUpdate(record,assessment,evidence=[]) {
+  const {candidate,decision}=assessment;
+  if(record.publicationStatus!=='draft'||managed(record)||decision.status==='review')return null;
+  const next=structuredClone(candidate);
+  if(decision.status==='ready'){
+    next.summary=decision.suggestedSummary;next.verifiedAt=decision.verifiedAt;next.publicationStatus='published';
+    const accepted=evidence.filter(value=>decision.sourceUrls.includes(value.url));
+    next.sources=[...new Map([...accepted.map(value=>({url:value.url,title:'Fonte consultada pela triagem automática',checkedAt:value.checkedAt.slice(0,10)})),...next.sources].map(value=>[value.url,value])).values()].slice(0,12);
+  }
+  return catalogueTriageFingerprint(next)===catalogueTriageFingerprint(record)?null:next;
+}
+
+export function createCatalogueTriageService({repository,catalogue,checkSource=checkCatalogueSource,now=Date.now,networkEnabled=false,dailyLimit=100,loadWebsiteHints=loadCatalogueWebsiteHints,loadConflictSeeds=async()=>{
   try{return JSON.parse(await readFile(new URL('../../data/pirenopolis/import-report.json',import.meta.url),'utf8')).possibleBranches||[];}catch{return[];}
 }}){
   if(!Number.isInteger(dailyLimit)||dailyLimit<1||dailyLimit>1000)throw Error('Limite de consultas de triagem inválido.');
-  let metadataCache,metadataFlight,conflictSeeds,task,closing=false;
+  let metadataCache,metadataFlight,metadataLoadedAt=0,conflictSeeds,hintsPromise,task,closing=false;
   const at=()=>new Date(now()).toISOString();
   const admin=async actor=>{const user=await resolveActor(repository,actor);requireSuperadmin(user);return user;};
   const storage=()=>{if(typeof repository.listCatalogueTriage!=='function')throw failure('A triagem ainda não está disponível.','triage_not_configured',503);};
   const metadata=async()=>{
-    if(metadataCache)return metadataCache;
-    metadataFlight??=repository.listCatalogueTriage().then(rows=>metadataCache=new Map(rows.map(row=>[row.id,row]))).finally(()=>{metadataFlight=null;});
+    if(metadataCache&&(task||now()-metadataLoadedAt<60000))return metadataCache;
+    metadataFlight??=repository.listCatalogueTriage().then(rows=>{metadataLoadedAt=now();return metadataCache=new Map(rows.map(row=>[row.id,row]));}).finally(()=>{metadataFlight=null;});
     return metadataFlight;
   };
   const snapshot=async actor=>{
@@ -86,14 +112,16 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
     let budgetExhausted=false,attempts=0;
     try{
       const saved=await snapshot(actorUid);
+      const hints=await(hintsPromise??=Promise.resolve(loadWebsiteHints()));
+      const candidatesFor=record=>catalogueSourceCandidates(record,{websites:hints.get(record.id)||[]});
       const selected=saved.decisions.filter(({record,decision,fingerprint})=>record.publicationStatus==='draft'&&!managed(record)&&decision.status==='incomplete'&&!(saved.meta.get(record.id)?.policyVersion===POLICY_VERSION&&saved.meta.get(record.id)?.sourceChecksComplete!==false&&saved.meta.get(record.id)?.resultFingerprint===fingerprint&&now()-Date.parse(saved.meta.get(record.id).checkedAt)<dayMs))
-        .sort((a,b)=>(Number(Boolean(b.record.summary))*4+Number(Boolean(b.record.website))*3+Number(Boolean(b.record.phone||b.record.whatsapp))*2+Number(catalogueSourceCandidates(b.record).length>0))-(Number(Boolean(a.record.summary))*4+Number(Boolean(a.record.website))*3+Number(Boolean(a.record.phone||a.record.whatsapp))*2+Number(catalogueSourceCandidates(a.record).length>0))).slice(0,limit);
+        .sort((a,b)=>(Number(Boolean(b.record.summary))*4+Number(Boolean(b.record.website))*3+Number(Boolean(b.record.phone||b.record.whatsapp))*2+Number(candidatesFor(b.record).length>0))-(Number(Boolean(a.record.summary))*4+Number(Boolean(a.record.website))*3+Number(Boolean(a.record.phone||a.record.whatsapp))*2+Number(candidatesFor(a.record).length>0))).slice(0,limit);
       let cursor=0;
       let workerFailure;
       const worker=async()=>{
         while(!closing&&!budgetExhausted&&!workerFailure){
           const selectedRecord=selected[cursor++];if(!selectedRecord)return;
-          const {record,fingerprint}=selectedRecord,evidence=[],candidates=catalogueSourceCandidates(record);
+          const {record,fingerprint}=selectedRecord,evidence=[],candidates=candidatesFor(record);
           let inspected=0;
           for(const url of candidates){
             if(closing||budgetExhausted)break;
@@ -103,22 +131,18 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
             attempts++;
             const allowed=await repository.reserveCatalogueEvidenceRequest({actorUid,runId,dailyLimit,at:at()});
             if(!allowed){budgetExhausted=true;break;}
-            const checked=qualifyCachedEvidence(await checkSource(record,{url},{now}));evidence.push(checked);inspected++;
+            const candidateWebsite=(hints.get(record.id)||[]).includes(url)&&url!==record.website;
+            const lookupRecord=candidateWebsite?{...record,website:url}:record;
+            const checked=qualifyCachedEvidence(await checkSource(lookupRecord,{url,candidateWebsite},{now}));evidence.push(checked);inspected++;
             await repository.putCatalogueEvidence(key,{recordId:record.id,recordFingerprint:fingerprint,checkedAt:at(),evidence:checked});
             const interim=compatibleDecision(record,evidence,saved.conflicts.get(record.id)||[]);
             if(['ready','review'].includes(interim.decision.status))break;
           }
           if((budgetExhausted||attempts>=20)&&!evidence.length&&candidates.length)continue;
-          const {candidate,decision}=compatibleDecision(record,evidence,saved.conflicts.get(record.id)||[]);
-          const next=structuredClone(candidate);
-          if(decision.status==='ready'){
-            next.summary=decision.suggestedSummary;next.verifiedAt=decision.verifiedAt;next.publicationStatus='published';
-            const accepted=evidence.filter(value=>decision.sourceUrls.includes(value.url));
-            next.sources=[...new Map([...accepted.map(value=>({url:value.url,title:'Fonte consultada pela triagem automática',checkedAt:value.checkedAt.slice(0,10)})),...next.sources].map(value=>[value.url,value])).values()].slice(0,12);
-          }
-          const changed=decision.status!=='review'&&catalogueTriageFingerprint(next)!==fingerprint;
+          const assessment=compatibleDecision(record,evidence,saved.conflicts.get(record.id)||[]),{decision}=assessment;
+          const next=buildCatalogueTriageUpdate(record,assessment,evidence);
           try{
-            const result=await repository.saveCatalogueTriage({actorUid,runId,id:record.id,expectedFingerprint:fingerprint,at:at(),next:changed?next:null,result:{policyVersion:POLICY_VERSION,status:decision.status,reasons:decision.reasons,missingFields:decision.missingFields,sourceUrls:decision.sourceUrls,sourceChecksComplete:decision.status!=='incomplete'||inspected>=candidates.length}});
+            const result=await repository.saveCatalogueTriage({actorUid,runId,id:record.id,expectedFingerprint:fingerprint,at:at(),next,result:{policyVersion:POLICY_VERSION,status:decision.status,reasons:decision.reasons,missingFields:decision.missingFields,sourceUrls:decision.sourceUrls,sourceChecksComplete:decision.status!=='incomplete'||inspected>=candidates.length}});
             saved.meta.set(record.id,result.triage);
           }catch(error){if(!['triage_record_changed','triage_preserve_managed_record'].includes(error.code))throw error;}
         }
@@ -132,11 +156,7 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
     }catch(error){await repository.finishCatalogueTriageRun({runId,at:at(),failed:true,errorCode:['superadmin_required','triage_run_expired'].includes(error.code)?error.code:'triage_processing_failed'}).catch(()=>{});catalogue.invalidate();}
   }
   function compatibleDecision(record,evidence,conflicts){
-    const warnings=warningReasons(evidence);
-    let candidate=record;
-    try{candidate=enrichedRecord(record,evidence);}catch{warnings.push(fieldReason('source_fields_invalid','Os dados encontrados precisam de conferência.'));}
-    const decision=evaluateCatalogueApproval(candidate,{evidence,conflicts:[...conflicts,...warnings],now:now()});
-    return{candidate,decision};
+    return assessCatalogueTriageRecord(record,{evidence,conflicts,now:now()});
   }
   async function startAdmin(actor,raw={}){
     const user=await admin(actor);storage();

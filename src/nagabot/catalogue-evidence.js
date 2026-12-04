@@ -52,6 +52,12 @@ function kindFor(url, record) {
   return 'unqualified';
 }
 
+function inspectionKind(url, record, candidateWebsite) {
+  const host = hostOf(url);
+  if (candidateWebsite && (host.endsWith('.gov.br') || independentHosts.has(host))) return kindFor(url, { ...record, website: '', instagram: '' });
+  return kindFor(url, record);
+}
+
 function nameMatches(expected, candidate) {
   const wanted = fold(expected), actual = fold(candidate);
   if (wanted.length < 4 || !actual) return false;
@@ -125,6 +131,31 @@ function addressText(value) {
   return clean([value.streetAddress, value.addressLocality, value.addressRegion, value.postalCode].filter(part => typeof part === 'string').join(', '), 400);
 }
 
+function candidateOwnershipConfirmed(record, url, fields, subject, heads, siteName) {
+  const host = hostOf(url);
+  if (['airbnb.com', 'airbnb.com.br', 'booking.com', 'tripadvisor.com', 'tripadvisor.com.br', 'facebook.com', 'instagram.com', 'linktr.ee'].includes(host)) return false;
+  if (siteName && !nameMatches(record.name, siteName)) return false;
+  const coherentBrand = heads.some(heading => nameMatches(record.name, heading)) || siteName && nameMatches(record.name, siteName);
+  const home = /^\/(?:index\.(?:php|html?)|home|inicio)?\/?$/i.test(url.pathname);
+  const localBusinessTypes = /^(?:LocalBusiness|LodgingBusiness|Hotel|Motel|Hostel|Resort|BedAndBreakfast|Restaurant|CafeOrCoffeeShop|FoodEstablishment|Bakery|BarOrPub|Store|ShoppingCenter|TouristAttraction|Park|TravelAgency|ProfessionalService|HealthAndBeautyBusiness|MedicalBusiness|TouristDestination|SportsActivityLocation|EntertainmentBusiness)$/i;
+  const schemaTypes = [].concat(subject?.['@type'] || []).map(type => String(type).split('/').at(-1));
+  let ownSchema = false;
+  try { ownSchema = schemaTypes.some(type => localBusinessTypes.test(type)) && hostOf(checkedUrl(subject?.url)) === host; } catch {}
+  if (!coherentBrand || !home && !ownSchema || fields.category !== record.category) return false;
+  const phone = value => {
+    const digits = clean(value, 180).replace(/\D/g, '');
+    const result = digits.startsWith('55') && digits.length >= 12 ? digits.slice(2) : digits;
+    return result.length >= 8 && result.length <= 11 ? result : '';
+  };
+  const knownPhones = [record.phone, record.whatsapp].map(phone).filter(Boolean);
+  const confirmedPhones = [fields.phone, fields.whatsapp].map(phone).filter(Boolean);
+  const phoneMatches = knownPhones.some(value => confirmedPhones.includes(value));
+  const address = value => fold(value).replace(/\b\d{5}\s?\d{3}\b/g, ' ').replace(/\b(?:pirenopolis|goias|go|brasil|brazil|cep|centro historico|zona rural)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  const knownAddress = address(record.address), observedAddress = address(fields.address);
+  const addressMatches = knownAddress.length >= 10 && observedAddress.length >= 10 && (knownAddress === observedAddress || knownAddress.includes(observedAddress) || observedAddress.includes(knownAddress));
+  return phoneMatches || addressMatches;
+}
+
 function trustedIndividualPage(url, fields, kind) {
   if (kind !== 'independent' || !['piri.com.br', 'piriservicos.com.br'].includes(hostOf(url))) return false;
   const segments = url.pathname.split('/').filter(Boolean);
@@ -150,11 +181,12 @@ export function qualifyCatalogueEvidence(value) {
   return copy;
 }
 
-function inspectHtml(html, url, record, kind, checkedAt) {
+function inspectHtml(html, url, record, kind, checkedAt, { candidateWebsite = false } = {}) {
   const $ = load(html), linked = linkedBusinesses($);
   $('script,style,noscript,template,svg,iframe').remove();
   const title = clean($('title').first().text(), 400);
   const ogTitle = clean($('meta[property="og:title"]').attr('content'), 400);
+  const siteName = clean($('meta[property="og:site_name"]').attr('content'), 400);
   const heads = $('h1').slice(0, 8).map((_i, element) => clean($(element).text(), 400)).get();
   $('h1,h2,h3,p,address,li,div,br').append(' ');
   const text = clean($('body').text() || $.root().text(), 100000);
@@ -197,7 +229,39 @@ function inspectHtml(html, url, record, kind, checkedAt) {
     if (access) fields.access = access;
   }
   const summary = description.length >= 40 && !/cookies|politica de privacidade|todos os direitos reservados/.test(fold(description)) ? description.slice(0, 800) : '';
+  if (candidateWebsite && kind === 'official' && !candidateOwnershipConfirmed(record, url, fields, subject, heads, siteName)) return { ...base, kind: 'unqualified', errorCode: 'SOURCE_OWNERSHIP_UNCONFIRMED' };
   return qualifyCatalogueEvidence({ ...base, fields, ...(summary ? { summary } : {}) });
+}
+
+/** Inspect an attested saved page without DNS, HTTP, filesystem or clock relabeling. */
+export function inspectArchivedCatalogueSource(record, archive, { now = Date.now() } = {}) {
+  const result = { url: '', checkedAt: '', kind: 'unqualified', identityConfirmed: false, localityConfirmed: false, fields: {}, transport: 'archive' };
+  try {
+    if (!archive || typeof archive !== 'object' || Array.isArray(archive)) throw fail('SOURCE_ARCHIVE_PROVENANCE_MISSING');
+    const url = checkedUrl(archive.url);
+    result.url = url.href;
+    const stamp = typeof now === 'function' ? now() : now;
+    if (!Number.isFinite(stamp)) throw fail('SOURCE_ARCHIVE_CLOCK_INVALID');
+    const original = archive.checkedAt;
+    if (typeof original !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,9})?(?:Z|[+-]\d{2}:\d{2}))?$/.test(original)) throw fail('SOURCE_ARCHIVE_DATE_INVALID');
+    const calendar = Date.parse(original.slice(0, 10) + 'T00:00:00.000Z');
+    const checkedAt = Date.parse(original);
+    if (!Number.isFinite(calendar) || new Date(calendar).toISOString().slice(0, 10) !== original.slice(0, 10) || !Number.isFinite(checkedAt) || original.length > 10 && (Number(original.slice(11, 13)) > 23 || Number(original.slice(14, 16)) > 59 || Number(original.slice(17, 19)) > 59)) throw fail('SOURCE_ARCHIVE_DATE_INVALID');
+    result.checkedAt = new Date(checkedAt).toISOString();
+    result.checkedAtPrecision = original.length === 10 ? 'date' : 'instant';
+    if (checkedAt > stamp + 300000) throw fail('SOURCE_ARCHIVE_DATE_FUTURE');
+    if (stamp - checkedAt > 180 * 86400000) throw fail('SOURCE_ARCHIVE_STALE');
+    const knownStatus = archive.status !== undefined && archive.status !== null;
+    if (knownStatus && (!Number.isInteger(archive.status) || archive.status < 200 || archive.status > 299)) throw fail(Number.isInteger(archive.status) && archive.status >= 100 && archive.status <= 599 ? 'SOURCE_HTTP_' + archive.status : 'SOURCE_ARCHIVE_STATUS_INVALID');
+    if (!knownStatus && archive.successfulFetch !== true) throw fail('SOURCE_ARCHIVE_PROVENANCE_MISSING');
+    if (typeof archive.html !== 'string' || !archive.html.trimStart().startsWith('<') || !/<(?:!doctype\s+html|html|head|body|title|h1|p|script)\b/i.test(archive.html)) throw fail('SOURCE_ARCHIVE_NOT_HTML');
+    if (Buffer.byteLength(archive.html, 'utf8') > 4 * 1024 * 1024) throw fail('SOURCE_ARCHIVE_TOO_LARGE');
+    const kind = inspectionKind(url, record, archive.candidateWebsite === true);
+    if (kind === 'unqualified') throw fail('SOURCE_NOT_INDIVIDUAL_OR_TRUSTED');
+    return { ...qualifyCatalogueEvidence(inspectHtml(archive.html, url, record, kind, result.checkedAt, { candidateWebsite: archive.candidateWebsite === true })), transport: 'archive', checkedAtPrecision: result.checkedAtPrecision };
+  } catch (error) {
+    return { ...result, errorCode: /^SOURCE_[A-Z0-9_]+$/.test(error?.code || '') ? error.code : 'SOURCE_ARCHIVE_INVALID' };
+  }
 }
 
 /** Read-only page verification. No JavaScript, model call, retry, write or image approval. */
@@ -215,7 +279,7 @@ export async function checkCatalogueSource(record, source, { fetchImpl = default
     const work = async () => {
       let url = checkedUrl(original);
       for (let redirects = 0; redirects <= 2; redirects++) {
-        const kind = kindFor(url, record);
+        const kind = inspectionKind(url, record, source?.candidateWebsite === true);
         if (kind === 'unqualified') return { ...result, url: url.href, errorCode: 'SOURCE_NOT_INDIVIDUAL_OR_TRUSTED' };
         const rawAddresses = await resolveHost(url.hostname);
         const addresses = (Array.isArray(rawAddresses) ? rawAddresses : [rawAddresses]).map(item => typeof item === 'string' ? { address: item, family: isIP(item) } : item);
@@ -233,7 +297,7 @@ export async function checkCatalogueSource(record, source, { fetchImpl = default
         if (response.status !== 200) { response.body?.destroy?.(); await response.body?.cancel?.().catch(() => {}); return { ...result, url: url.href, errorCode: 'SOURCE_HTTP_' + Number(response.status) }; }
         if (!/^text\/html(?:\s*;|$)|^application\/xhtml\+xml(?:\s*;|$)/i.test(response.headers?.get?.('content-type') || '')) { response.body?.destroy?.(); await response.body?.cancel?.().catch(() => {}); throw fail('SOURCE_NOT_HTML'); }
         const html = await readHtml(response, controller.signal);
-        return inspectHtml(html, url, record, kind, checkedAt);
+        return inspectHtml(html, url, record, kind, checkedAt, { candidateWebsite: source?.candidateWebsite === true });
       }
       throw fail('SOURCE_REDIRECT_LIMIT');
     };

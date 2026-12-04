@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMemoryRepository } from '../src/nagabot/repository.js';
 import { normalizeBusiness } from '../src/nagabot/catalogue.js';
-import { catalogueTriageFingerprint } from '../src/nagabot/catalogue-triage-records.js';
+import { catalogueTriageFingerprint, createFirestoreCatalogueTriageRecords } from '../src/nagabot/catalogue-triage-records.js';
 
 const at = '2026-12-03T20:00:00.000Z';
 const business = (id = 'local', patch = {}) => ({ ...normalizeBusiness({ name: 'Pousada Exemplo', category: 'hospedagem', address: 'Rua Aurora, 22', phone: '6233331234', sources: [{ url: 'https://pousadaexemplo.com.br/', title: 'Canal próprio', checkedAt: '2026-12-03' }], publicationStatus: 'draft', ...patch }, id), createdAt: '2026-12-01T10:00:00.000Z', updatedAt: '2026-12-01T10:00:00.000Z', updatedBy: 'piria-research-import' });
@@ -124,4 +124,123 @@ test('incomplete assessments are recorded without changing the business or autho
   assert.deepEqual(repeated.triage, result.triage);
   assert.equal(repeated.business, null); assert.equal(repeated.state.run.checked, 1); assert.equal(repeated.state.run.approved, 0);
   assert.deepEqual(await f.repository.getBusiness('local'), f.value);
+});
+
+const clone = value => value == null ? value : structuredClone(value);
+function transactionalFirestore() {
+  const records = new Map(), accesses = [];
+  let beforeCommit = null;
+  const snapshot = path => ({ exists: records.has(path), data: () => clone(records.get(path)) });
+  const document = path => ({ path, collection: name => collection(path + '/' + name), async get() { return snapshot(path); } });
+  const collection = path => ({ doc: id => document(path + '/' + id) });
+  const db = { async runTransaction(fn) {
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const reads = new Map(), writes = [];
+      const read = ref => {
+        assert.equal(writes.length, 0, 'all Firestore reads must precede every write');
+        reads.set(ref.path, JSON.stringify(records.get(ref.path))); accesses.push({ type: 'read', path: ref.path }); return snapshot(ref.path);
+      };
+      const value = await fn({ get: async ref => read(ref), getAll: async (...refs) => { accesses.push({ type: 'getAll', count: refs.length }); return refs.map(read); }, set: (ref, data) => { accesses.push({ type: 'write', path: ref.path }); writes.push([ref.path, clone(data)]); } });
+      if (beforeCommit) { const hook = beforeCommit; beforeCommit = null; hook(); }
+      if ([...reads].some(([path, expected]) => JSON.stringify(records.get(path)) !== expected)) continue;
+      for (const [path, data] of writes) records.set(path, data);
+      return value;
+    }
+    throw Error('fake Firestore transaction retry limit');
+  } };
+  return { db, root: document('nagabot/main'), records, accesses, beforeCommit: hook => { beforeCommit = hook; } };
+}
+
+async function batchFixture(kind, values = [business('first'), business('second')]) {
+  const admin = { uid: 'root', status: 'active', platformRole: 'superadmin', memberships: {} };
+  let repository, businessAt, triageAt, putBusiness, putUser, firestore;
+  if (kind === 'memory') {
+    repository = createMemoryRepository(); await repository.putUser('root', admin);
+    for (const value of values) await repository.putBusiness(value.id, value);
+    businessAt = id => repository.getBusiness(id); triageAt = async id => (await repository.listCatalogueTriage()).find(row => row.id === id) || null;
+    putBusiness = value => repository.putBusiness(value.id, value); putUser = value => repository.putUser('root', value);
+  } else {
+    firestore = transactionalFirestore(); repository = createFirestoreCatalogueTriageRecords(firestore);
+    const path = (collection, id) => 'nagabot/main/' + collection + '/' + id;
+    firestore.records.set(path('users', 'root'), clone(admin));
+    for (const value of values) firestore.records.set(path('businesses', value.id), clone(value));
+    businessAt = async id => clone(firestore.records.get(path('businesses', id))); triageAt = async id => clone(firestore.records.get(path('catalogueTriage', id))) || null;
+    putBusiness = async value => firestore.records.set(path('businesses', value.id), clone(value)); putUser = async value => firestore.records.set(path('users', 'root'), clone(value));
+  }
+  await repository.beginCatalogueTriageRun({ id: 'run-a', actorUid: 'root', at, limit: 10000 });
+  if (firestore) firestore.accesses.length = 0;
+  const batch = rows => repository.saveCatalogueTriageBatch({ actorUid: 'root', runId: 'run-a', at, rows });
+  const row = (value, patch = {}) => { const { id, expectedFingerprint, next, result } = save(value, patch); return { id, expectedFingerprint, next, result }; };
+  return { repository, values, batch, row, businessAt, triageAt, putBusiness, putUser, firestore };
+}
+
+for (const kind of ['memory', 'firestore']) {
+  test(kind + ' batch publishes and records metadata in one lease, and a repeated batch is a no-op', async () => {
+    const h = await batchFixture(kind), [first, second] = h.values;
+    const rows = [h.row(first), h.row(second, { next: null, result: { status: 'incomplete', reasons: [], missingFields: ['address'] } })];
+    const result = await h.batch(rows);
+    assert.equal(result.saved.length, 2); assert.deepEqual(result.skipped, []);
+    assert.equal(result.saved[0].business.publicationStatus, 'published'); assert.equal(result.saved[1].business, null);
+    assert.equal(result.saved[0].triage.appliedAt, at); assert.equal(result.saved[1].triage.appliedAt, undefined);
+    assert.equal(result.state.run.checked, 2); assert.equal(result.state.run.approved, 1); assert.equal(result.state.run.enriched, 1); assert.equal(result.state.run.evidenceRequests, 0);
+    assert.deepEqual(await h.businessAt(second.id), second);
+    const repeated = await h.batch(rows);
+    assert.deepEqual(repeated.saved.map(entry => entry.triage), result.saved.map(entry => entry.triage));
+    assert.ok(repeated.saved.every(entry => entry.business === null)); assert.deepEqual(repeated.state, result.state); assert.deepEqual(repeated.skipped, []);
+    if (h.firestore) {
+      const calls = h.firestore.accesses.filter(entry => entry.type === 'getAll'); assert.equal(calls.length, 2); assert.ok(calls.every(entry => entry.count === 6));
+      assert.equal(h.firestore.accesses.filter(entry => entry.type === 'write' && entry.path.endsWith('/catalogueState/main')).length, 1);
+      assert.equal(h.firestore.accesses.filter(entry => entry.type === 'write' && entry.path.endsWith('/catalogueTriageState/main')).length, 1);
+    }
+  });
+
+  test(kind + ' batch skips CAS conflicts and managed or protected rows while preserving valid rows', async () => {
+    const values = [business('changed'), { ...business('managed'), updatedBy: 'root' }, business('protected'), business('valid'), business('missing')];
+    const h = await batchFixture(kind, values.slice(0, 4));
+    const changed = { ...values[0], phone: '62999991234', updatedBy: 'root' }; await h.putBusiness(changed);
+    const result = await h.batch(values.map(value => h.row(value, value.id === 'protected' ? { next: next(value, { partner: true }) } : {})));
+    assert.deepEqual(result.skipped, [{ id: 'changed', code: 'triage_record_changed' }, { id: 'managed', code: 'triage_preserve_managed_record' }, { id: 'protected', code: 'triage_protected_field' }, { id: 'missing', code: 'triage_record_changed' }]);
+    assert.equal(result.saved.length, 1); assert.equal(result.saved[0].triage.id, 'valid'); assert.equal(result.state.run.checked, 1);
+    assert.deepEqual(await h.businessAt('changed'), changed); assert.deepEqual(await h.businessAt('managed'), values[1]); assert.deepEqual(await h.businessAt('protected'), values[2]);
+    for (const id of ['changed', 'managed', 'protected', 'missing']) assert.equal(await h.triageAt(id), null);
+  });
+
+  test(kind + ' batch rejects duplicates, unsafe IDs, malformed rows and batches outside 1–20 before writes', async () => {
+    const values = Array.from({ length: 21 }, (_, index) => business('local-' + index)), h = await batchFixture(kind, values);
+    const row = h.row(values[0]), invalid = [[], [row, row], [{ ...row, id: '../outside' }], [{ ...row, id: '' }], [{ ...row, expectedFingerprint: 'old' }], [{ ...row, next: undefined }], [{ ...row, result: [] }], values.map(value => h.row(value))];
+    for (const rows of invalid) await assert.rejects(h.batch(rows), { code: 'triage_invalid_batch', status: 422 });
+    assert.equal((await h.repository.getCatalogueTriageState()).run.checked, 0); assert.deepEqual(await h.businessAt(values[0].id), values[0]);
+    if (h.firestore) assert.equal(h.firestore.accesses.length, 0);
+    const accepted = await h.batch(values.slice(0, 20).map(value => h.row(value, { next: null })));
+    assert.equal(accepted.saved.length, 20); assert.equal(accepted.state.run.checked, 20);
+    if (h.firestore) assert.deepEqual(h.firestore.accesses.find(entry => entry.type === 'getAll'), { type: 'getAll', count: 42 });
+  });
+
+  test(kind + ' a revoked actor or expired lease aborts the entire batch without advancing state', async () => {
+    const h = await batchFixture(kind), rows = h.values.map(value => h.row(value));
+    await h.putUser({ uid: 'root', status: 'suspended', platformRole: 'superadmin' });
+    await assert.rejects(h.batch(rows), { code: 'superadmin_required', status: 403 });
+    await h.putUser({ uid: 'root', status: 'active', platformRole: 'superadmin' });
+    await assert.rejects(h.repository.saveCatalogueTriageBatch({ actorUid: 'root', runId: 'run-a', at: '2026-12-03T20:05:00.000Z', rows }), { code: 'triage_run_expired' });
+    for (const value of h.values) { assert.deepEqual(await h.businessAt(value.id), value); assert.equal(await h.triageAt(value.id), null); }
+    assert.equal((await h.repository.getCatalogueTriageState()).run.checked, 0);
+    if (h.firestore) assert.equal(h.firestore.accesses.filter(entry => entry.type === 'write').length, 0);
+  });
+
+  test(kind + ' invalid normalized business data fails atomically even after an otherwise valid row', async () => {
+    const h = await batchFixture(kind), [first, second] = h.values;
+    await assert.rejects(h.batch([h.row(first), h.row(second, { next: next(second, { category: 'invalid' }) })]), { code: 'invalid_business' });
+    for (const value of h.values) { assert.deepEqual(await h.businessAt(value.id), value); assert.equal(await h.triageAt(value.id), null); }
+    assert.equal((await h.repository.getCatalogueTriageState()).run.checked, 0);
+    if (h.firestore) assert.equal(h.firestore.accesses.filter(entry => entry.type === 'write').length, 0);
+  });
+}
+
+test('Firestore batch reads the actor transactionally so revocation before commit causes retry and no publication', async () => {
+  const h = await batchFixture('firestore');
+  h.firestore.beforeCommit(() => h.firestore.records.set('nagabot/main/users/root', { uid: 'root', status: 'suspended', platformRole: 'superadmin' }));
+  await assert.rejects(h.batch(h.values.map(value => h.row(value))), { code: 'superadmin_required', status: 403 });
+  for (const value of h.values) { assert.deepEqual(await h.businessAt(value.id), value); assert.equal(await h.triageAt(value.id), null); }
+  assert.equal((await h.repository.getCatalogueTriageState()).run.checked, 0);
+  assert.equal(h.firestore.accesses.filter(entry => entry.type === 'getAll').length, 2);
 });

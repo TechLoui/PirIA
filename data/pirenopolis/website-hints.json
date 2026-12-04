@@ -1,0 +1,2833 @@
+{
+  "checkedAt": "2026-12-02",
+  "hints": [
+    {
+      "id": "academia-criston-forca-total",
+      "website": "http://www.academiacriston.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.academiacriston.com.br/"
+    },
+    {
+      "id": "amarela-loja-atelie",
+      "website": "http://www.atelieamarela.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.atelieamarela.com.br/"
+    },
+    {
+      "id": "atelie-da-filigrana",
+      "website": "https://linktr.ee/Ateliedafiligrana",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "cachoeira-do-abade",
+      "website": "https://www.cachoeiradoabade.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "cachoeira-do-rosario",
+      "website": "http://www.cachoeiradorosario.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeiradorosario.com.br/"
+    },
+    {
+      "id": "cachoeira-paraiso",
+      "website": "http://www.cachoeiraspirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeiraspirenopolis.com.br/"
+    },
+    {
+      "id": "cachoeira-sao-jorge",
+      "website": "https://cachoeirasaojorge.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "cachoeiras-veredas",
+      "website": "http://www.cachoeirasveredas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeirasveredas.com.br/"
+    },
+    {
+      "id": "casa-pet-e-jardim",
+      "website": "http://casapetejardim.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://casapetejardim.com.br/"
+    },
+    {
+      "id": "casagrande-pousada",
+      "website": "http://www.casagrandepousada.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.casagrandepousada.com.br/"
+    },
+    {
+      "id": "casagrande-pousada",
+      "website": "https://www.casagrandepousada.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "casarao-villa-do-imperio",
+      "website": "https://casaraovilladoimperio.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "centro-medico-pireneus",
+      "website": "http://cmpireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cmpireneus.com.br/"
+    },
+    {
+      "id": "chaveiro-piri",
+      "website": "https://instagram.com/chaveiro.piri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "cidade-pedra",
+      "website": "http://www.pirenopolis.tur.br/turismo/atrativos/atrativos-naturais/cidade-de-pedra",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.tur.br/turismo/atrativos/atrativos-naturais/cidade-de-pedra"
+    },
+    {
+      "id": "clinica-santa-ana",
+      "website": "https://www.clinicasantaanapiri.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "coepi-oca-terra",
+      "website": "http://www.coepi.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.coepi.org.br/"
+    },
+    {
+      "id": "dadiva-hotel-boutique",
+      "website": "http://www.dadivahotel.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.dadivahotel.com.br/"
+    },
+    {
+      "id": "dental-art-pirenopolis",
+      "website": "https://dentistapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-chales-terraviva",
+      "website": "https://www.chalesterraviva.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-ecocentro-ipec",
+      "website": "http://www.ecocentro.org/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ecocentro.org/"
+    },
+    {
+      "id": "diretorio-estancia-maria",
+      "website": "http://www.pousadaestanciamaria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaestanciamaria.com.br/"
+    },
+    {
+      "id": "diretorio-hotel-rex",
+      "website": "http://viajar.hu/45xh",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://viajar.hu/45xh"
+    },
+    {
+      "id": "diretorio-pousada-batiha",
+      "website": "http://pousadabatiha1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadabatiha1.placeweb.site/"
+    },
+    {
+      "id": "diretorio-pousada-betta",
+      "website": "http://www.pousadabettapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadabettapirenopolis.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-carvalho",
+      "website": "http://www.pousadacarvalho.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadacarvalho.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-cascata-de-pedra",
+      "website": "http://pousadacascatadepedra.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadacascatadepedra.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-casebre",
+      "website": "http://www.pousadacasebre.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadacasebre.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-chico-de-sa",
+      "website": "http://www.pirenopolis.com.br/chico-de-sa-pousada",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.com.br/chico-de-sa-pousada"
+    },
+    {
+      "id": "diretorio-pousada-corte-dei-fiori",
+      "website": "https://www.pousadacortedeifiori.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-da-mata",
+      "website": "http://pousadadamata1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadadamata1.placeweb.site/"
+    },
+    {
+      "id": "diretorio-pousada-das-orquideas",
+      "website": "http://www.pousadadasorquideas.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadasorquideas.pirenopolis.tur.br/"
+    },
+    {
+      "id": "diretorio-pousada-delicias-do-mar",
+      "website": "http://restaurantedeliciasdomar.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://restaurantedeliciasdomar.com/"
+    },
+    {
+      "id": "diretorio-pousada-do-irlandes",
+      "website": "http://www.pousadadoirlandes.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadoirlandes.com/"
+    },
+    {
+      "id": "diretorio-pousada-do-sobrado",
+      "website": "http://www.pousadadosobrado.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadosobrado.pirenopolis.tur.br/"
+    },
+    {
+      "id": "diretorio-pousada-dois-anjos",
+      "website": "https://instagram.com/casadoisanjospiri?utm_medium=copy_link",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-dona-bili",
+      "website": "https://wa.me/5562991123774",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-dona-geni",
+      "website": "http://www.donageni.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.donageni.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-dona-geni",
+      "website": "https://donageni.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-encanto-dos-anjos",
+      "website": "http://www.pousadaencantodosanjos.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaencantodosanjos.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-espaco-morro-do-frota",
+      "website": "https://www.instagram.com/espacomorrodofrota/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-estrela-d-alva",
+      "website": "http://www.estreladalvapousada.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.estreladalvapousada.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-estrela-matutina",
+      "website": "http://pousadaestrelamatutina.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadaestrelamatutina.placeweb.site/"
+    },
+    {
+      "id": "diretorio-pousada-ikabana",
+      "website": "http://www.ikabana.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ikabana.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-la-luna-dos-pireneus",
+      "website": "http://www.lalunadospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.lalunadospireneus.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-lara",
+      "website": "http://pousadalara.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadalara.com/"
+    },
+    {
+      "id": "diretorio-pousada-luna-zen",
+      "website": "http://www.pousadalunazen.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadalunazen.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-muralha",
+      "website": "http://www.booking.com/hotel/br/pousada-muralha-pirenopolis.pt-br.html?label=gen173nr-1BCAsoIEIbcG91c2FkYS1tdXJhbGhhLXBpcmVub3BvbGlzSDNiBW5vcmVmaCCIAQGYAS3CAQNhYm7IAQzYAQHoAQGoAgQ",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.booking.com/hotel/br/pousada-muralha-pirenopolis.pt-br.html?label=gen173nr-1BCAsoIEIbcG91c2FkYS1tdXJhbGhhLXBpcmVub3BvbGlzSDNiBW5vcmVmaCCIAQGYAS3CAQNhYm7IAQzYAQHoAQGoAgQ"
+    },
+    {
+      "id": "diretorio-pousada-orla-morada-do-sol",
+      "website": "http://orlapousadas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://orlapousadas.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-pollyana",
+      "website": "http://www.pousadapollyana.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadapollyana.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-pouse-no-jardim",
+      "website": "http://pirenopolis.tur.br/PousenoJardim",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.tur.br/PousenoJardim"
+    },
+    {
+      "id": "diretorio-pousada-pouso-sol-e-lua",
+      "website": "http://pousosolelua1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousosolelua1.placeweb.site/"
+    },
+    {
+      "id": "diretorio-pousada-rancho-do-joao",
+      "website": "https://www.booking.com/hotel/br/pousada-rancho-do-joao.html?lang=xb",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "diretorio-pousada-recanto",
+      "website": "http://www.recantoguara.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantoguara.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-recanto-dos-leoes",
+      "website": "http://pousadarecantodosleoes.blogspot.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadarecantodosleoes.blogspot.com/"
+    },
+    {
+      "id": "diretorio-pousada-recanto-dos-manacas",
+      "website": "http://www.recantodosmanacasgo.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantodosmanacasgo.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-recanto-dos-manacas",
+      "website": "http://www.recantodosmanacasgo.com.br/?act%5B11%5D=1",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantodosmanacasgo.com.br/?act%5B11%5D=1"
+    },
+    {
+      "id": "diretorio-pousada-recanto-dos-passaros",
+      "website": "http://www.booking.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.booking.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-refugio-da-serra",
+      "website": "http://www.refugiodaserra.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.refugiodaserra.com/"
+    },
+    {
+      "id": "diretorio-pousada-rio-das-almas",
+      "website": "http://www.pirenopolis.tur.br/pousadariodasalmas",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.tur.br/pousadariodasalmas"
+    },
+    {
+      "id": "diretorio-pousada-suprema",
+      "website": "http://www.pousadasuprema.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadasuprema.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-templarios",
+      "website": "http://www.templariosecovilla.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.templariosecovilla.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-tia-coca",
+      "website": "http://www.pousadatiacoca2013.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadatiacoca2013.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-tia-ilda",
+      "website": "http://www.pousadatiailda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadatiailda.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-tiao-da-morena",
+      "website": "http://www.pousadatiaodamorena.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadatiaodamorena.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-trilha-do-sol",
+      "website": "http://pousadatrilhadosol2.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadatrilhadosol2.placeweb.site/"
+    },
+    {
+      "id": "diretorio-pousada-verdes-encantos",
+      "website": "http://www.verdesencantos.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.verdesencantos.pirenopolis.tur.br/"
+    },
+    {
+      "id": "diretorio-pousada-vila-cintra",
+      "website": "http://pousadavilacintra.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadavilacintra.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-villa-dos-pireneus",
+      "website": "http://www.villadospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.villadospireneus.com.br/"
+    },
+    {
+      "id": "diretorio-pousada-villa-mariana",
+      "website": "http://www.pousadavillamariana.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadavillamariana.tur.br/"
+    },
+    {
+      "id": "diretorio-pousada-vivenda-verde",
+      "website": "http://vivendaverde.com.br/site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://vivendaverde.com.br/site/"
+    },
+    {
+      "id": "diretorio-pousada-zoe",
+      "website": "http://encurtador.com.br/uBDIQ",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://encurtador.com.br/uBDIQ"
+    },
+    {
+      "id": "diretorio-pouso-do-frade",
+      "website": "http://pirenopolis.org/frade/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.org/frade/"
+    },
+    {
+      "id": "elizane-sabores-da-terra",
+      "website": "http://www.elizanesaboresdaterra.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.elizanesaboresdaterra.com/"
+    },
+    {
+      "id": "emporio-do-cerrado",
+      "website": "https://emporiodocerrado.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "ennergia-academia",
+      "website": "http://ennergiaacademia.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://ennergiaacademia.com.br/"
+    },
+    {
+      "id": "estudio-vera-fraga",
+      "website": "https://linktr.ee/verafra",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "fazenda-babilonia",
+      "website": "http://www.fazendababilonia.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.fazendababilonia.com.br/"
+    },
+    {
+      "id": "geo-0087b514090c00750f68",
+      "website": "http://www.pirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.com.br/"
+    },
+    {
+      "id": "geo-022ca5f10cb5d5b27223",
+      "website": "http://pirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.com.br/"
+    },
+    {
+      "id": "geo-02f5aa557f8f919b8f91",
+      "website": "http://www.shambalapiri.wixsite.com/temporada",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.shambalapiri.wixsite.com/temporada"
+    },
+    {
+      "id": "geo-041e648a92d0a19a7bb5",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-05bd564ed68ce698a98b",
+      "website": "https://www.instagram.com/lidereletronicos9/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-07d22015eac5ad7c2192",
+      "website": "http://www.flordepiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.flordepiri.com.br/"
+    },
+    {
+      "id": "geo-08466b45ad74fc1b8d40",
+      "website": "https://hospedariaperegrina.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-0852d4316a1843b8fabc",
+      "website": "http://seorosa.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://seorosa.com.br/"
+    },
+    {
+      "id": "geo-08562791aa439a7b0f2d",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-095dc90b4033670f41d0",
+      "website": "https://villaaurorapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-09b9587e6b4ac252c6af",
+      "website": "https://tuttoristorante.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-0a27c96a901336986808",
+      "website": "http://www.guaimbe.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.guaimbe.org.br/"
+    },
+    {
+      "id": "geo-0a3cee2755f85a079f65",
+      "website": "https://pousada-morro-do-frota.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-0ac018ef477d175da063",
+      "website": "http://www.raizagoulao.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.raizagoulao.com.br/"
+    },
+    {
+      "id": "geo-0b68ef0c2ef4c0615514",
+      "website": "http://www.aguasvivashotelfazenda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.aguasvivashotelfazenda.com.br/"
+    },
+    {
+      "id": "geo-0b68ef0c2ef4c0615514",
+      "website": "https://www.aguasvivashotelfazenda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-0b9bca23a371f2fbd89a",
+      "website": "http://cozinhadequintal3.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cozinhadequintal3.placeweb.site/"
+    },
+    {
+      "id": "geo-0bc1ca059a91760b7f95",
+      "website": "https://api.whatsapp.com/send?phone=5562999589970&text=Click+aqui",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-0ca86261754f17a4a8f1",
+      "website": "http://portal.seduc.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://portal.seduc.go.gov.br/"
+    },
+    {
+      "id": "geo-0f1a6ddcec38a3799510",
+      "website": "http://instagram.com/xavierbshop",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://instagram.com/xavierbshop"
+    },
+    {
+      "id": "geo-0fa98fddc180fe1a2e11",
+      "website": "https://www.instagram.com/antiquadomoderno",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-10a001961ce9297b0862",
+      "website": "https://instagram.com/academiaalphalife?igshid=99f33cgkbox5",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-13361ffcda482c4ebb23",
+      "website": "https://www.instagram.com/suitesdoratinho/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-1365d8c7c0125eadf778",
+      "website": "http://www.fazendalaranjeira.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.fazendalaranjeira.com.br/"
+    },
+    {
+      "id": "geo-14dde15febdf6b9f7fb2",
+      "website": "http://www.pousadadoabacateiro.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadoabacateiro.com.br/"
+    },
+    {
+      "id": "geo-14dde15febdf6b9f7fb2",
+      "website": "https://www.abacateiro.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-15b47bfeaf37952c6723",
+      "website": "http://www.agnusdeihotelfazenda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.agnusdeihotelfazenda.com.br/"
+    },
+    {
+      "id": "geo-165a1a0eb00e6d470a06",
+      "website": "https://www.instagram.com/pousenojardim/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-16add8cf2dfd7b43e18f",
+      "website": "https://gavresorts.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-1752aa747fcc937fb7a0",
+      "website": "http://www.restaurantebomcomeco.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.restaurantebomcomeco.com/"
+    },
+    {
+      "id": "geo-177098298b0ae12099f0",
+      "website": "http://www.valedogigante.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.valedogigante.com/"
+    },
+    {
+      "id": "geo-18f7e9b94df6009cfacb",
+      "website": "http://www.pousadaarraialdascores.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaarraialdascores.com.br/"
+    },
+    {
+      "id": "geo-1a04192f898c1acfe596",
+      "website": "https://www.booking.com/hotel/br/pousada-morro-do-frota-pirenopolis.pt-br.html",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-1b0c6fbf3e3de491dd2a",
+      "website": "http://www.bradesco.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.bradesco.com.br/"
+    },
+    {
+      "id": "geo-1bba309803b909dc96e3",
+      "website": "https://lanchonete-cafe-cia-padaria-pirenopolis.negocio.site/?m=true",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-1cc6b42b09728b4f4e02",
+      "website": "http://www.hotelsindespgoias.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.hotelsindespgoias.com.br/"
+    },
+    {
+      "id": "geo-1d98a815e8c849134ed6",
+      "website": "https://www.facebook.com/artcultura.brasil",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-1f90a82f611b5a9438bc",
+      "website": "http://www.pirenopolis.tur.br/multimidia/imagens/Not",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.tur.br/multimidia/imagens/Not"
+    },
+    {
+      "id": "geo-2025e6139e09e1b13045",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-214b2944f306bc6e37fc",
+      "website": "http://www.torilhejoalheria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.torilhejoalheria.com.br/"
+    },
+    {
+      "id": "geo-222145089313609e1380",
+      "website": "http://www.instagram.com/casadeervas",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.instagram.com/casadeervas"
+    },
+    {
+      "id": "geo-22b820d0f63c1c9a3352",
+      "website": "http://www.encontrochopperia.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.encontrochopperia.com/"
+    },
+    {
+      "id": "geo-2374eee111953550affa",
+      "website": "http://www.elcorimoveis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.elcorimoveis.com.br/"
+    },
+    {
+      "id": "geo-2405556edf2fa1875a1d",
+      "website": "http://www.encontrochopperia.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.encontrochopperia.com/"
+    },
+    {
+      "id": "geo-2504172b8cfb9f4a0c87",
+      "website": "http://www.estalagemalterreal.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.estalagemalterreal.com/"
+    },
+    {
+      "id": "geo-253758d8b34192592b99",
+      "website": "http://www.galeriadaaurora.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.galeriadaaurora.com.br/"
+    },
+    {
+      "id": "geo-26cad3910bf8a2531528",
+      "website": "http://www.moradadosol.net/14801.html",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.moradadosol.net/14801.html"
+    },
+    {
+      "id": "geo-273086b10a61b7b85901",
+      "website": "https://heelj.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-2888311ecba6137e974e",
+      "website": "https://www.instagram.com/viveiroboticacaipira",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-28bf5926de4b977b479e",
+      "website": "http://www.booking.com/Share-C5U5Es",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.booking.com/Share-C5U5Es"
+    },
+    {
+      "id": "geo-2cbfa5acbc9ac771bfdd",
+      "website": "http://www.shambalapiri.wixsite.com/temporada",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.shambalapiri.wixsite.com/temporada"
+    },
+    {
+      "id": "geo-2d94ea051e2221b7420a",
+      "website": "https://sorveteriatropicalpiri.wordpress.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-2e8c128d10208c75225a",
+      "website": "http://www.cartoriopirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cartoriopirenopolis.com.br/"
+    },
+    {
+      "id": "geo-2f8ebf309d16570af031",
+      "website": "http://camaramunicipaldepirenopolis1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://camaramunicipaldepirenopolis1.placeweb.site/"
+    },
+    {
+      "id": "geo-30f54eaa29ca9a1fbe71",
+      "website": "http://www.marmorariapireneus.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.marmorariapireneus.com/"
+    },
+    {
+      "id": "geo-324b1c13f9d45a82288e",
+      "website": "http://cacpasteur.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cacpasteur.com.br/"
+    },
+    {
+      "id": "geo-32bf16392632532f6a5f",
+      "website": "http://airbnb.com/h/vistabela-privilegiodesossego",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://airbnb.com/h/vistabela-privilegiodesossego"
+    },
+    {
+      "id": "geo-33a1970979b6706438fe",
+      "website": "http://www.fazendaboavista.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.fazendaboavista.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-33a9da0016c4c40f5de7",
+      "website": "http://www.universal.org/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.universal.org/"
+    },
+    {
+      "id": "geo-37f9c344d3cb0eeb14c4",
+      "website": "http://instagram.com/ieada.adbonfim",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://instagram.com/ieada.adbonfim"
+    },
+    {
+      "id": "geo-383a3943d04456a78669",
+      "website": "http://geraldovieira058.wixsite.com/suitestiaoliviapiri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://geraldovieira058.wixsite.com/suitestiaoliviapiri"
+    },
+    {
+      "id": "geo-38bc81461ce9980878e6",
+      "website": "http://www.espacoecasasaomiguel.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.espacoecasasaomiguel.com.br/"
+    },
+    {
+      "id": "geo-38d7f40f66c613d1cf60",
+      "website": "http://www.drogariasultrapopular.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.drogariasultrapopular.com.br/"
+    },
+    {
+      "id": "geo-3967b7808533d332c701",
+      "website": "http://www.nanobar.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.nanobar.com/"
+    },
+    {
+      "id": "geo-39b48458b6d50dfedd61",
+      "website": "http://pousadavilavitoria.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadavilavitoria.placeweb.site/"
+    },
+    {
+      "id": "geo-39d417dc1eacea00a265",
+      "website": "http://valenttinegelateriaitaliana.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://valenttinegelateriaitaliana.placeweb.site/"
+    },
+    {
+      "id": "geo-3a778ebd6a002f02fed5",
+      "website": "https://www.piripark.com.br/piri-lounge/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-3b820177ea87b156bafe",
+      "website": "https://www.instagram.com/recantocarrancaofficial?igsh=MTVmY2w5MW91d3draw%3D%3D&utm_source=qr",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-3d1860dcc09ae187afc9",
+      "website": "http://teaflordocerrado.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://teaflordocerrado.com.br/"
+    },
+    {
+      "id": "geo-3d8d600702df82485c63",
+      "website": "https://www.cantodospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-3dd7eb94225c2b55dd33",
+      "website": "http://pousadarecantodoboia.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadarecantodoboia.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-3e2544caefb88aaaf67c",
+      "website": "https://www.instagram.com/namastehostelpiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-3f000eceb519c736b07f",
+      "website": "https://www.airbnb.com.br/rooms/1898142",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-3fd36b6a1c76dc3fb432",
+      "website": "https://sertao-veredas-turismo.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-404f8d2b7d3e43eaebf5",
+      "website": "http://www.instagram.com/aurora37_piri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.instagram.com/aurora37_piri"
+    },
+    {
+      "id": "geo-414ebdceca9277867510",
+      "website": "https://casajasmimpousada.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-41a17e98f4cc70d0fdae",
+      "website": "http://www.galleriashop.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.galleriashop.com.br/"
+    },
+    {
+      "id": "geo-4235f8d428179bac2ea9",
+      "website": "https://www.rppnpauterra.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-42f459883dc503b00e5f",
+      "website": "https://pousadadoladodela.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-453e873de65c1ad74d1e",
+      "website": "http://www.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-45df9739e6285105d2f4",
+      "website": "http://www.cacaushow.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cacaushow.com.br/"
+    },
+    {
+      "id": "geo-45f916e05f513a13a89d",
+      "website": "http://cataventocultural.wix.com/boutique-recruitment",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cataventocultural.wix.com/boutique-recruitment"
+    },
+    {
+      "id": "geo-465509f9e74c0ec82e05",
+      "website": "https://umamibistropiri.wixsite.com/umami",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-4715392e3d6a9a002fdf",
+      "website": "https://veredaseburitis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-47686f29c968bba1d7f1",
+      "website": "https://www.instagram.com/auroragastrobarpiri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-476c9fe42b725d67b236",
+      "website": "https://www.instagram.com/pizzafacilpiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-47be196c2ac5a76a8f38",
+      "website": "http://www.instagram.com/lachicacantina",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.instagram.com/lachicacantina"
+    },
+    {
+      "id": "geo-47d64712e6d55ad7ecea",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-47ffef260860a99cfb12",
+      "website": "http://pamonhariasousaeempadao.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pamonhariasousaeempadao.placeweb.site/"
+    },
+    {
+      "id": "geo-49d31770c6a048ce82e3",
+      "website": "http://www.temporadaempiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.temporadaempiri.com.br/"
+    },
+    {
+      "id": "geo-4bb0f1ad9d1c140a4012",
+      "website": "http://pousadawalkeriana1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadawalkeriana1.placeweb.site/"
+    },
+    {
+      "id": "geo-4bbc7de29579ea50ca19",
+      "website": "https://www.airbnb.com.br/rooms/31715446?source_impression_id=p3_1601401384_EQK0Mw97I0RsD6Ru",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-4caf9bf998b1aa41d5a1",
+      "website": "https://www.frutosdegoias.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-4d8c2b0fe2a830d62a2d",
+      "website": "https://rosario26pub.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-4d9f18469403863ead53",
+      "website": "http://www.pousadachafariz.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadachafariz.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-4e443960dffaf79ab0da",
+      "website": "https://wa.me/5562993198967",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-4fc2b04eca28454762b8",
+      "website": "http://www.pirenopolis.com.br/casa-dos-pireneus-pirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.com.br/casa-dos-pireneus-pirenopolis"
+    },
+    {
+      "id": "geo-5436160e72fd1a2ba09a",
+      "website": "https://suites-da-marcia.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-54eb64f88f0c69d1a39f",
+      "website": "https://www.instagram.com/elizangela.fig",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-5529143d0a1bfeb25f72",
+      "website": "https://instagram.com/casadossbiscoitos",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-552a3af2afb16af00458",
+      "website": "https://www.instagram.com/doradocespirenopolis/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-55855b4fcbef2babefbe",
+      "website": "http://www.pousadadaseriema.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadaseriema.com.br/"
+    },
+    {
+      "id": "geo-56249a888783779e088f",
+      "website": "https://www.cavaleirodospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-56ae7d3f8c8a4892ebaa",
+      "website": "https://api.whatsapp.com/send?phone=5562992650038&text=Ol%C3%A1%21+Vi+pelo+Facebook+e+gostaria+de+fazer+um+pedido",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-56d3105f4224ccd6ac5b",
+      "website": "http://bandaphoenix.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://bandaphoenix.org.br/"
+    },
+    {
+      "id": "geo-57f2294a1b497c96ebb4",
+      "website": "http://www.tropicalwebradio.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.tropicalwebradio.com/"
+    },
+    {
+      "id": "geo-59d3b95ddfd70615870a",
+      "website": "http://supsaojudastadeu1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://supsaojudastadeu1.placeweb.site/"
+    },
+    {
+      "id": "geo-5a0e6eec592cf34ecb8f",
+      "website": "http://www.i2telecom.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.i2telecom.com.br/"
+    },
+    {
+      "id": "geo-5a55b25036503aab8184",
+      "website": "http://www.recantogaia.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantogaia.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-5af89c71975aa4035f7f",
+      "website": "https://info.gavresorts.com.br/pyreneus",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-5b003df81b57692f9e44",
+      "website": "http://www.ecofreak.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ecofreak.com.br/"
+    },
+    {
+      "id": "geo-5b50219d5ac64506e1a2",
+      "website": "https://www.ipiranga.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-5e510f800e62133ff32d",
+      "website": "http://www.nutricao.info/maricaiadonutri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.nutricao.info/maricaiadonutri"
+    },
+    {
+      "id": "geo-5f830a23686b6ec3367f",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-6059b21e82461e993361",
+      "website": "http://www.tremdocerrado.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.tremdocerrado.com/"
+    },
+    {
+      "id": "geo-6268febd6dfdd5bfb1ef",
+      "website": "https://linca.la/taperadavila",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-62b7740a12e6dd2a3f3f",
+      "website": "https://reservas.desbravador.com.br/hotel-app/pirihoteis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-62b8d6881150fa4941fc",
+      "website": "http://bit.ly/casadecarnesdamaceno",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://bit.ly/casadecarnesdamaceno"
+    },
+    {
+      "id": "geo-6362c85b4b4da9ef818b",
+      "website": "https://instagram.com/recantoarapora?igshid=fqh7hecrw9oj",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-63d6ebe936cf60b8a83f",
+      "website": "http://paroquiadaimaculadaconceicaomambaigo.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://paroquiadaimaculadaconceicaomambaigo.placeweb.site/"
+    },
+    {
+      "id": "geo-6457071568f8f7d704c7",
+      "website": "https://www.instagram.com/ferragista_s.p/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-646550916bdce5031893",
+      "website": "https://doceria-colonial-cafe.negocio.site/?m=true",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-64e3b3fc1eb3ecac79a6",
+      "website": "https://www.instagram.com/emporiodosaborpiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-657061d76319b80c94a9",
+      "website": "https://www.instagram.com/vilavelhapirenopolis/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-67bc26c5f94d0476b998",
+      "website": "https://linktr.ee/Jardim_Woo",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-699ea4ac919f6cac0433",
+      "website": "http://www.casaiperoxo.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.casaiperoxo.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-6a0b246b6375591370a4",
+      "website": "http://www.sitiodamaceno.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.sitiodamaceno.com/"
+    },
+    {
+      "id": "geo-6aafeeea28368c8af3b3",
+      "website": "http://www.casamattahostel.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.casamattahostel.com/"
+    },
+    {
+      "id": "geo-6c11f280f13d8b653f9d",
+      "website": "http://pirihoteis.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirihoteis.com/"
+    },
+    {
+      "id": "geo-6cb17b5e3b6629bee72c",
+      "website": "https://instagram.com/hazestorepiri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-6e553b3806d48b18ab2f",
+      "website": "http://alopirenopolis.com.br/pousada-serra/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://alopirenopolis.com.br/pousada-serra/"
+    },
+    {
+      "id": "geo-6fa6cf74561497b46976",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-7394349aa1cae99ca3e0",
+      "website": "http://www.pousadafloresdocerrado.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadafloresdocerrado.com.br/"
+    },
+    {
+      "id": "geo-7457ca45499317fbd6a6",
+      "website": "https://www.airbnb.com.br/rooms/51100781?_set_bev_on_new_domain=1680282696_ZjBiMzE4YzU3MGNk&source_impression_id=p3_1680872161_37HT9bw8LrLNbUqV",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-7477850e8f4058bf27f1",
+      "website": "http://www.juaryeletrocar.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.juaryeletrocar.com.br/"
+    },
+    {
+      "id": "geo-74e0db8cfe22d2f9e901",
+      "website": "http://www.restaurantearavinda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.restaurantearavinda.com.br/"
+    },
+    {
+      "id": "geo-74f7beb808ca9da9dfcb",
+      "website": "https://www.santhatela.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-764efb7dfce1a0feefb5",
+      "website": "http://miranteditalia.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://miranteditalia.com.br/"
+    },
+    {
+      "id": "geo-76b794933109217e673e",
+      "website": "http://www.adegapiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.adegapiri.com.br/"
+    },
+    {
+      "id": "geo-777b08fe55ed83567cc2",
+      "website": "http://www.divinapousada.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.divinapousada.com.br/"
+    },
+    {
+      "id": "geo-79016bcc3614a755a68f",
+      "website": "https://www.instagram.com/passifloracantinavegetariana/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-79e23544e81ba5733515",
+      "website": "https://www.eletrosom.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-7a71c981f384e7da4ef3",
+      "website": "http://www.zema.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.zema.com/"
+    },
+    {
+      "id": "geo-7b157b2861baf601f213",
+      "website": "https://restaurantebacalhaudabibba.business.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-7bd03b3739871782f51b",
+      "website": "http://www.redeestrela.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.redeestrela.com.br/"
+    },
+    {
+      "id": "geo-7ce05b38216df268c54c",
+      "website": "http://igrejacristaevangelicadepirenopolis1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://igrejacristaevangelicadepirenopolis1.placeweb.site/"
+    },
+    {
+      "id": "geo-7dd0e22413055d3eeb94",
+      "website": "http://pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-7e4a48f450b474bf22a2",
+      "website": "http://www.aweb.inf.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.aweb.inf.br/"
+    },
+    {
+      "id": "geo-7ffbc4e1c7a95f37ca3d",
+      "website": "http://bit.ly/contatoIPBpirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://bit.ly/contatoIPBpirenopolis"
+    },
+    {
+      "id": "geo-822d2a12d03a7f4babfd",
+      "website": "https://instagram.com/barrocopiri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-82ed491b5557eda7f066",
+      "website": "https://veredaseburitis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-83d5be67a4008ba90cbb",
+      "website": "https://linktr.ee/guaraecochale",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-8419eed1d664c303b732",
+      "website": "http://www.referenciaimobiliaria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.referenciaimobiliaria.com.br/"
+    },
+    {
+      "id": "geo-85529f4252a5b21cfd18",
+      "website": "http://quintalcafecomprosa.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://quintalcafecomprosa.com.br/"
+    },
+    {
+      "id": "geo-86cc3af80bce491a9081",
+      "website": "http://sitiolavrinhas.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://sitiolavrinhas.placeweb.site/"
+    },
+    {
+      "id": "geo-86e468b212f79627952d",
+      "website": "http://vilaricapiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://vilaricapiri.com.br/"
+    },
+    {
+      "id": "geo-87748bfee7e49c904316",
+      "website": "https://pousadak.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-880cee27eaab2cb38bdb",
+      "website": "http://botequimmercatto.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://botequimmercatto.com.br/"
+    },
+    {
+      "id": "geo-887acaa29497dab6ed02",
+      "website": "http://www.pousadadospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadospireneus.com.br/"
+    },
+    {
+      "id": "geo-8944420b10dadd306849",
+      "website": "http://www.estrelaguiapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.estrelaguiapirenopolis.com.br/"
+    },
+    {
+      "id": "geo-8c4fe53df3f74bbc9110",
+      "website": "http://www.cavaleirodospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cavaleirodospireneus.com.br/"
+    },
+    {
+      "id": "geo-8d87cf33382586c2c23b",
+      "website": "https://aldeiadovalepirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-8fe45ee2a4e81ced0f07",
+      "website": "https://www.instagram.com/p/B3VkKDnl_ji/?igshid=666jszzj9s3k",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-904a7a084d2f32e25320",
+      "website": "https://reservapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-9177672cb630ab3f2be3",
+      "website": "https://www.cidadepirenopolis.com.br/anuncios_detalhe/restaurante-pillares-day-use",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-91a0c776becdee422b61",
+      "website": "http://villaquintaisdepiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://villaquintaisdepiri.com.br/"
+    },
+    {
+      "id": "geo-947c7293e0a08fcbbd3f",
+      "website": "http://www.alopirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.alopirenopolis.com.br/"
+    },
+    {
+      "id": "geo-94ef82c2f67f0493ab6b",
+      "website": "https://wa.me/5562985342779",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-95df3c3593a7951ff1a1",
+      "website": "http://tropicalenutrifruit.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://tropicalenutrifruit.com.br/"
+    },
+    {
+      "id": "geo-96afb3d62a9b3922287c",
+      "website": "http://www.elementozen.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.elementozen.com.br/"
+    },
+    {
+      "id": "geo-973a33e0abbe5cd658b8",
+      "website": "http://www.pousadaveredadaserra.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaveredadaserra.com.br/"
+    },
+    {
+      "id": "geo-97abc3780c419c3283ae",
+      "website": "https://instagram.com/anjodeluz_pirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-9939cada384b6cbc975c",
+      "website": "https://www.airbnb.com.br/rooms/46827383?source_impression_id=p3_1682170383_gbpbAwuVRZcQTrBM",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-9996b3cd84b2f608acd1",
+      "website": "https://plus.google.com/b/105764130174477661156/dashboard/overview",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-9b760d642788346df9f6",
+      "website": "http://www.melhorespousadas.tur.br/go/pirenopolis/pousada-flor-da-mata",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.melhorespousadas.tur.br/go/pirenopolis/pousada-flor-da-mata"
+    },
+    {
+      "id": "geo-9c0054bda127bae596b4",
+      "website": "http://a-tabacaria.webnode.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://a-tabacaria.webnode.com/"
+    },
+    {
+      "id": "geo-9f61b109f0d016fc8272",
+      "website": "http://pirenopolishouses.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolishouses.com/"
+    },
+    {
+      "id": "geo-9f8a388b638decc50cfe",
+      "website": "http://www.bonsucessochales.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.bonsucessochales.com.br/"
+    },
+    {
+      "id": "geo-a06743e216917298124e",
+      "website": "https://linktr.ee/quintasaochico",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-a09a682ca1caef112f36",
+      "website": "https://ecoloungestudios.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-a0f380d21ecb224f7ea3",
+      "website": "http://wa.me/5562991620138",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://wa.me/5562991620138"
+    },
+    {
+      "id": "geo-a32d0ba56c33df02e2b2",
+      "website": "http://www.tabelionatopompeudepina.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.tabelionatopompeudepina.com.br/"
+    },
+    {
+      "id": "geo-a4313d1ef56d068a0e0a",
+      "website": "http://www.chacaratiaisabel.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.chacaratiaisabel.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-a47587957f3e133e2bc9",
+      "website": "https://gavresorts.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-a5e1f6f18c74ae705e7d",
+      "website": "http://www.caraivasecovilla.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.caraivasecovilla.com.br/"
+    },
+    {
+      "id": "geo-a7264b675a665067956f",
+      "website": "http://www.grupozanottohotelaria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.grupozanottohotelaria.com.br/"
+    },
+    {
+      "id": "geo-a76df3b54fa952b8c503",
+      "website": "http://pousadamestrepropicio.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadamestrepropicio.com.br/"
+    },
+    {
+      "id": "geo-a8b93a13fcdf9bb7850c",
+      "website": "http://www.domjaimehostels.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.domjaimehostels.com.br/"
+    },
+    {
+      "id": "geo-ac38e3c5f1c02826ed14",
+      "website": "https://imobiliariapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ac543e9cafd255c6410d",
+      "website": "http://www.postoipiranganaweb.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.postoipiranganaweb.com.br/"
+    },
+    {
+      "id": "geo-ac9f0da8a637caa10df0",
+      "website": "http://www.casadalai.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.casadalai.com.br/"
+    },
+    {
+      "id": "geo-acc463af2e8d88cdd9f9",
+      "website": "http://www.centrocaraivas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.centrocaraivas.com.br/"
+    },
+    {
+      "id": "geo-af4c5db479c8ebf8414a",
+      "website": "https://www.instagram.com/mirantepanoramico/?hl=pt",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-b03857d06cca8165da0f",
+      "website": "http://www.pousadavovogeralda.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadavovogeralda.com.br/"
+    },
+    {
+      "id": "geo-b0419257526a5c747d6d",
+      "website": "http://www.ohohotel.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ohohotel.com.br/"
+    },
+    {
+      "id": "geo-b0419257526a5c747d6d",
+      "website": "https://www.instagram.com/ohohotel/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-b085dadc1b2d1c90ac9c",
+      "website": "https://jardimdoedenpiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-b0fb93e87565312195a6",
+      "website": "http://www.boticario.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.boticario.com.br/"
+    },
+    {
+      "id": "geo-b139a50893e0d655791a",
+      "website": "http://www.hotelpousadamandala.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.hotelpousadamandala.com.br/"
+    },
+    {
+      "id": "geo-b1997a2f1e7013951455",
+      "website": "http://www.pesquepaguepousadacabanas.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pesquepaguepousadacabanas.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-b1df7c8a48c7bc954e74",
+      "website": "http://www.alupotv.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.alupotv.com.br/"
+    },
+    {
+      "id": "geo-b2d26ed64776a0b2b743",
+      "website": "http://grupofibraforte.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://grupofibraforte.com.br/"
+    },
+    {
+      "id": "geo-b370fec1442f900f4ea2",
+      "website": "http://cataventocultural.wix.com/boutique-recruitment",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cataventocultural.wix.com/boutique-recruitment"
+    },
+    {
+      "id": "geo-b505f96280c9695defb3",
+      "website": "https://www.instagram.com/renascercasaeconst/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-b586ee9f9242313c50c8",
+      "website": "http://cidadedepirenopolis.blogspot.com/2011/01/cachoeiras-do-bonsucesso.html",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://cidadedepirenopolis.blogspot.com/2011/01/cachoeiras-do-bonsucesso.html"
+    },
+    {
+      "id": "geo-b6e4e23d3fc0925ab817",
+      "website": "http://isspiri.wordpress.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://isspiri.wordpress.com/"
+    },
+    {
+      "id": "geo-b844167d88613ee2e109",
+      "website": "http://villaserenapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://villaserenapirenopolis.com.br/"
+    },
+    {
+      "id": "geo-b8bc9071ca7ed2563c77",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-b927e39099eae073d51e",
+      "website": "https://www.bombeiros.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-b94fbebbf4569b4ec570",
+      "website": "http://www.recantodoboia.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantodoboia.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-ba56e2412f8022bf5f72",
+      "website": "http://www.tripphippie.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.tripphippie.com.br/"
+    },
+    {
+      "id": "geo-bb8f9bb6c171d2b68244",
+      "website": "http://www.morroalto.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.morroalto.tur.br/"
+    },
+    {
+      "id": "geo-beead56a68fc501fb1db",
+      "website": "https://wa.me/message/W6HXBEC4SJJLC1",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-bf5d7db70d760270a7bf",
+      "website": "http://www.pousadadopequizeiro.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadopequizeiro.com.br/"
+    },
+    {
+      "id": "geo-bf7ad5c692fab3f86bd4",
+      "website": "http://instagram.com/lagoa.pink",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://instagram.com/lagoa.pink"
+    },
+    {
+      "id": "geo-c0618fe5447a6b13eef9",
+      "website": "http://villadocomendador.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://villadocomendador.com.br/"
+    },
+    {
+      "id": "geo-c0db5b53f6a1efc4e979",
+      "website": "http://www.pousadaraiodeluz.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaraiodeluz.com.br/"
+    },
+    {
+      "id": "geo-c1bf78a256035dc74e04",
+      "website": "https://medcleanpiri.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-c1c78ccf3128d5a79fc4",
+      "website": "https://linktr.ee/casadenovela",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-c26a7685f5d3ebe2daea",
+      "website": "http://pousodalapa1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousodalapa1.placeweb.site/"
+    },
+    {
+      "id": "geo-c36e7fbefc1954f48427",
+      "website": "http://pirenopolisnatural.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolisnatural.com.br/"
+    },
+    {
+      "id": "geo-c43369fa0d8a2e2201d7",
+      "website": "http://www.pousadadospireneus.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadospireneus.com.br/"
+    },
+    {
+      "id": "geo-c50999957b4bfb8e1b9a",
+      "website": "http://www.pirirustico.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirirustico.com.br/"
+    },
+    {
+      "id": "geo-c628c71d270f1bb18c5f",
+      "website": "http://www.siqueiraimobiliaria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.siqueiraimobiliaria.com.br/"
+    },
+    {
+      "id": "geo-c633387dfa3a67779026",
+      "website": "http://www.ninhodecuriango.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ninhodecuriango.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-c77e2cab602eca917888",
+      "website": "https://www.airbnb.com/h/suiteabade",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-c8a022e70736c1db13bb",
+      "website": "https://www.instagram.com/fleuryodonto/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-c8e38f3876ee552c680a",
+      "website": "http://www.imobiliarialuizcarlos.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.imobiliarialuizcarlos.com.br/"
+    },
+    {
+      "id": "geo-c961bc3f57d2c148896e",
+      "website": "https://www.anandapousada.com/pt/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ca3ff14c14dc817e2a96",
+      "website": "http://www.pamonhas.empadoeselanchessucos/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pamonhas.empadoeselanchessucos/"
+    },
+    {
+      "id": "geo-cabbdd46dc3bce276ca2",
+      "website": "https://www.instagram.com/divinoloungecafe/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-cd310b4c9e1ca9346769",
+      "website": "https://info.gavresorts.com.br/pyreneus",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ce557f3fd38bd3e3ef26",
+      "website": "http://escolapireneus.wix.com/escolapireneus",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://escolapireneus.wix.com/escolapireneus"
+    },
+    {
+      "id": "geo-cf683205757cac2b48e6",
+      "website": "http://www.sescgo.com.br/pt-br/site.php?secao=turismopirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.sescgo.com.br/pt-br/site.php?secao=turismopirenopolis"
+    },
+    {
+      "id": "geo-cf683205757cac2b48e6",
+      "website": "https://www.sescgo.com.br/unidade/12-sesc-pirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-cfa841fdeae3d9c7d166",
+      "website": "http://pirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.com.br/"
+    },
+    {
+      "id": "geo-d01a1c39ce1963ca6a41",
+      "website": "http://www.villaepousada.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.villaepousada.com.br/"
+    },
+    {
+      "id": "geo-d039c35bcde585b6cfb1",
+      "website": "http://tijolosnovaanapolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://tijolosnovaanapolis.com.br/"
+    },
+    {
+      "id": "geo-d1e69d3ad531ecf32a70",
+      "website": "http://www.villademarchi.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.villademarchi.com.br/"
+    },
+    {
+      "id": "geo-d2691a45b14d641caaf4",
+      "website": "http://teaflordocerrado.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://teaflordocerrado.com.br/"
+    },
+    {
+      "id": "geo-d2edef587f2459ff353c",
+      "website": "http://www.rexhotelpirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.rexhotelpirenopolis.com.br/"
+    },
+    {
+      "id": "geo-d367a82a06e867f98110",
+      "website": "http://www.pirenopolis.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/"
+    },
+    {
+      "id": "geo-d3c3d0a06df186ea7be7",
+      "website": "http://pachamamaterapiasintegrativas.blogspot.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pachamamaterapiasintegrativas.blogspot.com.br/"
+    },
+    {
+      "id": "geo-d542db8affa565f4b826",
+      "website": "http://pirenopolis.go.gov.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.go.gov.com.br/"
+    },
+    {
+      "id": "geo-d6b479243d17b5fe6d8a",
+      "website": "https://www.instagram.com/madamerosepiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d76c95b6b7b806f4a923",
+      "website": "https://chales-casa-ferreira.negocio.site/?utm_source=gmb&utm_medium=referral",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d884131afa070652334b",
+      "website": "https://www.instagram.com/peixotoealmeidaadvogados/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d89af58ccbc9f546ceae",
+      "website": "https://www.instagram.com/hauolicentroesportivo",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d8ed11a353a1d04b015f",
+      "website": "https://www.airbnb.com.br/rooms/1353025740611629602?unique_share_id=0a645a7e-8508-4bfd-af66-536f039ad53e&viralityEntryPoint=1&s=76",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d9393359907eefe7ccbc",
+      "website": "https://abnb.me/tZEPiGYpz0",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-d9bb3ce334274de26317",
+      "website": "https://www.policiacivil.go.gov.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-dba8f7fedf58004f4b0e",
+      "website": "https://www.instagram.com/sushihousepiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ddba7a0b5a81c2c9b0e2",
+      "website": "https://linktr.ee/Ateliedafiligrana",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-de555c083c1468a301ee",
+      "website": "http://www.pousadaaroeiras.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaaroeiras.com.br/"
+    },
+    {
+      "id": "geo-df394d32bb4f17411808",
+      "website": "http://www.pirenopolis.go.gov.br/secretarias/cultura-esporte-lazer-e-juventuda",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.go.gov.br/secretarias/cultura-esporte-lazer-e-juventuda"
+    },
+    {
+      "id": "geo-df47d61ab7d848e34961",
+      "website": "http://villadocomendador.com.br/br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://villadocomendador.com.br/br/"
+    },
+    {
+      "id": "geo-e034e11c248e86832108",
+      "website": "http://www.chalesnaroca.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.chalesnaroca.com.br/"
+    },
+    {
+      "id": "geo-e0b4a3b5901705828f4d",
+      "website": "http://www.pousadayanah.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadayanah.com.br/"
+    },
+    {
+      "id": "geo-e133434373eb5b9760f8",
+      "website": "http://casaflordelis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://casaflordelis.com.br/"
+    },
+    {
+      "id": "geo-e2f5c5c7f4374fcb9cf3",
+      "website": "http://www.pousadadepirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadadepirenopolis.com.br/"
+    },
+    {
+      "id": "geo-e310b21d306291c72e68",
+      "website": "http://www.verdedomato.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.verdedomato.com.br/"
+    },
+    {
+      "id": "geo-e4810d637fcc1a1fb030",
+      "website": "http://www.pirenopolis.ueg.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.ueg.br/"
+    },
+    {
+      "id": "geo-e4e6aa005bf6df3a1467",
+      "website": "http://pousadaalcastello.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pousadaalcastello.com.br/"
+    },
+    {
+      "id": "geo-e5143f03a88d451ce654",
+      "website": "http://www.serradojua.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.serradojua.com.br/"
+    },
+    {
+      "id": "geo-e51c63ef0d1254f10df1",
+      "website": "http://hotmail.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://hotmail.com/"
+    },
+    {
+      "id": "geo-e51ec39239cecfb5b96e",
+      "website": "http://www.pousadatajupa.com.br/contato/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadatajupa.com.br/contato/"
+    },
+    {
+      "id": "geo-e51ec39239cecfb5b96e",
+      "website": "https://www.pousadatajupa.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-e55180ee1d8fd81930d7",
+      "website": "http://www.pousadapiripaim.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadapiripaim.com.br/"
+    },
+    {
+      "id": "geo-e5576091deac5476e77a",
+      "website": "http://instagram.com/maialerestaurante",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://instagram.com/maialerestaurante"
+    },
+    {
+      "id": "geo-e568d715f6dd3bf4f085",
+      "website": "http://www.instagram.com/terraorganicapiri/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.instagram.com/terraorganicapiri/"
+    },
+    {
+      "id": "geo-e639f8ae5f94fc8434c9",
+      "website": "http://www.pousadarecantopirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadarecantopirenopolis.com.br/"
+    },
+    {
+      "id": "geo-e775fa47d2806b63fe92",
+      "website": "https://morroalto.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ea02c0a1e4fd57e22393",
+      "website": "http://www.nivel3telecom.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.nivel3telecom.com.br/"
+    },
+    {
+      "id": "geo-ea04f29f53b5c556251b",
+      "website": "http://www.recantodaserrapirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantodaserrapirenopolis.com.br/"
+    },
+    {
+      "id": "geo-ea298b813b38c77cd709",
+      "website": "https://sites.google.com/view/pousadasolardofrota/in%C3%ADcio",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-eada5cfcf4550d7c6c1b",
+      "website": "https://www.instagram.com/pedreirasrestaurante/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-eaff3a77920dc83aa976",
+      "website": "https://sites.google.com/view/domnatural/seja-bem-vindos?authuser=0",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ec43ffd25d745a062416",
+      "website": "http://www.chacarabicadagua.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.chacarabicadagua.com.br/"
+    },
+    {
+      "id": "geo-ee2fc32e0ec106213774",
+      "website": "http://www.recantodoboia.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.recantodoboia.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-ef4750ad10de4a2d07ec",
+      "website": "https://www.airbnb.com/rooms/53372617?adults=1&source_impression_id=p3_1667909718_fvIstTotpHA3LTXk&guests=1",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ef81692da3e4015e1981",
+      "website": "https://www.instagram.com/refugiodassuculentas/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f03f656557261de839f7",
+      "website": "https://www.pirenopolissanctuary.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f0913ae8058cc442c231",
+      "website": "https://www.piricabanas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f14a2e9754d6a26c26ef",
+      "website": "http://www.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.tur.br/"
+    },
+    {
+      "id": "geo-f338bf18f08ccb236e91",
+      "website": "http://www.pousadaalcastello.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadaalcastello.com.br/"
+    },
+    {
+      "id": "geo-f38984235b1d38f8b013",
+      "website": "https://instagram.com/igrejabatistapirenopolis",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f52d26c60a51eb891975",
+      "website": "http://oficinadocorpose.blogspot.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://oficinadocorpose.blogspot.com.br/"
+    },
+    {
+      "id": "geo-f565afca56027ea582e7",
+      "website": "https://renascerparkoficial.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f565afca56027ea582e7",
+      "website": "https://www.instagram.com/pousadarenascerpark",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f7b5adbf5ef73ce6c76c",
+      "website": "https://ecoloungestudios.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f7e702299bd3d3ed32ff",
+      "website": "https://www.instagram.com/peixotoealmeidaadvogados/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f82aa8cb5a51b41db7e0",
+      "website": "https://www.airbnb.com.br/rooms/1084691845490938548?guests=1&adults=1&s=13&unique_share_id=a9b8302a-341a-4ea5-8b55-c782f9fdaba2",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f86662fd4f9e5ccc6c17",
+      "website": "http://www.aconchegodospireneus.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.aconchegodospireneus.com/"
+    },
+    {
+      "id": "geo-f92e9290065eceb4d51b",
+      "website": "https://www.instagram.com/cachacariadodillemporio/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f962899a8e65d8356bbd",
+      "website": "https://www.villadascabanaspiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-f9b88d3e254b9236e666",
+      "website": "http://www.instagram.com/butecodorobertim",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.instagram.com/butecodorobertim"
+    },
+    {
+      "id": "geo-f9e60dac71a6e1c1eb35",
+      "website": "https://www.valedascabanaspiri.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-fb3a2598e1a67f866c02",
+      "website": "http://heelj.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://heelj.org.br/"
+    },
+    {
+      "id": "geo-fb680c5767dd9ea67f16",
+      "website": "http://www.serranna.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.serranna.com/"
+    },
+    {
+      "id": "geo-fcf6def40641311c57b2",
+      "website": "http://www.facebook.com/chaledavila.piri",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.facebook.com/chaledavila.piri"
+    },
+    {
+      "id": "geo-fde38ad60b139dfe61f7",
+      "website": "https://linktr.ee/pyraburger",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "geo-ffb167d95da2de39aa58",
+      "website": "https://virginiapinaolivei.wixsite.com/meusite",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "guia-a-confraria-do-boxexa",
+      "website": "http://www.gastronomicopirenopolis.com.br/confraria-do-boxexa-2",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.gastronomicopirenopolis.com.br/confraria-do-boxexa-2"
+    },
+    {
+      "id": "guia-bambu-s-gastrobar",
+      "website": "http://www.cactosbar.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cactosbar.com.br/"
+    },
+    {
+      "id": "guia-boca-do-forno-pizzaria",
+      "website": "http://www.pirenopolis.com.br/bocadoforno",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pirenopolis.com.br/bocadoforno"
+    },
+    {
+      "id": "guia-don-ze-pizzaria-e-restaurante",
+      "website": "https://pizzariadonze.negocio.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "guia-dona-cida-restaurante",
+      "website": "http://www.restaurantedonacida.com.br/index.php?option=com_content&view=article&id=55&Itemid=74",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.restaurantedonacida.com.br/index.php?option=com_content&view=article&id=55&Itemid=74"
+    },
+    {
+      "id": "guia-restaurante-dona-zica",
+      "website": "http://www.restaurantedonacida.com.br/index.php?option=com_content&view=article&id=55&Itemid=74",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.restaurantedonacida.com.br/index.php?option=com_content&view=article&id=55&Itemid=74"
+    },
+    {
+      "id": "guia-restaurante-e-pub-beira-rio",
+      "website": "https://pirenopolis.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "guia-restaurante-naves",
+      "website": "https://www.instagram.com/restaurantenaves",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "guia-tsu-jiro-sushi",
+      "website": "https://villadocomendador.com.br/tsu-jiro-sushi/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "ibootcamp-brasil",
+      "website": "https://muaythaipiri.wordpress.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "joia-cerrado-ecoturismo",
+      "website": "http://www.guiadegoias.blogspot.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.guiadegoias.blogspot.com/"
+    },
+    {
+      "id": "lavanderia-imperial",
+      "website": "http://www.lavanderiaimperial.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.lavanderiaimperial.com.br/"
+    },
+    {
+      "id": "lavanderia-imperial-express",
+      "website": "http://www.lavanderiaimperialexpress.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.lavanderiaimperialexpress.com.br/"
+    },
+    {
+      "id": "luciana-figueiredo-odontologia",
+      "website": "http://www.dralucianaodontologia.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.dralucianaodontologia.com.br/"
+    },
+    {
+      "id": "mapa-araras",
+      "website": "http://www.cachoeiradasararas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeiradasararas.com.br/"
+    },
+    {
+      "id": "mapa-araras",
+      "website": "https://www.cachoeiradasararas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "mapa-avalon",
+      "website": "http://www.refugioavalon.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.refugioavalon.com.br/"
+    },
+    {
+      "id": "mapa-dragoes",
+      "website": "http://www.cachoeirasdosdragoes.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeirasdosdragoes.com.br/"
+    },
+    {
+      "id": "mapa-igreja-da-matriz-nossa-senhora-do-rosario",
+      "website": "https://www.paroquiadorosario.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "mapa-igreja-nosso-senhor-do-bonfim",
+      "website": "http://www.paroquiadorosario.org.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.paroquiadorosario.org.br/"
+    },
+    {
+      "id": "mapa-meia-lua",
+      "website": "http://www.cachoeirameialua.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.cachoeirameialua.com/"
+    },
+    {
+      "id": "mapa-museu-rodas-do-tempo",
+      "website": "http://www.rodasdotempo.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.rodasdotempo.com.br/"
+    },
+    {
+      "id": "mapa-parque-dos-pireneus",
+      "website": "https://www.pirenopolis.go.gov.br/turismo/atrativos-naturais/item/628-parque-estadual-da-serra-dos-pireneus",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "website": "http://www.vargemgrande.pirenopolis.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.vargemgrande.pirenopolis.tur.br/"
+    },
+    {
+      "id": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+      "website": "http://www.vargemgrande.pirenopolis.tur.br/index.php?id=lazaro",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.vargemgrande.pirenopolis.tur.br/index.php?id=lazaro"
+    },
+    {
+      "id": "mapa-santuario-vagafogo",
+      "website": "http://www.vagafogo.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.vagafogo.com.br/"
+    },
+    {
+      "id": "mapa-santuario-vagafogo",
+      "website": "https://www.vagafogo.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "montserrat-gastronomia",
+      "website": "http://montserratgastronomia1.placeweb.site/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://montserratgastronomia1.placeweb.site/"
+    },
+    {
+      "id": "pe-di-cafe",
+      "website": "https://www.instagram.com/pedicafe/?hl=pt-br",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "piriadventure",
+      "website": "https://piriadventure.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "pousada-arvoredo",
+      "website": "https://www.arvoredoecosuites.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "pousada-casa-zanotto",
+      "website": "https://www.grupozanottohotelaria.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "pousada-dos-sonhos",
+      "website": "http://www.pousadasonhos.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadasonhos.com.br/"
+    },
+    {
+      "id": "pousada-fenix",
+      "website": "http://www.pousadafenix.tur.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadafenix.tur.br/"
+    },
+    {
+      "id": "pousada-gold",
+      "website": "http://www.pousadagold.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadagold.com.br/"
+    },
+    {
+      "id": "pousada-rancho-do-ralf",
+      "website": "http://www.ranchodoralf.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.ranchodoralf.com.br/"
+    },
+    {
+      "id": "pousada-villa-bia",
+      "website": "http://www.pousadavillabia.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.pousadavillabia.com.br/"
+    },
+    {
+      "id": "pouso-do-so-vigario",
+      "website": "http://pirenopolis.org/so_vigario/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://pirenopolis.org/so_vigario/"
+    },
+    {
+      "id": "raizes-odontologia",
+      "website": "https://instagram.com/raizesodontologia",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "ro-regis-joias-prata",
+      "website": "https://www.joiasemprata.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "romaria-bistro",
+      "website": "https://www.instagram.com/romaria_bistro",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "veredas-frutas",
+      "website": "http://www.veredasfrutas.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.veredasfrutas.com.br/"
+    },
+    {
+      "id": "villa-das-pedras",
+      "website": "https://villadaspedras.com/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    },
+    {
+      "id": "villa-do-comendador",
+      "website": "http://www.villadocomendador.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02",
+      "httpsCandidate": "https://www.villadocomendador.com.br/"
+    },
+    {
+      "id": "villa-do-comendador",
+      "website": "https://villadocomendador.com.br/",
+      "sourceUrl": "https://goias.cc/api/locais/?cidade=pirenopolis",
+      "checkedAt": "2026-12-02"
+    }
+  ],
+  "notes": [
+    "Pistas cartográficas, não canais oficiais confirmados. Nenhuma URL foi acessada nesta etapa.",
+    "IDs resolvidos apenas pelos IDs existentes e aliases/mesclagens fortes já registradas; nomes parecidos não foram usados.",
+    "httpsCandidate é somente uma versão HTTPS proposta para sondagem de uma origem HTTP; não comprova suporte TLS ou identidade."
+  ]
+}

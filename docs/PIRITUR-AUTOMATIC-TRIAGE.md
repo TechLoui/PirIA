@@ -58,6 +58,43 @@ dados comerciais não mudam. Operações repetidas do mesmo lote são idempotent
 
 ## Operação e verificação
 
+### Análise de toda a base e páginas já pesquisadas
+
+`node scripts/analyze-piria-catalogue-all.mjs` avalia todos os cadastros locais
+sem transporte de rede. `--live` lê a base real sem escrever; `--apply` aplica
+a avaliação dos rascunhos e publica somente os aprovados. Os manifestos privados
+em `output/catalogue-cache-{food,nature,other}-manifest.json` identificam os
+arquivos de pesquisas anteriores, suas URLs, datas originais e evidência de
+sucesso. Ausência de um manifesto não autoriza inventar evidências.
+
+A leitura dos arquivos exige raiz permitida, hash quando disponível e documento
+HTML individual. JSON agregado não comprova uma ficha individual. As páginas
+salvas têm limite de 4 MiB; isso não aumenta o limite de 512 KiB das consultas
+ao vivo. A data de visita é preservada. Evidências de outra versão do cadastro,
+vencidas ou no futuro não enriquecem nem aprovam a ficha. Um 404, spam ou outro
+conflito recente prevalece sobre uma página antiga; uma falha transitória pode
+reaproveitar a evidência válida já salva.
+
+A aplicação usa o mesmo bloqueio compartilhado da triagem, transações de até
+20 fichas e verificação de alteração concorrente. Uma avaliação da base inteira
+não é uma consulta externa para cada cadastro. Os resultados ficam em
+`output/catalogue-all-analysis-applied.json` e `.csv`, com motivos e campos
+faltantes por ficha. O CSV não inclui telefones nem endereços.
+
+`data/pirenopolis/website-hints.json` contém pistas de sites obtidas nas fontes
+de mapeamento, sem promovê-las a sites oficiais. O processamento verifica
+identidade, marca, categoria, cidade e correspondência de contato/localização
+antes de usar uma pista como site próprio. As consultas dessas pistas usam o
+mesmo teto diário de 100; o arquivo não dispara consultas na inicialização.
+
+Resultado em **3 de dezembro de 2026, às 23h25 (Brasília)**: 1.451 cadastros
+avaliados; 178 publicados no guia, 1.146 incompletos e 127 para revisão. A
+aplicação dos arquivos anteriores aprovou 33 fichas e enriqueceu 38 (incluindo
+as aprovadas), sem novas consultas externas. O total publicado inclui os 130
+anteriores e os 15 aprovados pelas consultas automáticas do dia. Os 48 novos
+aprovados são um subconjunto dos 178 publicados. O orçamento de fontes do dia
+UTC estava em 100/100; os próximos lotes aguardam sua renovação.
+
 `node scripts/triage-piria-catalogue.mjs` faz a classificação local sem rede ou
 escrita. No ambiente privado autorizado, `--apply --limit 20` processa um lote
 real. Os relatórios ficam em `output/catalogue-triage-preview.json` e
