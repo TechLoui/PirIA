@@ -29,7 +29,7 @@ const safeConversation = (value, detailed = true) => {
   return { ...safe, phoneMasked, canReply: safe.status === 'open' && (safe.channel === 'manual' || safe.mode === 'human') };
 };
 
-export function createTenantWorkspaceService({ repository, ai, whatsapp, now = Date.now }) {
+export function createTenantWorkspaceService({ repository, ai, pms, whatsapp, now = Date.now }) {
   const at = () => new Date(now()).toISOString();
   const access = async (actor, tid, module, admin = false) => {
     assertId(tid); const user = await resolveActor(repository, actor), tenant = await repository.getTenant(tid);
@@ -43,7 +43,8 @@ export function createTenantWorkspaceService({ repository, ai, whatsapp, now = D
   const readiness = async tenant => {
     const settings = await repository.getTenantWorkspaceRecord(tenant.id, 'settings', 'main') || defaults();
     const connection = tenant.status === 'active' && tenant.modules?.whatsapp === true && whatsapp?.status ? await whatsapp.status(tenant.id) : { configured: false, status: 'not_configured' };
-    return { ai: { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, reason: ai?.status?.().configured ? '' : 'Configure o provedor privado da assistente.' }, whatsapp: { configured: connection.configured === true, status: connection.status }, booking: { mode: tenant.businessProfile?.reservationUrl ? 'external_link' : 'manual_requests', url: tenant.businessProfile?.reservationUrl || '', liveInventory: false }, checkout: { available: false, reason: 'A emissão depende de uma integração homologada e liberada para o estabelecimento.' } };
+    const availability = pms?.readiness ? await pms.readiness(tenant.id) : { available: false };
+    return { ai: { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, reason: ai?.status?.().configured ? '' : 'Configure o provedor privado da assistente.' }, whatsapp: { configured: connection.configured === true, status: connection.status }, booking: { mode: availability.available ? 'live_quotes' : tenant.businessProfile?.reservationUrl ? 'external_link' : 'manual_requests', url: tenant.businessProfile?.reservationUrl || '', liveInventory: availability.available === true, readOnly: true, provider: availability.available ? availability.provider : null }, checkout: { available: false, reason: 'A emissão depende de uma integração homologada e liberada para o estabelecimento.' } };
   };
   const entity = (tid, id, user) => ({ id, tenantId: tid, createdAt: at(), updatedAt: at(), createdBy: user.uid, updatedBy: user.uid });
   const service = {

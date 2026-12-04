@@ -28,7 +28,7 @@ import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -46,7 +46,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
   const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const tenantBranding = createTenantBrandingService({ repository, storage: tenantMediaStorage, publicUrl });
-  const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, whatsapp: tenantWhatsApp });
+  const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, pms: tenantPms, whatsapp: tenantWhatsApp });
   const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const crm = createTenantCrmService({ repository, vault });
   const crmProspects = createCrmProspectsService({ repository });

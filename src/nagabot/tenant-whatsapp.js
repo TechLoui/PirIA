@@ -10,7 +10,9 @@ const phoneOf=value=>{
 const humanRequest=value=>/\b(?:atendente|human\s+agent|atencion\s+humana|atención\s+humana)\b|(?:falar|conversar|talk|speak|hablar).{0,35}\b(?:humano|pessoa|human|person|persona)\b/i.test(value);
 
 export function createTenantWhatsApp({repository,vault,ai,enabled=false,demo=false,loadSdk,now=Date.now,...engineOptions}={}){
-  const engines=new Map(),queues=new Map();
+  const engines=new Map(),queues=new Map(),resumptions=new Map(),stopped=new Set();
+  const timers=engineOptions.timers||globalThis;
+  let closed=false;
   const at=()=>new Date(now()).toISOString();
   const tenantFor=async tid=>{const tenant=await repository.getTenant(assertId(tid));if(!tenant||tenant.status!=='active')throw failure('Cliente inativo.','tenant_suspended',403);if(tenant.modules?.whatsapp!==true)throw failure('WhatsApp não habilitado para este cliente.','module_disabled',403);return tenant;};
   const update=(tid,kind,id,fn)=>repository.updateTenantWorkspaceRecord(tid,kind,id,fn,{internal:true});
@@ -67,11 +69,29 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,demo=fal
     const engine=createPlatformWhatsApp({repository:scopedRepository,vault:scopedVault,enabled,demo,now,...(loadSdk?{loadSdk}:{}),...engineOptions,normalizeRecipient:phoneOf,onMessage:event=>receive(tid,event)});engines.set(tid,engine);return engine;
   };
   const sendText=async(tid,{to,text,idempotencyKey})=>{await tenantFor(tid);return engineFor(tid).sendText({phone:to,text,idempotencyKey});};
+  const cancelResume=tid=>{const task=resumptions.get(tid);if(task?.timer)timers.clearTimeout(task.timer);resumptions.delete(tid);};
+  const resumeTenant=async(tid,task)=>{
+    const current=()=>!closed&&!stopped.has(tid)&&resumptions.get(tid)===task;
+    if(!current())return;
+    let scheduled=false;
+    try{
+      await tenantFor(tid);if(!current())return;
+      // The transport rechecks persisted desiredConnection, so a new or manually
+      // disconnected tenant is never connected just because the runtime started.
+      await engineFor(tid).resume();
+    }catch(error){
+      // A rolling deployment may overlap the previous owner's 60s lease. Wait
+      // for its release without taking over its socket or retrying other errors.
+      if(current()&&error.code==='PLATFORM_WHATSAPP_LEASE_HELD'&&task.retries++<6){
+        task.timer=timers.setTimeout(()=>{task.timer=null;void resumeTenant(tid,task);},15000);task.timer?.unref?.();scheduled=true;
+      }
+    }finally{if(!scheduled&&resumptions.get(tid)===task)resumptions.delete(tid);}
+  };
   return{
     async status(tid){await tenantFor(tid);return engineFor(tid).status();},
-    async connect(tid){await tenantFor(tid);return engineFor(tid).connect();},
-    async disconnect(tid){await tenantFor(tid);return engineFor(tid).disconnect();},sendText,
-    async resume(){if(!enabled||demo)return;for(const tenant of await repository.listTenants())if(tenant.status==='active'&&tenant.modules?.whatsapp===true)await engineFor(tenant.id).resume().catch(()=>{});},
-    async close(){await Promise.allSettled([...engines.values()].map(engine=>engine.close()));},
+    async connect(tid){await tenantFor(tid);if(closed)throw failure('A instância WhatsApp foi encerrada.','tenant_whatsapp_closed',503);cancelResume(tid);stopped.delete(tid);return engineFor(tid).connect();},
+    async disconnect(tid){assertId(tid);cancelResume(tid);stopped.add(tid);await tenantFor(tid);return engineFor(tid).disconnect();},sendText,
+    async resume(){if(closed||!enabled||demo)return;for(const tenant of await repository.listTenants())if(!closed&&tenant.status==='active'&&tenant.modules?.whatsapp===true&&!stopped.has(tenant.id)&&!resumptions.has(tenant.id)){const task={timer:null,retries:0};resumptions.set(tenant.id,task);await resumeTenant(tenant.id,task);}},
+    async close(){closed=true;for(const tid of resumptions.keys())cancelResume(tid);await Promise.allSettled([...engines.values()].map(engine=>engine.close()));},
   };
 }
