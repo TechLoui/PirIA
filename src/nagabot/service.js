@@ -9,6 +9,13 @@ const timestamp = now => new Date(now()).toISOString();
 const emailOf = value => { const email = text(value, 254).toLowerCase(); if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw failure('Informe um e-mail válido.', 'invalid_email'); return email; };
 const plain = value => value && typeof value === 'object' && !Array.isArray(value);
 const safeIntegrationErrors = Object.freeze({
+  ARTAX_INVALID_CONFIGURATION: 'Confira as credenciais Artax deste estabelecimento.',
+  ARTAX_INVALID_RESPONSE: 'O Artax retornou dados inesperados para a consulta.',
+  ARTAX_TIMEOUT: 'O Artax demorou para responder. Tente novamente em instantes.',
+  ARTAX_AUTH_FAILED: 'O Artax não autorizou a chave deste estabelecimento.',
+  ARTAX_RATE_LIMITED: 'Aguarde antes de repetir a consulta ao Artax.',
+  ARTAX_CONNECTION_FAILED: 'Não foi possível consultar o Artax agora.',
+  ARTAX_QUOTE_REVIEW_REQUIRED: 'As tarifas retornadas exigem conferência da equipe.',
   ASAAS_INVALID_CONFIGURATION: 'Confira o ambiente e a credencial Asaas.',
   ASAAS_INVALID_RESPONSE: 'O Asaas retornou uma resposta inválida para o teste de conexão.',
   ASAAS_TIMEOUT: 'O Asaas demorou para responder. Tente novamente.',

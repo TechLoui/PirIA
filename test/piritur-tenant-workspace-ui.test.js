@@ -26,7 +26,8 @@ function harness(page,{admin=true,properties=true,mobile=false}={}){
     checkValidity(){if(this.disabled)return true;if(this.validationMessage)return false;if(this.required&&!this.value&&this.type!=='checkbox')return false;if(this.required&&this.type==='checkbox'&&!this.checked)return false;if(this.value&&this.minLength&&this.value.length<this.minLength)return false;if(this.type==='number'&&this.value&&(Number(this.value)<Number(this.min||'-Infinity')||Number(this.value)>Number(this.max||'Infinity')))return false;return true;}
     reportValidity(){this.reported=true;return this.checkValidity();}
   }
-  const document={hidden:false,createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),createTextNode:text=>{const node=new Node();node.textContent=text;return node;}};
+  const documentEvents=new Map();
+  const document={hidden:false,createElement:tag=>new Node(tag),createElementNS:(_,tag)=>new Node(tag),createTextNode:text=>{const node=new Node();node.textContent=text;return node;},addEventListener(name,fn){if(!documentEvents.has(name))documentEvents.set(name,new Set());documentEvents.get(name).add(fn);},removeEventListener(name,fn){documentEvents.get(name)?.delete(fn);},dispatch(name){for(const fn of documentEvents.get(name)||[])fn();}};
   class ClockDate extends Date{constructor(...args){super(...(args.length?args:['2026-12-03T15:30:00.000Z']));}static now(){return Date.parse('2026-12-03T15:30:00.000Z');}}
   const scrolls=[],window={matchMedia:()=>({matches:mobile}),scrollTo:value=>scrolls.push(value)},requests=[],dialogs=[],toasts=[],timers=new Map();let active=true,uuid=0,closed=0,timerId=0;
   const api=(path,options)=>new Promise((resolve,reject)=>requests.push({path,options,resolve,reject}));
@@ -90,4 +91,19 @@ test('requests remain usable for a niche without the accommodations module',asyn
 test('PDF exports stay scoped and unsafe external booking links never become clickable',async()=>{
   const h=harness('relatorios');await settle();h.requests[0].resolve({metrics:{leads:0,conversations:0},series:[]});await settle();const link=h.view.querySelector('a');assert.equal(link.href,'/api/nagabot/tenants/tenant-a/workspace/report.pdf?from=2026-12-01&to=2026-12-03');assert.equal(h.requests.length,1);h.view.dispose();
   const s=harness('overview');await settle();s.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'external_link',url:'javascript:alert(1)'}}});await settle();assert.equal(s.view.querySelectorAll('a').length,0);s.view.dispose();
+});
+
+test('QR polling resumes after returning to the visible tab, stays bounded and stops on disposal without writes',async()=>{
+  const h=harness('whatsapp');await settle();h.requests[0].resolve({connection:{configured:true,status:'qr',qrDataUrl:'data:image/png;base64,dGVzdA=='}});await settle();
+  assert.match(h.view.textContent,/Verificar QR Code/);assert.doesNotMatch(h.view.textContent,/Renovar QR Code/);assert.equal(h.timers.size,1);
+  h.document.hidden=true;h.document.dispatch('visibilitychange');assert.equal(h.timers.size,0);
+  h.document.hidden=false;h.document.dispatch('visibilitychange');assert.equal(h.timers.size,1);
+  const tick=[...h.timers.values()][0];h.timers.clear();tick();assert.equal(h.requests.length,2);assert.equal(h.requests[1].path,'/tenants/tenant-a/workspace/whatsapp');assert.equal(h.requests[1].options,undefined);
+  h.requests[1].resolve({connection:{configured:true,status:'connected'}});await settle();assert.equal(h.timers.size,0);assert.match(h.view.textContent,/Seu número está conectado/);
+  h.view.dispose();h.document.dispatch('visibilitychange');assert.equal(h.timers.size,0);assert.equal(h.requests.length,2);
+});
+
+test('a verified Artax connection is presented as read-only quotes, never as automatic reservation or payment',async()=>{
+  const h=harness('overview');await settle();h.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'live_quotes',liveInventory:true,provider:'artax',readOnly:true}}});await settle();
+  assert.match(h.view.textContent,/Artax conectado/);assert.match(h.view.textContent,/não cria reservas nem cobranças/);assert.equal(h.requests.length,1);h.view.dispose();
 });
