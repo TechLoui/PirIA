@@ -35,11 +35,13 @@ function harness({ admin = true } = {}) {
     dispatch(type) { return Promise.all((this.events.get(type) || []).map(callback => callback({ target: this, currentTarget: this, preventDefault() {} }))); }
     all() { return this.children.flatMap(child => [child, ...child.all()]); }
     querySelectorAll(selector) {
+      if (selector.includes(',')) return [...new Set(selector.split(',').flatMap(part => this.querySelectorAll(part.trim())))];
       return this.all().filter(node => {
         const attribute = selector.match(/\[([^=\]]+)(?:=["']?([^"'\]]*)["']?)?\]$/);
         const base = attribute ? selector.slice(0, attribute.index) : selector;
         const baseMatches = !base || (base.startsWith('.') ? node.classList.contains(base.slice(1)) : node.tagName.toLowerCase() === base);
-        return baseMatches && (!attribute || (attribute[2] === undefined ? node.getAttribute(attribute[1]) !== null : node.getAttribute(attribute[1]) === attribute[2]));
+        const value = attribute ? node.getAttribute(attribute[1]) ?? (attribute[1] in node ? String(node[attribute[1]]) : null) : null;
+        return baseMatches && (!attribute || (attribute[2] === undefined ? value !== null : value === attribute[2]));
       });
     }
     querySelector(selector) { return this.querySelectorAll(selector)[0] || null; }
@@ -48,6 +50,9 @@ function harness({ admin = true } = {}) {
     remove() { if (this.parentNode) this.parentNode.children = this.parentNode.children.filter(child => child !== this); }
     showModal() { this.open = true; }
     close() { this.open = false; this.dispatch('close'); }
+    checkValidity() { return true; }
+    setCustomValidity(value) { this.validationMessage = value; }
+    reportValidity() { return true; }
   }
   const body = new Node('body');
   const document = { body, getElementById: () => null, querySelector: selector => body.querySelector(selector), createElement: tag => new Node(tag), createTextNode: value => { const node = new Node(); node.textContent = value; return node; } };
@@ -145,4 +150,25 @@ test('catalogue results and API errors stay literal instead of becoming markup',
   h.respond(h.listRequests().at(-1), { error: '<svg onload=alert(1)>' }, 503); await settle();
   assert.match(grid.textContent, /<svg onload=alert\(1\)>/); assert.equal(grid.querySelectorAll('svg').length, 0);
   assert.equal(h.root.getAttribute('aria-busy'), 'false');
+});
+
+test('open-directory cards and editing retain unverified status without inventing a conference date', async () => {
+  const h = harness();
+  const row = business('open', { verificationStatus: 'unverified', verifiedAt: '', sources: [{ url: 'https://pousadacasa.com.br/', title: 'Fonte pública', checkedAt: '2026-12-03' }] });
+  await h.initialize(result({ total: 1, pages: 1, businesses: [row] }));
+  assert.match(h.root.querySelector('.city-business-footer').textContent, /Informações a confirmar/);
+  await h.button('Ver / editar').dispatch('click');
+  const body = h.root.parentNode;
+  const edit = body.querySelectorAll('button').find(node => node.textContent === 'Editar cadastro'); assert.ok(edit); await edit.dispatch('click');
+  const editor = body.querySelector('.city-dialog'); assert.ok(editor);
+  for (let index = 0; index < 4; index++) await editor.querySelectorAll('button').find(node => node.textContent === 'Continuar').dispatch('click');
+  const selects = editor.querySelectorAll('select');
+  assert.ok(selects.some(node => node.value === 'unverified'));
+  const date = editor.querySelectorAll('input').find(node => node.type === 'date'); assert.ok(date); assert.equal(date.value, ''); assert.equal(date.disabled, true);
+  const form = editor.querySelector('form'), pending = form.dispatch('submit');
+  const put = h.requests.find(request => request.options.method === 'PUT'); assert.ok(put);
+  const data = JSON.parse(put.options.body); assert.equal(data.verificationStatus, 'unverified'); assert.equal(data.verifiedAt, ''); assert.equal(data.publicationStatus, 'published');
+  h.respond(put, data); await settle();
+  for (const request of h.requests.filter(request => request !== put && !request.options.method).slice(2)) h.respond(request, request.url.endsWith('/summary') ? coverage : result({ total: 1, pages: 1, businesses: [data] }));
+  await pending;
 });

@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { assembleCatalogue } from '../src/nagabot/catalogue-import.js';
 import { publicBusiness } from '../src/nagabot/catalogue.js';
+import { planOpenCataloguePublication } from '../src/nagabot/catalogue-open-publication.js';
 
 const base = (id, patch = {}) => ({ id, name: 'Casa das Flores', category: 'hospedagem', summary: 'Hospedagem com informações conferidas na fonte oficial.', address: 'Rua da Fonte, 10', city: 'Pirenópolis', state: 'GO', website: 'https://flores.example.com/', sources: [{ url: 'https://flores.example.com/', title: 'Site oficial', checkedAt: '2026-12-02' }], verifiedAt: '2026-12-02', publicationStatus: 'published', photos: [], ...patch });
 test('directory duplicates enrich sources without replacing curated facts or granting benefits', () => {
@@ -74,10 +75,19 @@ test('numeric street formatting matches the same property while distinct streets
 });
 
 test('directory imports cannot publish candidates or inject paid privileges and tenant associations', () => {
-  for (const patch of [{ publicationStatus: 'published' }, { partner: true }, { partner: true, bookingBenefit: true }, { tenantId: 'private-client' }]) {
+  for (const patch of [{ publicationStatus: 'published' }, { publicationStatus: 'published', verificationStatus: 'unverified', verifiedAt: '' }, { partner: true }, { partner: true, bookingBenefit: true }, { tenantId: 'private-client' }]) {
     const candidate = base('directory-new', { name: 'Outra pousada', publicationStatus: 'draft', ...patch });
     assert.throws(() => assembleCatalogue({ curated: [base('one')], candidates: [candidate] }), /rascunhos/);
   }
+});
+
+test('an editorial open listing stays unverified through assembly and public serialization', () => {
+  const listing = base('listed', { verificationStatus: 'unverified', verifiedAt: '', partner: false, bookingBenefit: false, tenantId: null });
+  const { businesses } = assembleCatalogue({ curated: [listing] });
+  assert.equal(businesses[0].publicationStatus, 'published'); assert.equal(businesses[0].verifiedAt, '');
+  const visible = publicBusiness(businesses[0]);
+  assert.equal(visible.verificationStatus, 'unverified'); assert.equal(visible.verifiedAt, ''); assert.equal(visible.bookingStatus, 'not_enabled');
+  assert.ok(!Object.hasOwn(visible, 'internalNotes')); assert.ok(!Object.hasOwn(visible, 'tenantId'));
 });
 
 test('commercial registry cannot rename companies, overwrite curated facts or mutate private client associations', () => {
@@ -151,10 +161,11 @@ test('versioned input manifest rebuilds the complete research without exposing d
   const groups = Object.fromEntries(await Promise.all(['curated', 'candidates', 'enrichments', 'revisions'].map(async key => [key, (await Promise.all(manifest[key].map(read))).flat()])));
   const input = { ...groups, aliases: await read('aliases.json'), partnerships: await read('partnerships.json') };
   const rebuilt = assembleCatalogue(input), bundle = await read('businesses.json');
+  const finalRecords = manifest.publicationPolicy ? planOpenCataloguePublication(rebuilt.businesses, await read(manifest.publicationPolicy)).plans.map(row => row.record) : rebuilt.businesses;
   const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
-  assert.equal(digest(rebuilt.businesses), digest(bundle.businesses), 'Regere a base distribuída após alterar fontes ou regras de importação.');
+  assert.equal(digest(finalRecords), digest(bundle.businesses), 'Regere a base distribuída após alterar fontes ou regras de importação.');
   assert.ok(rebuilt.report.total > 1300); assert.ok(rebuilt.report.published > 100); assert.ok(groups.revisions.length > 200);
-  const publicRecords = rebuilt.businesses.filter(record => record.publicationStatus === 'published').map(publicBusiness);
+  const publicRecords = finalRecords.filter(record => record.publicationStatus === 'published').map(publicBusiness);
   assert.ok(publicRecords.every(record => !Object.hasOwn(record, 'internalNotes') && !Object.hasOwn(record, 'tenantId')));
   assert.ok(publicRecords.flatMap(record => record.photos).every(photo => photo.reviewStatus === 'approved' && photo.displayAllowed));
   assert.deepEqual(rebuilt.businesses.filter(record => record.partner).map(record => record.id), ['pousada-casa-zanotto']);

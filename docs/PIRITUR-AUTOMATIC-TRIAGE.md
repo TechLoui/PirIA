@@ -1,5 +1,13 @@
 # Triagem automática do conhecimento da PirIA
 
+**Política editorial atual — 04/12/2026:** por orientação da administração, a
+publicação é aberta. Falta de confirmação documental não bloqueia uma ficha;
+ela recebe `verificationStatus: unverified`, sem inventar data de verificação.
+Somente exclusões comprovadas são arquivadas. Os critérios abaixo continuam
+úteis para conferir os dados, mas não são mais um requisito para publicação
+informativa. A decisão está em `data/pirenopolis/open-publication-policy.json`
+e a aplicação real usa `scripts/publish-open-piria-catalogue.mjs`.
+
 ## Critérios
 
 Uma ficha precisa de nome/categoria, vínculo comprovado a Pirenópolis,

@@ -23,7 +23,7 @@ final class CatalogueGateway
     public const TTL = 60;
     public const MAX_STALE = 3600;
     private const FAILURE_COOLDOWN = 15;
-    private const MAX_RECORDS = 1000;
+    private const MAX_RECORDS = 5000;
     private const MAX_PAGE_BYTES = 1048576;
     private const MAX_CACHE_BYTES = 16777216;
     private const FETCH_SECONDS = 12;
@@ -173,7 +173,7 @@ final class CatalogueGateway
     {
         $businesses = []; $seen = []; $total = null;
         $deadline = microtime(true) + self::FETCH_SECONDS;
-        for ($page = 1; $page <= 10; $page++) {
+        for ($page = 1; $page <= (int) ceil(self::MAX_RECORDS / 100); $page++) {
             $remaining = $deadline - microtime(true);
             if ($remaining <= 0) throw self::unavailable();
             $url = BackendConfig::endpoint('/api/piria/catalogue') . '?' . http_build_query(['page' => $page, 'pageSize' => 100], '', '&', PHP_QUERY_RFC3986);
@@ -219,6 +219,8 @@ final class CatalogueGateway
             ? ['latitude' => (float) $location['latitude'], 'longitude' => (float) $location['longitude']] : null;
         $result['googlePlaceId'] = is_string($raw['googlePlaceId'] ?? '') && preg_match('/^[A-Za-z0-9_-]{0,255}$/D', $raw['googlePlaceId'] ?? '') ? ($raw['googlePlaceId'] ?? '') : '';
         $result['verifiedAt'] = self::safeDate($raw['verifiedAt'] ?? '');
+        if (array_key_exists('verificationStatus', $raw) && !in_array($raw['verificationStatus'], ['documented', 'unverified'], true)) throw self::unavailable();
+        $result['verificationStatus'] = $raw['verificationStatus'] ?? ($result['verifiedAt'] !== '' ? 'documented' : 'unverified');
         $result['partner'] = ($raw['partner'] ?? false) === true;
         $result['isPartner'] = ($raw['isPartner'] ?? false) === true;
         $result['isFeatured'] = $result['isPartner'] && ($raw['isFeatured'] ?? false) === true;

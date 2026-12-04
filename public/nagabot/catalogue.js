@@ -22,6 +22,7 @@
   const field = (name, control) => el('label', {}, name, control);
   const input = (value = '', attrs = {}) => el('input', { value, maxLength: 240, ...attrs });
   const date = value => value ? new Date(value + (value.length === 10 ? 'T12:00:00' : '')).toLocaleDateString('pt-BR') : 'A conferir';
+  const documented = business => business.verificationStatus !== 'unverified' && Boolean(business.verifiedAt);
   function safeUrl(value) { try { const u = new URL(value); return (u.protocol === 'https:' || u.origin === location.origin && u.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(u.hostname)) && !u.username && !u.password ? u.href : null; } catch { return null; } }
   function link(name, value, style = 'secondary small') { const href = safeUrl(value); return href ? el('a', { class: 'button ' + style, href, target: '_blank', rel: 'noopener noreferrer' }, name, el('span', { 'aria-hidden': 'true' }, '↗')) : null; }
   function googleMedia(value) { try { return /(^|\.)(googleusercontent\.com|ggpht\.com|googleapis\.com|gstatic\.com|google\.com)$/.test(new URL(value).hostname); } catch { return false; } }
@@ -55,12 +56,12 @@
     document.body.append(box); box.showModal(); return box;
   }
   function details(business, admin, edit) {
-    const sources = el('ul', { class: 'city-sources' }, (business.sources || []).map(source => el('li', {}, link(source.title || 'Fonte oficial', source.url, 'text-button'), el('small', {}, 'Conferido em ' + date(source.checkedAt)))));
+    const sources = el('ul', { class: 'city-sources' }, (business.sources || []).map(source => el('li', {}, link(source.title || 'Fonte pública', source.url, 'text-button'), el('small', {}, 'Consultada em ' + date(source.checkedAt)))));
     dialog(business.name, el('div', { class: 'stack' }, el('div', { class: 'tag-list' }, badge(labels[business.category] || business.category), business.partner ? badge('Parceiro PirIA', 'green') : null), business.summary ? el('p', { class: 'city-summary' }, business.summary) : admin ? el('p', { class: 'city-pending-brief' }, 'Briefing pendente') : null, business.address ? el('p', { class: 'city-address' }, business.address, ' · Pirenópolis, GO') : null,
-      el('div', { class: 'city-links' }, link('Site oficial', business.website), link('Instagram', business.instagram), business.whatsapp ? link('WhatsApp', 'https://wa.me/' + business.whatsapp.replace(/\D/g, '')) : null, mapLink(business)),
+      el('div', { class: 'city-links' }, link(documented(business) ? 'Site oficial' : 'Site informado', business.website), link('Instagram', business.instagram), business.whatsapp ? link('WhatsApp', 'https://wa.me/' + business.whatsapp.replace(/\D/g, '')) : null, mapLink(business)),
       business.phone ? el('p', {}, 'Contato: ', el('strong', {}, business.phone)) : null,
       business.partner && business.bookingBenefit ? el('div', { class: 'notice' }, 'Reservas pela PirIA: integração em preparação. Consulte os canais oficiais da empresa.') : null,
-      gallery(business, admin), el('div', {}, el('h3', {}, 'Fontes da informação'), sources),
+      gallery(business, admin), el('div', {}, el('h3', {}, 'Fontes da informação'), el('p', { class: 'field-note' }, documented(business) ? 'Informações conferidas em ' + date(business.verifiedAt) + '.' : 'Informações a confirmar.'), sources),
       admin ? btn('Editar cadastro', () => { document.querySelector('.city-dialog')?.close(); edit(business); }, 'primary') : null));
   }
   function create({ admin = false, tenants = [] } = {}) {
@@ -119,7 +120,7 @@
       box = dialog('Triagem automática', panel);
       box.classList.add('city-triage-dialog');
     }
-    const heading = el('div', { class: 'page-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A CIDADE NA SUA CONVERSA'), el('h1', {}, admin ? 'Conhecimento de Pirenópolis' : 'Piri tem muito para descobrir.'), el('p', {}, admin ? 'Empresas, contatos e fontes oficiais em uma base compartilhada.' : 'Encontre onde ficar, comer e passear. Informações reunidas de fontes oficiais.')), admin ? el('div', { class: 'city-heading-actions' }, window.PiriaCatalogueTriage?.create ? btn('Triagem automática', openTriage, 'secondary') : null, btn('Cadastrar empresa', () => editor(), 'primary')) : null);
+    const heading = el('div', { class: 'page-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A CIDADE NA SUA CONVERSA'), el('h1', {}, admin ? 'Conhecimento de Pirenópolis' : 'Piri tem muito para descobrir.'), el('p', {}, admin ? 'Empresas, contatos e fontes públicas em uma base compartilhada.' : 'Encontre onde ficar, comer e passear. Informações reunidas em fontes públicas.')), admin ? el('div', { class: 'city-heading-actions' }, window.PiriaCatalogueTriage?.create ? btn('Triagem automática', openTriage, 'secondary') : null, btn('Cadastrar empresa', () => editor(), 'primary')) : null);
     root.append(heading); if (admin) root.append(coverage);
     root.append(el('div', { class: 'city-filter-heading' }, el('div', {}, el('h2', {}, 'Explore por categoria'), filterScope), clearFilters), filters, searchForm);
     if (admin) {
@@ -148,7 +149,7 @@
           el('div', { class: 'city-business-top' }, badge(labels[b.category] || b.category), admin ? badge({ published: 'Publicado', draft: 'Rascunho', archived: 'Arquivado' }[b.publicationStatus] || 'Publicado', b.publicationStatus === 'published' ? 'green' : '') : b.partner ? badge('Parceiro', 'green') : null),
           el('h2', {}, b.name), b.summary ? el('p', { class: 'city-business-summary' }, b.summary) : admin ? el('p', { class: 'city-pending-brief' }, 'Briefing pendente') : null, b.address ? el('p', { class: 'city-address' }, b.address) : null,
           admin && (b.photos || []).some(p => !approvedPhoto(p)) ? el('span', { class: 'city-pending-photos' }, b.photos.filter(p => !approvedPhoto(p)).length + ' foto(s) a revisar') : null,
-          el('div', { class: 'city-business-footer' }, el('small', {}, b.verifiedAt ? 'Conferido · ' + date(b.verifiedAt) : 'Dados a conferir'), btn(admin ? 'Ver / editar' : 'Conhecer', () => details(b, admin, editor), 'secondary small')))));
+          el('div', { class: 'city-business-footer' }, el('small', {}, documented(b) ? 'Conferido · ' + date(b.verifiedAt) : 'Informações a confirmar'), btn(admin ? 'Ver / editar' : 'Conhecer', () => details(b, admin, editor), 'secondary small')))));
         if (!result.businesses?.length) content.append(el('div', { class: 'empty-state' }, el('h2', {}, 'Nenhum lugar encontrado'), el('p', {}, 'Experimente outra categoria ou uma busca mais curta.')));
         pager.replaceChildren(btn('Anterior', () => { state.page--; load(); root.scrollIntoView({ block: 'start' }); }, 'secondary small', { disabled: state.page <= 1 }), el('span', {}, 'Página ' + state.page + ' de ' + Math.max(1, result.pages || 1)), btn('Próxima', () => { state.page++; load(); root.scrollIntoView({ block: 'start' }); }, 'secondary small', { disabled: state.page >= (result.pages || 1) }));
       } catch (error) { if (ticket !== state.ticket) return; count.textContent = 'Consulta indisponível'; pager.replaceChildren(); content.replaceChildren(el('div', { class: 'notice', role: 'alert' }, error.message, btn('Tentar novamente', load, 'secondary small'))); }
@@ -171,7 +172,11 @@
       const parts = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).formatToParts(new Date());
       const get = type => parts.find(p => p.type === type).value;
       const today = get('year') + '-' + get('month') + '-' + get('day');
-      const verified = input(previous ? previous.verifiedAt?.slice(0, 10) || '' : today, { type: 'date' });
+      const verified = input(previous?.verifiedAt?.slice(0, 10) || '', { type: 'date' });
+      const verification = el('select', {}, [['unverified', 'Informações a confirmar'], ['documented', 'Informações documentadas']].map(([value, text]) => el('option', { value }, text)));
+      verification.value = previous?.verificationStatus || (previous?.verifiedAt ? 'documented' : 'unverified');
+      verified.disabled = verification.value !== 'documented';
+      verification.addEventListener('change', () => { verified.disabled = verification.value !== 'documented'; });
       const publication = el('select', {}, [['draft', 'Rascunho'], ['published', 'Publicado'], ['archived', 'Arquivado']].map(([value, text]) => el('option', { value }, text))); publication.value = previous?.publicationStatus || 'draft';
       const partner = input('', { type: 'checkbox', checked: Boolean(previous?.partner) });
       const booking = input('', { type: 'checkbox', checked: Boolean(previous?.bookingBenefit), disabled: !previous?.partner });
@@ -183,7 +188,7 @@
         const url = input(source.url, { type: 'url', required: true, placeholder: 'https://site-oficial.com.br', maxLength: 2048 });
         const title = input(source.title, { required: true, placeholder: 'Site oficial / página de turismo', maxLength: 200 });
         const checked = input(source.checkedAt?.slice(0, 10) || verified.value || today, { type: 'date', required: true });
-        const row = el('div', { class: 'city-source-row' }, field('Página oficial', url), field('Nome da fonte', title), field('Data da consulta', checked));
+        const row = el('div', { class: 'city-source-row' }, field('Página da fonte', url), field('Nome da fonte', title), field('Data da consulta', checked));
         const item = { url, title, checked, row }; sourceFields.push(item);
         row.append(btn('Remover fonte', () => { sourceFields.splice(sourceFields.indexOf(item), 1); row.remove(); }, 'text-button')); sourceList.append(row);
       }
@@ -219,7 +224,7 @@
         el('div', { class: 'stack' }, field('Endereço', address), field('Link oficial do Google Maps', maps), el('details', { class: 'city-coordinate-options' }, el('summary', {}, 'Coordenadas verificadas · opcional'), el('p', { class: 'field-note' }, 'Use somente a posição confirmada da empresa.'), el('div', { class: 'form-grid' }, field('Latitude', latitude), field('Longitude', longitude))), el('div', { class: 'form-grid' }, field('Site oficial', website), field('Instagram', instagram), field('Telefone', phone), field('WhatsApp', whatsapp))),
         el('div', { class: 'stack' }, photoCount, photoList, btn('Adicionar foto', () => { for (const item of photoFields) item.row.open = false; addPhoto({}, true); }, 'secondary small')),
         el('div', { class: 'stack' }, el('p', { class: 'field-note' }, 'Registre de onde vieram as informações. Rascunhos podem ser concluídos depois.'), sourceList, btn('Adicionar fonte', () => { if (sourceFields.length < 12) addSource(); }, 'secondary small')),
-        el('div', { class: 'stack' }, el('div', { class: 'form-grid' }, field('Publicação', publication), field('Informações conferidas em', verified)), el('label', { class: 'checkbox-label' }, partner, 'Parceiro PirIA'), el('label', { class: 'checkbox-label' }, booking, 'Benefício de reservas contratado'), el('div', { class: 'notice' }, 'O benefício contratado não ativa reservas. Vendas dependem da integração e validação do cliente.'), field('Cliente vinculado (uso interno)', tenant), field('Anotações internas', notes))
+        el('div', { class: 'stack' }, el('div', { class: 'form-grid' }, field('Publicação', publication), field('Conferência', verification), field('Informações conferidas em', verified)), el('label', { class: 'checkbox-label' }, partner, 'Parceiro PirIA'), el('label', { class: 'checkbox-label' }, booking, 'Benefício de reservas contratado'), el('div', { class: 'notice' }, 'O benefício contratado não ativa reservas. Vendas dependem da integração e validação do cliente.'), field('Cliente vinculado (uso interno)', tenant), field('Anotações internas', notes))
       ];
       let step = 0; const stepLabels = ['Empresa', 'Local e contato', 'Fotos', 'Fontes', 'Publicar']; const error = el('p', { class: 'form-error', role: 'alert', hidden: true });
       const progress = el('div', { class: 'city-stepper' }); const body = el('div'); const actions = el('div', { class: 'dialog-actions' });
@@ -236,12 +241,12 @@
       form.addEventListener('submit', async event => {
         event.preventDefault(); if (step < steps.length - 1) { if (valid()) { step++; draw(); } return; }
         for (let index = 0; index < steps.length; index++) if (!valid(index)) return;
-        if (publication.value === 'published' && (summary.value.trim().length < 10 || !verified.value || !sourceFields.length)) { step = summary.value.trim().length < 10 ? 0 : !sourceFields.length ? 3 : 4; draw(); error.textContent = 'Para publicar, complete a apresentação, uma fonte verificada e a data da conferência.'; error.hidden = false; return; }
+        if (publication.value === 'published' && (summary.value.trim().length < 10 || verification.value === 'documented' && !verified.value || !sourceFields.length)) { step = summary.value.trim().length < 10 ? 0 : !sourceFields.length ? 3 : 4; draw(); error.textContent = verification.value === 'documented' ? 'Para publicar como documentado, complete a apresentação, uma fonte e a data da conferência.' : 'Para publicar, complete a apresentação e uma fonte.'; error.hidden = false; return; }
         const submit = form.querySelector('[type=submit]'); submit.disabled = true; error.hidden = true;
         try {
           const id = previous?.id || (name.value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 100) + '-' + crypto.randomUUID().slice(0, 8));
           const photos = photoFields.map(item => { const provider = item.provider === 'google_places' || googleMedia(item.url.value) ? 'google_places' : 'official_website'; const allowed = provider === 'official_website' && item.approved.checked; return { url: item.url.value.trim(), caption: item.caption.value.trim(), sourceUrl: item.sourceUrl.value.trim(), attribution: item.attribution.value.trim(), reviewStatus: allowed ? 'approved' : 'pending', displayAllowed: allowed, provider }; });
-          const data = { id, name: name.value.trim(), category: category.value, summary: summary.value.trim(), address: address.value.trim(), city: 'Pirenópolis', state: 'GO', website: website.value.trim(), instagram: instagram.value.trim(), phone: phone.value.trim(), whatsapp: whatsapp.value.trim(), mapsUrl: maps.value.trim(), location: latitude.value && longitude.value ? { latitude: Number(latitude.value), longitude: Number(longitude.value) } : null, ...(previous?.googlePlaceId ? { googlePlaceId: previous.googlePlaceId } : {}), tags: tags.value.split(',').map(t => t.trim()).filter(Boolean), photos, sources: sourceFields.map(s => ({ url: s.url.value.trim(), title: s.title.value.trim(), checkedAt: s.checked.value })), verifiedAt: verified.value, publicationStatus: publication.value, partner: partner.checked, bookingBenefit: booking.checked, ...(tenant.value ? { tenantId: tenant.value } : {}), internalNotes: notes.value.trim() };
+          const data = { id, name: name.value.trim(), category: category.value, summary: summary.value.trim(), address: address.value.trim(), city: 'Pirenópolis', state: 'GO', website: website.value.trim(), instagram: instagram.value.trim(), phone: phone.value.trim(), whatsapp: whatsapp.value.trim(), mapsUrl: maps.value.trim(), location: latitude.value && longitude.value ? { latitude: Number(latitude.value), longitude: Number(longitude.value) } : null, ...(previous?.googlePlaceId ? { googlePlaceId: previous.googlePlaceId } : {}), tags: tags.value.split(',').map(t => t.trim()).filter(Boolean), photos, sources: sourceFields.map(s => ({ url: s.url.value.trim(), title: s.title.value.trim(), checkedAt: s.checked.value })), verifiedAt: verified.value, verificationStatus: verification.value, publicationStatus: publication.value, partner: partner.checked, bookingBenefit: booking.checked, ...(tenant.value ? { tenantId: tenant.value } : {}), internalNotes: notes.value.trim() };
           await request('/api/nagabot/admin/catalogue/' + encodeURIComponent(id), { method: 'PUT', body: JSON.stringify(data) }); coverageCache = undefined; box.close(); await Promise.all([load(), loadCoverage(true)]);
         } catch (issue) { error.textContent = issue.message; error.hidden = false; }
         finally { submit.disabled = false; }

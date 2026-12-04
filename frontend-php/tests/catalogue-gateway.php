@@ -46,6 +46,18 @@ try {
     $result=$gateway->query(['page'=>'2','pageSize'=>'100']);expect($result['payload']['total']===101&&count($result['payload']['businesses'])===1&&$calls===2,'Paginação não reúne todas as páginas.');
     $now+=61; $gateway->query([]); expect($calls===4,'Snapshot expirado não foi renovado.'); $tests++;
 
+    // A directory above the old 1000-row limit remains complete and uses one shared snapshot.
+    $calls=0;$rows=array_map(static fn(int $i):array=>business('large-'.$i,['verificationStatus'=>'unverified','verifiedAt'=>'']),range(1,1500));
+    $gateway=new CatalogueGateway(directory(),static function(string $url)use(&$calls,$rows):array{$calls++;parse_str(parse_url($url,PHP_URL_QUERY),$query);$page=(int)$query['page'];return response(array_slice($rows,($page-1)*100,100),$page,1500);});
+    $result=$gateway->query(['page'=>'150','pageSize'=>'10']);
+    expect($result['payload']['total']===1500&&$result['payload']['pages']===150&&count($result['payload']['businesses'])===10&&$calls===15,'Base de1500 fichas não foi reunida/paginada completamente.');
+    expect($result['payload']['businesses'][9]['id']==='large-1500'&&$result['payload']['businesses'][9]['verificationStatus']==='unverified'&&$result['payload']['businesses'][9]['verifiedAt']==='','Publicação aberta fabricou verificação.');
+    $gateway->query(['q'=>'Café']);expect($calls===15,'Nova busca repetiu consulta ao backend no mesmo snapshot.');$tests++;
+    $explicit=CatalogueGateway::sanitizeBusiness(business('explicit',['verificationStatus'=>'unverified']));
+    expect($explicit['verificationStatus']==='unverified'&&$explicit['verifiedAt']==='2026-12-03','Uma data anterior apagou o status explícito.');
+    expect(CatalogueGateway::sanitizeBusiness(business())['verificationStatus']==='documented','Ficha documental legada perdeu identificação.');
+    rejects(static fn()=>CatalogueGateway::sanitizeBusiness(business('bad',['verificationStatus'=>'invented'])),'Status de conferência inválido foi aceito.');$tests++;
+
     // Transient failures reuse a bounded stale snapshot and a shared cooldown.
     $now=4000;$calls=0;$fail=false;
     $gateway=new CatalogueGateway(directory(),static function()use(&$calls,&$fail):array{$calls++;if($fail)throw new RuntimeException('private-upstream-message');return response([business()]);},static function()use(&$now):int{return $now;});

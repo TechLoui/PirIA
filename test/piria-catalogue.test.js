@@ -1,7 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { createCatalogueService, normalizeBusiness, loadBundledBusinesses } from '../src/nagabot/catalogue.js';
+import { researchFingerprint } from '../src/nagabot/catalogue-seed.js';
+import { catalogueTriageFingerprint } from '../src/nagabot/catalogue-triage-records.js';
 import { createMemoryRepository, createFirestoreRepository } from '../src/nagabot/repository.js';
 import { createNagabotApp } from '../src/nagabot/app.js';
 import { createNagabotAuth } from '../src/nagabot/auth.js';
@@ -92,6 +95,52 @@ test('publishing requires provenance; unsupported fields, unsafe links, forged I
   await assert.rejects(() => catalogue.save('admin', 'linked', business('linked', { tenantId: 'not-existing' })), { code: 'tenant_not_found' });
 });
 
+test('an explicitly unverified publication retains provenance and does not invent a verification date', async () => {
+  const unverified = normalizeBusiness(business('directory-listing', {
+    summary: 'Cadastro informativo de um estabelecimento no catálogo da cidade.',
+    verifiedAt: '', verificationStatus: 'unverified', internalNotes: 'Informações ainda não confirmadas',
+  }), 'directory-listing');
+  assert.equal(unverified.publicationStatus, 'published');
+  assert.equal(unverified.verificationStatus, 'unverified');
+  assert.equal(unverified.verifiedAt, '');
+  assert.equal(unverified.sources[0].checkedAt, '2026-12-02');
+  assert.equal(unverified.partner, false); assert.equal(unverified.bookingBenefit, false); assert.equal(unverified.tenantId, null);
+  const { catalogue } = await fixture({ seed: [unverified, business('documented'), business('hidden', { publicationStatus: 'draft', verifiedAt: '', verificationStatus: 'unverified' })] });
+  const result = await catalogue.listPublic();
+  assert.equal(result.total, 2);
+  const publicListing = result.businesses.find(row => row.id === 'directory-listing');
+  assert.equal(publicListing.verificationStatus, 'unverified'); assert.equal(publicListing.verifiedAt, '');
+  assert.equal(result.businesses.find(row => row.id === 'documented').verificationStatus, 'documented');
+  assert.ok(!Object.hasOwn(publicListing, 'internalNotes')); assert.ok(!Object.hasOwn(publicListing, 'tenantId'));
+  assert.equal(publicListing.bookingStatus, 'not_enabled');
+  const datedButUnverified = normalizeBusiness(business('dated', { verificationStatus: 'unverified' }), 'dated');
+  assert.equal(datedButUnverified.verifiedAt, '2026-12-02');
+  const datedCatalogue = (await fixture({ seed: [datedButUnverified] })).catalogue;
+  assert.equal((await datedCatalogue.listPublic()).businesses[0].verificationStatus, 'unverified');
+});
+
+test('open listings do not bypass source, summary, date syntax or verification-status validation', () => {
+  const listing = business('listed', { verificationStatus: 'unverified', verifiedAt: '' });
+  for (const patch of [{ sources: [] }, { summary: 'Curto' }, { verifiedAt: '2026-02-30' }, { verificationStatus: null }, { verificationStatus: true }, { verificationStatus: 'verified' }, { verificationStatus: 'documented' }]) {
+    assert.throws(() => normalizeBusiness({ ...listing, ...patch }, listing.id), { code: 'invalid_business', status: 422 });
+  }
+  assert.throws(() => normalizeBusiness(business('legacy-no-date', { verifiedAt: '' }), 'legacy-no-date'), { status: 422 });
+  assert.equal(normalizeBusiness(business('documented', { verificationStatus: 'documented' }), 'documented').verificationStatus, 'documented');
+});
+
+test('optional verification status preserves the exact legacy bundle schema and persisted fingerprints', async () => {
+  const bundle = JSON.parse(await readFile(new URL('../data/pirenopolis/businesses.json', import.meta.url), 'utf8'));
+  const legacy = bundle.businesses.filter(row => !Object.hasOwn(row, 'verificationStatus'));
+  assert.ok(legacy.length > 0);
+  for (const record of legacy) {
+    const expected = createHash('sha256').update(JSON.stringify(record)).digest('hex');
+    assert.deepEqual(normalizeBusiness(record, record.id), record);
+    assert.equal(researchFingerprint(record), expected); assert.equal(catalogueTriageFingerprint(record), expected);
+  }
+  const record = legacy[0];
+  assert.deepEqual(normalizeBusiness({ ...record, verificationStatus: undefined }, record.id), record);
+});
+
 test('a catalogue partner cannot enable or modify tenant checkout and public results never promise live reservations', async () => {
   const { catalogue, repository } = await fixture();
   await repository.createTenant({ id: 'tenant-a', name: 'Cliente parceiro', salesEnabled: false, modules: { checkout: false } });
@@ -110,7 +159,7 @@ test('researched base grows with sourced drafts while public catalogue contains 
   assert.ok(records.filter(record => record.category === 'passeios').length >= 3);
   for (const record of records) {
     assert.equal(record.city, 'Pirenópolis'); assert.equal(record.state, 'GO'); assert.ok(record.sources.length > 0);
-    if (record.publicationStatus === 'published') { assert.ok(record.verifiedAt); assert.ok(record.summary.length >= 10); }
+    if (record.publicationStatus === 'published') { if(record.verificationStatus!=='unverified')assert.ok(record.verifiedAt); assert.ok(record.summary.length >= 10); }
     for (const source of record.sources) { assert.equal(new URL(source.url).protocol, 'https:'); assert.match(source.checkedAt, /^\d{4}-\d{2}-\d{2}$/); }
     assert.equal(record.tenantId, null);
   }

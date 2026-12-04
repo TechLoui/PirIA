@@ -1,0 +1,646 @@
+{
+  "version": "open-directory-v1",
+  "authorizedAt": "2026-12-04T06:54:01.978Z",
+  "instruction": "Publicar todos os cadastros; retirar apenas os comprovadamente inválidos ou irrelevantes. Dados sem comprovação documental ficam identificados como informações a confirmar.",
+  "exclusions": [
+    {
+      "id": "geo-518a0deb15110a190d06",
+      "canonicalId": "dental-art-pirenopolis",
+      "reason": "Mesma marca Dental Art e mesmo endereço: Rua Anduzeiro/Andruzeiro, quadra 8, lote 9-A. A ficha canônica explicita o bairro e o canal público.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-518a0deb15110a190d06\",\"name\":\"Dental ART\",\"category\":\"servicos\",\"address\":\"RUA ANDRUZEIRO QD 8 LT 9 A, S/N - -\",\"phone\":\"\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://apidadosabertos.saude.gov.br/cnes/estabelecimentos/9932488\"]},\"canonical\":{\"id\":\"dental-art-pirenopolis\",\"name\":\"Dental Art Pirenópolis\",\"category\":\"servicos\",\"address\":\"Rua Anduzeiro, Quadra 08, Lote 09-A, Vila Zizito Pompeu, Pirenópolis – GO\",\"phone\":\"+55 62 3331-1832\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://assistenciamedica.com.br/odontologia/pirenopolis-go\",\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-21e7217ff20e03b0ad72",
+      "canonicalId": "forneria-pireneus-cafe",
+      "reason": "Mesmo nome, mesmo telefone 62 3331-3047 e mesma rua/número 41; Pirineus/Pireneus é variação de grafia nesse par.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-21e7217ff20e03b0ad72\",\"name\":\"Forneria Pireneus Café\",\"category\":\"gastronomia\",\"address\":\"R. Pireneus, 41\",\"phone\":\"+556233313047\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"forneria-pireneus-cafe\",\"name\":\"Forneria Pireneus Café\",\"category\":\"gastronomia\",\"address\":\"Rua dos Pirineus, 41, Centro\",\"phone\":\"+55 62 3331-3047\",\"publicationStatus\":\"published\",\"sourceUrls\":[\"https://turismo.pirenopolis.go.gov.br/guia-de-viagem/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-7b668467e87ee31d9aca",
+      "canonicalId": "diretorio-pousada-arvorear",
+      "reason": "Mesmo nome, telefone 61 98126-1383 e localização GO-225, km 7,7. Não há endereço conflitante no par.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-7b668467e87ee31d9aca\",\"name\":\"Pousada Arvorear\",\"category\":\"hospedagem\",\"address\":\"Rodovia  GO - 225, Km  7,7\",\"phone\":\"+5561981261383\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"diretorio-pousada-arvorear\",\"name\":\"POUSADA ARVOREAR\",\"category\":\"hospedagem\",\"address\":\"Go 225 Km 7.7 Morro Alto\",\"phone\":\"(61) 98126-1383\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]}}"
+      ]
+    },
+    {
+      "id": "diretorio-pousada-arvoredo",
+      "canonicalId": "pousada-arvoredo",
+      "reason": "Mesmo nome e telefone 62 3331-3479; ambas as fichas indicam Avenida Abércio e lote/número 15. A canônica tem pesquisa própria publicada.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"diretorio-pousada-arvoredo\",\"name\":\"POUSADA ARVOREDO\",\"category\":\"hospedagem\",\"address\":\"Av. Abercio, Qd.07, Lt. 15\",\"phone\":\"(62) 3331-3479\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]},\"canonical\":{\"id\":\"pousada-arvoredo\",\"name\":\"Pousada Arvoredo\",\"category\":\"hospedagem\",\"address\":\"Avenida Abércio Ramos Godinho, 15\",\"phone\":\"+55 62 3331-3479\",\"publicationStatus\":\"published\",\"sourceUrls\":[\"https://arvoredogrupo.com.br/a-pousada/\",\"https://arvoredogrupo.com.br/contato-pousada/\",\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]}}"
+      ]
+    },
+    {
+      "id": "diretorio-pousada-dos-sonhos",
+      "canonicalId": "pousada-dos-sonhos",
+      "reason": "Mesmo nome e telefone 62 3331-1622; Avenida Benjamim Constant 41 consta em ambas, com erros ortográficos na versão do diretório.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"diretorio-pousada-dos-sonhos\",\"name\":\"POUSADA DOS SONHOS\",\"category\":\"hospedagem\",\"address\":\"Av Beijamim Contant 41\",\"phone\":\"(62) 3331-1622\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]},\"canonical\":{\"id\":\"pousada-dos-sonhos\",\"name\":\"Pousada dos Sonhos\",\"category\":\"hospedagem\",\"address\":\"Avenida Benjamim Constant, 41 — Centro\",\"phone\":\"+55 62 3331-1622\",\"publicationStatus\":\"published\",\"sourceUrls\":[\"https://www.pousadasonhos.com.br/\",\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]}}"
+      ]
+    },
+    {
+      "id": "diretorio-pousada-fenix",
+      "canonicalId": "pousada-fenix",
+      "reason": "Mesmo nome e telefone 62 99622-9826; rua Luiz Fleury Campos Curado, quadra 1, lote 4 coincide. A canônica contém coordenadas e fonte própria.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"diretorio-pousada-fenix\",\"name\":\"POUSADA FÊNIX\",\"category\":\"hospedagem\",\"address\":\"Rua Luiz Fleury Campos Curado, Lote 04, Quadra 01\",\"phone\":\"(62) 99622-9826\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]},\"canonical\":{\"id\":\"pousada-fenix\",\"name\":\"Pousada Fênix\",\"category\":\"hospedagem\",\"address\":\"Rua Luiz Fleury de Campos Curado, Quadra 1, Lote 4 — Vila Pompeu, CEP 72980-655\",\"phone\":\"+55 62 99622-9826\",\"publicationStatus\":\"published\",\"sourceUrls\":[\"https://pousadafenix.com.br/\",\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-1a04192f898c1acfe596",
+      "canonicalId": "diretorio-pousada-morro-do-frota",
+      "reason": "Mesmo nome e telefone 62 98240-5670; Travessa Sérgio Mota, lote 3 e quadra única/0 são compatíveis no mesmo endereço.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-1a04192f898c1acfe596\",\"name\":\"Pousada Morro do Frota\",\"category\":\"hospedagem\",\"address\":\"Travessa Sergio Mota Qd0 Lt3\",\"phone\":\"+5562982405670\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"diretorio-pousada-morro-do-frota\",\"name\":\"POUSADA MORRO DO FROTA\",\"category\":\"hospedagem\",\"address\":\"Travessa Sérgio Mota Qd Única Lt 3,\",\"phone\":\"(62) 98240-5670\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-14dde15febdf6b9f7fb2",
+      "canonicalId": "diretorio-pousada-do-abacateiro",
+      "reason": "Mesmo nome e mesmo ponto Rua dos Pireneus/Pirineus 61. Telefones divergem e ficam preservados na auditoria; a duplicação da localização é inequívoca.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-14dde15febdf6b9f7fb2\",\"name\":\"Pousada do Abacateiro\",\"category\":\"hospedagem\",\"address\":\"Rua Pireneus número 61, 61\",\"phone\":\"+55 61 3365 2153\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://www.openstreetmap.org/node/2963329722\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"diretorio-pousada-do-abacateiro\",\"name\":\"POUSADA DO ABACATEIRO\",\"category\":\"hospedagem\",\"address\":\"R. Dos Pirineus, 61 – Centro\",\"phone\":\"(62) 3331-1401\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-4bbc7de29579ea50ca19",
+      "canonicalId": "diretorio-pousada-casa-matutina",
+      "reason": "Mesmo nome e ponto na Praça Emanuel/Emmanoel Jaime Lopes, número 02; o registro cartográfico inclui essa praça no próprio endereço entre parênteses.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-4bbc7de29579ea50ca19\",\"name\":\"Casa Matutina\",\"category\":\"hospedagem\",\"address\":\"Rua Da Prata N°02 - Centro (Praça Emanuel Jaime Lopes)\",\"phone\":\"+5561981696130\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"diretorio-pousada-casa-matutina\",\"name\":\"POUSADA CASA MATUTINA\",\"category\":\"hospedagem\",\"address\":\"Praca Emmanoel Jaime Lopes Numer 02 Centro\",\"phone\":\"(62) 3331-1101\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://pirenopolis.go.gov.br/hospedagem/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-7b157b2861baf601f213",
+      "canonicalId": "bacalhau-da-bibba",
+      "reason": "Mesmo nome completo e mesmo ponto Rua do Lazer/Rua do Rosário 42; o alias da rua é comprovado pelas fontes do lote 5. A canônica já é publicada.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-7b157b2861baf601f213\",\"name\":\"Restaurante Bacalhau da Bibba\",\"category\":\"gastronomia\",\"address\":\"Rua do lazer, 42\",\"phone\":\"+5562981742424\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"bacalhau-da-bibba\",\"name\":\"Restaurante Bacalhau da Bibba\",\"category\":\"gastronomia\",\"address\":\"Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO\",\"phone\":\"+55 62 3331-2103\",\"publicationStatus\":\"published\",\"sourceUrls\":[\"https://visitepirenopolis.com.br/turismo-gastronomico/\",\"https://turismo.pirenopolis.go.gov.br/guia-de-viagem/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-0f26dee9fdb613aae2b2",
+      "canonicalId": "guia-restaurante-casa-aurora",
+      "reason": "Mesma marca Casa Aurora Bar/Restaurante e mesmo ponto Rua do Rosário 35. Contatos divergentes não foram resolvidos ou descartados, apenas a ficha redundante é arquivada.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-0f26dee9fdb613aae2b2\",\"name\":\"Casa Aurora Bar e Restaurante\",\"category\":\"gastronomia\",\"address\":\"Rua do Rosario 35 Quadra, 35\",\"phone\":\"+556239425560\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"guia-restaurante-casa-aurora\",\"name\":\"Restaurante Casa Aurora\",\"category\":\"gastronomia\",\"address\":\"R. do Rosário, 35 – Centro\",\"phone\":\"(62) 3331-1993\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://turismo.pirenopolis.go.gov.br/guia-de-viagem/\",\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://www.openstreetmap.org/node/6658395438\"]}}"
+      ]
+    },
+    {
+      "id": "geo-4d8c2b0fe2a830d62a2d",
+      "canonicalId": "guia-rosario-26-pub-restaurante",
+      "reason": "Mesma marca Rosário 26, mesmo endereço Rua do Rosário 26 e telefone 62 3331-1216. A canônica tem ficha individual adicional.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-4d8c2b0fe2a830d62a2d\",\"name\":\"Rosário 26\",\"category\":\"gastronomia\",\"address\":\"Rua do Rosário, 26\",\"phone\":\"+55 62 3331 1216\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://www.openstreetmap.org/node/8190596773\"]},\"canonical\":{\"id\":\"guia-rosario-26-pub-restaurante\",\"name\":\"Rosário 26 Pub & Restaurante\",\"category\":\"gastronomia\",\"address\":\"R. do Rosário, 26 – Centro\",\"phone\":\"(62) 3331-1216\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://turismo.pirenopolis.go.gov.br/guia-de-viagem/\",\"https://piri.com.br/melhor-de-piri/sabores-do-oriente-e-da-arabia-em-piri-conheca-o-rosario-26/\"]}}"
+      ]
+    },
+    {
+      "id": "geo-214b2944f306bc6e37fc",
+      "canonicalId": "torilhe-joalheria",
+      "reason": "Mesmo nome Torilhe Joalheria e mesmo ponto Rua Pireneus 21; a versão cartográfica apenas acrescenta quadra 34.",
+      "evidence": [
+        "{\"duplicate\":{\"id\":\"geo-214b2944f306bc6e37fc\",\"name\":\"Torilhe Joalheria\",\"category\":\"compras\",\"address\":\"Rua Pireneus Qd: 34 N* 21 Centro Histórico de\",\"phone\":\"+5562999501176\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://goias.cc/api/locais/?cidade=pirenopolis\",\"https://docs.overturemaps.org/guides/places/\"]},\"canonical\":{\"id\":\"torilhe-joalheria\",\"name\":\"Torilhe Joalheria\",\"category\":\"compras\",\"address\":\"Rua Pireneus, 21 — Centro Histórico\",\"phone\":\"\",\"publicationStatus\":\"draft\",\"sourceUrls\":[\"https://www.torilhejoalheria.com.br/contato/\"]}}"
+      ]
+    }
+  ],
+  "unsafeLinks": [
+    {
+      "id": "casarao-villa-do-imperio",
+      "field": "website",
+      "value": "https://casaraovilladoimperio.com.br/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "casarao-villa-do-imperio",
+      "field": "source",
+      "value": "https://casaraovilladoimperio.com.br/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "casarao-villa-do-imperio",
+      "field": "source",
+      "value": "https://casaraovilladoimperio.com.br/como-chegar/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "dadiva-hotel-boutique",
+      "field": "website",
+      "value": "https://dadivahotel.com.br/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "dadiva-hotel-boutique",
+      "field": "source",
+      "value": "https://dadivahotel.com.br/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "dadiva-hotel-boutique",
+      "field": "source",
+      "value": "https://dadivahotel.com.br/como-chegar/",
+      "reason": "Notas da pesquisa humana de 02/12/2026 documentam links de spam de terceiros no domínio. O negócio permanece válido; sanitizar o canal, não arquivar a entidade."
+    },
+    {
+      "id": "geo-2c5dd64ed3bc311be110",
+      "field": "whatsapp",
+      "value": "https://wa.me/5562996100325",
+      "reason": "A pesquisa do lote 5 informa explicitamente não adotar esse href: telefone exibido na ficha 99158-5896 diverge do link 99610-0325. Limpar o WhatsApp proposto e manter o negócio/telefone já cadastrado."
+    }
+  ],
+  "notExcluded": [
+    {
+      "ids": [
+        "guia-armazem-cerratense",
+        "geo-e1ca86da551962991afe",
+        "geo-641db30120f4b8da69f4"
+      ],
+      "names": [
+        "Armazém Cerratense",
+        "Armazém Cerratense",
+        "Armazém Cerratense"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "guia-barroco-choperia-e-restaurante",
+        "geo-822d2a12d03a7f4babfd"
+      ],
+      "names": [
+        "Barroco Choperia e Restaurante",
+        "Barroco Restaurante - choperia"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-d9393359907eefe7ccbc",
+        "geo-d76c95b6b7b806f4a923",
+        "diretorio-pousada-casa-ferreira"
+      ],
+      "names": [
+        "Casa Ferreira",
+        "Pousada Casa Ferreira",
+        "POUSADA CASA FERREIRA"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "guia-colore-sorveteria",
+        "geo-4d1bf9bedd70af169315"
+      ],
+      "names": [
+        "Colorê Gelateria Artesanal",
+        "Colorê Gelateria Artesanal"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "gastronomia-cozinha-de-quintal",
+        "guia-cozinha-de-quintal",
+        "geo-0b9bca23a371f2fbd89a"
+      ],
+      "names": [
+        "Cozinha de Quintal",
+        "Cozinha de Quintal",
+        "Cozinha de Quintal"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "drogaria-do-marcelinho",
+        "geo-cd010ad73184df31128b"
+      ],
+      "names": [
+        "Drogaria do Marcelinho",
+        "Drogaria do Marcelinho"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-a09a682ca1caef112f36",
+        "geo-f7b5adbf5ef73ce6c76c"
+      ],
+      "names": [
+        "Ecolounge Studios",
+        "Ecolounge Studios"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-22b820d0f63c1c9a3352",
+        "geo-2405556edf2fa1875a1d",
+        "guia-encontro-restaurante-e-chopperia"
+      ],
+      "names": [
+        "Encontro Restaurante e Chopperia",
+        "Encontro Restaurante e Chopperia",
+        "Encontro Restaurante E Chopperia"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-2504172b8cfb9f4a0c87",
+        "diretorio-pousada-estalagem-alter-real"
+      ],
+      "names": [
+        "Estalagem Alter Real",
+        "POUSADA ESTALAGEM ALTER REAL"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "hospital-estadual-ernestina-lopes-jaime",
+        "geo-fb3a2598e1a67f866c02"
+      ],
+      "names": [
+        "Hospital Estadual de Pirenópolis Ernestina Lopes Jaime",
+        "Hospital Estadual Ernestina Lopes Jaime"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-887acaa29497dab6ed02",
+        "geo-c43369fa0d8a2e2201d7"
+      ],
+      "names": [
+        "Hotel Pousada dos Pireneus",
+        "Pousada dos Pireneus"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-c628c71d270f1bb18c5f",
+        "geo-ac38e3c5f1c02826ed14"
+      ],
+      "names": [
+        "Imobiliária Pirenópolis",
+        "Imobiliária Pirenópolis - GO"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "marinho-restaurante",
+        "geo-c36bc8ab98b9c9db18c3"
+      ],
+      "names": [
+        "Marinho Restaurante",
+        "Marinho Restaurante"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "morro-alto-turismo",
+        "geo-e775fa47d2806b63fe92",
+        "geo-bb8f9bb6c171d2b68244"
+      ],
+      "names": [
+        "Morro Alto Turismo",
+        "Morro Alto Turismo",
+        "Morro Alto Turismo"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "museu-cavalhadas",
+        "geo-e68afc604caf00297a87"
+      ],
+      "names": [
+        "Museu das Cavalhadas",
+        "Museu das Cavalhadas"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "guia-passiflora-cantina-vegetariana",
+        "geo-79016bcc3614a755a68f"
+      ],
+      "names": [
+        "Passiflora Cantina Vegetariana",
+        "Passiflora Cantina Vegetariana"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-268eff96937b6d001700",
+        "geo-b92f08691a59258297c1",
+        "geo-eada5cfcf4550d7c6c1b"
+      ],
+      "names": [
+        "Pedreiras",
+        "Pedreiras",
+        "Pedreiras Restaurante"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-e8694a5876e600592980",
+        "guia-pitoresco-cafe"
+      ],
+      "names": [
+        "Pitoresco",
+        "Pitoresco Café"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-27966ce3f991d96c221e",
+        "geo-663477f765de34deb017"
+      ],
+      "names": [
+        "Pousada Aquarela",
+        "Pousada Aquarela Pirenopolis"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-18f7e9b94df6009cfacb",
+        "diretorio-pousada-arraial-das-cores"
+      ],
+      "names": [
+        "Pousada Arraial das Cores",
+        "POUSADA ARRAIAL DAS CORES"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-fb0124e3875e6c4e4cd6",
+        "diretorio-pousada-canto-dos-passaros"
+      ],
+      "names": [
+        "Pousada Canto dos Passaros",
+        "POUSADA CANTO DOS PASSAROS"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "cavaleiro-dos-pireneus",
+        "geo-8c4fe53df3f74bbc9110"
+      ],
+      "names": [
+        "Pousada Cavaleiro dos Pireneus",
+        "Pousada Cavaleiro dos Pireneus"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-8944420b10dadd306849",
+        "diretorio-pousada-estrela-guia"
+      ],
+      "names": [
+        "Pousada Estrela Guia",
+        "POUSADA ESTRELA GUIA"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "pousada-flores-do-cerrado",
+        "geo-7394349aa1cae99ca3e0"
+      ],
+      "names": [
+        "Pousada Flores do Cerrado",
+        "Pousada Flores do Cerrado"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-9b61c4fbbd745b7541e5",
+        "diretorio-pousada-por-do-sol"
+      ],
+      "names": [
+        "Pousada Por do Sol",
+        "POUSADA POR DO SOL"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-c0db5b53f6a1efc4e979",
+        "diretorio-pousada-raio-de-luz"
+      ],
+      "names": [
+        "Pousada Raio de Luz",
+        "POUSADA RAIO DE LUZ"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-3dd7eb94225c2b55dd33",
+        "diretorio-pousada-recanto-do-boia",
+        "geo-ee2fc32e0ec106213774",
+        "geo-b94fbebbf4569b4ec570"
+      ],
+      "names": [
+        "Pousada Recanto do Boia",
+        "POUSADA RECANTO DO BOIA",
+        "Recanto do Boia",
+        "Recanto do Boia"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-05ffcb67b77a3e9a44f5",
+        "diretorio-pousada-rio-das-almas"
+      ],
+      "names": [
+        "Pousada Rio das almas",
+        "POUSADA RIO DAS ALMAS"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-6e553b3806d48b18ab2f",
+        "diretorio-pousada-serra"
+      ],
+      "names": [
+        "Pousada Serra",
+        "POUSADA SERRA"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "pousada-tajupa",
+        "geo-e51ec39239cecfb5b96e",
+        "diretorio-pousada-tajupa"
+      ],
+      "names": [
+        "Pousada Tajupá",
+        "Pousada Tajupá",
+        "POUSADA TAJUPÁ"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "pousada-taman-baru",
+        "diretorio-pousada-taman-baru"
+      ],
+      "names": [
+        "Pousada Taman Baru",
+        "POUSADA TAMAN BARU"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "diretorio-pousada-verde-do-mato",
+        "geo-e310b21d306291c72e68"
+      ],
+      "names": [
+        "POUSADA VERDE DO MATO",
+        "Verde do Mato"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "diretorio-pousada-vila-santa-maria",
+        "geo-cad0f049899235e5d7c4"
+      ],
+      "names": [
+        "POUSADA VILA SANTA MARIA",
+        "Vila Santa Maria"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "diretorio-pousada-villa-serena",
+        "geo-b844167d88613ee2e109"
+      ],
+      "names": [
+        "POUSADA VILLA SERENA",
+        "Villa Serena Pousada"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "recanto-carranca",
+        "geo-3b820177ea87b156bafe"
+      ],
+      "names": [
+        "Recanto Carranca",
+        "Recanto Carranca"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-2cbfa5acbc9ac771bfdd",
+        "geo-02f5aa557f8f919b8f91"
+      ],
+      "names": [
+        "Shambala Piri Casas de Campo para Temporada em Pirenópolis",
+        "Shambala Piri Casas de Campo para Temporada em Pirenópolis"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "geo-f37de5b15d5e9e5d69c7",
+        "geo-83d2ee080e5ca08dd438"
+      ],
+      "names": [
+        "Sítio da Paz",
+        "Sítio da Paz"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "guia-trapiche-benedictus",
+        "geo-e6af459200a75cfd725f"
+      ],
+      "names": [
+        "Trapiche Benedictus",
+        "Trapiche Benedictus"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "venda-do-bento",
+        "guia-venda-do-bento",
+        "geo-5cb8bb706c9c2b1e57ea"
+      ],
+      "names": [
+        "Venda do Bento",
+        "Venda do Bento",
+        "Venda do Bento"
+      ],
+      "reason": "Nome/telefone semelhante sem endereço inequívoco não comprova duplicidade; podem existir filiais, mudança de endereço ou erro cartográfico. Manter conforme a instrução de aprovação aberta."
+    },
+    {
+      "ids": [
+        "cachoeira-do-abade",
+        "abade-cachoeira-landi",
+        "bonsucesso-cachoeira-landi",
+        "cachoeiras-bonsucesso",
+        "mapa-dragoes",
+        "cachoeira-paraiso",
+        "paraiso-cachoeira-laje"
+      ],
+      "reason": "Complexos e quedas integrantes não são duplicados; Landi do Abade é diferente da Landi do Bonsucesso. Fechamento datado de 09/12/2026 e sazonalidade não são encerramento permanente."
+    },
+    {
+      "ids": [
+        "geo-74e0db8cfe22d2f9e901",
+        "encontro-marcado-aravinda",
+        "geo-822d2a12d03a7f4babfd",
+        "guia-barroco-choperia-e-restaurante",
+        "geo-b1d77dadaa11c6be0524",
+        "guia-spettus-churrascaria-e-choperia"
+      ],
+      "reason": "Três dos seis pares de deduplicação sugeridos na Rua do Lazer continuam com números/contatos divergentes; não arquivar como duplicatas certas."
+    },
+    {
+      "ids": [
+        "casarao-villa-do-imperio",
+        "dadiva-hotel-boutique",
+        "geo-2c5dd64ed3bc311be110"
+      ],
+      "reason": "Canal comprometido ou incorreto não torna a entidade inválida; manter ficha e retirar somente o link específico."
+    }
+  ],
+  "reviewSummary": {
+    "archiveCandidates": 13,
+    "archiveCurrentlyPublished": 0,
+    "unsafeFieldsToClear": 3,
+    "confirmedOutsideMunicipality": 0,
+    "confirmedPermanentClosure": 0,
+    "confirmedTestOrSpamEntities": 0,
+    "excludedForCategoryAlone": 0
+  }
+}
