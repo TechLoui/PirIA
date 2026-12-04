@@ -1,0 +1,774 @@
+[
+  {
+    "proposal": {
+      "id": "guia-a-confraria-do-boxexa",
+      "name": "A Confraria do Boxexa",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://piri.com.br/melhor-de-piri/confraria-do-boxexa-na-rua-do-lazer-rua-do-rosario-e-um-bar-restaurante-com-cerca-de-40-rotulos-artesanais-incluindo-muitos-locais-otimo-para-quem-prefere-um-ambiente-descontraido-com-boa-comida/",
+          "title": "Pesquisa documental — piri.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,38",
+      "phone": "+556233313336",
+      "website": "http://www.gastronomicopirenopolis.com.br/",
+      "summary": "A Confraria do Boxexa é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Contato municipal 3331-3336 diverge de 99229-1029 na ficha individual; não substituir automaticamente."
+  },
+  {
+    "proposal": {
+      "id": "encontro-marcado-aravinda",
+      "name": "Restaurante Encontro Marcado & Aravinda Bar",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://encontromarcadoaravinda.com.br/",
+          "title": "Restaurante Encontro Marcado & Aravinda Bar — site oficial",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [
+        "Rua do Lazer"
+      ],
+      "address": "Rua do Rosário,23, Centro Histórico, Pirenópolis, GO,72980-220",
+      "phone": "+5562993502039",
+      "whatsapp": "https://wa.me/5562993502039",
+      "website": "https://encontromarcadoaravinda.com.br/",
+      "summary": "Restaurante e bar na Rua do Lazer, com pratos goianos, carnes, risotos, frutos do mar e opções vegetarianas e veganas."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Aravinda na cartografia diz número 25; site próprio 23. Sugerir união sem alterar cadastro gerenciado automaticamente. Nomes relacionados nas fontes: Aravinda Restaurante."
+  },
+  {
+    "proposal": {
+      "id": "guia-barroco-choperia-e-restaurante",
+      "name": "Barroco Choperia e Restaurante",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,22",
+      "phone": "+5561982015188",
+      "summary": "Restaurante e choperia na Rua do Lazer com refeições e petiscos."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Número 22 no guia,20 na cartografia e 26 no Piri; telefones também divergem. Não mesclar com Rosário 26. Nomes relacionados nas fontes: Barroco Restaurante - choperia."
+  },
+  {
+    "proposal": {
+      "id": "geo-bdfad60f33e77a06f49c",
+      "name": "Bistro Bar e Som",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+  },
+  {
+    "proposal": {
+      "id": "guia-bistro-do-cheff",
+      "name": "Bistrô Do Cheff",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,22",
+      "summary": "Bistrô Do Cheff é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "guia-restaurante-casa-aurora",
+      "name": "Restaurante Casa Aurora",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,35",
+      "phone": "+556233311993",
+      "summary": "Restaurante Casa Aurora é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Fichas concordam no número 35, mas telefones diferem; Taberna também aparece nesse número em outra fonte. Conferir operação atual. Nomes relacionados nas fontes: Casa Aurora Bar e Restaurante."
+  },
+  {
+    "proposal": {
+      "id": "geo-6a22291912a418f0a9c8",
+      "name": "casa de biscoitos Milia",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+  },
+  {
+    "proposal": {
+      "id": "gastronomia-casa-studart-cachacaria",
+      "name": "Casa Studart Cachaçaria",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://casastudart.com.br/",
+          "title": "Pesquisa documental — casastudart.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "summary": "Cachaçaria sediada no Centro Histórico de Pirenópolis, com rótulos premium e reservas especiais de produção própria."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar. Página própria atual confirma marca, cidade e produtos; endereço/contato permanecem com a evidência original de03/12, não reconfirmados nesta abertura."
+  },
+  {
+    "proposal": {
+      "id": "guia-catule",
+      "name": "Catulé",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://piri.com.br/melhor-de-piri/catule-pirenopolis-aposta-em-alta-gastronomia-goiana-na-rua-do-lazer/",
+          "title": "Portal Piri — ficha individual de Catulé",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://portalcontexto.com/cozinha-raiz-goiana-vai-ganhar-novo-patamar-com-tecnicas-da-alta-gastronomia/",
+          "title": "Pesquisa documental — portalcontexto.com",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Lazer,Centro,Pirenópolis,GO",
+      "instagram": "https://www.instagram.com/catulepirenopolis/",
+      "summary": "Restaurante na Rua do Lazer com proposta de cozinha goiana contemporânea e cardápio desenvolvido pelo chef Gilmar Borges."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Guia antigoAurora 15/99612-0319, contato compartilhado com Recanto do Sabor. Pode haver operação nova; não sobrescrever/fundir sem confirmar. Nomes relacionados nas fontes: Catulé Cozinha e Arte; Catulé Pirenópolis."
+  },
+  {
+    "proposal": {
+      "id": "geo-2c5dd64ed3bc311be110",
+      "name": "Chico de Sá",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Chico de Sá e Bar do Chico têm mesmo endereço/perfil. FichaChico exibe 99158-5896, mas href WhatsApp 99610-0325. Não adotar href divergente. Nomes relacionados nas fontes: Bar do Chico; Chico de Sá Restaurante."
+  },
+  {
+    "proposal": {
+      "id": "guia-cin-cin-bar",
+      "name": "Cin Cin Bar",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,7, Galeria Vila dos Mouros",
+      "phone": "+5562994521964",
+      "summary": "Cin Cin Bar é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "guia-da-natureza-cafe",
+      "name": "Da Natureza Café",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,6",
+      "phone": "+5562994560017",
+      "summary": "Da Natureza Café é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "emporio-do-cerrado",
+      "name": "Empório do Cerrado",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,27",
+      "phone": "+556233313874",
+      "summary": "Restaurante à la carte na Rua do Rosário."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "guia-garagem-comedoria",
+      "name": "Garagem Comedoria",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,7, Galeria Vila dos Mouros",
+      "phone": "+5561982724797",
+      "summary": "Bar temático na Galeria dos Mouros com hambúrgueres artesanais, drinks e rock ao vivo."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Telefone 61 98272-4797 municipal versus 62 99315-2041 na ficha Piri; revisar antes de substituir."
+  },
+  {
+    "proposal": {
+      "id": "haikai-jardim-gastronomico",
+      "name": "Haikai Jardim Gastronômico",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Pesquisa documental — visitepirenopolis.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [
+        "Rua do Lazer"
+      ],
+      "address": "Rua do Rosário,28",
+      "phone": "+556233312005",
+      "instagram": "https://www.instagram.com/haikaipirenopolis/",
+      "summary": "Restaurante de culinária asiática na Rua do Rosário."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026."
+  },
+  {
+    "proposal": {
+      "id": "geo-3e784a1d1f34c0970c98",
+      "name": "Hops Express",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+  },
+  {
+    "proposal": {
+      "id": "guia-la-em-casa",
+      "name": "Lá em Casa",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,32",
+      "phone": "+556233313683",
+      "summary": "Lá em Casa é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "maiale-emporio-restaurante",
+      "name": "Maiale Empório e Restaurante",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Pesquisa documental — visitepirenopolis.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [
+        "Rua do Lazer"
+      ],
+      "address": "Rua do Rosário,34",
+      "phone": "+556233311918",
+      "instagram": "https://www.instagram.com/maialerestaurante/",
+      "summary": "Restaurante à la carte no Centro."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026."
+  },
+  {
+    "proposal": {
+      "id": "gastronomia-margaridas-sucos-e-cremes",
+      "name": "Margaridas — Sucos e Cremes",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "geo-3967b7808533d332c701",
+      "name": "Nano Bier Bar",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "guia-pizzas-trotamundus",
+      "name": "Pizzas Trotamundus",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://piri.com.br/melhor-de-piri/trotamundus-a-pizza-quadrada-que-virou-cartao-postal-de-piri/",
+          "title": "Pesquisa documental — piri.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,Centro",
+      "phone": "+556233311868",
+      "summary": "Pizzaria na Rua do Lazer conhecida pelas pizzas quadradas."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar. Fonte individual aberta em04/12 confirma telefone3331-1868 e identifica a Rua do Rosário/Rua do Lazer; número da porta não documentado."
+  },
+  {
+    "proposal": {
+      "id": "geo-85529f4252a5b21cfd18",
+      "name": "Quintal Café Com Prosa",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+  },
+  {
+    "proposal": {
+      "id": "bacalhau-da-bibba",
+      "name": "Restaurante Bacalhau da Bibba",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [
+        "Rua do Lazer"
+      ],
+      "address": "Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO",
+      "phone": "+556233312103",
+      "summary": "Restaurante de cozinha portuguesa e antiquário."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026."
+  },
+  {
+    "proposal": {
+      "id": "guia-restaurante-beco-da-lua",
+      "name": "Restaurante Beco da Lua",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,Centro",
+      "phone": "+5562993333881",
+      "summary": "Restaurante no Centro Histórico com ingredientes do Cerrado, pratos regionais e drinks."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "guia-rosario-26-pub-restaurante",
+      "name": "Rosário 26 Pub & Restaurante",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,26",
+      "phone": "+556233311216",
+      "summary": "Pub e restaurante na Rua do Rosário com petiscos, refeições e programação musical."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar. Nomes relacionados nas fontes: Rosário 26."
+  },
+  {
+    "proposal": {
+      "id": "geo-0852d4316a1843b8fabc",
+      "name": "Seo Rosa",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://restaurantguru.com.br/Seo-Rosa-Pirenopolis",
+          "title": "Pesquisa documental — restaurantguru.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua Nossa Senhora do Rosário,17,Centro,Pirenópolis,GO",
+      "phone": "+556233312046",
+      "instagram": "https://www.instagram.com/cachacariadodill/",
+      "summary": "Restaurante e cachaçaria referido como Dill; o cadastro antigo usa o nome Seo Rosa."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Mesmo endereço 17 e telefone 3331-2046; slug Seo-Rosa tem título Dill. Confirmar marca atual antes de renomear. Nomes relacionados nas fontes: Restaurante e Cachaçaria do Dill; Cachaçaria do Dill."
+  },
+  {
+    "proposal": {
+      "id": "geo-740ff5e01fbc0043c5ab",
+      "name": "Sorveteria Moranguinho Ice Cream - Pirenópolis",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+  },
+  {
+    "proposal": {
+      "id": "guia-spettus-churrascaria-e-choperia",
+      "name": "Spettus Churrascaria e Choperia",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Turismo de Pirenópolis — guia oficial de viagem",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,6",
+      "phone": "+556233311738",
+      "summary": "Spettus Churrascaria e Choperia é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Telefone 3331-1738 coincide, mas número 6 no guia e 7 no mapa; deduplicação sugerida, não aplicada. Nomes relacionados nas fontes: Spettus."
+  },
+  {
+    "proposal": {
+      "id": "geo-cfa841fdeae3d9c7d166",
+      "name": "Taberna 1921",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://restaurantguru.com.br/Taberna-1921-Pirenopolis",
+          "title": "Pesquisa documental — restaurantguru.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Rua do Rosário,19e21,Centro,Pirenópolis,GO",
+      "phone": "+556233313300",
+      "instagram": "https://www.instagram.com/taberna1921/",
+      "summary": "Taberna 1921 é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Piri indicaRosário 35/99346-8857; Restaurant Guru 19 e 21/3331-3300 e menciona filial. Porta dos Fundos no guia fica Bernardo Sayão 1; confirmar unidade."
+  },
+  {
+    "proposal": {
+      "id": "geo-9bdb37e2d311c2be6cdc",
+      "name": "Valenttine Doceria e Café",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Valenttine: mapaRosário 44, ficha individual salva 03/12 dáRua Aurora 2 e 99327-9440. Não incluir automaticamente na Rua do Lazer. Rodada adicional encontrou também a marca Valenttine Gelato com duas unidades. Não concluir que a Doceria daAurora foi transferida: pode haver operações/filiais distintas."
+  },
+  {
+    "proposal": {
+      "id": "gastronomia-vendinha-1975",
+      "name": "Vendinha 1975",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "gastronomia-vila-da-pizza-piri",
+      "name": "Vila da Pizza Piri",
+      "category": "gastronomia",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+  },
+  {
+    "proposal": {
+      "id": "geo-b586ee9f9242313c50c8",
+      "name": "Cachoeira Bom Sucesso",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "phone": "+55 62 98101-5697",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "summary": "Queda específica do circuito; manter distinta do cadastro do complexo."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. A queda física é comprovada no site próprio, mas o ID genérico atual pode representar o complexo; confirmar a identidade antes de reutilizar ou fundir. Nomes relacionados nas fontes: Cachoeira Bonsucesso. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
+  },
+  {
+    "proposal": {
+      "id": "cachoeira-segredo-candidata",
+      "name": "Cachoeira do Segredo — referência de Pirenópolis",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira do Segredo. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
+  },
+  {
+    "proposal": {
+      "id": "geo-819f36113e96afa2f10a",
+      "name": "Cachoeira Lagoa Azul",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "phone": "+55 62 98101-5697",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "summary": "Queda nomeada pelo operador no circuito Bonsucesso."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira Lagoa Azul. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
+  },
+  {
+    "proposal": {
+      "id": "cachoeira-paraiso",
+      "name": "Cachoeira Paraíso",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+          "title": "Pesquisa documental — cachoeiraspirenopolis.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "GO-338, saída para Goianésia, com acesso rural de 7 km — Pirenópolis, GO",
+      "phone": "+55 62 99938-5490",
+      "website": "https://cachoeiraspirenopolis.com.br/",
+      "summary": "Atrativo rural que reúne Paraíso, Lobo e Laje, com trilhas e piscinas naturais."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026."
+  },
+  {
+    "proposal": {
+      "id": "cachoeiras-bonsucesso",
+      "name": "Cachoeiras Bonsucesso",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [],
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "phone": "+55 62 98101-5697",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "summary": "Complexo de visitação com seis cachoeiras e trilha na Fazenda Bonsucesso."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Complexo Bonsucesso; Fazenda Bonsucesso."
+  },
+  {
+    "proposal": {
+      "id": "cachoeiras-veredas",
+      "name": "Cachoeiras Veredas",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": []
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Sem canal próprio atual consultável; telefone provém de terceiro e não deve ser promovido a contato confirmado. Número de quedas, nomes e circuitos precisam de confirmação do operador. Nomes relacionados nas fontes: Fazenda Veredas."
+  },
+  {
+    "proposal": {
+      "id": "cachoeira-do-abade",
+      "name": "Reserva Cachoeira do Abade",
+      "category": "passeios",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "sources": [
+        {
+          "url": "https://cachoeiradoabade.com.br/",
+          "title": "Pesquisa documental — cachoeiradoabade.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "tags": [
+        "Fechado em 09/12/2026 (evento)"
+      ],
+      "address": "Fazenda Cabaçais, Estrada Parque dos Pireneus, km 17, s/n, Pirenópolis – GO, 72980-000",
+      "website": "https://cachoeiradoabade.com.br/",
+      "summary": "Reserva para visitação diurna com quatro cachoeiras, duas trilhas, pontes e mirantes. O site oficial orienta a compra antecipada de ingressos."
+    },
+    "appendNote": "Pesquisa documental de 04/12/2026. Manter exceção pontual de 09/12/2026; não rotular como permanentemente fechado. Canal próprio informa fechamento em 9 de dezembro de 2026 para evento."
+  }
+]

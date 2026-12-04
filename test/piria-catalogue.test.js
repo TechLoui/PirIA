@@ -120,7 +120,7 @@ test('researched base grows with sourced drafts while public catalogue contains 
   const result = await catalogue.listPublic({ pageSize: 100 });
   assert.equal(result.total, records.filter(record => record.publicationStatus === 'published').length);
   assert.equal(result.businesses.length, Math.min(result.total, 100));
-  const zanotto = result.businesses.find(record => record.id === 'pousada-casa-zanotto');
+  const zanotto = (await catalogue.listPublic({q:'Casa Zanotto'})).businesses.find(record => record.id === 'pousada-casa-zanotto');
   assert.equal(zanotto.partner, true); assert.equal(zanotto.bookingBenefit, true); assert.equal(zanotto.bookingStatus, 'integration_pending');
   assert.ok(!JSON.stringify(result).includes('internalNotes')); assert.ok(!JSON.stringify(result).includes('tenantId'));
   assert.ok(!JSON.stringify(result).includes('Vínculo com cliente'));
