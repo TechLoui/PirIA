@@ -6,10 +6,10 @@
   const https=value=>{try{const parsed=new URL(value);return parsed.protocol==='https:'&&!parsed.username&&!parsed.password?parsed.href:'';}catch{return '';}};
   const reads=new Map();
   function read(api,path){if(reads.has(path))return reads.get(path);const request=Promise.resolve().then(()=>api(path)).finally(()=>reads.delete(path));reads.set(path,request);return request;}
-  function create({api,tenantId,tenantName,canEdit=false,isCurrent=()=>true,onAction=()=>{},dialog,toast=()=>{},onSaved=async()=>{}}){
+  function create({api,tenantId,tenantName,canEdit=false,compact=false,isCurrent=()=>true,onAction=()=>{},dialog,toast=()=>{},onSaved=async()=>{}}){
     if(!canEdit||!tenantId)return null;
-    let disposed=false,loading=false,model,ticket=0;
-    const path='/tenants/'+encodeURIComponent(tenantId)+'/onboarding',root=el('section',{class:'client-onboarding',hidden:true,'aria-label':'Complete o perfil do seu negócio'}),active=()=>!disposed&&isCurrent();
+    let disposed=false,loading=false,model,ticket=0,expanded=!compact;
+    const path='/tenants/'+encodeURIComponent(tenantId)+'/onboarding',root=el('section',{class:'client-onboarding'+(compact?' co-compact':''),hidden:true,'aria-label':'Complete o perfil do seu negócio'}),active=()=>!disposed&&isCurrent();
     async function load(){if(loading||!active())return;loading=true;const current=++ticket;try{const result=await read(api,path);if(!active()||current!==ticket)return;model=result;draw();}catch{if(active()&&current===ticket)root.hidden=true;}finally{loading=false;}}
     function draw(){
       const requests=Array.isArray(model?.requests)?model.requests.filter(validRequest).slice(0,3):[];root.hidden=!requests.length;if(!requests.length){root.replaceChildren();return;}
@@ -20,7 +20,9 @@
         if(item.id==='review-information'||item.id==='official-channel'&&hasChannel)actions.append(button(item.id==='official-channel'?'Confirmar canal':'Confirmar revisão',()=>acknowledge(item)));
         return el('article',{class:'co-item'},el('div',{class:'co-item-title'},window.PiriturIcons?.create(glyph,'co-art')||null,el('div',{},el('h3',{},item.label.slice(0,160)),item.details?el('p',{},String(item.details).slice(0,350)):null)),actions);
       });
-      root.replaceChildren(el('div',{class:'co-heading'},el('div',{},el('p',{class:'eyebrow'},'SEU NEGÓCIO NO PIRITUR'),el('h2',{},'Só falta o seu toque.'),el('p',{},'Complete as informações para a PirIA apresentar seu negócio com mais segurança.')),el('span',{class:'co-count'},requests.length+' '+(requests.length===1?'pendência':'pendências'))),el('div',{class:'co-items'},items));
+      const count=requests.length+' '+(requests.length===1?'pendência':'pendências');
+      if(compact){const toggle=button(expanded?'Recolher':'Ver pendências',()=>{expanded=!expanded;draw();});toggle.setAttribute('aria-expanded',String(expanded));root.replaceChildren(el('div',{class:'co-heading'},el('div',{},el('h2',{},'Complete seu perfil.'),el('p',{},count+' para apresentar melhor seu negócio.')),toggle),...(expanded?[el('div',{class:'co-items'},items)]:[]));}
+      else root.replaceChildren(el('div',{class:'co-heading'},el('div',{},el('p',{class:'eyebrow'},'SEU NEGÓCIO NO PIRITUR'),el('h2',{},'Vamos completar seu perfil.'),el('p',{},'Envie suas fotos e confira as informações do negócio.')),el('span',{class:'co-count'},count)),el('div',{class:'co-items'},items));
     }
     function acknowledge(item){
       if(!active()||!dialog?.open||typeof model?.profileVersion!=='string')return;

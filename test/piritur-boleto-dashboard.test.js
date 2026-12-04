@@ -66,15 +66,23 @@ test('falha ou volume excedido de boletos retorna indisponível sem fingir dados
 
 test('painel mostra boletos separados e exporta os campos com a base de conferência explícita', async () => {
   class Node {
-    constructor(tag = '') { this.tagName = tag.toUpperCase(); this.children = []; this.attributes = new Map(); this.events = new Map(); this.isConnected = true; this.className = ''; this.value = ''; this.text = ''; }
+    constructor(tag = '') { this.tagName = tag.toUpperCase(); this.children = []; this.attributes = new Map(); this.events = new Map(); this.isConnected = true; this.disabled = false; this.className = ''; this.value = ''; this.text = ''; }
     set textContent(value) { this.text = String(value); this.children = []; } get textContent() { return this.text + this.children.map(value => value.textContent).join(''); }
     set innerHTML(_) { throw Error('Untrusted HTML'); } setAttribute(key, value) { this.attributes.set(key, String(value)); } append(...values) { this.children.push(...values); } replaceChildren(...values) { this.children = values; this.text = ''; } addEventListener(type, fn) { this.events.set(type, fn); } all() { return this.children.flatMap(value => [value, ...value.all()]); } querySelector(selector) { return this.all().find(value => selector.startsWith('.') ? value.className.split(/\s+/).includes(selector.slice(1)) : value.tagName.toLowerCase() === selector) || null; } click() { return this.events.get('click')?.({ preventDefault() {} }); } remove() {}
   }
-  const data = await fixture({ rows: [boleto()] }).service.getAdmin('root', period), tasks = [], blobs = [], requests = [], window = {}, document = { body: new Node('body'), createElement: tag => new Node(tag), createTextNode: value => { const node = new Node(); node.textContent = value; return node; } };
+  const data = await fixture({ rows: [boleto()] }).service.getAdmin('root', period), tasks = [], blobs = [], requests = [], selected = [], window = { matchMedia: () => ({ matches: false }) }, document = { body: new Node('body'), createElement: tag => new Node(tag), createTextNode: value => { const node = new Node(); node.textContent = value; return node; } };
   vm.runInNewContext(readFileSync(new URL('../public/nagabot/platform-admin.js', import.meta.url), 'utf8'), { Node, document, window, Intl, Date, URLSearchParams, queueMicrotask: work => tasks.push(work), Blob: class { constructor(parts) { blobs.push(parts.join('')); } }, URL: { createObjectURL: () => 'blob:test', revokeObjectURL() {} }, setTimeout: work => { work(); } });
-  const root = window.PiriturAdmin.create({ page: 'relatorios', tenants: [{ id: 'a', name: 'Cliente A' }], api: async path => { requests.push(path); return data; } });
+  const root = window.PiriturAdmin.create({ page: 'relatorios', tenants: [{ id: 'a', name: 'Cliente A' }], actions: { viewClient: id => selected.push(id) }, api: async path => { requests.push(path); return data; } });
+  assert.equal(root.querySelector('.pa-header-export').disabled, true, 'Export waits for the selected report');
+  assert.equal(root.querySelector('.pa-filter-panel').attributes.has('open'), false, 'Mobile starts with a compact scope selector');
   tasks.forEach(work => work()); await new Promise(resolve => setImmediate(resolve));
   const card = root.querySelector('.pa-boletos-card'); assert.ok(card); assert.match(card.textContent, /Boletos conferidos/); assert.match(card.textContent, /60,00/); assert.match(card.textContent, /não a data bancária/);
   assert.equal(requests.length, 1); assert.equal(root.all().filter(value => value.tagName === 'SCRIPT').length, 0);
+  assert.equal(root.querySelector('.pa-header-export').disabled, false);
+  const clientCell = root.querySelector('.pa-cell-identity'); assert.equal(clientCell.attributes.get('data-label'), 'Cliente');
+  clientCell.querySelector('button').click(); assert.deepEqual(selected, ['a']);
   root.all().find(value => value.tagName === 'BUTTON' && value.textContent === 'Exportar CSV').click(); assert.equal(blobs.length, 1); assert.match(blobs[0], /Boletos confirmados BRL \(primeira conferência\)/); assert.match(blobs[0], /"60,00"/); assert.match(blobs[0], /Recebido em faturas BRL/);
+  const current = new URLSearchParams(requests[0].split('?')[1]), start = new Date(current.get('from') + 'T12:00:00Z'), last = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 0, 12)).toISOString().slice(0, 10);
+  root.all().find(value => value.tagName === 'BUTTON' && value.textContent === 'Mês anterior').click(); await new Promise(resolve => setImmediate(resolve));
+  const previous = new URLSearchParams(requests[1].split('?')[1]); assert.equal(previous.get('from'), last.slice(0, 7) + '-01'); assert.equal(previous.get('to'), last);
 });

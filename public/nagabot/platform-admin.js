@@ -21,11 +21,12 @@
   function rangeValid(from, to) { const a = new Date(from + 'T12:00:00Z'), b = new Date(to + 'T12:00:00Z'); return /^\d{4}-\d{2}-\d{2}$/.test(from) && /^\d{4}-\d{2}-\d{2}$/.test(to) && Number.isFinite(a.getTime()) && Number.isFinite(b.getTime()) && b >= a && (b - a) / 86400000 < 366; }
   function badge(status) { return element('span', { class: 'pa-status ' + (status === 'active' || status === 'paid' ? 'positive' : status === 'overdue' || status === 'suspended' ? 'negative' : '') }, statusLabels[status] || 'A conferir'); }
   function header(page, actions) {
-    const titles = { overview: ['PIRITUR · ADMINISTRAÇÃO GERAL', 'Uma visão da sua plataforma.', 'Clientes, conteúdo e movimentos financeiros em um só lugar.'], financeiro: ['FINANCEIRO', 'Cada mensalidade, no seu lugar.', 'Acompanhe o que foi registrado e gerencie os planos dos clientes.'], relatorios: ['RELATÓRIOS', 'Os números, com contexto.', 'Consulte o período, compare clientes e leve os dados com você.'] };
+    const titles = { overview: ['PIRITUR · ADMINISTRAÇÃO', 'Visão geral', 'Clientes, atendimentos e resultados da plataforma.'], financeiro: ['GESTÃO DA PLATAFORMA', 'Financeiro', 'Mensalidades, boletos e recebimentos por cliente.'], relatorios: ['GESTÃO DA PLATAFORMA', 'Relatórios', 'Compare os resultados e exporte o período selecionado.'] };
     const [eyebrow, title, lead] = titles[page] || titles.overview;
     const tools = element('div', { class: 'pa-page-actions' });
     if (page === 'overview') tools.append(button('Adicionar cliente', actions.addClient, 'primary'));
     if (page === 'financeiro') tools.append(button('Vincular mensalidade', actions.addBilling, 'primary', { disabled: !actions.hasTenants }));
+    if (page === 'relatorios') tools.append(button('Exportar CSV', actions.exportReport, 'primary pa-header-export', { disabled: true }));
     return element('div', { class: 'pa-heading' }, element('div', {}, element('p', { class: 'eyebrow' }, eyebrow), element('h1', {}, title), element('p', {}, lead)), tools);
   }
   function metric(label, value, note, kind = '', icon) {
@@ -37,7 +38,7 @@
     const notes = Array.isArray(data.coverage?.notes) ? data.coverage.notes.filter(note => typeof note === 'string').slice(0, 4) : [];
     if (!notes.length && data.coverage?.billingHistory === false) notes.push('O financeiro reúne os registros observados. O histórico anterior ainda pode estar incompleto.');
     if (!notes.length) return null;
-    return element('details', { class: 'pa-coverage', open: true }, element('summary', {}, 'Sobre os dados deste período'), element('div', {}, notes.map(note => element('p', {}, note))));
+    return element('details', { class: 'pa-coverage' }, element('summary', {}, 'Sobre os dados deste período'), element('div', {}, notes.map(note => element('p', {}, note))));
   }
   function aggregate(series) {
     const safe = (Array.isArray(series) ? series : []).filter(point => /^\d{4}-\d{2}-\d{2}$/.test(point?.date || '')).slice(0, 366);
@@ -69,8 +70,8 @@
     const rows = Array.isArray(data.clients) ? data.clients : [];
     const card = element('section', { class: 'pa-card pa-clients-report' }, element('div', { class: 'pa-section-heading' }, element('div', {}, element('h2', {}, report ? 'Resultado por cliente' : 'Clientes neste período'), element('p', {}, rows.length ? count(rows.length) + (rows.length === 1 ? ' cliente na seleção' : ' clientes na seleção') : 'Sua base de clientes começa aqui.'))));
     if (!rows.length) { card.append(empty('Ainda não há clientes nesta seleção.', 'Cadastre uma empresa ou ajuste o período e o filtro de cliente.', button('Adicionar cliente', actions.addClient, 'primary'))); return card; }
-    const table = element('table', { class: 'pa-table' }, element('thead', {}, element('tr', {}, ['Cliente', 'Plano mensal', 'Recebido', 'Em aberto', 'Em atraso', ''].map(label => element('th', { scope: 'col' }, label)))));
-    table.append(element('tbody', {}, rows.map(client => element('tr', {}, element('td', {}, element('button', { type: 'button', class: 'pa-client-name', onClick: () => actions.viewClient(client.id) }, client.name || 'Cliente'), badge(client.status)), element('td', {}, element('strong', {}, money(client.monthlyAmount)), element('small', {}, client.planName || 'Plano não definido')), element('td', { class: 'pa-amount-positive' }, money(client.receivedAmount)), element('td', {}, money(client.openAmount)), element('td', { class: client.overdueAmount ? 'pa-amount-overdue' : '' }, money(client.overdueAmount)), element('td', {}, button('Ver relatório', () => actions.reportClient(client.id), 'secondary small'))))));
+    const table = element('table', { class: 'pa-table', role: 'table' }, element('thead', {}, element('tr', {}, ['Cliente', 'Plano mensal', 'Recebido', 'Em aberto', 'Em atraso', 'Ações'].map(label => element('th', { scope: 'col' }, label)))));
+    table.append(element('tbody', {}, rows.map(client => element('tr', {}, element('td', { 'data-label': 'Cliente', class: 'pa-cell-identity' }, element('button', { type: 'button', class: 'pa-client-name', onClick: () => actions.viewClient(client.id) }, client.name || 'Cliente'), badge(client.status)), element('td', { 'data-label': 'Plano mensal' }, element('strong', {}, money(client.monthlyAmount)), element('small', {}, client.planName || 'Plano não definido')), element('td', { 'data-label': 'Recebido', class: 'pa-amount-positive' }, money(client.receivedAmount)), element('td', { 'data-label': 'Em aberto' }, money(client.openAmount)), element('td', { 'data-label': 'Em atraso', class: client.overdueAmount ? 'pa-amount-overdue' : '' }, money(client.overdueAmount)), element('td', { 'data-label': 'Ações', class: 'pa-cell-actions' }, button('Ver relatório', () => actions.reportClient(client.id), 'secondary small'))))));
     card.append(element('div', { class: 'pa-table-scroll' }, table));
     return card;
   }
@@ -84,15 +85,15 @@
         tile('Confirmados no período', amount(summary.confirmedAmountCents), available ? count(summary.confirmedCount) + ' com pagamento confirmado em produção' : 'Histórico indisponível', 'confirmed'),
         tile('Em aberto', amount(summary.pendingAmountCents), available ? count(summary.pendingCount) + ' com vencimento neste período' : 'Nenhum valor estimado'),
         tile('Emitidos no recorte', available ? count(summary.issued) : '—', 'Por vencimento ou primeira confirmação')),
-      element('p', { class: 'pa-boleto-basis' }, 'Os confirmados usam a data da primeira conferência no PiriTur, e não a data bancária do pagamento. Testes, cancelados e contestados ficam fora dos totais.'));
+      element('details', { class: 'pa-boleto-method' }, element('summary', {}, 'Como os valores são contabilizados'), element('p', { class: 'pa-boleto-basis' }, 'Os confirmados usam a data da primeira conferência no PiriTur, e não a data bancária do pagamento. Testes, cancelados e contestados ficam fora dos totais.')));
     const rows = available && Array.isArray(data.clients) ? data.clients.filter(row => row.boletoSummary?.issued || row.boletoSummary?.confirmedCount || row.boletoSummary?.pendingCount) : [];
     if (rows.length) {
-      const table = element('table', { class: 'pa-table pa-boleto-table' }, element('thead', {}, element('tr', {}, ['Cliente', 'Conferidos', 'Em aberto', ''].map(label => element('th', { scope: 'col' }, label)))));
+      const table = element('table', { class: 'pa-table pa-boleto-table', role: 'table' }, element('thead', {}, element('tr', {}, ['Cliente', 'Conferidos', 'Em aberto', 'Ações'].map(label => element('th', { scope: 'col' }, label)))));
       table.append(element('tbody', {}, rows.map(row => element('tr', {},
-        element('td', {}, element('button', { type: 'button', class: 'pa-client-name', onClick: () => actions.viewClient(row.id) }, row.name || 'Cliente')),
-        element('td', { class: 'pa-amount-positive' }, money(row.boletoSummary.confirmedAmountCents)),
-        element('td', {}, money(row.boletoSummary.pendingAmountCents)),
-        element('td', {}, button('Ver relatório', () => actions.reportClient(row.id), 'secondary small'))))));
+        element('td', { 'data-label': 'Cliente', class: 'pa-cell-identity' }, element('button', { type: 'button', class: 'pa-client-name', onClick: () => actions.viewClient(row.id) }, row.name || 'Cliente')),
+        element('td', { 'data-label': 'Conferidos', class: 'pa-amount-positive' }, money(row.boletoSummary.confirmedAmountCents)),
+        element('td', { 'data-label': 'Em aberto' }, money(row.boletoSummary.pendingAmountCents)),
+        element('td', { 'data-label': 'Ações', class: 'pa-cell-actions' }, button('Ver relatório', () => actions.reportClient(row.id), 'secondary small'))))));
       card.append(element('div', { class: 'pa-table-scroll' }, table));
     }
     return card;
@@ -106,7 +107,8 @@
     document.body.append(link); link.click(); link.remove(); setTimeout(() => URL.revokeObjectURL(href), 1000);
   }
   function create({ page = 'overview', api, tenants = [], selectedTenant = '', icon, actions = {}, management = null }) {
-    const act = { addClient() {}, addBilling() {}, viewClient() {}, reportClient() {}, openCatalogue() {}, hasTenants: tenants.length > 0, ...actions };
+    let currentReport = null;
+    const act = { addClient() {}, addBilling() {}, viewClient() {}, reportClient() {}, openCatalogue() {}, exportReport() { if (currentReport) csv(currentReport); }, hasTenants: tenants.length > 0, ...actions };
     const stored = storedFilters.get(page), initial = { ...currentMonth(), ...(stored || {}), tenantId: selectedTenant || '' };
     if (initial.tenantId && !tenants.some(tenant => tenant.id === initial.tenantId)) initial.tenantId = '';
     const root = element('div', { class: 'pa-page pa-' + page });
@@ -118,20 +120,29 @@
     const apply = element('button', { class: 'button primary pa-filter-apply', type: 'submit' }, 'Aplicar');
     const filter = element('form', { class: 'pa-filters' }, element('label', { class: 'pa-filter-client' }, 'Cliente', client), element('label', {}, 'De', from), element('label', {}, 'Até', to), apply);
     const filterError = element('p', { class: 'pa-filter-error', role: 'alert', hidden: true });
-    const tools = element('div', { class: 'pa-period-tools' }, element('div', {}, button('Este mês', () => { const period = currentMonth(); from.value = period.from; to.value = period.to; load(true); }, 'pa-period-button')), element('p', { class: 'pa-filter-note' }, 'Movimentos registrados no período selecionado.'));
+    const setPeriod = period => { from.value = period.from; to.value = period.to; load(true); };
+    const previousMonth = () => { const current = currentMonth(), start = new Date(current.from + 'T12:00:00Z'), last = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 0, 12)).toISOString().slice(0, 10); return { from: last.slice(0, 7) + '-01', to: last }; };
+    const tools = element('div', { class: 'pa-period-tools' }, element('div', { class: 'pa-period-shortcuts', role: 'group', 'aria-label': 'Períodos rápidos' }, button('Este mês', () => setPeriod(currentMonth()), 'pa-period-button'), button('Mês anterior', () => setPeriod(previousMonth()), 'pa-period-button')), element('p', { class: 'pa-filter-note' }, 'Valores registrados no período.'));
     const dynamic = element('div', { class: 'pa-dynamic', 'aria-busy': 'true' }, element('div', { class: 'pa-loading', role: 'status' }, 'Consultando os registros da plataforma…'));
-    root.append(filter, filterError, tools, dynamic);
+    const filterSummary = element('span', { class: 'pa-filter-selection' });
+    const syncFilterSummary = () => { filterSummary.textContent = (client.value ? tenants.find(tenant => tenant.id === client.value)?.name || 'Cliente' : 'Todos os clientes') + ' · ' + date(from.value) + ' a ' + date(to.value); };
+    const filterPanel = element('details', { class: 'pa-filter-panel', open: window.matchMedia?.('(min-width: 761px)').matches ?? true }, element('summary', {}, element('strong', {}, 'Cliente e período'), filterSummary), filter, filterError, tools);
+    syncFilterSummary();
+    root.append(filterPanel, dynamic);
     let ticket = 0;
     function render(data) {
+      syncFilterSummary();
+      currentReport = data;
+      const exportAction = root.querySelector('.pa-header-export'); if (exportAction) exportAction.disabled = !data.clients?.length;
       const metrics = data.metrics || {}, glyph = name => icon ? icon(name) : null;
       const cards = page === 'overview' ? [metric('Clientes ativos', count(metrics.clientsActive), count(metrics.clientsTotal) + ' cadastrados na plataforma', 'pa-metric-primary', glyph('clients')), metric('Recebido', money(metrics.receivedAmount), 'Pagamentos registrados no período', 'pa-metric-positive', glyph('card')), metric('Em aberto', money(metrics.openAmount), 'Faturas registradas para acompanhamento', '', glyph('calendar')), metric('Em atraso', money(metrics.overdueAmount), 'Valores vencidos nos registros disponíveis', 'pa-metric-warm', glyph('card')), metric('Locais publicados', count(metrics.publishedBusinesses), 'Conteúdo disponível no catálogo da PirIA', '', glyph('home')), metric('Consultas à PirIA', data.coverage?.chatUsage ? count(metrics.chatRequests) : '—', data.coverage?.chatUsage ? 'Solicitações à PirIA neste período' : 'Sem contagem disponível neste recorte', '', glyph('chat'))] : [metric('Recebido', money(metrics.receivedAmount), 'Pagamentos registrados no período', 'pa-metric-primary', glyph('card')), metric('Em aberto', money(metrics.openAmount), 'Faturas registradas para acompanhamento', '', glyph('calendar')), metric('Em atraso', money(metrics.overdueAmount), 'Valores vencidos nos registros disponíveis', 'pa-metric-warm', glyph('card'))];
       const children = [element('div', { class: 'pa-metrics' + (page !== 'overview' ? ' pa-metrics-three' : '') }, cards)];
       const scope = client.value ? tenants.find(tenant => tenant.id === client.value)?.name || 'Cliente selecionado' : 'Todos os clientes';
       children.push(element('div', { class: 'pa-scope-summary' }, element('span', {}, scope), element('span', {}, date(data.period?.from) + ' a ' + date(data.period?.to)), element('span', {}, 'Base mensal contratada: ', element('strong', {}, money(metrics.recurringPlanAmount)))));
       const note = coverage(data); if (note) children.push(note);
-      children.push(boletoCard(data, act));
+      if (page !== 'overview') children.push(boletoCard(data, act));
       if (page === 'overview') {
-        children.push(element('div', { class: 'pa-dashboard-grid' }, chart(data), element('section', { class: 'pa-card pa-piria-card' }, element('p', { class: 'eyebrow' }, 'PIRIA · A ASSISTENTE DO PIRITUR'), element('h2', {}, 'O conhecimento que recebe Piri.'), element('p', {}, 'Gerencie os lugares, revise as informações e prepare o conteúdo que ajuda cada visitante a descobrir a cidade.'), element('div', { class: 'pa-piria-total' }, element('strong', {}, count(metrics.publishedBusinesses)), element('span', {}, 'locais publicados')), button('Gerenciar a PirIA', act.openCatalogue, 'secondary'))));
+        children.push(element('div', { class: 'pa-dashboard-grid' }, chart(data), element('section', { class: 'pa-card pa-piria-card' }, element('div', { class: 'pa-piria-brand' }, glyph('brain'), element('p', { class: 'eyebrow' }, 'PIRIA · CONHECIMENTO DA CIDADE')), element('h2', {}, 'Piri na conversa.'), element('p', {}, 'Cuide das informações que orientam cada descoberta.'), element('div', { class: 'pa-piria-total' }, element('strong', {}, count(metrics.publishedBusinesses)), element('span', {}, 'locais na base de conhecimento')), button('Gerenciar a PirIA', act.openCatalogue, 'secondary'))));
       } else if (page === 'relatorios') children.push(element('div', { class: 'pa-dashboard-grid pa-equal-charts' }, chart(data), chart(data, 'chat')));
       else children.push(chart(data));
       children.push(clientsTable(data, act, page === 'relatorios'));
@@ -143,6 +154,7 @@
       if (!rangeValid(from.value, to.value)) { filterError.textContent = 'Escolha datas válidas, com a data final após a inicial e até 366 dias de intervalo.'; filterError.hidden = false; return; }
       const current = ++ticket;
       filterError.hidden = true; apply.disabled = true; dynamic.setAttribute('aria-busy', 'true');
+      const exportAction = root.querySelector('.pa-header-export'); if (exportAction) exportAction.disabled = true;
       const selected = { from: from.value, to: to.value, tenantId: client.value };
       storedFilters.set(page, selected);
       const parameters = new URLSearchParams({ from: selected.from, to: selected.to }); if (selected.tenantId) parameters.set('tenantId', selected.tenantId);

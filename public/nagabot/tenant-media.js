@@ -20,7 +20,7 @@
     const dialogs = new Set(), root = el('section', { class: 'tenant-media', 'aria-label': 'Galeria do estabelecimento' });
     const active = () => !disposed && isCurrent();
     const endpoint = '/tenants/' + encodeURIComponent(tenantId) + '/media';
-    const title = el('div', { class: 'tm-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A IMAGEM DO SEU NEGÓCIO'), el('h2', {}, 'Sua galeria'), el('p', {}, 'Fotos que ajudam o visitante a conhecer seu espaço.')));
+    const title = el('div', { class: 'tm-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'A IMAGEM DO SEU NEGÓCIO'), el('h2', {}, 'Galeria de fotos'), el('p', {}, 'Mostre seu espaço com imagens do seu acervo.')));
     const add = button('Adicionar foto', () => uploadDialog(), true); if (canEdit) title.append(add);
     const status = el('div', { class: 'tm-status', role: 'status', 'aria-live': 'polite' });
     const toolbar = el('div', { class: 'tm-toolbar' }), grid = el('div', { class: 'tm-grid' });
@@ -59,7 +59,7 @@
           el('div', { class: 'tm-photo-copy' }, el('h3', {}, photo.caption || 'Foto do estabelecimento'), el('p', {}, photo.attribution || ''), el('div', { class: 'tm-photo-actions' }, button('Ampliar', () => dialog(photo.caption || 'Foto do estabelecimento', el('img', { class: 'tm-lightbox', src: previewUrl, alt: photo.caption || 'Foto do estabelecimento' }))), canEdit ? button(photo.attached ? 'Remover' : 'Restaurar', () => confirmChange(photo)) : null)));
         return card;
       }));
-      if (!visible.length) grid.append(el('div', { class: 'tm-empty' }, el('strong', {}, showRemoved ? 'Nenhuma foto removida.' : 'O próximo olhar começa aqui.'), el('p', {}, showRemoved ? 'As fotos que você retirar do perfil ficam disponíveis para restaurar.' : 'Adicione imagens da fachada, dos ambientes e dos detalhes do seu espaço.'), canEdit && !showRemoved && model.storage?.configured === true ? button('Escolher uma foto', uploadDialog, true) : null));
+      if (!visible.length) grid.append(el('div', { class: 'tm-empty' }, el('strong', {}, showRemoved ? 'Nenhuma foto removida.' : 'Seu espaço em imagens.'), el('p', {}, showRemoved ? 'As fotos retiradas do perfil ficam aqui para restaurar.' : 'Adicione fotos reais da fachada, dos ambientes e dos detalhes.'), canEdit && !showRemoved && model.storage?.configured === true ? button('Escolher uma foto', uploadDialog, true) : null));
       setBusy(busy);
     }
     function confirmChange(photo) {
@@ -83,7 +83,7 @@
       const image = el('img', { class: 'tm-selected-preview', alt: 'Prévia da foto escolhida', hidden: true });
       const input = el('input', { type: 'file', accept: formats.join(','), 'aria-label': 'Escolher uma foto', class: 'tm-file' });
       const caption = el('input', { type: 'text', maxLength: 240, placeholder: 'Ex.: Jardim e área de descanso' }), attribution = el('input', { type: 'text', maxLength: 500, required: true, placeholder: 'Ex.: Acervo do estabelecimento' }), rights = el('input', { type: 'checkbox', required: true });
-      const picker = button('Escolher foto', () => input.click(), true), fileInfo = el('p', { class: 'tm-file-info' }, 'JPEG, PNG ou WebP · até 8 MB');
+      const picker = button('Escolher foto', () => input.click(), true), fileInfo = el('p', { class: 'tm-file-info' }, 'JPEG, PNG ou WebP · até 8 MB');picker.className+=' tm-upload-picker';
       const panels = [el('div', { class: 'tm-step' }, el('p', {}, 'Escolha uma imagem que apresente o seu espaço.'), image, input, picker, fileInfo), el('div', { class: 'tm-step' }, field('O que aparece na foto?', caption), field('Crédito da foto', attribution), el('label', { class: 'tm-rights' }, rights, el('span', {}, 'Tenho autorização para usar esta foto na apresentação do negócio.')))];
       const progress = el('ol', { class: 'tm-progress' }), back = button('Voltar', () => { if (!sending) show(0); }), next = el('button', { type: 'submit', class: 'button primary' }, 'Continuar');
       const form = el('form', { class: 'tm-upload-form', noValidate: true }, progress, ...panels, error, el('div', { class: 'tm-dialog-actions' }, back, next));

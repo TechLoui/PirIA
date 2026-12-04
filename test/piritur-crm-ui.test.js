@@ -121,3 +121,23 @@ test('full history loads only on a guarded explicit click and stale responses ca
   h.requests[1].resolve({ prospect: prospect('a') }); await Promise.all([opening, duplicate]);
   assert.equal(h.dialogs.length, 0); assert.equal(details.disabled, false);
 });
+
+test('client cards keep the summary compact while contact details and combined filters remain functional', async () => {
+  const h = harness(), profiles = [
+    { tenantId: 'a', tenantName: 'Pousada Aurora', legalName: 'Aurora Hotelaria', personType: 'pj', contactName: 'Ana', email: 'ana@example.test', phone: '5562999990000', stage: 'active', partnerStatus: 'active', nextContactDate: '2026-12-02', paymentMethod: 'pix', commercialTerms: { amountCents: 6000, reviewDate: '2027-12-01' } },
+    { tenantId: 'b', tenantName: 'Guia do Cerrado', personType: 'pf', stage: 'lead', partnerStatus: 'inactive' },
+  ];
+  const shell = h.window.PiriturCRM.create({ profiles, api: h.api, dialog: h.dialog, toast: h.toast, isCurrent: h.isCurrent, addClient() {}, clearScope() {}, openBilling() {}, onSaved() {} });
+  assert.equal(h.requests.length, 0);
+  const details = shell.querySelector('.crm-client-details');
+  assert.equal(details.attributes.has('open'), false);
+  assert.match(details.textContent, /ana@example.test/); assert.match(details.textContent, /Pix/); assert.match(details.textContent, /2027/);
+  assert.match(shell.querySelector('.crm-contact-brief').textContent, /Ana/);
+  const filter = shell.querySelectorAll('select').find(node => node.children.some(option => option.value === 'pf'));
+  filter.value = 'pf'; await filter.dispatch('change');
+  assert.equal(shell.querySelectorAll('.crm-client-card').length, 1); assert.match(shell.querySelector('.crm-client-card').textContent, /Guia do Cerrado/);
+  assert.match(shell.querySelector('.crm-extra-filters').textContent, /1 ativo/);
+  await h.button(shell, 'Limpar filtros').dispatch('click');
+  assert.equal(shell.querySelectorAll('.crm-client-card').length, 2); assert.match(shell.querySelector('.crm-extra-filters').querySelector('summary').textContent, /^Mais filtros$/);
+  assert.equal(h.requests.length, 0);
+});

@@ -28,6 +28,7 @@
   function select(options, value) { const control = el('select', {}, options.map(([key, text]) => el('option', { value: key }, text))); control.value = value; return control; }
   const badge = (label, style = '') => el('span', { class: 'crm-badge ' + style }, label);
   const fact = (label, value, className = '') => el('div', { class: className }, el('dt', {}, label), el('dd', {}, value));
+  const art = name => window.PiriturIcons?.has(name) ? window.PiriturIcons.create(name, 'crm-art') : null;
 
   function create({ profiles = [], api, dialog, onSaved, addClient, openBilling, selectedTenant = '', clearScope, isCurrent = () => true, toast, initialView = 'clients', onViewChange = () => {} }) {
     const allProfiles = Array.isArray(profiles) ? profiles : [];
@@ -39,6 +40,8 @@
     const personType = select([['', 'PF e PJ'], ['pf', 'Pessoa física'], ['pj', 'Pessoa jurídica']], '');
     const partnership = select([['', 'Todas as parcerias'], ['active', 'Parceiros ativos'], ['inactive', 'Sem parceria ativa'], ['featured', 'Em destaque']], '');
     const followUp = select([['', 'Todos os contatos'], ['due', 'Hoje e atrasados'], ['scheduled', 'Contato agendado'], ['none', 'Sem próximo contato']], '');
+    const extraFiltersLabel = el('summary', {}, 'Mais filtros');
+    const extraFilters = el('details', { class: 'crm-extra-filters' }, extraFiltersLabel, el('div', { class: 'crm-advanced-controls' }, field('Tipo de cadastro', personType), field('Parceria', partnership), field('Próximo contato', followUp)));
     const cards = el('div', { class: 'crm-grid' });
     const result = el('p', { class: 'crm-result', role: 'status', 'aria-live': 'polite' });
     const pipeline = el('div', { class: 'crm-pipeline', role: 'group', 'aria-label': 'Filtrar etapa do relacionamento' });
@@ -60,11 +63,11 @@
       ['Selecionados para destaque', scoped.filter(profile => profile.partnerStatus === 'active' && profile.isFeatured).length, 'Publicação depende da ficha vinculada e ativa']
     ];
     root.append(
-      el('div', { class: 'crm-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'CRM · RELACIONAMENTOS'), el('h1', {}, 'Clientes e parceiros'), el('p', {}, 'Acompanhe cada conversa, organize os próximos contatos e cuide das parcerias.')), button('Cadastrar cliente', addClient, true)),
-      el('div', { class: 'crm-metrics' }, metrics.map(([label, total, note]) => el('div', { class: 'crm-metric' }, el('p', {}, label), el('strong', {}, total), el('span', {}, note)))),
+      el('div', { class: 'crm-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'RELACIONAMENTO · PIRITUR'), el('h1', {}, 'Clientes e parceiros'), el('p', {}, 'Acompanhe as parcerias e o próximo passo de cada contato.')), button('Cadastrar cliente', addClient, true)),
+      el('div', { class: 'crm-metrics' }, metrics.map(([label, total, note], index) => el('div', { class: 'crm-metric' }, el('div', { class: 'crm-metric-heading' }, el('p', {}, label), art(['clients', 'calendar', 'crm', 'city'][index])), el('strong', {}, total), el('span', {}, note)))),
       ...(selectedTenant ? [el('div', { class: 'crm-scope' }, el('span', {}, 'Espaço selecionado: ', el('strong', {}, scoped[0]?.tenantName || 'cliente')), button('Ver todos os clientes', clearScope))] : []),
       el('section', { class: 'crm-workspace', 'aria-labelledby': 'crm-pipeline-title' }, el('div', { class: 'crm-section-heading' }, el('div', {}, el('h2', { id: 'crm-pipeline-title' }, 'Seu fluxo de relacionamento'), el('p', {}, 'Escolha uma etapa para acompanhar os clientes.')), el('span', { class: 'crm-private-note' }, 'Uso interno da administração')), pipeline,
-        el('div', { class: 'crm-toolbar' }, field('Buscar relacionamento', query), field('Tipo de cadastro', personType), field('Parceria', partnership), field('Próximo contato', followUp)),
+        el('div', { class: 'crm-toolbar' }, field('Buscar relacionamento', query), extraFilters),
         el('div', { class: 'crm-results-bar' }, result, button('Limpar filtros', () => {
           query.value = ''; personType.value = ''; partnership.value = ''; followUp.value = ''; stage = '';
           stageButtons.forEach(([key, item]) => { item.classList.toggle('selected', !key); item.setAttribute('aria-pressed', String(!key)); });
@@ -74,6 +77,8 @@
     );
 
     function draw() {
+      const activeFilters = [personType.value, partnership.value, followUp.value].filter(Boolean).length;
+      extraFiltersLabel.textContent = activeFilters ? 'Mais filtros · ' + activeFilters + (activeFilters === 1 ? ' ativo' : ' ativos') : 'Mais filtros';
       const term = normalized(query.value.trim());
       const matches = scoped.filter(profile => {
         const search = [profile.tenantName, profile.legalName, profile.contactName, profile.email, profile.phone].map(normalized).join(' ');
@@ -99,13 +104,13 @@
         } catch (error) { toast(error.message, true); }
         finally { edit.disabled = false; }
       }, true);
-      return el('article', { class: 'crm-client-card' },
-        el('div', { class: 'crm-card-heading' }, el('span', { class: 'crm-avatar', 'aria-hidden': 'true' }, String(profile.tenantName || profile.legalName || 'C').trim().slice(0, 2).toLocaleUpperCase('pt-BR')), el('div', {}, el('h3', {}, profile.tenantName || profile.legalName), el('p', {}, profile.personType === 'pf' ? 'Pessoa física' : 'Pessoa jurídica', profile.legalName && profile.legalName !== profile.tenantName ? ' · ' + profile.legalName : ''))),
+      return el('article', { class: 'crm-client-card' + (due ? ' is-overdue' : '') },
+        el('div', { class: 'crm-card-heading' }, el('span', { class: 'crm-avatar', 'aria-hidden': 'true' }, art(profile.personType === 'pf' ? 'users' : 'clients') || String(profile.tenantName || 'C').trim().slice(0, 2).toLocaleUpperCase('pt-BR')), el('div', {}, el('h3', {}, profile.tenantName || profile.legalName), el('p', {}, profile.personType === 'pf' ? 'Pessoa física' : 'Pessoa jurídica', profile.legalName && profile.legalName !== profile.tenantName ? ' · ' + profile.legalName : ''))),
         el('div', { class: 'crm-card-badges' }, badge(stageLabel(profile.stage), 'stage-' + profile.stage), badge(profile.partnerStatus === 'active' ? 'Parceiro ativo' : 'Sem parceria ativa', profile.partnerStatus === 'active' ? 'partner' : ''), profile.partnerStatus === 'active' && profile.isFeatured ? badge('Destaque no início', 'featured') : null),
-        el('dl', { class: 'crm-contact-facts' }, fact('Contato', profile.contactName || 'Não informado'), fact('E-mail', profile.email || 'Não informado'), fact('Telefone', profile.phone || 'Não informado')),
-        el('div', { class: 'crm-next-contact' + (due ? ' overdue' : dueToday ? ' today' : '') }, el('span', {}, 'Próximo contato'), el('strong', {}, dateLabel(profile.nextContactDate)), due ? el('small', {}, 'Contato atrasado') : dueToday ? el('small', {}, 'Agendado para hoje') : null),
-        el('div', { class: 'crm-commercial-summary' }, el('div', {}, el('span', {}, 'Proposta · primeiros 12 meses'), el('strong', {}, money(profile.commercialTerms?.amountCents || (profile.personType === 'pf' ? 3000 : 6000)) + ' / mês')), profile.commercialTerms?.reviewDate ? el('small', {}, (profile.commercialTerms.reviewRequired ? 'Revisão comercial pendente desde ' : 'Revisão comercial em ') + dateLabel(profile.commercialTerms.reviewDate)) : el('small', {}, 'Informe a data de adesão para marcar a revisão anual.')),
-        el('div', { class: 'crm-payment-preference' }, el('span', {}, 'Pagamento preferido'), el('strong', {}, paymentLabel(profile.paymentMethod))),
+        profile.contactName || profile.phone || profile.email ? el('div', { class: 'crm-contact-brief' }, profile.contactName ? el('strong', {}, profile.contactName) : null, el('span', {}, profile.phone || profile.email || '')) : null,
+        profile.nextContactDate ? el('div', { class: 'crm-next-contact' + (due ? ' overdue' : dueToday ? ' today' : '') }, art('calendar'), el('span', {}, due ? 'Contato atrasado' : dueToday ? 'Contato hoje' : 'Próximo contato'), el('strong', {}, dateLabel(profile.nextContactDate))) : null,
+        el('div', { class: 'crm-commercial-summary' }, el('div', {}, el('span', {}, 'Proposta mensal'), el('strong', {}, money(profile.commercialTerms?.amountCents || (profile.personType === 'pf' ? 3000 : 6000)) + ' / mês'))),
+        el('details', { class: 'crm-client-details' }, el('summary', {}, 'Contato e condições'), el('dl', { class: 'crm-contact-facts' }, fact('Contato', profile.contactName || 'Não informado'), fact('E-mail', profile.email || 'Não informado'), fact('Telefone', profile.phone || 'Não informado'), fact('Próximo contato', dateLabel(profile.nextContactDate))), el('div', { class: 'crm-payment-preference' }, el('span', {}, 'Pagamento preferido'), el('strong', {}, paymentLabel(profile.paymentMethod))), el('p', { class: 'crm-review-note' }, 'Proposta para os primeiros 12 meses. ', profile.commercialTerms?.reviewDate ? (profile.commercialTerms.reviewRequired ? 'Revisão pendente desde ' : 'Revisão em ') + dateLabel(profile.commercialTerms.reviewDate) : 'A data de adesão define a revisão anual.')),
         el('div', { class: 'crm-card-actions' }, edit, button('Gerenciar assinatura', () => openBilling(profile.tenantId)))
       );
     }

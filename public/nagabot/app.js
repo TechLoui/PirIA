@@ -95,12 +95,14 @@
     renderChrome(); return true;
   }
   function renderChrome() {
+    $('app-view').dataset.role = isSuper() ? 'platform' : 'client';
     const tenant = selectedTenant(); $('sidebar-context').textContent = tenant?.name || 'Gestão da plataforma'; $('scope-label').textContent = tenant ? 'ESPAÇO DO CLIENTE' : 'GESTÃO DA PLATAFORMA';
     const picker = $('tenant-select'); picker.replaceChildren();
     if (isSuper()) picker.append(node('option', { value: '' }, 'Todos os clientes'));
     for (const t of state.tenants) picker.append(node('option', { value: t.id }, t.name + (t.status === 'suspended' ? ' · suspenso' : '')));
     if (!isSuper() && !state.tenants.length) picker.append(node('option', { value: '' }, 'Sem espaço liberado'));
     picker.value = state.selected;
+    picker.closest('.tenant-picker').hidden = !isSuper() && state.tenants.length < 2;
     const nav = $('navigation'); nav.replaceChildren();
     function group(label, pages) {
       const block = node('div', { class: 'nav-group' }, node('p', { class: 'nav-label' }, label));
@@ -124,7 +126,7 @@
   function section(title, subtitle = '') { return node('div', { class: 'section-title' }, node('h2', {}, title), subtitle ? node('p', {}, subtitle) : null); }
   function statusTag(status) { return status === 'active' ? tag('Ativo', 'green') : status === 'suspended' ? tag('Suspenso', 'red') : tag('Em preparação'); }
   async function renderPage() {
-    const ticket = ++state.ticket; const main = $('page-content'); main.setAttribute('aria-busy', 'true'); if (!main.childElementCount) main.replaceChildren(node('div', { class: 'loading-content', role: 'status' }, node('span', { class: 'loading-dot' }), 'Carregando sua central…')); hideError();
+    const ticket = ++state.ticket; const main = $('page-content'); const context = JSON.stringify([state.selected, state.page]); main.dataset.page = state.page; main.inert = true; main.setAttribute('aria-busy', 'true'); if (!main.childElementCount) main.replaceChildren(node('div', { class: 'loading-content', role: 'status' }, node('span', { class: 'loading-dot' }), 'Carregando sua central…')); hideError();
     try {
       let content;
       if (selectedTenant()?.status === 'suspended' && !isSuper() && (state.page !== 'assinatura' || !canManageTenant())) content = node('div', {}, heading('CONTA DA EMPRESA', 'Acesso suspenso.', 'Os módulos desta empresa estão temporariamente indisponíveis.'), empty('Fale com a equipe PirIA.', 'O administrador da empresa pode consultar o plano e verificar as informações de pagamento.', 'lock', canManageTenant() ? button('Consultar meu plano', () => navigate('assinatura'), 'primary') : null));
@@ -145,9 +147,9 @@
       } else if (['atendimento', 'leads', 'ia', 'whatsapp', 'propriedades', 'reservas', 'relatorios'].includes(state.page)) content = tenantWorkspacePage(state.page, ticket);
       else content = modulePage(state.page);
       if (ticket !== state.ticket || !state.session) return;
-      main.firstElementChild?.dispose?.(); main.replaceChildren(content);
-    } catch (error) { if (ticket !== state.ticket || !state.session) return; if (!main.childElementCount || main.querySelector('.loading-content')) main.replaceChildren(empty('Não foi possível carregar.', 'A central encontrou uma falha ao consultar os dados. Tente novamente em instantes.', 'clock', button('Tentar novamente', renderPage))); showError(error); }
-    finally { if (ticket === state.ticket) main.setAttribute('aria-busy', 'false'); }
+      main.firstElementChild?.dispose?.(); main.replaceChildren(content); main.dataset.context = context;
+    } catch (error) { if (ticket !== state.ticket || !state.session) return; if (!main.childElementCount || main.querySelector('.loading-content') || main.dataset.context !== context) { main.firstElementChild?.dispose?.(); main.replaceChildren(empty('Não foi possível carregar.', 'Tente novamente para consultar as informações desta área.', 'clock', button('Tentar novamente', renderPage))); } showError(error); }
+    finally { if (ticket === state.ticket) { main.setAttribute('aria-busy', 'false'); main.inert = false; } }
   }
   function platformAdminPage(page, management = null) {
     if (!window.PiriturAdmin) return empty('A central precisa ser atualizada.', 'Atualize a página para carregar o painel do Piritur.', 'clock', button('Atualizar página', () => location.reload(), 'primary'));
@@ -157,8 +159,8 @@
     } });
     if (page === 'overview') {
       const steps = [ ['01', 'broadcast', 'Enviar cadastro', 'Compartilhe o convite com o responsável.', () => navigate('comunicacoes')], ['02', 'users', 'Liberar acesso', 'Aprove o cadastro e gere o link de acesso.', () => navigate('clientes')], ['03', 'clients', 'Revisar o negócio', 'Confira apresentação, fotos e canais.', () => navigate(state.selected ? 'perfil' : 'clientes')], ['04', 'phone', 'Conectar o WhatsApp', 'Abra o cliente e conecte o número pelo QR Code.', () => navigate(state.selected ? 'whatsapp' : 'clientes')] ];
-      const guide = node('nav', { class: 'piritur-process', 'aria-label': 'Etapas para ativar um cliente' }, steps.map(([number,glyph,title,description,action]) => node('button', { type: 'button', class: 'piritur-process-step', onClick: action }, icon(glyph), node('span', {}, 'ETAPA ' + number), node('strong', {}, title), node('p', {}, description))));
-      content.insertBefore(guide, content.children[1] || null);
+      const guide = node('details', { class: 'piritur-onboarding-guide' }, node('summary', {}, icon('users'), node('span', {}, 'Como ativar um cliente'), node('small', {}, 'Ver etapas')), node('nav', { class: 'piritur-process', 'aria-label': 'Etapas para ativar um cliente' }, steps.map(([number,glyph,title,description,action]) => node('button', { type: 'button', class: 'piritur-process-step', onClick: action }, icon(glyph), node('span', {}, 'ETAPA ' + number), node('strong', {}, title), node('p', {}, description)))));
+      content.append(guide);
     }
     return content;
   }
@@ -185,15 +187,16 @@
   function tenantCard(t) {
     const enabled = Object.entries(modules).filter(([key]) => t.modules?.[key]);
     const reviewProfile = isSuper() && t.profileStatus === 'submitted';
-    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name)), reviewProfile ? tag('Perfil para revisar', 'amber') : null), node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Abrir espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'secondary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null, isSuper() && t.accessStatus === 'pending_access' ? button('Ativar acesso', () => openAccessInvite(t), 'secondary small') : null));
+    const moduleDetails = node('details', { class: 'tenant-capabilities' }, node('summary', {}, enabled.length + ' módulos disponíveis'), node('div', { class: 'tag-list' }, enabled.map(([, name]) => tag(name))));
+    return node('article', { class: 'card tenant-card' }, node('div', { class: 'tenant-card-top' }, node('span', { class: 'tenant-monogram' }, t.name?.slice(0, 2).toUpperCase() || 'P'), statusTag(t.status)), node('h2', {}, t.name), node('p', { class: 'tenant-mode' }, modeLabel(t.mode)), reviewProfile ? tag('Perfil para revisar', 'amber') : null, moduleDetails, node('div', { class: 'tenant-card-bottom' }, button(reviewProfile ? 'Revisar perfil' : 'Gerenciar espaço', () => { state.selected = t.id; navigate(reviewProfile ? 'perfil' : 'atendimento'); }, 'primary small'), isSuper() ? node('button', { type: 'button', class: 'text-button', onClick: () => openTenant(t) }, 'Configurar') : null, isSuper() && t.accessStatus === 'pending_access' ? button('Ativar acesso', () => openAccessInvite(t), 'secondary small') : null));
   }
   function clientsPage() {
     const query = node('input', { type: 'search', placeholder: 'Buscar cliente', 'aria-label': 'Buscar cliente' });
     const situation = select([['', 'Todos os clientes'], ['active', 'Ativos'], ['suspended', 'Suspensos']], ''); situation.setAttribute('aria-label', 'Situação do cliente');
-    const list = node('div', { class: 'grid-two pa-client-grid' });
-    function draw() { const term = query.value.trim().toLocaleLowerCase('pt-BR'), tenants = state.tenants.filter(tenant => (!situation.value || tenant.status === situation.value) && (!term || tenant.name?.toLocaleLowerCase('pt-BR').includes(term))); list.replaceChildren(...tenants.map(tenantCard)); if (!tenants.length) list.append(empty(state.tenants.length ? 'Nenhum cliente nesta seleção.' : 'Seu primeiro cliente começa aqui.', state.tenants.length ? 'Ajuste a busca ou a situação para encontrar o cliente.' : 'Cadastre a empresa, escolha os módulos e prepare seu espaço no Piritur.', 'clients', button('Adicionar cliente', () => openTenant(), 'primary'))); }
+    const list = node('div', { class: 'grid-two pa-client-grid' }), count = node('p', { class: 'clients-result-count', role: 'status', 'aria-live': 'polite' });
+    function draw() { const term = query.value.trim().toLocaleLowerCase('pt-BR'), tenants = state.tenants.filter(tenant => (!situation.value || tenant.status === situation.value) && (!term || tenant.name?.toLocaleLowerCase('pt-BR').includes(term))); count.textContent = tenants.length + (tenants.length === 1 ? ' negócio nesta seleção' : ' negócios nesta seleção'); list.replaceChildren(...tenants.map(tenantCard)); if (!tenants.length) list.append(empty(state.tenants.length ? 'Nenhum cliente nesta seleção.' : 'Seu primeiro cliente começa aqui.', state.tenants.length ? 'Ajuste a busca ou a situação para encontrar o cliente.' : 'Cadastre a empresa, escolha os módulos e prepare seu espaço no Piritur.', 'clients', button('Adicionar cliente', () => openTenant(), 'primary'))); }
     query.addEventListener('input', draw); situation.addEventListener('change', draw); draw();
-    return node('div', { class: 'pa-clients-page' }, heading('CLIENTES DO PIRITUR', 'Cada negócio, seu espaço.', 'Gerencie os cadastros, as permissões e os módulos disponíveis para cada empresa.', [button('Adicionar cliente', () => openTenant(), 'primary')]), node('div', { class: 'pa-client-toolbar' }, query, situation), list);
+    return node('div', { class: 'pa-clients-page' }, heading('CLIENTES DO PIRITUR', 'Negócios do PiriTur.', 'Organize os acessos e acompanhe o cadastro de cada parceiro.', [button('Adicionar cliente', () => openTenant(), 'primary')]), node('div', { class: 'pa-client-toolbar' }, query, situation), count, list);
   }
   function usersPage() {
     const rows = state.users.map(user => node('tr', {}, node('td', {}, node('strong', {}, user.email || 'Usuário sem e-mail'), node('small', {}, user.uid)), node('td', {}, user.platformRole === 'superadmin' ? 'Administrador geral' : 'Equipe do cliente'), node('td', {}, Object.entries(user.memberships || {}).length + ' espaço(s)'), node('td', {}, statusTag(user.status)), node('td', {}, button('Editar acesso', () => openUser(user), 'secondary small'))));
