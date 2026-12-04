@@ -8,6 +8,8 @@ import { createCatalogueService } from './catalogue.js';
 import { createGooglePlacesAdapter } from './places.js';
 import { requireSuperadmin, resolveActor } from './policy.js';
 import { createTenantProfileService } from './profile.js';
+import { createTenantOnboardingService } from './tenant-onboarding.js';
+import { createProfileAiRevisionService } from './profile-ai-revisions.js';
 import { createPlatformBillingService } from './billing.js';
 import { createConfiguredPublicChat } from './public-chat.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
@@ -25,7 +27,7 @@ import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -38,6 +40,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicChat = createConfiguredPublicChat({ catalogue, ...publicChatOptions });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
+  const tenantOnboarding = createTenantOnboardingService({ repository });
+  const profileAiRevisions = createProfileAiRevisionService({ ...profileAiRevisionOptions, repository });
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
   const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, whatsapp: tenantWhatsApp });
@@ -135,6 +139,10 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   }));
   api.get('/tenants/:id/state', run(async (req, res) => res.json(await service.tenantState(req.actor, req.params.id))));
   api.get('/tenants/:id/profile', run(async (req, res) => res.json({ profile: await profiles.get(req.actor, req.params.id) })));
+  api.get('/tenants/:id/onboarding', run(async (req, res) => res.json(await tenantOnboarding.get(req.actor, req.params.id))));
+  api.post('/tenants/:id/onboarding/:requestId/ack', run(async (req, res) => res.json(await tenantOnboarding.acknowledge(req.actor, req.params.id, req.params.requestId, req.body))));
+  api.post('/tenants/:id/profile/ai-revisions/preview', run(async (req, res) => res.json(await profileAiRevisions.preview(req.actor, req.params.id, req.body))));
+  api.post('/tenants/:id/profile/ai-revisions/:revisionId/apply', run(async (req, res) => res.json(await profileAiRevisions.apply(req.actor, req.params.id, req.params.revisionId, req.body))));
   api.get('/tenants/:id/media', run(async (req, res) => res.json(await tenantMedia.list(req.actor, req.params.id))));
   api.post('/tenants/:id/media/:mid/attach', run(async (req, res) => res.json(await tenantMedia.attach(req.actor, req.params.id, req.params.mid, req.body))));
   api.post('/tenants/:id/media/:mid/detach', run(async (req, res) => res.json(await tenantMedia.detach(req.actor, req.params.id, req.params.mid, req.body))));
@@ -236,5 +244,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, profiles, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
+  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, publication };
 }

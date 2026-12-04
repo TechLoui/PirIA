@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createMemoryPlatformRecords, createFirestorePlatformRecords } from './platform-records.js';
 import { createMemoryTenantRecords, createFirestoreTenantRecords } from './tenant-records.js';
 import { createMemoryTenantAiBudget, createFirestoreTenantAiBudget } from './tenant-ai-budget.js';
+import { createMemoryProfileAiRevisions, createFirestoreProfileAiRevisions } from './profile-ai-revisions-records.js';
 import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
 import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
 
@@ -251,6 +252,7 @@ export function createMemoryRepository() {
     ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
+    ...createMemoryProfileAiRevisions({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAccessRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord, getRegistration: platformRecords.getClientRegistration }),
     publicChatUsageAvailable: false,
     async listPublicChatUsage(options) { publicChatRange(options); return []; },
@@ -380,6 +382,7 @@ export function createFirestoreRepository(db) {
     ...createFirestoreCatalogueTriageRecords({ db, root }),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),
+    ...createFirestoreProfileAiRevisions({ db, root, record }),
     ...createFirestoreTenantAccessRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     getTenant: id => read(tenant(id), tenantRecord), listTenants: () => list(root.collection('tenants'), tenantRecord),
     publishTenantProfile(id, { actorUid, expectedVersion, build }) { return db.runTransaction(async tx => {
