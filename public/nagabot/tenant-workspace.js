@@ -39,7 +39,7 @@
     const base='/tenants/'+encodeURIComponent(tenant.id)+'/workspace';
     const [glyph,title,description]=PAGE[page] || PAGE.overview;
     let disposed=false,loadTicket=0,detailTicket=0,dialogTicket=0,loading=false,pollTimer,selectedConversation='',connection={status:'disconnected'},data={};
-    let range=monthRange(),profileEditor,conversationOpen=false;const replyDrafts=new Map();
+    let range=monthRange(),profileEditor,bookingCard,conversationOpen=false;const replyDrafts=new Map();
     const active=()=>!disposed&&isCurrent();
     const headingActions=el('div',{class:'tw-heading-actions'});
     const notice=el('div',{class:'tw-error',role:'alert',hidden:true});
@@ -69,7 +69,7 @@
         else if(page==='propriedades')dynamic.replaceChildren(propertiesView(data.properties||[]));
         else if(page==='reservas')dynamic.replaceChildren(requestsView(data.requests||[],data.properties||[]));
         else if(page==='ia')dynamic.replaceChildren(aiView(data));
-        else if(page==='whatsapp'){connection=data.connection||{status:'disconnected'};dynamic.replaceChildren(whatsappView());pollConnection();}
+        else if(page==='whatsapp'){connection=data.connection||{status:'disconnected'};drawWhatsApp();pollConnection();}
         else dynamic.replaceChildren(conversationsView(data.conversations||[]));
       }catch(error){if(active()&&ticket===loadTicket){showError(error);if(dynamic.querySelector('.tw-loading'))dynamic.replaceChildren(empty('Os dados não carregaram.','Confira a conexão e tente atualizar.','plug',button('Tentar novamente',()=>load(),true)));}}
       finally{loading=false;if(active()&&ticket===loadTicket){refresh.disabled=false;root.setAttribute('aria-busy','false');}}
@@ -219,6 +219,10 @@
       previewForm.addEventListener('submit',async event=>{event.preventDefault();if(testing||!isAdmin||!active())return;if(!message.checkValidity()){message.reportValidity();return;}testing=true;submit.disabled=true;answer.replaceChildren(el('p',{class:'tw-typing',role:'status'},'A PirIA está preparando a resposta…'));try{const response=await api(base+'/ai/preview',{method:'POST',data:{message:message.value.trim(),requestId:previewId}});if(!active())return;if(typeof response.reply!=='string')throw new Error('Não foi possível interpretar a resposta.');answer.replaceChildren(el('article',{class:'tw-ai-answer'},el('div',{},art('brain'),el('strong',{},'PirIA · prévia')),el('p',{},response.reply),el('small',{},'Resposta de teste. Não enviada a nenhum cliente.')));previewId=requestId();}catch(failure){if(active())answer.replaceChildren(el('p',{class:'tw-form-error',role:'alert'},failure.message));}finally{testing=false;submit.disabled=!isAdmin;}});
       return el('div',{class:'tw-ai-grid'},aiRevisions||null,config,el('section',{class:'tw-card tw-ai-preview'},el('div',{class:'tw-section-heading'},el('div',{},el('h2',{},'Converse antes de publicar.'),el('p',{},'Uma prévia com as orientações do seu estabelecimento.')),art('chat')),el('p',{class:'tw-note'},'Cada teste faz uma consulta à IA e conta no limite configurado. Abrir esta tela não gera consultas.'),previewForm,answer));
     }
+    function drawWhatsApp(){
+      if(!bookingCard&&tenant.mode==='hospedagem'&&tenant.modules?.reservas===true)bookingCard=window.PiriturBookingNotifications?.create({api,tenant,canEdit:isAdmin,isCurrent:active,dialog,toast});
+      dynamic.replaceChildren(...[whatsappView(),bookingCard].filter(Boolean));
+    }
     function whatsappView(){
       const status=connection.status||'disconnected',labels={connected:'Conectado',connecting:'Conectando',qr:'Aguardando leitura do QR',disconnected:'Desconectado',error:'Conferir conexão'};
       const qr=typeof connection.qrDataUrl==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(connection.qrDataUrl)&&connection.qrDataUrl.length<200000?connection.qrDataUrl:'';
@@ -227,10 +231,10 @@
       return el('section',{class:'tw-card tw-whatsapp'},el('div',{class:'tw-whatsapp-copy'},art('phone'),badge(labels[status]||'Conferir conexão',status==='connected'?'positive':'warm'),el('h2',{},status==='connected'?'Seu número está conectado.':'Converse pelo número da empresa.'),el('p',{},connection.phoneMasked?'Número: '+connection.phoneMasked:'Uma sessão exclusiva, separada dos demais negócios do PiriTur.'),el('ol',{class:'tw-connection-steps'},el('li',{},'Abra Aparelhos conectados no WhatsApp.'),el('li',{},'Toque em Conectar aparelho.'),el('li',{},'Leia o QR Code desta tela.')),connection.lastError?el('p',{class:'tw-form-error'},connection.lastError):null,actions,!isAdmin?el('p',{class:'tw-footnote'},'Peça à administração da empresa para conectar ou desconectar o número.'):null),el('div',{class:'tw-qr'},qr?el('img',{src:qr,alt:'QR Code do WhatsApp da empresa',width:280,height:280}):el('div',{},art(status==='connected'?'chat':'phone'),el('strong',{},status==='connected'?'WhatsApp conectado':status==='connecting'?'Preparando o QR Code…':'Seu QR Code aparece aqui'),el('p',{},'As conversas recebidas ficam na aba Atendimento.'))));
     }
     let pollGeneration=0;
-    function pollConnection(){clearTimeout(pollTimer);const generation=++pollGeneration;if(!['connecting','qr'].includes(connection.status)||!active()||document.hidden)return;let remaining=30;const tick=async()=>{if(generation!==pollGeneration||!active()||!root.isConnected||document.hidden||remaining--<=0)return;try{const result=await api(base+'/whatsapp');if(generation!==pollGeneration||!active())return;connection=result.connection||connection;dynamic.replaceChildren(whatsappView());if(['connecting','qr'].includes(connection.status))pollTimer=setTimeout(tick,4000);}catch{if(generation===pollGeneration&&active())pollTimer=setTimeout(tick,6000);}};pollTimer=setTimeout(tick,4000);}
+    function pollConnection(){clearTimeout(pollTimer);const generation=++pollGeneration;if(!['connecting','qr'].includes(connection.status)||!active()||document.hidden)return;let remaining=30;const tick=async()=>{if(generation!==pollGeneration||!active()||!root.isConnected||document.hidden||remaining--<=0)return;try{const result=await api(base+'/whatsapp');if(generation!==pollGeneration||!active())return;connection=result.connection||connection;drawWhatsApp();if(['connecting','qr'].includes(connection.status))pollTimer=setTimeout(tick,4000);}catch{if(generation===pollGeneration&&active())pollTimer=setTimeout(tick,6000);}};pollTimer=setTimeout(tick,4000);}
     const resumeQr=()=>{if(page==='whatsapp'&&active())pollConnection();};
     if(page==='whatsapp')document.addEventListener?.('visibilitychange',resumeQr);
-    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
+    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();bookingCard?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
     queueMicrotask(()=>{if(active())load();});return root;
   }
   window.PiriturTenantWorkspace=Object.freeze({create});

@@ -23,12 +23,14 @@ import { createTenantAccessService } from './tenant-access.js';
 import { createTenantMediaService } from './tenant-media.js';
 import { createTenantBrandingService } from './tenant-branding.js';
 import { createTenantWorkspaceService } from './tenant-workspace.js';
+import { createTenantBookingNotifications } from './booking-notifications.js';
+import { createBookingNotificationSettingsService } from './booking-notification-settings.js';
 import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -46,6 +48,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
   const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const tenantBranding = createTenantBrandingService({ repository, storage: tenantMediaStorage, publicUrl });
+  const bookingNotifications = createTenantBookingNotifications({ repository, whatsapp: tenantWhatsApp, verifyBooking: bookingNotificationVerifier });
+  const bookingNotificationSettings = createBookingNotificationSettingsService({ repository, notifications: bookingNotifications, whatsapp: tenantWhatsApp });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, pms: tenantPms, whatsapp: tenantWhatsApp });
   const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const crm = createTenantCrmService({ repository, vault });
@@ -182,6 +186,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.patch('/tenants/:id/workspace/requests/:requestId', run(async (req, res) => res.json(await workspace.saveRequest(req.actor, req.params.id, req.params.requestId, req.body))));
   api.post('/tenants/:id/workspace/ai/preview', rateLimit({ windowMs: 60_000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false }), run(async (req, res) => res.json(await workspace.preview(req.actor, req.params.id, req.body))));
   api.get('/tenants/:id/workspace/whatsapp', run(async (req, res) => res.json(await workspace.whatsappStatus(req.actor, req.params.id))));
+  api.get('/tenants/:id/workspace/booking-notifications', run(async (req, res) => res.json(await bookingNotificationSettings.get(req.actor, req.params.id))));
+  api.put('/tenants/:id/workspace/booking-notifications', run(async (req, res) => res.json(await bookingNotificationSettings.save(req.actor, req.params.id, req.body))));
   api.post('/tenants/:id/workspace/whatsapp/connect', run(async (req, res) => res.json(await workspace.connectWhatsApp(req.actor, req.params.id, req.body))));
   api.post('/tenants/:id/workspace/whatsapp/disconnect', run(async (req, res) => res.json(await workspace.connectWhatsApp(req.actor, req.params.id, req.body, true))));
   api.get('/tenants/:id/workspace/report.pdf', run(async (req, res) => { const report = await workspace.dashboard(req.actor, req.params.id, req.query); const actor = await resolveActor(repository, req.actor); if (actor.platformRole !== 'superadmin' && !(await repository.getTenant(req.params.id))?.modules?.relatorios) return res.status(403).json({ error: 'Módulo não habilitado.', code: 'module_disabled' }); if (!tenantReport) throw Object.assign(new Error('Exportação indisponível.'), { status: 503, code: 'report_unavailable' }); res.set({ 'Content-Type': 'application/pdf', 'Content-Disposition': 'attachment; filename="PiriTur-relatorio.pdf"', 'Cache-Control': 'private, no-store' }).send(await tenantReport(report)); }));
@@ -255,5 +261,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication };
+  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }
