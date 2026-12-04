@@ -1,0 +1,58 @@
+{
+  "checkedAt": "2026-12-04",
+  "method": "bounded-public-web-research",
+  "entries": [
+    {
+      "proposedId": "cachoeira-macaco-candidata",
+      "name": "Cachoeira do Macaco — referência cartográfica",
+      "category": "passeios",
+      "brief": "Referência cartográfica de uma queda d’água em Pirenópolis. O canal consultado não confirma operador nem acesso para visitação.",
+      "location": {"latitude": -15.81069, "longitude": -48.96871},
+      "sources": [{"url": "https://supertur.com.br/atrativo/cachoeira-do-macaco-pirenopolis-go", "title": "SuperTur — referência cartográfica da Cachoeira do Macaco", "checkedAt": "2026-12-04", "method": "web_page_read", "facts": ["Nome, município e coordenadas atribuídos ao OpenStreetMap; visitação não comprovada."]}],
+      "needReview": true,
+      "reviewReasons": ["Faltam operador, canal de contato e autorização de acesso atuais."],
+      "suggestedAction": "draft_candidate"
+    },
+    {
+      "proposedId": "pesquisa-cachoeira-santa",
+      "name": "Cachoeira da Santa — referência cartográfica",
+      "category": "passeios",
+      "brief": "Queda d’água registrada em fonte cartográfica no município de Pirenópolis. A pesquisa não comprova condições ou autorização de visitação.",
+      "location": {"latitude": -15.78717, "longitude": -48.87229},
+      "sources": [{"url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/cachoeira-da-santa-10m/", "title": "Ecoviagem — referência da Cachoeira da Santa baseada em OpenStreetMap", "checkedAt": "2026-12-04", "method": "web_page_read", "facts": ["Nome, município e coordenadas; não há relato de visitação confirmado."]}],
+      "needReview": true,
+      "reviewReasons": ["Faltam operador, canal de contato e autorização de acesso atuais."],
+      "suggestedAction": "draft_candidate"
+    },
+    {
+      "proposedId": "pesquisa-espumao",
+      "name": "Espumão — referência cartográfica",
+      "category": "passeios",
+      "brief": "Nome de queda d’água relacionado no inventário cartográfico de Pirenópolis consultado. A localização exata e a visitação precisam de confirmação.",
+      "sources": [{"url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/", "title": "Ecoviagem — inventário de nomes cartográficos do município", "checkedAt": "2026-12-04", "method": "web_page_read", "facts": ["Nome Espumão listado entre quedas mapeadas dentro da divisa municipal; não comprova operação turística."]}],
+      "needReview": true,
+      "reviewReasons": ["Somente pista cartográfica; não há canal próprio, acesso ou operação confirmados."],
+      "suggestedAction": "draft_candidate"
+    },
+    {
+      "proposedId": "pesquisa-lajes",
+      "name": "Lajes — referência cartográfica",
+      "category": "passeios",
+      "brief": "Nome de queda d’água presente no inventário cartográfico de Pirenópolis consultado. Não há confirmação de operação turística.",
+      "sources": [{"url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/", "title": "Ecoviagem — inventário de nomes cartográficos do município", "checkedAt": "2026-12-04", "method": "web_page_read", "facts": ["Nome Lajes listado entre quedas mapeadas dentro da divisa municipal; não comprova visitação."]}],
+      "needReview": true,
+      "reviewReasons": ["Não confundir por nome com a Cachoeira da Laje do Paraíso; identidade e acesso ainda precisam de comprovação."],
+      "suggestedAction": "draft_candidate"
+    }
+  ],
+  "omniEnrichment": {
+    "id": "cachoeira-omni-candidata",
+    "location": {"latitude": -15.84364, "longitude": -48.88917},
+    "source": {"url": "https://mapcarta.com/pt/N8207966749", "title": "Mapcarta/OpenStreetMap — nó 8207966749, Cachoeira Omni", "checkedAt": "2026-12-04"},
+    "note": "Referência cartográfica não comprova visitação. A pesquisa acadêmica localizada menciona acesso restrito à comunidade; não indicar como passeio aberto sem confirmação do responsável."
+  },
+  "excluded": [
+    {"name": "Tombador / Jenipapo", "reason": "Os resultados encontrados remetem a outros municípios; não cadastrar como cachoeiras de Pirenópolis."},
+    {"name": "Salto Corumbá", "reason": "Atrativo de município vizinho; não incluir na base exclusiva de Pirenópolis."}
+  ]
+}

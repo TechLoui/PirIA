@@ -1,18 +1,18 @@
 {
-  "total": 1451,
+  "total": 1469,
   "researchedRevisions": 262,
-  "published": 130,
-  "draft": 1321,
+  "published": 136,
+  "draft": 1333,
   "withMaps": 46,
-  "withCoordinates": 11,
+  "withCoordinates": 14,
   "photos": 118,
   "photosApproved": 3,
   "categories": {
     "servicos": 354,
-    "gastronomia": 323,
+    "gastronomia": 325,
     "compras": 204,
     "hospedagem": 427,
-    "passeios": 143
+    "passeios": 159
   },
   "mergedDuplicates": 387,
   "duplicates": [

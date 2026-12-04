@@ -1,7 +1,7 @@
 {
   "city": "Pirenópolis",
   "state": "GO",
-  "verifiedAt": "2026-12-03",
+  "verifiedAt": "2026-12-04",
   "businesses": [
     {
       "id": "geo-1083dd704e4f5c7c9c28",
@@ -5861,6 +5861,41 @@
       "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
     },
     {
+      "id": "paraiso-cachoeira-laje",
+      "name": "Cachoeira da Laje — Complexo Paraíso",
+      "category": "passeios",
+      "summary": "Queda do Córrego Araras, na Várzea do Lobo, integrante do Complexo Paraíso. O operador descreve uma trilha de aproximadamente 2,3 km e informa que fica desativada no período seco. Confirme a abertura no canal do complexo.",
+      "address": "Complexo Paraíso, acesso pela GO-338 — zona rural de Pirenópolis, GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeiraspirenopolis.com.br/",
+      "instagram": "",
+      "phone": "+55 62 99938-5490",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+          "title": "Pesquisa documental — cachoeiraspirenopolis.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Paraíso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira da Laje. Integra o cadastro cachoeira-paraiso; não representa outro operador ou outra bilheteria."
+    },
+    {
       "id": "cachoeira-pedra-furada-candidata",
       "name": "Cachoeira da Pedra Furada — referência municipal",
       "category": "passeios",
@@ -5894,6 +5929,78 @@
       ],
       "tenantId": null,
       "internalNotes": "Manter em rascunho. Uma referência em mapa institucional não comprova livre acesso nem operação comercial atual. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "bonsucesso-cachoeira-pedreira",
+      "name": "Cachoeira da Pedreira — Complexo Bonsucesso",
+      "category": "passeios",
+      "summary": "Queda integrante do circuito Bonsucesso, com presença de pedras junto ao poço e à queda. O acesso e as orientações de visitação são os do operador da Fazenda Bonsucesso.",
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "instagram": "",
+      "phone": "+55 62 98101-5697",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Bonsucesso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira da Pedreira. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
+    },
+    {
+      "id": "pesquisa-cachoeira-santa",
+      "name": "Cachoeira da Santa — referência cartográfica",
+      "category": "passeios",
+      "summary": "Queda d’água registrada em fonte cartográfica no município de Pirenópolis. A pesquisa não comprova condições ou autorização de visitação.",
+      "address": "",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": {
+        "latitude": -15.78717,
+        "longitude": -48.87229
+      },
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/cachoeira-da-santa-10m/",
+          "title": "Ecoviagem — referência da Cachoeira da Santa baseada em OpenStreetMap",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Faltam operador, canal de contato e autorização de acesso atuais."
     },
     {
       "id": "geo-3ef5ad5391d5fee8734d",
@@ -6015,6 +6122,77 @@
       "internalNotes": "Coordenada e link de mapa extraídos do canal próprio. A URL de WhatsApp no site tem numeração abreviada diferente do contato no inventário estadual; não foi promovida como WhatsApp válido. Telefone preservado da fonte institucional. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
     },
     {
+      "id": "bonsucesso-cachoeira-acude",
+      "name": "Cachoeira do Açude — Complexo Bonsucesso",
+      "category": "passeios",
+      "summary": "Uma das seis quedas do circuito da Fazenda Bonsucesso, em Pirenópolis. O operador descreve um poço de menor profundidade. O acesso e as regras de visitação são os do complexo.",
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "instagram": "",
+      "phone": "+55 62 98101-5697",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Bonsucesso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira do Açude. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
+    },
+    {
+      "id": "veredas-cachoeira-alaor",
+      "name": "Cachoeira do Alaor — referência em Veredas",
+      "category": "passeios",
+      "summary": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+      "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Veredas",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira do Alaor. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
+    },
+    {
       "id": "abade-cachoeira-canion",
       "name": "Cachoeira do Cânion — Reserva do Abade",
       "category": "passeios",
@@ -6048,6 +6226,42 @@
       ],
       "tenantId": null,
       "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "veredas-cachoeira-casulo",
+      "name": "Cachoeira do Casulo — referência em Veredas",
+      "category": "passeios",
+      "summary": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+      "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Veredas",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira do Casulo. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
     },
     {
       "id": "cachoeira-caxiri-capela",
@@ -6180,6 +6394,42 @@
       "internalNotes": ""
     },
     {
+      "id": "veredas-cachoeira-encanto",
+      "name": "Cachoeira do Encanto — referência em Veredas",
+      "category": "passeios",
+      "summary": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+      "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Veredas",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira do Encanto. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
+    },
+    {
       "id": "abade-cachoeira-landi",
       "name": "Cachoeira do Landi — Reserva do Abade",
       "category": "passeios",
@@ -6299,6 +6549,113 @@
       ],
       "tenantId": null,
       "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "paraiso-cachoeira-lobo",
+      "name": "Cachoeira do Lobo — Complexo Paraíso",
+      "category": "passeios",
+      "summary": "Queda integrante do Complexo Paraíso, na região da Várzea do Lobo. O canal próprio descreve uma trilha de aproximadamente 2 km entre vegetação do Cerrado; a visita segue as regras do complexo.",
+      "address": "Complexo Paraíso, acesso pela GO-338 — zona rural de Pirenópolis, GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeiraspirenopolis.com.br/",
+      "instagram": "",
+      "phone": "+55 62 99938-5490",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+          "title": "Pesquisa documental — cachoeiraspirenopolis.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Paraíso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira do Lobo. Integra o cadastro cachoeira-paraiso; não representa outro operador ou outra bilheteria."
+    },
+    {
+      "id": "cachoeira-macaco-candidata",
+      "name": "Cachoeira do Macaco — referência cartográfica",
+      "category": "passeios",
+      "summary": "Referência cartográfica de uma queda d’água em Pirenópolis. O canal consultado não confirma operador nem acesso para visitação.",
+      "address": "",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": {
+        "latitude": -15.81069,
+        "longitude": -48.96871
+      },
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://supertur.com.br/atrativo/cachoeira-do-macaco-pirenopolis-go",
+          "title": "SuperTur — referência cartográfica da Cachoeira do Macaco",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Faltam operador, canal de contato e autorização de acesso atuais."
+    },
+    {
+      "id": "bonsucesso-cachoeira-palmito",
+      "name": "Cachoeira do Palmito — Complexo Bonsucesso",
+      "category": "passeios",
+      "summary": "Queda do circuito da Fazenda Bonsucesso, com vegetação ao redor do poço apresentado no canal próprio. A visitação e a estrutura de apoio são administradas pelo mesmo complexo.",
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "instagram": "",
+      "phone": "+55 62 98101-5697",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Bonsucesso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira do Palmito. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
     },
     {
       "id": "cachoeira-do-rosario",
@@ -6660,6 +7017,42 @@
       "internalNotes": "Candidato cartográfico sem conferência individual. Confirmar categoria, contato e funcionamento. Site e ponto propostos pelo diretório não foram tratados como canais oficiais ou coordenadas verificadas. Fonte original: overture:63e58899-24a2-460e-aadb-7cde74126219. Licença: CDLA-Permissive-2.0. Crédito: Overture Maps Foundation; meta."
     },
     {
+      "id": "veredas-cachoeira-esmeralda",
+      "name": "Cachoeira Esmeralda — referência em Veredas",
+      "category": "passeios",
+      "summary": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+      "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Veredas",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira Esmeralda. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
+    },
+    {
       "id": "geo-819f36113e96afa2f10a",
       "name": "Cachoeira Lagoa Azul",
       "category": "passeios",
@@ -6698,6 +7091,41 @@
       ],
       "tenantId": null,
       "internalNotes": "Candidato cartográfico sem conferência individual. Confirmar categoria, contato e funcionamento. Site e ponto propostos pelo diretório não foram tratados como canais oficiais ou coordenadas verificadas. Fonte original: overture:b42b2612-8666-4fb2-bb8c-03a7262b3aae. Licença: CDLA-Permissive-2.0. Crédito: Overture Maps Foundation; meta."
+    },
+    {
+      "id": "bonsucesso-cachoeira-landi",
+      "name": "Cachoeira Landi — Complexo Bonsucesso",
+      "category": "passeios",
+      "summary": "Queda integrante do circuito da Fazenda Bonsucesso. O operador informa que não há poço para banho; a visita faz parte do percurso pelas seis cachoeiras do complexo.",
+      "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "https://cachoeirasbonsucesso.com.br/",
+      "instagram": "",
+      "phone": "+55 62 98101-5697",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+          "title": "Pesquisa documental — cachoeirasbonsucesso.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "2026-12-04",
+      "publicationStatus": "published",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Bonsucesso"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Nomes relacionados nas fontes: Cachoeira Landi. Integra o cadastro cachoeiras-bonsucesso; não representa outro operador ou outra bilheteria."
     },
     {
       "id": "mapa-meia-lua",
@@ -6803,6 +7231,48 @@
       ],
       "tenantId": null,
       "internalNotes": "Integrante de complexo: este ponto não representa operador ou bilheteria independente. Contato e acesso pertencem ao atrativo principal; não presumir disponibilidade ou reserva autônoma. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "cachoeira-omni-candidata",
+      "name": "Cachoeira Omni — referência histórica",
+      "category": "passeios",
+      "summary": "Referência de queda d’água no inventário turístico estadual de Pirenópolis de 2012.",
+      "address": "Estrada dos Pireneus — localização histórica",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": {
+        "latitude": -15.84364,
+        "longitude": -48.88917
+      },
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2023/12/Inventario-Turistico-de-Pirenopolis-2012.pdf",
+          "title": "Pesquisa documental — goias.gov.br",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://mapcarta.com/pt/N8207966749",
+          "title": "Mapcarta/OpenStreetMap — nó 8207966749, Cachoeira Omni",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Registro de 2012 comprova referência histórica, não visitação ou operador atuais. Referência cartográfica não comprova visitação. A pesquisa acadêmica localizada menciona acesso restrito à comunidade; não indicar como passeio aberto sem confirmação do responsável. Nomes relacionados nas fontes: Cachoeira da Comunidade Omni."
     },
     {
       "id": "cachoeira-paraiso",
@@ -7111,6 +7581,42 @@
       ],
       "tenantId": null,
       "internalNotes": "Manter em rascunho. Uma referência em mapa institucional não comprova livre acesso nem operação comercial atual. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "veredas-cachoeira-toca-onca",
+      "name": "Cachoeira Toca da Onça — referência em Veredas",
+      "category": "passeios",
+      "summary": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+      "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+          "title": "Pesquisa documental — pirenopolisturismo.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "integra complexo",
+        "Complexo Veredas",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador. Não confundir cachoeira homônima com atrativos de outras cidades. Nomes relacionados nas fontes: Cachoeira Toca da Onça. Integra o cadastro cachoeiras-veredas; não representa outro operador ou outra bilheteria."
     },
     {
       "id": "mapa-usina-velha",
@@ -17292,6 +17798,39 @@
       "internalNotes": "Candidato cartográfico sem conferência individual. Confirmar categoria, contato e funcionamento. Site e ponto propostos pelo diretório não foram tratados como canais oficiais ou coordenadas verificadas. Fonte original: overture:f967ac44-74fc-4778-b156-b45fba361554. Licença: CDLA-Permissive-2.0. Crédito: Overture Maps Foundation; meta. Lote 4: identidade e resumo revisados na página editorial individual; contatos e canais sugeridos ainda exigem confirmação no próprio negócio. Não foram importados notas, avaliações, preços, horários ou coordenadas do portal."
     },
     {
+      "id": "research-emporio-da-rua",
+      "name": "Empório da Rua",
+      "category": "gastronomia",
+      "summary": "Restaurante de cozinha italiana com massas artesanais, pizzas e vinhos, referido na Rua do Lazer.",
+      "address": "Rua Nossa Senhora do Rosário, Centro, Pirenópolis, GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "https://www.instagram.com/emporiodarua.piri/",
+      "phone": "+5561991616188",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://curtamais.com.br/pirenopolis/2025/10/21/pirenopolis-restaurantes-2/",
+          "title": "Pesquisa documental — curtamais.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Matéria de festival de outubro de2025; não importar promoção, valores ou horários como atuais. Não confirmado o número da porta; perfil Instagram indicado pela matéria não foi acessível à ferramenta. Não confundir com Empório do Cerrado nem Armazém da Rua."
+    },
+    {
       "id": "geo-e0c0efafee8d4297c7df",
       "name": "Empório Distribuidora Arraial Meia Ponte",
       "category": "compras",
@@ -18454,6 +18993,40 @@
       ],
       "tenantId": null,
       "internalNotes": "Oferta de experiência distinta da ficha de hospedagem Pousada Espaço Hípico Bonsucesso. Não afirmar agenda de cavalgadas ou funcionamento sem confirmação própria. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    },
+    {
+      "id": "pesquisa-espumao",
+      "name": "Espumão — referência cartográfica",
+      "category": "passeios",
+      "summary": "Nome de queda d’água relacionado no inventário cartográfico de Pirenópolis consultado. A localização exata e a visitação precisam de confirmação.",
+      "address": "",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/",
+          "title": "Ecoviagem — inventário de nomes cartográficos do município",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Somente pista cartográfica; não há canal próprio, acesso ou operação confirmados."
     },
     {
       "id": "guia-esquina-pitoresco",
@@ -25093,6 +25666,40 @@
       ],
       "tenantId": null,
       "internalNotes": "Candidato cartográfico sem conferência individual. Confirmar categoria, contato e funcionamento. Site e ponto propostos pelo diretório não foram tratados como canais oficiais ou coordenadas verificadas. Fonte original: overture:a9ea7ed1-baf0-4de7-bf1e-101ff64ac6f7. Licença: CDLA-Permissive-2.0. Crédito: Overture Maps Foundation; meta."
+    },
+    {
+      "id": "pesquisa-lajes",
+      "name": "Lajes — referência cartográfica",
+      "category": "passeios",
+      "summary": "Nome de queda d’água presente no inventário cartográfico de Pirenópolis consultado. Não há confirmação de operação turística.",
+      "address": "",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "",
+      "phone": "",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/",
+          "title": "Ecoviagem — inventário de nomes cartográficos do município",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "cachoeira",
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Não confundir por nome com a Cachoeira da Laje do Paraíso; identidade e acesso ainda precisam de comprovação."
     },
     {
       "id": "geo-a0f3b68e00f97b2157b9",
@@ -56476,6 +57083,44 @@
       ],
       "tenantId": null,
       "internalNotes": "Candidato cartográfico sem conferência individual. Confirmar categoria, contato e funcionamento. Site e ponto propostos pelo diretório não foram tratados como canais oficiais ou coordenadas verificadas. Fonte original: overture:f454dfae-87d8-4078-87ee-15a56081b895. Licença: CDLA-Permissive-2.0. Crédito: Overture Maps Foundation; meta."
+    },
+    {
+      "id": "research-valenttine-gelato-rosario",
+      "name": "Valenttine Gelato — unidade Rua do Rosário",
+      "category": "gastronomia",
+      "summary": "Gelateria de produção artesanal com uma unidade referida na Rua do Rosário.",
+      "address": "Rua do Rosário, número a confirmar, Centro, Pirenópolis, GO",
+      "city": "Pirenópolis",
+      "state": "GO",
+      "website": "",
+      "instagram": "https://www.instagram.com/valenttinegelato/",
+      "phone": "+5562996292427",
+      "whatsapp": "",
+      "mapsUrl": "",
+      "location": null,
+      "googlePlaceId": "",
+      "photos": [],
+      "sources": [
+        {
+          "url": "https://curtamais.com.br/pirenopolis/2025/03/27/gelateria-valenttine-gelato/",
+          "title": "Pesquisa documental — curtamais.com.br",
+          "checkedAt": "2026-12-04"
+        },
+        {
+          "url": "https://www.viajandar.com.br/estabelecimentos/pirenopolis/GO/valenttine-gelateria-59840988000140",
+          "title": "Pesquisa documental — www.viajandar.com.br",
+          "checkedAt": "2026-12-04"
+        }
+      ],
+      "verifiedAt": "",
+      "publicationStatus": "draft",
+      "partner": false,
+      "bookingBenefit": false,
+      "tags": [
+        "pesquisa em revisão"
+      ],
+      "tenantId": null,
+      "internalNotes": "Pesquisa documental de 04/12/2026. Número29 na matéria de2025 versus número31 na base empresarial de2026; confirmar porta antes de publicar. A marca possui unidade RuaAurora: não fundir unidades nem confundir gelateria com Valenttine Doceria e Café. Perfil Instagram indicado não foi acessível. Cadastro empresarial ativo não comprova operação atual. Nomes relacionados nas fontes: Valenttine Gelateria Rosário; Valenttine Gelato Rua do Lazer."
     },
     {
       "id": "valmir-fleury-lobo-joias",

@@ -1,0 +1,4678 @@
+{
+  "at": "2026-12-04T06:11:36.757Z",
+  "scope": "Restaurantes da Rua do Lazer e entorno; cachoeiras e complexos de Pirenópolis.",
+  "completeTerritorialCensus": false,
+  "food": {
+    "at": "2026-12-04T06:06:19.763Z",
+    "complete": false,
+    "coverageStatement": "Inventário ampliado; não há listagem pública exaustiva e atual de todas as portas. Referências em galerias e fora do trecho pedestrianizado não foram tratadas como automaticamente pertencentes à Rua do Lazer.",
+    "limits": {
+      "searchQueries": 10,
+      "pagesOpened": 19,
+      "pagesOpenedSuccessfully": 14,
+      "findCalls": 20,
+      "artaxApiCalls": 0,
+      "googleMapsApiCalls": 0,
+      "externalAiCalls": 0,
+      "findCallsRound2TimedOut": 4
+    },
+    "dedup": {
+      "inputCandidates": 38,
+      "canonicalCandidates": 34,
+      "suggestedPairs": [
+        {
+          "duplicateId": "geo-74e0db8cfe22d2f9e901",
+          "canonicalId": "encontro-marcado-aravinda",
+          "applyAutomatically": false
+        },
+        {
+          "duplicateId": "geo-822d2a12d03a7f4babfd",
+          "canonicalId": "guia-barroco-choperia-e-restaurante",
+          "applyAutomatically": false
+        },
+        {
+          "duplicateId": "geo-0f26dee9fdb613aae2b2",
+          "canonicalId": "guia-restaurante-casa-aurora",
+          "applyAutomatically": false
+        },
+        {
+          "duplicateId": "geo-7b157b2861baf601f213",
+          "canonicalId": "bacalhau-da-bibba",
+          "applyAutomatically": false
+        },
+        {
+          "duplicateId": "geo-4d8c2b0fe2a830d62a2d",
+          "canonicalId": "guia-rosario-26-pub-restaurante",
+          "applyAutomatically": false
+        },
+        {
+          "duplicateId": "geo-b1d77dadaa11c6be0524",
+          "canonicalId": "guia-spettus-churrascaria-e-choperia",
+          "applyAutomatically": false
+        }
+      ],
+      "newCandidateCount": 2
+    },
+    "liveSnapshot": "output/research-live-base-dec04.json",
+    "records": [
+      {
+        "id": "guia-a-confraria-do-boxexa",
+        "existingIds": [
+          "guia-a-confraria-do-boxexa"
+        ],
+        "name": "A Confraria do Boxexa",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "A Confraria do Boxexa é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua do Rosário, 38 – Centro",
+        "phone": "(62) 3331-3336",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "A Confraria do Boxexa",
+              "address": "Rua do Rosário,38",
+              "phone": "+556233313336"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/confraria-do-boxexa-na-rua-do-lazer-rua-do-rosario-e-um-bar-restaurante-com-cerca-de-40-rotulos-artesanais-incluindo-muitos-locais-otimo-para-quem-prefere-um-ambiente-descontraido-com-boa-comida/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "independent",
+            "facts": {
+              "name": "A Confraria do Boxexa",
+              "address": "Rua Nossa Senhora do Rosário,38,sala02,Centro Histórico,Pirenópolis,GO",
+              "phone": "+5562992291029",
+              "website": "http://www.gastronomicopirenopolis.com.br/",
+              "street": "Rua do Lazer"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Contato municipal 3331-3336 diverge de 99229-1029 na ficha individual; não substituir automaticamente."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/confraria-do-boxexa-na-rua-do-lazer-rua-do-rosario-e-um-bar-restaurante-com-cerca-de-40-rotulos-artesanais-incluindo-muitos-locais-otimo-para-quem-prefere-um-ambiente-descontraido-com-boa-comida/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "encontro-marcado-aravinda",
+        "existingIds": [
+          "geo-74e0db8cfe22d2f9e901",
+          "encontro-marcado-aravinda"
+        ],
+        "name": "Restaurante Encontro Marcado & Aravinda Bar",
+        "aliases": [
+          "Aravinda Restaurante"
+        ],
+        "category": "gastronomia",
+        "brief": "Restaurante e bar na Rua do Lazer, com pratos goianos, carnes, risotos, frutos do mar e opções vegetarianas e veganas.",
+        "address": "Rua do Rosário, 23, Centro Histórico, Pirenópolis – GO, 72980-220",
+        "phone": "+5562993502039",
+        "whatsapp": "https://wa.me/5562993502039",
+        "website": "https://encontromarcadoaravinda.com.br/",
+        "instagram": "",
+        "publicationStatus": "published",
+        "fieldsStatus": "own_source_current",
+        "sources": [
+          {
+            "url": "https://encontromarcadoaravinda.com.br/",
+            "title": "Restaurante Encontro Marcado & Aravinda Bar — site oficial",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "facts": {
+              "name": "Restaurante Encontro Marcado & Aravinda Bar",
+              "address": "Rua do Rosário,23, Centro Histórico, Pirenópolis, GO,72980-220",
+              "phone": "+5562993502039",
+              "whatsapp": "https://wa.me/5562993502039",
+              "website": "https://encontromarcadoaravinda.com.br/",
+              "street": "Rua do Lazer"
+            },
+            "kind": "official"
+          },
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Restaurante Encontro Marcado & Aravinda Bar",
+              "address": "Rua do Rosário,23",
+              "phone": "+556233311678"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "confirmed_by_own_website",
+        "needReview": false,
+        "reviewReasons": [
+          "Aravinda na cartografia diz número 25; site próprio 23. Sugerir união sem alterar cadastro gerenciado automaticamente."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Lazer indicada no site próprio",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://encontromarcadoaravinda.com.br/",
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-barroco-choperia-e-restaurante",
+        "existingIds": [
+          "guia-barroco-choperia-e-restaurante",
+          "geo-822d2a12d03a7f4babfd"
+        ],
+        "name": "Barroco Choperia e Restaurante",
+        "aliases": [
+          "Barroco Restaurante - choperia"
+        ],
+        "category": "gastronomia",
+        "brief": "Restaurante e choperia na Rua do Lazer com refeições e petiscos.",
+        "address": "R. do Rosário, 22 – Centro",
+        "phone": "(61) 9 8201 5188",
+        "whatsapp": "https://wa.me/556233312525",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Barroco Choperia e Restaurante",
+              "address": "Rua do Rosário,22",
+              "phone": "+5561982015188"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/barroco-restaurante-tradicao-e-sabor-na-rua-do-lazer/",
+            "title": "Portal Piri — ficha individual de Barroco Choperia e Restaurante",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Barroco Restaurante: tradição e sabor na Rua do Lazer",
+              "address": "Rua do Rosário, nº 26 – Centro, Pirenópolis – GO",
+              "phone": "+556233312525",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Número 22 no guia,20 na cartografia e 26 no Piri; telefones também divergem. Não mesclar com Rosário 26."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/barroco-restaurante-tradicao-e-sabor-na-rua-do-lazer/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-bdfad60f33e77a06f49c",
+        "existingIds": [
+          "geo-bdfad60f33e77a06f49c"
+        ],
+        "name": "Bistro Bar e Som",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Bistro Bar e Som é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. Nossa Sra. do Rosário, 16",
+        "phone": "+556294497546",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [],
+        "certainty": "candidate",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-bistro-do-cheff",
+        "existingIds": [
+          "guia-bistro-do-cheff"
+        ],
+        "name": "Bistrô Do Cheff",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Bistrô Do Cheff é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. do Rosário, 22 – Centro",
+        "phone": "",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Bistrô Do Cheff",
+              "address": "Rua do Rosário,22",
+              "phone": ""
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-restaurante-casa-aurora",
+        "existingIds": [
+          "geo-0f26dee9fdb613aae2b2",
+          "guia-restaurante-casa-aurora"
+        ],
+        "name": "Restaurante Casa Aurora",
+        "aliases": [
+          "Casa Aurora Bar e Restaurante"
+        ],
+        "category": "gastronomia",
+        "brief": "Restaurante Casa Aurora é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. do Rosário, 35 – Centro",
+        "phone": "(62) 3331-1993",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Restaurante Casa Aurora",
+              "address": "Rua do Rosário,35",
+              "phone": "+556233311993"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Fichas concordam no número 35, mas telefones diferem; Taberna também aparece nesse número em outra fonte. Conferir operação atual."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-6a22291912a418f0a9c8",
+        "existingIds": [
+          "geo-6a22291912a418f0a9c8"
+        ],
+        "name": "casa de biscoitos Milia",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "casa de biscoitos Milia é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua Nossa Senhora do Rosário, 10 A",
+        "phone": "",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [],
+        "certainty": "candidate",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "gastronomia-casa-studart-cachacaria",
+        "existingIds": [
+          "gastronomia-casa-studart-cachacaria"
+        ],
+        "name": "Casa Studart Cachaçaria",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Cachaçaria sediada no Centro Histórico de Pirenópolis, com rótulos premium e reservas especiais de produção própria.",
+        "address": "Rua Nossa Senhora do Rosário, 7, porão, Centro Histórico, Pirenópolis – GO",
+        "phone": "+55 61 99109-2121",
+        "whatsapp": "https://wa.me/5561991092121",
+        "website": "https://casastudart.com.br/",
+        "instagram": "https://www.instagram.com/casastudart/",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://www.casastudart.com.br/",
+            "title": "Casa Studart Cachaçaria — site próprio",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "referenceOnly": true
+            }
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/casa-studart-em-pirenopolis-cachacaria-artesanal-e-tradicao/",
+            "title": "Portal Piri — ficha individual de Casa Studart Cachaçaria",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Casa Studart em Pirenópolis: cachaçaria artesanal e tradição",
+              "address": "-15.8517191,-48.96152Pirenópolis – GO",
+              "phone": "",
+              "instagram": ""
+            }
+          },
+          {
+            "url": "https://casastudart.com.br/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "official",
+            "facts": {
+              "name": "Casa Studart Cachaçaria",
+              "city": "Pirenópolis",
+              "products": "cachaças premium, extra-premium e reservas especiais"
+            },
+            "redirectedFrom": "https://www.casastudart.com.br/"
+          }
+        ],
+        "certainty": "own_website_brand_and_city_current",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar.",
+          "Página própria atual confirma marca, cidade e produtos; endereço/contato permanecem com a evidência original de03/12, não reconfirmados nesta abertura."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://www.casastudart.com.br/",
+          "https://piri.com.br/melhor-de-piri/casa-studart-em-pirenopolis-cachacaria-artesanal-e-tradicao/",
+          "https://casastudart.com.br/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-catule",
+        "existingIds": [
+          "guia-catule"
+        ],
+        "name": "Catulé",
+        "aliases": [
+          "Catulé Cozinha e Arte",
+          "Catulé Pirenópolis"
+        ],
+        "category": "gastronomia",
+        "brief": "Restaurante na Rua do Lazer com proposta de cozinha goiana contemporânea e cardápio desenvolvido pelo chef Gilmar Borges.",
+        "address": "Rua Aurora – n° 15 – Centro",
+        "phone": "(62) 9 9612-0319",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/catulepirenopolis/",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "consultation": "saved_previous_research",
+            "individual": false,
+            "facts": {
+              "name": "Catulé",
+              "address": "Rua Aurora – n° 15 – Centro",
+              "phone": "(62) 9 9612-0319"
+            }
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/catule-pirenopolis-aposta-em-alta-gastronomia-goiana-na-rua-do-lazer/",
+            "title": "Portal Piri — ficha individual de Catulé",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "facts": {
+              "name": "Catulé Pirenópolis",
+              "address": "Rua do Lazer,Centro,Pirenópolis,GO",
+              "instagram": "https://www.instagram.com/catulepirenopolis/",
+              "cuisine": "goiana contemporânea"
+            },
+            "kind": "independent",
+            "publishedAt": "2026-05-28"
+          },
+          {
+            "url": "https://portalcontexto.com/cozinha-raiz-goiana-vai-ganhar-novo-patamar-com-tecnicas-da-alta-gastronomia/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "independent",
+            "facts": {
+              "name": "Catulé Cozinha e Arte",
+              "street": "Rua do Lazer",
+              "city": "Pirenópolis",
+              "cuisine": "goiana contemporânea"
+            },
+            "publishedAt": "2026-06-01"
+          }
+        ],
+        "certainty": "newer_editorial_sources_agree_street",
+        "needReview": true,
+        "reviewReasons": [
+          "Guia antigoAurora 15/99612-0319, contato compartilhado com Recanto do Sabor. Pode haver operação nova; não sobrescrever/fundir sem confirmar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Lazer em duas matérias 2026; número não confirmado",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/catule-pirenopolis-aposta-em-alta-gastronomia-goiana-na-rua-do-lazer/",
+          "https://portalcontexto.com/cozinha-raiz-goiana-vai-ganhar-novo-patamar-com-tecnicas-da-alta-gastronomia/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-2c5dd64ed3bc311be110",
+        "existingIds": [
+          "geo-2c5dd64ed3bc311be110"
+        ],
+        "name": "Chico de Sá",
+        "aliases": [
+          "Bar do Chico",
+          "Chico de Sá Restaurante"
+        ],
+        "category": "gastronomia",
+        "brief": "Bar e restaurante no Centro Histórico com cozinha regional goiana, drinks e petiscos na Rua do Rosário.",
+        "address": "R. Nossa Sra. do Rosário, 2",
+        "phone": "+5562991585896",
+        "whatsapp": "https://wa.me/5562996100325",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/chico-de-sa-onde-a-cozinha-goiana-ganha-alma/",
+            "title": "Portal Piri — ficha individual de Chico de Sá",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Chico de Sá: onde a cozinha goiana ganha alma",
+              "address": "Rua Nossa Senhora do Rosário, nº 2, Centro Histórico, Pirenópolis – GO",
+              "phone": "+5562991585896",
+              "instagram": ""
+            }
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/bar-do-chico-movimenta-noites-na-rua-do-lazer-em-pirenopolis/",
+            "title": "Portal Piri — ficha individual de Bar do Chico",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Bar do Chico movimenta noites na Rua do Lazer em Pirenópolis",
+              "address": "R. Nossa Sra. do Rosário, 2 - Centro, Pirenópolis - GO, 72980-000",
+              "phone": "+5562991585896",
+              "instagram": "https://www.instagram.com/bardochicodesa/"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Chico de Sá e Bar do Chico têm mesmo endereço/perfil. FichaChico exibe 99158-5896, mas href WhatsApp 99610-0325. Não adotar href divergente."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/chico-de-sa-onde-a-cozinha-goiana-ganha-alma/",
+          "https://piri.com.br/melhor-de-piri/bar-do-chico-movimenta-noites-na-rua-do-lazer-em-pirenopolis/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-cin-cin-bar",
+        "existingIds": [
+          "guia-cin-cin-bar"
+        ],
+        "name": "Cin Cin Bar",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Cin Cin Bar é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua do Rosário nº 07 Galeria Vila dos Mouros",
+        "phone": "(62) 9 9452-1964",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Cin Cin Bar",
+              "address": "Rua do Rosário,7, Galeria Vila dos Mouros",
+              "phone": "+5562994521964"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-da-natureza-cafe",
+        "existingIds": [
+          "guia-da-natureza-cafe"
+        ],
+        "name": "Da Natureza Café",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Da Natureza Café é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua do Rosário n 06 – Centro",
+        "phone": "(62) 9 9456-0017",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Da Natureza Café",
+              "address": "Rua do Rosário,6",
+              "phone": "+5562994560017"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "emporio-do-cerrado",
+        "existingIds": [
+          "emporio-do-cerrado"
+        ],
+        "name": "Empório do Cerrado",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante à la carte na Rua do Rosário.",
+        "address": "Rua do Rosário, 27, Centro",
+        "phone": "+55 62 3331-3874",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Empório do Cerrado",
+              "address": "Rua do Rosário,27",
+              "phone": "+556233313874"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-garagem-comedoria",
+        "existingIds": [
+          "guia-garagem-comedoria"
+        ],
+        "name": "Garagem Comedoria",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Bar temático na Galeria dos Mouros com hambúrgueres artesanais, drinks e rock ao vivo.",
+        "address": "R. do Rosário Galeria, Vila dos Mouros, 07",
+        "phone": "(61) 98272-4797",
+        "whatsapp": "https://wa.me/5562993152041",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Garagem Comedoria",
+              "address": "Rua do Rosário,7, Galeria Vila dos Mouros",
+              "phone": "+5561982724797"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/garagem-comedoria-bar-com-rock-ao-vivo-em-pirenopolis/",
+            "title": "Portal Piri — ficha individual de Garagem Comedoria",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Garagem Comedoria: bar com rock ao vivo em Pirenópolis",
+              "address": "Rua do Rosário, Galeria dos Mouros, nº 07 – Centro, Pirenópolis – GO",
+              "phone": "+5562993152041",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Telefone 61 98272-4797 municipal versus 62 99315-2041 na ficha Piri; revisar antes de substituir."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/garagem-comedoria-bar-com-rock-ao-vivo-em-pirenopolis/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "haikai-jardim-gastronomico",
+        "existingIds": [
+          "haikai-jardim-gastronomico"
+        ],
+        "name": "Haikai Jardim Gastronômico",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante de culinária asiática na Rua do Rosário.",
+        "address": "Rua do Rosário, 28, Centro",
+        "phone": "+55 62 3331-2005",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/haikaipirenopolis/",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Haikai Jardim Gastronômico",
+              "address": "Rua do Rosário,28",
+              "phone": "+556233312005"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "kind": "tourism_directory",
+            "facts": {
+              "name": "Haikai Jardim Gastronômico",
+              "address": "Rua do Rosário, 28, Centro",
+              "phone": "+556233312005",
+              "instagram": "https://www.instagram.com/haikaipirenopolis/",
+              "street": "Rua do Lazer"
+            }
+          }
+        ],
+        "certainty": "consistent_municipal_and_tourism_sources",
+        "needReview": false,
+        "reviewReasons": [],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Lazer indicada em fonte turística",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://visitepirenopolis.com.br/turismo-gastronomico/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-3e784a1d1f34c0970c98",
+        "existingIds": [
+          "geo-3e784a1d1f34c0970c98"
+        ],
+        "name": "Hops Express",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Hops Express é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua Rui Barbosa, R. Nossa Sra. do Rosário, 15 - sl.5",
+        "phone": "",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [],
+        "certainty": "candidate",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-la-em-casa",
+        "existingIds": [
+          "guia-la-em-casa"
+        ],
+        "name": "Lá em Casa",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Lá em Casa é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "Rua do Rosário – n° 32 – Centro",
+        "phone": "(62) 3331-3683",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Lá em Casa",
+              "address": "Rua do Rosário,32",
+              "phone": "+556233313683"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "maiale-emporio-restaurante",
+        "existingIds": [
+          "maiale-emporio-restaurante"
+        ],
+        "name": "Maiale Empório e Restaurante",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante à la carte no Centro.",
+        "address": "Rua do Rosário, 34, Centro",
+        "phone": "+55 62 3331-1918",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/maialerestaurante/",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Maiale Empório e Restaurante",
+              "address": "Rua do Rosário,34",
+              "phone": "+556233311918"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "kind": "tourism_directory",
+            "facts": {
+              "name": "Maiale Empório e Restaurante",
+              "address": "Rua do Rosário, 34, Centro",
+              "phone": "+556233311918",
+              "instagram": "https://www.instagram.com/maialerestaurante/",
+              "street": "Rua do Lazer"
+            }
+          }
+        ],
+        "certainty": "consistent_municipal_and_tourism_sources",
+        "needReview": false,
+        "reviewReasons": [],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Lazer indicada em fonte turística",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://visitepirenopolis.com.br/turismo-gastronomico/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "gastronomia-margaridas-sucos-e-cremes",
+        "existingIds": [
+          "gastronomia-margaridas-sucos-e-cremes"
+        ],
+        "name": "Margaridas — Sucos e Cremes",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "O Margaridas é um estabelecimento de Pirenópolis dedicado a sucos e cremes, com uma proposta baseada no sabor e na combinação de frutas. Localizado na Passarela das Araras, o espaço integra o circuito de opções para quem circula pela cidade.",
+        "address": "R. Nossa Sra. do Rosário - Centro, Pirenópolis - GO, 72980-000",
+        "phone": "",
+        "whatsapp": "",
+        "website": "https://piri.com.br/melhor-de-piri/margaridas-sucos-e-cremes-ganham-espaco-em-pirenopolis/",
+        "instagram": "https://www.instagram.com/margaridaspiri/",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/margaridas-sucos-e-cremes-ganham-espaco-em-pirenopolis/",
+            "title": "Portal Piri — ficha individual de Margaridas — Sucos e Cremes",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Margaridas: sucos e cremes ganham espaço em Pirenópolis",
+              "address": "R. Nossa Sra. do Rosário - Centro, Pirenópolis - GO, 72980-000",
+              "phone": "",
+              "instagram": "https://www.instagram.com/margaridaspiri/"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/margaridas-sucos-e-cremes-ganham-espaco-em-pirenopolis/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-3967b7808533d332c701",
+        "existingIds": [
+          "geo-3967b7808533d332c701"
+        ],
+        "name": "Nano Bier Bar",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Bar na Rua do Rosário com chopes artesanais e chopp de vinho.",
+        "address": "R. Nossa Sra. do Rosário, 7",
+        "phone": "+5562992371866",
+        "whatsapp": "https://wa.me/5562992371866",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/nano-bier-bar-chopes-artesanais-e-ambiente-acolhedor/",
+            "title": "Portal Piri — ficha individual de Nano Bier Bar",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Nano Bier Bar: chopes artesanais e ambiente acolhedor",
+              "address": "Rua Nossa Senhora do Rosário, 7 – Centro, Pirenópolis – GO",
+              "phone": "+5562992371866",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/nano-bier-bar-chopes-artesanais-e-ambiente-acolhedor/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-pizzas-trotamundus",
+        "existingIds": [
+          "guia-pizzas-trotamundus"
+        ],
+        "name": "Pizzas Trotamundus",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Pizzaria na Rua do Lazer conhecida pelas pizzas quadradas.",
+        "address": "R. do Rosário – Centro",
+        "phone": "(62) 3331-1868",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Pizzas Trotamundus",
+              "address": "Rua do Rosário,Centro",
+              "phone": "+556233311868"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/trotamundus-a-pizza-quadrada-que-virou-cartao-postal-de-piri/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "independent",
+            "facts": {
+              "name": "Pizzas Trotamundus",
+              "address": "Rua do Rosário, Centro, Pirenópolis, GO",
+              "phone": "+556233311868",
+              "street": "Rua do Lazer",
+              "food": "pizza quadrada"
+            }
+          }
+        ],
+        "certainty": "individual_and_municipal_phone_street_agree",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar.",
+          "Fonte individual aberta em04/12 confirma telefone3331-1868 e identifica a Rua do Rosário/Rua do Lazer; número da porta não documentado."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/trotamundus-a-pizza-quadrada-que-virou-cartao-postal-de-piri/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-85529f4252a5b21cfd18",
+        "existingIds": [
+          "geo-85529f4252a5b21cfd18"
+        ],
+        "name": "Quintal Café Com Prosa",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Quintal Café Com Prosa é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. do Rosário, 12",
+        "phone": "(62) 3331-1256",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [],
+        "certainty": "candidate",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "bacalhau-da-bibba",
+        "existingIds": [
+          "bacalhau-da-bibba",
+          "geo-7b157b2861baf601f213"
+        ],
+        "name": "Restaurante Bacalhau da Bibba",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante de cozinha portuguesa e antiquário.",
+        "address": "Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO",
+        "phone": "+55 62 3331-2103",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+            "title": "Portal Visite Pirenópolis — Turismo Gastronômico",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Restaurante Bacalhau da Bibba",
+              "address": "Rua do Rosário, 42, Rua do Lazer, Pirenópolis – GO",
+              "phone": "+556233312103",
+              "instagram": "",
+              "street": "Rua do Lazer"
+            },
+            "kind": "tourism_directory"
+          },
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Restaurante Bacalhau da Bibba",
+              "address": "Rua do Rosário,42",
+              "phone": "+556233312103"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "consistent_municipal_and_tourism_sources",
+        "needReview": false,
+        "reviewReasons": [],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Lazer indicada em fonte turística",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-restaurante-beco-da-lua",
+        "existingIds": [
+          "guia-restaurante-beco-da-lua"
+        ],
+        "name": "Restaurante Beco da Lua",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante no Centro Histórico com ingredientes do Cerrado, pratos regionais e drinks.",
+        "address": "R. do Rosário – Centro",
+        "phone": "(62) 9 9333 3881",
+        "whatsapp": "https://wa.me/5562993333881",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Restaurante Beco da Lua",
+              "address": "Rua do Rosário,Centro",
+              "phone": "+5562993333881"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/beco-da-lua-sabores-do-cerrado-e-toque-gourmet-em-pirenopolis/",
+            "title": "Portal Piri — ficha individual de Restaurante Beco da Lua",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Beco da Lua: Sabores do Cerrado e Toque Gourmet em Pirenópolis",
+              "address": "Culinária regional com criatividade, cervejas artesanais e drinks autorais no centro histórico de pirenópolis",
+              "phone": "+5562993333881",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/beco-da-lua-sabores-do-cerrado-e-toque-gourmet-em-pirenopolis/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-rosario-26-pub-restaurante",
+        "existingIds": [
+          "geo-4d8c2b0fe2a830d62a2d",
+          "guia-rosario-26-pub-restaurante"
+        ],
+        "name": "Rosário 26 Pub & Restaurante",
+        "aliases": [
+          "Rosário 26"
+        ],
+        "category": "gastronomia",
+        "brief": "Pub e restaurante na Rua do Rosário com petiscos, refeições e programação musical.",
+        "address": "R. do Rosário, 26 – Centro",
+        "phone": "(62) 3331-1216",
+        "whatsapp": "https://wa.me/5562996118853",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Rosário 26 Pub & Restaurante",
+              "address": "Rua do Rosário,26",
+              "phone": "+556233311216"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          },
+          {
+            "url": "https://piri.com.br/melhor-de-piri/sabores-do-oriente-e-da-arabia-em-piri-conheca-o-rosario-26/",
+            "title": "Portal Piri — ficha individual de Rosário 26 Pub & Restaurante",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Sabores do Oriente e da Arábia em Piri: conheça o Rosário 26",
+              "address": "Rua do Rosário, nº 26, Centro Pirenópolis – GO",
+              "phone": "+556233311216",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "https://piri.com.br/melhor-de-piri/sabores-do-oriente-e-da-arabia-em-piri-conheca-o-rosario-26/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-0852d4316a1843b8fabc",
+        "existingIds": [
+          "geo-0852d4316a1843b8fabc"
+        ],
+        "name": "Seo Rosa",
+        "aliases": [
+          "Restaurante e Cachaçaria do Dill",
+          "Cachaçaria do Dill"
+        ],
+        "category": "gastronomia",
+        "brief": "Restaurante e cachaçaria referido como Dill; o cadastro antigo usa o nome Seo Rosa.",
+        "address": "R. do Rosário, 17",
+        "phone": "(62) 3331-2046",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://restaurantguru.com.br/Seo-Rosa-Pirenopolis",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "secondary_listing",
+            "facts": {
+              "name": "Restaurante e Cachaçaria do Dill",
+              "address": "Rua Nossa Senhora do Rosário,17,Centro,Pirenópolis,GO",
+              "phone": "+556233312046",
+              "instagram": "https://www.instagram.com/cachacariadodill/"
+            }
+          }
+        ],
+        "certainty": "probable_alias_same_address_phone",
+        "needReview": true,
+        "reviewReasons": [
+          "Mesmo endereço 17 e telefone 3331-2046; slug Seo-Rosa tem título Dill. Confirmar marca atual antes de renomear."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://restaurantguru.com.br/Seo-Rosa-Pirenopolis"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-740ff5e01fbc0043c5ab",
+        "existingIds": [
+          "geo-740ff5e01fbc0043c5ab"
+        ],
+        "name": "Sorveteria Moranguinho Ice Cream - Pirenópolis",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Sorveteria Moranguinho Ice Cream - Pirenópolis é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. Nossa Sra. do Rosário, 13 - QD. 114 Casa 2",
+        "phone": "+5562985413713",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [],
+        "certainty": "candidate",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente cartografia; faltam fonte individual, canal atual e confirmação de funcionamento."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "guia-spettus-churrascaria-e-choperia",
+        "existingIds": [
+          "geo-b1d77dadaa11c6be0524",
+          "guia-spettus-churrascaria-e-choperia"
+        ],
+        "name": "Spettus Churrascaria e Choperia",
+        "aliases": [
+          "Spettus"
+        ],
+        "category": "gastronomia",
+        "brief": "Spettus Churrascaria e Choperia é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. do Rosário, 6 – Centro",
+        "phone": "(62) 3331-1738",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "facts": {
+              "name": "Spettus Churrascaria e Choperia",
+              "address": "Rua do Rosário,6",
+              "phone": "+556233311738"
+            },
+            "kind": "institutional",
+            "guideMayBeHistorical": true
+          }
+        ],
+        "certainty": "municipal_listing_needs_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Telefone 3331-1738 coincide, mas número 6 no guia e 7 no mapa; deduplicação sugerida, não aplicada."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-cfa841fdeae3d9c7d166",
+        "existingIds": [
+          "geo-cfa841fdeae3d9c7d166"
+        ],
+        "name": "Taberna 1921",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Taberna 1921 é um estabelecimento gastronômico candidato na região da Rua do Rosário, em Pirenópolis.",
+        "address": "R. Nossa Sra. do Rosário, 19 - e 21",
+        "phone": "+5562994058655",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://restaurantguru.com.br/Taberna-1921-Pirenopolis",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "secondary_listing",
+            "facts": {
+              "name": "Taberna 1921 Restaurante",
+              "address": "Rua do Rosário,19e21,Centro,Pirenópolis,GO",
+              "phone": "+556233313300",
+              "instagram": "https://www.instagram.com/taberna1921/"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Piri indicaRosário 35/99346-8857; Restaurant Guru 19 e 21/3331-3300 e menciona filial. Porta dos Fundos no guia fica Bernardo Sayão 1; confirmar unidade."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://restaurantguru.com.br/Taberna-1921-Pirenopolis"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "geo-9bdb37e2d311c2be6cdc",
+        "existingIds": [
+          "geo-9bdb37e2d311c2be6cdc"
+        ],
+        "name": "Valenttine Doceria e Café",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Cafeteria e doceria na Rua Aurora com cafés, doces e sobremesas.",
+        "address": "R. Nossa Sra. do Rosário, 44",
+        "phone": "+5561995607545",
+        "whatsapp": "https://wa.me/5562993279440",
+        "website": "",
+        "instagram": "",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/valenttine-cafe-encanta-com-charme-cafes-e-doces-em-piri/",
+            "title": "Portal Piri — ficha individual de Valenttine Doceria e Café",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Valenttine Café encanta com charme, cafés e doces em Piri",
+              "address": "Rua Aurora, 2 – Centro, Pirenópolis – GO, 72980-000",
+              "phone": "+5562993279440",
+              "instagram": ""
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Valenttine: mapaRosário 44, ficha individual salva 03/12 dáRua Aurora 2 e 99327-9440. Não incluir automaticamente na Rua do Lazer.",
+          "Rodada adicional encontrou também a marca Valenttine Gelato com duas unidades. Não concluir que a Doceria daAurora foi transferida: pode haver operações/filiais distintas."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/valenttine-cafe-encanta-com-charme-cafes-e-doces-em-piri/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "gastronomia-vendinha-1975",
+        "existingIds": [
+          "gastronomia-vendinha-1975"
+        ],
+        "name": "Vendinha 1975",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "A Vendinha 1975 Pirenópolis resgata o clima dos antigos botequins brasileiros com uma decoração retrô repleta de objetos históricos, boa gastronomia e um ambiente acolhedor. Um espaço onde memória, cultura e boas conversas fazem parte da experiência.",
+        "address": "R. Nossa Sra. do Rosário - Vila dos Mouros, Pirenópolis - GO, 72980-000",
+        "phone": "",
+        "whatsapp": "",
+        "website": "https://piri.com.br/melhor-de-piri/vendinha-1975-pirenopolis-resgata-o-clima-dos-botequins/",
+        "instagram": "https://www.instagram.com/vendinha1975",
+        "publicationStatus": "published",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/vendinha-1975-pirenopolis-resgata-o-clima-dos-botequins/",
+            "title": "Portal Piri — ficha individual de Vendinha 1975",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Vendinha 1975 Pirenópolis resgata o clima dos botequins",
+              "address": "R. Nossa Sra. do Rosário - Vila dos Mouros, Pirenópolis - GO, 72980-000",
+              "phone": "",
+              "instagram": "https://www.instagram.com/vendinha1975"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/vendinha-1975-pirenopolis-resgata-o-clima-dos-botequins/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "gastronomia-vila-da-pizza-piri",
+        "existingIds": [
+          "gastronomia-vila-da-pizza-piri"
+        ],
+        "name": "Vila da Pizza Piri",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Pizzaria na Galeria Vila dos Mouros que serve pizzas artesanais e fatias individuais.",
+        "address": "Galeria - R. do Rosário, Vila dos Mouros, 07 - Centro, Pirenópolis - GO, 72980-000",
+        "phone": "",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/viladapizzapiri/",
+        "publicationStatus": "draft",
+        "fieldsStatus": "existing_values_not_all_reconfirmed",
+        "sources": [
+          {
+            "url": "https://piri.com.br/melhor-de-piri/vila-das-pizzas-mega-fatia-e-qualidade-em-pirenopolis/",
+            "title": "Portal Piri — ficha individual de Vila da Pizza Piri",
+            "checkedAt": "2026-12-03",
+            "consultation": "saved_previous_research",
+            "individual": true,
+            "facts": {
+              "name": "Vila das Pizzas: mega fatia e qualidade em Pirenópolis",
+              "address": "Galeria - R. do Rosário, Vila dos Mouros, 07 - Centro, Pirenópolis - GO, 72980-000",
+              "phone": "",
+              "instagram": "https://www.instagram.com/viladapizzapiri/"
+            }
+          }
+        ],
+        "certainty": "saved_individual_needs_reconciliation",
+        "needReview": true,
+        "reviewReasons": [
+          "Confirmar funcionamento, canal atual e localização antes de publicar/alterar."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário; confirmar se faz parte do trecho Rua do Lazer",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "sourceUrls": [
+          "https://piri.com.br/melhor-de-piri/vila-das-pizzas-mega-fatia-e-qualidade-em-pirenopolis/"
+        ],
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true
+      },
+      {
+        "id": "research-emporio-da-rua",
+        "existingIds": [],
+        "name": "Empório da Rua",
+        "aliases": [],
+        "category": "gastronomia",
+        "brief": "Restaurante de cozinha italiana com massas artesanais, pizzas e vinhos, referido na Rua do Lazer.",
+        "address": "Rua Nossa Senhora do Rosário, Centro, Pirenópolis, GO",
+        "phone": "+5561991616188",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/emporiodarua.piri/",
+        "publicationStatus": "draft",
+        "fieldsStatus": "research_proposal_not_applied",
+        "sources": [
+          {
+            "url": "https://curtamais.com.br/pirenopolis/2025/10/21/pirenopolis-restaurantes-2/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": false,
+            "kind": "independent",
+            "facts": {
+              "name": "Empório da Rua",
+              "address": "Rua Nossa Senhora do Rosário, Centro, Pirenópolis, GO",
+              "phone": "+5561991616188",
+              "instagram": "https://www.instagram.com/emporiodarua.piri/",
+              "street": "Rua do Lazer",
+              "cuisine": "italiana"
+            },
+            "publishedAt": "2025-10-21"
+          }
+        ],
+        "certainty": "new_candidate_requires_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Matéria de festival de outubro de2025; não importar promoção, valores ou horários como atuais.",
+          "Não confirmado o número da porta; perfil Instagram indicado pela matéria não foi acessível à ferramenta.",
+          "Não confundir com Empório do Cerrado nem Armazém da Rua."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário / Rua do Lazer indicada em fonte pública; operação atual pendente",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true,
+        "sourceUrls": [
+          "https://curtamais.com.br/pirenopolis/2025/10/21/pirenopolis-restaurantes-2/"
+        ]
+      },
+      {
+        "id": "research-valenttine-gelato-rosario",
+        "existingIds": [],
+        "name": "Valenttine Gelato — unidade Rua do Rosário",
+        "aliases": [
+          "Valenttine Gelateria Rosário",
+          "Valenttine Gelato Rua do Lazer"
+        ],
+        "category": "gastronomia",
+        "brief": "Gelateria de produção artesanal com uma unidade referida na Rua do Rosário.",
+        "address": "Rua do Rosário, número a confirmar, Centro, Pirenópolis, GO",
+        "phone": "+5562996292427",
+        "whatsapp": "",
+        "website": "",
+        "instagram": "https://www.instagram.com/valenttinegelato/",
+        "publicationStatus": "draft",
+        "fieldsStatus": "research_proposal_not_applied",
+        "sources": [
+          {
+            "url": "https://curtamais.com.br/pirenopolis/2025/03/27/gelateria-valenttine-gelato/",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "independent",
+            "facts": {
+              "name": "Valenttine Gelato",
+              "address": "Rua do Rosário,29, Pirenópolis, GO",
+              "otherBranch": "Rua Aurora,3, Pirenópolis, GO",
+              "phone": "+5562996292427",
+              "instagram": "https://www.instagram.com/valenttinegelato/"
+            },
+            "publishedAt": "2025-03-27"
+          },
+          {
+            "url": "https://www.viajandar.com.br/estabelecimentos/pirenopolis/GO/valenttine-gelateria-59840988000140",
+            "checkedAt": "2026-12-04",
+            "consultation": "web_page_opened",
+            "individual": true,
+            "kind": "business_registration_directory",
+            "facts": {
+              "name": "Valenttine Gelateria",
+              "address": "Rua do Rosário,31, Quadra35 Casa2, Centro, Pirenópolis, GO"
+            },
+            "baseDate": "2026-09",
+            "doesNotConfirmOperation": true
+          }
+        ],
+        "certainty": "new_candidate_requires_current_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Número29 na matéria de2025 versus número31 na base empresarial de2026; confirmar porta antes de publicar.",
+          "A marca possui unidade RuaAurora: não fundir unidades nem confundir gelateria com Valenttine Doceria e Café.",
+          "Perfil Instagram indicado não foi acessível. Cadastro empresarial ativo não comprova operação atual."
+        ],
+        "closure": "not_confirmed",
+        "streetScope": "Rua do Rosário / Rua do Lazer indicada em fonte pública; operação atual pendente",
+        "photos": [],
+        "hours": null,
+        "prices": null,
+        "noCoordinatesImported": true,
+        "noPhotosAuthorized": true,
+        "relatedExistingIds": [
+          "geo-9bdb37e2d311c2be6cdc",
+          "geo-39d417dc1eacea00a265"
+        ],
+        "sourceUrls": [
+          "https://curtamais.com.br/pirenopolis/2025/03/27/gelateria-valenttine-gelato/",
+          "https://www.viajandar.com.br/estabelecimentos/pirenopolis/GO/valenttine-gelateria-59840988000140"
+        ]
+      }
+    ],
+    "excludedOrSeparateReferences": [
+      {
+        "name": "Porta dos Fundos Taberna 1921",
+        "address": "Rua Bernardo Sayão,1",
+        "phone": "+556233313300",
+        "sourceUrl": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "reason": "Outra rua/unidade; não mesclar por nome."
+      },
+      {
+        "name": "Tempero do Rosário",
+        "sourceUrl": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "reason": "Nome Rosário não comprova rua; guia informa Comendador Joaquim Alves 27 e ficha PiriRua Aurora."
+      },
+      {
+        "name": "Crepiri",
+        "address": "Rua Aurora,40",
+        "sourceUrl": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "reason": "Registro empresarial antigoRosário 40 não confirma endereço atual."
+      },
+      {
+        "name": "Bar da Chiquinha / Lê Bistrô / Centro Cultural Santa Dica",
+        "sourceUrl": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2022/02/INVENTARIOCAMINHODECORACORALINA-574.pdf",
+        "reason": "Inventário histórico, sem prova de operação atual."
+      },
+      {
+        "name": "Casa Grande / Restaurante da Branca",
+        "sourceUrl": "https://www.diariocidade.com/go/pirenopolis/guia/bares-e-lanchonetes/",
+        "reason": "Só registro empresarialRosário 20; pode ser nome anterior. Não criar ficha ativa."
+      }
+    ],
+    "warnings": [
+      "Não importar avaliações, preços ou horários de diretórios.",
+      "Não importar coordenadas das rotas Piri: foram observadas posições divergentes entre páginas do mesmo lugar.",
+      "Campos existentes foram preservados como referência, não todos reconfirmados.",
+      "Sem autorização de fotos, disparos, escritaFirestore ou publicação."
+    ],
+    "productionWrites": 0,
+    "rounds": [
+      {
+        "round": 1,
+        "searchQueries": 6,
+        "pagesOpened": 12,
+        "pagesSuccess": 10
+      },
+      {
+        "round": 2,
+        "searchQueries": 4,
+        "pagesOpened": 7,
+        "pagesSuccess": 4,
+        "searchTerms": [
+          "\"Rua do Lazer\" \"Pirenópolis\" restaurante bar \"2026\" -site:piri.com.br -site:pirenopolisgoias.com.br -site:youtube.com -site:reddit.com",
+          "\"Rua do Rosário\" \"Pirenópolis\" \"gelateria\" OR \"sorveteria\" OR \"café\"",
+          "\"Rua do Lazer\" \"Pirenópolis\" \"Instagram\" restaurante novo",
+          "\"Rua do Rosário\" \"Pirenópolis\" \"bar\" \"instagram\" -\"Boxexa\" -\"Taberna\" -\"Dill\" -\"Haikai\" -\"Barroco\" -\"Rosário 26\""
+        ],
+        "inaccessibleProfiles": [
+          "https://www.instagram.com/emporiodarua.piri/",
+          "https://www.instagram.com/valenttinegelato/",
+          "https://www.instagram.com/haikaipirenopolis/"
+        ],
+        "findTimeouts": [
+          "Casa Studart Rosário",
+          "Casa Studart 99109",
+          "Curta Mais Haikai",
+          "Trotamundus Onde fica"
+        ],
+        "note": "Quatro buscas consumidas; sete das oito aberturas permitidas usadas. Sem tentativas repetidas após os bloqueios."
+      }
+    ],
+    "round2UpdatedRecordIds": [
+      "research-emporio-da-rua",
+      "research-valenttine-gelato-rosario",
+      "gastronomia-casa-studart-cachacaria",
+      "guia-pizzas-trotamundus",
+      "geo-9bdb37e2d311c2be6cdc"
+    ]
+  },
+  "water": {
+    "researchedAt": "2026-12-04T06:00:23.634Z",
+    "scope": "Cachoeiras e complexos de Pirenópolis; inventário ampliado, sem afirmar cobertura territorial absoluta.",
+    "requestCounts": {
+      "searchQueries": 6,
+      "pageOpenAttempts": 14,
+      "findCalls": 7,
+      "artaxRequests": 0,
+      "googleMapsApiRequests": 0,
+      "externalAiRequests": 0
+    },
+    "coverage": {
+      "existingEntriesReused": 38,
+      "totalResearchEntries": 61,
+      "newWithPrimaryEvidence": 6,
+      "existingWithNewPrimaryEvidence": 4,
+      "newSecondaryDrafts": 6,
+      "leadsOnly": 11
+    },
+    "limitations": [
+      "Cachoeiras sem operador confirmado ou somente históricas são pistas de pesquisa; não estão aprovadas.",
+      "Complexo e queda física são entidades distintas; parentId deve evitar contagem comercial duplicada.",
+      "Nenhum preço ou horário foi importado; funcionamento e condições naturais variam.",
+      "Nenhum arquivo versionado, Firestore ou publicação foi modificado por este relatório.",
+      "Censo estadual 2024 e páginas de destino/Reserva Andorinhas falharam na abertura; não foram tratados como evidências novas."
+    ],
+    "dedupCandidates": [
+      {
+        "canonical": "cachoeiras-bonsucesso",
+        "ids": [
+          "geo-b586ee9f9242313c50c8",
+          "geo-a12e5673cc375bb6f947"
+        ],
+        "reason": "Distinguir complexo/queda/restaurante; não fundir automaticamente."
+      },
+      {
+        "canonical": "cachoeiras-veredas",
+        "ids": [
+          "geo-8f8b39debb4c897a4a5b",
+          "geo-9c6e7366127388a5d279"
+        ],
+        "reason": "Alias Fazenda Veredas; manter uma ficha de operador, quedas vinculadas."
+      },
+      {
+        "canonical": "reserva-andorinhas",
+        "ids": [
+          "geo-3ef5ad5391d5fee8734d"
+        ],
+        "reason": "Há nomes homônimos em outros municípios; vínculo não provado."
+      }
+    ],
+    "entries": [
+      {
+        "existingId": "geo-b586ee9f9242313c50c8",
+        "name": "Cachoeira Bonsucesso — Complexo Bonsucesso",
+        "aliases": [
+          "Cachoeira Bonsucesso"
+        ],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": "cachoeiras-bonsucesso",
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Queda específica do circuito; manter distinta do cadastro do complexo.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "visitStatus": "operator_advertises_visitation",
+        "researchStatus": "confirmed_own_site",
+        "needReview": true,
+        "reviewReasons": [
+          "A queda física é comprovada no site próprio, mas o ID genérico atual pode representar o complexo; confirmar a identidade antes de reutilizar ou fundir."
+        ],
+        "suggestedAction": "enrich_existing",
+        "previousPublicationStatus": "draft",
+        "dedupNotes": "O ID geo existente pode representar complexo; confirmar relação antes de reutilizar. Não arquivar nem fundir automaticamente."
+      },
+      {
+        "existingId": "parque-coqueiro-queda-garganta",
+        "name": "Cachoeira da Garganta — Parque do Coqueiro",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Parque do Coqueiro — Serra dos Pireneus",
+        "brief": "Queda entre rochas com poço profundo descrita no material do operador. Faz parte do Parque do Coqueiro, junto à outra cachoeira e aos poços do mesmo complexo; a visitação segue as condições do atrativo principal.",
+        "website": "https://www.cachoeiradocoqueiro.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://www.cachoeiradocoqueiro.com.br/",
+            "title": "Parque do Coqueiro — cachoeiras e trilhas",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-pedra-furada-candidata",
+        "name": "Cachoeira da Pedra Furada — referência municipal",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Zona rural de Pirenópolis — localização em conferência",
+        "brief": "Nome registrado no mapa de atrativos do relatório municipal de 2022. Não foi localizado canal próprio suficiente para confirmar localização, visitação ou operação comercial.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+            "title": "Prefeitura — relatório técnico, mapa de povoados e atrativos",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "mapa-araras",
+        "name": "Cachoeira das Araras",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "GO-338, km 18 — zona rural",
+        "brief": "Complexo natural na GO-338 com cachoeira, área de praia, piscinas, restaurante, bar e redário. O canal próprio apresenta opções de visitação diurna e estrutura de apoio.",
+        "website": "https://www.cachoeiradasararas.com.br/",
+        "phone": "+55 62 99925-1040",
+        "whatsapp": "",
+        "instagram": "https://www.instagram.com/cachoeiradasararasoficial/",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://www.cachoeiradasararas.com.br/",
+            "title": "Cachoeira das Araras — canal próprio",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2022/02/INVENTARIOCAMINHODECORACORALINA-574.pdf",
+            "title": "Goiás Turismo — inventário Caminho de Cora Coralina, Araras",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "abade-cachoeira-canion",
+        "name": "Cachoeira do Cânion — Reserva do Abade",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Cachoeira do Abade — zona rural",
+        "brief": "Queda cercada por paredão rochoso no circuito do Abade. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+        "website": "https://cachoeiradoabade.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeiradoabade.com.br/",
+            "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-caxiri-capela",
+        "name": "Cachoeira do Caxiri — Capela do Rio do Peixe",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Capela do Rio do Peixe — zona rural de Pirenópolis",
+        "brief": "Ponto natural no córrego Caxiri, na região da Capela do Rio do Peixe, descrito no levantamento do Serviço Geológico do Brasil. Regras atuais, autorização de acesso e condições de visita ainda precisam ser confirmadas.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://rigeo.sgb.gov.br/server/api/core/bitstreams/95392d31-65a5-4085-9c47-01f75ed5042e/content",
+            "title": "Serviço Geológico do Brasil — Geoparque Pireneus, córrego Caxiri",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "parque-coqueiro-queda-coqueiro",
+        "name": "Cachoeira do Coqueiro — Parque do Coqueiro",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Parque do Coqueiro — Serra dos Pireneus",
+        "brief": "Queda com praia de areia e poço descrito pelo operador como raso. Faz parte do Parque do Coqueiro, junto à outra cachoeira e aos poços do mesmo complexo; a visitação segue as condições do atrativo principal.",
+        "website": "https://www.cachoeiradocoqueiro.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://www.cachoeiradocoqueiro.com.br/",
+            "title": "Parque do Coqueiro — cachoeiras e trilhas",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-do-coqueiro",
+        "name": "Cachoeira do Coqueiro e Garganta",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_reserve",
+        "parentId": null,
+        "address": "BR-070, km 20, Serra dos Pireneus, Pirenópolis – GO",
+        "brief": "Atrativo na Serra dos Pireneus com as cachoeiras Coqueiro e Garganta, poços para banho, trilhas e restaurante.",
+        "website": "https://www.cachoeiradocoqueiro.com.br/",
+        "phone": "+55 62 99944-6661",
+        "whatsapp": "https://wa.me/5562999446661",
+        "instagram": "https://www.instagram.com/cachoeiradocoqueiro/",
+        "sources": [
+          {
+            "url": "https://www.cachoeiradocoqueiro.com.br/",
+            "title": "Cachoeira do Coqueiro — site oficial",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "abade-cachoeira-landi",
+        "name": "Cachoeira do Landi — Reserva do Abade",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Cachoeira do Abade — zona rural",
+        "brief": "Queda identificada pela árvore Landi junto ao poço. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+        "website": "https://cachoeiradoabade.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeiradoabade.com.br/",
+            "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "geo-88a4d2548fb8fa9acb7e",
+        "name": "Cachoeira do Lázaro",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Ecológica Vargem Grande",
+        "brief": "",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "geo-afb32982b29a244984e9",
+        "name": "Cachoeira do Lázaro — Vargem Grande",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+        "brief": "Queda ligada à trilha do Lázaro, com caminhada e subida. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+        "website": "https://vargemgrande.pirenopolis.tur.br/",
+        "phone": "+55 62 99652-6857",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://vargemgrande.pirenopolis.tur.br/info",
+            "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-do-rosario",
+        "name": "Cachoeira do Rosário",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Fazenda Cachoeira do Rosário, GO-338, saída para Goianésia, Zona Rural, Pirenópolis – GO, 72980-000",
+        "brief": "Atrativo natural com cachoeira de 42 metros, piscinas naturais, trilhas, mirante e área de descanso.",
+        "website": "https://cachoeiradorosario.com.br/",
+        "phone": "+55 62 99644-6565",
+        "whatsapp": "",
+        "instagram": "https://www.instagram.com/cachoeiradorosario/",
+        "sources": [
+          {
+            "url": "https://cachoeiradorosario.com.br/",
+            "title": "Cachoeira do Rosário — site oficial",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-segredo-candidata",
+        "name": "Cachoeira do Segredo — referência em Veredas",
+        "aliases": [
+          "Cachoeira do Segredo"
+        ],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": "cachoeiras-veredas",
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira do Segredo nos percursos do complexo."
+            ]
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "needs_operator_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "enrich_research_only",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "abade-cachoeira-sossego",
+        "name": "Cachoeira do Sossego — Reserva do Abade",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Cachoeira do Abade — zona rural",
+        "brief": "Queda com poço profundo no circuito da Trilha do Vale. Integra a Reserva Cachoeira do Abade e depende do ingresso e das regras do mesmo atrativo, sem bilheteria própria.",
+        "website": "https://cachoeiradoabade.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeiradoabade.com.br/",
+            "title": "Reserva Cachoeira do Abade — trilhas e cachoeiras",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "geo-4141df8a473bcaef4049",
+        "name": "Cachoeira dos Dragão",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Rua Major Sebastião Pompeu Quadra",
+        "brief": "",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "dragoes-cachoeira-azul",
+        "name": "Cachoeira Dragão Azul — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Segunda queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-ceu",
+        "name": "Cachoeira Dragão do Céu — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Sétima queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-verdadeiro",
+        "name": "Cachoeira Dragão Verdadeiro — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Quinta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-voador",
+        "name": "Cachoeira Dragão Voador — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Sexta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "geo-819f36113e96afa2f10a",
+        "name": "Cachoeira Lagoa Azul — Complexo Bonsucesso",
+        "aliases": [
+          "Cachoeira Lagoa Azul"
+        ],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": "cachoeiras-bonsucesso",
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Queda nomeada pelo operador no circuito Bonsucesso.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "visitStatus": "operator_advertises_visitation",
+        "researchStatus": "confirmed_own_site",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "enrich_existing",
+        "previousPublicationStatus": "draft",
+        "dedupNotes": ""
+      },
+      {
+        "existingId": "mapa-meia-lua",
+        "name": "Cachoeira Meia Lua",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Fazenda Meia Lua — acesso pela Rodovia Parque dos Pireneus",
+        "brief": "Queda e corredeiras na Fazenda Meia Lua, aos pés da Serra dos Pireneus. O roteiro institucional informa trilha calçada e estrutura de apoio; o Serviço Geológico do Brasil registra o ponto como geossítio no ribeirão do Inferno.",
+        "website": "",
+        "phone": "+55 62 98520-4700",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://visitepirenopolis.com.br/turismo-ecologico/",
+            "title": "Visite Pirenópolis — Cachoeira Meia Lua",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://rigeo.sgb.gov.br/server/api/core/bitstreams/95392d31-65a5-4085-9c47-01f75ed5042e/content",
+            "title": "Serviço Geológico do Brasil — Geoparque Pireneus, geossítio Meia Lua",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-nuvens",
+        "name": "Cachoeira Nuvens do Dragão — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Quarta queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-paraiso",
+        "name": "Cachoeira Paraíso",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_main_waterfall",
+        "parentId": null,
+        "address": "GO-338, saída para Goianésia, com acesso rural de 7 km — Pirenópolis, GO",
+        "brief": "Atrativo rural que reúne Paraíso, Lobo e Laje, com trilhas e piscinas naturais.",
+        "website": "https://cachoeiraspirenopolis.com.br/",
+        "phone": "+55 62 99938-5490",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Operador Cachoeira Paraíso e Cachoeira do Lobo Ltda.; três quedas nomeadas; acesso pela GO-338 (23 km de asfalto e 7 km de estrada rural); telefone público."
+            ]
+          }
+        ],
+        "visitStatus": "operator_advertises_visitation",
+        "researchStatus": "confirmed_own_site",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "enrich_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-perola",
+        "name": "Cachoeira Pérola do Dragão — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Terceira queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-portao",
+        "name": "Cachoeira Portão do Dragão — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Primeira queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "dragoes-cachoeira-rei",
+        "name": "Cachoeira Rei dos Dragões — Complexo dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Complexo Cachoeiras dos Dragões — Várzea do Lobo",
+        "brief": "Oitava queda do circuito das Cachoeiras dos Dragões, na Várzea do Lobo. Integra a caminhada e as regras de visitação do complexo, com acesso pelo mesmo operador; não tem bilheteria independente.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — quedas do circuito",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "vargem-grande-santa-maria",
+        "name": "Cachoeira Santa Maria — Vargem Grande",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+        "brief": "Queda ligada à trilha curta da reserva. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+        "website": "https://vargemgrande.pirenopolis.tur.br/",
+        "phone": "+55 62 99652-6857",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://vargemgrande.pirenopolis.tur.br/info",
+            "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-sao-jorge",
+        "name": "Cachoeira São Jorge",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Zona rural — acesso pela GO-338, saída do aeroporto sentido Goianésia",
+        "brief": "Atrativo natural no Rio Dois Irmãos, próximo à região dos Dragões. O site próprio apresenta cachoeira, trilhas, piscinas naturais, piscina climatizada e restaurante de comida goiana.",
+        "website": "https://cachoeirasaojorge.com.br/",
+        "phone": "+55 62 99644-9640",
+        "whatsapp": "+55 62 99644-9640",
+        "instagram": "https://www.instagram.com/cachoeirasaojorgepiri/",
+        "sources": [
+          {
+            "url": "https://cachoeirasaojorge.com.br/",
+            "title": "Cachoeira São Jorge — site próprio, estrutura e acesso",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-sonrisal",
+        "name": "Cachoeira Sonrisal",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Região do Parque Estadual dos Pireneus",
+        "brief": "Ponto natural identificado no mapa turístico do relatório técnico municipal. Acesso, localização exata e eventuais restrições do parque precisam de confirmação pela gestão antes de uma visita.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+            "title": "Prefeitura — relatório técnico, mapa de povoados e atrativos",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "mapa-usina-velha",
+        "name": "Cachoeira Usina Velha",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Acesso pela Rodovia Parque dos Pireneus — zona rural",
+        "brief": "Conjunto de pequenas quedas e poços no trajeto da Rodovia Parque dos Pireneus. A atração está ligada à antiga usina da região e aparece no roteiro institucional com lanchonete, banheiros e estacionamento.",
+        "website": "",
+        "phone": "+55 62 98520-4700",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://visitepirenopolis.com.br/turismo-ecologico/",
+            "title": "Visite Pirenópolis — Cachoeira Usina Velha",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "geo-b8f6919420a1b77cf43d",
+        "name": "Cachoeira Vale das Águas",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Estr. Para O Morro do Frota",
+        "brief": "",
+        "website": "",
+        "phone": "+5562985777168",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "draft"
+      },
+      {
+        "existingId": "vargem-grande-veu-noiva",
+        "name": "Cachoeira Véu de Noiva — Vargem Grande",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "waterfall",
+        "parentId": null,
+        "address": "Reserva Ecológica Vargem Grande — Estrada dos Pireneus",
+        "brief": "Queda de poço pequeno e profundo, indicada no material do atrativo para contemplação. Integra a Reserva Ecológica Vargem Grande, junto às outras quedas e trilhas; contato, entrada e condições de acesso pertencem à reserva.",
+        "website": "https://vargemgrande.pirenopolis.tur.br/",
+        "phone": "+55 62 99652-6857",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://vargemgrande.pirenopolis.tur.br/info",
+            "title": "Reserva Vargem Grande — cachoeiras e trilhas",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeiras-bonsucesso",
+        "name": "Cachoeiras Bonsucesso",
+        "aliases": [
+          "Complexo Bonsucesso",
+          "Fazenda Bonsucesso"
+        ],
+        "category": "passeios",
+        "entityType": "complex",
+        "parentId": null,
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Complexo de visitação com seis cachoeiras e trilha na Fazenda Bonsucesso.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Identidade do complexo; localização em Pirenópolis, a 5 km do Centro Histórico; telefone público e endereço."
+            ]
+          },
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Seis quedas nomeadas: Açude, Landi, Palmito, Pedreira, Bonsucesso e Lagoa Azul."
+            ]
+          }
+        ],
+        "visitStatus": "operator_advertises_visitation",
+        "researchStatus": "confirmed_own_site",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "enrich_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "mapa-dragoes",
+        "name": "Cachoeiras dos Dragões",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_reserve",
+        "parentId": null,
+        "address": "Várzea do Lobo — acesso pela GO-338 e estrada rural",
+        "brief": "Circuito de oito cachoeiras na região da Várzea do Lobo, junto à área preservada pelo Mosteiro Zen Eishōji. O operador descreve uma caminhada de cerca de 4,5 km, com subidas e trechos pedregosos.",
+        "website": "https://cachoeirasdosdragoes.com.br/",
+        "phone": "+55 62 99854-0044",
+        "whatsapp": "+55 62 99854-0044",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://cachoeirasdosdragoes.com.br/",
+            "title": "Cachoeiras dos Dragões — canal próprio",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeiras-veredas",
+        "name": "Cachoeiras Veredas",
+        "aliases": [
+          "Fazenda Veredas"
+        ],
+        "category": "passeios",
+        "entityType": "complex",
+        "parentId": null,
+        "address": "Região da Capela do Rio do Peixe — zona rural de Pirenópolis, GO",
+        "brief": "Complexo referido em fonte turística independente para a região da Capela do Rio do Peixe.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "publishedAt": "2026-09-12",
+            "facts": [
+              "Vínculo do complexo à Capela do Rio do Peixe; nomes de quedas em percursos; contato publicado como referência."
+            ]
+          },
+          {
+            "url": "https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf",
+            "kind": "prior_municipal_research",
+            "checkedAt": "2026-12-02",
+            "method": "existing_workspace_record",
+            "facts": [
+              "Complexo já citado na pesquisa municipal anterior."
+            ]
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "needs_operator_confirmation",
+        "needReview": true,
+        "reviewReasons": [
+          "Sem canal próprio atual consultável; telefone provém de terceiro e não deve ser promovido a contato confirmado.",
+          "Número de quedas, nomes e circuitos precisam de confirmação do operador."
+        ],
+        "suggestedAction": "enrich_research_only",
+        "previousPublicationStatus": "draft",
+        "unverifiedContactHint": "+55 62 98300-6009"
+      },
+      {
+        "existingId": "reserva-andorinhas",
+        "name": "Reserva Andorinhas",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_reserve",
+        "parentId": null,
+        "address": "Fazenda Abade, s/n — zona rural",
+        "brief": "Reserva de lazer e ecoturismo com cachoeiras, trilhas, atividades de aventura e área de mirante. O canal próprio divulga day use e experiências em meio ao Cerrado, na região rural de Pirenópolis.",
+        "website": "https://reservaandorinhas.com/",
+        "phone": "+55 62 99824-4390",
+        "whatsapp": "+55 62 99824-4390",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://reservaandorinhas.com/",
+            "title": "Reserva Andorinhas — canal próprio",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://caminhodecoracoralina.com.br/trechos-hospedagem/",
+            "title": "Caminho de Cora Coralina — endereço e Maps da Reserva Andorinhas",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "existingId": "cachoeira-do-abade",
+        "name": "Reserva Cachoeira do Abade",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_reserve",
+        "parentId": null,
+        "address": "Fazenda Cabaçais, Estrada Parque dos Pireneus, km 17, s/n, Pirenópolis – GO, 72980-000",
+        "brief": "Reserva para visitação diurna com quatro cachoeiras, duas trilhas, pontes e mirantes. O site oficial orienta a compra antecipada de ingressos.",
+        "website": "https://cachoeiradoabade.com.br/",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://cachoeiradoabade.com.br/",
+            "title": "Reserva Cachoeira do Abade — site oficial",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://www.openstreetmap.org/node/6658422690",
+            "title": "© OpenStreetMap contributors; Overture Maps Foundation; licença indicada em cada local · ODbL-1.0; licenças Overture por registro",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://cachoeiradoabade.com.br/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Quatro cachoeiras (Abade, Cânion, Sossego e Landi); aviso de fechamento em 09/12/2026."
+            ]
+          }
+        ],
+        "visitStatus": "operator_advertises_visitation_with_date_exception",
+        "researchStatus": "confirmed_own_site",
+        "needReview": false,
+        "reviewReasons": [
+          "Manter exceção pontual de 09/12/2026; não rotular como permanentemente fechado.",
+          "Canal próprio informa fechamento em 9 de dezembro de 2026 para evento."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published",
+        "operatorNotice": {
+          "date": "2026-12-09",
+          "type": "temporary_date_closure",
+          "message": "Canal próprio informa fechamento em 9 de dezembro de 2026 para evento.",
+          "sourceUrl": "https://cachoeiradoabade.com.br/",
+          "checkedAt": "2026-12-04"
+        }
+      },
+      {
+        "existingId": "mapa-reserva-ecologica-vargem-grande-cachoeiras-santa-maria-e-lazaro",
+        "name": "Reserva Ecológica Vargem Grande",
+        "aliases": [],
+        "category": "passeios",
+        "entityType": "complex_or_reserve",
+        "parentId": null,
+        "address": "Estrada dos Pireneus, cerca de 11 km do centro — zona rural",
+        "brief": "Reserva particular do Cerrado com as cachoeiras Santa Maria, Lázaro e Véu de Noiva, ligadas por trilhas. O atrativo informa estrutura com lanchonetes, banheiros e estacionamento; não oferece hospedagem ou camping.",
+        "website": "https://vargemgrande.pirenopolis.tur.br/",
+        "phone": "+55 62 99652-6857",
+        "whatsapp": "",
+        "instagram": "",
+        "sources": [
+          {
+            "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+            "title": "Turismo de Pirenópolis — guia oficial de viagem",
+            "checkedAt": "2026-12-02",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          },
+          {
+            "url": "https://vargemgrande.pirenopolis.tur.br/info",
+            "title": "Reserva Ecológica Vargem Grande — informações do atrativo",
+            "checkedAt": "2026-12-03",
+            "kind": "prior_catalogue_research",
+            "method": "existing_workspace_record"
+          }
+        ],
+        "visitStatus": "unknown_today",
+        "researchStatus": "cached_previously_researched",
+        "needReview": false,
+        "reviewReasons": [
+          "Registro anterior reaproveitado; esta linha não equivale a uma nova confirmação de funcionamento hoje."
+        ],
+        "suggestedAction": "preserve_existing",
+        "previousPublicationStatus": "published"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Açude"
+        ],
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Uma das seis quedas do circuito da Fazenda Bonsucesso, em Pirenópolis. O operador descreve um poço de menor profundidade. O acesso e as regras de visitação são os do complexo.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "operator_advertises_visitation",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "bonsucesso-cachoeira-acude",
+        "name": "Cachoeira do Açude — Complexo Bonsucesso",
+        "parentId": "cachoeiras-bonsucesso",
+        "researchStatus": "confirmed_own_site",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "dedupNotes": ""
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira Landi"
+        ],
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Queda integrante do circuito da Fazenda Bonsucesso. O operador informa que não há poço para banho; a visita faz parte do percurso pelas seis cachoeiras do complexo.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "operator_advertises_visitation",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "bonsucesso-cachoeira-landi",
+        "name": "Cachoeira Landi — Complexo Bonsucesso",
+        "parentId": "cachoeiras-bonsucesso",
+        "researchStatus": "confirmed_own_site",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "dedupNotes": "Não fundir com a Cachoeira do Landi da Reserva do Abade."
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Palmito"
+        ],
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Queda do circuito da Fazenda Bonsucesso, com vegetação ao redor do poço apresentado no canal próprio. A visitação e a estrutura de apoio são administradas pelo mesmo complexo.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "operator_advertises_visitation",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "bonsucesso-cachoeira-palmito",
+        "name": "Cachoeira do Palmito — Complexo Bonsucesso",
+        "parentId": "cachoeiras-bonsucesso",
+        "researchStatus": "confirmed_own_site",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "dedupNotes": ""
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira da Pedreira"
+        ],
+        "address": "Fazenda Bonsucesso, Rua Bonsucesso, Pirenópolis – GO",
+        "brief": "Queda integrante do circuito Bonsucesso, com presença de pedras junto ao poço e à queda. O acesso e as orientações de visitação são os do operador da Fazenda Bonsucesso.",
+        "website": "https://cachoeirasbonsucesso.com.br/",
+        "phone": "+55 62 98101-5697",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "operator_advertises_visitation",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "bonsucesso-cachoeira-pedreira",
+        "name": "Cachoeira da Pedreira — Complexo Bonsucesso",
+        "parentId": "cachoeiras-bonsucesso",
+        "researchStatus": "confirmed_own_site",
+        "sources": [
+          {
+            "url": "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome da queda e vínculo explícito ao circuito Bonsucesso; endereço e telefone do operador."
+            ]
+          }
+        ],
+        "dedupNotes": ""
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Lobo"
+        ],
+        "address": "Complexo Paraíso, acesso pela GO-338 — zona rural de Pirenópolis, GO",
+        "brief": "Queda integrante do Complexo Paraíso, na região da Várzea do Lobo. O canal próprio descreve uma trilha de aproximadamente 2 km entre vegetação do Cerrado; a visita segue as regras do complexo.",
+        "website": "https://cachoeiraspirenopolis.com.br/",
+        "phone": "+55 62 99938-5490",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "operator_advertises_visitation",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "paraiso-cachoeira-lobo",
+        "name": "Cachoeira do Lobo — Complexo Paraíso",
+        "parentId": "cachoeira-paraiso",
+        "sources": [
+          {
+            "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome Cachoeira do Lobo, vínculo ao complexo e trilha do Lobo."
+            ]
+          }
+        ],
+        "researchStatus": "confirmed_own_site"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira da Laje"
+        ],
+        "address": "Complexo Paraíso, acesso pela GO-338 — zona rural de Pirenópolis, GO",
+        "brief": "Queda do Córrego Araras, na Várzea do Lobo, integrante do Complexo Paraíso. O operador descreve uma trilha de aproximadamente 2,3 km e informa que fica desativada no período seco. Confirme a abertura no canal do complexo.",
+        "website": "https://cachoeiraspirenopolis.com.br/",
+        "phone": "+55 62 99938-5490",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "seasonal_operator_notice",
+        "needReview": false,
+        "reviewReasons": [],
+        "suggestedAction": "new_candidate_with_primary_evidence",
+        "proposedId": "paraiso-cachoeira-laje",
+        "name": "Cachoeira da Laje — Complexo Paraíso",
+        "parentId": "cachoeira-paraiso",
+        "sources": [
+          {
+            "url": "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao",
+            "kind": "operator_own_site",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome Cachoeira da Laje, vínculo ao complexo e sazonalidade da Laje."
+            ]
+          }
+        ],
+        "researchStatus": "confirmed_own_site"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira Esmeralda"
+        ],
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "veredas-cachoeira-esmeralda",
+        "name": "Cachoeira Esmeralda — referência em Veredas",
+        "parentId": "cachoeiras-veredas",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira Esmeralda nos percursos do complexo."
+            ]
+          }
+        ],
+        "researchStatus": "needs_operator_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Encanto"
+        ],
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "veredas-cachoeira-encanto",
+        "name": "Cachoeira do Encanto — referência em Veredas",
+        "parentId": "cachoeiras-veredas",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira do Encanto nos percursos do complexo."
+            ]
+          }
+        ],
+        "researchStatus": "needs_operator_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Casulo"
+        ],
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "veredas-cachoeira-casulo",
+        "name": "Cachoeira do Casulo — referência em Veredas",
+        "parentId": "cachoeiras-veredas",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira do Casulo nos percursos do complexo."
+            ]
+          }
+        ],
+        "researchStatus": "needs_operator_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira Toca da Onça"
+        ],
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "veredas-cachoeira-toca-onca",
+        "name": "Cachoeira Toca da Onça — referência em Veredas",
+        "parentId": "cachoeiras-veredas",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira Toca da Onça nos percursos do complexo."
+            ]
+          }
+        ],
+        "researchStatus": "needs_operator_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira do Alaor"
+        ],
+        "address": "Complexo Veredas, região da Capela do Rio do Peixe — município e ponto exato a confirmar",
+        "brief": "Queda mencionada em roteiro do complexo Veredas por fonte independente.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Somente fonte secundária individual consultada; confirmar vínculo, localização e visitação com operador.",
+          "Não confundir cachoeira homônima com atrativos de outras cidades."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "veredas-cachoeira-alaor",
+        "name": "Cachoeira do Alaor — referência em Veredas",
+        "parentId": "cachoeiras-veredas",
+        "sources": [
+          {
+            "url": "https://pirenopolisturismo.com.br/cachoeiras-veredas-pirenopolis/",
+            "kind": "independent_directory",
+            "checkedAt": "2026-12-04",
+            "publishedAt": "2026-09-12",
+            "method": "web_page_read",
+            "facts": [
+              "O texto lista Cachoeira do Alaor nos percursos do complexo."
+            ]
+          }
+        ],
+        "researchStatus": "needs_operator_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [
+          "Cachoeira da Comunidade Omni"
+        ],
+        "address": "Estrada dos Pireneus — localização histórica",
+        "brief": "Referência de queda d’água no inventário turístico estadual de Pirenópolis de 2012.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Registro de 2012 comprova referência histórica, não visitação ou operador atuais.",
+          "Referência cartográfica não comprova visitação. A pesquisa acadêmica localizada menciona acesso restrito à comunidade; não indicar como passeio aberto sem confirmação do responsável."
+        ],
+        "suggestedAction": "draft_candidate",
+        "proposedId": "cachoeira-omni-candidata",
+        "name": "Cachoeira Omni — referência histórica",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2023/12/Inventario-Turistico-de-Pirenopolis-2012.pdf",
+            "kind": "institutional_historical_inventory",
+            "publishedAt": "2012-07",
+            "checkedAt": "2026-12-04",
+            "method": "web_pdf_read",
+            "page": 22,
+            "facts": [
+              "O inventário de 2012 registra Cachoeira Omni entre os atrativos de Pirenópolis."
+            ]
+          },
+          {
+            "url": "https://mapcarta.com/pt/N8207966749",
+            "title": "Mapcarta/OpenStreetMap — nó 8207966749, Cachoeira Omni",
+            "checkedAt": "2026-12-04"
+          }
+        ],
+        "researchStatus": "historical_only",
+        "location": {
+          "latitude": -15.84364,
+          "longitude": -48.88917
+        }
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Área de Proteção Ambiental dos Pireneus — município exato em conferência",
+        "brief": "Queda citada entre os atrativos da APA dos Pireneus em plano de manejo estadual.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "A APA abrange Pirenópolis, Cocalzinho e Corumbá; fonte não confirma município da queda isolada.",
+          "Conferir se é nome alternativo de Usina Velha antes de cadastrar."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "cachoeira-moinho-velho-candidata",
+        "name": "Cachoeira do Moinho Velho — referência da APA",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://goias.gov.br/meioambiente/wp-content/uploads/sites/33/2024/03/PM_APA_Pireneus_rev02b.pdf",
+            "kind": "institutional_management_plan",
+            "checkedAt": "2026-12-04",
+            "method": "web_pdf_read",
+            "page": 35,
+            "facts": [
+              "O plano lista Moinho Velho entre cachoeiras da região da APA, que abrange três municípios."
+            ]
+          }
+        ],
+        "researchStatus": "needs_geographic_confirmation"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-santa",
+        "name": "Cachoeira da Santa",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira da Santa."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-pireneus",
+        "name": "Cachoeira Pireneus",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira Pireneus."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-vale-encantado",
+        "name": "Cachoeira Vale Encantado",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira Vale Encantado."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-gruta",
+        "name": "Cachoeira da Gruta",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira da Gruta."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-pilao",
+        "name": "Cachoeira do Pilão",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira do Pilão."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-paredao",
+        "name": "Cachoeira do Paredão",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira do Paredão."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-canyon-naturistas",
+        "name": "Cachoeira do Canyon — referência naturista",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira do Canyon — referência naturista."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-amor",
+        "name": "Cachoeira do Amor",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira do Amor."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-freiras",
+        "name": "Cachoeira das Freiras",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira das Freiras."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      },
+      {
+        "category": "passeios",
+        "entityType": "waterfall",
+        "aliases": [],
+        "address": "Região de Pirenópolis — município e acesso não confirmados",
+        "brief": "Nome encontrado em roteiro turístico antigo; exige confirmação territorial e operacional.",
+        "website": "",
+        "phone": "",
+        "whatsapp": "",
+        "instagram": "",
+        "visitStatus": "unknown_today",
+        "needReview": true,
+        "reviewReasons": [
+          "Fonte antiga e secundária, com trechos misturando descrições de outros atrativos.",
+          "Não publicar como visitação disponível; confirmar município, autorização e acesso atual."
+        ],
+        "suggestedAction": "research_lead_only",
+        "proposedId": "pesquisa-cachoeira-encantada",
+        "name": "Cachoeira Encantada",
+        "parentId": null,
+        "sources": [
+          {
+            "url": "https://roteirosgoias.blogspot.com/2017/12/pirenopolis.html",
+            "kind": "historical_secondary_discovery",
+            "publishedAt": "2017-12-29",
+            "checkedAt": "2026-12-04",
+            "method": "search_index_excerpt",
+            "facts": [
+              "O roteiro antigo menciona Cachoeira Encantada."
+            ]
+          }
+        ],
+        "researchStatus": "historical_discovery_only"
+      }
+    ]
+  },
+  "extra": {
+    "checkedAt": "2026-12-04",
+    "method": "bounded-public-web-research",
+    "entries": [
+      {
+        "proposedId": "cachoeira-macaco-candidata",
+        "name": "Cachoeira do Macaco — referência cartográfica",
+        "category": "passeios",
+        "brief": "Referência cartográfica de uma queda d’água em Pirenópolis. O canal consultado não confirma operador nem acesso para visitação.",
+        "location": {
+          "latitude": -15.81069,
+          "longitude": -48.96871
+        },
+        "sources": [
+          {
+            "url": "https://supertur.com.br/atrativo/cachoeira-do-macaco-pirenopolis-go",
+            "title": "SuperTur — referência cartográfica da Cachoeira do Macaco",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome, município e coordenadas atribuídos ao OpenStreetMap; visitação não comprovada."
+            ]
+          }
+        ],
+        "needReview": true,
+        "reviewReasons": [
+          "Faltam operador, canal de contato e autorização de acesso atuais."
+        ],
+        "suggestedAction": "draft_candidate"
+      },
+      {
+        "proposedId": "pesquisa-cachoeira-santa",
+        "name": "Cachoeira da Santa — referência cartográfica",
+        "category": "passeios",
+        "brief": "Queda d’água registrada em fonte cartográfica no município de Pirenópolis. A pesquisa não comprova condições ou autorização de visitação.",
+        "location": {
+          "latitude": -15.78717,
+          "longitude": -48.87229
+        },
+        "sources": [
+          {
+            "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/cachoeira-da-santa-10m/",
+            "title": "Ecoviagem — referência da Cachoeira da Santa baseada em OpenStreetMap",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome, município e coordenadas; não há relato de visitação confirmado."
+            ]
+          }
+        ],
+        "needReview": true,
+        "reviewReasons": [
+          "Faltam operador, canal de contato e autorização de acesso atuais."
+        ],
+        "suggestedAction": "draft_candidate"
+      },
+      {
+        "proposedId": "pesquisa-espumao",
+        "name": "Espumão — referência cartográfica",
+        "category": "passeios",
+        "brief": "Nome de queda d’água relacionado no inventário cartográfico de Pirenópolis consultado. A localização exata e a visitação precisam de confirmação.",
+        "sources": [
+          {
+            "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/",
+            "title": "Ecoviagem — inventário de nomes cartográficos do município",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome Espumão listado entre quedas mapeadas dentro da divisa municipal; não comprova operação turística."
+            ]
+          }
+        ],
+        "needReview": true,
+        "reviewReasons": [
+          "Somente pista cartográfica; não há canal próprio, acesso ou operação confirmados."
+        ],
+        "suggestedAction": "draft_candidate"
+      },
+      {
+        "proposedId": "pesquisa-lajes",
+        "name": "Lajes — referência cartográfica",
+        "category": "passeios",
+        "brief": "Nome de queda d’água presente no inventário cartográfico de Pirenópolis consultado. Não há confirmação de operação turística.",
+        "sources": [
+          {
+            "url": "https://ecoviagem.com.br/brasil/goias/pirenopolis/",
+            "title": "Ecoviagem — inventário de nomes cartográficos do município",
+            "checkedAt": "2026-12-04",
+            "method": "web_page_read",
+            "facts": [
+              "Nome Lajes listado entre quedas mapeadas dentro da divisa municipal; não comprova visitação."
+            ]
+          }
+        ],
+        "needReview": true,
+        "reviewReasons": [
+          "Não confundir por nome com a Cachoeira da Laje do Paraíso; identidade e acesso ainda precisam de comprovação."
+        ],
+        "suggestedAction": "draft_candidate"
+      }
+    ],
+    "omniEnrichment": {
+      "id": "cachoeira-omni-candidata",
+      "location": {
+        "latitude": -15.84364,
+        "longitude": -48.88917
+      },
+      "source": {
+        "url": "https://mapcarta.com/pt/N8207966749",
+        "title": "Mapcarta/OpenStreetMap — nó 8207966749, Cachoeira Omni",
+        "checkedAt": "2026-12-04"
+      },
+      "note": "Referência cartográfica não comprova visitação. A pesquisa acadêmica localizada menciona acesso restrito à comunidade; não indicar como passeio aberto sem confirmação do responsável."
+    },
+    "excluded": [
+      {
+        "name": "Tombador / Jenipapo",
+        "reason": "Os resultados encontrados remetem a outros municípios; não cadastrar como cachoeiras de Pirenópolis."
+      },
+      {
+        "name": "Salto Corumbá",
+        "reason": "Atrativo de município vizinho; não incluir na base exclusiva de Pirenópolis."
+      }
+    ]
+  },
+  "reviewedSummaries": {
+    "bonsucesso-cachoeira-acude": "Uma das seis quedas do circuito da Fazenda Bonsucesso, em Pirenópolis. O operador descreve um poço de menor profundidade. O acesso e as regras de visitação são os do complexo.",
+    "bonsucesso-cachoeira-landi": "Queda integrante do circuito da Fazenda Bonsucesso. O operador informa que não há poço para banho; a visita faz parte do percurso pelas seis cachoeiras do complexo.",
+    "bonsucesso-cachoeira-palmito": "Queda do circuito da Fazenda Bonsucesso, com vegetação ao redor do poço apresentado no canal próprio. A visitação e a estrutura de apoio são administradas pelo mesmo complexo.",
+    "bonsucesso-cachoeira-pedreira": "Queda integrante do circuito Bonsucesso, com presença de pedras junto ao poço e à queda. O acesso e as orientações de visitação são os do operador da Fazenda Bonsucesso.",
+    "paraiso-cachoeira-lobo": "Queda integrante do Complexo Paraíso, na região da Várzea do Lobo. O canal próprio descreve uma trilha de aproximadamente 2 km entre vegetação do Cerrado; a visita segue as regras do complexo.",
+    "paraiso-cachoeira-laje": "Queda do Córrego Araras, na Várzea do Lobo, integrante do Complexo Paraíso. O operador descreve uma trilha de aproximadamente 2,3 km e informa que fica desativada no período seco. Confirme a abertura no canal do complexo."
+  },
+  "decisions": [
+    {
+      "id": "guia-a-confraria-do-boxexa",
+      "name": "A Confraria do Boxexa",
+      "action": "preserve",
+      "conflicts": [
+        {
+          "field": "record",
+          "code": "protected_record"
+        }
+      ]
+    },
+    {
+      "id": "encontro-marcado-aravinda",
+      "name": "Restaurante Encontro Marcado & Aravinda Bar",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-barroco-choperia-e-restaurante",
+      "name": "Barroco Choperia e Restaurante",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-bdfad60f33e77a06f49c",
+      "name": "Bistro Bar e Som",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-bistro-do-cheff",
+      "name": "Bistrô Do Cheff",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "guia-restaurante-casa-aurora",
+      "name": "Restaurante Casa Aurora",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-6a22291912a418f0a9c8",
+      "name": "casa de biscoitos Milia",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "gastronomia-casa-studart-cachacaria",
+      "name": "Casa Studart Cachaçaria",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-catule",
+      "name": "Catulé",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-2c5dd64ed3bc311be110",
+      "name": "Chico de Sá",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-cin-cin-bar",
+      "name": "Cin Cin Bar",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-da-natureza-cafe",
+      "name": "Da Natureza Café",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "emporio-do-cerrado",
+      "name": "Empório do Cerrado",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "guia-garagem-comedoria",
+      "name": "Garagem Comedoria",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "haikai-jardim-gastronomico",
+      "name": "Haikai Jardim Gastronômico",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-3e784a1d1f34c0970c98",
+      "name": "Hops Express",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-la-em-casa",
+      "name": "Lá em Casa",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "maiale-emporio-restaurante",
+      "name": "Maiale Empório e Restaurante",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "gastronomia-margaridas-sucos-e-cremes",
+      "name": "Margaridas — Sucos e Cremes",
+      "action": "preserve",
+      "conflicts": [
+        {
+          "field": "record",
+          "code": "protected_record"
+        }
+      ]
+    },
+    {
+      "id": "geo-3967b7808533d332c701",
+      "name": "Nano Bier Bar",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-pizzas-trotamundus",
+      "name": "Pizzas Trotamundus",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "geo-85529f4252a5b21cfd18",
+      "name": "Quintal Café Com Prosa",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "bacalhau-da-bibba",
+      "name": "Restaurante Bacalhau da Bibba",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-restaurante-beco-da-lua",
+      "name": "Restaurante Beco da Lua",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-rosario-26-pub-restaurante",
+      "name": "Rosário 26 Pub & Restaurante",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-0852d4316a1843b8fabc",
+      "name": "Seo Rosa",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-740ff5e01fbc0043c5ab",
+      "name": "Sorveteria Moranguinho Ice Cream - Pirenópolis",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "guia-spettus-churrascaria-e-choperia",
+      "name": "Spettus Churrascaria e Choperia",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-cfa841fdeae3d9c7d166",
+      "name": "Taberna 1921",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        },
+        {
+          "field": "phone",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "geo-9bdb37e2d311c2be6cdc",
+      "name": "Valenttine Doceria e Café",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "gastronomia-vendinha-1975",
+      "name": "Vendinha 1975",
+      "action": "preserve",
+      "conflicts": [
+        {
+          "field": "record",
+          "code": "protected_record"
+        }
+      ]
+    },
+    {
+      "id": "gastronomia-vila-da-pizza-piri",
+      "name": "Vila da Pizza Piri",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "geo-b586ee9f9242313c50c8",
+      "name": "Cachoeira Bom Sucesso",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "cachoeira-segredo-candidata",
+      "name": "Cachoeira do Segredo — referência de Pirenópolis",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "geo-819f36113e96afa2f10a",
+      "name": "Cachoeira Lagoa Azul",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "cachoeira-paraiso",
+      "name": "Cachoeira Paraíso",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "summary",
+          "code": "fact_conflict"
+        },
+        {
+          "field": "address",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "cachoeiras-bonsucesso",
+      "name": "Cachoeiras Bonsucesso",
+      "action": "patch",
+      "conflicts": [
+        {
+          "field": "summary",
+          "code": "fact_conflict"
+        }
+      ]
+    },
+    {
+      "id": "cachoeiras-veredas",
+      "name": "Cachoeiras Veredas",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "cachoeira-do-abade",
+      "name": "Reserva Cachoeira do Abade",
+      "action": "patch",
+      "conflicts": []
+    },
+    {
+      "id": "bonsucesso-cachoeira-acude",
+      "name": "Cachoeira do Açude — Complexo Bonsucesso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/"
+      ]
+    },
+    {
+      "id": "bonsucesso-cachoeira-landi",
+      "name": "Cachoeira Landi — Complexo Bonsucesso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/"
+      ]
+    },
+    {
+      "id": "bonsucesso-cachoeira-palmito",
+      "name": "Cachoeira do Palmito — Complexo Bonsucesso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/"
+      ]
+    },
+    {
+      "id": "bonsucesso-cachoeira-pedreira",
+      "name": "Cachoeira da Pedreira — Complexo Bonsucesso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeirasbonsucesso.com.br/cachoeiras-bonsucesso/"
+      ]
+    },
+    {
+      "id": "paraiso-cachoeira-lobo",
+      "name": "Cachoeira do Lobo — Complexo Paraíso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao"
+      ]
+    },
+    {
+      "id": "paraiso-cachoeira-laje",
+      "name": "Cachoeira da Laje — Complexo Paraíso",
+      "action": "new-published",
+      "reviewMethod": "curated-facts-from-opened-operator-page",
+      "sourceUrls": [
+        "https://cachoeiraspirenopolis.com.br/passeio/day-use-visitacao"
+      ]
+    },
+    {
+      "id": "veredas-cachoeira-esmeralda",
+      "name": "Cachoeira Esmeralda — referência em Veredas",
+      "action": "new-draft"
+    },
+    {
+      "id": "veredas-cachoeira-encanto",
+      "name": "Cachoeira do Encanto — referência em Veredas",
+      "action": "new-draft"
+    },
+    {
+      "id": "veredas-cachoeira-casulo",
+      "name": "Cachoeira do Casulo — referência em Veredas",
+      "action": "new-draft"
+    },
+    {
+      "id": "veredas-cachoeira-toca-onca",
+      "name": "Cachoeira Toca da Onça — referência em Veredas",
+      "action": "new-draft"
+    },
+    {
+      "id": "veredas-cachoeira-alaor",
+      "name": "Cachoeira do Alaor — referência em Veredas",
+      "action": "new-draft"
+    },
+    {
+      "id": "cachoeira-omni-candidata",
+      "name": "Cachoeira Omni — referência histórica",
+      "action": "new-draft"
+    },
+    {
+      "id": "cachoeira-macaco-candidata",
+      "name": "Cachoeira do Macaco — referência cartográfica",
+      "action": "new-draft"
+    },
+    {
+      "id": "pesquisa-cachoeira-santa",
+      "name": "Cachoeira da Santa — referência cartográfica",
+      "action": "new-draft"
+    },
+    {
+      "id": "pesquisa-espumao",
+      "name": "Espumão — referência cartográfica",
+      "action": "new-draft"
+    },
+    {
+      "id": "pesquisa-lajes",
+      "name": "Lajes — referência cartográfica",
+      "action": "new-draft"
+    }
+  ],
+  "sourceChecks": {
+    "manualSearchQueries": 26,
+    "manualPageOpenAttempts": 40,
+    "artaxRequests": 0,
+    "googleMapsApiRequests": 0,
+    "externalAiRequests": 0,
+    "automaticDailyLimitUnchanged": 100
+  },
+  "summary": {
+    "newPublished": 6,
+    "newDrafts": 12,
+    "existingProposals": 39
+  }
+}
