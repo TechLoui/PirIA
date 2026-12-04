@@ -19,7 +19,8 @@ function contact(raw) {
   if (phone && (!/^[+()\d .-]+$/.test(phone) || phone.replace(/\D/g, '').length < 8) || email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw invalid('Informe um telefone ou e-mail válido.');
   return { phone, email };
 }
-const defaults = () => ({ ai: { enabled: false, languages: ['pt-BR', 'en', 'es'], handoffText: 'Vou encaminhar sua conversa para a equipe. Ela continuará o atendimento por aqui.', dailyLimit: 20 } });
+export const defaultTenantWorkspaceSettings = () => ({ ai: { enabled: false, languages: ['pt-BR', 'en', 'es'], handoffText: 'Vou encaminhar sua conversa para a equipe. Ela continuará o atendimento por aqui.', dailyLimit: 20 } });
+const defaults = defaultTenantWorkspaceSettings;
 const missing = () => failure('Registro não encontrado neste cliente.', 'workspace_record_not_found', 404);
 const history = (previous, item) => { const list = previous || []; if (list.length >= 100) throw failure('O histórico atingiu o limite. Abra um novo acompanhamento para preservar os registros.', 'workspace_history_limit', 409); return [...list, item]; };
 const safeConversation = (value, detailed = true) => {

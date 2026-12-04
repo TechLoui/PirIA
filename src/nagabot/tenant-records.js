@@ -1,6 +1,6 @@
 import { assertId, failure, requireTenantRole } from './policy.js';
 
-const kinds = new Set(['settings', 'leads', 'conversations', 'properties', 'requests', 'usage', 'receipts', 'profile-revisions', 'whatsapp-auth', 'whatsapp-settings', 'whatsapp-sends']);
+const kinds = new Set(['settings', 'leads', 'conversations', 'properties', 'requests', 'usage', 'receipts', 'profile-revisions', 'whatsapp-auth', 'whatsapp-settings', 'whatsapp-sends', 'booking-notifications']);
 const clone = value => value == null ? null : structuredClone(value);
 const path = (tenantId, kind, id) => { assertId(tenantId); assertId(id); if (!kinds.has(kind)) throw failure('Coleção inválida.', 'invalid_workspace_collection'); return `${tenantId}/${kind}/${id}`; };
 const permitted = (tenant, user, options = {}) => {
@@ -36,6 +36,12 @@ const checkedLease = (value, lease) => {
   if (!lease) return;
   if (!value || value.lease?.owner !== lease.owner || value.lease?.epoch !== lease.epoch || !Number.isFinite(Date.parse(lease.at)) || !Number.isFinite(Date.parse(value.lease?.expiresAt)) || Date.parse(value.lease.expiresAt) <= Date.parse(lease.at)) throw failure('A conexão pertence a outra instância.', 'PLATFORM_WHATSAPP_LEASE_LOST', 409);
 };
+const bookingNotificationQuery = (options = {}) => {
+  if (!options || typeof options !== 'object' || Array.isArray(options) || Object.keys(options).some(key => !['status', 'limit'].includes(key))) throw failure('Consulta de confirmações inválida.', 'invalid_booking_notification_query');
+  const { status, limit = 50 } = options;
+  if (status !== undefined && !['queued', 'sending', 'sent', 'requires_review', 'cancelled'].includes(status) || !Number.isInteger(limit) || limit < 1 || limit > 50) throw failure('Consulta de confirmações inválida.', 'invalid_booking_notification_query');
+  return { status, limit };
+};
 
 /** Private records live below the owning tenant, never in a shared global inbox. */
 export function createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords = new Map() }) {
@@ -47,6 +53,14 @@ export function createMemoryTenantRecords({ serial, record, users, tenants, work
       const values = [...records.entries()].filter(([key]) => key.startsWith(`${tid}/${kind}/`));
       if (values.length > limit) throw tooMany();
       return values.map(([key, value]) => project(identity(value, tid, key.split('/').at(-1)), fields));
+    },
+    async listTenantBookingNotificationRecords(tid, options) {
+      path(tid, 'booking-notifications', 'list'); const { status, limit } = bookingNotificationQuery(options);
+      return [...records.entries()].filter(([key]) => key.startsWith(`${tid}/booking-notifications/`))
+        .map(([key, value]) => identity(value, tid, key.split('/').at(-1)))
+        .filter(value => status === undefined || value.status === status)
+        .sort((a, b) => status === undefined ? String(b.createdAt).localeCompare(String(a.createdAt)) : a.id.localeCompare(b.id))
+        .slice(0, limit).map(clone);
     },
     updateTenantWorkspaceRecord(tid, kind, id, fn, options = {}) {
       const key = path(tid, kind, id);
@@ -74,6 +88,15 @@ export function createFirestoreTenantRecords({ db, root, record }) {
       if (fields && typeof query.select === 'function') query = query.select(...fields);
       const result = await query.get();
       if (result.docs.length > limit) throw tooMany(); return result.docs.map(snap => project(identity(snap.data(), tid, snap.id), fields));
+    },
+    async listTenantBookingNotificationRecords(tid, options) {
+      path(tid, 'booking-notifications', 'list'); const { status, limit } = bookingNotificationQuery(options);
+      let query = root.collection('tenants').doc(tid).collection('workspace_booking-notifications');
+      // A single-field status query bounds dispatch without scanning historical
+      // receipts, and avoids a compound-index dependency during deployment.
+      query = status === undefined ? query.orderBy('createdAt', 'desc') : query.where('status', '==', status);
+      const result = await query.limit(limit).get();
+      return result.docs.map(snap => clone(identity(snap.data(), tid, snap.id)));
     },
     updateTenantWorkspaceRecord(tid, kind, id, fn, options = {}) {
       const reference = ref(tid, kind, id); if (options.actorUid) assertId(options.actorUid);
