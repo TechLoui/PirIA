@@ -1,6 +1,6 @@
 import { assertId, failure, requireTenantRole } from './policy.js';
 
-const kinds = new Set(['settings', 'leads', 'conversations', 'properties', 'requests', 'usage', 'receipts', 'whatsapp-auth', 'whatsapp-settings', 'whatsapp-sends']);
+const kinds = new Set(['settings', 'leads', 'conversations', 'properties', 'requests', 'usage', 'receipts', 'profile-revisions', 'whatsapp-auth', 'whatsapp-settings', 'whatsapp-sends']);
 const clone = value => value == null ? null : structuredClone(value);
 const path = (tenantId, kind, id) => { assertId(tenantId); assertId(id); if (!kinds.has(kind)) throw failure('Coleção inválida.', 'invalid_workspace_collection'); return `${tenantId}/${kind}/${id}`; };
 const permitted = (tenant, user, options = {}) => {
