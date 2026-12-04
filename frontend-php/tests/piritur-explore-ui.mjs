@@ -190,7 +190,7 @@ test('a new query aborts its predecessor and an out-of-order response cannot rep
   assert.equal(ui.all('.place-title')[0].textContent, 'Busca nova');
   assert.equal(ui.window.location.searchParams.get('q'), 'nova');
   assert.equal(ui.window.location.searchParams.get('category'), 'gastronomia');
-  assert.equal(ui.window.location.searchParams.get('audience'), 'all');
+  assert.equal(ui.window.location.searchParams.get('audience'), 'partners');
   assert.equal(ui.controls['discover-results'].getAttribute('aria-busy'), 'false');
 });
 
@@ -340,7 +340,7 @@ test('query string, category chips and browser navigation stay synchronized with
 });
 
 
-test('homepage requests only featured partners and explicit searches unlock the public directory', async () => {
+test('homepage and searches reject nonpartners while accepting an active unfeatured partner', async () => {
   const ui = harness();
   ui.observers[0].trigger();
   assert.equal(ui.requests[0].url.searchParams.get('audience'), 'partners');
@@ -348,12 +348,13 @@ test('homepage requests only featured partners and explicit searches unlock the 
   assert.equal(ui.all('.place-card').length,0);
   assert.match(ui.controls['discover-status'].textContent,/Não foi possível/);
   ui.submit('sem parceria');
-  assert.equal(ui.requests[1].url.searchParams.get('audience'),'all');
-  ui.requests[1].resolve(payload({total:1,businesses:[business('basic',{isPartner:false,isFeatured:false,website:'https://lugar.com.br/',instagram:'https://instagram.com/lugar',whatsapp:'5562999991111',phone:'62999991111'})]})); await settle();
+  assert.equal(ui.requests[1].url.searchParams.get('audience'),'partners');
+  ui.requests[1].resolve(payload({total:1,businesses:[business('basic',{isPartner:false,isFeatured:false})]})); await settle();
+  assert.equal(ui.all('.place-card').length,0);
+  ui.submit('parceiro sem destaque');
+  ui.requests[2].resolve(payload({total:1,businesses:[business('partner',{isPartner:true,isFeatured:false})]})); await settle();
   assert.equal(ui.all('.place-card').length,1);
-  ui.all('.place-details')[0].dispatch('click');
-  assert.ok(ui.all('a').some(a=>a.href==='https://lugar.com.br/'));
-  assert.ok(!ui.all('a').some(a=>String(a.href).includes('wa.me')||String(a.href).includes('instagram')));
+  assert.equal(ui.controls['partner-banner'].hidden,true);
 });
 
 test('partner category URLs preserve the partner audience when revisited', async () => {
@@ -367,11 +368,16 @@ test('partner category URLs preserve the partner audience when revisited', async
 });
 
 
-test('an empty partner homepage offers an explicit directory search and a real featured partner has a working banner', async () => {
-  const ui=harness();ui.observers[0].trigger();ui.requests[0].resolve(payload({total:0}));await settle();
-  const explore=ui.all('button').find(button=>button.textContent==='Explorar Pirenópolis');
+test('an empty selection only offers partners and a real featured partner has a working banner', async () => {
+  const ui=harness({href:'https://piritur.com.br/?q=antigo&audience=all'});ui.observers[0].trigger();
+  assert.equal(ui.requests[0].url.searchParams.get('audience'),'partners');
+  assert.equal(ui.window.location.searchParams.get('audience'),'partners');
+  ui.requests[0].resolve(payload({total:0}));await settle();
+  assert.ok(!ui.all('button').some(button=>button.textContent==='Explorar Pirenópolis'));
+  const explore=ui.all('button').find(button=>button.textContent==='Ver todos os parceiros');
   assert.ok(explore);assert.equal(ui.requests.length,1);explore.dispatch('click');
-  assert.equal(ui.requests[1].url.searchParams.get('audience'),'all');
+  assert.equal(ui.requests[1].url.searchParams.get('audience'),'partners');
+  assert.equal(ui.requests[1].url.searchParams.get('q'),null);
   ui.requests[1].resolve(payload({total:1}));await settle();
   const home=harness();home.observers[0].trigger();home.requests[0].resolve(payload({total:1,businesses:[business('featured')]}));await settle();
   assert.equal(home.controls['partner-banner'].hidden,false);

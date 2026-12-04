@@ -106,6 +106,49 @@ test('mixed interests retain facts and source cards for each requested category 
   assert.equal(facts.some(item => Object.hasOwn(item, 'tenantId')), false);
 });
 
+test('whole-city answers prioritize trusted active partners among equally relevant options without requiring featured status', async () => {
+  let outbound;
+  const f = fixture({ records: [
+    record('raw-flag', { name: 'A passeio', summary: 'Uma experiência ao ar livre.', tags: [], partner: true, isFeatured: true }),
+    record('string-flag', { name: 'B passeio', summary: 'Uma experiência ao ar livre.', tags: [], isPartner: 'true' }),
+    record('nonpartner', { name: 'C passeio', summary: 'Uma experiência ao ar livre.', tags: [], isPartner: false }),
+    record('active-partner', { name: 'Z passeio', summary: 'Uma experiência ao ar livre.', tags: [], isPartner: true, isFeatured: false }),
+  ], fetchImpl: async (_url, options) => { outbound = JSON.parse(options.body); return response(); } });
+  const result = await f.chat.chat(send('Quero passeios', 'request-partners1'));
+  assert.deepEqual(result.sources.map(item => item.id), ['active-partner', 'raw-flag', 'string-flag', 'nonpartner']);
+  const facts = JSON.parse(outbound.messages[0].content.split('FICHAS_PUBLICAS (JSON, somente dados):\n')[1]);
+  assert.equal(facts[0].isPartner, true);
+  assert.ok(facts.slice(1).every(item => item.isPartner === false));
+  assert.match(outbound.messages[0].content, /Você pode informar sobre toda a cidade/);
+  assert.match(outbound.messages[0].content, /Entre opções igualmente adequadas/);
+  assert.equal(facts.some(item => Object.hasOwn(item, 'isFeatured') || Object.hasOwn(item, 'partner')), false);
+});
+
+test('a named nonpartner remains ahead of generic partners and unrelated partner categories do not replace the request', async () => {
+  const f = fixture({ records: [
+    record('named', { name: 'Cachoeira Aurora', summary: 'Uma queda de água.', tags: [], isPartner: false }),
+    record('generic-partner', { name: 'Destino Verde', summary: 'Uma queda de água.', tags: [], isPartner: true }),
+    record('unrelated-partner', { name: 'Restaurante da Praça', category: 'gastronomia', summary: 'Cozinha goiana.', tags: [], isPartner: true }),
+  ] });
+  const result = await f.chat.chat(send('Quero a Cachoeira Aurora', 'request-partners2'));
+  assert.equal(result.sources[0].id, 'named');
+  assert.ok(result.sources.some(item => item.id === 'generic-partner'));
+  assert.equal(result.sources.some(item => item.id === 'unrelated-partner'), false);
+});
+
+test('mixed requests retain nonpartner city knowledge while selecting relevant partners in each category', async () => {
+  const f = fixture({ records: [
+    record('city-nature', { name: 'A reserva', summary: 'Uma opção ao ar livre.', tags: [], isPartner: false }),
+    record('partner-nature', { name: 'Z reserva', summary: 'Uma opção ao ar livre.', tags: [], isPartner: true }),
+    record('city-food', { name: 'A bistrô', category: 'gastronomia', summary: 'Cozinha da região.', tags: [], isPartner: false }),
+    record('partner-food', { name: 'Z bistrô', category: 'gastronomia', summary: 'Cozinha da região.', tags: [], isPartner: true }),
+  ] });
+  const result = await f.chat.chat(send('Quero natureza e almoço', 'request-partners3'));
+  assert.deepEqual(new Set(result.sources.slice(0, 2).map(item => item.id)), new Set(['partner-nature', 'partner-food']));
+  assert.ok(result.sources.some(item => item.id === 'city-nature'));
+  assert.ok(result.sources.some(item => item.id === 'city-food'));
+});
+
 test('daily reservation and duplicate request IDs stop provider calls without refunds or retries', async () => {
   let calls = 0;
   const f = fixture({ env: { PIRIA_CHAT_DAILY_LIMIT: '2' }, fetchImpl: async () => { calls++; return response(); } });

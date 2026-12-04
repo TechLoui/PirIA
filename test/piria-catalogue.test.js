@@ -217,7 +217,7 @@ test('HTTP serves sanitized public catalogue without login, with protected edito
   const server = app.listen(0, '127.0.0.1'); await new Promise(resolve => server.once('listening', resolve));
   t.after(() => new Promise(resolve => { server.closeAllConnections(); server.close(resolve); }));
   const origin = `http://127.0.0.1:${server.address().port}`;
-  const publicResult = await fetch(origin + '/api/piria/catalogue'); assert.equal(publicResult.status, 200); assert.equal((await publicResult.json()).total, 1);
+  const publicResult = await fetch(origin + '/api/piria/catalogue'); assert.equal(publicResult.status, 200); assert.equal((await publicResult.json()).total, 0);
   const explore = await fetch(origin + '/explorar'); assert.equal(explore.status, 200); assert.ok(explore.headers.get('content-type').includes('text/html'));
   const exploreMarkup = await explore.text(); assert.match(exploreMarkup, /id="public-catalogue"/); assert.match(exploreMarkup, /catalogue\.js/); assert.match(exploreMarkup, /PirIA/);
   assert.equal((await fetch(origin + '/api/nagabot/admin/catalogue')).status, 401);
@@ -229,6 +229,7 @@ test('HTTP serves sanitized public catalogue without login, with protected edito
   const summary = await fetch(origin + '/api/nagabot/admin/catalogue/summary', { headers }); assert.equal(summary.status, 200); assert.equal((await summary.json()).total, 1);
   const denied = await fetch(origin + '/api/nagabot/admin/catalogue/added', { method: 'PUT', headers: { ...headers, Origin: 'https://attacker.example' }, body: JSON.stringify(business('added')) }); assert.equal(denied.status, 403);
   const saved = await fetch(origin + '/api/nagabot/admin/catalogue/added', { method: 'PUT', headers, body: JSON.stringify(business('added')) }); assert.equal(saved.status, 200);
-  assert.equal((await (await fetch(origin + '/api/piria/catalogue')).json()).total, 2);
+  assert.equal((await (await fetch(origin + '/api/piria/catalogue')).json()).total, 0);
+  assert.equal((await (await fetch(origin + '/api/nagabot/admin/catalogue', { headers })).json()).total, 2);
   const health = await (await fetch(origin + '/api/health')).json(); assert.equal(health.service, 'PirIA'); assert.equal(health.runtime.catalogue, true); assert.equal(health.runtime.whatsapp, false);
 });
