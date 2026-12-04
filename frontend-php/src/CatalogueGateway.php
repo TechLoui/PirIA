@@ -63,9 +63,11 @@ final class CatalogueGateway
             if ((!is_string($value) && !is_int($value)) || !preg_match('/^[1-9][0-9]{0,5}$/D', (string) $value) || (int) $value > $maximum) throw self::invalidQuery();
             return (int) $value;
         };
-        $audience = $raw['audience'] ?? 'all';
+        $audience = $raw['audience'] ?? 'partners';
         if (!is_string($audience) || !in_array($audience, ['all', 'partners'], true)) throw self::invalidQuery();
-        return ['q' => trim($q), 'category' => $category, 'audience' => $audience, 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
+        // Old shared links may still request "all". They use the same partner
+        // selection; a URL parameter never expands the website to city records.
+        return ['q' => trim($q), 'category' => $category, 'audience' => 'partners', 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
     }
 
     /** @return array{payload:array,age:int,stale:bool} */
@@ -73,7 +75,7 @@ final class CatalogueGateway
     {
         $query = self::validateQuery($raw);
         $snapshot = $this->snapshot();
-        $all = $query['audience'] === 'partners' ? array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true && ($business['isFeatured'] ?? false) === true)) : $snapshot['businesses'];
+        $all = array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
         $terms = array_values(array_filter(explode(' ', preg_replace('/\s+/u', ' ', self::fold($query['q'])) ?? '')));
         $matching = array_values(array_filter($all, static function (array $business) use ($query, $terms): bool {
             if ($query['category'] !== '' && $business['category'] !== $query['category']) return false;

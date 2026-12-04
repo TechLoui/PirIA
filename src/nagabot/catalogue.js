@@ -173,7 +173,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     try { return await request; } finally { if (inFlight === request) inFlight = undefined; }
   };
   const admin = async actor => { const user = await resolveActor(repository, actor); requireSuperadmin(user); return user; };
-  const list = async (query = {}, privateView = false) => {
+  const list = async (query = {}, privateView = false, partnersOnly = false) => {
     strict(query, ['q', 'category', 'page', 'pageSize', ...(privateView ? ['publicationStatus'] : [])], 'A busca');
     const q = string(query.q, 160, 'Busca');
     const category = query.category || '';
@@ -182,15 +182,18 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     const page = integer(query.page, 1, 100000), pageSize = integer(query.pageSize, 24, 100);
     const status = query.publicationStatus || '';
     if (privateView && !['', 'draft', 'published', 'archived'].includes(status)) throw bad('Situação inválida.');
-    const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published');
+    const partners = privateView ? null : await readPartners();
+    const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published' && (!partnersOnly || partners.has(value.tenantId)));
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, ...value.tags].join(' ')).includes(term)));
-    const partners = privateView ? null : await readPartners();
     return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value, partners.get(value.tenantId))), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
   };
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
+    // Website discovery is commercial inventory; city knowledge remains available
+    // through listPublic to the assistant and through authenticated admin views.
+    listPartners: query => list(query, false, true),
     async recordsAdmin(actor) { await admin(actor); return structuredClone(await read()); },
     async summaryAdmin(actor) {
       await admin(actor);

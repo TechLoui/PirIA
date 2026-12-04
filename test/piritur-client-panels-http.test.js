@@ -99,6 +99,8 @@ test('HTTP foto permanece privada até revisão geral, publicação invalida cat
   assert.equal((await f.request(publication, { method: 'POST', data: body, user: 'root', requestOrigin: 'https://attacker.example' })).status, 403);
   assert.equal((await f.request(publication, { method: 'POST', data: body })).status, 403);
   const published = await f.request(publication, { method: 'POST', data: body, user: 'root' }); assert.equal(published.status, 200); assert.equal(published.data.businessId, 'tenant-' + f.a.id);
+  assert.equal((await f.request('/api/piria/catalogue', { user: '' })).data.total, 0, 'Publishing a profile alone does not make it a partner');
+  assert.equal((await f.request(`/api/nagabot/admin/tenants/${f.a.id}/crm`, { method: 'PUT', user: 'root', data: { partnerStatus: 'active', isFeatured: false } })).status, 200);
   const catalogue = await f.request('/api/piria/catalogue', { user: '' }); assert.equal(catalogue.data.total, 1); assert.equal(catalogue.data.businesses[0].photos.length, 1); assert.ok(!JSON.stringify(catalogue.data).includes('PRIVATE-BRIEF-HTTP'));
   assert.equal((await f.request(publicPath, { user: '' })).status, 200);
 });

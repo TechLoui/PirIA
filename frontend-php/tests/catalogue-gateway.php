@@ -17,7 +17,7 @@ function directory(): string {
     mkdir($path, 0700); $directories[] = $path; return $path;
 }
 function business(string $id = 'cafe-serra', array $changes = []): array {
-    return array_replace(['id'=>$id,'name'=>'Café da Serra','category'=>'gastronomia','summary'=>'Café artesanal em Pirenópolis com vista para a serra.','address'=>'Rua Aurora, 10','city'=>'Pirenópolis','state'=>'GO','website'=>'https://example.org/cafe','instagram'=>'https://www.instagram.com/example/','phone'=>'(62) 99999-0000','whatsapp'=>'+55 62 99999-0000','mapsUrl'=>'https://maps.app.goo.gl/Example123','location'=>null,'googlePlaceId'=>'','verifiedAt'=>'2026-12-03','partner'=>false,'bookingBenefit'=>false,'tags'=>['Café artesanal'],'sources'=>[['url'=>'https://example.org/','title'=>'Site próprio','checkedAt'=>'2026-12-03']],'photos'=>[]],$changes);
+    return array_replace(['id'=>$id,'name'=>'Café da Serra','category'=>'gastronomia','summary'=>'Café artesanal em Pirenópolis com vista para a serra.','address'=>'Rua Aurora, 10','city'=>'Pirenópolis','state'=>'GO','website'=>'https://example.org/cafe','instagram'=>'https://www.instagram.com/example/','phone'=>'(62) 99999-0000','whatsapp'=>'+55 62 99999-0000','mapsUrl'=>'https://maps.app.goo.gl/Example123','location'=>null,'googlePlaceId'=>'','verifiedAt'=>'2026-12-03','partner'=>false,'isPartner'=>true,'isFeatured'=>false,'bookingBenefit'=>false,'tags'=>['Café artesanal'],'sources'=>[['url'=>'https://example.org/','title'=>'Site próprio','checkedAt'=>'2026-12-03']],'photos'=>[]],$changes);
 }
 function response(array $businesses, int $page = 1, ?int $total = null): array {
     $total ??= count($businesses);
@@ -98,13 +98,13 @@ try {
         }
         $tests++;
     }
-    // Homepage selection uses trusted explicit flags and shares the directory snapshot.
+    // Website queries always use trusted partnerships, including unfeatured partners.
     $calls=0;
-    $rows=[business('partner',['isPartner'=>true,'isFeatured'=>true]),business('not-featured',['isPartner'=>true,'isFeatured'=>false]),business('legacy',['partner'=>true,'isFeatured'=>true]),business('plain')];
+    $rows=[business('partner',['isPartner'=>true,'isFeatured'=>true]),business('not-featured',['isPartner'=>true,'isFeatured'=>false]),business('legacy',['partner'=>true,'isPartner'=>false,'isFeatured'=>true]),business('plain',['isPartner'=>false])];
     $gateway=new CatalogueGateway(directory(),static function()use(&$calls,$rows):array{$calls++;return response($rows);});
     $featured=$gateway->query(['audience'=>'partners']);
-    expect($featured['payload']['total']===1&&$featured['payload']['businesses'][0]['id']==='partner','A capa promoveu uma empresa sem parceria/destaque explícitos.');
-    expect($gateway->query(['audience'=>'all'])['payload']['total']===4&&$calls===1,'A busca completa perdeu fichas públicas ou repetiu a rede.');
+    expect($featured['payload']['total']===2&&$featured['payload']['businesses'][1]['id']==='not-featured','O site omitiu parceiro sem destaque ou promoveu ficha sem parceria.');
+    expect($gateway->query(['audience'=>'all'])['payload']['total']===2&&$gateway->query([])['payload']['total']===2&&$calls===1,'Parâmetro legado ou público padrão expandiu o site para não parceiros.');
     rejects(static fn()=>$gateway->query(['audience'=>['partners']]),'Público inválido foi aceito.');
     rejects(static fn()=>$gateway->query(['audience'=>'admin']),'Público administrativo foi aceito.'); $tests++;
     echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0],JSON_PRETTY_PRINT|JSON_UNESCAPED_UNICODE).PHP_EOL;

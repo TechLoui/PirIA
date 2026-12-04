@@ -32,6 +32,7 @@ test('HTTP triage requires the platform admin and same origin; clients cannot re
     await services.catalogueTriage.waitForIdle();
     const finished=await(await request('/api/nagabot/admin/catalogue/triage?status=ready')).json();
     assert.equal(finished.run.status,'complete');assert.equal(finished.run.approved,1);assert.equal(finished.records.length,1);assert.ok(finished.records[0].appliedAt);assert.equal(sourceChecks,1);
-    const publicResult=await(await request('/api/piria/catalogue',{user:''})).json();assert.equal(publicResult.total,1);assert.deepEqual(publicResult.businesses[0].photos,[]);assert.equal(publicResult.businesses[0].bookingStatus,'not_enabled');
+    const publicResult=await(await request('/api/piria/catalogue',{user:''})).json();assert.equal(publicResult.total,0,'Research approval alone cannot promote a partner on the website');
+    const knowledge=await services.catalogue.listPublic();assert.equal(knowledge.total,1);assert.deepEqual(knowledge.businesses[0].photos,[]);assert.equal(knowledge.businesses[0].bookingStatus,'not_enabled');
   }finally{await services.catalogueTriage.close();server.closeAllConnections();await new Promise(resolve=>server.close(resolve));}
 });

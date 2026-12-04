@@ -17,3 +17,22 @@ test('partnership reads are shared and cached, while a CRM outage leaves the dir
   now += 60001; fail = true;
   const unavailable = await catalogue.listPublic(); assert.equal(calls, 2); assert.equal(unavailable.total, 1); assert.equal(unavailable.businesses[0].isPartner, false); assert.ok(!JSON.stringify(unavailable).includes('private storage'));
 });
+
+test('website lists only active partners before filtering, counting and pagination; knowledge keeps all published places', async () => {
+  const catalogue = createCatalogueService({ seed: [record('a', 'tenant-a'), record('b', 'tenant-b', { name: 'Somente-B' }), record('c', null, { partner: true }), record('d', 'tenant-a', { category: 'gastronomia' }), record('e', 'tenant-a', { publicationStatus: 'draft' })], repository: { listBusinesses: async () => [], listPublicPartners: async () => [{ tenantId: 'tenant-a', partnerStatus: 'active', isFeatured: false }, { tenantId: 'tenant-b', partnerStatus: 'inactive', isFeatured: true }] } });
+  const first = await catalogue.listPartners({ pageSize: 1 });
+  assert.equal(first.total, 2); assert.equal(first.pages, 2); assert.equal(first.businesses[0].id, 'a'); assert.equal(first.businesses[0].isFeatured, false);
+  assert.deepEqual(first.categories.filter(value => value.count).map(value => [value.id, value.count]), [['hospedagem', 1], ['gastronomia', 1]]);
+  assert.equal((await catalogue.listPartners({ page: 2, pageSize: 1 })).businesses[0].id, 'd');
+  assert.equal((await catalogue.listPartners({ q: 'Somente-B' })).total, 0);
+  assert.equal((await catalogue.listPartners({ category: 'gastronomia' })).total, 1);
+  assert.equal((await catalogue.listPublic()).total, 4);
+});
+
+test('website fails closed when partnership confirmation is unavailable', async () => {
+  const catalogue = createCatalogueService({ seed: [record('a', 'tenant-a', { partner: true })], repository: { listBusinesses: async () => [], listPublicPartners: async () => { throw Error('private connection details'); } } });
+  const result = await catalogue.listPartners();
+  assert.equal(result.total, 0); assert.deepEqual(result.businesses, []); assert.ok(result.categories.every(value => value.count === 0));
+  assert.ok(!JSON.stringify(result).includes('private'));
+  assert.equal((await catalogue.listPublic()).total, 1);
+});

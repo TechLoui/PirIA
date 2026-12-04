@@ -86,7 +86,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.get('/admin/tenants/:id/publication', run(async (req, res) => res.json(await publication.getAdmin(req.actor, req.params.id))));
   api.post('/admin/tenants/:id/publication', run(async (req, res) => { const value = await publication.publishAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); res.json(value); }));
   api.post('/admin/tenants', run(async (req, res) => res.status(201).json({ tenant: await service.createTenant(req.actor, req.body) })));
-  api.patch('/admin/tenants/:id', run(async (req, res) => res.json({ tenant: await service.updateTenant(req.actor, req.params.id, req.body) })));
+  api.patch('/admin/tenants/:id', run(async (req, res) => { const tenant = await service.updateTenant(req.actor, req.params.id, req.body); catalogue.invalidate(); res.json({ tenant }); }));
   api.get('/admin/crm', run(async (req, res) => res.json(await crm.listAdmin(req.actor))));
   api.get('/admin/crm/prospects', run(async (req, res) => res.json(await crmProspects.listAdmin(req.actor))));
   api.get('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.getAdmin(req.actor, req.params.id) })));
@@ -95,7 +95,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.put('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.saveAdmin(req.actor, req.params.id, req.body) })));
   api.post('/admin/crm/prospects/:id/contacts', run(async (req, res) => res.json({ prospect: await crmProspects.registerContactAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
-  api.put('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.saveAdmin(req.actor, req.params.id, req.body) })));
+  api.put('/admin/tenants/:id/crm', run(async (req, res) => { const profile = await crm.saveAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); res.json({ profile }); }));
   api.get('/admin/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor))));
   api.post('/admin/tenants/:id/boletos/:boletoId/sync', run(async (req, res) => { if (Object.keys(req.body || {}).length) return res.status(422).json({ code: 'INVALID_INPUT', error: 'A consulta não recebe dados adicionais.' }); res.json({ boleto: await boletoReconciliation.syncAdmin(req.actor, req.params.id, req.params.boletoId) }); }));
   api.get('/admin/registration-invites', run(async (req, res) => res.json(await registrations.listAdmin(req.actor))));
@@ -192,7 +192,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' });
     next();
   }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(await registrations.submitPublic(registrationToken(req), req.body))));
-  publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
+  publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPartners(req.query)); }));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
   publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));

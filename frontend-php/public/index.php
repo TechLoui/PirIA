@@ -47,7 +47,7 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-2"></script>
   <script defer src="/assets/piritur/site.js?v=2"></script>
-  <script defer src="/assets/piritur/explore.js?v=3"></script>
+  <script defer src="/assets/piritur/explore.js?v=4"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>
 </head>
 <body>
@@ -77,7 +77,7 @@ $gallery = [
         <label class="query-field" for="discover-query"><span>SUA PRÓXIMA DESCOBERTA</span><input id="discover-query" name="q" aria-label="Buscar no catálogo" type="search" maxlength="160" placeholder="Um lugar, um sabor, uma vontade…" autocomplete="off"></label>
         <button class="button button-forest search-button" type="submit"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar</span></button>
       </form>
-      <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">ENCONTROS EM PIRENÓPOLIS</p><h2 id="discover-title">Seu próximo encontro em Piri.</h2></div><p>Escolha o que combina com a viagem.<br>O resto é descoberta.</p></div>
+      <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">PARCEIROS DO PIRITUR</p><h2 id="discover-title">Seu próximo encontro em Piri.</h2></div><p>Escolha o que combina com a viagem.<br>Conheça nossos parceiros.</p></div>
       <div class="discovery-categories" role="group" aria-label="Filtrar por categoria">
         <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true"><span>Tudo em Piri</span><small>Deixe a cidade surpreender.</small></button>
         <?php foreach ($categories as [$id,$name,$caption]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false"><span><?= html($name) ?></span><small><?= html($caption) ?></small></button><?php endforeach; ?>
@@ -86,7 +86,7 @@ $gallery = [
       <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria ou faça uma busca.</p><span id="discover-total"></span></div>
       <div class="discover-results" id="discover-results" aria-busy="false"></div>
       <div class="discover-more"><button class="button button-outline" id="discover-load-more" type="button" hidden>Ver mais lugares</button></div>
-      <p class="catalogue-note">O catálogo reúne informações públicas. Confira horários, preços e disponibilidade diretamente com cada lugar.</p>
+      <p class="catalogue-note">Conheça os parceiros do PiriTur. Confira horários, preços e disponibilidade diretamente com cada lugar.</p>
     </section>
 
     <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>

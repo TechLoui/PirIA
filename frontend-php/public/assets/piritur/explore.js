@@ -278,7 +278,7 @@
     function readFilters() {
       const parameters = new URLSearchParams(window.location.search);
       return { q: cleanQuery(parameters.get('q') || ''), category: cleanCategory(parameters.get('category') || ''),
-        audience: parameters.get('audience') === 'partners' ? 'partners' : parameters.get('audience') === 'all' || parameters.has('q') || parameters.has('category') ? 'all' : 'partners' };
+        audience: 'partners' };
     }
 
     function syncFilters() {
@@ -290,15 +290,15 @@
         chip.setAttribute('aria-pressed', String(selected));
       });
       const title = document.getElementById('discover-title'), eyebrow = document.getElementById('discover-eyebrow');
-      if (title) title.textContent = state.audience === 'partners' ? 'Seu próximo encontro em Piri.' : 'Qual Piri você quer viver?';
-      if (eyebrow) eyebrow.textContent = state.audience === 'partners' ? 'PARCEIROS DO PIRITUR' : 'EXPLORE O CATÁLOGO DE PIRI';
+      if (title) title.textContent = 'Seu próximo encontro em Piri.';
+      if (eyebrow) eyebrow.textContent = 'PARCEIROS DO PIRITUR';
     }
 
     function writeFilters(mode = 'push') {
       const url = new URL(window.location.href);
       if (state.q) url.searchParams.set('q', state.q); else url.searchParams.delete('q');
       if (state.category) url.searchParams.set('category', state.category); else url.searchParams.delete('category');
-      if (state.audience === 'all' || state.q || state.category) url.searchParams.set('audience', state.audience); else url.searchParams.delete('audience');
+      if (state.q || state.category) url.searchParams.set('audience', 'partners'); else url.searchParams.delete('audience');
       url.searchParams.delete('page');
       url.searchParams.delete('pageSize');
       if (url.href === window.location.href) return;
@@ -338,10 +338,9 @@
         if (!business || typeof business !== 'object' || typeof business.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(business.id)
           || !Object.hasOwn(categories, business.category) || typeof business.name !== 'string' || !text(business.name, 160)
           || seen.has(business.id) || (state.category && business.category !== state.category)
-          || (state.audience === 'partners' && (business.isPartner !== true || business.isFeatured !== true))) throw new Error('invalid_catalogue');
+          || business.isPartner !== true) throw new Error('invalid_catalogue');
         seen.add(business.id);
-        return { ...business, name: text(business.name, 160), summary: text(business.summary), address: text(business.address, 400), phone: text(business.phone, 60),
-          ...(business.isPartner === true ? {} : { instagram: '', whatsapp: '', phone: '', photos: [] }) };
+        return { ...business, name: text(business.name, 160), summary: text(business.summary), address: text(business.address, 400), phone: text(business.phone, 60) };
       });
       return { businesses, page: data.page, pages: data.pages, total: data.total };
     }
@@ -351,10 +350,10 @@
       else if (isEmpty) {
         const message = node('div', 'discover-empty');
         message.classList.add('discover-feedback');
-        message.append(node('h3', '', state.audience === 'partners' ? 'Piri tem muito para descobrir.' : 'Vamos tentar outro caminho?'), node('p', '', state.audience === 'partners' ? 'Explore lugares, sabores e experiências no catálogo da cidade.' : 'Nenhum lugar encontrado. Tente outro nome ou escolha uma categoria diferente.'));
-        if (state.audience === 'partners') {
-          const explore = node('button', 'button button-forest', 'Explorar Pirenópolis'); explore.type = 'button';
-          explore.addEventListener('click', () => applyFilters({ q: '', category: state.category, audience: 'all' })); message.append(explore);
+        message.append(node('h3', '', 'Novos encontros estão chegando.'), node('p', '', state.q || state.category ? 'Nenhum parceiro encontrado. Tente outro nome ou escolha uma categoria diferente.' : 'Em breve, conheça os lugares e experiências dos parceiros do PiriTur.'));
+        if (state.q || state.category) {
+          const explore = node('button', 'button button-forest', 'Ver todos os parceiros'); explore.type = 'button';
+          explore.addEventListener('click', () => applyFilters({ q: '', category: '', audience: 'partners' })); message.append(explore);
         }
         results.append(message);
       }
@@ -375,7 +374,7 @@
       total.textContent = data.total + (data.total === 1 ? ' lugar' : ' lugares');
       status.textContent = data.total
         ? 'Mostrando ' + state.items.length + ' de ' + data.total + (data.total === 1 ? ' lugar.' : ' lugares.')
-        : state.audience === 'partners' ? 'Os destaques desta categoria estão em preparação.' : 'Nenhum lugar encontrado para esta busca.';
+        : 'Nenhum parceiro encontrado para esta seleção.';
       renderPartnerBanner();
     }
 
@@ -383,7 +382,7 @@
       const slot = document.getElementById('partner-banner');
       if (!slot) return;
       slot.replaceChildren();
-      const featured = state.audience === 'partners' ? state.items.find(item => item.isPartner === true && item.isFeatured === true) : null;
+      const featured = state.items.find(item => item.isPartner === true && item.isFeatured === true);
       slot.hidden = !featured;
       if (!featured) return;
       const banner = node('article', 'partner-banner');
@@ -467,7 +466,7 @@
     function applyFilters(next, historyMode = 'push') {
       state.q = cleanQuery(next.q);
       state.category = cleanCategory(next.category);
-      state.audience = next.audience === 'partners' ? 'partners' : 'all';
+      state.audience = 'partners';
       syncFilters();
       if (historyMode) writeFilters(historyMode);
       start();
@@ -481,7 +480,7 @@
     chips.forEach(chip => {
       chip.type = 'button';
       chip.addEventListener('click', () => {
-        applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: chip.dataset.discoverAudience === 'all' ? 'all' : state.audience });
+        applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: 'partners' });
         const target = document.getElementById('explorar');
         const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
         target?.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'start' });
