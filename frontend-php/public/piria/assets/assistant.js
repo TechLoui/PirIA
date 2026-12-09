@@ -181,6 +181,17 @@
     }
     if (count) content.append(container);
   }
+  function addCitySources(content, sources) {
+    if (!Array.isArray(sources)) return;
+    const container = node('div', 'assistant-city-sources');
+    for (const source of sources.slice(0, 4)) {
+      if (!source || typeof source.title !== 'string' || typeof source.source !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(source.id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(source.validUntil || '')) continue;
+      const detail = node('details', 'assistant-city-source');
+      detail.append(node('summary', '', 'Fonte: ' + source.title.slice(0, 180)), node('p', '', source.source.slice(0, 500)), node('small', '', 'Referência: ' + source.id + ' · Válida até ' + source.validUntil.split('-').reverse().join('/')));
+      container.append(detail);
+    }
+    if (container.children.length) content.append(container);
+  }
   async function sendMessage(value) {
     if (state.busy || state.available !== true) return;
     const message = String(value).trim();
@@ -213,6 +224,7 @@
       const answer = bubble('assistant', reply);
       const quotedId=addAvailability(answer.content,data.availability,data.sources);
       addSources(answer.content, data.sources,quotedId);
+      addCitySources(answer.content, data.knowledgeSources);
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       status.textContent = 'Qual é a sua próxima descoberta?';
     } catch (error) {

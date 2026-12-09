@@ -93,6 +93,15 @@ final class ChatGateway
             if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
             $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            if (isset($raw['knowledgeSources'])) {
+                $knowledge = $raw['knowledgeSources'];
+                if (!is_array($knowledge) || !array_is_list($knowledge) || count($knowledge) > 4) throw self::unavailable();
+                $today = (new \DateTimeImmutable('@' . ($this->clock)()))->setTimezone(new \DateTimeZone('America/Sao_Paulo'))->format('Y-m-d');
+                $result['knowledgeSources'] = array_map(static function ($entry) use ($today): array {
+                    if (!is_array($entry) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $entry['id'] ?? '') || self::stayDate($entry['validUntil'] ?? null)->format('Y-m-d') < $today) throw self::unavailable();
+                    return ['id' => $entry['id'], 'title' => self::text($entry['title'] ?? null, 180, true), 'source' => self::text($entry['source'] ?? null, 500, true), 'validUntil' => $entry['validUntil']];
+                }, $knowledge);
+            }
             if (isset($raw['availability'])) $result['availability'] = self::publicAvailability($raw['availability'], $sources, ($this->clock)());
         } catch (Throwable) { throw self::unavailable(); }
         return $result;

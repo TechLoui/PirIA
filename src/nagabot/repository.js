@@ -7,6 +7,7 @@ import { PUBLIC_BRANDING_FIELDS, publicTenantLogo } from './tenant-branding-view
 import { createMemoryProfileAiRevisions, createFirestoreProfileAiRevisions } from './profile-ai-revisions-records.js';
 import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
 import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
+import { createMemoryAmbassadorRecords, createFirestoreAmbassadorRecords } from './ambassador-records.js';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -252,6 +253,7 @@ export function createMemoryRepository() {
     provider: 'memory-demo',
     ...platformRecords,
     ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
+    ...createMemoryAmbassadorRecords({ serial, users }),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantBrandingRecords({ serial, record, users, tenants }),
@@ -383,6 +385,7 @@ export function createFirestoreRepository(db) {
     provider: 'firestore',
     ...createFirestorePlatformRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     ...createFirestoreCatalogueTriageRecords({ db, root }),
+    ...createFirestoreAmbassadorRecords({ db, root }),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),
     ...createFirestoreTenantBrandingRecords({ db, root, record }),

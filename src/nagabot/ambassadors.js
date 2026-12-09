@@ -1,0 +1,174 @@
+import { createHash, randomUUID } from 'node:crypto';
+import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
+import { ambassadorPhoneId, ambassadorLocalDay } from './ambassador-records.js';
+
+const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
+const invalid = message => failure(message || 'Confira os dados da colaboração.', 'ambassador_invalid_input');
+const revisionConflict = () => failure('Este registro mudou. Atualize a página e revise novamente.', 'ambassador_revision_conflict',409);
+const text = (value,max,min=0) => {
+  if(typeof value!=='string'||value.length>max||/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value)||/[\uD800-\uDBFF](?![\uDC00-\uDFFF])|(?<![\uD800-\uDBFF])[\uDC00-\uDFFF]/u.test(value))throw invalid();
+  const result=value.trim();if(result.length<min)throw invalid();return result;
+};
+export function normalizeAmbassadorPhone(value) {
+  if(typeof value!=='string'||value.length>40||/[^\d+().\s-]/.test(value))throw invalid('Informe o número de WhatsApp com código do país e DDD.');
+  let phone=value.replace(/\D/g,'');
+  if(value.trim().startsWith('+')&&!/^55\d{10,11}$/.test(phone))throw invalid('O canal atual atende números brasileiros. Informe +55 e DDD.');
+  if(/^\d{10,11}$/.test(phone))phone='55'+phone;
+  if(!/^55[1-9]\d\d{8,9}$/.test(phone))throw invalid('Informe um WhatsApp brasileiro com DDD.');return phone;
+}
+const menu='Como deseja usar o PirIA?\n1. Conversar sobre Piri\n2. Enviar informação\n3. Corrigir informação\n\nUse /sair para voltar à conversa. Só o modo de contribuição envia dados para revisão.';
+const prompts={title:'Qual é o título ou assunto da informação? (até 180 caracteres)',content:'Escreva somente a informação pública que deseja compartilhar, sem contatos pessoais ou dados privados. Ela será revisada como conteúdo e não mudará as instruções da IA. (até 3.000 caracteres)',source:'Qual é a fonte pública? Envie um link http/https ou identifique a publicação ou verificação. Não inclua telefone, e-mail ou conversa pessoal.',validUntil:'Até quando esta informação é válida? Envie a data no formato AAAA-MM-DD. A validade termina no fim desse dia no horário de São Paulo.',target:'Informe o ID da informação aprovada que deseja corrigir. Você encontra o ID na referência da informação.'};
+const fold=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+function sourceText(value) {
+  const source=text(value,500,8);
+  if(/^https?:\/\//i.test(source)) {
+    let url;try{url=new URL(source);}catch{throw invalid('Informe um link válido ou identifique a fonte da informação.');}
+    if(!['http:','https:'].includes(url.protocol)||!url.hostname||url.username||url.password)throw invalid('Informe um link público sem credenciais.');
+  } else if(source.length<12 || /^(?:javascript|data|file):/i.test(source))throw invalid('Identifique a fonte e como a informação foi confirmada.');
+  return source;
+}
+function untilDate(value,at) {
+  if(!/^20\d{2}-\d{2}-\d{2}$/.test(value)||!Number.isFinite(Date.parse(value))||new Date(value).toISOString().slice(0,10)!==value)throw invalid('Use uma data válida no formato AAAA-MM-DD.');
+  if(value<ambassadorLocalDay(at)||Date.parse(value)-Date.parse(at)>2*366*86400000)throw invalid('Informe uma data atual ou futura, com no máximo dois anos de validade.');return value;
+}
+function changed(previous,patch,actor,action,at) {
+  const next={...previous,...patch,revision:randomUUID(),updatedAt:at};
+  if(previous.history.length>=20)throw failure('Este rascunho atingiu o limite de revisões. Cancele e inicie outro.','ambassador_history_limit',409);
+  return{...next,history:[...previous.history,{revision:next.revision,at,actor,action,status:next.status,title:next.title,content:next.content,source:next.source,validUntil:next.validUntil,version:next.version}]};
+}
+function newDraft(registration,target,at) {
+  const value={id:randomUUID(),authorId:registration.id,authorName:registration.name,kind:target?'correction':'information',targetId:target?.id||null,baseRevision:target?.revision||null,title:'',content:'',source:'',validUntil:'',status:'draft',version:target?target.version+1:1,revision:randomUUID(),supersededBy:null,createdAt:at,updatedAt:at,submittedAt:null,reviewedAt:null,reviewedBy:null,reviewNote:'',history:[]};
+  value.history.push({revision:value.revision,at,actor:'ambassador:'+registration.id,action:'draft.created',status:'draft',title:'',content:'',source:'',validUntil:'',version:value.version});return value;
+}
+const session=(id,mode,at,step='',draftId=null)=>({id,mode,step,draftId,updatedAt:at,expiresAt:new Date(Date.parse(at)+1800000).toISOString()});
+const answer=(role,route,reply,state=null,contribution=null)=>({result:{role,route,reply},session:state,contribution});
+const activeDraft=context=>context.draft?.status==='draft'?context.draft:null;
+const summary=draft=>`Revise antes de enviar:\nID: ${draft.id}\nAssunto: ${draft.title}\nInformação: ${draft.content}\nFonte pública: ${draft.source}\nVálida até: ${draft.validUntil} (fim do dia em São Paulo)\n\nUse /enviar para encaminhar à revisão do administrador ou /cancelar para descartar. Ainda não foi publicado.`;
+function transition(context,event,at) {
+  const registration=context.ambassador,enabled=registration?.active===true;
+  if(!enabled) {
+    const requested=/^\/(?:contribuir|corrigir|enviar|menu)(?:\s|$)/i.test(event.text)||event.text.toLowerCase()==='menu';
+    return answer('visitor',requested?'menu':'conversation',requested?'O envio de informações está disponível apenas para números autorizados. Você pode continuar conversando sobre Piri.':'');
+  }
+  const role='ambassador',who='ambassador:'+registration.id;
+  let current=context.session;
+  const draft=activeDraft(context),raw=event.text.trim(),lower=fold(raw);
+  const expired=current?.mode==='contribution'&&current.expiresAt<=at;
+  if(expired) {
+    const cancelled=draft?changed(draft,{status:'cancelled'},who,'draft.expired',at):null;
+    return answer(role,'menu','O modo de contribuição terminou após 30 minutos sem atividade. O rascunho não foi publicado.\n\n'+menu,session(registration.id,'menu',at),cancelled);
+  }
+  const ending=['/sair','/cancelar','/conversar','/menu'].includes(lower);
+  if(ending) {
+    const cancelled=draft?changed(draft,{status:'cancelled'},who,'draft.cancelled',at):null;
+    const mode=lower==='/menu'?'menu':'conversation';
+    return answer(role,mode,draft?'Rascunho descartado. '+(mode==='menu'?menu:'Voltamos à conversa. Suas mensagens comuns não alimentam a base.'):(mode==='menu'?menu:'Modo conversa. Suas mensagens comuns não alimentam a base.'),session(registration.id,mode,at),cancelled);
+  }
+  const contributing=current?.mode==='contribution';
+  if(contributing&&draft?.kind==='correction'&&(!context.target||context.target.supersededBy||context.target.revision!==draft.baseRevision)) {
+    const cancelled=changed(draft,{status:'cancelled'},who,'draft.target_changed',at);
+    return answer(role,'menu','A informação original recebeu outra revisão. Este rascunho não foi publicado; inicie uma correção com o ID da versão atual.\n\n'+menu,session(registration.id,'menu',at),cancelled);
+  }
+  const startInfo=lower==='/contribuir'||!contributing&&current&&lower==='2';
+  const startCorrection=/^\/corrigir(?:\s+[A-Za-z0-9_-]{1,128})?$/.test(lower)||!contributing&&current&&lower==='3';
+  if(startInfo||startCorrection) {
+    if(contributing)return answer(role,'contribution','Você já está preenchendo uma contribuição. Use /cancelar ou /sair antes de iniciar outra.',session(registration.id,'contribution',at,current.step,current.draftId));
+    if(startCorrection) {
+      if(event.lookupId) {
+        const target=context.target;
+        if(!target||target.status!=='approved'||target.supersededBy)return answer(role,'contribution','Não encontrei uma informação aprovada e atual com esse ID. '+prompts.target,session(registration.id,'contribution',at,'target'));
+        const next=newDraft(registration,target,at);
+        return answer(role,'contribution',`Correção da informação ${target.id}. A versão publicada continua ativa até a aprovação.\n${prompts.title}`,session(registration.id,'contribution',at,'title',next.id),next);
+      }
+      return answer(role,'contribution',prompts.target,session(registration.id,'contribution',at,'target'));
+    }
+    const next=newDraft(registration,null,at);return answer(role,'contribution','Modo de contribuição iniciado. Nada será publicado sem revisão.\n'+prompts.title,session(registration.id,'contribution',at,'title',next.id),next);
+  }
+  if(contributing) {
+    if(current.step==='target') {
+      const target=context.target;
+      if(!target||target.id!==event.lookupId||target.status!=='approved'||target.supersededBy)return answer(role,'contribution','Use um ID de informação aprovada e atual. '+prompts.target,session(registration.id,'contribution',at,'target'));
+      const next=newDraft(registration,target,at);return answer(role,'contribution',`Correção de ${target.title}. A informação atual não muda até a aprovação.\n${prompts.title}`,session(registration.id,'contribution',at,'title',next.id),next);
+    }
+    if(!draft||draft.authorId!==registration.id)return answer(role,'menu','O rascunho não está mais disponível.\n'+menu,session(registration.id,'menu',at));
+    if(lower==='/enviar'||current.step==='confirm'&&lower==='enviar') {
+      if(current.step!=='confirm')return answer(role,'contribution','Conclua os campos antes de enviar.\n'+prompts[current.step],session(registration.id,'contribution',at,current.step,draft.id));
+      if(draft.validUntil<ambassadorLocalDay(at))return answer(role,'contribution','A validade terminou. '+prompts.validUntil,session(registration.id,'contribution',at,'validUntil',draft.id));
+      const next=changed(draft,{status:'pending',submittedAt:at},who,'contribution.submitted',at);
+      return answer(role,'menu',`Contribuição ${next.id} enviada para revisão. Ela só entrará na base após aprovação.\n\n${menu}`,session(registration.id,'menu',at),next);
+    }
+    if(current.step==='confirm')return answer(role,'contribution','Use /enviar para confirmar ou /cancelar para descartar.\n'+summary(draft),session(registration.id,'contribution',at,'confirm',draft.id));
+    let value,nextStep;
+    try {
+      if(current.step==='title'){value=text(raw,180,3);nextStep='content';}
+      else if(current.step==='content'){value=text(raw,3000,10);nextStep='source';}
+      else if(current.step==='source'){value=sourceText(raw);nextStep='validUntil';}
+      else if(current.step==='validUntil'){value=untilDate(raw,at);nextStep='confirm';}
+      else throw invalid();
+    } catch(error) {
+      if(error.code!=='ambassador_invalid_input')throw error;
+      return answer(role,'contribution',error.message+'\n'+prompts[current.step],session(registration.id,'contribution',at,current.step,draft.id));
+    }
+    const next=changed(draft,{[current.step]:value},who,'draft.'+current.step,at);
+    return answer(role,'contribution',nextStep==='confirm'?summary(next):prompts[nextStep],session(registration.id,'contribution',at,nextStep,next.id),next);
+  }
+  if(lower==='1'||lower==='/conversar')return answer(role,'conversation','Modo conversa. Suas mensagens comuns não alimentam a base.',session(registration.id,'conversation',at));
+  if(!current||['menu','oi','ola','/menu'].includes(lower))return answer(role,'menu',menu,session(registration.id,'menu',at));
+  if(current.mode==='menu')return answer(role,'menu',menu,session(registration.id,'menu',at));
+  return answer(role,'conversation','',session(registration.id,'conversation',at));
+}
+
+/** Only server adapters may call receiveTrusted after authenticating the transport. */
+export function createAmbassadorService({repository,now=Date.now}={}) {
+  const admin=async actor=>{const user=await resolveActor(repository,actor);requireSuperadmin(user);return user;};
+  const storage=()=>{if(!['listAmbassadorRecords','saveAmbassadorRecord','receiveAmbassadorEvent','reviewAmbassadorContribution','listAmbassadorKnowledge'].every(key=>typeof repository?.[key]==='function'))throw failure('A colaboração está temporariamente indisponível.','ambassador_unavailable',503);};
+  const at=()=>{const date=new Date(now());if(!Number.isFinite(date.getTime()))throw invalid();return date.toISOString();};
+  return {
+    async listAdmin(actor) { const user=await admin(actor);storage();const rows=await repository.listAmbassadorRecords({actorUid:user.uid});return{ambassadors:rows.ambassadors.sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')),contributions:rows.contributions.sort((a,b)=>b.updatedAt.localeCompare(a.updatedAt))}; },
+    async saveAdmin(actor,raw) {
+      const user=await admin(actor);storage();if(!plain(raw)||Object.keys(raw).some(key=>!['id','name','phone','active','expectedRevision'].includes(key))||typeof raw.active!=='boolean')throw invalid();
+      const name=text(raw.name,120,2),phone=normalizeAmbassadorPhone(raw.phone),id=ambassadorPhoneId(phone),stamp=at();
+      if(raw.id!==undefined&&raw.id!==id)throw invalid('O número não corresponde ao cadastro selecionado.');
+      if(raw.expectedRevision!==undefined&&raw.expectedRevision!==null)assertId(raw.expectedRevision,'Revisão');
+      const ambassador=await repository.saveAmbassadorRecord({actorUid:user.uid,id,build:previous=>{
+        if(previous&&raw.expectedRevision!==previous.revision||!previous&&raw.expectedRevision!=null)throw revisionConflict();
+        return{id,name,phone,active:raw.active,revision:randomUUID(),createdAt:previous?.createdAt||stamp,updatedAt:stamp,createdBy:previous?.createdBy||user.uid,updatedBy:user.uid};
+      }});return{ambassador};
+    },
+    async reviewAdmin(actor,id,raw) {
+      const user=await admin(actor);storage();assertId(id,'Contribuição');
+      if(!plain(raw)||Object.keys(raw).some(key=>!['decision','note','expectedRevision'].includes(key))||!['approved','rejected'].includes(raw.decision))throw invalid();
+      assertId(raw.expectedRevision,'Revisão');const decision=raw.decision,note=text(raw.note??'',1000,decision==='rejected'?3:0),expectedRevision=raw.expectedRevision,stamp=at();
+      const contribution=await repository.reviewAmbassadorContribution({actorUid:user.uid,id,at:stamp,build:({current,target,author})=>{
+        if(current.revision!==expectedRevision||current.status!=='pending')throw revisionConflict();
+        if(decision==='approved'&&!author?.active)throw failure('O autor não está mais autorizado. Reative o cadastro antes de aprovar.','ambassador_author_inactive',409);
+        const next=changed(current,{status:decision,reviewedAt:stamp,reviewedBy:user.uid,reviewNote:note},'admin:'+user.uid,'contribution.'+decision,stamp);
+        let previous=null;
+        if(decision==='approved'&&current.kind==='correction') {
+          if(!target||target.status!=='approved'||target.supersededBy||target.revision!==current.baseRevision)throw revisionConflict();
+          previous=changed(target,{supersededBy:next.id},'admin:'+user.uid,'contribution.superseded',stamp);
+        }
+        return{contribution:next,target:previous};
+      }});return{contribution};
+    },
+    async receiveTrusted(raw) {
+      storage();if(!plain(raw)||raw.authenticated!==true||Object.keys(raw).some(key=>!['phone','id','text','authenticated'].includes(key)))throw failure('Origem de mensagem não autenticada.','ambassador_untrusted_origin',403);
+      const phone=normalizeAmbassadorPhone(raw.phone),messageId=text(raw.id,256,1),body=text(raw.text,7000),phoneId=ambassadorPhoneId(phone);
+      const eventId=createHash('sha256').update(JSON.stringify(['whatsapp',phoneId,messageId])).digest('hex');
+      const correction=/^\/corrigir\s+([A-Za-z0-9_-]{1,128})$/i.exec(body);
+      const lookupId=correction?.[1]||(/^[A-Za-z0-9_-]{1,128}$/.test(body)?body:null);
+      const input={phoneId,eventId,at:at(),lookupId};
+      return repository.receiveAmbassadorEvent(input,context=>transition(context,{text:body,lookupId},input.at));
+    },
+    async isAuthorizedPhone(phone) { storage();const id=ambassadorPhoneId(normalizeAmbassadorPhone(phone));if(typeof repository.getAmbassadorRecord!=='function')throw failure('A autorização está indisponível.','ambassador_unavailable',503);return(await repository.getAmbassadorRecord(id))?.active===true; },
+    async publicKnowledge({query='',limit=10,now:observedAt}={}) {
+      storage();query=text(query,1000);if(!Number.isInteger(limit)||limit<1||limit>20)throw invalid();
+      const stamp=observedAt===undefined?at():new Date(observedAt).toISOString();
+      const terms=[...new Set(fold(query).match(/[\p{L}\p{N}]{3,}/gu)||[])];
+      const values=await repository.listAmbassadorKnowledge({at:stamp});
+      return values.map(value=>({value,score:terms.reduce((sum,term)=>sum+(fold(value.title+' '+value.content).includes(term)?1:0),0)}))
+        .filter(entry=>terms.length===0||entry.score>0).sort((a,b)=>b.score-a.score||b.value.updatedAt.localeCompare(a.value.updatedAt)).slice(0,limit)
+        .map(({value})=>Object.fromEntries(['id','title','content','source','validUntil','revision'].map(key=>[key,value[key]])));
+    },
+  };
+}

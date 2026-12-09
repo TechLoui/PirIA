@@ -29,6 +29,7 @@ import { createBookingNotificationSettingsService } from './booking-notification
 import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
+import { createAmbassadorService } from './ambassadors.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
@@ -42,7 +43,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
   const publicBooking = createPublicBookingService({ repository, pms: tenantPms });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking });
+  const ambassadors = createAmbassadorService({ repository });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, knowledge: ambassadors });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -121,6 +123,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.get('/admin/registration-invites/:id', run(async (req, res) => res.json(await registrations.getAdmin(req.actor, req.params.id))));
   api.post('/admin/registration-invites/:id/revoke', run(async (req, res) => res.json(await registrations.revokeAdmin(req.actor, req.params.id, req.body))));
   api.post('/admin/registration-invites/:id/approve', run(async (req, res) => res.json(await registrations.approveAdmin(req.actor, req.params.id, req.body))));
+  api.get('/admin/ambassadors', run(async (req, res) => res.json(await ambassadors.listAdmin(req.actor))));
+  api.post('/admin/ambassadors', run(async (req, res) => res.json(await ambassadors.saveAdmin(req.actor, req.body))));
+  api.post('/admin/ambassadors/contributions/:id/review', run(async (req, res) => res.json(await ambassadors.reviewAdmin(req.actor, req.params.id, req.body))));
   api.get('/admin/communications/state', run(async (req, res) => res.json(await communications.stateAdmin(req.actor))));
   api.post('/admin/communications/connection/connect', run(async (req, res) => res.json(await communications.connectAdmin(req.actor, req.body))));
   api.post('/admin/communications/connection/disconnect', run(async (req, res) => res.json(await communications.disconnectAdmin(req.actor, req.body))));
@@ -263,5 +268,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }

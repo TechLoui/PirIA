@@ -90,6 +90,20 @@ try {
     check(!str_contains($stored, '203.0.113.2') && !str_contains($stored, 'Onde comer') && !str_contains($stored, 'Vou a Piri'), 'Identificação ou conversa foi persistida.');
     $tests++;
 
+    // Reviewed city references cross the PHP bridge without author identity or drafts.
+    $citySource = ['id' => 'city-reference-1', 'title' => '<b>Agenda cultural</b>', 'source' => 'Comunicado público da organização', 'validUntil' => '2026-12-09', 'phone' => 'private-phone', 'history' => ['private-history']];
+    $clock = strtotime('2026-12-10T02:59:59Z');
+    $gateway = new ChatGateway(rateDirectory: privateDirectory(), clock: static fn(): int => $clock, transport: static fn(): array => jsonResponse(answer(['knowledgeSources' => [$citySource]])));
+    $cityResult = $gateway->chat(['message' => 'Qual a agenda?'], 'https://piritur.com.br', '203.0.113.40');
+    check(count($cityResult['knowledgeSources']) === 1 && $cityResult['knowledgeSources'][0]['title'] === '<b>Agenda cultural</b>', 'A referência pública foi descartada ou alterada.');
+    check(!str_contains(json_encode($cityResult), 'private-'), 'Identidade ou rascunho atravessou a ponte.');
+    foreach ([['validUntil' => '2026-12-08'], ['validUntil' => '2026-02-31'], ['id' => '../private'], ['source' => '']] as $patch) {
+        $invalidSource = array_replace($citySource, $patch);
+        $gateway = new ChatGateway(rateDirectory: privateDirectory(), clock: static fn(): int => $clock, transport: static fn(): array => jsonResponse(answer(['knowledgeSources' => [$invalidSource]])));
+        rejection(static fn() => $gateway->chat(['message' => 'Qual a agenda?'], 'https://piritur.com.br', '203.0.113.41'), 503);
+    }
+    $tests++;
+
     // Failed upstream requests are not retried and their private messages never become public errors.
     foreach ([static fn() => throw new RuntimeException('secret-provider-response'),
         static fn() => jsonResponse(['error' => 'secret-provider-response'], 500),

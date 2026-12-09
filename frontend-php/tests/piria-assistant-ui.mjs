@@ -168,6 +168,19 @@ test('responses do not pull a reader away from older messages and hostile text r
   assert.equal(answer.querySelectorAll('.assistant-source').length, 0);
 });
 
+test('reviewed city references show source, expiry and correction ID as text without author data or active markup', async () => {
+  const h = harness({ reducedMotion: true }); h.open(); h.requests[0].resolve({ available: true }); await settle();
+  h.submit('Qual a agenda cultural?');
+  h.requests[1].resolve({ reply: 'Veja a programação informada.', sources: [], knowledgeSources: [
+    { id: 'city-ref-1', title: '<img src=x onerror=alert(1)>', source: '<script>hostile()</script>', validUntil: '2027-01-30', phone: 'private-author-phone' },
+    { id: '../private', title: 'Inválida', source: 'Fonte pública', validUntil: '2027-01-30' }
+  ] }); await settle();
+  const answer = h.elements.messages.children[2], references = answer.querySelectorAll('.assistant-city-source');
+  assert.equal(references.length, 1); assert.match(references[0].textContent, /city-ref-1/); assert.match(references[0].textContent, /30\/01\/2027/);
+  assert.match(references[0].textContent, /<script>hostile/); assert.equal(references[0].querySelectorAll('script').length, 0); assert.equal(references[0].querySelectorAll('img').length, 0);
+  assert.ok(!answer.textContent.includes('private-author-phone'));
+});
+
 test('partner cards offer the official booking engine without claiming vacancies from a capability flag',async()=>{
   const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Pousada para casal');
   const url='https://pousada-vila-rica.artaxnet.com/';

@@ -18,7 +18,7 @@
     hsystem: { name: 'HSystem', initial: 'Hs', kind: 'pms', description: 'Aguardando documentação e liberação de integração do fornecedor.' }
   };
   const navItems = {
-    overview: ['Dashboard', 'overview'], cidade: ['Guia de Piri', 'city'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'crm'], comunicacoes: ['Cadastros e WhatsApp', 'broadcast'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'finance'], boletos: ['Boletos', 'boleto'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'subscription'], integracoes: ['Integrações', 'plug'],
+    overview: ['Dashboard', 'overview'], cidade: ['Guia de Piri', 'city'], embaixadores: ['Embaixadores da PirIA', 'users'], clientes: ['Clientes', 'clients'], crm: ['CRM', 'crm'], comunicacoes: ['Cadastros e WhatsApp', 'broadcast'], usuarios: ['Acessos', 'users'], financeiro: ['Financeiro', 'finance'], boletos: ['Boletos', 'boleto'], perfil: ['Meu estabelecimento', 'clients'], assinatura: ['Meu plano', 'subscription'], integracoes: ['Integrações', 'plug'],
     atendimento: ['Atendimento', 'chat'], leads: ['Leads', 'leads'], ia: ['Inteligência artificial', 'brain'], whatsapp: ['WhatsApp', 'phone'], propriedades: ['Propriedades', 'home'], reservas: ['Reservas', 'calendar'], checkout: ['Checkout', 'checkout'], relatorios: ['Relatórios', 'chart']
   };
   const iconPaths = {
@@ -109,7 +109,7 @@
       for (const page of pages) { const [name, glyph] = navItems[page]; block.append(node('button', { class: 'nav-button' + (state.page === page ? ' active' : ''), type: 'button', onClick: () => navigate(page), ...(state.page === page ? { 'aria-current': 'page' } : {}) }, icon(glyph), node('span', {}, name))); }
       nav.append(block);
     }
-    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'comunicacoes', 'financeiro', 'boletos', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'usuarios', 'integracoes']); }
+    if (isSuper()) { group('Gestão do Piritur', ['overview', 'crm', 'clientes', 'comunicacoes', 'financeiro', 'boletos', 'relatorios']); group('Conteúdo e acessos', ['cidade', 'embaixadores', 'usuarios', 'integracoes']); }
     if (tenant) {
       if (tenant.status === 'suspended' && !isSuper()) { if (canManageTenant()) group('Sua conta', ['assinatura']); }
       else {
@@ -133,6 +133,7 @@
       else if (state.page === 'overview') content = isSuper() ? platformAdminPage('overview') : tenantWorkspacePage('overview', ticket);
       else if (state.page === 'relatorios' && isSuper()) content = platformAdminPage('relatorios');
       else if (state.page === 'cidade' && isSuper()) content = window.PiriaCatalogue.create({ admin: true, tenants: state.tenants });
+      else if (state.page === 'embaixadores' && isSuper()) { if (!window.PiriaAmbassadors) throw new Error('Atualize a página para carregar os embaixadores.'); content = window.PiriaAmbassadors.create({ api, dialog: { open: openDialog, close: closeDialog }, toast, isCurrent: () => state.ticket === ticket && state.page === 'embaixadores' && isSuper() }); }
       else if (state.page === 'crm' && isSuper()) { const data = await api('/admin/crm'); if (ticket !== state.ticket) return; content = crmPage(data); }
       else if (state.page === 'clientes') { const data = await api('/admin/tenants'); if (ticket !== state.ticket) return; state.tenants = data.tenants || []; renderChrome(); content = clientsPage(); }
       else if (state.page === 'usuarios') { const data = await api('/admin/users'); if (ticket !== state.ticket) return; state.users = data.users || []; content = usersPage(); }
