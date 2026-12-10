@@ -37,6 +37,6 @@
   }));
   document.getElementById('discover-form')?.addEventListener('submit', () => {
     const reduced = matchMedia('(prefers-reduced-motion:reduce)').matches;
-    document.querySelector('.discover-results-top')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+    document.querySelector('.discover-results-top')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'nearest' });
   });
 })();

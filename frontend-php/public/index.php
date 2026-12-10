@@ -8,13 +8,33 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
 function html(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $categories = [
-    ['hospedagem', 'Onde ficar', 'Uma pausa com a sua cara.'],
-    ['gastronomia', 'Onde comer', 'Sabores para descobrir.'],
-    ['passeios', 'O que fazer', 'O Cerrado chama lá fora.'],
-    ['compras', 'Arte & compras', 'Um pedacinho de Piri.'],
-    ['servicos', 'Serviços locais', 'Para facilitar a viagem.'],
+    ['hospedagem', 'Onde ficar', 'bed'],
+    ['gastronomia', 'Onde comer', 'food'],
+    ['passeios', 'O que fazer', 'mountain'],
+    ['compras', 'Arte e compras', 'bag'],
+    ['servicos', 'Serviços locais', 'pin'],
 ];
+function travelIcon(string $name): string {
+    $paths = [
+        'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
+        'left' => '<path d="M20 12H5m6-6-6 6 6 6"/>',
+        'down' => '<path d="M12 4v15m-6-6 6 6 6-6"/>',
+        'up-right' => '<path d="M6 18 18 6M7 6h11v11"/>',
+        'compass' => '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
+        'pin' => '<path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
+        'bed' => '<path d="M3 6v13m18-7v7M3 16h18M7 12V9h4v3m2 0V9h4a4 4 0 0 1 4 4v3M3 12h18"/>',
+        'food' => '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 6-4 10h4"/>',
+        'mountain' => '<path d="m2 20 7-13 5 9 3-5 5 9H2Zm5-9 2 2 2-2"/><circle cx="17.5" cy="5.5" r="2"/>',
+        'bag' => '<path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/>',
+        'spark' => '<path d="M12 2c0 7 3 10 10 10-7 0-10 3-10 10 0-7-3-10-10-10 7 0 10-3 10-10Z"/>',
+        'search' => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+        'pause' => '<path d="M9 5v14m6-14v14"/>',
+        'play' => '<path d="m9 5 11 7-11 7V5Z"/>',
+    ];
+    return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[$name] . '</svg>';
+}
 $gallery = [
+    ['casario', 'RUAS DE PEDRA', 'Centro Histórico', '/assets/piritur/photos/casario.webp', 'Casario colonial e rua de pedra no Centro Histórico de Pirenópolis.', 1920, 1282, 'Augusto Miranda / MTur', 'https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO_(25992535007).jpg'],
     ['ponte', 'PELOS CAMINHOS DA CIDADE', 'Ponte do Carmo', '/assets/piritur/photos/carousel/ponte-carmo.webp', 'Ponte de madeira vermelha e branca sobre o Rio das Almas, no Centro Histórico de Pirenópolis.', 1600, 1200, 'Fronteira · CC BY-SA 4.0', 'https://commons.wikimedia.org/wiki/File:Ponte_do_Carmo,_Piren%C3%B3polis,_agosto_de_2023_(1).jpg'],
     ['abade', 'UM RESPIRO NO CERRADO', 'Cachoeira do Abade', '/assets/piritur/photos/natureza.webp', 'Queda da Cachoeira do Abade, com rochas e água em primeiro plano, em Pirenópolis.', 1280, 853, 'Tiago Caramuru · CC BY-SA 3.0', 'https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg'],
     ['matriz', 'HISTÓRIA PARA VER DE PERTO', 'Matriz do Rosário', '/assets/piritur/photos/cidade.webp', 'Fachada e torres da Igreja Matriz Nossa Senhora do Rosário, em Pirenópolis.', 1400, 935, 'Augusto Miranda / MTur', 'https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO_(40864570501).jpg'],
@@ -45,54 +65,110 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/journey.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-booking-1"></script>
-  <script defer src="/assets/piritur/site.js?v=2"></script>
-  <script defer src="/assets/piritur/explore.js?v=6"></script>
+  <script defer src="/assets/piritur/site.js?v=3"></script>
+  <script defer src="/assets/piritur/explore.js?v=7"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>
+  <script defer src="/assets/piritur/journey.js?v=2"></script>
 </head>
-<body>
+<body class="journey-page">
   <a class="skip-link" href="#explorar">Pular para a busca</a>
   <header class="travel-header" id="travel-header">
     <div class="header-inner">
       <a class="brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a>
       <button class="menu-toggle" id="travel-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="travel-nav" aria-expanded="false"><span></span><span></span></button>
       <nav class="travel-nav" id="travel-nav" aria-label="Navegação principal">
-        <a href="#explorar">Explorar Piri</a><a href="#inspiracao">Inspire-se</a><a href="/piria/">Conheça a PirIA</a><a class="nav-business" href="/piria/">Seu negócio aqui</a>
+        <a href="#explorar">Explorar</a><a href="#cultura">Cultura</a><a href="#natureza">Natureza</a><a href="#duvidas">Dúvidas</a><a class="nav-business" href="/piria/#participar">Seja parceiro <?= travelIcon('up-right') ?></a>
       </nav>
     </div>
   </header>
   <main id="conteudo">
-    <section class="travel-hero" aria-labelledby="home-title">
-      <img class="hero-scene" src="/assets/piritur/photos/casario.webp" alt="Rua de pedra e casario colonial no Centro Histórico de Pirenópolis." width="1920" height="1282" fetchpriority="high" decoding="async">
-      <div class="hero-shade" aria-hidden="true"></div>
-      <div class="container hero-inner">
-        <div class="hero-story"><p class="eyebrow light">PIRENÓPOLIS, DO SEU JEITO</p><h1 id="home-title">Viva Piri.<br><em>De perto.</em></h1><p class="hero-lead">Descubra onde ficar, o que fazer e os sabores de Pirenópolis.</p><div class="hero-actions"><a class="button button-clay" href="#explorar">Encontre sua próxima descoberta</a><button class="hero-ai" type="button" data-open-piria><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="40" height="40">Ou peça uma dica à PirIA</button></div></div>
+    <section class="journey-hero container" aria-labelledby="home-title">
+      <div class="journey-intro">
+        <p class="journey-location"><?= travelIcon('pin') ?> Pirenópolis, Goiás</p>
+        <h1 id="home-title">Viva Piri<br><em>de perto.</em></h1>
+        <p>Da primeira caminhada pelas ruas de pedra ao último mergulho. Encontre onde ficar, o que fazer e os sabores que dão vontade de voltar.</p>
+        <div class="journey-actions"><a class="button button-forest" href="#explorar">Explorar Pirenópolis <?= travelIcon('down') ?></a><button class="journey-text-button" type="button" data-open-piria><?= travelIcon('spark') ?> Conversar com a PirIA</button></div>
       </div>
-      <a class="hero-credit" href="/piria/assets/credits.txt" target="_blank" rel="noopener noreferrer">Foto: Augusto Miranda / MTur</a>
+      <div class="hero-art" data-paint>
+        <img class="paint-image" src="/assets/piritur/art/casario.webp" alt="Aquarela leve de uma rua de pedra e do casario de Pirenópolis." width="1536" height="1024" fetchpriority="high" decoding="async">
+        <span class="float-icon hero-compass" aria-hidden="true"><?= travelIcon('compass') ?></span>
+        <a class="hero-postcard" href="#inspiracao">
+          <img src="/assets/piritur/photos/casario.webp" alt="" width="1920" height="1282" decoding="async">
+          <span>Centro Histórico <?= travelIcon('up-right') ?></span>
+        </a>
+      </div>
     </section>
 
     <section class="discovery-section container" id="explorar" aria-labelledby="discover-title">
       <div class="discovery-bar">
-        <div class="section-heading discovery-heading"><div><p class="eyebrow" id="discover-eyebrow">EXPLORE DO SEU JEITO</p><h2 id="discover-title">Parceiros do PiriTur.</h2></div></div>
+        <div class="section-heading discovery-heading"><div><h2 id="discover-title">O que você procura em Piri?</h2><p>Busque um lugar ou escolha uma categoria para ver os parceiros.</p></div></div>
         <form class="discovery-search" id="discover-form" role="search">
           <input id="discover-category" name="category" type="hidden" value="">
-          <label class="query-field" for="discover-query"><input id="discover-query" name="q" aria-label="Buscar parceiros do PiriTur" type="search" maxlength="160" placeholder="Digite qualquer coisa" autocomplete="off"></label>
-          <button class="button button-forest search-button" type="submit" aria-label="Buscar parceiros do PiriTur"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><span>Buscar</span></button>
+          <label class="query-field" for="discover-query"><?= travelIcon('search') ?><input id="discover-query" name="q" aria-label="Buscar parceiros do PiriTur" type="search" maxlength="160" placeholder="Ex.: pousada com piscina" autocomplete="off"></label>
+          <button class="button button-forest search-button" type="submit" aria-label="Buscar parceiros do PiriTur"><span>Buscar</span></button>
         </form>
         <div class="discovery-categories" role="group" aria-label="Filtrar parceiros por categoria">
-          <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><span>Tudo em Piri</span></button>
-          <?php foreach ($categories as [$id,$name]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><span><?= html($name) ?></span></button><?php endforeach; ?>
+          <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><?= travelIcon('compass') ?><span>Todos</span></button>
+          <?php foreach ($categories as [$id,$name,$icon]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><?= travelIcon($icon) ?><span><?= html($name) ?></span></button><?php endforeach; ?>
         </div>
       </div>
-      <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria ou faça uma busca.</p><span id="discover-total" hidden></span></div>
-      <div class="discover-results" id="discover-results" aria-busy="false"></div>
+      <div class="partner-heading">
+        <div><h3>Parceiros do PiriTur</h3><div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria ou faça uma busca.</p><span id="discover-total" hidden></span></div></div>
+        <div class="rail-controls" data-rail-controls role="group" aria-label="Navegar pelos parceiros" hidden>
+          <button class="rail-button" type="button" data-rail-prev aria-controls="discover-results" aria-label="Parceiro anterior"><?= travelIcon('left') ?></button>
+          <button class="rail-button rail-motion" type="button" data-rail-motion aria-controls="discover-results" aria-label="Pausar carrossel"><span data-pause-icon><?= travelIcon('pause') ?></span><span data-play-icon hidden><?= travelIcon('play') ?></span></button>
+          <button class="rail-button" type="button" data-rail-next aria-controls="discover-results" aria-label="Próximo parceiro"><?= travelIcon('arrow') ?></button>
+        </div>
+      </div>
+      <div class="discover-results" id="discover-results" role="region" aria-label="Sugestões de parceiros" tabindex="0" aria-busy="false"></div>
       <div class="discover-more"><button class="button button-outline" id="discover-load-more" type="button" hidden>Ver mais lugares</button></div>
-      <p class="catalogue-note">Conheça os parceiros do PiriTur. Confira horários, preços e disponibilidade diretamente com cada lugar.</p>
+    </section>
+
+    <section class="story-fold culture-fold" id="cultura" aria-labelledby="culture-title" data-paint>
+      <img class="paint-image" src="/assets/piritur/art/mascarado.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <div class="container fold-layout">
+        <div class="fold-copy" data-reveal>
+          <span class="fold-icon" aria-hidden="true"><?= travelIcon('spark') ?></span>
+          <p class="eyebrow">CULTURA E TRADIÇÃO</p>
+          <h2 id="culture-title">A cidade veste<br><em>a festa.</em></h2>
+          <p>Os mascarados dão cor à Festa do Divino. Nas Cavalhadas, suas máscaras de boi, flores e fitas fazem parte de uma tradição que atravessa gerações.</p>
+          <button class="button button-forest" type="button" data-open-piria data-piria-prompt="Quem são os mascarados das Cavalhadas de Pirenópolis?">Perguntar sobre os mascarados <?= travelIcon('arrow') ?></button>
+        </div>
+        <div class="fold-visual" data-reveal>
+          <img class="fold-study culture-study" src="/assets/piritur/art/cavalhadas.webp" alt="Aquarela com quatro mascarados a cavalo." width="960" height="640" loading="lazy" decoding="async">
+          <a class="fold-photo" href="https://commons.wikimedia.org/wiki/File:Mascarado_das_Cavalhadas_de_Piren%C3%B3polis.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/piritur/photos/cultura.webp" alt="Mascarado das Cavalhadas de Pirenópolis, com traje dourado e máscara verde e amarela." width="1280" height="853" loading="lazy" decoding="async">
+            <span>Mascarado das Cavalhadas <?= travelIcon('up-right') ?></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="story-fold nature-fold" id="natureza" aria-labelledby="nature-title" data-paint>
+      <img class="paint-image" src="/assets/piritur/art/ponte.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
+      <div class="container fold-layout">
+        <div class="fold-copy" data-reveal>
+          <span class="fold-icon" aria-hidden="true"><?= travelIcon('mountain') ?></span>
+          <p class="eyebrow">RIOS, TRILHAS E CERRADO</p>
+          <h2 id="nature-title">Do Rio das Almas<br><em>às cachoeiras.</em></h2>
+          <p>Cruze a Ponte do Carmo para ver o rio de perto. Se quiser seguir viagem, descubra as trilhas e quedas d’água de Pirenópolis.</p>
+          <a class="button button-forest" href="/?category=passeios&amp;audience=partners#explorar" data-find-category="passeios">Encontrar passeios <?= travelIcon('arrow') ?></a>
+        </div>
+        <div class="fold-visual" data-reveal>
+          <a class="fold-photo" href="https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/piritur/photos/natureza.webp" alt="Queda d’água da Cachoeira do Abade em Pirenópolis." width="1280" height="853" loading="lazy" decoding="async">
+            <span>Cachoeira do Abade <?= travelIcon('up-right') ?></span>
+          </a>
+          <span class="float-icon fold-compass" aria-hidden="true"><?= travelIcon('compass') ?></span>
+        </div>
+      </div>
     </section>
 
     <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>
       <div class="container">
-        <div class="pc-heading"><div><p class="eyebrow">UM OLHAR SOBRE PIRENÓPOLIS</p><h2 id="inspiration-title">Tem um mundo <em>bem aqui.</em></h2><p class="pc-intro">Das ruas de pedra aos caminhos do Cerrado. Encontre um novo motivo para viver Piri.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6M8 12h12"/></svg></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6M16 12H4"/></svg></button></div></div>
+        <div class="pc-heading" data-reveal><div><h2 id="inspiration-title">Piri em <em>fotografias.</em></h2><p class="pc-intro">Do casario histórico aos caminhos do Cerrado.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><?= travelIcon('left') ?></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><?= travelIcon('arrow') ?></button></div></div>
         <div class="pc-track" data-pc-track tabindex="0" role="region" aria-label="Fotos de Pirenópolis. Use as setas do teclado ou arraste para navegar.">
           <?php foreach ($gallery as $index => [$id,$kicker,$title,$src,$alt,$width,$height,$credit,$source]): ?>
           <figure class="pc-slide" id="foto-<?= html($id) ?>" data-pc-slide role="group" aria-label="<?= $index + 1 ?> de <?= count($gallery) ?>">
@@ -106,9 +182,13 @@ $gallery = [
     </section>
 
 
-    <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title">
-      <div class="companion-portrait companion-chat-visual"><button class="companion-phone-open" type="button" data-open-piria aria-label="Abrir a conversa com a PirIA"><img src="/assets/piritur/photos/piria-chat-3d.webp" alt="Ilustração de um celular 3D em Pirenópolis mostrando a interface da conversa com a PirIA, com o mesmo avatar, saudação e sugestões do chat do site." width="960" height="960" loading="lazy" decoding="async"><span class="companion-phone-cta" aria-hidden="true">Falar com a PirIA <span>↗</span></span></button></div>
-      <div class="companion-copy piria-invitation">
+    <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title" data-paint>
+      <div class="companion-art" data-reveal>
+        <img class="paint-image" src="/assets/piritur/art/matriz.webp" alt="Aquarela da Igreja Matriz do Rosário, com torres brancas e portas azuis." width="1536" height="1024" loading="lazy" decoding="async">
+        <img class="companion-study" src="/assets/piritur/art/escultura.webp" alt="Aquarela da escultura de um mascarado em frente à Matriz." width="960" height="640" loading="lazy" decoding="async">
+        <button class="companion-float" type="button" data-open-piria><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="52" height="52" loading="lazy"> Planejar com a PirIA <?= travelIcon('up-right') ?></button>
+      </div>
+      <div class="companion-copy piria-invitation" data-reveal>
         <img class="companion-piria-logo" src="/piria/assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async">
         <p class="eyebrow">SUA COMPANHIA PARA VIVER PIRI</p>
         <h2 id="companion-title">Descubra Piri.<br><em>Do seu jeito.</em></h2>
@@ -130,7 +210,19 @@ $gallery = [
       </div>
     </section>
 
-    <section class="business-section container" aria-labelledby="business-title"><div class="business-invite"><div><p class="eyebrow light">PARA QUEM FAZ PIRI ACONTECER</p><h2 id="business-title">Seu negócio faz parte<br>dessa história.</h2><p>Apresente sua empresa e conheça a proposta de participação no PiriTur.</p></div><a class="button button-cream" href="/piria/">Quero meu negócio no PiriTur</a></div></section>
+    <section class="journey-faq" id="duvidas" aria-labelledby="faq-title" data-paint>
+      <div class="container faq-layout">
+        <div class="faq-intro" data-reveal><h2 id="faq-title">Dúvidas de <em>viagem.</em></h2><img class="paint-image" src="/assets/piritur/art/anoitecer.webp" alt="Aquarela do casario de Pirenópolis ao anoitecer." width="960" height="640" loading="lazy" decoding="async"></div>
+        <div class="faq-list" data-reveal>
+          <details name="viagem"><summary>Como encontro um lugar em Pirenópolis?</summary><p>Use a busca por nome ou escolha uma categoria em <a href="#explorar">Explorar</a>. Ao abrir a ficha, você encontra detalhes e os contatos que o parceiro disponibiliza.</p></details>
+          <details name="viagem"><summary>A PirIA pode ajudar a montar meu roteiro?</summary><p>Sim. Conte quanto tempo você tem, com quem viaja e o que quer conhecer. <button type="button" class="faq-link" data-open-piria>Abra a conversa com a PirIA</button> para receber sugestões.</p></details>
+          <details name="viagem"><summary>Como confirmo preços e disponibilidade?</summary><p>Abra a ficha do lugar e use o canal indicado para consultar preços, horários e disponibilidade para as suas datas.</p></details>
+          <details name="viagem"><summary>Como meu negócio pode participar?</summary><p><a href="/piria/#participar">Apresente sua empresa pelo formulário</a> para conhecer a proposta de participação no PiriTur.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="business-section container" aria-labelledby="business-title" data-reveal><div class="business-invite"><div><h2 id="business-title">Seu negócio faz parte<br>dessa história.</h2><p>Apresente sua empresa e conheça a proposta de participação no PiriTur.</p></div><a class="button button-cream" href="/piria/#participar">Quero participar <?= travelIcon('up-right') ?></a></div></section>
   </main>
   <footer class="travel-footer">
     <div class="container footer-main">

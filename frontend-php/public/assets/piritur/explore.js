@@ -311,8 +311,9 @@
       });
     }
 
-    function writeFilters(mode = 'push') {
+    function writeFilters(mode = 'push', anchor) {
       const url = new URL(window.location.href);
+      if (anchor) url.hash = anchor;
       if (state.q) url.searchParams.set('q', state.q); else url.searchParams.delete('q');
       if (state.category) url.searchParams.set('category', state.category); else url.searchParams.delete('category');
       if (state.q || state.category) url.searchParams.set('audience', 'partners'); else url.searchParams.delete('audience');
@@ -384,7 +385,11 @@
       state.pages = data.pages;
       state.total = data.total;
       const cards = data.businesses.map(renderCard);
-      if (append) results.append(...cards); else results.replaceChildren(...cards);
+      if (append) results.append(...cards);
+      else {
+        results.replaceChildren(...cards);
+        results.scrollLeft = 0;
+      }
       showEmpty(data.total === 0);
       results.classList.remove('is-stale');
       status.classList.remove('is-error');
@@ -464,12 +469,12 @@
       loadPage();
     }
 
-    function applyFilters(next, historyMode = 'push') {
+    function applyFilters(next, historyMode = 'push', anchor) {
       state.q = cleanQuery(next.q);
       state.category = cleanCategory(next.category);
       state.audience = 'partners';
       syncFilters();
-      if (historyMode) writeFilters(historyMode);
+      if (historyMode) writeFilters(historyMode, anchor);
       start();
     }
 
@@ -486,6 +491,14 @@
       chip.addEventListener('click', () => {
         if (state.started && state.resultKey === filterKey() && state.category === chip.dataset.discoverCategory && state.q === cleanQuery(query.value)) return;
         applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: 'partners' });
+      });
+    });
+    document.querySelectorAll('[data-find-category]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+        event.preventDefault();
+        applyFilters({ q: '', category: link.dataset.findCategory }, 'push', '#explorar');
+        document.getElementById('explorar')?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
       });
     });
     more.addEventListener('click', () => loadPage(state.page + 1, true));
