@@ -107,14 +107,14 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=13">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=6">
-  <link rel="stylesheet" href="/assets/piritur/motion.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
+  <link rel="stylesheet" href="/assets/piritur/motion.css?v=3">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=10"></script>
-  <script defer src="/assets/piritur/carousel.js?v=3"></script>
+  <script defer src="/assets/piritur/carousel.js?v=5"></script>
   <script defer src="/assets/piritur/journey.js?v=7"></script>
-  <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
+  <script defer src="/assets/piritur/partner-rail.js?v=2"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
   <script defer src="/assets/piritur/motion.js?v=3"></script>
 </head>
@@ -165,7 +165,7 @@ function paintedEdge(): void { ?>
 
     <section class="discovery-section container" id="explorar" aria-labelledby="discover-title">
       <div class="partner-heading">
-        <h2 id="discover-title">Parceiros do PiriTur</h2>
+        <div><p class="eyebrow">ENCONTROS PELO CAMINHO</p><h2 id="discover-title">Parceiros do PiriTur</h2></div>
       </div>
       <div class="category-loop" data-category-loop role="group" aria-label="Filtrar parceiros por categoria">
         <div class="category-loop-track">
@@ -230,7 +230,8 @@ function paintedEdge(): void { ?>
 
     <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>
       <div class="container">
-        <div class="pc-heading" data-reveal><div><h2 id="inspiration-title">Piri em <em>fotografias.</em></h2><p class="pc-intro">Do casario histórico aos caminhos do Cerrado.</p></div></div>
+        <div class="pc-heading" data-reveal><div><p class="eyebrow">UM LUGAR, MUITOS OLHARES</p><h2 id="inspiration-title">Piri em <em>fotografias.</em></h2><p class="pc-intro">Do casario histórico aos caminhos do Cerrado.</p></div><p class="pc-gallery-hint">Escolha uma cena.<br>Abra a foto para ver de perto.</p></div>
+        <div class="pc-gallery">
         <div class="pc-track" data-pc-track tabindex="0" role="region" aria-label="Fotos de Pirenópolis. Use as setas do teclado ou arraste para navegar.">
           <?php foreach ($gallery as $index => [$id,$kicker,$title,$src,$alt,$width,$height,$credit,$source]): ?>
           <figure class="pc-slide" id="foto-<?= html($id) ?>" data-pc-slide role="group" aria-label="<?= $index + 1 ?> de <?= count($gallery) ?>">
@@ -239,7 +240,8 @@ function paintedEdge(): void { ?>
           </figure>
           <?php endforeach; ?>
         </div>
-        <div class="pc-footer"><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><img src="/assets/piritur/photos/thumbs/<?= html($id) ?>.webp" alt="" width="168" height="112" loading="lazy" decoding="async"></button><?php endforeach; ?></div></div>
+        <div class="pc-footer"><div class="pc-browser-heading"><span>Escolha seu próximo olhar</span><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p></div><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><img src="/assets/piritur/photos/thumbs/<?= html($id) ?>.webp" alt="" width="168" height="112" loading="lazy" decoding="async"><span><?= html($title) ?></span></button><?php endforeach; ?></div></div>
+        </div>
       </div>
       <?php paintedEdge(); ?>
     </section>

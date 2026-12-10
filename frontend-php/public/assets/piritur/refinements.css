@@ -61,44 +61,66 @@
 
 .journey-page .pc-heading { margin-bottom: 24px; }
 .journey-page .pc-heading h2 { white-space: normal; }
-.journey-page .pc-track { padding: 4px 4px 22px; border-radius: 20px; gap: 20px; scroll-padding-inline: 4px; }
+.pc-gallery { display: grid; grid-template-columns: minmax(0, 1.85fr) minmax(255px, 1fr); gap: 25px; align-items: start; }
+.pc-gallery-hint { color: #647260; font-size: .8rem; line-height: 1.7; text-align: right; }
+.journey-page .pc-track { min-width: 0; padding: 0; border-radius: 23px; gap: 18px; scroll-padding-inline: 0; scroll-behavior: auto; }
 .journey-page .pc-slide {
-  flex-basis: 78%;
-  padding: 9px 9px 0;
-  border: 1px solid #dfdfd2;
+  flex-basis: 100%;
+  padding: 0;
+  border: 0;
   border-radius: 23px;
   background: #fffdf8;
-  box-shadow: 0 12px 23px #2b402012;
+  box-shadow: inset 0 0 0 1px #dce1d3;
 }
-.journey-page .pc-slide[data-pc-active="true"] { border-color: #96ac90; box-shadow: 0 13px 26px #2b40201d; }
-.journey-page .pc-image { aspect-ratio: 1.8; border-radius: 15px; }
-.journey-page .pc-caption { align-items: center; padding: 14px 8px 17px; min-height: 76px; }
-.journey-page .pc-caption h3 { font-size: clamp(23px, 2.9vw, 34px); }
-.journey-page .pc-credit { font-size: .7rem; max-width: 45%; }
+.journey-page .pc-slide[data-pc-active="true"] { box-shadow: inset 0 0 0 1px #c5d0bb; }
+.journey-page .pc-image { aspect-ratio: 1.55; border-radius: 23px 23px 0 0; }
+.journey-page .pc-caption { display: block; padding: 21px 24px 20px; min-height: 110px; }
+.journey-page .pc-caption h3 { font-size: clamp(26px, 2.8vw, 37px); }
+.journey-page .pc-credit { margin-top: 8px; font-size: .64rem; max-width: none; min-height: 22px; text-align: left; }
 .journey-page .pc-photo-open { inset: 13px 13px auto auto; background: #fffdf5f5; }
-.journey-page .pc-footer { margin-top: 1px; padding-top: 18px; align-items: center; }
-.journey-page .pc-tabs { position: relative; flex: 0 1 auto; flex-wrap: nowrap; max-width: calc(100% - 90px); overflow-x: auto; justify-content: start; gap: 8px; padding: 3px; scrollbar-width: none; }
+.journey-page .pc-footer { display: block; margin: 0; padding: 18px; border: 1px solid #dfe3d5; border-radius: 22px; background: #f2f3eac9; min-width: 0; }
+.pc-browser-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 17px; }
+.pc-browser-heading > span { max-width: 13ch; font-family: var(--display); font-size: 21px; line-height: 1.13; letter-spacing: -.025em; }
+.journey-page .pc-index { font-size: .7rem; letter-spacing: .025em; }
+.journey-page .pc-index strong { font-size: 23px; }
+.journey-page .pc-tabs { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: none; overflow: visible; gap: 10px; padding: 0; }
 .journey-page .pc-tabs::-webkit-scrollbar { display: none; }
 .journey-page .pc-tab {
   display: block;
   position: relative;
-  flex: 0 0 84px;
-  width: 84px;
-  height: 60px;
+  width: auto;
+  height: auto;
   min-height: 0;
-  padding: 3px;
+  padding: 4px 4px 7px;
   border: 1px solid #d4dbcb;
   border-radius: 10px;
   background: #fffdf8;
-  opacity: .72;
+  opacity: .78;
   line-height: 1;
 }
-.journey-page .pc-tab img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.journey-page .pc-tab img { display: block; width: 100%; height: 84px; object-fit: cover; border-radius: 6px; }
+.pc-tab span { display: block; margin: 6px 4px 0; color: #344d3a; font-size: .62rem; line-height: 1.3; font-weight: 700; text-align: left; }
+.journey-page .pc-tab:last-child { grid-column: 1 / -1; display: grid; grid-template-columns: 43% 1fr; align-items: center; gap: 10px; padding-bottom: 4px; }
+.journey-page .pc-tab:last-child span { margin-top: 0; }
 .journey-page .pc-tab::after { content: none; }
 .journey-page .pc-tab[aria-pressed="true"] { border-color: #304e3a; box-shadow: 0 0 0 1px #304e3a; opacity: 1; background: #fff; }
 .journey-page .pc-tab:hover { opacity: 1; }
 .journey-page .pc-viewer { background: #fffdf7; border-radius: 22px; padding: 17px; }
 .journey-page .pc-viewer-image { max-height: calc(100dvh - 195px); border-radius: 10px; background: #ecefe7; }
+.journey-page .partner-heading { margin-bottom: 21px; }
+.partner-heading .eyebrow { margin-bottom: 11px; }
+.journey-page .discover-results.is-looping { scroll-snap-type: none; scroll-behavior: auto; overflow-anchor: none; }
+@media (max-width: 1000px) {
+  .pc-gallery { grid-template-columns: minmax(0, 1fr); gap: 17px; }
+  .journey-page .pc-image { aspect-ratio: 1.7; }
+  .journey-page .pc-footer { padding: 16px; }
+  .pc-browser-heading > span { max-width: none; font-size: 20px; }
+  .journey-page .pc-tabs { display: flex; flex-wrap: nowrap; overflow-x: auto; gap: 9px; padding: 3px; scrollbar-width: none; }
+  .journey-page .pc-tab, .journey-page .pc-tab:last-child { display: block; flex: 0 0 110px; width: 110px; padding: 4px 4px 7px; }
+  .journey-page .pc-tab img { height: 62px; }
+  .journey-page .pc-tab:last-child span { margin-top: 6px; }
+  .pc-tab span { min-height: 26px; }
+}
 
 .companion-art { align-self: stretch; display: grid; place-items: center; min-height: 0; }
 .companion-mascot { width: min(100%, 500px); height: auto; max-height: 690px; object-fit: contain; filter: drop-shadow(0 14px 18px #164e9b13); }
@@ -108,13 +130,16 @@
 @media (max-width: 600px) {
   .hero-query-avatar { width: 27px; height: 27px; }
   .hero-query { padding-left: 10px; }
-  .journey-page .pc-slide { flex-basis: 90%; border-radius: 18px; padding: 6px 6px 0; }
-  .journey-page .pc-image { aspect-ratio: 1.3; border-radius: 12px; }
-  .journey-page .pc-caption { display: block; min-height: 0; padding: 12px 6px 13px; }
+  .pc-gallery-hint { display: none; }
+  .journey-page .pc-slide { flex-basis: 100%; border-radius: 18px; }
+  .journey-page .pc-image { aspect-ratio: 1.2; border-radius: 18px 18px 0 0; }
+  .journey-page .pc-caption { min-height: 103px; padding: 17px 18px 15px; }
   .journey-page .pc-caption h3 { font-size: 26px; }
   .journey-page .pc-credit { max-width: none; min-height: 26px; margin-top: 5px; font-size: .68rem; }
-  .journey-page .pc-tab { flex-basis: 60px; width: 60px; height: 45px; }
-  .journey-page .pc-footer { gap: 15px; }
+  .journey-page .pc-tab, .journey-page .pc-tab:last-child { flex-basis: 94px; width: 94px; }
+  .journey-page .pc-tab img { height: 56px; }
+  .journey-page .pc-footer { padding: 13px; }
+  .pc-tab span { font-size: .6rem; }
   .journey-page .pc-photo-open { inset: 10px 10px auto auto; width: 38px; height: 38px; }
   .companion-mascot { width: min(82%, 340px); max-height: 390px; }
   #sua-companhia .piria-invitation { padding: 8px 0 0; }

@@ -10,9 +10,83 @@
   let frame;
   let drag;
   let suppressClick = false;
+  let autoFrame;
+  let lastTick;
+  let visible = false;
+  let hovered = false;
+  let pointerHeld = false;
+  let restUntil = 0;
+  let looping = false;
+  let knownCards = new Set();
+  let sourceOrder = [];
 
   const end = () => Math.max(0, rail.scrollWidth - rail.clientWidth);
   const cards = () => [...rail.querySelectorAll('.place-card')];
+  function stride() {
+    const items = cards();
+    return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : 0;
+  }
+  function arrangeAround(anchor, position = 0) {
+    const items = cards(), index = items.indexOf(anchor);
+    if (index < 0) return;
+    const start = (index - 2 + items.length) % items.length;
+    const ordered = [...items.slice(start), ...items.slice(0, start)];
+    rail.replaceChildren(...ordered);
+    rail.scrollLeft = ordered[2].offsetLeft - ordered[0].offsetLeft - position;
+  }
+  function normalize() {
+    if (!looping) return;
+    const width = stride();
+    if (width <= 0) return;
+    for (let guard = 0; guard < knownCards.size && rail.scrollLeft > width * 3; guard++) {
+      rail.append(rail.firstElementChild);
+      rail.scrollLeft -= width;
+    }
+    for (let guard = 0; guard < knownCards.size && rail.scrollLeft < width; guard++) {
+      rail.insertBefore(rail.lastElementChild, rail.firstElementChild);
+      rail.scrollLeft += width;
+    }
+  }
+  function scheduleAuto() {
+    if (autoFrame === undefined && looping && visible && !reducedMotion.matches && !document.hidden) autoFrame = requestAnimationFrame(tick);
+  }
+  function tick(timestamp) {
+    autoFrame = undefined;
+    if (!looping || !visible || reducedMotion.matches || document.hidden || hovered || pointerHeld || rail.contains(document.activeElement) || document.querySelector('dialog[open]')) {
+      lastTick = undefined;
+      return;
+    }
+    if (timestamp >= restUntil) {
+      const elapsed = lastTick === undefined ? 0 : Math.min(40, timestamp - lastTick);
+      rail.scrollLeft += elapsed * .022;
+      normalize();
+      scheduleRender();
+      lastTick = timestamp;
+    } else lastTick = undefined;
+    scheduleAuto();
+  }
+  function refresh() {
+    const items = cards();
+    const changed = items.length !== knownCards.size || items.some(item => !knownCards.has(item));
+    const first = items[0];
+    const anchor = items.find(item => item.offsetLeft + item.offsetWidth > rail.scrollLeft + (first?.offsetLeft || 0)) || first;
+    const position = anchor ? anchor.offsetLeft - rail.scrollLeft - first.offsetLeft : 0;
+    const wasLooping = looping;
+    sourceOrder = sourceOrder.filter(item => items.includes(item));
+    sourceOrder.push(...items.filter(item => !sourceOrder.includes(item)));
+    knownCards = new Set(items);
+    looping = !reducedMotion.matches && items.length >= 5 && end() > stride() * 2;
+    rail.classList.toggle('is-looping', looping);
+    if (looping && (changed || !wasLooping)) {
+      arrangeAround(anchor, position);
+      restUntil = performance.now() + 1800;
+    } else if (!looping && wasLooping && items.length) {
+      rail.replaceChildren(...sourceOrder);
+      rail.scrollLeft = 0;
+    }
+    renderDepth();
+    scheduleAuto();
+  }
   function stops() {
     const items = cards();
     const first = items[0]?.offsetLeft ?? 0;
@@ -22,12 +96,13 @@
 
   function renderDepth() {
     frame = undefined;
+    normalize();
     const items = cards();
     const windowWidth = rail.clientWidth;
     const scrollEnd = end();
     const overflow = items.length > 0 && scrollEnd > 3;
     rail.classList.toggle('is-pannable', overflow);
-    meter.hidden = !overflow;
+    meter.hidden = !overflow || looping;
     hint.hidden = !overflow;
     if (overflow) {
       const size = Math.max(12, (windowWidth / rail.scrollWidth) * 100);
@@ -51,11 +126,20 @@
   }
 
   function goTo(left) {
-    rail.scrollTo({ left, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    rail.scrollTo({ left, behavior: reducedMotion.matches || looping ? 'auto' : 'smooth' });
+    restUntil = performance.now() + 2200;
+    scheduleRender();
   }
 
   rail.addEventListener('keydown', event => {
     if (event.target !== rail || end() <= 3 || event.altKey || event.ctrlKey || event.metaKey) return;
+    if (looping && ['Home', 'End', 'ArrowLeft', 'ArrowRight'].includes(event.key)) {
+      event.preventDefault();
+      if (event.key === 'Home' || event.key === 'End') arrangeAround(sourceOrder[event.key === 'Home' ? 0 : sourceOrder.length - 1]);
+      else goTo(rail.scrollLeft + (event.key === 'ArrowRight' ? 1 : -1) * stride());
+      scheduleRender();
+      return;
+    }
     const current = rail.scrollLeft;
     const edges = stops();
     const destinations = {
@@ -71,8 +155,10 @@
 
   rail.addEventListener('pointerdown', event => {
     suppressClick = false;
+    pointerHeld = true;
+    restUntil = performance.now() + 2200;
     if (event.pointerType !== 'mouse' || event.button !== 0 || end() <= 3) return;
-    drag = { id: event.pointerId, x: event.clientX, left: rail.scrollLeft, moved: false };
+    drag = { id: event.pointerId, x: event.clientX, moved: false };
   });
   rail.addEventListener('dragstart', event => {
     if (drag) event.preventDefault();
@@ -87,10 +173,16 @@
       rail.setPointerCapture(event.pointerId);
     }
     event.preventDefault();
-    rail.scrollLeft = drag.left - movement;
+    rail.scrollLeft -= movement;
+    drag.x = event.clientX;
+    normalize();
+    scheduleRender();
   });
 
   function finishDrag(event) {
+    pointerHeld = false;
+    restUntil = performance.now() + 1800;
+    scheduleAuto();
     if (!drag || event.pointerId !== drag.id) return;
     const moved = drag.moved;
     drag = undefined;
@@ -100,7 +192,7 @@
     if (rail.hasPointerCapture(event.pointerId)) rail.releasePointerCapture(event.pointerId);
     rail.classList.remove('is-dragging');
     suppressClick = true;
-    goTo(nearby);
+    if (!looping) goTo(nearby);
   }
 
   window.addEventListener('pointerup', finishDrag);
@@ -113,9 +205,17 @@
     event.stopImmediatePropagation();
   }, true);
   rail.addEventListener('scroll', scheduleRender, { passive: true });
-  reducedMotion.addEventListener('change', scheduleRender);
-  new MutationObserver(scheduleRender).observe(rail, { childList: true });
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleRender).observe(rail);
-  else window.addEventListener('resize', scheduleRender);
-  renderDepth();
+  rail.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') hovered = true; });
+  rail.addEventListener('pointerleave', () => { hovered = false; scheduleAuto(); });
+  rail.addEventListener('wheel', () => { restUntil = performance.now() + 2200; }, { passive: true });
+  document.addEventListener('focusin', scheduleAuto);
+  document.addEventListener('focusout', scheduleAuto);
+  document.addEventListener('close', scheduleAuto, true);
+  document.addEventListener('visibilitychange', scheduleAuto);
+  reducedMotion.addEventListener('change', refresh);
+  new MutationObserver(refresh).observe(rail, { childList: true });
+  if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; scheduleAuto(); }).observe(rail);
+  if ('ResizeObserver' in window) new ResizeObserver(refresh).observe(rail);
+  else window.addEventListener('resize', refresh);
+  refresh();
 })();

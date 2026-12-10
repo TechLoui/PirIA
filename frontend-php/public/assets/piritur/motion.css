@@ -76,7 +76,7 @@
 }
 .chapter-ribbon { min-height: clamp(280px, 31vw, 440px); margin-block: -1px; }
 .cerrado-ribbon { min-height: clamp(255px, 28vw, 385px); }
-.chapter-ribbon-media { clip-path: none; mask: url('/assets/piritur/art/paper-ribbon.svg') center / 100% 100% no-repeat; }
+.chapter-ribbon-media { clip-path: none; mask: url('/assets/piritur/art/paper-ribbon.svg?v=2') center / 100% 100% no-repeat; }
 .chapter-ribbon-caption { padding-bottom: clamp(47px, 5.5vw, 80px); }
 .chapter-ribbon-caption a { backdrop-filter: blur(8px); }
 .journey-page .travel-header::after {

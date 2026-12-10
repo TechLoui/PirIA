@@ -24,6 +24,11 @@ function response(array $businesses, int $page = 1, ?int $total = null): array {
     return ['status'=>200,'type'=>'application/json; charset=utf-8','body'=>json_encode(['businesses'=>$businesses,'total'=>$total,'page'=>$page,'pageSize'=>100,'pages'=>(int)ceil($total/100)],JSON_THROW_ON_ERROR)];
 }
 try {
+    $featuredRows = [business('regular-a'), business('featured-b', ['isFeatured'=>true]), business('regular-c'), business('featured-d', ['isFeatured'=>true])];
+    $featuredGateway = new CatalogueGateway(directory(), static fn():array=>response($featuredRows));
+    $featuredIds = array_column($featuredGateway->query([])['payload']['businesses'], 'id');
+    expect($featuredIds === ['featured-b','featured-d','regular-a','regular-c'], 'Destaques perderam a prioridade ou mudaram a ordem interna do catálogo.');
+    expect($featuredGateway->query(['page'=>'2','pageSize'=>'1'])['payload']['businesses'][0]['id'] === 'featured-d', 'A prioridade dos destaques não foi aplicada antes da paginação.'); $tests++;
     // User-supplied URLs, pagination arrays and oversized searches stop before transport.
     $calls=0; $gateway=new CatalogueGateway(directory(),static function() use (&$calls) { $calls++; return response([business()]); });
     foreach ([['url'=>'https://127.0.0.1/'],['q'=>['x']],['q'=>str_repeat('á',161)],['category'=>'../admin'],['page'=>'0'],['pageSize'=>'101'],['pageSize'=>true],['q'=>"a\0b"]] as $query) rejects(static fn()=>$gateway->query($query),'Consulta inválida foi aceita.');

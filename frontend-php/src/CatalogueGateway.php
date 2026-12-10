@@ -91,6 +91,11 @@ final class CatalogueGateway
             }
             return true;
         }));
+        // Preserve source order within each group while showing featured partners first.
+        $matching = array_merge(
+            array_values(array_filter($matching, static fn (array $business): bool => ($business['isFeatured'] ?? false) === true)),
+            array_values(array_filter($matching, static fn (array $business): bool => ($business['isFeatured'] ?? false) !== true))
+        );
         $total = count($matching);
         $categories = [];
         foreach (self::CATEGORIES as $id => $label) {
@@ -305,7 +310,7 @@ final class CatalogueGateway
         return function_exists('mb_strtolower') ? mb_strtolower($value, 'UTF-8') : strtolower($value);
     }
 
-    /** HTTPS transport with fixed destination, no redirects, no session or auth. */
+    /** Fixed destination: production HTTPS or the allowlisted local preview, without redirects. */
     public static function httpGet(string $url, float $remaining): array
     {
         $parts = explode('?', $url, 2);
@@ -327,7 +332,7 @@ final class CatalogueGateway
                 return ['status' => (int) curl_getinfo($handle, CURLINFO_RESPONSE_CODE), 'type' => (string) curl_getinfo($handle, CURLINFO_CONTENT_TYPE), 'body' => $body];
             } finally { curl_close($handle); }
         }
-        if (!extension_loaded('openssl')) throw self::unavailable();
+        if (str_starts_with($url, 'https://') && !extension_loaded('openssl')) throw self::unavailable();
         $context = stream_context_create(['http' => ['method' => 'GET', 'header' => implode("\r\n", array_merge($headers, ['User-Agent: PiriTour-Catalogue/1.0'])) . "\r\n", 'follow_location' => 0, 'max_redirects' => 0, 'ignore_errors' => true, 'timeout' => $timeout],
             'ssl' => ['verify_peer' => true, 'verify_peer_name' => true, 'allow_self_signed' => false]]);
         $started = microtime(true); $stream = @fopen($url, 'rb', false, $context);
