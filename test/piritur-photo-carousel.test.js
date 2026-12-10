@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFileSync} from 'node:fs';
 const source=readFileSync(new URL('../frontend-php/public/assets/piritur/carousel.js',import.meta.url),'utf8');
-function fixture({reduced=false,count=6}={}){
+function fixture({reduced=false,count=6,headerControls=true}={}){
   class Element{
     constructor(tag='div'){this.tagName=tag;this.children=[];this.attrs={};this.events={};this.className='';this._text='';this.disabled=false;this.hidden=false;this.isConnected=true;this.scrollLeft=0;this.clientWidth=800;this.scrollWidth=count*600-20;}
     set textContent(value){this.children=[];this._text=String(value);}get textContent(){return this._text+this.children.map(child=>child.textContent).join('');}
@@ -20,7 +20,7 @@ function fixture({reduced=false,count=6}={}){
     showModal(){this.open=true;}close(){this.open=false;this.dispatch('close');}focus(){this.focused=true;}
   }
   const make=(tag,attribute,cls='')=>{const element=new Element(tag);if(attribute)element.setAttribute(attribute,'');element.className=cls;return element;};
-  const root=make('section','data-photo-carousel'),track=make('div','data-pc-track'),previous=make('button','data-pc-prev'),next=make('button','data-pc-next'),counter=make('strong','data-pc-current');root.id='gallery-test';root.append(previous,next,track,counter);
+  const root=make('section','data-photo-carousel'),track=make('div','data-pc-track'),previous=make('button','data-pc-prev'),next=make('button','data-pc-next'),counter=make('strong','data-pc-current');root.id='gallery-test';if(headerControls)root.append(previous,next);root.append(track,counter);
   const slides=[],opens=[],tabs=[];for(let i=0;i<count;i++){const slide=make('figure','data-pc-slide'),image=make('img'),heading=make('h3'),credit=make('a',null,'pc-credit'),open=make('button','data-pc-open'),tab=make('button','data-pc-to');slide.slot=i;heading.textContent='Lugar '+i;image.src='/photo-'+i+'.webp';image.alt='Foto '+i;credit.href='https://source.example/'+i;credit.textContent='Foto: autor '+i;slide.append(image,heading,credit,open);track.append(slide);root.append(tab);slides.push(slide);opens.push(open);tabs.push(tab);}
   const frames=[],document={createElement:tag=>new Element(tag),querySelectorAll:()=>[root]},window={addEventListener(){}};
   vm.runInNewContext(source,{document,window,matchMedia:()=>({matches:reduced}),requestAnimationFrame:callback=>{frames.push(callback);return frames.length;},setTimeout(){throw Error('No automatic rotation or background timers');}});
@@ -32,3 +32,4 @@ test('buttons, swipe and end-of-track update one coherent active photo',()=>{con
 test('reduced motion and keyboard boundaries work without hijacking keys from descendants',()=>{const h=fixture({reduced:true});const end=h.track.dispatch('keydown',{key:'End'});h.flush();assert.equal(end.prevented,true);assert.equal(h.counter.textContent,'06');assert.equal(h.track.lastScroll.behavior,'auto');h.track.dispatch('keydown',{key:'Home'});h.flush();assert.equal(h.counter.textContent,'01');const child=h.track.dispatch('keydown',{key:'ArrowRight',target:h.slides[0]});assert.equal(child.prevented,undefined);assert.equal(h.counter.textContent,'01');});
 test('expanded photo keeps its original caption, credit and focus return',()=>{const h=fixture();h.opens[2].dispatch('click');assert.equal(h.viewer.open,true);assert.equal(h.viewer.querySelector('h3').textContent,'Lugar 2');assert.equal(h.viewer.querySelector('img').src,'/photo-2.webp');assert.equal(h.viewer.querySelector('a').href,'https://source.example/2');h.viewer.querySelector('.pc-viewer-close').dispatch('click');assert.equal(h.viewer.open,false);assert.equal(h.opens[2].focused,true);});
 test('one-photo galleries keep navigation safely disabled',()=>{const h=fixture({count:1});assert.equal(h.previous.disabled,true);assert.equal(h.next.disabled,true);h.track.dispatch('keydown',{key:'End'});h.flush();assert.equal(h.counter.textContent,'01');});
+test('gallery without heading arrows keeps thumbnail navigation and enlarged preview controls',()=>{const h=fixture({headerControls:false});h.tabs[2].dispatch('click');h.flush();assert.equal(h.counter.textContent,'03');assert.equal(h.slides[2].attrs['data-pc-active'],'true');h.opens[2].dispatch('click');assert.equal(h.viewer.open,true);const next=h.viewer.querySelectorAll('.pc-button')[1];next.dispatch('click');h.flush();assert.equal(h.viewer.querySelector('h3').textContent,'Lugar 3');assert.equal(h.root.querySelectorAll('[data-pc-next]').length,0);});

@@ -77,14 +77,16 @@ function photoRibbon(array $photo, string $class): void {
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/journey.css?v=9">
+  <link rel="stylesheet" href="/assets/piritur/journey.css?v=10">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=3">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=10"></script>
-  <script defer src="/assets/piritur/carousel.js?v=1"></script>
+  <script defer src="/assets/piritur/carousel.js?v=3"></script>
   <script defer src="/assets/piritur/journey.js?v=5"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
+  <script defer src="/assets/piritur/category-loop.js?v=2"></script>
 </head>
 <body class="journey-page">
   <a class="skip-link" href="#hero-question">Pular para a busca</a>
@@ -112,7 +114,7 @@ function photoRibbon(array $photo, string $class): void {
           <h1 id="home-title">Viva Piri <em>de perto.</em></h1>
           <p>Descubra o que fazer, onde ficar e os sabores de Pirenópolis.</p>
           <form class="hero-query" data-hero-query role="search" aria-label="Perguntar à PirIA" action="/piria/">
-            <label for="hero-question"><?= travelIcon('search') ?><span class="assistant-visually-hidden">Pergunte à PirIA sobre Pirenópolis</span></label>
+            <label for="hero-question"><img class="hero-query-avatar" src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="400" height="400"><span class="assistant-visually-hidden">Pergunte à PirIA sobre Pirenópolis</span></label>
             <input id="hero-question" type="search" maxlength="1000" placeholder="Ex.: <?= html($heroSuggestions[0][1]) ?>" autocomplete="off" required>
             <button class="button button-forest" type="submit">Perguntar <span class="hero-query-destination">à PirIA</span> <?= travelIcon('arrow') ?></button>
           </form>
@@ -131,9 +133,13 @@ function photoRibbon(array $photo, string $class): void {
       <div class="partner-heading">
         <h2 id="discover-title">Parceiros do PiriTur</h2>
       </div>
-      <div class="discovery-categories" role="group" aria-label="Filtrar parceiros por categoria">
-        <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><?= travelArtIcon('bussola') ?><span>Todos</span></button>
-        <?php foreach ($categories as [$id,$name,$icon]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><?= travelArtIcon($icon) ?><span><?= html($name) ?></span></button><?php endforeach; ?>
+      <div class="category-loop" data-category-loop role="group" aria-label="Filtrar parceiros por categoria">
+        <div class="category-loop-track">
+          <div class="discovery-categories" data-category-original>
+            <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><?= travelArtIcon('bussola') ?><span>Todos</span></button>
+            <?php foreach ($categories as [$id,$name,$icon]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><?= travelArtIcon($icon) ?><span><?= html($name) ?></span></button><?php endforeach; ?>
+          </div>
+        </div>
       </div>
       <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria para conhecer os parceiros.</p><span id="discover-total" hidden></span><p id="partner-rail-hint" hidden>Arraste para explorar<span class="assistant-visually-hidden">. No teclado, use as setas laterais.</span></p></div>
       <div class="partner-rail-stage">
@@ -189,7 +195,7 @@ function photoRibbon(array $photo, string $class): void {
 
     <section class="pc-section" id="inspiracao" aria-labelledby="inspiration-title" data-photo-carousel>
       <div class="container">
-        <div class="pc-heading" data-reveal><div><h2 id="inspiration-title">Piri em <em>fotografias.</em></h2><p class="pc-intro">Do casario histórico aos caminhos do Cerrado.</p></div><div class="pc-controls" aria-label="Navegar pelas fotos"><button class="pc-button" type="button" data-pc-prev aria-label="Foto anterior" disabled><?= travelIcon('left') ?></button><button class="pc-button" type="button" data-pc-next aria-label="Próxima foto" disabled><?= travelIcon('arrow') ?></button></div></div>
+        <div class="pc-heading" data-reveal><div><h2 id="inspiration-title">Piri em <em>fotografias.</em></h2><p class="pc-intro">Do casario histórico aos caminhos do Cerrado.</p></div></div>
         <div class="pc-track" data-pc-track tabindex="0" role="region" aria-label="Fotos de Pirenópolis. Use as setas do teclado ou arraste para navegar.">
           <?php foreach ($gallery as $index => [$id,$kicker,$title,$src,$alt,$width,$height,$credit,$source]): ?>
           <figure class="pc-slide" id="foto-<?= html($id) ?>" data-pc-slide role="group" aria-label="<?= $index + 1 ?> de <?= count($gallery) ?>">
@@ -198,16 +204,14 @@ function photoRibbon(array $photo, string $class): void {
           </figure>
           <?php endforeach; ?>
         </div>
-        <div class="pc-footer"><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><?= html($title) ?></button><?php endforeach; ?></div></div>
+        <div class="pc-footer"><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><img src="/assets/piritur/photos/thumbs/<?= html($id) ?>.webp" alt="" width="168" height="112" loading="lazy" decoding="async"></button><?php endforeach; ?></div></div>
       </div>
     </section>
 
 
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title" data-paint>
       <div class="companion-art" data-reveal>
-        <img class="paint-image" src="/assets/piritur/art/matriz.webp?v=2" alt="Aquarela da Igreja Matriz do Rosário, com torres brancas e portas azuis." width="1536" height="1024" loading="lazy" decoding="async">
-        <img class="companion-study" src="/assets/piritur/art/escultura.webp" alt="Aquarela da escultura de um mascarado em frente à Matriz." width="960" height="640" loading="lazy" decoding="async">
-        <button class="companion-float" type="button" data-open-piria><img src="/piria/assets/brand/chat/piria-avatar.webp" alt="" width="52" height="52" loading="lazy"> Planejar com a PirIA <?= travelIcon('up-right') ?></button>
+        <img class="companion-mascot" src="/assets/piritur/art/piria-mascot-watercolor.webp" alt="Mascarado da PirIA em aquarela branca e azul, com flores nos chifres e circuitos, olhando para a direita." width="960" height="1152" loading="lazy" decoding="async">
       </div>
       <div class="companion-copy piria-invitation" data-reveal>
         <img class="companion-piria-logo" src="/piria/assets/brand/piria-logo.webp" alt="PirIA" width="180" height="62" loading="lazy" decoding="async">

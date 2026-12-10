@@ -125,3 +125,6 @@ Crédito visível na fotografia de referência da Matriz: Click Foto.
 
 Ícones em aquarela do PiriTur
 Mascarado, cachoeira, bússola, pousada, gastronomia, artesanato e localização. Ilustrações originais criadas com ImageGen para a interface do PiriTur.
+
+Mascote da PirIA em aquarela
+art/piria-mascot-watercolor.webp: versão em aquarela gerada com ImageGen a partir do mascote oficial da PirIA, com circuitos, flores e fitas azuis.
