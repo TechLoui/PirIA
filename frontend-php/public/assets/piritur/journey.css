@@ -66,12 +66,12 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .hero-suggestions button:hover { background: #eaf1e6; border-color: #9dad9d; }
 .hero-art, .hero-painting, .journey-hero::before { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero-art { z-index: -2; }
-.hero-painting { object-fit: cover; object-position: 62% 53%; transform-origin: 62% 54%; }
+.hero-painting { --hero-finish: saturate(1.13) contrast(1.025); filter: var(--hero-finish); object-fit: cover; object-position: 62% 53%; transform-origin: 62% 54%; }
 .hero-painting[data-hero-painting="matriz"] { object-position: 44% 73%; }
 .hero-painting[data-hero-painting="cavalhadas"] { object-position: 60% 63%; }
 .journey-hero::before {
   content: ''; z-index: -1; pointer-events: none;
-  background: radial-gradient(ellipse at 50% 46%, #fffffff6 0%, #ffffffe9 22%, #ffffffe0 32%, #ffffff81 57%, #fff1 89%),
+  background: radial-gradient(ellipse at 50% 46%, #ffffffe0 0%, #ffffffc9 22%, #ffffffa3 34%, #ffffff3d 60%, #fff0 89%),
     linear-gradient(0deg, #fcfaf4 0%, #fcfaf400 11%);
 }
 .paint-image { mix-blend-mode: multiply; object-fit: contain; }
@@ -89,9 +89,9 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 @keyframes hero-watercolor {
   0% { opacity: 0; --pigment-spread: 0%; transform: scale(1); filter: blur(8px) saturate(.25); }
   10% { opacity: 1; }
-  21% { --pigment-spread: 125%; filter: none; }
+  21% { --pigment-spread: 125%; filter: var(--hero-finish); }
   82% { opacity: 1; }
-  94%, 100% { opacity: 0; transform: scale(1.065); --pigment-spread: 125%; filter: none; }
+  94%, 100% { opacity: 0; transform: scale(1.065); --pigment-spread: 125%; filter: var(--hero-finish); }
 }
 .fold-photo {
   display: block; background: var(--paper); padding: 8px; border: 1px solid #e7e0ce; border-radius: 16px;
@@ -245,7 +245,7 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
   .journey-page .brand img { width: 135px; height: 39px; }
   .journey-hero { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); text-align: center; }
   .journey-hero::before {
-    background: radial-gradient(ellipse at 50% 42%, #fffffffa, #ffffffdf 36%, #fff6 69%, #fff0),
+    background: radial-gradient(ellipse at 50% 42%, #ffffffe0, #ffffffb8 36%, #fff3 69%, #fff0),
       linear-gradient(0deg, #fcfaf4, #fcfaf400 12%);
   }
   .hero-content { padding-block: 52px 99px; }

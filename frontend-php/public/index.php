@@ -86,9 +86,9 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/journey.css?v=11">
+  <link rel="stylesheet" href="/assets/piritur/journey.css?v=12">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
@@ -97,7 +97,7 @@ function paintedEdge(): void { ?>
   <script defer src="/assets/piritur/journey.js?v=6"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
-  <script defer src="/assets/piritur/motion.js?v=1"></script>
+  <script defer src="/assets/piritur/motion.js?v=2"></script>
 </head>
 <body class="journey-page">
   <a class="skip-link" href="#hero-question">Pular para a busca</a>
@@ -279,11 +279,32 @@ function paintedEdge(): void { ?>
   </main>
   <footer class="travel-footer">
     <div class="container footer-main">
-      <div class="footer-about"><a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a><p>Encontros, caminhos<br>e um pouco mais de Piri.</p></div>
-      <nav class="footer-links" aria-label="Navegação do rodapé"><a href="#explorar">Explorar parceiros</a><a href="/piria/">Conheça a PirIA</a><a href="/painel/" target="_blank" rel="noopener noreferrer">Acesso das empresas</a></nav>
-      <div class="footer-enrollment"><p>Apresente sua empresa ou seu serviço no PiriTur.</p><a class="button button-forest footer-enrollment-cta" href="/piria/#participar">Cadastrar minha empresa</a></div>
+      <div class="footer-about">
+        <a class="brand footer-brand" href="/" aria-label="PiriTur, início"><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a>
+        <p class="footer-tagline">Encontros, caminhos<br>e um pouco mais <em>de Piri.</em></p>
+        <p class="footer-location"><?= travelArtIcon('servicos') ?> Pirenópolis, Goiás</p>
+      </div>
+      <nav class="footer-links" aria-label="Navegação do rodapé">
+        <p class="footer-nav-title">CONTINUE DESCOBRINDO</p>
+        <a href="#explorar">Explorar parceiros</a>
+        <a href="#cultura">Cultura e tradições</a>
+        <a href="#natureza">Natureza e passeios</a>
+        <a href="#duvidas">Dúvidas de viagem</a>
+        <a class="footer-piria-link" href="/piria/">Conheça a PirIA <?= travelIcon('up-right') ?></a>
+      </nav>
+      <div class="footer-enrollment">
+        <div class="footer-enrollment-copy">
+          <span class="footer-invite-label"><?= travelArtIcon('hospedagem') ?> PARA QUEM É DE PIRI</span>
+          <h3>Seu negócio<br> também é Piri.</h3>
+          <p>Apresente sua empresa a quem está descobrindo a cidade.</p>
+        </div>
+        <div class="footer-enrollment-actions">
+          <a class="button footer-enrollment-cta" href="/piria/#participar">Cadastrar minha empresa <?= travelIcon('up-right') ?></a>
+          <a class="footer-company-access" href="/painel/" target="_blank" rel="noopener noreferrer">Já é parceiro? Acesse o painel <?= travelIcon('up-right') ?></a>
+        </div>
+      </div>
     </div>
-    <div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/assets/piritur/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens</a><span>Feito para descobrir. Pensado para conectar.</span></div>
+    <div class="container footer-bottom"><small>© <?= date('Y') ?> PiriTur · Pirenópolis, Goiás.</small><a href="/assets/piritur/credits.txt" target="_blank" rel="noopener noreferrer">Créditos das imagens <?= travelIcon('up-right') ?></a><span>Feito para descobrir. Pensado para conectar.</span></div>
   </footer>
 
   <dialog class="place-dialog" id="place-dialog" aria-label="Detalhes do lugar"><button class="place-close" id="place-close" type="button" aria-label="Fechar detalhes">×</button><div id="place-dialog-content"></div></dialog>

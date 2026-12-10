@@ -11,7 +11,7 @@
     '.partner-heading', '.category-loop', '.discover-results-top', '.partner-rail-stage', '.discover-more',
     '.chapter-ribbon-caption a', '.fold-copy > *', '.fold-visual',
     '.pc-heading', '.pc-track', '.pc-footer', '.companion-art', '.companion-copy > *',
-    '.faq-intro', '.faq-list > details', '.partner-invite-copy > *', '.footer-main > *', '.footer-bottom',
+    '.faq-intro', '.faq-list > details', '.partner-invite-copy > *',
   ].join(',');
   const scenes = nodes.map(node => ({
     node,
