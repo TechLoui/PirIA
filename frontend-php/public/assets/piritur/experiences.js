@@ -14,7 +14,7 @@
     box.append(el('strong', 'experience-total', money(q.totalCents)), el('small', '', 'Total para os participantes informados'));
     if (q.available && official(q.checkoutUrl)) box.append(link(q.time || !q.times?.length ? 'Continuar no checkout oficial ↗' : 'Escolher horário e continuar ↗', q.checkoutUrl));
     else box.append(el('p', 'experience-unavailable', 'Não há vagas para essa composição na data ou horário escolhido. Experimente outra data.'));
-    box.append(el('p', 'experience-fine', 'Valores e vagas consultados agora. A Vagafogo confere novamente as condições e confirma a reserva após o pagamento no seu checkout.'));
+    box.append(el('p', 'experience-fine', 'Valores e vagas desta consulta podem mudar. A Vagafogo confere novamente as condições e confirma a reserva após o pagamento no seu checkout.'));
     host.append(box); return q.businessId;
   }
   function render({ businessId, container }) {
@@ -49,7 +49,7 @@
           input.addEventListener('input', () => {
             invalidate(); const previous = [...ages.querySelectorAll('input')].map(n => n.value); ages.replaceChildren(); const fields = [];
             if (t.requiresAge) for (let i = 0; i < Math.min(30, Math.max(0, Number(input.value) || 0)); i++) {
-              const label = el('label', '', 'Idade ' + (i + 1)), age = el('input'); age.type = 'number'; age.required = true; age.min = String(t.minAge ?? 0); age.max = String(t.maxAge ?? 120); age.step = '1'; age.value = previous[i] ?? ''; age.addEventListener('input', invalidate); label.append(age); ages.append(label); fields.push(age);
+              const label = el('label', '', t.name + ' · idade ' + (i + 1)), age = el('input'); age.type = 'number'; age.required = true; age.min = String(t.minAge ?? 0); age.max = String(t.maxAge ?? 120); age.step = '1'; age.value = previous[i] ?? ''; age.addEventListener('input', invalidate); label.append(age); ages.append(label); fields.push(age);
             }
             ageFields.set(t.id, fields);
           });

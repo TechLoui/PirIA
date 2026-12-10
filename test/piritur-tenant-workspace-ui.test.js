@@ -107,3 +107,7 @@ test('a verified Artax connection is presented as read-only quotes, never as aut
   const h=harness('overview');await settle();h.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'live_quotes',liveInventory:true,provider:'artax',readOnly:true}}});await settle();
   assert.match(h.view.textContent,/Artax conectado/);assert.match(h.view.textContent,/não cria reservas nem cobranças/);assert.equal(h.requests.length,1);h.view.dispose();
 });
+test('Vagafogo readiness identifies its actual external checkout without claiming an Artax or payment integration',async()=>{
+  const h=harness('overview');await settle();h.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'live_experiences',liveInventory:true,provider:'vagafogo',readOnly:true,url:'https://vagafogo.com.br/reservar'}}});await settle();
+  assert.match(h.view.textContent,/Vagafogo conectada/);assert.match(h.view.textContent,/Pagamento e confirmação no checkout oficial/);assert.doesNotMatch(h.view.textContent,/Artax conectado/);assert.equal(h.view.querySelector('a').href,'https://vagafogo.com.br/reservar');h.view.dispose();
+});
