@@ -77,10 +77,8 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .paint-image { mix-blend-mode: multiply; object-fit: contain; }
 .hero-controls { position: absolute; inset: auto 0 20px; display: flex; justify-content: center; align-items: center; gap: 12px; }
 .hero-discover-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding-inline: 14px; border-radius: 99px; color: var(--forest-dark); background: #fffdf4dc; font-size: .82rem; font-weight: 800; }
-.hero-discover-link:hover, .hero-motion-button:hover { background: #fff; }
-.hero-discover-link svg, .hero-motion-button svg { width: 16px; height: 16px; }
-.hero-motion-button, .hero-motion-button > span { display: grid; place-items: center; }
-.hero-motion-button { width: 38px; height: 38px; padding: 0; border: 1px solid #d6ddcd; border-radius: 50%; color: var(--forest); background: #fffdf8e3; }
+.hero-discover-link:hover { background: #fff; }
+.hero-discover-link svg { width: 16px; height: 16px; }
 .hero-rotating .hero-painting:not([hidden]) {
   animation: hero-watercolor 10.4s linear both;
   mask-image:

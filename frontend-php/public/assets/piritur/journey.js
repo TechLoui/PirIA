@@ -8,9 +8,6 @@
     const paintings = [...hero.querySelectorAll('[data-hero-painting]')];
     if (paintings.length < 2) return;
 
-    const pause = hero.querySelector('[data-hero-pause]');
-    const pauseIcon = pause.querySelector('[data-hero-pause-icon]');
-    const playIcon = pause.querySelector('[data-hero-play-icon]');
     let current = 0;
     let paused = false;
     let advancing = false;
@@ -25,10 +22,6 @@
       const rotating = !paused && !reducedMotion.matches;
       hero.classList.toggle('hero-rotating', rotating);
       hero.classList.toggle('hero-offscreen', outsideViewport || document.hidden);
-      pause.hidden = reducedMotion.matches;
-      pauseIcon.hidden = paused;
-      playIcon.hidden = !paused;
-      pause.setAttribute('aria-label', paused ? 'Reproduzir animação das aquarelas' : 'Pausar animação das aquarelas');
       if (rotating && !outsideViewport && !document.hidden) prepare(paintings[(current + 1) % paintings.length]);
     }
 
@@ -57,7 +50,6 @@
     hero.addEventListener('animationend', event => {
       if (event.target === paintings[current] && event.animationName === 'hero-watercolor') advance();
     });
-    pause.addEventListener('click', () => { paused = !paused; sync(); });
     reducedMotion.addEventListener('change', sync);
     document.addEventListener('visibilitychange', sync);
     if ('IntersectionObserver' in window) {
