@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v26',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v27',
     [string]$PrivateConfig = '',
     [switch]$Check
 )
@@ -46,7 +46,7 @@ function Get-PiriTurDigest([byte[]]$Bytes) {
 function Test-PiriTurPublicEntry([string]$Entry) {
     if ($Entry.Contains('..') -or $Entry.Contains('\') -or $Entry.StartsWith('/')) { return $false }
     $piriturFixed = @(
-        'index.php', '.htaccess', '.user.ini',
+        'index.php', 'favicon.ico', '.htaccess', '.user.ini',
         'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
         'cadastro/index.php', 'cadastro/api.php',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
@@ -94,7 +94,8 @@ function Get-PiriTurPanelInputs {
         Get-PiriTurInput $piriturAsset.FullName ('painel/assets/icons/' + $piriturAsset.Name)
     }
     foreach ($piriturBrand in @('favicon.png', 'apple-touch-icon.png', 'piritur-matriz-assinatura-v10.webp', 'piria-avatar.webp')) {
-        Get-PiriTurInput (Join-Path $piriturPanelSource ('assets/brand/' + $piriturBrand)) ('painel/assets/brand/' + $piriturBrand)
+        $piriturBrandSource = if ($piriturBrand -in @('favicon.png', 'apple-touch-icon.png')) { Join-Path $piriturPublic ('assets/piritur/brand/' + $piriturBrand) } else { Join-Path $piriturPanelSource ('assets/brand/' + $piriturBrand) }
+        Get-PiriTurInput $piriturBrandSource ('painel/assets/brand/' + $piriturBrand)
     }
     Get-PiriTurInput (Join-Path $piriturRoot 'public/reservapiri/manrope-latin.woff2') 'painel/assets/manrope-latin.woff2'
     Get-PiriTurInput (Join-Path $piriturPublic 'piria/assets/fonts/manrope-OFL.txt') 'painel/assets/manrope-OFL.txt'
@@ -125,7 +126,7 @@ function Get-PiriTurInput([string]$Source, [string]$Entry) {
 
 function Get-PiriTurInputs {
     $piriturRequired = @(
-        'index.php', '.htaccess', '.user.ini',
+        'index.php', 'favicon.ico', '.htaccess', '.user.ini',
         'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
         'cadastro/index.php', 'cadastro/api.php', 'cadastro/assets/client-registration.js', 'cadastro/assets/client-registration.css',
         'assets/piritur/site.css', 'assets/piritur/site.js', 'assets/piritur/explore.js',
@@ -133,6 +134,7 @@ function Get-PiriTurInputs {
         'assets/piritur/fonts/fraunces-latin.woff2', 'assets/piritur/fonts/fraunces-OFL.txt',
         'assets/piritur/photos/carousel/ponte-carmo.webp', 'assets/piritur/photos/carousel/parque-pireneus.webp', 'assets/piritur/photos/carousel/anoitecer-pireneus.webp',
         'assets/piritur/brand/piritur.webp', 'assets/piritur/credits.json',
+        'assets/piritur/brand/favicon.svg', 'assets/piritur/brand/favicon.png', 'assets/piritur/brand/apple-touch-icon.png',
         'assets/piritur/photos/casario.webp', 'assets/piritur/photos/cidade.webp',
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php',

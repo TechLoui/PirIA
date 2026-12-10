@@ -41,7 +41,9 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= h($title) ?> em Pirenópolis · Guia PiriTur</title>
   <meta name="description" content="Explore o guia de Pirenópolis: pousadas, casas de temporada, restaurantes, passeios, artesanato e serviços. Encontre informações, contatos e fontes por categoria.">
-  <link rel="icon" href="/piria/assets/brand/piria-symbol.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/piritur/brand/favicon.png?v=1">
+  <link rel="icon" type="image/svg+xml" href="/assets/piritur/brand/favicon.svg?v=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/piritur/brand/apple-touch-icon.png?v=1">
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-booking-1">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">

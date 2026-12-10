@@ -98,6 +98,9 @@ function paintedEdge(): void { ?>
   <meta property="og:image:alt" content="Casario e rua de pedra no Centro Histórico de Pirenópolis.">
   <link rel="canonical" href="https://piritur.com.br/">
   <title>PiriTur · Piri, do seu jeito.</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/piritur/brand/favicon.png?v=1">
+  <link rel="icon" type="image/svg+xml" href="/assets/piritur/brand/favicon.svg?v=1">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/piritur/brand/apple-touch-icon.png?v=1">
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=piritur-booking-1">
