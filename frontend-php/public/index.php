@@ -88,7 +88,7 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=12">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=3">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>

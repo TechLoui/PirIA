@@ -26,7 +26,7 @@
   border-color: #1769ed;
   box-shadow: 0 13px 38px #0645a327, 0 0 0 4px #358dff1a, 0 0 28px #43b0ff29;
 }
-.hero-query-avatar { width: 32px; height: 32px; object-fit: contain; }
+.hero-query-avatar { width: 32px; height: 32px; object-fit: cover; border-radius: 50%; }
 .hero-query input { color: #113c7c; }
 .hero-query input::placeholder { color: #57739b; }
 .hero-query input:focus { outline: none; }
