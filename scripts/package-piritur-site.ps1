@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v27',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v28',
     [string]$PrivateConfig = '',
     [switch]$Check
 )
@@ -77,6 +77,7 @@ function Get-PiriTurPanelInputs {
     $piriturFiles = New-Object 'System.Collections.Generic.HashSet[string]'
     foreach ($piriturTemplate in @(@('index.html', 'painel/shell.html'), @('activate.html', 'painel/ativar/shell.html'))) {
         $piriturUi = [IO.File]::ReadAllText((Join-Path $piriturPanelSource $piriturTemplate[0]))
+        $piriturUi = $piriturUi.Replace('/assets/brand/favicon.png"', '/assets/brand/favicon.png?v=piritur-matriz-1"').Replace('/assets/brand/apple-touch-icon.png"', '/assets/brand/apple-touch-icon.png?v=piritur-matriz-1"')
         foreach ($piriturMatch in [regex]::Matches($piriturUi, '(?:href|src)="/([a-z0-9-]+\.(?:css|js))(?:\?[^" ]*)?"')) { [void]$piriturFiles.Add($piriturMatch.Groups[1].Value) }
         $piriturUi = $piriturUi.Replace('name="piritur-panel-base" content="/"', 'name="piritur-panel-base" content="/painel/"')
         $piriturUi = [regex]::Replace($piriturUi, '(href|src)="/(assets/[^" ]+|[a-z0-9-]+\.(?:css|js)(?:\?[^" ]*)?)"', '$1="/painel/$2"')
