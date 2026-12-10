@@ -1,0 +1,130 @@
+[
+  {
+    "id": "diretorio-pousada-flores-do-carmo",
+    "name": "POUSADA FLORES DO CARMO",
+    "status": "researched",
+    "summary": "Pousada em Pirenópolis com piscina, restaurante e áreas de convivência ao ar livre. O site apresenta quartos com ar-condicionado, Wi-Fi e frigobar, além de serviço de café da manhã. Também divulga estrutura para pequenas celebrações; confirme a categoria e os serviços incluídos na reserva.",
+    "website": "https://www.pousadafloresdocarmo.com.br/",
+    "address": "Rua Major Sebastião Pompeu, Quadra 2, Lote 12, Pirenópolis - GO",
+    "phone": "+55 62 99985-4278",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [
+      "pousada",
+      "piscina",
+      "restaurante",
+      "café da manhã",
+      "eventos"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadafloresdocarmo.com.br/",
+        "title": "Pousada Flores do Carmo — site próprio: estrutura, gastronomia e contato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página própria consultada diretamente. Identidade, cidade e endereço coincidem com o cadastro municipal. Comodidades descritas pela pousada; não foram usadas avaliações de hóspedes para afirmar aquecimento da piscina.",
+    "uncertainties": [
+      "Telefone publicado difere do cadastro municipal antigo; preservar o campo existente e registrar divergência para revisão.",
+      "Confirmar equipamentos da categoria, regras para animais e inclusão de refeições."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-tajupa",
+    "name": "POUSADA TAJUPÁ",
+    "status": "researched",
+    "summary": "Pousada em Pirenópolis com doze suítes distribuídas junto a jardins. A apresentação própria inclui café da manhã, Wi-Fi, varandas com rede, uma opção adaptada para mobilidade reduzida e ponto de carregamento para carros elétricos. O ofurô é descrito na categoria Jardim Master.",
+    "website": "https://www.pousadatajupa.com.br/",
+    "address": "Avenida Neco Mendonça, quadra 65, lote 33, Pirenópolis - GO, CEP 72980-095",
+    "phone": "+556233311305",
+    "whatsapp": "+5562992310002",
+    "instagram": "https://www.instagram.com/pousadatajupa/",
+    "tags": [
+      "pousada",
+      "jardins",
+      "café da manhã",
+      "varandas com rede",
+      "opção adaptada",
+      "carregamento elétrico"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadatajupa.com.br/",
+        "title": "Pousada Tajupá — site próprio e categorias",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Rota /contato quebrada; home própria contém contatos e categorias. Telefone coincide com registro conhecido pousada-tajupa; sem fusão de ids. Identidade adicional conferida pelo mesmo nome comercial e telefone nas duas fichas; nenhum cadastro foi fundido ou excluído.",
+    "uncertainties": [
+      "Possível duplicata de pousada-tajupa; consolidar só após revisão.",
+      "Ofurô e características Master não pertencem a todas as categorias.",
+      "Confirmar quarto adaptado e condições do carregamento elétrico.",
+      "Possível duplicata de geo-e51ec39239cecfb5b96e; manter IDs e revisar consolidação separadamente."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-verde-do-mato",
+    "name": "POUSADA VERDE DO MATO",
+    "status": "researched",
+    "summary": "Hospedagem por temporada na zona rural de Pirenópolis, com chalés, suítes e chalezinhos. O site apresenta área de lazer com piscinas, churrasqueira e Wi-Fi; as cozinhas aparecem nos chalés e chalezinhos, não em todas as suítes. Confirme a categoria e os itens que precisa levar.",
+    "website": "https://verdedomato.com.br/",
+    "address": "Rodovia GO-338, km 8, saída do Aeroporto, Zona Rural, Pirenópolis - GO",
+    "phone": "+55 62 99804-0848",
+    "whatsapp": "+55 62 99804-0848",
+    "instagram": "https://www.instagram.com/verdedomato",
+    "tags": [
+      "aluguel por temporada",
+      "chalés",
+      "suítes",
+      "piscina",
+      "churrasqueira",
+      "zona rural"
+    ],
+    "sources": [
+      {
+        "url": "https://verdedomato.com.br/",
+        "title": "Verde do Mato — categorias e área de lazer",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://pirenopolis.go.gov.br/hospedagem/",
+        "title": "Prefeitura de Pirenópolis — endereço cadastral do Verde do Mato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio distingue Chalé/Suíte/Chalezinho; não foi inferido café da manhã, ar-condicionado ou cozinha em toda acomodação. Número de piscinas diverge de OTA, portanto resumo não quantifica. Identidade adicional conferida pelo mesmo nome comercial e telefone nas duas fichas; nenhum cadastro foi fundido ou excluído.",
+    "uncertainties": [
+      "Endereço municipal km8 diverge do campo antigo GO-338,10. Não alterar ponto automaticamente. Confirmar enxoval e itens necessários.",
+      "Possível duplicata de geo-e310b21d306291c72e68; manter IDs e revisar consolidação separadamente."
+    ]
+  },
+  {
+    "id": "geo-f7b5adbf5ef73ce6c76c",
+    "name": "Ecolounge Studios",
+    "status": "researched",
+    "summary": "Studios em Pirenópolis com proposta de integração à vegetação e arquitetura minimalista. O estabelecimento informa acesso, check-in e assistência organizados por meios digitais, sem equipe presencial permanente. É uma opção para quem prefere autonomia; confirme as orientações de chegada.",
+    "website": "https://ecoloungestudios.com.br/",
+    "address": "",
+    "phone": "+55 62 99997-2266",
+    "whatsapp": "+55 62 99997-2266",
+    "instagram": "",
+    "tags": [
+      "studios",
+      "atendimento digital",
+      "hospedagem autônoma",
+      "arquitetura minimalista"
+    ],
+    "sources": [
+      {
+        "url": "https://ecoloungestudios.com.br/",
+        "title": "Ecolounge Studios — conceito de hospedagem e atendimento",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio identifica Pirenópolis e descreve atendimento digital e ausência de presença física direta de colaboradores. Não inferido café da manhã ou piscina. Identidade adicional conferida pelo mesmo nome comercial e telefone nas duas fichas; nenhum cadastro foi fundido ou excluído.",
+    "uncertainties": [
+      "Endereço e políticas de pets/crianças não conferidos.",
+      "Possível duplicata de geo-a09a682ca1caef112f36; manter IDs e revisar consolidação separadamente."
+    ]
+  }
+]

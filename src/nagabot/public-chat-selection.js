@@ -21,6 +21,14 @@ const genericNameWords = new Set(('suite suites quarto quartos casa casas chalé
   'hospedagem pousada pousadas hotel hoteis restaurante restaurantes gastronomia compras servicos sem nao informacao publico dados informado confirmar').split(' '));
 const requestedCategories = query => hints.filter(([, pattern]) => pattern.test(query)).map(([category]) => category);
 const genericNameWord = word => stopWords.has(word) || broadWords.has(word) || genericNameWords.has(word) || requestedCategories(word).length > 0;
+const shortNameStopWords = new Set('as ao de do da di du em eu el en es ha ja la lo na no os ou se so te tu um vc an at be by if in is it of on or to we'.split(' '));
+
+function fullNameWithShortBrand(value) {
+  const name = fold(value), words = name.split(' ');
+  // Short marks such as JK and O-ho need the complete name as evidence. Never
+  // promote a short word on its own or generic room/category descriptions.
+  return words.length > 1 && words.some(word => /^[a-z]{2}$/.test(word) && !shortNameStopWords.has(word) && !genericNameWord(word)) ? name : '';
+}
 
 function familyRequest(query) {
   const affirmative = query.replace(/\b(?:sem|nao (?:vamos |vou )?(?:levar|temos|tenho)) (?:criancas|filhos|bebe)\b/g, '');
@@ -54,18 +62,19 @@ export function selectPublicChatCandidates(records, input) {
     if (!record || typeof record.id !== 'string' || seen.has(record.id)) continue;
     seen.add(record.id);
     const name = tokens(record.name), tags = tokens(Array.isArray(record.tags) ? record.tags.filter(value => typeof value === 'string').join(' ') : ''), summary = tokens(record.summary);
-    places.push({ record, name: new Set(name), tags: new Set(tags), summary: new Set(summary), signature: name.filter(word => !genericNameWord(word)) });
+    places.push({ record, name: new Set(name), tags: new Set(tags), summary: new Set(summary), signature: name.filter(word => !genericNameWord(word)), fullShortName: fullNameWithShortBrand(record.name) });
   }
   const owners = new Map();
   for (const place of places) for (const word of place.signature) owners.set(word, (owners.get(word) || 0) + 1);
   const withChildren = familyRequest(query);
   const ranked = places.map(place => {
-    const { record, name, tags, summary, signature } = place;
+    const { record, name, tags, summary, signature, fullShortName } = place;
     // Distinctive tokens support natural abbreviated requests ("Templários",
     // "Vila Rica"); generic category/audience words never identify a place.
     let named = 0;
     contextTokens.forEach((set, index) => {
-      if (signature.length && (signature.every(word => set.has(word)) || signature.some(word => owners.get(word) === 1 && set.has(word)))) named = index + 1;
+      const shortNameMatch = fullShortName && ` ${context[index]} `.includes(` ${fullShortName} `);
+      if (shortNameMatch || signature.length && (signature.every(word => set.has(word)) || signature.some(word => owners.get(word) === 1 && set.has(word)))) named = index + 1;
     });
     const score = (requested.includes(record.category) ? 12 : 0) + words.reduce((sum, word) => sum + (name.has(word) ? 6 : 0) + (tags.has(word) ? 4 : 0) + (summary.has(word) ? 2 : 0), 0);
     const featureMatches = features.filter(word => name.has(word) || tags.has(word) || summary.has(word)).length;

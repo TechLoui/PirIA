@@ -1,0 +1,912 @@
+[
+  {
+    "id": "geo-15b47bfeaf37952c6723",
+    "name": "Agnus Dei Estância Hotel Ltda",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.agnusdeihotelfazenda.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio histórico não resolveu por HTTPS/HTTP, com e sem www. Busca de correção encontrou intermediários, mas não recuperou fonte própria confirmada.",
+    "uncertainties": [
+      "Não concluir encerramento apenas porque o site está indisponível."
+    ]
+  },
+  {
+    "id": "geo-c0618fe5447a6b13eef9",
+    "name": "Bangalô Del Rey",
+    "status": "researched",
+    "summary": "Bangalô da Villa do Comendador, em Pirenópolis, com capacidade indicada para duas pessoas. A página específica descreve cama king, varanda em deck suspenso, sala de banho com duas duchas e banheira de hidromassagem. O café da manhã é apresentado como incluído nesta acomodação.",
+    "website": "https://villadocomendador.com.br/bangalo-del-rey/",
+    "address": "",
+    "phone": "+556231425866",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/villadocomendador_/",
+    "tags": [
+      "bangalô",
+      "duas pessoas",
+      "cama king",
+      "varanda",
+      "hidromassagem"
+    ],
+    "sources": [
+      {
+        "url": "https://villadocomendador.com.br/bangalo-del-rey/",
+        "title": "Villa do Comendador — página própria do Bangalô Del Rey",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Unidade Del Rey identificada nominalmente no catálogo e na página própria. Usados somente itens dessa unidade; telefone é a central da Villa. Nenhuma avaliação ou tarifa foi aproveitada.",
+    "uncertainties": [
+      "Não tratar o bangalô como pousada independente nem estender estrutura de outras categorias.",
+      "A página informa ausência de acessibilidade nessa unidade; confirmar necessidades específicas.",
+      "Endereço completo não observado na página específica."
+    ]
+  },
+  {
+    "id": "geo-d9393359907eefe7ccbc",
+    "name": "Casa Ferreira",
+    "status": "researched",
+    "summary": "Casa para temporada na Rua Marinheiro, em Pirenópolis. A apresentação da empresa descreve a unidade urbana com duas suítes climatizadas e um terceiro quarto com ventilador, separando essa oferta dos chalés localizados na área rural. A configuração deve ser conferida ao escolher a unidade.",
+    "website": "https://br.linkedin.com/company/casaferreirapiri",
+    "address": "Rua Marinheiro, quadra 08, lote 16, Pirenópolis - GO",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/casaferreirapiri/",
+    "tags": [
+      "casa de temporada",
+      "unidade urbana",
+      "suítes",
+      "ar-condicionado"
+    ],
+    "sources": [
+      {
+        "url": "https://br.linkedin.com/company/casaferreirapiri",
+        "title": "Casa Ferreira — apresentação empresarial própria no LinkedIn",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página empresarial própria aberta: marca, município e endereço correspondente. O Airbnb curto redirecionou à página inicial e não foi usado. A empresa distingue casa urbana de chalés rurais.",
+    "uncertainties": [
+      "Apresentação própria sem data de atualização; confirmar configuração atual e capacidade.",
+      "Não transferir comodidades dos chalés rurais à casa urbana.",
+      "Telefone não confirmado na fonte própria."
+    ]
+  },
+  {
+    "id": "geo-0bc1ca059a91760b7f95",
+    "name": "Casas da Serra - Temporada em Pirenópolis",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [],
+    "evidenceNotes": "O único hint é um link de abertura de WhatsApp, sem descrição verificável. Nenhuma mensagem foi enviada. A busca por marca e Rua Ipê encontrou apenas diretório cartográfico.",
+    "uncertainties": [
+      "Identidade, unidade, endereço e estrutura não confirmados em fonte própria."
+    ]
+  },
+  {
+    "id": "geo-e034e11c248e86832108",
+    "name": "Chalés na Roça",
+    "status": "researched",
+    "summary": "Hospedagem em chalés e bangalôs na Fazenda Sepúlveda, em Pirenópolis, voltada a estadias em meio ao Cerrado. O site apresenta unidades com lazer privativo, bosque com trilha e redário, além de se declarar pet friendly. Piscina e jacuzzi devem ser conferidas na categoria escolhida.",
+    "website": "https://www.chalesnaroca.com.br/",
+    "address": "GO-431, km 27, Fazenda Sepúlveda, Pirenópolis - GO",
+    "phone": "+5562982670202",
+    "whatsapp": "+5562982670202",
+    "instagram": "https://instagram.com/chalesnaroca",
+    "tags": [
+      "chalés",
+      "bangalôs",
+      "zona rural",
+      "trilha",
+      "redário",
+      "pet friendly"
+    ],
+    "sources": [
+      {
+        "url": "https://www.chalesnaroca.com.br/",
+        "title": "Chalés na Roça — site próprio, contato e estrutura",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Fonte própria aberta por web e HTTP; rodapé confirma endereço, telefone e WhatsApp. Pets são explicitamente aceitos. Não se presumiram equipamentos iguais em todas as categorias.",
+    "uncertainties": [
+      "Confirmar equipamentos privativos e regras de pets da unidade.",
+      "Não foram presumidos refeições incluídas, taxas ou políticas de idade."
+    ]
+  },
+  {
+    "id": "geo-a8b93a13fcdf9bb7850c",
+    "name": "Dom Jaime Pousada",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.domjaimehostels.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca recuperou cadastro institucional e Booking como Dom Jaime Guest House, sem nova fonte própria confirmada.",
+    "uncertainties": [
+      "Confirmar equivalência entre Pousada, Guest House e antigo domínio Hostels."
+    ]
+  },
+  {
+    "id": "geo-a5e1f6f18c74ae705e7d",
+    "name": "EcoVilla Caraivas",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.caraivasecovilla.com.br/",
+        "title": "URL histórica tentada — indisponível",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.gov.br/icmbio/pt-br/assuntos/biodiversidade/unidade-de-conservacao/unidades-de-biomas/cerrado/lista-de-ucs/rppn-caraivas-ecovilla/arquivos/pm_rppn_caraivas_ecovilla.pdf",
+        "title": "ICMBio — plano ambiental, não confirmação de hospedagem atual",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio indicado e centrocaraivas.com.br/caraivas.com.br não resolveram. Busca encontrou plano da RPPN Caraívas Ecovilla no ICMBio, sem comprovar oferta atual de hospedagem.",
+    "uncertainties": [
+      "Não confundir reserva ambiental, endereço de correspondência e localização de acomodação."
+    ]
+  },
+  {
+    "id": "diretorio-estancia-maria",
+    "name": "ESTÂNCIA MARIA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadaestanciamaria.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Tentativas de domínio com e sem www não obtiveram conteúdo próprio. Busca encontrou registros de terceiros, mas não estrutura atual confirmada em fonte própria.",
+    "uncertainties": [
+      "Não utilizar comodidades reproduzidas por agregadores como confirmação própria."
+    ]
+  },
+  {
+    "id": "geo-08466b45ad74fc1b8d40",
+    "name": "Hospedaria Peregrina",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://hospedariaperegrina.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca de correção por marca e município não recuperou apresentação própria com fatos de hospedagem.",
+    "uncertainties": [
+      "Identidade e estrutura permanecem sem comprovação própria."
+    ]
+  },
+  {
+    "id": "geo-b139a50893e0d655791a",
+    "name": "Mandala dos Pirineus Eco Village",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.hotelpousadamandala.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca devolveu listagem antiga de Hotel Pousada Mandala; relatório municipal menciona transformação de empreendimento Mandala dos Pireneus.",
+    "uncertainties": [
+      "Confirmar se é pousada antiga, nova operação ou multipropriedade; não transferir estrutura histórica."
+    ]
+  },
+  {
+    "id": "geo-f0913ae8058cc442c231",
+    "name": "Piri Cabanas",
+    "status": "researched",
+    "summary": "Hospedagem de cabanas e chalés em Pirenópolis, com proposta para casais e famílias. O site apresenta categorias próprias e lista cozinha, ofurô, Wi-Fi e estacionamento entre as comodidades. Cesta de café da manhã e decoração romântica aparecem na seção de serviços extras.",
+    "website": "https://www.piricabanas.com.br/",
+    "address": "",
+    "phone": "+5562996912338",
+    "whatsapp": "+5562996912338",
+    "instagram": "https://instagram.com/piricabanas",
+    "tags": [
+      "cabanas",
+      "chalés",
+      "casais",
+      "famílias",
+      "cozinha",
+      "serviços extras"
+    ],
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — site próprio e reservas",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Marca, município e categorias constam na página própria, com WhatsApp e Instagram. Cestas e decoração são extras, sem inclusão automática.",
+    "uncertainties": [
+      "Confirmar equipamentos específicos da cabana selecionada.",
+      "Rua do Sul, 225, da lista não foi reconfirmada no site; endereço omitido."
+    ]
+  },
+  {
+    "id": "geo-de555c083c1468a301ee",
+    "name": "Pousada Aroeiras",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadaaroeiras.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca recuperou listagens institucionais e editoriais, sem site próprio atual confirmado.",
+    "uncertainties": [
+      "Rodovia da entrada diverge de fontes históricas; nenhum endereço ou estrutura proposto."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-carvalho",
+    "name": "POUSADA CARVALHO",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadacarvalho.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O site retorna 200 e título Carvalho Pousada e Conveniência, mas sem corpo legível. Busca encontrou intermediários e inventários, sem fonte própria suficiente.",
+    "uncertainties": [
+      "O título não comprova estrutura; confirmar endereço, telefone e vínculo da operação."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-corte-dei-fiori",
+    "name": "POUSADA CORTE DEI FIORI",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadacortedeifiori.com/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu e a busca de correção por marca e município não recuperou fonte própria inequívoca.",
+    "uncertainties": [
+      "Reconciliar grafias Corte Dei Fiori/Core Dei Fliore e eventual unidade antes de propor texto."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-delicias-do-mar",
+    "name": "POUSADA DELÍCIAS DO MAR",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://restaurantedeliciasdomar.com/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca encontrou páginas de terceiros da pousada, mas não apresentação própria atual.",
+    "uncertainties": [
+      "Booking indica não receber reservas naquele canal; isso não comprova encerramento."
+    ]
+  },
+  {
+    "id": "geo-cf683205757cac2b48e6",
+    "name": "Pousada do SESC",
+    "status": "researched",
+    "summary": "Unidade de hospedagem do Sesc no Centro Histórico de Pirenópolis, com piscina e brinquedoteca na apresentação institucional. A página atual avisa que a pousada passa por reforma e que atividades ou espaços podem ter funcionamento alterado, exigindo confirmação antes da estadia.",
+    "website": "https://www.sescgo.com.br/servicos/hospedagem/",
+    "address": "Rua dos Pireneus, 45, Centro, Pirenópolis - GO",
+    "phone": "+556231410010",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [
+      "pousada",
+      "Sesc",
+      "Centro Histórico",
+      "piscina",
+      "brinquedoteca",
+      "reforma informada"
+    ],
+    "sources": [
+      {
+        "url": "https://www.sescgo.com.br/servicos/hospedagem/",
+        "title": "Sesc Goiás — hospedagem e contatos da unidade Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Rota antiga retornou 404; busca recuperou a página institucional atual. Usados somente dados da unidade Pirenópolis, sem transferir pensão completa ou piscinas termais de Caldas Novas.",
+    "uncertainties": [
+      "A instituição informa reforma; confirmar quais espaços e serviços estão disponíveis.",
+      "Condições de credencial, refeições e reserva precisam ser conferidas.",
+      "Instagram geral do Sesc não foi atribuído como perfil individual."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-estrela-d-alva",
+    "name": "POUSADA ESTRELA D ALVA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.estreladalvapousada.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca encontrou inventários e intermediários, sem apresentação própria atual.",
+    "uncertainties": [
+      "Endereços e telefones variam nas fontes históricas; não promover dados divergentes a confirmados."
+    ]
+  },
+  {
+    "id": "geo-7394349aa1cae99ca3e0",
+    "name": "Pousada Flores do Cerrado",
+    "status": "researched",
+    "summary": "Pousada no Setor Meia Ponte, em Pirenópolis, com jardins, piscina aquecida e café da manhã. O site distingue suítes Standard, Luxo Família e Master Triplo e apresenta o Restaurante Tamarindo dentro da propriedade, com refeições à la carte e opções de bebidas.",
+    "website": "https://www.pousadafloresdocerrado.com.br/",
+    "address": "Rua Tupinambás, quadra 11, lotes 15/16, Setor Meia Ponte (Bonfim), Pirenópolis - GO, CEP 72982-120",
+    "phone": "+5562984759335",
+    "whatsapp": "+5562984759335",
+    "instagram": "https://www.instagram.com/pousadafloresdocerrado/",
+    "tags": [
+      "pousada",
+      "jardins",
+      "piscina aquecida",
+      "café da manhã",
+      "restaurante",
+      "suítes familiares"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/",
+        "title": "Flores do Cerrado — site próprio e contatos",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Marca e estrutura confirmadas na fonte própria. Há registro conhecido de mesma marca e domínio, id pousada-flores-do-cerrado; mantido o id recebido, sem fusão.",
+    "uncertainties": [
+      "Possível duplicata de pousada-flores-do-cerrado; revisar antes de consolidar.",
+      "Endereço histórico Rua Caparaó diverge do atual.",
+      "Não estender camas, varandas ou localização de uma categoria às demais."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-la-luna-dos-pireneus",
+    "name": "POUSADA LA LUNA DOS PIRENEUS –",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.lalunadospireneus.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca recuperou inventários antigos com unidade principal, II e III, sem fonte própria atual.",
+    "uncertainties": [
+      "Não combinar estrutura de filiais La Luna nem confundir com Luna Zen."
+    ]
+  },
+  {
+    "id": "geo-26cad3910bf8a2531528",
+    "name": "Pousada Morada do Sol",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "http://moradadosol.net/14801.html",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.imobiliariamoradadosol.com.br/",
+        "title": "Destino observado — imobiliária de Santa Catarina, não a hospedagem",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A URL não abriu por HTTPS; HTTP redirecionou para imobiliariamoradadosol.com.br, empresa de Itapema e Tijucas em Santa Catarina. Busca não recuperou fonte própria correspondente em Pirenópolis.",
+    "uncertainties": [
+      "Domínio reaproveitado ou encaminhamento conflitante: não usar conteúdo ou canais da imobiliária."
+    ]
+  },
+  {
+    "id": "geo-e55180ee1d8fd81930d7",
+    "name": "Pousada Piri Paim",
+    "status": "researched",
+    "summary": "Pousada no Alto do Carmo, em Pirenópolis, que informa receber hóspedes a partir de 12 anos. A estrutura apresentada reúne piscina aquecida, café da manhã, bar, estacionamento e Wi-Fi. O site diferencia suítes Luxo, Master e uma opção Luxo com acessibilidade.",
+    "website": "https://pousadapiripaim.com.br/",
+    "address": "Avenida Divino Espírito Santo, quadra 06, lote 02, Bairro Alto do Carmo, Pirenópolis - GO",
+    "phone": "+5562993532937",
+    "whatsapp": "+5562993532937",
+    "instagram": "https://www.instagram.com/pousadapiripaim/",
+    "tags": [
+      "pousada",
+      "Alto do Carmo",
+      "piscina aquecida",
+      "café da manhã",
+      "a partir de 12 anos",
+      "opção acessível"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadapiripaim.com.br/",
+        "title": "Pousada Piri Paim — site próprio, estrutura e contato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site abriu sem www. A apresentação fixa idade a partir de 12 anos; não foi convertida para restrição presumida de 18 anos. Rodapé confirma canais.",
+    "uncertainties": [
+      "Confirmar política etária e requisitos de acessibilidade.",
+      "Acessibilidade refere-se à categoria nomeada, não a todas as suítes.",
+      "Pets não foram informados."
+    ]
+  },
+  {
+    "id": "geo-87748bfee7e49c904316",
+    "name": "Pousada rebelk",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://pousadak.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://pousadak.com.br/contatos/",
+        "title": "Pousada K — endereço e contatos divergentes",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O hint pertence à Pousada K de Pirenópolis, com endereço e telefone diferentes do cadastro Pousada rebelk. Busca pelo nome rebelk não resolveu a equivalência.",
+    "uncertainties": [
+      "Não atribuir os bangalôs, público adulto ou demais características da Pousada K a rebelk."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-recanto-dos-manacas",
+    "name": "POUSADA RECANTO DOS MANACÁS",
+    "status": "researched",
+    "summary": "Pousada rural em área de Cerrado preservado, na região de Pirenópolis, com chalés de varanda e construção que utiliza materiais locais. A apresentação própria descreve córregos, trilhas, piscina, ofurô e sauna, combinando hospedagem em meio à vegetação com espaços de descanso.",
+    "website": "https://www.recantodosmanacasgo.com.br/",
+    "address": "GO-338, zona rural, Pirenópolis - GO",
+    "phone": "+5562993000342",
+    "whatsapp": "+5562993000342",
+    "instagram": "https://www.instagram.com/pousadarecantodosmanacas/",
+    "tags": [
+      "pousada rural",
+      "chalés",
+      "varanda",
+      "trilhas",
+      "Cerrado",
+      "sauna"
+    ],
+    "sources": [
+      {
+        "url": "https://www.recantodosmanacasgo.com.br/",
+        "title": "Recanto dos Manacás — site próprio, chalés e lazer",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Fonte própria confirma município e contatos. Não foram usadas avaliações. Lareira é descrita só em alguns chalés e a cachoeira pequena é sazonal.",
+    "uncertainties": [
+      "BR-070 do cadastro histórico diverge do GO-338 atual.",
+      "Confirmar tipo e aquecimento da piscina e equipamentos da categoria.",
+      "Refeições, pets e idade mínima não foram inferidos."
+    ]
+  },
+  {
+    "id": "geo-a76df3b54fa952b8c503",
+    "name": "Pousada Solar Mestre Propício",
+    "status": "pending",
+    "summary": "",
+    "website": "https://linktr.ee/pousadasolarmestrepropicio",
+    "address": "",
+    "phone": "+5562982380500",
+    "whatsapp": "+5562982380500",
+    "instagram": "https://www.instagram.com/pousadasolarmestrepropicio/",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/pousadasolarmestrepropicio",
+        "title": "Solar Mestre Propício — canais próprios sem descrição de estrutura",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://pousadamestrepropicio.com.br/",
+        "title": "Site histórico — falha de certificado e página genérica na alternativa HTTP",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio histórico apresentou certificado incompatível; HTTP terminou em 404 genérico HostGator. Busca recuperou Linktree próprio com nome e canais, mas sem estrutura suficiente para resumo.",
+    "uncertainties": [
+      "Contatos próprios observados não bastam para confirmar comodidades."
+    ]
+  },
+  {
+    "id": "geo-e51ec39239cecfb5b96e",
+    "name": "Pousada Tajupá",
+    "status": "researched",
+    "summary": "Pousada em Pirenópolis com doze suítes distribuídas junto a jardins. A apresentação própria inclui café da manhã, Wi-Fi, varandas com rede, uma opção adaptada para mobilidade reduzida e ponto de carregamento para carros elétricos. O ofurô é descrito na categoria Jardim Master.",
+    "website": "https://www.pousadatajupa.com.br/",
+    "address": "Avenida Neco Mendonça, quadra 65, lote 33, Pirenópolis - GO, CEP 72980-095",
+    "phone": "+556233311305",
+    "whatsapp": "+5562992310002",
+    "instagram": "https://www.instagram.com/pousadatajupa/",
+    "tags": [
+      "pousada",
+      "jardins",
+      "café da manhã",
+      "varandas com rede",
+      "opção adaptada",
+      "carregamento elétrico"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadatajupa.com.br/",
+        "title": "Pousada Tajupá — site próprio e categorias",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Rota /contato quebrada; home própria contém contatos e categorias. Telefone coincide com registro conhecido pousada-tajupa; sem fusão de ids.",
+    "uncertainties": [
+      "Possível duplicata de pousada-tajupa; consolidar só após revisão.",
+      "Ofurô e características Master não pertencem a todas as categorias.",
+      "Confirmar quarto adaptado e condições do carregamento elétrico."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-tia-ilda",
+    "name": "POUSADA TIA ILDA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadatiailda.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca encontrou descrições de terceiros, sem fonte própria atual suficiente.",
+    "uncertainties": [
+      "Não inferir capacidade, refeições, pets ou acessibilidade dos agregadores."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-vila-cintra",
+    "name": "POUSADA VILA CINTRA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://pousadavilacintra.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca recuperou MyCamp com dados explicitamente atualizados em setembro de 2018, sem apresentação própria atual.",
+    "uncertainties": [
+      "Estrutura antiga de camping e pousada não pode ser assumida como disponível."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-villa-dos-pireneus",
+    "name": "POUSADA VILLA DOS PIRENEUS",
+    "status": "researched",
+    "summary": "Pousada de montanha na Serra dos Pireneus, com restaurante e proposta de spa na própria apresentação. A página de hospedagem organiza as acomodações nos blocos Frida, Guadalajara e Guadalupe e em Chalés Gêmeas, permitindo distinguir categorias ao planejar a estadia.",
+    "website": "https://villadospireneus.com.br/",
+    "address": "Rodovia Parque Estadual dos Pireneus, km 10, zona rural, Pirenópolis - GO, CEP 72980-000",
+    "phone": "+5562992482443",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [
+      "pousada de montanha",
+      "Serra dos Pireneus",
+      "restaurante",
+      "spa",
+      "chalés"
+    ],
+    "sources": [
+      {
+        "url": "https://villadospireneus.com.br/",
+        "title": "Villa dos Pireneus — site próprio",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://villadospireneus.com.br/hospedagem/",
+        "title": "Villa dos Pireneus — hospedagem e categorias",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://villadospireneus.com.br/localizacao/",
+        "title": "Villa dos Pireneus — localização e contato próprios",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio abriu sem www. Páginas próprias confirmam marca, categorias e município; /localizacao confirma endereço e telefone. Equipamentos não foram presumidos por fotos.",
+    "uncertainties": [
+      "Perfil social e uso do telefone como WhatsApp não foram confirmados.",
+      "Confirmar serviços de spa, refeições e equipamentos da categoria reservada."
+    ]
+  },
+  {
+    "id": "geo-b03857d06cca8165da0f",
+    "name": "Pousada Vovó Geralda",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadavovogeralda.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca encontrou censos e intermediários, sem apresentação própria correspondente.",
+    "uncertainties": [
+      "Telefones e endereço variam entre censos; não preencher por inferência."
+    ]
+  },
+  {
+    "id": "geo-c8e38f3876ee552c680a",
+    "name": "Recanto TaJô",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.imobiliarialuizcarlos.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio de imobiliária não resolveu. Busca pela marca Recanto TaJô em Pirenópolis encontrou somente referência cartográfica.",
+    "uncertainties": [
+      "Imobiliária genérica não comprova comodidades de imóvel específico."
+    ]
+  },
+  {
+    "id": "geo-e5143f03a88d451ce654",
+    "name": "Serra do Juá Pousada de Campo - Superior Double Room with Patio",
+    "status": "pending",
+    "summary": "",
+    "website": "https://www.serradojua.com.br/acomodacoes.html",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.serradojua.com.br/acomodacoes.html",
+        "title": "Serra do Juá — categorias próprias, equivalência da unidade não confirmada",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A página própria lista Quarto Superior Varanda e Vista e Quarto Superior Sacada Mata. Não foi possível relacionar inequivocamente o nome inglês Superior Double Room with Patio a uma dessas categorias.",
+    "uncertainties": [
+      "Registro de categoria: não transferir estrutura da pousada ou itens do quarto Master; confirmar equivalência."
+    ]
+  },
+  {
+    "id": "geo-6268febd6dfdd5bfb1ef",
+    "name": "Tapera da Vila",
+    "status": "researched",
+    "summary": "Casa de temporada no Jardim Vila Boa, em Pirenópolis, com três quartos climatizados, sendo uma suíte, e cozinha equipada integrada à área gourmet com churrasqueira. A apresentação própria descreve piscina com aquecimento solar, ofurô de hidromassagem, jardim e pergolados com redário.",
+    "website": "https://linca.la/taperadavila",
+    "address": "Rua Zezito Pompeu, quadra C, lote 03, Jardim Vila Boa, Pirenópolis - GO",
+    "phone": "+5562982732988",
+    "whatsapp": "+5562982732988",
+    "instagram": "https://instagram.com/taperadavila",
+    "tags": [
+      "casa de temporada",
+      "três quartos",
+      "cozinha equipada",
+      "churrasqueira",
+      "piscina",
+      "redário"
+    ],
+    "sources": [
+      {
+        "url": "https://linca.la/taperadavila",
+        "title": "Tapera da Vila — apresentação própria e reservas",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página própria de links aberta: descrição extensa da casa, endereço e canais. Hidromassagem e aquecimento solar são explícitos; sem inferir temperatura garantida.",
+    "uncertainties": [
+      "Confirmar capacidade, configuração, regras de uso e pets.",
+      "Aquecimento solar não significa temperatura constante."
+    ]
+  },
+  {
+    "id": "geo-f962899a8e65d8356bbd",
+    "name": "Villa das Cabanas",
+    "status": "researched",
+    "summary": "Hospedagem de cabanas na área rural de Pirenópolis, com categorias Bolha, Geodésica, Pirâmide e Oca apresentadas para duas pessoas. A página própria oferece serviços extras, como cesta de café da manhã, decoração romântica e massagem, sem tratá-los como inclusões de toda estadia.",
+    "website": "https://www.villadascabanaspiri.com.br/",
+    "address": "",
+    "phone": "+5562996562094",
+    "whatsapp": "+5562996562094",
+    "instagram": "https://www.instagram.com/villadascabanas_/",
+    "tags": [
+      "cabanas",
+      "zona rural",
+      "duas pessoas",
+      "cabana bolha",
+      "serviços extras"
+    ],
+    "sources": [
+      {
+        "url": "https://www.villadascabanaspiri.com.br/",
+        "title": "Villa das Cabanas — site próprio e categorias",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio em stays.net identifica marca, município, categorias e contato. Café, massagem e decoração aparecem como extras, não inclusões.",
+    "uncertainties": [
+      "Localização exata não confirmada; Fazenda Olaria e GO-225 da lista não foram reconfirmadas.",
+      "Verificar equipamentos da cabana selecionada.",
+      "Não inferir cozinha, piscina privativa ou aceitação de pets."
+    ]
+  },
+  {
+    "id": "geo-d01a1c39ce1963ca6a41",
+    "name": "Villaê Pousada - Standard Queen Room",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.villaepousada.com.br/",
+        "title": "URL examinada — conteúdo insuficiente ou identidade não confirmada para esta ficha",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.linkedin.com/company/villa%C3%AA-pousada",
+        "title": "Villaê — apresentação empresarial sem identificar Standard Queen Room",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio não resolveu. Busca recuperou apresentação empresarial Villaê, mas nenhuma fonte própria específica de Standard Queen Room.",
+    "uncertainties": [
+      "Registro de categoria: não usar comodidades gerais ou de outras suítes como se fossem deste quarto."
+    ]
+  }
+]

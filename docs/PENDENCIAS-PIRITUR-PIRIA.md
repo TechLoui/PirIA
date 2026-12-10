@@ -32,6 +32,10 @@ O piloto de conteúdo e atendimento não precisa aguardar venda automática de r
 5. Preparar a apresentação aos empresários com demonstração do fluxo real, proposta comercial e formulário. Mensalidade da plataforma e pagamento de hospedagem são operações distintas.
 6. Depois da validação do piloto, definir a data de abertura ao público. Homologações financeiras e reservas automáticas devem ter cronograma próprio.
 
+## Conteúdo da base de recomendações
+
+Em 09/12/2026, o lote 7 examinou 104 fichas de hospedagem e enriqueceu 52 no banco com resumo, canal oficial e fontes datadas. As hospedagens com descrição genérica passaram de **400 para 348**. Permanecem 52 casos examinados sem evidência suficiente e 296 para novas rodadas de pesquisa. Endereços/contatos divergentes e possíveis duplicatas ainda precisam de conciliação; a atualização não certifica funcionamento atual nem altera benefícios comerciais. Detalhes e fontes em [ENRIQUECIMENTO-HOSPEDAGENS-LOTE7.md](ENRIQUECIMENTO-HOSPEDAGENS-LOTE7.md).
+
 ## Evidência no repositório
 
 - Cadastro/ativação: `src/nagabot/client-registration.js`, `tenant-access.js`.

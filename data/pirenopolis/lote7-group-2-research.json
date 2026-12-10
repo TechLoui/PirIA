@@ -1,0 +1,952 @@
+[
+  {
+    "id": "geo-0b68ef0c2ef4c0615514",
+    "name": "Águas Vivas Hotel Fazenda",
+    "status": "researched",
+    "summary": "Hotel-fazenda na GO-338 com quartos triplos, quádruplos e familiares apresentados em seu motor de reservas. A estrutura informada inclui piscina ao ar livre, restaurante, jardim, parquinho, sauna, Wi-Fi e estacionamento. Há serviço de café da manhã; refeições, atividades e regras para pets devem ser consultadas.",
+    "website": "https://book.omnibees.com/chain/3116/hotel/22120",
+    "address": "Rodovia GO-338, km 39, Zona Rural, Pirenópolis - GO",
+    "phone": "+5561999077070",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [
+      "hotel-fazenda",
+      "quartos familiares",
+      "piscina",
+      "restaurante",
+      "parquinho",
+      "sauna"
+    ],
+    "sources": [
+      {
+        "url": "https://book.omnibees.com/chain/3116/hotel/22120",
+        "title": "Águas Vivas Hotel Fazenda — motor de reservas Omnibees do empreendimento",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://pirenopolis.go.gov.br/hospedagem/",
+        "title": "Prefeitura de Pirenópolis — identificação e contato do Hotel Fazenda Águas Vivas",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio sugerido não respondeu. Foi localizado e acessado o motor Omnibees com título, marca, endereço, categorias e telefone do hotel. Nome/endereço/contato coincidem com a lista municipal. Equipamentos descritos pelo empreendimento, sem usar reviews, preços ou fotos. Não se assumiu que passeios estão incluídos.",
+    "uncertainties": [
+      "Confirmar regime de refeições, disponibilidade de atividades e política de animais na reserva.",
+      "WhatsApp não comprovado; número preservado somente como telefone.",
+      "O antigo domínio próprio está indisponível nesta consulta."
+    ]
+  },
+  {
+    "id": "geo-3d8d600702df82485c63",
+    "name": "Canto dos Pireneus",
+    "status": "researched",
+    "summary": "Hospedaria na Serra dos Pireneus com suítes e chalés em categorias distintas: há opções com banheira e um chalé com piscina. O jardim dá acesso ao córrego Barriguda e a uma trilha com ponte pênsil em direção à Cachoeira da Dhyana. O site apresenta a estadia como voltada ao descanso de casais.",
+    "website": "https://www.cantodospireneus.com.br/",
+    "address": "Serra dos Pireneus, Pirenópolis - GO",
+    "phone": "+5562984023366",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/cantodospireneus/",
+    "tags": [
+      "hospedaria",
+      "serra",
+      "chalés",
+      "casais",
+      "trilha"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cantodospireneus.com.br/",
+        "title": "Canto dos Pireneus — hospedaria, acomodações e localização",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio confirma Pirenópolis, categorias e acesso ao córrego/trilha. Banheira e piscina foram descritas por categoria, sem generalização. O número visível é 62 98402-3366, mas o link wa.me omite um dígito; mantido somente telefone.",
+    "uncertainties": [
+      "Link de WhatsApp diverge do telefone escrito e foi omitido.",
+      "Refeições, política para crianças e animais e disponibilidade da trilha não foram confirmadas."
+    ]
+  },
+  {
+    "id": "geo-414ebdceca9277867510",
+    "name": "Casa Jasmim",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://casajasmimpousada.com/",
+        "title": "Casa Jasmim — domínio indicado, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2024/05/censo_pirenopolis_2024_compressed.pdf",
+        "title": "Goiás Turismo — censo de Pirenópolis 2024, possível homônimo em Vila Boa",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O site indicado casajasmimpousada.com não respondeu; a variante .com.br também não respondeu. A busca encontrou somente diretórios e um censo estadual com uma Casa Jasmim em outro endereço e outro contato. Não foi possível vincular com segurança a mesma acomodação.",
+    "uncertainties": [
+      "Fonte própria indisponível.",
+      "Possível homônimo: censo e pista inicial têm endereços e telefones diferentes.",
+      "Estrutura atual e identidade deste registro não confirmadas."
+    ]
+  },
+  {
+    "id": "geo-56249a888783779e088f",
+    "name": "Cavaleiro dos Pirineus",
+    "status": "researched",
+    "summary": "Pousada na Estrada Bonsucesso com suítes e bangalôs de diferentes tamanhos e configurações. A estrutura anunciada inclui piscina, sauna, academia, spa e o Restaurante Imperador. Há categorias familiares e uma suíte identificada com recursos de acessibilidade; itens especiais dependem da acomodação escolhida.",
+    "website": "https://www.cavaleirodospireneus.com.br/",
+    "address": "Estrada Bonsucesso, km 1,5, Zona Rural, Pirenópolis - GO",
+    "phone": "+556236024172",
+    "whatsapp": "+556236024172",
+    "instagram": "https://www.instagram.com/cavaleirodospireneus/",
+    "tags": [
+      "pousada",
+      "suítes",
+      "bangalôs",
+      "spa",
+      "restaurante",
+      "piscina"
+    ],
+    "sources": [
+      {
+        "url": "https://www.cavaleirodospireneus.com.br/",
+        "title": "Cavaleiro dos Pireneus — acomodações, estrutura e contato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio acessado. Grafia comercial no site: Cavaleiro dos Pireneus. Contato escolhido é a central explicitamente indicada como fixo e WhatsApp. Não se usaram depoimentos nem pacotes sazonais como estrutura permanente.",
+    "uncertainties": [
+      "Confirmar inclusão de refeições, agendamento de spa e condições da categoria reservada.",
+      "A indicação de suíte acessível não significa acessibilidade integral do empreendimento."
+    ]
+  },
+  {
+    "id": "diretorio-chales-terraviva",
+    "name": "CHALÉS TERRAVIVA",
+    "status": "researched",
+    "summary": "Pousada em Pirenópolis com acomodações, áreas ao ar livre, piscinas, hidromassagens e sauna. O site apresenta uma proposta para casais e famílias e mantém o Santorini Lounge Bistrô como espaço gastronômico da propriedade. Hidromassagens privativas e experiências especiais devem ser consultadas por categoria e serviço.",
+    "website": "https://chalesterraviva.com/",
+    "address": "Rua Padre Bernardo, Qd. P1A, Park Jardim Brasília, Pirenópolis - GO",
+    "phone": "+5561992493709",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [
+      "pousada",
+      "piscinas",
+      "sauna",
+      "bistrô",
+      "casais",
+      "famílias"
+    ],
+    "sources": [
+      {
+        "url": "https://chalesterraviva.com/",
+        "title": "Chalés Terra Viva — apresentação e estrutura",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site indicado redireciona para o domínio sem www. Estrutura sustentada por texto do estabelecimento, não por avaliações. O rodapé contém normas pet friendly, mas regras não foram abertas; não se prometeu aceitação irrestrita de pets.",
+    "uncertainties": [
+      "Confirmar políticas para animais e eventuais limites.",
+      "Inclusão de café da manhã, itens privativos e serviços do bistrô dependem das condições da reserva."
+    ]
+  },
+  {
+    "id": "diretorio-ecocentro-ipec",
+    "name": "ECOCENTRO IPEC",
+    "status": "pending",
+    "summary": "",
+    "website": "https://ecocentro.org/",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://ecocentro.org/",
+        "title": "Ecocentro IPEC — página inicial de permacultura",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://ecocentro.org/quem-somos/",
+        "title": "Ecocentro IPEC — história e atuação em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O site próprio Ecocentro.org foi encontrado na busca; identifica o IPEC como centro de permacultura e bioconstrução criado em Pirenópolis. O conteúdo atual consultável não confirma oferta de hospedagem, categorias ou estrutura para hóspedes. Referências antigas a ecocabanas e hostel não foram usadas para presumir operação atual.",
+    "uncertainties": [
+      "Instituição identificada, mas hospedagem atual não confirmada.",
+      "Consultar o próprio IPEC antes de tratar o local como acomodação disponível."
+    ]
+  },
+  {
+    "id": "geo-38bc81461ce9980878e6",
+    "name": "Espaço e Casa São Miguel",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.espacoecasasaomiguel.com.br/",
+        "title": "Espaço e Casa São Miguel — domínio indicado, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio indicado espacoecasasaomiguel.com.br não respondeu. Busca focada encontrou apenas anúncios em plataformas e diretórios, sem canal próprio validado; nenhum equipamento do imóvel foi transposto dessas fontes.",
+    "uncertainties": [
+      "Site próprio e identidade atual não confirmados.",
+      "Estrutura, modalidade de locação e canais de reserva pendentes."
+    ]
+  },
+  {
+    "id": "geo-e133434373eb5b9760f8",
+    "name": "Flor Delis Casa para Temporada em Pirenopolis",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://casaflordelis.com.br/",
+        "title": "Flor Delis — domínio indicado, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio casaflordelis.com.br não respondeu. A busca por nome encontrou casas com grafias semelhantes e endereços diferentes, como Casa Flor Piri e Casinha Flor de Lis; não foram tratadas como equivalentes a Flor Delis da Rua Abércio Ramos.",
+    "uncertainties": [
+      "Fonte própria indisponível.",
+      "Risco de confusão com imóveis homônimos; identidade e estrutura deste cadastro não confirmadas."
+    ]
+  },
+  {
+    "id": "geo-887acaa29497dab6ed02",
+    "name": "Hotel Pousada dos Pireneus",
+    "status": "researched",
+    "summary": "Resort no Bairro do Carmo, próximo ao Centro Histórico de Pirenópolis, com parque aquático, piscinas aquecidas, áreas de lazer e estrutura para eventos. O site também apresenta alimentação e recreação infantil. As categorias de acomodação e o regime de refeições precisam ser conferidos no pacote escolhido.",
+    "website": "https://www.pousadadospireneus.com.br/",
+    "address": "Rua do Carmo, 80, Chácara Mata do Sobrado, Pirenópolis - GO",
+    "phone": "+556233317300",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/PousadaDosPireneus/",
+    "tags": [
+      "resort",
+      "parque aquático",
+      "piscinas",
+      "recreação infantil",
+      "eventos"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadadospireneus.com.br/",
+        "title": "Pousada dos Pireneus Resort — estrutura e contatos oficiais",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A identidade e o site coincidem com o cadastro conhecido pousada-dos-pireneus-resort; este item é provável duplicata, não novo resort. Usado o telefone direto da pousada, não o telefone comercial de agência encontrado na pista inicial.",
+    "uncertainties": [
+      "Provável duplicata do ID pousada-dos-pireneus-resort; consolidar antes de importar.",
+      "Não generalizar regime de refeições nem itens de acomodação entre pacotes."
+    ]
+  },
+  {
+    "id": "geo-b0419257526a5c747d6d",
+    "name": "O-ho Hotel",
+    "status": "researched",
+    "summary": "Empreendimento hoteleiro anunciado para 2027 em Pirenópolis, ainda apresentado no site como projeto em implantação e com cadastro para receber novidades. A proposta prevê casas e bangalôs integrados ao Cerrado, restaurantes e spa; abertura, reservas e funcionamento dessas estruturas ainda não estão confirmados.",
+    "website": "https://ohohotel.com.br/",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/ohohotel/",
+    "tags": [
+      "projeto hoteleiro",
+      "abertura não confirmada",
+      "previsto para 2027"
+    ],
+    "sources": [
+      {
+        "url": "https://ohohotel.com.br/",
+        "title": "O-HO Hotel — projeto para 2027, Em Breve e pré-registro",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Identidade e Pirenópolis confirmados no site próprio. O texto Pirenópolis · 2027, avisos Em Breve e formulário de acesso antecipado mostram que a estrutura é anunciada, não operação verificada. Resumo preserva essa distinção para evitar recomendações de hospedagem pronta.",
+    "uncertainties": [
+      "Abertura e início da operação não confirmados.",
+      "Estrutura, serviços e quantidades anunciados podem mudar antes da abertura.",
+      "Não há telefone operacional completo no site; o rodapé exibe apenas 0800."
+    ]
+  },
+  {
+    "id": "geo-f86662fd4f9e5ccc6c17",
+    "name": "Pousada Aconchego dos Pireneus",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.aconchegodospireneus.com/",
+        "title": "Aconchego dos Pireneus — domínio indicado, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio aconchegodospireneus.com não respondeu; a variante .com.br também falhou. Busca focada retornou sobretudo avaliações antigas de hóspedes, que não foram usadas para afirmar comodidades ou políticas atuais.",
+    "uncertainties": [
+      "Não há fonte própria atual acessível nesta consulta.",
+      "Operação, estrutura e políticas de hospedagem pendentes de confirmação."
+    ]
+  },
+  {
+    "id": "geo-18f7e9b94df6009cfacb",
+    "name": "Pousada Arraial das Cores",
+    "status": "researched",
+    "summary": "Pousada no Setor Meia Ponte com apartamentos e lofts apresentados como opções para casais e grupos familiares. A estrutura anunciada reúne piscina ao ar livre, estacionamento, Wi-Fi e serviço de café da manhã, em uma área com vegetação dentro de Pirenópolis. Confira os equipamentos da categoria ao reservar.",
+    "website": "https://pousadaarraialdascores.com.br/wp/",
+    "address": "Rua Caetés, 1, Qd. 15, Setor Meia Ponte, Pirenópolis - GO",
+    "phone": "+556233313041",
+    "whatsapp": "+5562994527743",
+    "instagram": "",
+    "tags": [
+      "pousada",
+      "apartamentos",
+      "lofts",
+      "piscina",
+      "estacionamento",
+      "famílias"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadaarraialdascores.com.br/wp/",
+        "title": "Pousada Arraial das Cores — hospedagem e contato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio acessado após redirecionamento para /wp/. O contato e o endereço atuais diferem da pista fornecida; usados os publicados no site. Café da manhã citado como serviço, sem promessa de inclusão em toda tarifa.",
+    "uncertainties": [
+      "Confirmar itens dos lofts e apartamentos e inclusão de refeições na reserva."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-cascata-de-pedra",
+    "name": "POUSADA CASCATA DE PEDRA",
+    "status": "researched",
+    "summary": "Pousada na GO-225 com suítes e chalés para diferentes ocupações, incluindo opções triplas, quádruplas e familiares. O site anuncia piscina com aquecimento solar e serviço de café da manhã. A categoria Chalé Deluxe é exclusiva para casal, enquanto outras acomodações atendem grupos e famílias.",
+    "website": "https://pousadacascatadepedra.com.br/",
+    "address": "Rodovia GO-225, Pirenópolis - GO",
+    "phone": "+556241030339",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/pousadacascatadepedra/",
+    "tags": [
+      "pousada",
+      "chalés",
+      "piscina com aquecimento solar",
+      "famílias",
+      "suítes"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadacascatadepedra.com.br/",
+        "title": "Pousada Cascata de Pedra — categorias, lazer e contatos",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio acessado na segunda tentativa. Restrições de crianças são específicas da categoria Deluxe, não da pousada inteira. O texto menciona um parque de diversão em conclusão; ele não foi tratado como lazer disponível.",
+    "uncertainties": [
+      "Confirmar inclusão de refeições e configuração da categoria escolhida.",
+      "Quilômetro exato do endereço, WhatsApp e regras de pets não comprovados."
+    ]
+  },
+  {
+    "id": "geo-ac9f0da8a637caa10df0",
+    "name": "Pousada Dalai",
+    "status": "researched",
+    "summary": "Hospedagem apresentada como Casa Dalai na Vila Estrela Dalva II, em Pirenópolis. O catálogo reúne quartos para duas pessoas e suítes com configurações para até três, distribuídas por categorias numeradas. A apresentação descreve ambientes amplos e uma propriedade com áreas externas; a reserva deve especificar a acomodação.",
+    "website": "https://casadalai.com.br/",
+    "address": "Rua José Ferreira, s/n, Vila Estrela Dalva II, Pirenópolis - GO",
+    "phone": "+5562982033210",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/casadalaipirenopolis/",
+    "tags": [
+      "hospedagem",
+      "quartos",
+      "suítes",
+      "Vila Estrela Dalva II"
+    ],
+    "sources": [
+      {
+        "url": "https://casadalai.com.br/sobre-nos.php",
+        "title": "Casa Dalai — apresentação e identidade em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://casadalai.com.br/acomodacoes.php",
+        "title": "Casa Dalai — configurações dos quartos e suítes",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://casadalai.com.br/contato.php",
+        "title": "Casa Dalai — endereço e telefone próprios",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O nome de fachada Casa Dalai corresponde a Pousada Dalai LTDA no rodapé do site. Catálogo distingue quartos de duas pessoas e suítes de configurações variadas. Não se inferiu banheiro privativo nos quartos só pelo termo suíte presente em outras categorias; nem aluguel exclusivo da casa inteira.",
+    "uncertainties": [
+      "Confirmar se a modalidade de reserva é por acomodação ou da casa inteira.",
+      "Refeições, lazer, equipamentos de cada quarto e políticas de animais não foram confirmados."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-do-irlandes",
+    "name": "POUSADA DO IRLANDÊS",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadadoirlandes.com/",
+        "title": "Pousada do Irlandês — domínio com redirecionamento genérico observado",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio pousadadoirlandes.com redirecionou para uma busca genérica de Booking.com sem página identificada da pousada. A resposta final não continha descrição do estabelecimento. Não se presumiu encerramento, mas o redirecionamento não comprova estrutura ou operação.",
+    "uncertainties": [
+      "Validar novo canal próprio e operação atual.",
+      "Destino genérico não permite vincular categorias, refeições ou equipamentos ao registro."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-dona-geni",
+    "name": "POUSADA DONA GENI",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "Rua Pireneus, 29, Centro, Pirenópolis - GO",
+    "phone": "+556233311128",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/hospedagem/",
+        "title": "Prefeitura de Pirenópolis — identificação da Pousada Dona Geni",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2024/05/censo_pirenopolis_2024_compressed.pdf",
+        "title": "Goiás Turismo — Pousada Dona Geni no censo de Pirenópolis 2024",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio donageni.com.br não respondeu. Censo estadual e lista municipal confirmam nome/endereço/telefone, mas não uma descrição própria atual da estrutura. Anúncios em OTAs e páginas cadastrais não foram convertidos em comprovação de comodidades.",
+    "uncertainties": [
+      "Identidade institucional confirmada, mas site próprio e estrutura atual não acessíveis.",
+      "Canais digitais atuais e operação precisam ser revalidados."
+    ]
+  },
+  {
+    "id": "geo-9b760d642788346df9f6",
+    "name": "Pousada Flor da Mata",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://melhorespousadas.tur.br/go/pirenopolis/pousada-flor-da-mata",
+        "title": "Melhores Pousadas — ficha de terceiro da Pousada Flor da Mata",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O endereço fornecido é uma página de diretório Melhores Pousadas, não um site próprio. A página foi acessada, mas contém preços e descrição com aparência de dados antigos de OTA; a busca não revelou um canal direto validado. As comodidades dessa página não foram usadas para um novo resumo.",
+    "uncertainties": [
+      "Fonte fornecida não é própria e sua atualização não pôde ser estabelecida.",
+      "Estrutura atual e canal direto de reservas pendentes."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-ikabana",
+    "name": "POUSADA IKABANA",
+    "status": "researched",
+    "summary": "Pousada no Bairro do Carmo com decoração de inspiração oriental e acomodações divididas entre chalés, suítes e temáticos. A área de lazer reúne piscina com aquecimento solar, ofurô japonês e bar. O site descreve serviço de café da manhã em ambiente voltado para a piscina; tratamentos são consultados à parte.",
+    "website": "https://www.ikabana.com.br/",
+    "address": "Rua Dr. Emanoel, s/n, Bairro do Carmo, Pirenópolis - GO",
+    "phone": "+556233312039",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/pousadaikabana/",
+    "tags": [
+      "pousada",
+      "chalés",
+      "suítes",
+      "piscina",
+      "ofurô",
+      "decoração oriental"
+    ],
+    "sources": [
+      {
+        "url": "https://www.ikabana.com.br/",
+        "title": "Pousada Ikabana — acomodações e lazer",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página própria confirma categorias, piscina solar, ofurô, bar e localização. O link de WhatsApp tem DDD 61 e difere do telefone principal; ele não foi transposto sem confirmação. Depoimentos e alegações terapêuticas não foram aproveitados.",
+    "uncertainties": [
+      "Confirmar WhatsApp atual e disponibilidade/agendamento de tratamentos.",
+      "Regras para crianças e animais e inclusão de café da manhã não foram verificadas."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-lara",
+    "name": "POUSADA LARA",
+    "status": "researched",
+    "summary": "Pousada na Rua Direita com oito suítes destinadas a casais e atendimento somente para adultos. O site informa ar-condicionado, frigobar, Smart TV e Wi-Fi nas suítes, além de piscina de uso comum e estacionamento fechado. Há serviço de café da manhã; verifique as condições aplicáveis à reserva.",
+    "website": "https://pousadalara.com/",
+    "address": "Rua Direita, 11, Centro Histórico, Pirenópolis - GO",
+    "phone": "+5562992860126",
+    "whatsapp": "+5562992860126",
+    "instagram": "https://www.instagram.com/pousadalara/",
+    "tags": [
+      "pousada",
+      "somente adultos",
+      "casais",
+      "Centro Histórico",
+      "piscina",
+      "estacionamento"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadalara.com/",
+        "title": "Pousada Lara — suítes, público e contatos",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio explicitamente indica somente adultos e suítes para casais. Há cadastro conhecido tenant-b3153d6b-5065-4930-b6a0-cac35bc3bed8 com o mesmo nome, site e telefone: consolidar identidade, não criar outro negócio.",
+    "uncertainties": [
+      "Provável duplicata do cadastro tenant-b3153d6b-5065-4930-b6a0-cac35bc3bed8.",
+      "Política de animais não foi confirmada."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-orla-morada-do-sol",
+    "name": "POUSADA ORLA MORADA DO SOL",
+    "status": "pending",
+    "summary": "",
+    "website": "https://orlapousadas.com.br/",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/orlapousadas/",
+    "tags": [
+      "pousada",
+      "rede Orla",
+      "apartamentos",
+      "Pirenópolis"
+    ],
+    "sources": [
+      {
+        "url": "https://orlapousadas.com.br/",
+        "title": "Orla Pousadas — descrição da unidade Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O site próprio separa Atins, Barreirinhas e Pirenópolis, mas não estabelece que a unidade Pirenópolis corresponda exatamente ao cadastro Orla Morada do Sol. Mantida pendente por falta dessa ligação de identidade. A estrutura das outras unidades e o telefone geral com DDD 98 não foram transpostos para o cadastro local.",
+    "uncertainties": [
+      "Confirmar se a unidade corresponde exatamente ao nome cadastrado Orla Morada do Sol.",
+      "Endereço completo e contato local não foram comprovados nesta página."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-pollyana",
+    "name": "POUSADA POLLYANA",
+    "status": "researched",
+    "summary": "Pousada na Vila Estrela Dalva II com quartos e suítes em Pirenópolis. O site informa ar-condicionado, TV, frigobar e banheiro privativo nos quartos, além de Wi-Fi, estacionamento e piscina ao ar livre com espaço para banho de sol. O café da manhã é um serviço anunciado; confirme sua inclusão na tarifa.",
+    "website": "https://www.pousadapollyana.com.br/",
+    "address": "Rua Luiz D'Abadia de Pina, Qd. 4, Lotes 8 a 10, Vila Estrela Dalva II, Pirenópolis - GO",
+    "phone": "+5562991602019",
+    "whatsapp": "+5562991602019",
+    "instagram": "",
+    "tags": [
+      "pousada",
+      "quartos",
+      "suítes",
+      "piscina",
+      "estacionamento",
+      "Wi-Fi"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pousadapollyana.com.br/",
+        "title": "Pousada Pollyana — quartos, estrutura e contato",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio confirma estrutura e telefone atual, diferente da pista fornecida. Não foi descrita a piscina como aquecida, pois essa menção aparecia apenas em depoimento de hóspede. Varanda não foi generalizada a todos os quartos.",
+    "uncertainties": [
+      "Confirmar inclusão de refeições e características da categoria reservada."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-recanto",
+    "name": "POUSADA RECANTO",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.recantoguara.com.br/",
+        "title": "Recanto Guará — domínio sugerido, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A pista recantoguara.com.br não respondeu. O nome fornecido é genérico, Pousada Recanto, e não foi encontrada prova própria de que corresponda a Recanto Guará ou a outra das hospedagens Recanto da cidade.",
+    "uncertainties": [
+      "Equivalência entre nome do cadastro e marca do domínio não comprovada.",
+      "Não atribuir características de outro Recanto a este registro."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-refugio-da-serra",
+    "name": "POUSADA REFÚGIO DA SERRA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "Estrada dos Pireneus, km 12, Serra dos Pireneus, Pirenópolis - GO",
+    "phone": "+5562996200405",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/refugiodaserrapiri/",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/trechos-hospedagem/",
+        "title": "Caminho de Cora Coralina — Pousada Refúgio da Serra entre os apoios do trecho 3",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O site refugiodaserra.com não respondeu com ou sem www. O canal do Caminho de Cora Coralina confirma a pousada na Estrada dos Pireneus e divulga telefone e Instagram, além de apoio a caminhantes. Como a estrutura própria não pôde ser acessada, não foram acrescentadas piscina, aceitação de pets ou equipamentos de quartos de fontes terceiras.",
+    "uncertainties": [
+      "Fonte própria indisponível; equipamentos e configuração das acomodações não confirmados.",
+      "Confirmar alimentação e condições de apoio ao caminhante antes da reserva."
+    ]
+  },
+  {
+    "id": "geo-6c11f280f13d8b653f9d",
+    "name": "Pousada Sunflower",
+    "status": "researched",
+    "summary": "A Sunflower é uma das pousadas da rede Pirihotéis em Pirenópolis. O site da rede identifica esta unidade próxima ao portal da cidade, com jardins e piscina ao ar livre. As outras unidades têm propostas e localizações distintas; equipamentos, refeições e categoria de quarto da Sunflower devem ser consultados diretamente.",
+    "website": "https://www.pirihoteis.com/",
+    "address": "",
+    "phone": "+5562982666456",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/pirihoteis/",
+    "tags": [
+      "pousada",
+      "jardins",
+      "piscina ao ar livre",
+      "rede Pirihotéis"
+    ],
+    "sources": [
+      {
+        "url": "https://www.pirihoteis.com/",
+        "title": "Pirihotéis — identificação e estrutura da Pousada Sunflower",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página oficial da rede identifica claramente Sunflower, Torre dos Mouros e JK. Aproveitados somente jardins e piscina atribuídos à Sunflower. O endereço da Avenida Benjamin Constant aparece como endereço geral/referência de outra unidade e foi omitido neste cadastro.",
+    "uncertainties": [
+      "Confirmar endereço completo e quais serviços do grupo estão disponíveis na Sunflower.",
+      "Telefone é o contato comercial da rede; WhatsApp não comprovado."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-templarios",
+    "name": "POUSADA TEMPLÁRIOS",
+    "status": "pending",
+    "summary": "",
+    "website": "https://www.templariosecovilla.com.br/",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.templariosecovilla.com.br/",
+        "title": "Pousada Templários — domínio indicado e redirecionamento observado",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio indicado redirecionou para mediumslateblue-boar-113144.hostingersite.com. A página de destino tem a marca Templários Ecovilla e texto de Pirenópolis, mas sem endereço e canais próprios comprovados. Mantida pendente para validar continuidade e controle do novo site, sem transformar texto promocional em estrutura verificada.",
+    "uncertainties": [
+      "Confirmar identidade e controle do subdomínio de destino.",
+      "Revalidar contato, endereço e operação atual antes de gerar resumo de hospedagem."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-tiao-da-morena",
+    "name": "POUSADA TIÃO DA MORENA",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.pousadatiaodamorena.com.br/",
+        "title": "Tião da Morena — domínio indicado, tentativa sem conteúdo acessível",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://goias.gov.br/turismo/wp-content/uploads/sites/4/2020/09/RelPirion-4e3.pdf",
+        "title": "Goiás Turismo — inventário antigo com site alternativo da pousada",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio pousadatiaodamorena.com.br não respondeu. Busca focada encontrou a URL alternativa tiaodamorena.com.br em inventário turístico antigo e diretório; essa alternativa também falhou. Telefones históricos divergem da pista atual, portanto não foram publicados como contato renovado.",
+    "uncertainties": [
+      "Site próprio, contato atual e estrutura não confirmados.",
+      "Dados antigos não comprovam operação presente."
+    ]
+  },
+  {
+    "id": "geo-86e468b212f79627952d",
+    "name": "Pousada Vila Rica Piri",
+    "status": "pending",
+    "summary": "",
+    "website": "",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://vilaricapiri.com.br/",
+        "title": "Vila Rica Piri — domínio indicado com redirecionamento e erro 404 observados",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O domínio vilaricapiri.com.br redirecionou para /es/ com erro 404 JKit. Uma tentativa adicional em /pt/ também retornou página inexistente. Busca focada confirmou apenas anúncios de terceiros; não se aproveitaram as comodidades desses anúncios sem acesso próprio.",
+    "uncertainties": [
+      "Canal próprio atualmente quebrado nesta consulta.",
+      "Configuração dos quartos, serviços e operação atual precisam ser confirmados."
+    ]
+  },
+  {
+    "id": "diretorio-pousada-villa-mariana",
+    "name": "POUSADA VILLA MARIANA",
+    "status": "researched",
+    "summary": "Pousada no Centro de Pirenópolis com suítes Standard, Charme, Rosário, Cerrado e Colonial. As áreas comuns anunciadas incluem jardim, espaços de descanso, academia e duas piscinas, ambas com aquecimento solar e uma também elétrico. Há serviço de café da manhã, Wi-Fi e estacionamento; confira a categoria ao reservar.",
+    "website": "https://pousadavillamariana.tur.br/",
+    "address": "Rua Benedito de Pina, 8, Centro, Pirenópolis - GO",
+    "phone": "+5562984367577",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/pousadavillamariana/",
+    "tags": [
+      "pousada",
+      "suítes",
+      "jardim",
+      "duas piscinas",
+      "academia",
+      "estacionamento"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadavillamariana.tur.br/",
+        "title": "Villa Mariana — categorias e áreas comuns",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio confirma as cinco categorias, equipamentos coletivos e telefone atualizado. Aquecimento foi mantido por piscina, exatamente como a descrição institucional. Não se inferiram itens internos das suítes sem abrir cada categoria.",
+    "uncertainties": [
+      "Confirmar inclusão de café da manhã e os equipamentos internos da suíte reservada.",
+      "WhatsApp e políticas para animais não comprovados."
+    ]
+  },
+  {
+    "id": "geo-e0b4a3b5901705828f4d",
+    "name": "Pousada Yanahh",
+    "status": "researched",
+    "summary": "Pousada na zona rural de Pirenópolis com acomodações em contêineres e suítes de alvenaria, incluindo categorias específicas com hidromassagem. O site informa piscina ao ar livre, jardim, bar, estacionamento e café da manhã. A propriedade declara não aceitar pets; banheiras não estão anunciadas para todas as unidades.",
+    "website": "https://pousadayanah.com.br/",
+    "address": "Fazenda Contendas, GO-338, Vila Contendas, Zona Rural, Pirenópolis - GO",
+    "phone": "+5561982526480",
+    "whatsapp": "+5561982526480",
+    "instagram": "https://www.instagram.com/pousadayanah/",
+    "tags": [
+      "pousada",
+      "zona rural",
+      "contêineres",
+      "suítes",
+      "piscina",
+      "não aceita pets"
+    ],
+    "sources": [
+      {
+        "url": "https://pousadayanah.com.br/",
+        "title": "Pousada Yanah — tipos de acomodação, estrutura e política de animais",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Nome próprio atual é Pousada Yanah, associado ao mesmo domínio e contato da pista Yanahh. O endereço rural do site substitui a pista cartográfica da Avenida Benjamin Constant. Hidromassagem foi restringida às categorias nomeadas; aquecimento de piscina aparecia em depoimentos e não foi aproveitado.",
+    "uncertainties": [
+      "Confirmar configuração da categoria, condições de refeições e acesso rural antes da viagem."
+    ]
+  },
+  {
+    "id": "geo-4235f8d428179bac2ea9",
+    "name": "Reserva Natural Pau Terra",
+    "status": "researched",
+    "summary": "Reserva na Serra dos Pireneus com três chalés: Santo Sossego, Santa Alegria e Arco-Íris. A hospedagem disponibiliza cozinha e utensílios e oferece acesso ao córrego Barriguda. O estabelecimento informa não servir refeições nem café da manhã; roupa de cama e banho deve ser levada ou solicitada previamente, sob condições.",
+    "website": "https://www.rppnpauterra.com.br/",
+    "address": "Serra dos Pireneus, Pirenópolis - GO",
+    "phone": "+5562999746498",
+    "whatsapp": "+5562999746498",
+    "instagram": "https://www.instagram.com/reserva.pauterra/",
+    "tags": [
+      "reserva natural",
+      "chalés",
+      "cozinha",
+      "sem refeições",
+      "Córrego Barriguda"
+    ],
+    "sources": [
+      {
+        "url": "https://www.rppnpauterra.com.br/",
+        "title": "Reserva Natural Pau Terra — chalés, equipamentos e orientações de hospedagem",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio confirma três chalés com capacidades e locais diferentes. A ausência de refeições e a orientação sobre enxoval foram preservadas por serem relevantes para planejar a estadia. TV é disponibilizada mediante solicitação e não foi generalizada como item fixo.",
+    "uncertainties": [
+      "Confirmar capacidade e equipamentos do chalé escolhido, enxoval e condições do acesso rural.",
+      "Política de animais não confirmada."
+    ]
+  },
+  {
+    "id": "geo-49d31770c6a048ce82e3",
+    "name": "shambalapiri",
+    "status": "pending",
+    "summary": "",
+    "website": "https://www.temporadaempiri.com.br/",
+    "address": "",
+    "phone": "",
+    "whatsapp": "",
+    "instagram": "https://www.instagram.com/shambalapiri/",
+    "tags": [],
+    "sources": [
+      {
+        "url": "https://www.temporadaempiri.com.br/",
+        "title": "Temporada em Piri — portal com link para Shambalapiri",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A página Temporada em Piri respondeu e contém link próprio para @shambalapiri, mas o conteúdo estático consultável apresenta apenas busca e política de privacidade. Não foi possível identificar quais casas ou unidades correspondem ao cadastro nem ler suas características.",
+    "uncertainties": [
+      "Relação entre marca do cadastro, portal e imóvel específico precisa de confirmação.",
+      "Nenhuma estrutura de acomodação foi comprovada; não gerar descrição genérica como se fosse factual."
+    ]
+  },
+  {
+    "id": "geo-f9e60dac71a6e1c1eb35",
+    "name": "Vale das Cabanas",
+    "status": "researched",
+    "summary": "Hospedagem de cabanas na zona rural de Pirenópolis. O catálogo próprio identifica Zurique e Genebra como unidades de um quarto para duas pessoas, com inspiração em construções suíças. O canal de links também divulga Basileia. Estrutura, itens privativos e eventual café da manhã devem ser confirmados para cada cabana.",
+    "website": "https://www.valedascabanaspiri.com.br/pt/",
+    "address": "Zona Rural, Pirenópolis - GO",
+    "phone": "+5562981246196",
+    "whatsapp": "+5562981246196",
+    "instagram": "",
+    "tags": [
+      "cabanas",
+      "zona rural",
+      "duas pessoas",
+      "Zurique",
+      "Genebra"
+    ],
+    "sources": [
+      {
+        "url": "https://www.valedascabanaspiri.com.br/pt/",
+        "title": "Vale das Cabanas Piri — catálogo próprio de cabanas",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://biolink.info/valedascabanaspiri",
+        "title": "Vale das Cabanas Piri — canal próprio de reservas e aviso de contato único",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A página própria /pt/ foi localizada por busca e seu conteúdo indexado confirma nome, Pirenópolis e configurações de Zurique/Genebra. A abertura direta falhou, mas o canal de links próprio foi acessado e publica o mesmo telefone com aviso de único contato. Não se copiaram hidromassagem, refeições ou políticas presentes apenas em editoriais.",
+    "uncertainties": [
+      "Confirmar itens e serviços por cabana e se Basileia está disponível.",
+      "Endereço completo e condições de acesso não foram revalidados.",
+      "Catálogo próprio consultado por índice de busca; abertura direta falhou."
+    ]
+  },
+  {
+    "id": "geo-91a0c776becdee422b61",
+    "name": "Villa Quintais de Piri",
+    "status": "researched",
+    "summary": "Propriedade de aluguel exclusivo na GO-338 com duas casas independentes, Ipê Rosa e Mato Verde, ambas com duas suítes. O site informa que cada grupo reserva a casa inteira, sem compartilhar cozinha, varanda, churrasqueira ou quintal com outros hóspedes. Itens e capacidade devem ser conferidos na casa escolhida.",
+    "website": "https://quintaisdepiri.com.br/",
+    "address": "Rodovia GO-338, km 61–62, Pirenópolis - GO",
+    "phone": "+5562996114387",
+    "whatsapp": "+5562996114387",
+    "instagram": "https://www.instagram.com/villaquintaisdepiri/",
+    "tags": [
+      "casas de temporada",
+      "aluguel exclusivo",
+      "duas suítes",
+      "churrasqueira",
+      "quintal"
+    ],
+    "sources": [
+      {
+        "url": "https://quintaisdepiri.com.br/",
+        "title": "Villa Quintais de Piri — casas, uso exclusivo e contatos",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Domínio inicial redireciona para quintaisdepiri.com.br, com mesma marca e localização. FAQ distingue duas casas, ambas com duas suítes, alugadas inteiras por grupo. Não se inseriram avaliações, selos de plataforma ou alegações de reputação.",
+    "uncertainties": [
+      "Confirmar capacidade da casa reservada, serviços de alimentação e política de animais."
+    ]
+  }
+]

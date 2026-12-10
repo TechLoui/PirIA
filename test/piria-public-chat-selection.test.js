@@ -39,6 +39,52 @@ test('a generic couple description never becomes a named request for a title mad
   assert.equal(selected[0].id, 'vila-rica');
 });
 
+test('complete names with short brands outrank partners, including normalized punctuation', () => {
+  const records = [vilaRica(), place('jk', { name: 'Pousada JK' }), place('oho', { name: 'O-ho Hotel' })];
+  for (const message of ['Quero conhecer Pousada JK', 'Quero conhecer a “POUSADA JK”!', 'Pousada JK?']) {
+    assert.equal(choose(records, message)[0].id, 'jk', message);
+  }
+  for (const message of ['Quero conhecer O-ho Hotel', 'Quero conhecer o O.HO HOTEL!', '“O–ho Hotel”?']) {
+    assert.equal(choose(records, message)[0].id, 'oho', message);
+  }
+});
+
+test('short-brand complete names require word boundaries and cannot be assembled across messages', () => {
+  const records = [vilaRica(), place('jk', { name: 'Pousada JK' }), place('oho', { name: 'O-ho Hotel' })];
+  for (const message of ['Pousada JKM', 'Pousada JK2', 'Pousada abcJK', 'Pousada JKM!', 'O-ho Hotelaria', 'XO-ho Hotel']) {
+    assert.equal(choose(records, message)[0].id, 'vila-rica', message);
+  }
+  assert.equal(choose(records, 'JK', [{ role: 'user', content: 'Pousada' }])[0].id, 'vila-rica');
+  for (const message of ['JK', 'ho', 'já', 'da']) assert.deepEqual(ids(choose(records, message)), [], message);
+});
+
+test('complete generic names and short grammatical words cannot create a name preference', () => {
+  const records = [
+    place('suite', { name: 'Suíte para Casal' }),
+    place('pousada', { name: 'Pousada' }),
+    place('hotel', { name: 'Hotel de Piri' }),
+    place('hotel-da', { name: 'Hotel da' }),
+    place('hotel-ja', { name: 'Hotel Já' }),
+    place('hotel-of', { name: 'Hotel of Piri' }),
+    vilaRica(),
+  ];
+  for (const message of ['Pousada, suíte para casal', 'Quero conhecer Hotel de Piri', 'Quero conhecer Hotel da', 'Quero conhecer Hotel Já', 'Quero conhecer Hotel of Piri']) {
+    assert.equal(choose(records, message)[0].id, 'vila-rica', message);
+  }
+});
+
+test('a short-brand name inherits only user context and the most recent named message wins', () => {
+  const records = [vilaRica(), place('jk', { name: 'Pousada JK' }), place('oho', { name: 'O-ho Hotel' })];
+  assert.equal(choose(records, 'Quero saber mais', [
+    { role: 'user', content: 'Quero conhecer Pousada JK' },
+    { role: 'user', content: 'O-ho Hotel' },
+  ])[0].id, 'oho');
+  assert.equal(choose(records, 'Quero saber mais', [
+    { role: 'user', content: 'Pousada' },
+    { role: 'assistant', content: 'O-ho Hotel' },
+  ])[0].id, 'vila-rica');
+});
+
 test('nature and lunch reserve early slots for each relevant partner and retain city options', () => {
   const records = [
     ...Array.from({ length: 12 }, (_, index) => place('waterfall-' + index, { name: 'Cachoeira Trilha Natureza ' + index, category: 'passeios', tags: ['cachoeira', 'trilha', 'natureza'] })),
