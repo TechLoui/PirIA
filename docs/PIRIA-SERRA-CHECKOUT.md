@@ -11,3 +11,13 @@ Configuração no backend PirIA: `PIRIA_SERRA_CHECKOUT_ENABLED`, `PIRIA_SERRA_CH
 Verificações locais: 682 testes Node passaram; os gateways PHP do checkout e chat passaram (12 e 13 casos). Testes cobrem URL/estadia adulteradas, escopo por estabelecimento, mudança de preço, composição incompatível e ausência de privilégio comercial. A publicação e o teste real devem ser registrados abaixo, com IDs e estados sanitizados, sem dados do titular ou credenciais.
 
 Coleta de empresas temporariamente pausada a pedido do usuário. Estado de retomada em `C:/Users/Lenovo/.codex/worktrees/piria-embaixadores/PirIA/docs/PIRIA-COLETA-RETOMADA.md`.
+
+## Publicação e impedimentos — 10/12/2026
+
+Serra do Juá: release `5fd12d9`, deploy `d525d339-bba6-4615-b716-d2ab83d8d393` em SUCCESS. Landing e módulo do checkout retornam 200, chamada sem a credencial retorna 401, e a consulta privada chega ao Artax. Os quinze vídeos originais foram preservados byte a byte por manifesto SHA-256, recuperados do commit público imutável 9409bfb durante o build para respeitar o limite de upload do Railway. As alterações específicas também foram incorporadas ao checkout original, preservando seu trabalho de assistente/WhatsApp.
+
+PirIA: release `ea8f236`, deploy `c724923d-28d3-4443-aebd-46715c1cb063`. Credencial da ponte e ID configurados; o marcador público permanece **desativado** até concluir o upload e conferir o PHP. O tratamento diferencia falta de vaga de falha do fornecedor. Onze testes focados e os 25 testes PHP passaram após o ajuste.
+
+O quarto Artax 8053, unidade 40611, plano 5088 existe, mas a API retornou `rooms: []` nas noites iniciadas em 11, 12, 13, 14, 15 e 18/12/2026. A consulta completa do conector para 12–13/12 retornou `available:false`, `totalOffers:0`, somente leitura. **Nenhuma reserva ou cobrança nova foi criada.** Não mudar tarifa, disponibilidade ou baixa financeira para forçar o ensaio. A pergunta sobre reutilizar o titular anterior ainda aguarda resposta; confirmar também um período que esteja liberado no Artax antes de prosseguir.
+
+Pacote incremental preparado: `output/PiriTur-Checkout-Serra-v1.zip`, sete arquivos, 40.390 bytes, SHA-256 `4F58A07702940F3866DA3B2F7BBEC574761D9910D323477EE19E613A846455D5`. Contém apenas gateways, rota e atualização do asset; não inclui diretório, dados privados ou configurações. Destino conferido no hPanel: **piritur.com.br/public_html**. Upload não executado porque a extensão Chrome não tem a permissão de acesso a URLs de arquivos. Após o responsável habilitar a opção, enviar/extrair preservando as demais pastas, verificar `/piria/reservar/` e a proteção de `_app`, ativar o marcador e testar a conversa pública. Não publicar os pacotes antigos da coleta como parte deste ajuste.
