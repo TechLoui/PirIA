@@ -1,0 +1,209 @@
+.journey-page .discovery-section { padding-bottom: clamp(43px, 6vw, 79px); }
+.journey-page #partner-rail-hint { flex: none; color: var(--forest); font-size: .78rem; font-weight: 750; }
+.partner-rail-stage {
+  position: relative;
+  margin-inline: -13px;
+  padding-bottom: 15px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at 50% 78%, #c4cbb842, #fcfaf400 73%);
+}
+.journey-page .discover-results {
+  position: relative;
+  gap: 17px;
+  padding: 13px 13px 32px;
+  scroll-padding-inline: 13px;
+  scrollbar-width: none;
+}
+.journey-page .discover-results::-webkit-scrollbar { display: none; }
+.journey-page .discover-results.is-pannable { cursor: grab; }
+.journey-page .discover-results.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+.journey-page .discover-results.is-dragging * { cursor: grabbing; }
+.journey-page .discover-results:focus-visible { outline-offset: -3px; border-radius: 22px; }
+.journey-page .discover-results > .place-card {
+  flex-basis: clamp(226px, calc((100% - 42px) / 3.35), 350px);
+  overflow: visible;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.journey-page .discover-results > .place-card:hover { transform: none; }
+.place-card-surface {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e0e3d7;
+  border-radius: 19px;
+  background: #fffdfa;
+  box-shadow: 0 14px 25px #263d281b, 0 3px 6px #2c402712;
+  transform: perspective(1050px) translate3d(0, var(--card-drop, 0px), var(--card-depth, 0px)) rotateY(var(--card-tilt, 0deg));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .discover-results:not(.is-dragging) .place-card:hover .place-card-surface {
+    transform: perspective(1050px) translate3d(0, -6px, 0) rotateY(0deg);
+    box-shadow: 0 20px 32px #263d2826, 0 5px 11px #2c402714;
+    transition: transform .2s ease, box-shadow .2s ease;
+  }
+}
+.journey-page .discover-results .place-photo { aspect-ratio: 2 / 1; }
+.journey-page .discover-results .place-photo.is-context {
+  aspect-ratio: 2 / 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+}
+.journey-page .discover-results .place-photo.is-context::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: clamp(62px, 30%, 88px);
+  height: clamp(62px, 30vw, 78px);
+  background: var(--context-icon, url('/assets/piritur/icons/bussola.webp')) center / contain no-repeat;
+}
+.place-photo.is-context[data-category="hospedagem"] { --context-icon: url('/assets/piritur/icons/hospedagem.webp'); }
+.place-photo.is-context[data-category="gastronomia"] { --context-icon: url('/assets/piritur/icons/gastronomia.webp'); }
+.place-photo.is-context[data-category="passeios"] { --context-icon: url('/assets/piritur/icons/cachoeira.webp'); }
+.place-photo.is-context[data-category="compras"] { --context-icon: url('/assets/piritur/icons/artesanato.webp'); }
+.place-photo.is-context[data-category="servicos"] { --context-icon: url('/assets/piritur/icons/servicos.webp'); }
+.journey-page .discover-results .place-category-mark { display: none; }
+.journey-page .discover-results .place-identity { gap: 12px; }
+.journey-page .discover-results .place-brand { flex-basis: 56px; width: 56px; height: 56px; padding: 5px; border-radius: 11px; }
+.journey-page .discover-results .place-title { line-height: 1.2; overflow-wrap: break-word; }
+.journey-page .discover-results .place-body { padding: 17px 17px 19px; }
+.journey-page .discover-results .place-summary { margin-bottom: 16px; }
+.journey-page .discover-results .place-details { background: #f2f5ea; border-color: #dfe6d8; }
+.journey-page .discover-results .place-details:hover { background: var(--forest); color: white; border-color: var(--forest); }
+.partner-rail-meter {
+  position: relative;
+  width: min(150px, 38%);
+  height: 4px;
+  margin: 0 auto;
+  border-radius: 99px;
+  background: #dae0d2;
+}
+.partner-rail-meter span {
+  position: absolute;
+  inset-block: 0;
+  left: var(--rail-offset, 0%);
+  width: var(--rail-size, 20%);
+  border-radius: inherit;
+  background: #58705e;
+}
+
+.chapter-ribbon {
+  --ribbon-before: var(--cream);
+  --ribbon-after: #f8f2e8;
+  --ribbon-crop: polygon(0 2%, 14% 6%, 32% 7%, 51% 4%, 77% 0, 100% 4%, 100% 90%, 80% 96%, 58% 100%, 38% 98%, 17% 94%, 0 100%);
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  overflow: clip;
+  min-height: clamp(230px, 26vw, 363px);
+  background: linear-gradient(var(--ribbon-before) 50%, var(--ribbon-after) 50%);
+}
+.chapter-ribbon-media {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: #344c3b;
+  overflow: clip;
+  clip-path: var(--ribbon-crop);
+}
+.chapter-ribbon-media img { width: 100%; height: 100%; object-fit: cover; object-position: center 49%; }
+.chapter-ribbon-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, #172e2478, transparent 46%); }
+.cerrado-ribbon {
+  --ribbon-before: #f3f5e9;
+  --ribbon-after: var(--cream);
+  --ribbon-crop: polygon(0 5%, 18% 8%, 43% 3%, 65% 0, 87% 5%, 100% 9%, 100% 98%, 77% 92%, 55% 95%, 31% 100%, 11% 98%, 0 92%);
+  min-height: clamp(202px, 22vw, 315px);
+}
+.cerrado-ribbon .chapter-ribbon-media img { object-position: center 53%; }
+.chapter-ribbon-caption { position: relative; padding-bottom: clamp(25px, 4vw, 49px); }
+.chapter-ribbon-caption a {
+  display: inline-grid;
+  grid-template-columns: auto 16px;
+  gap: 0 13px;
+  padding: 9px 13px 8px;
+  border: 1px solid #fff9ec;
+  border-radius: 12px;
+  background: #fffdf4ef;
+  color: var(--forest-dark);
+  line-height: 1.45;
+  box-shadow: 0 8px 25px #12281a28;
+}
+.chapter-ribbon-caption span { font-weight: 800; font-size: .87rem; }
+.chapter-ribbon-caption small { grid-column: 1; color: #4a6150; font-size: .7rem; }
+.chapter-ribbon-caption svg { grid-column: 2; grid-row: 1 / span 2; align-self: center; width: 16px; height: 16px; }
+.chapter-ribbon-caption a:hover { background: white; }
+.cerrado-ribbon .chapter-ribbon-caption { text-align: right; }
+.cerrado-ribbon .chapter-ribbon-caption a { text-align: left; }
+.culture-fold::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: clamp(14px, 3vw, 42px);
+  background: #f3f5e9;
+  clip-path: polygon(0 24%, 21% 57%, 45% 69%, 69% 45%, 87% 22%, 100% 5%, 100% 100%, 0 100%);
+  pointer-events: none;
+}
+.culture-fold .culture-study { z-index: 0; bottom: -18%; }
+.culture-fold .fold-photo { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .chapter-ribbon-media img {
+      animation: ribbon-camera linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% exit 100%;
+    }
+    .motion-ready [data-paint]:is(.story-fold, .journey-faq, .partner-invite) > .paint-image {
+      visibility: visible;
+      animation: ribbon-pigment linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 88%;
+      mask-image:
+        radial-gradient(ellipse at 48% 55%, #000 max(0%, calc(var(--pigment-spread) - 24%)), transparent var(--pigment-spread)),
+        radial-gradient(ellipse at 68% 36%, #000 max(0%, calc(var(--pigment-spread) - 47%)), transparent max(0%, calc(var(--pigment-spread) - 23%)));
+    }
+    .motion-ready :is(.fold-copy, .fold-visual, .faq-intro, .faq-list, .partner-invite-copy)[data-reveal] {
+      opacity: 1;
+      translate: none;
+      transition: none;
+      animation: fold-scroll linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% entry 89%;
+    }
+    .culture-fold .fold-copy, .nature-fold .fold-visual, .faq-intro, .partner-invite-copy { --chapter-slide-x: -26px; }
+    .culture-fold .fold-visual, .nature-fold .fold-copy, .faq-list { --chapter-slide-x: 26px; }
+  }
+}
+@keyframes ribbon-camera {
+  from { transform: scale(1.13) translateY(-3%); }
+  to { transform: scale(1.13) translateY(3%); }
+}
+@keyframes ribbon-pigment {
+  from { --pigment-spread: 11%; opacity: .25; filter: blur(6px) saturate(.55); }
+  to { --pigment-spread: 123%; filter: var(--paint-finish, none); }
+}
+@keyframes fold-scroll {
+  from { opacity: .42; transform: translate(var(--chapter-slide-x, 0px), 24px) scale(.98); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 630px) {
+  .partner-rail-stage { margin-inline: -7px; }
+  .journey-page .discover-results { padding-inline: 7px; scroll-padding-inline: 7px; gap: 13px; }
+  .journey-page .discover-results > .place-card { flex-basis: min(83%, 320px); }
+  .journey-page #partner-rail-hint { font-size: .68rem; }
+  .chapter-ribbon { min-height: 205px; }
+  .cerrado-ribbon { min-height: 180px; }
+  .cerrado-ribbon .chapter-ribbon-caption { text-align: left; }
+  .culture-fold .fold-copy, .nature-fold .fold-visual, .faq-intro, .partner-invite-copy { --chapter-slide-x: -12px; }
+  .culture-fold .fold-visual, .nature-fold .fold-copy, .faq-list { --chapter-slide-x: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .place-card-surface { transform: none; }
+}

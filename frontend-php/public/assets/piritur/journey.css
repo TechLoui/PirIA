@@ -116,11 +116,6 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .partner-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
 .partner-heading h2 { font-size: clamp(29px, 4vw, 48px); }
 .journey-page .discovery-section .discover-results-top { margin: 4px 0 0; }
-.rail-controls { display: flex; gap: 7px; }
-.rail-button { display: grid; width: 43px; height: 43px; place-items: center; border: 1px solid #d6ddcd; border-radius: 50%; background: var(--paper); color: var(--forest); padding: 0; }
-.rail-button svg { width: 18px; height: 18px; display: block; }
-.rail-button:hover:not(:disabled) { background: var(--forest); color: white; }
-.rail-button:disabled { cursor: default; }
 .journey-page .discover-results {
   display: flex; align-items: stretch; gap: 16px; min-height: 65px; overflow-x: auto; overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #b6c5b4 transparent; padding-block: 8px 17px;
@@ -275,8 +270,6 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
   .partner-heading { gap: 7px; }
   .partner-heading h2 { font-size: 25px; }
   .journey-page .discovery-section .discover-results-top p { font-size: .76rem; }
-  .rail-controls { gap: 4px; }
-  .rail-button { width: 40px; height: 40px; }
   .journey-page .discover-results { gap: 10px; }
   .journey-page .discover-results > .place-card { flex-basis: min(79%, 310px); }
   .fold-layout, .faq-layout { grid-template-columns: 1fr; gap: 24px; }

@@ -151,6 +151,7 @@
     function renderCard(business) {
       const card = node('article', 'place-card');
       card.dataset.category = business.category;
+      const surface = node('div', 'place-card-surface');
       const body = node('div', 'place-body');
       const heading = node('h3', 'place-title', cardName(business.name));
       heading.setAttribute('aria-label', business.name);
@@ -172,7 +173,8 @@
       button.setAttribute('aria-haspopup', 'dialog');
       button.addEventListener('click', () => openDetail(business, button));
       body.append(button);
-      card.append(photoFigure(business), body);
+      surface.append(photoFigure(business), body);
+      card.append(surface);
       return card;
     }
 
