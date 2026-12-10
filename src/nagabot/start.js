@@ -68,7 +68,11 @@ const resumeWhatsApp = async () => {
     else console.warn('A conexão do WhatsApp precisa ser conferida na central.');
   }
 };
-server.once('listening', () => { void resumeWhatsApp(); void tenantWhatsApp.resume().catch(() => { console.warn('Confira as conexões dos clientes na central.'); }); });
+server.once('listening', () => {
+  // Warm the public catalogue without spending model usage or sending messages.
+  if (!demo && publicChat.status().available) void publicChat.warm().catch(() => { console.warn('O catálogo público será consultado novamente na próxima conversa.'); });
+  void resumeWhatsApp(); void tenantWhatsApp.resume().catch(() => { console.warn('Confira as conexões dos clientes na central.'); });
+});
 let dispatching = false;
 const dispatchTimer = setInterval(() => {
   if (dispatching) return;

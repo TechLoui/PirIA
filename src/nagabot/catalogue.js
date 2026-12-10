@@ -193,6 +193,12 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
+    // Internal readers share one consistent snapshot instead of scanning the
+    // entire city once for each pagination page. This is not an HTTP endpoint.
+    async listPublicSnapshot() {
+      const [records, partners] = await Promise.all([read(), readPartners()]);
+      return records.filter(value => value.publicationStatus === 'published').map(value => publicBusiness(value, partners.get(value.tenantId)));
+    },
     async getPublic(id) {
       assertId(id, 'Empresa');
       const record = (await read()).find(value => value.id === id && value.publicationStatus === 'published');

@@ -14,6 +14,11 @@ const catalogue={tiposClientes:[{id:'adult',nome:'Adulto',perguntarIdade:false},
 const agenda={mes:'2026-12',dias:{'2026-12-12':{brunch:['09:00','11:00'],trail:['']}},vagas:{'2026-12-12':{brunch:{'09:00':2,'11:00':4},trail:{'':null}}}};
 const crm = partnerStatus => ({id:tid,tenantId:tid,personType:'pj',stage:'active',partnerStatus,isFeatured:false,paymentMethod:'not_defined',legalName:'',contactName:'',email:'',phone:'',nextContactDate:'',notes:'',sealedDocument:null,documentVersion:'',documentMasked:''});
 const input={businessId:bid,offerId:'combo',offerType:'combo',date:'2026-12-12',participants:{adult:2,child:1,free:1},ages:{child:[8],free:[0]}};
+test('warming the consistent internal snapshot spends no model calls and avoids repeated city pagination',async()=>{
+ let reads=0,models=0;
+ const chat=createConfiguredPublicChat({demo:true,budget:createMemoryPublicChatBudget({demo:true}),env:{PIRIA_DEEPSEEK_API_KEY:'test-public-deepseek'},catalogue:{listPublic:async()=>{throw Error('Pagination should not run');},listPublicSnapshot:async()=>{reads++;return[{id:bid,name:'Santuário Vagafogo',category:'passeios',website:'https://vagafogo.com.br/',summary:'Brunch e trilha.',tags:[],sources:[]}];}},fetchImpl:async()=>{models++;return new Response(JSON.stringify({choices:[{message:{content:'Conheça a Vagafogo.'}}]}),{headers:{'content-type':'application/json'}});}});
+ await chat.warm();assert.equal(reads,1);assert.equal(models,0);await chat.chat({message:'Vagafogo',requestId:'snapshot-test-001'});assert.equal(reads,1);assert.equal(models,1);
+});
 async function fixture(overrides={}) {
  const repository=createMemoryRepository(),requests=[];
  await repository.createTenant({id:tid,name:'Santuário Vagafogo',mode:'experiencias',status:'active',modules:{checkout:true},catalogueBusinessId:bid,businessProfile:{status:'published',version:'v1',website:'https://vagafogo.com.br/'},externalCheckout:{provider:'vagafogo',enabled:true,version:'connection1'}});

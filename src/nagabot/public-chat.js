@@ -107,7 +107,12 @@ export function createConfiguredPublicChat({ catalogue, booking, experiences, kn
     pending = (async () => {
       const records = [], seen = new Set();
       let total;
-      for (let page = 1; page <= 50; page++) {
+      if (typeof catalogue.listPublicSnapshot === 'function') {
+        const rows = await catalogue.listPublicSnapshot();
+        if (!Array.isArray(rows) || rows.length > 5000) throw unavailable();
+        total = rows.length;
+        for (const raw of rows) { const record = publicSource(raw); if (record && !seen.has(record.id)) { records.push(record); seen.add(record.id); } }
+      } else for (let page = 1; page <= 50; page++) {
         const result = await catalogue.listPublic({ page: String(page), pageSize: '100' });
         if (!Array.isArray(result?.businesses) || result.businesses.length > 100 || !Number.isInteger(result.total) || result.total < 0 || result.total > 5000 || !Number.isInteger(result.pages) || result.pages !== Math.ceil(result.total / 100)) throw unavailable();
         total ??= result.total;
@@ -135,6 +140,7 @@ export function createConfiguredPublicChat({ catalogue, booking, experiences, kn
     try { return await pending; } finally { pending = undefined; }
   };
   return {
+    warm: () => load().then(() => undefined),
     status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: Number.isInteger(dailyLimit) ? dailyLimit : 0, resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
     async chat(raw) {
       const input = validatePublicChatInput(raw);

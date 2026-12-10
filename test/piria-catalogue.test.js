@@ -11,6 +11,12 @@ import { createNagabotAuth } from '../src/nagabot/auth.js';
 import { createVault } from '../src/nagabot/vault.js';
 
 const business = (id = 'pousada-oficial', patch = {}) => ({ id, name: 'Pousada da Serra', category: 'hospedagem', summary: 'Hospedagem em Pirenópolis com informações confirmadas no site oficial.', city: 'Pirenópolis', state: 'GO', website: 'https://pousada.example/', sources: [{ url: 'https://pousada.example/contato', title: 'Site oficial', checkedAt: '2026-12-02' }], verifiedAt: '2026-12-02', publicationStatus: 'published', ...patch });
+test('the internal city snapshot equals the public paginated projection and excludes drafts and private fields',async()=>{
+ const repository=createMemoryRepository();let reads=0;const list=repository.listBusinesses;repository.listBusinesses=async()=>{reads++;return list();};
+ const catalogue=createCatalogueService({repository,seed:[business('a'),business('b',{publicationStatus:'draft'}),business('c')]});
+ const rows=await catalogue.listPublicSnapshot(),page=await catalogue.listPublic({pageSize:'100'});
+ assert.deepEqual(rows,page.businesses);assert.equal(rows.length,2);assert.equal(reads,1);assert.ok(rows.every(r=>r.publicationStatus===undefined&&r.updatedBy===undefined));
+});
 async function fixture({ seed = [business()], now } = {}) {
   const repository = createMemoryRepository();
   await repository.putUser('admin', { uid: 'admin', platformRole: 'superadmin', status: 'active', memberships: {} });
