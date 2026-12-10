@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import {serraReservationUrl} from './serra-checkout.js';
 import { businessCoordinates, coordinates, mapsLink, directionsLink, straightLineMeters, distanceLabel, mediaIntent, chooseBusinesses, travelMode, fold } from './city-navigation.js';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
@@ -14,7 +15,8 @@ function answerText(result) {
     if (source) links.push(`${clean(row.title, 180)} — ${source}${row.id ? '\nRef.: ' + clean(row.id, 128) : ''}`);
   }
   for (const row of (result.sources || []).slice(0, 3)) {
-    const booking = safeUrl(row.booking?.reservationUrl);
+    let booking = safeUrl(row.booking?.reservationUrl);
+    if(row.id==='diretorio-pousada-serra-do-jua'&&row.booking?.trustedExternalCheckout===true&&booking==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua'&&result.availability?.businessId===row.id)booking=serraReservationUrl('https://piritur.com.br',row.id,Object.fromEntries(['arrival','departure','adults','kids','ages'].map(k=>[k,result.availability[k]])));
     const channels = [booking ? `Motor oficial: ${booking}` : '', safeUrl(row.website) ? `Site: ${safeUrl(row.website)}` : '', safeUrl(row.instagram) ? `Instagram: ${safeUrl(row.instagram)}` : '', row.name ? `Mapa: ${mapsLink(row)}` : ''].filter(Boolean);
     if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
   }

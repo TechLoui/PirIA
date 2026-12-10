@@ -135,16 +135,18 @@ final class ChatGateway
             'isPartner' => ($raw['isPartner'] ?? false) === true];
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
         $booking = $raw['booking'] ?? null;
-        if ($result['isPartner'] && $result['category'] === 'hospedagem' && is_array($booking) && !array_is_list($booking)
+        $trustedExternal=is_array($booking)&&($booking['trustedExternalCheckout']??false)===true&&($booking['testOnly']??false)===true&&$result['id']==='diretorio-pousada-serra-do-jua';
+        if (($result['isPartner']||$trustedExternal) && $result['category'] === 'hospedagem' && is_array($booking) && !array_is_list($booking)
             && ($booking['confirmationMode'] ?? '') === 'external_motor' && is_bool($booking['availabilityQueryAvailable'] ?? null)) {
             $url = self::safeUrl($booking['reservationUrl'] ?? '');
             $parts = parse_url($url); $website = parse_url($result['website']);
             $host = strtolower($parts['host'] ?? '');
             // The upstream is fixed, but booking destinations are still tied to the
             // published official site or the supported external motor.
-            if ($url !== '' && !isset($parts['port']) && (str_ends_with($host, '.artaxnet.com')
-                || ($host !== '' && $host === strtolower($website['host'] ?? '') && !isset($website['port'])))) {
-                $result['booking'] = ['reservationUrl' => $url, 'availabilityQueryAvailable' => $booking['availabilityQueryAvailable'], 'confirmationMode' => 'external_motor'];
+            $externalUrl='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua';
+            if ($url !== '' && !isset($parts['port']) && (($trustedExternal&&$url===$externalUrl)||($result['isPartner']&&(str_ends_with($host, '.artaxnet.com')
+                || ($host !== '' && $host === strtolower($website['host'] ?? '') && !isset($website['port'])))))) {
+                $result['booking'] = ['reservationUrl' => $url, 'availabilityQueryAvailable' => $booking['availabilityQueryAvailable'], 'confirmationMode' => 'external_motor',...($trustedExternal?['trustedExternalCheckout'=>true,'testOnly'=>true]:[])];
             }
         }
         return $result;

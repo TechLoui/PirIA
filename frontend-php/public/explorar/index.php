@@ -51,7 +51,7 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
-  <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
+  <script defer src="/piria/assets/assistant.js?v=piritur-serra-checkout-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=12"></script>
 </head>

@@ -1,0 +1,16 @@
+.git
+node_modules/
+.env*
+.tools/
+.nagabot/
+.agente/
+.reservapiri/
+frontend-php/
+output/
+docs/
+test/
+*.log
+*.zip
+*.pem
+*.key
+*service-account*.json

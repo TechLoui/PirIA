@@ -147,8 +147,9 @@
     return { article, content };
   }
   function motorUrl(source){
-    if(source?.isPartner!==true||source.category!=='hospedagem'||source.booking?.confirmationMode!=='external_motor')return '';
+    if((source?.isPartner!==true&&source?.booking?.trustedExternalCheckout!==true)||source.category!=='hospedagem'||source.booking?.confirmationMode!=='external_motor')return '';
     const href=https(source.booking.reservationUrl);if(!href)return '';
+    if(source.id==='diretorio-pousada-serra-do-jua'&&source.booking.trustedExternalCheckout===true&&source.booking.testOnly===true&&href==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua')return href;
     try{const url=new URL(href),official=new URL(https(source.website));return !url.port&&(url.origin===official.origin||url.hostname.endsWith('.artaxnet.com'))?url.href:'';}catch{return '';}
   }
   function addAvailability(content,availability,sources){
@@ -156,11 +157,11 @@
     const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
     if(!url||availability.reservationUrl!==url||availability.currency!=='BRL'||!Array.isArray(availability.rates)||availability.rates.length>4||!/^\d{4}-\d{2}-\d{2}$/.test(availability.arrival||'')||!/^\d{4}-\d{2}-\d{2}$/.test(availability.departure||'')||!Number.isFinite(Date.parse(availability.checkedAt)))return '';
     const date=value=>value.split('-').reverse().join('/'),quote=node('section','assistant-quote');
-    quote.append(node('span','assistant-partner-label','Parceiro PiriTur'),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
+    quote.append(node('span','assistant-partner-label',source.booking?.testOnly?'Teste técnico de integração':'Parceiro PiriTur'),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
     for(const rate of availability.rates){if(!Number.isSafeInteger(rate.totalCents)||rate.totalCents<1||rate.totalCents>100000000||typeof rate.roomName!=='string'||typeof rate.rateplanName!=='string')return '';const row=node('div','assistant-quote-rate');row.append(node('span','',rate.roomName.slice(0,160)),node('strong','',new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(rate.totalCents/100)),node('small','',rate.rateplanName.slice(0,160)+' · total da estadia'));quote.append(row);}
     if(!availability.rates.length)quote.append(node('p','','A consulta não retornou opções para este período.'));
     quote.append(node('p','assistant-quote-notice','Consulta realizada às '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date(availability.checkedAt))+'. Valores e vagas podem mudar; confirme no motor oficial.'));
-    const action=node('a','assistant-booking-link','Continuar no motor de reservas');action.href=url;action.target='_blank';action.rel='noopener noreferrer';quote.append(action);content.append(quote);return availability.businessId;
+    const action=node('a','assistant-booking-link','Continuar no motor de reservas');const destination=new URL(url);if(source.booking?.trustedExternalCheckout===true)for(const key of ['arrival','departure','adults','kids','ages'])destination.searchParams.set(key,Array.isArray(availability[key])?JSON.stringify(availability[key]):String(availability[key]));action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';quote.append(action);content.append(quote);return availability.businessId;
   }
   function addSources(content, sources,quotedId='') {
     if (!Array.isArray(sources)) return;

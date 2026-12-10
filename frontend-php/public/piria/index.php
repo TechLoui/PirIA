@@ -69,7 +69,7 @@ $questions = [
   <link rel="stylesheet" href="assets/circuits.css?v=1">
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
-  <script src="assets/assistant.js?v=piritur-booking-1" defer></script>
+  <script src="assets/assistant.js?v=piritur-serra-checkout-1" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>

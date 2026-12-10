@@ -13,6 +13,7 @@ import { createProfileAiRevisionService } from './profile-ai-revisions.js';
 import { createPlatformBillingService } from './billing.js';
 import { createConfiguredPublicChat } from './public-chat.js';
 import { createPublicBookingService } from './public-booking.js';
+import { createSerraCheckoutService } from './serra-checkout.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -42,7 +43,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const service = createNagabotService({ repository, vault, adapters, publicUrl });
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
-  const publicBooking = createPublicBookingService({ repository, pms: tenantPms });
+  const tenantPublicBooking = createPublicBookingService({ repository, pms: tenantPms });
+  const serraCheckout=createSerraCheckoutService({repository,env:publicChatOptions.env||process.env,publicUrl:'https://piritur.com.br'});
+  const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await tenantPublicBooking.describe(ids),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
   const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, knowledge: ambassadors });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
@@ -226,6 +229,13 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPartners(req.query)); }));
   publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
+  publicCatalogue.get('/checkout/start',rateLimit({windowMs:60000,limit:12,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{
+    res.set('Cache-Control','no-store');
+    if(Object.keys(req.query).some(key=>!['businessId','arrival','departure','adults','kids','ages'].includes(key))||['businessId','arrival','departure','adults','kids','ages'].some(key=>typeof req.query[key]!=='string'))return res.status(422).json({code:'CHECKOUT_INPUT_INVALID',error:'Confira os dados da estadia.'});
+    let ages;try{ages=JSON.parse(req.query.ages);}catch{return res.status(422).json({code:'CHECKOUT_INPUT_INVALID',error:'Confira as idades.'});}
+    if(!/^[1-9]\d?$/.test(req.query.adults)||!/^\d{1,2}$/.test(req.query.kids))return res.status(422).json({code:'CHECKOUT_INPUT_INVALID',error:'Confira a quantidade de hóspedes.'});
+    res.json(await serraCheckout.start({businessId:req.query.businessId,arrival:req.query.arrival,departure:req.query.departure,adults:Number(req.query.adults),kids:Number(req.query.kids),ages}));
+  }));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
   publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));
