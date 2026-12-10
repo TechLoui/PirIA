@@ -1,4 +1,6 @@
 /* One scroll rhythm connects the artwork, paper edges and foreground content. */
+@property --entry-progress { syntax: '<number>'; inherits: true; initial-value: 1; }
+@property --chapter-bloom { syntax: '<percentage>'; inherits: false; initial-value: 8%; }
 .journey-page main { isolation: isolate; }
 .journey-page :is(.story-fold, .pc-section, .journey-faq, .travel-footer) { border-block: 0; }
 .chapter-edge {
@@ -99,21 +101,31 @@
     transition: none;
   }
   body.journey-motion-ready .journey-entry:not(:focus-within) {
-    opacity: var(--entry-opacity, 1);
-    transform: translate3d(var(--entry-x, 0px), var(--entry-y, 0px), 0);
+    --entry-progress: 0;
+    opacity: 0;
+    transform: translate3d(var(--entry-x, 0px), var(--entry-y, 24px), 0);
+    transition: opacity var(--entry-duration, 1350ms) cubic-bezier(.22,.61,.36,1),
+      transform var(--entry-duration, 1350ms) cubic-bezier(.22,.61,.36,1),
+      --entry-progress var(--entry-duration, 1350ms) cubic-bezier(.22,.61,.36,1);
+    transition-delay: var(--entry-delay, 0ms);
   }
+  body.journey-motion-ready .journey-entry.has-entered { --entry-progress: 1; opacity: 1; transform: none; }
+  body.journey-motion-ready .journey-entry:focus-within { --entry-progress: 1; opacity: 1; transform: none; transition-delay: 0ms; }
+  body.journey-motion-ready.journey-page .discover-results > .place-card { animation: none; }
   .journey-motion-ready .hero-art { transform: translate3d(0, var(--scene-bg-y, 0px), 0) scale(1.08); }
   .journey-motion-ready .journey-intro { translate: 0 var(--hero-drift, 0px); }
   body.journey-motion-ready [data-paint]:is(.story-fold, .journey-faq, .partner-invite) > .paint-image {
     visibility: visible;
     animation: none;
-    opacity: .98;
+    opacity: .16;
     filter: var(--paint-finish);
     transform: translate3d(0, var(--scene-bg-y, 0px), 0) scale(1.12);
     mask-image:
-      radial-gradient(ellipse at 38% 48%, #000 max(0%, calc(var(--scene-pigment, 126%) - 25%)), transparent var(--scene-pigment, 126%)),
-      radial-gradient(ellipse at 76% 62%, #000 max(0%, calc(var(--scene-pigment, 126%) - 47%)), transparent max(0%, calc(var(--scene-pigment, 126%) - 19%)));
+      radial-gradient(ellipse at 38% 48%, #000 max(0%, calc(var(--chapter-bloom) - 25%)), transparent var(--chapter-bloom)),
+      radial-gradient(ellipse at 76% 62%, #000 max(0%, calc(var(--chapter-bloom) - 47%)), transparent max(0%, calc(var(--chapter-bloom) - 19%)));
   }
+  body.journey-motion-ready [data-paint].has-scene-arrived:is(.story-fold, .journey-faq, .partner-invite) > .paint-image { animation: chapter-watercolor-in 2800ms both cubic-bezier(.22,.61,.36,1); }
+  .journey-motion-ready .chapter-ribbon.has-scene-arrived .chapter-ribbon-media { animation: chapter-photo-in 1900ms both cubic-bezier(.22,.61,.36,1); }
   .journey-motion-ready .chapter-ribbon-media img {
     transform: translate3d(0, var(--scene-ribbon-y, 0px), 0) scale(1.19);
   }
@@ -121,25 +133,28 @@
     transform: translate3d(var(--edge-drift, 0px), 0, 0) scaleY(var(--edge-stretch, 1));
     transform-origin: bottom;
   }
-  .journey-motion-ready .fold-photo {
+  .journey-motion-ready .fold-photo,
+  body.journey-motion-ready .fold-photo:hover {
     --photo-direction: 1;
     transform: perspective(1100px) translate3d(0, var(--scene-photo-y, 0px), 0)
-      rotateY(calc((1 - var(--entry-progress, 1)) * -16deg * var(--photo-direction)))
+      rotateY(calc((1 - var(--entry-progress, 1)) * -9deg * var(--photo-direction)))
       rotate(calc(3deg * var(--photo-direction) + var(--scene-photo-turn, 0deg)))
-      scale(calc(.9 + var(--entry-progress, 1) * .1));
+      scale(calc(.96 + var(--entry-progress, 1) * .04));
     box-shadow: 0 24px 55px #233b2c2b, 0 4px 8px #233b2c12;
+    transition: translate .45s ease, box-shadow .45s ease;
   }
   .journey-motion-ready .nature-fold .fold-photo { --photo-direction: -1; }
   .journey-motion-ready .fold-study { translate: var(--scene-study-x, 0px) var(--scene-study-y, 0px); }
   .journey-motion-ready .companion-mascot {
     transform: translate3d(0, var(--scene-photo-y, 0px), 0) rotate(var(--scene-photo-turn, 0deg));
-    mask-image: radial-gradient(ellipse at 50% 45%, #000 max(0%, calc(var(--scene-pigment, 126%) - 28%)), transparent var(--scene-pigment, 126%));
+    mask-image: none;
   }
   .journey-motion-ready .fold-icon {
-    animation: chapter-icon-float 6s ease-in-out infinite;
+    animation: chapter-icon-float 7.5s ease-in-out infinite;
+    animation-delay: calc(var(--entry-delay, 0ms) + 1600ms);
     animation-play-state: paused;
   }
-  .journey-motion-ready .is-scene-visible .fold-icon { animation-play-state: running; }
+  .journey-motion-ready .is-scene-visible .fold-icon.has-entered { animation-play-state: running; }
   .journey-motion-ready .pc-image > img { transition: transform .7s cubic-bezier(.2,.65,.3,1); }
   .journey-motion-ready .pc-slide[data-pc-active="true"] .pc-image > img { transform: scale(1.035); }
   .journey-motion-ready .pc-slide:hover .pc-image > img { transform: scale(1.065); }
@@ -156,9 +171,14 @@
   }
 }
 @keyframes chapter-icon-float { 50% { translate: 0 -9px; rotate: -5deg; } }
+@keyframes chapter-watercolor-in {
+  from { --chapter-bloom: 8%; opacity: .16; }
+  to { --chapter-bloom: 130%; opacity: .98; }
+}
+@keyframes chapter-photo-in { from { opacity: .2; clip-path: inset(9% 0 9%); } to { opacity: 1; clip-path: inset(0); } }
 @keyframes faq-answer-in { from { opacity: 0; translate: 0 -6px; } to { opacity: 1; translate: none; } }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .journey-motion-ready .fold-photo:hover { transform: perspective(1100px) translate3d(0, calc(var(--scene-photo-y, 0px) - 8px), 0) rotate(0deg); transition: transform .3s ease; }
+  body.journey-motion-ready .fold-photo:hover { translate: 0 -5px; }
 }
 @media (max-width: 600px) {
   .chapter-edge { height: 73px; }

@@ -259,9 +259,3 @@
   .journey-page .travel-footer .footer-company-access { font-size: .72rem; }
   .journey-page .travel-footer .footer-bottom { display: grid; align-items: start; justify-items: start; gap: 10px; padding: 23px 0 101px; font-size: .71rem; text-align: left; }
 }
-@media (prefers-reduced-motion: no-preference) {
-  .journey-motion-ready .travel-footer.is-scene-visible .footer-main > * { animation: footer-arrival .7s both cubic-bezier(.2,.65,.3,1); }
-  .journey-motion-ready .travel-footer.is-scene-visible .footer-links { animation-delay: .08s; }
-  .journey-motion-ready .travel-footer.is-scene-visible .footer-enrollment { animation-delay: .16s; }
-}
-@keyframes footer-arrival { from { opacity: .3; translate: 0 18px; } to { opacity: 1; translate: none; } }

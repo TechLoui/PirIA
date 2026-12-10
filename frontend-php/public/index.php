@@ -86,10 +86,10 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/journey.css?v=12">
+  <link rel="stylesheet" href="/assets/piritur/journey.css?v=13">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/motion.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=5">
+  <link rel="stylesheet" href="/assets/piritur/motion.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=10"></script>
@@ -97,7 +97,7 @@ function paintedEdge(): void { ?>
   <script defer src="/assets/piritur/journey.js?v=6"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
-  <script defer src="/assets/piritur/motion.js?v=2"></script>
+  <script defer src="/assets/piritur/motion.js?v=3"></script>
 </head>
 <body class="journey-page">
   <a class="skip-link" href="#hero-question">Pular para a busca</a>

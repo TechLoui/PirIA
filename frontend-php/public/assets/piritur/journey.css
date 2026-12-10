@@ -80,7 +80,7 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .hero-discover-link:hover { background: #fff; }
 .hero-discover-link svg { width: 16px; height: 16px; }
 .hero-rotating .hero-painting:not([hidden]) {
-  animation: hero-watercolor 10.4s linear both;
+  animation: hero-watercolor 14.4s linear both;
   mask-image:
     radial-gradient(ellipse at 62% 56%, #000 max(0%, calc(var(--pigment-spread) - 25%)), transparent var(--pigment-spread)),
     radial-gradient(ellipse at 40% 38%, #000 max(0%, calc(var(--pigment-spread) - 39%)), transparent max(0%, calc(var(--pigment-spread) - 16%)));
