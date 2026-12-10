@@ -2291,5 +2291,6 @@
     }
   ],
   "archived": 13,
-  "publicationPolicy": "open-directory-v1"
+  "publicationPolicy": "open-directory-v1",
+  "publicChannelsEnriched": 166
 }

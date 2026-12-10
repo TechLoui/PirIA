@@ -13,6 +13,15 @@ require_once $source;
 use PiriTour\CatalogueGateway;
 use PiriTour\CatalogueError;
 function h(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function publicChannelLinks(array $business): string {
+    $links = [];
+    if ($business['website'] !== '') $links[] = ['Site ↗', $business['website'], 'Site de ' . $business['name']];
+    if ($business['instagram'] !== '' && in_array(strtolower((string) parse_url($business['instagram'], PHP_URL_HOST)), ['instagram.com', 'www.instagram.com'], true)) $links[] = ['Instagram ↗', $business['instagram'], 'Instagram de ' . $business['name']];
+    if (!$links) return '';
+    $html = '<div class="place-public-channels">';
+    foreach ($links as [$label, $url, $description]) $html .= '<a class="place-channel-link" href="' . h($url) . '" target="_blank" rel="noopener noreferrer" aria-label="' . h($description) . '">' . h($label) . '</a>';
+    return $html . '</div>';
+}
 $categories = ['' => ['Todos os lugares', 'bussola'], 'hospedagem' => ['Onde ficar', 'hospedagem'], 'gastronomia' => ['Onde comer', 'gastronomia'], 'passeios' => ['O que fazer', 'cachoeira'], 'compras' => ['Arte e compras', 'artesanato'], 'servicos' => ['Serviços locais', 'servicos']];
 $payload = null; $error = '';
 try {
@@ -39,10 +48,10 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=13">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
-  <link rel="stylesheet" href="/assets/piritur/directory.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=11"></script>
+  <script defer src="/assets/piritur/explore.js?v=12"></script>
 </head>
 <body class="journey-page directory-page">
   <a class="skip-link" href="#discover-query">Pular para a busca</a>
@@ -78,7 +87,7 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
       <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite"><?= h($error ?: ('Explore os ' . number_format($payload['total'] ?? 0, 0, ',', '.') . ' lugares desta seleção.')) ?></p><span id="discover-total"><?= number_format($payload['total'] ?? 0, 0, ',', '.') ?> lugares</span></div>
       <div class="discover-results directory-grid" id="discover-results" data-catalogue-audience="all" aria-busy="false">
         <?php foreach ($payload['businesses'] ?? [] as $business): ?>
-        <article class="place-card" data-category="<?= h($business['category']) ?>"><div class="place-card-surface"><figure class="place-photo directory-placeholder"><img src="/assets/piritur/icons/<?= h($categories[$business['category']][1]) ?>.webp" alt="" width="128" height="128" loading="lazy"></figure><div class="place-body"><p class="place-category"><?= h($categories[$business['category']][0]) ?></p><h3 class="place-title"><?= h($business['name']) ?></h3><p class="place-summary"><?= h($business['summary']) ?></p><p class="place-locality"><?= h($business['address']) ?></p><?php if ($business['phone']): ?><p><?= h($business['phone']) ?></p><?php endif; ?><noscript><?php foreach (array_slice($business['sources'], 0, 1) as $link): ?><a class="place-details" href="<?= h($link['url']) ?>" target="_blank" rel="noopener noreferrer">Ver informações ↗</a><?php endforeach; ?></noscript></div></div></article>
+        <article class="place-card" data-category="<?= h($business['category']) ?>"><div class="place-card-surface"><figure class="place-photo directory-placeholder"><img src="/assets/piritur/icons/<?= h($categories[$business['category']][1]) ?>.webp" alt="" width="128" height="128" loading="lazy"></figure><div class="place-body"><p class="place-category"><?= h($categories[$business['category']][0]) ?></p><h3 class="place-title"><?= h($business['name']) ?></h3><p class="place-summary"><?= h($business['summary']) ?></p><p class="place-locality"><?= h($business['address']) ?></p><?php if ($business['phone']): ?><p><?= h($business['phone']) ?></p><?php endif; ?><?= publicChannelLinks($business) ?><noscript><?php foreach (array_slice($business['sources'], 0, 1) as $link): ?><a class="place-details" href="<?= h($link['url']) ?>" target="_blank" rel="noopener noreferrer">Ver informações ↗</a><?php endforeach; ?></noscript></div></div></article>
         <?php endforeach; ?>
       </div>
       <div class="discover-empty" id="discover-empty" hidden><h3>Nenhum lugar nesta seleção.</h3><p>Tente outro nome ou escolha uma categoria diferente.</p><a class="button button-outline" href="/explorar/">Ver todos os lugares</a></div>

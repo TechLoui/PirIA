@@ -50,6 +50,9 @@
 .directory-page .place-summary { color: #687963; line-height: 1.55; font-size: .88rem; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin: 0; }
 .directory-page .place-locality { font-size: .75rem; color: #7b816c; line-height: 1.5; margin: 0; }
 .directory-page .place-details { margin-top: auto; }
+.place-public-channels { display: flex; gap: 18px; flex-wrap: wrap; padding-block: 3px 8px; }
+.place-channel-link { color: #925133; font-size: .76rem; font-weight: 650; text-decoration: none; border-bottom: 1px solid #cdbda1; padding-bottom: 2px; }
+.place-channel-link:hover { color: #263f31; border-color: currentColor; }
 .place-partner-label { font-size: .64rem; align-self: start; color: #5d723e; background: #eef3e4; padding: 5px 9px; border-radius: 6px; }
 .directory-page .place-tags { margin-bottom: 10px; }
 .directory-page .place-tag { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }

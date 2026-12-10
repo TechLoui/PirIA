@@ -31,5 +31,6 @@
     "lote6-existing-revisions.json",
     "lote7-hospedagem-revisions.json"
   ],
-  "publicationPolicy": "open-publication-policy.json"
+  "publicationPolicy": "open-publication-policy.json",
+  "publicChannels": ["lote9-public-channels.json"]
 }

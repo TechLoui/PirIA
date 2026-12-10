@@ -109,10 +109,10 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=3">
-  <link rel="stylesheet" href="/assets/piritur/directory.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=11"></script>
+  <script defer src="/assets/piritur/explore.js?v=12"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>
   <script defer src="/assets/piritur/journey.js?v=7"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=2"></script>

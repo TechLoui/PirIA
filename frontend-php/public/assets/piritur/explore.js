@@ -173,6 +173,17 @@
         tags.forEach(tag => list.append(node('li', 'place-tag', tag)));
         body.append(list);
       }
+      if (directoryMode) {
+        const channels = node('div', 'place-public-channels');
+        const instagram = httpsUrl(business.instagram);
+        const available = [['Site ↗', business.website, 'Site de ' + business.name]];
+        if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) available.push(['Instagram ↗', instagram, 'Instagram de ' + business.name]);
+        for (const [label, href, description] of available) {
+          const link = externalLink(label, href, 'place-channel-link');
+          if (link) { link.setAttribute('aria-label', description); channels.append(link); }
+        }
+        if (channels.children.length) body.append(channels);
+      }
       const button = node('button', 'place-details', 'Conhecer');
       button.type = 'button';
       button.setAttribute('aria-label', 'Conhecer ' + business.name);

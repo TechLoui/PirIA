@@ -1,6 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { assembleCatalogue } from '../src/nagabot/catalogue-import.js';
 import { planOpenCataloguePublication } from '../src/nagabot/catalogue-open-publication.js';
+import { planPublicChannels } from '../src/nagabot/catalogue-public-channels.js';
 
 const dir = new URL('../data/pirenopolis/', import.meta.url);
 const json = async name => JSON.parse(await readFile(new URL(name, dir), 'utf8'));
@@ -13,8 +14,21 @@ const partnerships = await json('partnerships.json');
 const aliases = await json('aliases.json');
 const assembled = assembleCatalogue({ curated, candidates, enrichments, revisions, partnerships, aliases });
 const publication = manifest.publicationPolicy ? planOpenCataloguePublication(assembled.businesses, await json(manifest.publicationPolicy)) : null;
-const businesses = publication ? publication.plans.map(row => row.record) : assembled.businesses;
+let businesses = publication ? publication.plans.map(row => row.record) : assembled.businesses;
+const channelInputs = (await Promise.all((manifest.publicChannels || []).map(json))).flat();
+const channelMap = new Map(channelInputs.map(row => [row.id, row]));
+if (channelMap.size !== channelInputs.length) throw Error('Canais públicos duplicados no manifesto.');
+let enrichedChannels = 0;
+businesses = businesses.map(record => {
+  const proposal = channelMap.get(record.id);
+  if (!proposal || proposal.name !== record.name) return record;
+  const plan = planPublicChannels(record, proposal);
+  if (plan.action !== 'update') return record;
+  enrichedChannels++;
+  return plan.record;
+});
 const report = { ...assembled.report, ...(publication ? { published: publication.summary.after.published, draft: publication.summary.after.draft, archived: publication.summary.after.archived, publicationPolicy: 'open-directory-v1' } : {}) };
+if (channelInputs.length) report.publicChannelsEnriched = enrichedChannels;
 const verifiedAt = businesses.map(record => record.verifiedAt).sort().at(-1);
 await writeFile(new URL('businesses.json', dir), JSON.stringify({ city: 'Pirenópolis', state: 'GO', verifiedAt, businesses }, null, 2) + '\n');
 await writeFile(new URL('import-report.json', dir), JSON.stringify(report, null, 2) + '\n');

@@ -458,7 +458,9 @@ test('city guide changes lodging type, clears it on another category and opens a
   const ui=harness({directoryMode:true,href:'https://piritur.com.br/explorar/?category=hospedagem&type=pousadas'});
   const select=ui.controls['discover-type'];select.value='casas-temporada';select.dispatch('change');
   assert.equal(ui.requests[0].url.searchParams.get('type'),'casas-temporada');
-  ui.requests[0].resolve({page:1,pageSize:24,pages:1,total:1,businesses:[business('nova',{isPartner:false,verificationStatus:'unverified',sources:[{url:'https://www.destinopiri.com.br/casa-nova',title:'Anúncio',checkedAt:'2026-12-10'}]})]});await settle();
+  ui.requests[0].resolve({page:1,pageSize:24,pages:1,total:1,businesses:[business('nova',{isPartner:false,verificationStatus:'unverified',website:'https://casanova.com.br/',instagram:'https://www.instagram.com/casanova/',sources:[{url:'https://www.destinopiri.com.br/casa-nova',title:'Anúncio',checkedAt:'2026-12-10'}]})]});await settle();
+  assert.equal(ui.all('.place-channel-link').length,2);
+  assert.ok(ui.all('.place-channel-link').every(link=>link.target==='_blank'&&link.rel==='noopener noreferrer'));
   ui.all('.place-details')[0].dispatch('click');
   assert.equal(ui.controls['place-dialog'].open,true);
   assert.ok(ui.all('a').some(a=>a.textContent==='Ver anúncio da hospedagem'));

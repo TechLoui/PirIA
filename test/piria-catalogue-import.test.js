@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { assembleCatalogue } from '../src/nagabot/catalogue-import.js';
+import { planPublicChannels } from '../src/nagabot/catalogue-public-channels.js';
 import { publicBusiness } from '../src/nagabot/catalogue.js';
 import { planOpenCataloguePublication } from '../src/nagabot/catalogue-open-publication.js';
 
@@ -161,7 +162,14 @@ test('versioned input manifest rebuilds the complete research without exposing d
   const groups = Object.fromEntries(await Promise.all(['curated', 'candidates', 'enrichments', 'revisions'].map(async key => [key, (await Promise.all(manifest[key].map(read))).flat()])));
   const input = { ...groups, aliases: await read('aliases.json'), partnerships: await read('partnerships.json') };
   const rebuilt = assembleCatalogue(input), bundle = await read('businesses.json');
-  const finalRecords = manifest.publicationPolicy ? planOpenCataloguePublication(rebuilt.businesses, await read(manifest.publicationPolicy)).plans.map(row => row.record) : rebuilt.businesses;
+  let finalRecords = manifest.publicationPolicy ? planOpenCataloguePublication(rebuilt.businesses, await read(manifest.publicationPolicy)).plans.map(row => row.record) : rebuilt.businesses;
+  const channels = new Map((await Promise.all((manifest.publicChannels || []).map(read))).flat().map(row => [row.id, row]));
+  finalRecords = finalRecords.map(record => {
+    const proposal = channels.get(record.id);
+    if (!proposal || proposal.name !== record.name) return record;
+    const plan = planPublicChannels(record, proposal);
+    return plan.action === 'update' ? plan.record : record;
+  });
   const digest = value => createHash('sha256').update(JSON.stringify(value)).digest('hex');
   assert.equal(digest(finalRecords), digest(bundle.businesses), 'Regere a base distribuída após alterar fontes ou regras de importação.');
   assert.ok(rebuilt.report.total > 1300); assert.ok(rebuilt.report.published > 100); assert.ok(groups.revisions.length > 200);

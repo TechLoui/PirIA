@@ -1,0 +1,3870 @@
+[
+  {
+    "id": "aline-marks-hair",
+    "name": "Aline Marks Hair",
+    "channels": {
+      "instagram": "https://www.instagram.com/alinemhair/",
+      "whatsapp": "+5562993610818"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/aline-marks-hair-salao-em-pirenopolis-une-corte-e-terapia-capilar/",
+        "title": "Aline Marks Hair — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atelie-da-filigrana",
+    "name": "Ateliê da Filigrana",
+    "channels": {
+      "whatsapp": "+5562994380182"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/atelie-da-filigrana-joias-feitas-a-mao-em-pirenopolis/",
+        "title": "Ateliê da Filigrana — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bicharada-pet-shop",
+    "name": "Bicharada — Pet Shop",
+    "channels": {
+      "instagram": "https://www.instagram.com/clinicabicharada/",
+      "whatsapp": "+5562992680317",
+      "phone": "+5562992680317"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/bicharada-cuida-do-seu-pet-com-carinho-e-excelencia/",
+        "title": "Bicharada — Pet Shop — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      },
+      {
+        "field": "phone",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonsucesso-cachoeira-acude",
+    "name": "Cachoeira do Açude — Complexo Bonsucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/",
+      "whatsapp": "+5562981015697"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeira do Açude — Complexo Bonsucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonsucesso-cachoeira-landi",
+    "name": "Cachoeira Landi — Complexo Bonsucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/",
+      "whatsapp": "+5562981015697"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeira Landi — Complexo Bonsucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonsucesso-cachoeira-palmito",
+    "name": "Cachoeira do Palmito — Complexo Bonsucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/",
+      "whatsapp": "+5562981015697"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeira do Palmito — Complexo Bonsucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bonsucesso-cachoeira-pedreira",
+    "name": "Cachoeira da Pedreira — Complexo Bonsucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/",
+      "whatsapp": "+5562981015697"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeira da Pedreira — Complexo Bonsucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cachoeiras-bonsucesso",
+    "name": "Cachoeiras Bonsucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeiras Bonsucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-b586ee9f9242313c50c8",
+    "name": "Cachoeira Bom Sucesso",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeirasbonsucesso/",
+      "whatsapp": "+5562981015697"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeirasbonsucesso.com.br/",
+        "title": "Cachoeira Bom Sucesso — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "brisa-aquarelas",
+    "name": "Brisa Aquarelas",
+    "channels": {
+      "instagram": "https://www.instagram.com/brisaaquarelas/",
+      "whatsapp": "+5562994631333"
+    },
+    "sources": [
+      {
+        "url": "https://www.brisaaquarelas.com/",
+        "title": "Brisa Aquarelas — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parque-coqueiro-queda-coqueiro",
+    "name": "Cachoeira do Coqueiro — Parque do Coqueiro",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeiradocoqueiro/",
+      "whatsapp": "+5562999446661"
+    },
+    "sources": [
+      {
+        "url": "https://www.cachoeiradocoqueiro.com.br/",
+        "title": "Cachoeira do Coqueiro — Parque do Coqueiro — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "parque-coqueiro-queda-garganta",
+    "name": "Cachoeira da Garganta — Parque do Coqueiro",
+    "channels": {
+      "instagram": "https://www.instagram.com/cachoeiradocoqueiro/",
+      "whatsapp": "+5562999446661"
+    },
+    "sources": [
+      {
+        "url": "https://www.cachoeiradocoqueiro.com.br/",
+        "title": "Cachoeira da Garganta — Parque do Coqueiro — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cachoeira-do-rosario",
+    "name": "Cachoeira do Rosário",
+    "channels": {
+      "whatsapp": "+5562996446565"
+    },
+    "sources": [
+      {
+        "url": "https://cachoeiradorosario.com.br/",
+        "title": "Cachoeira do Rosário — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "caminho-cora-pirenopolis",
+    "name": "Caminho de Cora Coralina — trechos de Pirenópolis",
+    "channels": {
+      "instagram": "https://www.instagram.com/caminhodecoracoralina/"
+    },
+    "sources": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/",
+        "title": "Caminho de Cora Coralina — trechos de Pirenópolis — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "casa-pet-e-jardim",
+    "name": "Casa Pet & Jardim",
+    "channels": {
+      "instagram": "https://www.instagram.com/casapetejardimpirenopolis/",
+      "whatsapp": "+556233311055"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/casa-pet-e-jardim-em-pirenopolis-fortalece-setor-pet-local/",
+        "title": "Casa Pet & Jardim — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "casagrande-pousada",
+    "name": "CasaGrande Pousada",
+    "channels": {
+      "instagram": "https://www.instagram.com/casagrandepirenopolis/"
+    },
+    "sources": [
+      {
+        "url": "https://www.casagrandepousada.com.br/",
+        "title": "CasaGrande Pousada — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chaveiro-relojoaria-adonai",
+    "name": "Chaveiro e Relojoaria Adonai",
+    "channels": {
+      "instagram": "https://www.instagram.com/adonai_loja/",
+      "whatsapp": "+556233313609"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/adonai-pirenopolis-chaveiro-relojoaria-e-muito-mais-no-centro/",
+        "title": "Chaveiro e Relojoaria Adonai — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "diretorio-chales-terraviva",
+    "name": "CHALÉS TERRAVIVA",
+    "channels": {
+      "instagram": "https://www.instagram.com/chales.terraviva/",
+      "whatsapp": "+5561992493709"
+    },
+    "sources": [
+      {
+        "url": "https://chalesterraviva.com/",
+        "title": "CHALÉS TERRAVIVA — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pousada-tajupa",
+    "name": "Pousada Tajupá",
+    "channels": {
+      "instagram": "https://www.instagram.com/pousadatajupa/",
+      "whatsapp": "+5562992310002"
+    },
+    "sources": [
+      {
+        "url": "https://www.pousadatajupa.com.br/",
+        "title": "Pousada Tajupá — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drogaria-do-marcelinho",
+    "name": "Drogaria do Marcelinho",
+    "channels": {
+      "whatsapp": "+5562993731253"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/drogaria-do-marcelinho-confianca-e-praticidade-em-pirenopolis/",
+        "title": "Drogaria do Marcelinho — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://piriservicos.com.br/comercio",
+        "title": "Drogaria do Marcelinho — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block",
+          "business_card"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "drogaria-pirifarma",
+    "name": "Drogaria Pirifarma",
+    "channels": {
+      "instagram": "https://www.instagram.com/drogariapirifarma/",
+      "whatsapp": "+5562986091349"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/pirifarma-tradicao-e-cuidado-no-coracao-de-pirenopolis/",
+        "title": "Drogaria Pirifarma — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "galleria-shop-artes-joias",
+    "name": "Galleria Shop Artes & Joias",
+    "channels": {
+      "whatsapp": "+556233311483",
+      "phone": "+556233311483"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/galleria-shop-arte-em-joias-e-decoracao-em-prata-natural-em-pirenopolis/",
+        "title": "Galleria Shop Artes & Joias — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      },
+      {
+        "field": "phone",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-antonella-cafe",
+    "name": "Antonella Café",
+    "channels": {
+      "instagram": "https://www.instagram.com/antonellacafe_/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/antonella-cafe-pirenopolis-sabores-artesanais-que-encantam/",
+        "title": "Antonella Café — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-cafe-da-dona-sebastiana",
+    "name": "Café da Dona Sebastiana",
+    "channels": {
+      "instagram": "https://www.instagram.com/donasebastiana.piri/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/dona-sebastiana-biscoito-e-tradicao-em-piri-desde-1966/",
+        "title": "Café da Dona Sebastiana — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-cafe-da-reserva-andorinhas",
+    "name": "Café da Reserva Andorinhas",
+    "channels": {
+      "website": "https://reservaandorinhas.com/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/cafe-da-reserva-andorinhas-valoriza-a-cultura-do-cafe-especial/",
+        "title": "Café da Reserva Andorinhas — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": true,
+    "evidence": [
+      {
+        "field": "website",
+        "methods": [
+          "website_link_in_business_contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-casa-santa-barbara-restaurante",
+    "name": "Casa Santa Bárbara Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/casasantabarbara_restaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/casa-santa-barbara-charme-sabor-e-tradicao-em-piri/",
+        "title": "Casa Santa Bárbara Restaurante — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-fogo-brasa-steakhouse",
+    "name": "Fogo & Brasa Steakhouse",
+    "channels": {
+      "website": "https://fogo-e-brasa-steak-house.cluvi.com.br/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/fogo-brasa-steakhouse-movimenta-gastronomia-em-pirenopolis/",
+        "title": "Fogo & Brasa Steakhouse — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": true,
+    "evidence": [
+      {
+        "field": "website",
+        "methods": [
+          "website_link_in_business_contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-pitunay",
+    "name": "Pitunay",
+    "channels": {
+      "whatsapp": "+5562991156547"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/pitunay-pirenopolis-gastronomia-aos-pes-do-morro-do-frota/",
+        "title": "Pitunay — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "gastronomia-um-cafe-bistro",
+    "name": "Um Café Bistrô",
+    "channels": {
+      "instagram": "https://www.instagram.com/umcafebistro/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/um-cafe-bistro-encanto-colonial-e-sabor-em-piri/",
+        "title": "Um Café Bistrô — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-07d22015eac5ad7c2192",
+    "name": "Pousada Flor de Piri",
+    "channels": {
+      "instagram": "https://www.instagram.com/flordepiritemporada/"
+    },
+    "sources": [
+      {
+        "url": "https://www.flordepiri.com.br/",
+        "title": "Pousada Flor de Piri — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-06cb17dfe9cc97aaadc3",
+    "name": "Magia do Café",
+    "channels": {
+      "instagram": "https://www.instagram.com/magia_do_cafe/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/magia-do-cafe-em-piri-encanto-do-grao-a-xicara/",
+        "title": "Magia do Café — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-0b18f8ad3a8780d2b501",
+    "name": "Bistrô Cavalhadas",
+    "channels": {
+      "website": "https://beacons.ai/bistrocavalhadas"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/bistro-cavalhadas-tradicao-e-gastronomia-no-coracao-de-pirenopolis/",
+        "title": "Bistrô Cavalhadas — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "website",
+        "methods": [
+          "website_link_in_business_contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-2c5dd64ed3bc311be110",
+    "name": "Chico de Sá",
+    "channels": {
+      "instagram": "https://www.instagram.com/bardochicodesa/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/bar-do-chico-movimenta-noites-na-rua-do-lazer-em-pirenopolis/",
+        "title": "Chico de Sá — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-2504172b8cfb9f4a0c87",
+    "name": "Estalagem Alter Real",
+    "channels": {
+      "instagram": "https://www.instagram.com/estalagemalterreal/"
+    },
+    "sources": [
+      {
+        "url": "https://www.estalagemalterreal.com/",
+        "title": "Estalagem Alter Real — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-459ae6168694fe7f8fda",
+    "name": "Confeitaria Vitória",
+    "channels": {
+      "whatsapp": "+556233311831"
+    },
+    "sources": [
+      {
+        "url": "https://piriservicos.com.br/turismo",
+        "title": "Confeitaria Vitória — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "business_card"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-6aafeeea28368c8af3b3",
+    "name": "Casamatta Hostel",
+    "channels": {
+      "instagram": "https://www.instagram.com/casamattahostel/"
+    },
+    "sources": [
+      {
+        "url": "https://www.casamattahostel.com/",
+        "title": "Casamatta Hostel — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pousada-flores-do-cerrado",
+    "name": "Pousada Flores do Cerrado",
+    "channels": {
+      "instagram": "https://www.instagram.com/pousadafloresdocerrado/",
+      "phone": "+556233312838"
+    },
+    "sources": [
+      {
+        "url": "https://www.pousadafloresdocerrado.com.br/",
+        "title": "Pousada Flores do Cerrado — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://pirenopolis.go.gov.br/hospedagem/",
+        "title": "Pousada Flores do Cerrado — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "method": "exact_name_in_municipal_table"
+      }
+    ]
+  },
+  {
+    "id": "geo-887acaa29497dab6ed02",
+    "name": "Hotel Pousada dos Pireneus",
+    "channels": {
+      "whatsapp": "+5561996056301"
+    },
+    "sources": [
+      {
+        "url": "https://www.pousadadospireneus.com.br/",
+        "title": "Hotel Pousada dos Pireneus — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pousada-dos-pireneus-resort",
+    "name": "Pousada dos Pireneus Resort",
+    "channels": {
+      "instagram": "https://www.instagram.com/pousadadospireneus/",
+      "whatsapp": "+5561996056301"
+    },
+    "sources": [
+      {
+        "url": "https://www.pousadadospireneus.com.br/",
+        "title": "Pousada dos Pireneus Resort — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+        "title": "Pousada dos Pireneus Resort — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-a7264b675a665067956f",
+    "name": "Villa Zanotto Piri - Bungalow",
+    "channels": {
+      "instagram": "https://www.instagram.com/villazanottopiri/"
+    },
+    "sources": [
+      {
+        "url": "https://villazanottopiri.com/",
+        "title": "Villa Zanotto Piri - Bungalow — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-c1c78ccf3128d5a79fc4",
+    "name": "Casa de Novela",
+    "channels": {
+      "whatsapp": "+5562998306511"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/casadenovelapiri",
+        "title": "Casa de Novela — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-cf683205757cac2b48e6",
+    "name": "Pousada do SESC",
+    "channels": {
+      "instagram": "https://www.instagram.com/sescgo/"
+    },
+    "sources": [
+      {
+        "url": "https://www.sescgo.com.br/servicos/hospedagem/",
+        "title": "Pousada do SESC — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-777b08fe55ed83567cc2",
+    "name": "Divina Pousada",
+    "channels": {
+      "instagram": "https://www.instagram.com/divinapousada/",
+      "whatsapp": "+556233312282"
+    },
+    "sources": [
+      {
+        "url": "https://divinapousada.com.br/home/",
+        "title": "Divina Pousada — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://piriservicos.com.br/turismo",
+        "title": "Divina Pousada — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+        "title": "Divina Pousada — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "business_card"
+        ]
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-f03f656557261de839f7",
+    "name": "Sanctuary Pirenópolis Suítes e Flats",
+    "channels": {
+      "instagram": "https://www.instagram.com/sanctuarypirenopolis/"
+    },
+    "sources": [
+      {
+        "url": "https://www.sanctuarypirenopolis.com.br/",
+        "title": "Sanctuary Pirenópolis Suítes e Flats — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-f93170f8be6f0cb56e8d",
+    "name": "Mercatto Mar & Terra",
+    "channels": {
+      "website": "https://campsite.bio/mercattomareterra"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/mercatto-mar-e-terra-nova-alta-gastronomia-na-rua-direita-em-pirenopolis/",
+        "title": "Mercatto Mar & Terra — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "website",
+        "methods": [
+          "website_link_in_business_contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guia-armazem-cerratense",
+    "name": "Armazém Cerratense",
+    "channels": {
+      "instagram": "https://www.instagram.com/armazemcerratense/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/cerratense-bar-cerveja-gelada-e-sabor-de-boteco-em-piri/",
+        "title": "Armazém Cerratense — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Armazém Cerratense — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-f565afca56027ea582e7",
+    "name": "Pousada Renascer Park",
+    "channels": {
+      "instagram": "https://www.instagram.com/renascerparkoficial/"
+    },
+    "sources": [
+      {
+        "url": "https://renascerparkoficial.com.br/",
+        "title": "Pousada Renascer Park — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guia-cervejaria-santa-dica",
+    "name": "Cervejaria Santa Dica",
+    "channels": {
+      "whatsapp": "+5562999760227"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/santa-dica-cerveja-premiada-e-historia-em-cada-gole/",
+        "title": "Cervejaria Santa Dica — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "guia-pizzas-trotamundus",
+    "name": "Pizzas Trotamundus",
+    "channels": {
+      "whatsapp": "+556233311868",
+      "instagram": "https://www.instagram.com/pizzastrotamundus/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/trotamundus-a-pizza-quadrada-que-virou-cartao-postal-de-piri/",
+        "title": "Pizzas Trotamundus — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pizzas Trotamundus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "juary-eletrocar",
+    "name": "Juary Eletrocar",
+    "channels": {
+      "instagram": "https://www.instagram.com/juaryeletrocar/"
+    },
+    "sources": [
+      {
+        "url": "https://juaryeletrocar.com.br/",
+        "title": "Juary Eletrocar — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "natiele-santos-salao",
+    "name": "Natiele Santos Salão",
+    "channels": {
+      "instagram": "https://www.instagram.com/natielesalao/",
+      "whatsapp": "+5562993776033"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/salao-de-beleza-em-pirenopolis-conheca-o-natiele-santos/",
+        "title": "Natiele Santos Salão — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "research6-baru-hotel-spa",
+    "name": "Baru Hotel Spa",
+    "channels": {
+      "instagram": "https://www.instagram.com/baru.hotelspa/"
+    },
+    "sources": [
+      {
+        "url": "https://baruhotelspa.com.br/",
+        "title": "Baru Hotel Spa — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "research6-cabana-energia",
+    "name": "Cabana Energia",
+    "channels": {
+      "whatsapp": "+5562993158780",
+      "website": "https://www.cabanaenergia.com.br/"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/cabana-energia-em-pirenopolis-entrega-imersao-no-cerrado/",
+        "title": "Cabana Energia — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "contact_block"
+        ]
+      },
+      {
+        "field": "website",
+        "methods": [
+          "website_link_in_business_contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "pousada-fenix",
+    "name": "Pousada Fênix",
+    "channels": {
+      "whatsapp": "+5562996229826"
+    },
+    "sources": [
+      {
+        "url": "https://pousadafenix.com.br/",
+        "title": "Pousada Fênix — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rupestre-pirenopolis",
+    "name": "Rupestre Pirenópolis",
+    "channels": {
+      "instagram": "https://www.instagram.com/rupestre.pirenopolis/",
+      "phone": "+556233311821"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/rupestre-pirenopolis-tapecaria-e-artesanato-no-centro-historico/",
+        "title": "Rupestre Pirenópolis — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_business_page"
+        ]
+      },
+      {
+        "field": "phone",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tapera-artes",
+    "name": "Tapera Artes",
+    "channels": {
+      "phone": "+556233312985"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/tapera-artes-artesanato-presentes-e-decoracao/",
+        "title": "Tapera Artes — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "phone",
+        "methods": [
+          "contact_block"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-sol-nascente-romance-e-natureza",
+    "name": "Cabana Sol Nascente - Romance e Natureza",
+    "channels": {
+      "whatsapp": "+5562998344748"
+    },
+    "sources": [
+      {
+        "url": "https://www.temporadapiri123.com.br/pt/apartment/DY03J/cabana-sol-nascente-romance-e-natureza",
+        "title": "Temporada Piri 123 — contato público da administradora",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      },
+      {
+        "method": "administrator_contact_on_individual_property_page"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-el-shaday-viva-o-conforto-do-cerrado",
+    "name": "Cabana El Shaday - Viva o conforto do Cerrado",
+    "channels": {
+      "whatsapp": "+5562998344748"
+    },
+    "sources": [
+      {
+        "url": "https://www.temporadapiri123.com.br/pt/apartment/DY01J/cabana-el-shaday-viva-o-conforto-do-cerrado",
+        "title": "Temporada Piri 123 — contato público da administradora",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      },
+      {
+        "method": "administrator_contact_on_individual_property_page"
+      }
+    ]
+  },
+  {
+    "id": "temporada-casa-estancia-alvaro",
+    "name": "Casa Estancia Alvaro",
+    "channels": {
+      "instagram": "https://www.instagram.com/estancia.alvaro/",
+      "whatsapp": "+5562998344748"
+    },
+    "sources": [
+      {
+        "url": "https://www.temporadapiri123.com.br/pt/apartment/LX03I/casa-estancia-alvaro",
+        "title": "Temporada Piri 123 — contato público da administradora",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "instagram",
+        "methods": [
+          "named_profile_on_own_site"
+        ]
+      },
+      {
+        "field": "whatsapp",
+        "methods": [
+          "own_site_contact_link"
+        ]
+      },
+      {
+        "method": "administrator_contact_on_individual_property_page"
+      }
+    ]
+  },
+  {
+    "id": "geo-2949941ad821f11db6c1",
+    "name": "Supermercado Moreira e Gomes",
+    "channels": {
+      "whatsapp": "+5562986569931"
+    },
+    "sources": [
+      {
+        "url": "https://piriservicos.com.br/comercio",
+        "title": "Supermercado Moreira e Gomes — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "business_card"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "geo-cd010ad73184df31128b",
+    "name": "Drogaria do Marcelinho",
+    "channels": {
+      "whatsapp": "+5562993731253"
+    },
+    "sources": [
+      {
+        "url": "https://piriservicos.com.br/comercio",
+        "title": "Drogaria do Marcelinho — canais públicos na fonte consultada",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "field": "whatsapp",
+        "methods": [
+          "business_card"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-bolha",
+    "name": "CABANA BOLHA",
+    "channels": {
+      "website": "https://www.villadascabanaspiri.com.br/pt/apartment/WL02I/cabana-bolha-viva-o-luxo-da-natureza-em-piri",
+      "instagram": "https://www.instagram.com/villadascabanas_/",
+      "phone": "+5562996562094",
+      "whatsapp": "+5562996562094"
+    },
+    "sources": [
+      {
+        "url": "https://www.villadascabanaspiri.com.br/",
+        "title": "Villa das Cabanas — acomodações e contatos públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "primary_operator_lists_exact_cabana"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-geodesica",
+    "name": "Cabana Geodésica",
+    "channels": {
+      "website": "https://www.villadascabanaspiri.com.br/pt/apartment/WL03I/cabana-geodesica-viva-o-luxo-da-natureza-em-piri",
+      "instagram": "https://www.instagram.com/villadascabanas_/",
+      "phone": "+5562996562094",
+      "whatsapp": "+5562996562094"
+    },
+    "sources": [
+      {
+        "url": "https://www.villadascabanaspiri.com.br/",
+        "title": "Villa das Cabanas — acomodações e contatos públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "primary_operator_lists_exact_cabana"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-oca",
+    "name": "Cabana Oca",
+    "channels": {
+      "website": "https://www.villadascabanaspiri.com.br/pt/apartment/XT01I/cabana-oca-charme-e-imersao-na-natureza",
+      "instagram": "https://www.instagram.com/villadascabanas_/",
+      "phone": "+5562996562094",
+      "whatsapp": "+5562996562094"
+    },
+    "sources": [
+      {
+        "url": "https://www.villadascabanaspiri.com.br/",
+        "title": "Villa das Cabanas — acomodações e contatos públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "primary_operator_lists_exact_cabana"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-piramide",
+    "name": "Cabana Pirâmide",
+    "channels": {
+      "website": "https://www.villadascabanaspiri.com.br/pt/apartment/WL04I/cabana-piramide-viva-o-luxo-da-natureza-em-piri",
+      "instagram": "https://www.instagram.com/villadascabanas_/",
+      "phone": "+5562996562094",
+      "whatsapp": "+5562996562094"
+    },
+    "sources": [
+      {
+        "url": "https://www.villadascabanaspiri.com.br/",
+        "title": "Villa das Cabanas — acomodações e contatos públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "primary_operator_lists_exact_cabana"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-angico",
+    "name": "Cabana Angico",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-angico-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-angico",
+        "title": "Destino Piri — Cabana Angico",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-baru",
+    "name": "Cabana Baru",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-baru-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-baru",
+        "title": "Destino Piri — Cabana Baru",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-clean",
+    "name": "Cabana Clean",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-clean",
+        "title": "Destino Piri — Cabana Clean",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-dark",
+    "name": "Cabana Dark",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-dark-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-dark",
+        "title": "Destino Piri — Cabana Dark",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-ipe",
+    "name": "Cabana Ipê",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-ipe-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-ipe",
+        "title": "Destino Piri — Cabana Ipê",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-mar",
+    "name": "Cabana Mar",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-mar-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-mar",
+        "title": "Destino Piri — Cabana Mar",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-sol",
+    "name": "Cabana Sol",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-sol-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-sol",
+        "title": "Destino Piri — Cabana Sol",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-terra",
+    "name": "Cabana Terra",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-terra-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-terra",
+        "title": "Destino Piri — Cabana Terra",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-texas",
+    "name": "Cabana Texas",
+    "channels": {
+      "website": "https://www.piricabanas.com.br/cabanas/cabana-texas-luxo-conforto-e-natureza",
+      "instagram": "https://www.instagram.com/piricabanas/",
+      "phone": "+5562996912338",
+      "whatsapp": "+5562996912338"
+    },
+    "sources": [
+      {
+        "url": "https://www.piricabanas.com.br/",
+        "title": "Piri Cabanas — unidades e contatos oficiais",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-texas",
+        "title": "Destino Piri — Cabana Texas",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_cabana_or_operator_identified_in_original_listing"
+      }
+    ]
+  },
+  {
+    "id": "temporada-ayvu-recanto",
+    "name": "AYVÚ Recanto",
+    "channels": {
+      "website": "https://ayvu.com.br/",
+      "instagram": "https://www.instagram.com/ayvurecanto/",
+      "whatsapp": "+5561981778172",
+      "phone": "+5561981778172"
+    },
+    "sources": [
+      {
+        "url": "https://ayvu.com.br/",
+        "title": "AYVÚ Recanto — contato no site próprio",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "primary_website_exact_property"
+      }
+    ]
+  },
+  {
+    "id": "temporada-casa-cerrado-sunset",
+    "name": "Casa Cerrado Sunset",
+    "channels": {
+      "website": "https://casacerradosunset.com.br/",
+      "instagram": "https://www.instagram.com/casa_cerradosunset/"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/casacerradosunset",
+        "title": "Casa Cerrado Sunset — site e Instagram publicados pelo estabelecimento",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "public_profile_social_link"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-rio-das-almas",
+    "name": "Cabana Rio das Almas",
+    "channels": {
+      "website": "https://linktr.ee/luxcabanariodasalmas",
+      "whatsapp": "+5562998733757"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/luxcabanariodasalmas",
+        "title": "Cabana Rio das Almas — canal público do anfitrião",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "public_host_link"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-basileia",
+    "name": "Cabana Basileia",
+    "channels": {
+      "phone": "+5562981246196",
+      "whatsapp": "+5562981246196"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/vale-das-cabanas-piri-em-pirenopolis-une-design-e-natureza/",
+        "title": "Vale das Cabanas Piri — contato do complexo",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-basileia",
+        "title": "Destino Piri — Cabana Basileia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "operator_linked_in_individual_property_description"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-genebra",
+    "name": "Cabana Genebra",
+    "channels": {
+      "phone": "+5562981246196",
+      "whatsapp": "+5562981246196"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/vale-das-cabanas-piri-em-pirenopolis-une-design-e-natureza/",
+        "title": "Vale das Cabanas Piri — contato do complexo",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-genebra",
+        "title": "Destino Piri — Cabana Genebra",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "operator_linked_in_individual_property_description"
+      }
+    ]
+  },
+  {
+    "id": "temporada-cabana-zurique",
+    "name": "Cabana Zurique",
+    "channels": {
+      "phone": "+5562981246196",
+      "whatsapp": "+5562981246196"
+    },
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/vale-das-cabanas-piri-em-pirenopolis-une-design-e-natureza/",
+        "title": "Vale das Cabanas Piri — contato do complexo",
+        "checkedAt": "2026-12-10"
+      },
+      {
+        "url": "https://www.destinopiri.com.br/cabana-zurique",
+        "title": "Destino Piri — Cabana Zurique",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "operator_linked_in_individual_property_description"
+      }
+    ]
+  },
+  {
+    "id": "temporada-casa-2m-no-centro-de-pirenopolis",
+    "name": "Casa 2M no Centro de Pirenópolis",
+    "channels": {
+      "whatsapp": "+5562998344748"
+    },
+    "sources": [
+      {
+        "url": "https://www.temporadapiri123.com.br/pt/apartment/LX01I/casa-2m-no-centro-de-pirenopolis",
+        "title": "Temporada Piri 123 — contato público da administradora",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "administrator_contact_on_individual_property_page"
+      }
+    ]
+  },
+  {
+    "id": "guia-a-confraria-do-boxexa",
+    "name": "A Confraria do Boxexa",
+    "channels": {
+      "instagram": "https://www.instagram.com/aconfrariadoboxexa/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "A Confraria do Boxexa — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "mellilotus-emporio-cafe-bistro",
+    "name": "Mellilotus — Empório, Café e Bistrô",
+    "channels": {
+      "instagram": "https://www.instagram.com/mellilotus_/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Mellilotus — Empório, Café e Bistrô — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "encontro-marcado-aravinda",
+    "name": "Restaurante Encontro Marcado & Aravinda Bar",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontromarcadoaravinda/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Encontro Marcado & Aravinda Bar — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-15225d94e33e2e6a83cb",
+    "name": "Encontro Marcado",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontromarcadoaravinda/",
+      "phone": "+556233311678"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Encontro Marcado — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-74e0db8cfe22d2f9e901",
+    "name": "Aravinda Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontromarcadoaravinda/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Aravinda Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "emporio-do-cerrado",
+    "name": "Empório do Cerrado",
+    "channels": {
+      "instagram": "https://www.instagram.com/emporiodocerrado/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Empório do Cerrado — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-cactos-gastrobar",
+    "name": "Cactos Gastrobar",
+    "channels": {
+      "instagram": "https://www.instagram.com/cactosgastrobar/",
+      "phone": "+5562993492777"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Cactos Gastrobar — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-rosario-26-pub-restaurante",
+    "name": "Rosário 26 Pub & Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/rosario26puberestaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Rosário 26 Pub & Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-restaurante-e-pub-beira-rio",
+    "name": "Restaurante e Pub Beira Rio",
+    "channels": {
+      "instagram": "https://www.instagram.com/beirariorestauranteepub/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante e Pub Beira Rio — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-restaurante-casa-aurora",
+    "name": "Restaurante Casa Aurora",
+    "channels": {
+      "instagram": "https://www.instagram.com/casarestauranteaurora/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Casa Aurora — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-022ca5f10cb5d5b27223",
+    "name": "Origem Pub Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/origemrestaurantebar/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Origem Pub Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-origem-bar-restaurante",
+    "name": "Origem Bar & Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/origemrestaurantebar/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Origem Bar & Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-buteko-do-chaguinha-pirenopolis",
+    "name": "Buteko Do Chaguinha Pirenopolis",
+    "channels": {
+      "instagram": "https://www.instagram.com/butekodochaguinha/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Buteko Do Chaguinha Pirenopolis — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-bar-des-arts",
+    "name": "Bar dês Arts",
+    "channels": {
+      "instagram": "https://www.instagram.com/bardesarts/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Bar dês Arts — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-restaurante-serra",
+    "name": "Restaurante Serra",
+    "channels": {
+      "instagram": "https://www.instagram.com/restauranteserra/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Serra — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-recanto-do-sabor-bar-e-restaurante",
+    "name": "Recanto do Sabor Bar e Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/recantodosaborrestaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Recanto do Sabor Bar e Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-restaurante-beco-da-lua",
+    "name": "Restaurante Beco da Lua",
+    "channels": {
+      "instagram": "https://www.instagram.com/becodalua/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Beco da Lua — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "forneria-pireneus-cafe",
+    "name": "Forneria Pireneus Café",
+    "channels": {
+      "instagram": "https://www.instagram.com/forneriacafe/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Forneria Pireneus Café — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-tachao-restaurante-e-petiscaria",
+    "name": "Tachao restaurante e petiscaria",
+    "channels": {
+      "instagram": "https://www.instagram.com/tachaopiri/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Tachao restaurante e petiscaria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "bacalhau-da-bibba",
+    "name": "Restaurante Bacalhau da Bibba",
+    "channels": {
+      "instagram": "https://www.instagram.com/bacalhaudabibba/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Bacalhau da Bibba — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-pizzaria-do-alemao",
+    "name": "Pizzaria do Alemão",
+    "channels": {
+      "instagram": "https://www.instagram.com/pizzariadoalemao/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pizzaria do Alemão — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-crepiri",
+    "name": "Crepiri",
+    "channels": {
+      "instagram": "https://www.instagram.com/crepiri/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Crepiri — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-822d2a12d03a7f4babfd",
+    "name": "Barroco Restaurante - choperia",
+    "channels": {
+      "instagram": "https://www.instagram.com/barrochoperiaerestaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Barroco Restaurante - choperia — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-barroco-choperia-e-restaurante",
+    "name": "Barroco Choperia e Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/barrochoperiaerestaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Barroco Choperia e Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-5f6c524aca2b566a664f",
+    "name": "Armazém",
+    "channels": {
+      "instagram": "https://www.instagram.com/armazemcerratense/",
+      "phone": "+5562994509447"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Armazém — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-armazem-da-rua",
+    "name": "Armazém da Rua",
+    "channels": {
+      "instagram": "https://www.instagram.com/armazemdarua/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Armazém da Rua — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-rainha-das-panelinhas",
+    "name": "Rainha Das Panelinhas",
+    "channels": {
+      "instagram": "https://www.instagram.com/rainhadaspanelinhasoficial/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Rainha Das Panelinhas — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-restaurante-central",
+    "name": "Restaurante Central",
+    "channels": {
+      "instagram": "https://www.instagram.com/pastelariaepizzariacentral/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Restaurante Central — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-e8694a5876e600592980",
+    "name": "Pitoresco",
+    "channels": {
+      "instagram": "https://www.instagram.com/esquinapitoresco/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pitoresco — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-esquina-pitoresco",
+    "name": "Esquina Pitoresco",
+    "channels": {
+      "instagram": "https://www.instagram.com/esquinapitoresco/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Esquina Pitoresco — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-pitoresco-cafe",
+    "name": "Pitoresco Café",
+    "channels": {
+      "instagram": "https://www.instagram.com/esquinapitoresco/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pitoresco Café — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-aurora-steak-and-beer",
+    "name": "Aurora Steak and Beer",
+    "channels": {
+      "instagram": "https://www.instagram.com/aurorasteakandbeer/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Aurora Steak and Beer — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-1752aa747fcc937fb7a0",
+    "name": "Bom Começo Bar e Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/restaurante_bom_comeco_/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Bom Começo Bar e Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-pub-do-irlandes",
+    "name": "Pub do Irlandês",
+    "channels": {
+      "instagram": "https://www.instagram.com/brianborupubirlandes/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pub do Irlandês — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-e6af459200a75cfd725f",
+    "name": "Trapiche Benedictus",
+    "channels": {
+      "instagram": "https://www.instagram.com/trapichebenedictus/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Trapiche Benedictus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-trapiche-benedictus",
+    "name": "Trapiche Benedictus",
+    "channels": {
+      "instagram": "https://www.instagram.com/trapichebenedictus/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Trapiche Benedictus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-garagem-comedoria",
+    "name": "Garagem Comedoria",
+    "channels": {
+      "instagram": "https://www.instagram.com/garagemcomedoria/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Garagem Comedoria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-22b820d0f63c1c9a3352",
+    "name": "Encontro Restaurante e Chopperia",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontrorestaurantechopperia/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Encontro Restaurante e Chopperia — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-2405556edf2fa1875a1d",
+    "name": "Encontro Restaurante e Chopperia",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontrorestaurantechopperia/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Encontro Restaurante e Chopperia — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-encontro-restaurante-e-chopperia",
+    "name": "Encontro Restaurante E Chopperia",
+    "channels": {
+      "instagram": "https://www.instagram.com/encontrorestaurantechopperia/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Encontro Restaurante E Chopperia — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-brian-boru-pub-irlandes",
+    "name": "Brian Boru Pub Irlandês",
+    "channels": {
+      "instagram": "https://www.instagram.com/brianborupubirlandes/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Brian Boru Pub Irlandês — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-19a0e77e1f6273ec33fa",
+    "name": "Martinez",
+    "channels": {
+      "instagram": "https://www.instagram.com/martinezrestaurantecontemporan/",
+      "phone": "+556233313856"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Martinez — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-recanto-das-massas",
+    "name": "Recanto Das Massas",
+    "channels": {
+      "instagram": "https://www.instagram.com/recantodasmassas/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Recanto Das Massas — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-dona-cida-restaurante",
+    "name": "Dona Cida Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/donacidarestaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Dona Cida Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-79016bcc3614a755a68f",
+    "name": "Passiflora Cantina Vegetariana",
+    "channels": {
+      "instagram": "https://www.instagram.com/passifloracantinavegetariana/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Passiflora Cantina Vegetariana — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-passiflora-cantina-vegetariana",
+    "name": "Passiflora Cantina Vegetariana",
+    "channels": {
+      "instagram": "https://www.instagram.com/passifloracantinavegetariana/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Passiflora Cantina Vegetariana — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-eb68863ff7f957c19386",
+    "name": "Trotamundus",
+    "channels": {
+      "instagram": "https://www.instagram.com/pizzastrotamundus/",
+      "phone": "+556233311868"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Trotamundus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "romaria-bistro",
+    "name": "Romaria Bistrô",
+    "channels": {
+      "instagram": "https://www.instagram.com/romariabistro/",
+      "phone": "+5562999855623"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Romaria Bistrô — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-b1d77dadaa11c6be0524",
+    "name": "Spettus",
+    "channels": {
+      "instagram": "https://www.instagram.com/spettuschurrascaria/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Spettus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-spettus-churrascaria-e-choperia",
+    "name": "Spettus Churrascaria e Choperia",
+    "channels": {
+      "instagram": "https://www.instagram.com/spettuschurrascaria/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Spettus Churrascaria e Choperia — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-gueroba",
+    "name": "Guerobá",
+    "channels": {
+      "instagram": "https://www.instagram.com/gueroba.restaurante/",
+      "phone": "+5562984153221"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Guerobá — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-esquinao-restaurante",
+    "name": "Esquinão Restaurante",
+    "channels": {
+      "instagram": "https://www.instagram.com/esquinaorest/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Esquinão Restaurante — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-seu-pedro-hamburgueria",
+    "name": "Seu Pedro Hamburgueria",
+    "channels": {
+      "instagram": "https://www.instagram.com/seupedrohamburgueria/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Seu Pedro Hamburgueria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-0b9bca23a371f2fbd89a",
+    "name": "Cozinha de Quintal",
+    "channels": {
+      "instagram": "https://www.instagram.com/cozinhadequintalpiri/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Cozinha de Quintal — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-fec212d3ab2bd840110d",
+    "name": "Quintal Bistrô",
+    "channels": {
+      "instagram": "https://www.instagram.com/feiradequintal/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Quintal Bistrô — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-cozinha-de-quintal",
+    "name": "Cozinha de Quintal",
+    "channels": {
+      "instagram": "https://www.instagram.com/cozinhadequintalpiri/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Cozinha de Quintal — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-bar-e-lanchonete-aldao",
+    "name": "Bar E Lanchonete Aldão",
+    "channels": {
+      "instagram": "https://www.instagram.com/barelanchonetealdaopiri/",
+      "phone": "+556233311188"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Bar E Lanchonete Aldão — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-art-burguer-pirenopolis",
+    "name": "Art Burguer Pirenópolis",
+    "channels": {
+      "instagram": "https://www.instagram.com/artburguerpirenopolis/",
+      "phone": "+5562993492777"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Art Burguer Pirenópolis — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-feira-de-quintal",
+    "name": "Feira De Quintal",
+    "channels": {
+      "instagram": "https://www.instagram.com/feiradequintal/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Feira De Quintal — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-pub40-hamburgueria",
+    "name": "Pub40 Hamburgueria",
+    "channels": {
+      "instagram": "https://www.instagram.com/pub40piri/",
+      "phone": "+5562992603232"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pub40 Hamburgueria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-pastelaria-e-pizzaria-central",
+    "name": "Pastelaria e Pizzaria Central",
+    "channels": {
+      "instagram": "https://www.instagram.com/pastelariaepizzariacentral/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Pastelaria e Pizzaria Central — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-boca-do-forno-pizzaria",
+    "name": "Boca do Forno Pizzaria",
+    "channels": {
+      "instagram": "https://www.instagram.com/bocadofornopizzaria/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Boca do Forno Pizzaria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-641db30120f4b8da69f4",
+    "name": "Armazém Cerratense",
+    "channels": {
+      "instagram": "https://www.instagram.com/armazemcerratense/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Armazém Cerratense — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-e1ca86da551962991afe",
+    "name": "Armazém Cerratense",
+    "channels": {
+      "instagram": "https://www.instagram.com/armazemcerratense/",
+      "phone": "+5562994509447"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Armazém Cerratense — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-cervejaria-stone-house",
+    "name": "Cervejaria Stone House",
+    "channels": {
+      "instagram": "https://www.instagram.com/cervejariastonehouse/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Cervejaria Stone House — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-container-piri-burguer-grill",
+    "name": "Container Piri Burguer Grill",
+    "channels": {
+      "instagram": "https://www.instagram.com/containerpiri/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Container Piri Burguer Grill — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-escritorio-do-esfiha",
+    "name": "Escritório do Esfiha",
+    "channels": {
+      "instagram": "https://www.instagram.com/escritoriodo_esfiha/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Escritório do Esfiha — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-piwo-handmade",
+    "name": "Piwo Handmade",
+    "channels": {
+      "instagram": "https://www.instagram.com/piwohandmade/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Piwo Handmade — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-clock-restaurante-e-petisqueria-e-churrascaria",
+    "name": "Clock Restaurante e Petisqueria e Churrascaria",
+    "channels": {
+      "instagram": "https://www.instagram.com/clock_restaurante/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Clock Restaurante e Petisqueria e Churrascaria — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-a2426522e038f7b10927",
+    "name": "Detália Sabores Especiais",
+    "channels": {
+      "instagram": "https://www.instagram.com/detaliasabores/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Detália Sabores Especiais — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-5cb8bb706c9c2b1e57ea",
+    "name": "Venda do Bento",
+    "channels": {
+      "instagram": "https://www.instagram.com/vendadobento/",
+      "phone": "+5561992173703"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Venda do Bento — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-venda-do-bento",
+    "name": "Venda do Bento",
+    "channels": {
+      "instagram": "https://www.instagram.com/vendadobento/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Venda do Bento — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-cervejaria-casarao",
+    "name": "Cervejaria Casarão",
+    "channels": {
+      "instagram": "https://www.instagram.com/cervejariacasarao/",
+      "phone": "+556233311286"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Cervejaria Casarão — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-empadao-goiano",
+    "name": "Empadão Goiano",
+    "channels": {
+      "instagram": "https://www.instagram.com/empadaogoianopiri/",
+      "phone": "+5562981199119"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Empadão Goiano — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "guia-planeta-das-laricas",
+    "name": "Planeta das Laricas",
+    "channels": {
+      "instagram": "https://www.instagram.com/planetadaslaricas/"
+    },
+    "sources": [
+      {
+        "url": "https://experimentepiri.com.br/gastronomia-em-pirenopolis-go/",
+        "title": "Planeta das Laricas — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      },
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-c43369fa0d8a2e2201d7",
+    "name": "Pousada dos Pireneus",
+    "channels": {
+      "instagram": "https://www.instagram.com/pousadadospireneus/"
+    },
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+        "title": "Pousada dos Pireneus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "geo-8c4fe53df3f74bbc9110",
+    "name": "Pousada Cavaleiro dos Pireneus",
+    "channels": {
+      "instagram": "https://www.instagram.com/cavaleirodospireneus/"
+    },
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+        "title": "Pousada Cavaleiro dos Pireneus — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "diretorio-pousada-villae",
+    "name": "POUSADA VILLAÊ",
+    "channels": {
+      "instagram": "https://www.instagram.com/villaepousada/"
+    },
+    "sources": [
+      {
+        "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+        "title": "POUSADA VILLAÊ — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "named_directory_section"
+      }
+    ]
+  },
+  {
+    "id": "pousada-taman-baru",
+    "name": "Pousada Taman Baru",
+    "channels": {
+      "phone": "+556233313880"
+    },
+    "sources": [
+      {
+        "url": "https://pirenopolis.go.gov.br/hospedagem/",
+        "title": "Pousada Taman Baru — canais publicados no guia",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "replaceDirectoryWebsite": false,
+    "evidence": [
+      {
+        "method": "exact_name_in_municipal_table"
+      }
+    ]
+  },
+  {
+    "id": "temporada-bangalo-do-sol",
+    "name": "Bangalô do Sol",
+    "channels": {
+      "website": "https://linktr.ee/Choupanasdalagoa",
+      "instagram": "",
+      "whatsapp": "+5562984839447"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/Choupanasdalagoa",
+        "title": "Choupanas da Lagoa — bangalôs e canais públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "named_unit_links_on_operator_profile"
+      }
+    ]
+  },
+  {
+    "id": "temporada-bangalo-da-lua",
+    "name": "Bangalô da Lua",
+    "channels": {
+      "website": "https://linktr.ee/Choupanasdalagoa",
+      "instagram": "",
+      "whatsapp": "+5562984839447"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/Choupanasdalagoa",
+        "title": "Choupanas da Lagoa — bangalôs e canais públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "named_unit_links_on_operator_profile"
+      }
+    ]
+  },
+  {
+    "id": "temporada-bangalo-das-aguas",
+    "name": "Bangalô das Águas",
+    "channels": {
+      "website": "https://linktr.ee/Choupanasdalagoa",
+      "instagram": "",
+      "whatsapp": "+5562984839447"
+    },
+    "sources": [
+      {
+        "url": "https://linktr.ee/Choupanasdalagoa",
+        "title": "Choupanas da Lagoa — bangalôs e canais públicos",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "named_unit_links_on_operator_profile"
+      }
+    ]
+  },
+  {
+    "id": "temporada-chale-ype-roxo",
+    "name": "Chalé Ypê Roxo",
+    "channels": {
+      "phone": "+5562998221906"
+    },
+    "sources": [
+      {
+        "url": "https://unimilgoias.com.br/unimil-goias-fecha-nova-parceria-com-chales-ypes-da-serra-em-pirenopolis/",
+        "title": "Ypês da Serra — telefone de reservas divulgado em publicação da UNIMIL",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "exact_named_units_and_reservation_phone_only"
+      }
+    ]
+  },
+  {
+    "id": "temporada-chale-ype-amarelo",
+    "name": "Chalé Ypê Amarelo",
+    "channels": {
+      "phone": "+5562998221906"
+    },
+    "sources": [
+      {
+        "url": "https://unimilgoias.com.br/unimil-goias-fecha-nova-parceria-com-chales-ypes-da-serra-em-pirenopolis/",
+        "title": "Ypês da Serra — telefone de reservas divulgado em publicação da UNIMIL",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "exact_named_units_and_reservation_phone_only"
+      }
+    ]
+  },
+  {
+    "id": "temporada-chale-ype-branco",
+    "name": "Chalé Ypê Branco",
+    "channels": {
+      "phone": "+5562998221906"
+    },
+    "sources": [
+      {
+        "url": "https://unimilgoias.com.br/unimil-goias-fecha-nova-parceria-com-chales-ypes-da-serra-em-pirenopolis/",
+        "title": "Ypês da Serra — telefone de reservas divulgado em publicação da UNIMIL",
+        "checkedAt": "2026-12-10"
+      }
+    ],
+    "evidence": [
+      {
+        "method": "exact_named_units_and_reservation_phone_only"
+      }
+    ]
+  }
+]
