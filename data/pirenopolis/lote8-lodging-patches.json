@@ -1,0 +1,104 @@
+[
+  {
+    "proposal": {
+      "id": "geo-26af214b8401e933c8be",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/estancia-vista-dos-pireneus",
+          "title": "Destino Piri — Estância Vista dos Pireneus",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:casas-temporada"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  },
+  {
+    "proposal": {
+      "id": "diretorio-pousada-dona-bili",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/pousada-dona-bili",
+          "title": "Destino Piri — Pousada Dona Bili",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:pousadas"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  },
+  {
+    "proposal": {
+      "id": "geo-94a45c78ddfa35321409",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/recanto-santa-terezinha",
+          "title": "Destino Piri — Recanto Santa Terezinha",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:casas-temporada"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  },
+  {
+    "proposal": {
+      "id": "geo-08f06e2868a795f63e6c",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/casa-ametista",
+          "title": "Destino Piri — Casa Ametista",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:casas-temporada"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  },
+  {
+    "proposal": {
+      "id": "geo-09df65ab6081b4430c12",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/pousada-recanto-dos-ipes",
+          "title": "Destino Piri — Pousada Recanto dos Ipês",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:pousadas"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  },
+  {
+    "proposal": {
+      "id": "geo-2ca77974d8f24b94ab31",
+      "sources": [
+        {
+          "url": "https://www.destinopiri.com.br/rancho-bonanza",
+          "title": "Destino Piri — Rancho Bonanza",
+          "checkedAt": "2026-12-10"
+        }
+      ],
+      "tags": [
+        "tipo:casas-temporada"
+      ]
+    },
+    "appendNote": "Anúncio individual de hospedagem consultado em 10/12/2026; sem alteração de titularidade, contatos ou parceria.",
+    "replaceGenericSummary": false
+  }
+]

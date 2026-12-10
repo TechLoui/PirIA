@@ -14,6 +14,10 @@
     const detail = document.getElementById('place-dialog-content');
     const close = document.getElementById('place-close');
     if (![results, status, total, more, dialog, detail, close].every(Boolean)) return;
+    const directoryMode = results.dataset.catalogueAudience === 'all';
+    const lodgingType = document.getElementById('discover-type');
+    const types = ['pousadas', 'casas-temporada', 'hoteis', 'chales-cabanas', 'flats-lofts', 'hostels-camping', 'outros'];
+    const cleanType = value => directoryMode && types.includes(value) ? value : '';
 
     const categories = {
       hospedagem: 'Onde ficar', gastronomia: 'Onde comer', passeios: 'Passeios e natureza',
@@ -21,10 +25,10 @@
     };
     const chips = [...document.querySelectorAll('button[data-discover-category]')];
     const cache = new Map();
-    const pageSize = 9;
+    const pageSize = directoryMode ? 24 : 9;
     const cacheLifetime = 60000;
     const state = {
-      q: '', category: '', audience: 'partners', page: 0, pages: 0, total: 0, items: [], resultKey: null,
+      q: '', category: '', type: '', audience: directoryMode ? 'all' : 'partners', page: 0, pages: 0, total: 0, items: [], resultKey: null,
       started: false, loading: false, pendingKey: null, controller: null, ticket: 0, opener: null,
     };
     let observer = null;
@@ -161,7 +165,9 @@
       const names = node('div', 'place-identity-copy'); names.append(node('p', 'place-category', categories[business.category]), heading);
       if (logo) identity.append(logo); identity.append(names); body.append(identity);
       if (business.summary) body.append(node('p', 'place-summary', shortSummary(business.summary)));
-      const tags = (Array.isArray(business.tags) ? business.tags : []).map(tag => text(tag, 60)).filter(Boolean).slice(0, 2);
+      if (directoryMode && business.address) body.append(node('p', 'place-locality', text(business.address, 160)));
+      if (directoryMode && business.isPartner === true) body.append(node('span', 'place-partner-label', 'Parceiro PiriTur'));
+      const tags = (Array.isArray(business.tags) ? business.tags : []).map(tag => text(tag, 60)).filter(tag => tag && !tag.startsWith('tipo:')).slice(0, 2);
       if (tags.length) {
         const list = node('ul', 'place-tags');
         tags.forEach(tag => list.append(node('li', 'place-tag', tag)));
@@ -220,6 +226,13 @@
       }
       const links = node('div', 'detail-links');
       const contacts = [[business.verificationStatus === 'unverified' ? 'Site informado' : 'Site oficial', business.website], ['WhatsApp', whatsappUrl(business.whatsapp)], ['Abrir no mapa', mapUrl(business)]];
+      if (directoryMode) {
+        const listing = (Array.isArray(business.sources) ? business.sources : []).find(source => {
+          const href = httpsUrl(source?.url);
+          return href && ['destinopiri.com.br', 'www.destinopiri.com.br'].includes(new URL(href).hostname);
+        });
+        if (listing) contacts.push(['Ver anúncio da hospedagem', listing.url]);
+      }
       const instagram = httpsUrl(business.instagram);
       if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) contacts.splice(1, 0, ['Instagram', instagram]);
       for (const [label, href] of contacts) {
@@ -295,17 +308,22 @@
       else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
     });
 
-    function filterKey() { return JSON.stringify([state.q, state.category, state.audience]); }
+    function filterKey() { return JSON.stringify([state.q, state.category, state.audience, state.type]); }
 
     function readFilters() {
       const parameters = new URLSearchParams(window.location.search);
       return { q: cleanQuery(parameters.get('q') || ''), category: cleanCategory(parameters.get('category') || ''),
-        audience: 'partners' };
+        audience: directoryMode ? 'all' : 'partners', type: parameters.get('category') === 'hospedagem' ? cleanType(parameters.get('type')) : '' };
     }
 
     function syncFilters() {
       if (query) query.value = state.q;
       if (category) category.value = state.category;
+      if (lodgingType) {
+        lodgingType.value = state.type;
+        lodgingType.closest('.directory-type-filter').hidden = state.category !== 'hospedagem';
+        lodgingType.disabled = state.category !== 'hospedagem';
+      }
       chips.forEach(chip => {
         const selected = chip.dataset.discoverCategory === state.category;
         chip.classList.toggle('is-active', selected);
@@ -318,7 +336,9 @@
       if (anchor) url.hash = anchor;
       if (state.q) url.searchParams.set('q', state.q); else url.searchParams.delete('q');
       if (state.category) url.searchParams.set('category', state.category); else url.searchParams.delete('category');
-      if (state.q || state.category) url.searchParams.set('audience', 'partners'); else url.searchParams.delete('audience');
+      if (directoryMode) url.searchParams.delete('audience');
+      else if (state.q || state.category) url.searchParams.set('audience', 'partners'); else url.searchParams.delete('audience');
+      if (directoryMode && state.type) url.searchParams.set('type', state.type); else url.searchParams.delete('type');
       url.searchParams.delete('page');
       url.searchParams.delete('pageSize');
       if (url.href === window.location.href) return;
@@ -358,11 +378,11 @@
         if (!business || typeof business !== 'object' || typeof business.id !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(business.id)
           || !Object.hasOwn(categories, business.category) || typeof business.name !== 'string' || !text(business.name, 160)
           || seen.has(business.id) || (state.category && business.category !== state.category)
-          || business.isPartner !== true) throw new Error('invalid_catalogue');
+          || (!directoryMode && business.isPartner !== true)) throw new Error('invalid_catalogue');
         seen.add(business.id);
         return { ...business, name: text(business.name, 160), summary: text(business.summary), address: text(business.address, 400), phone: text(business.phone, 60) };
       });
-      return { businesses, page: data.page, pages: data.pages, total: data.total };
+      return { businesses, page: data.page, pages: data.pages, total: data.total, categories: data.categories, lodgingTypes: data.lodgingTypes, updatedAt: data.updatedAt };
     }
 
     function showEmpty(isEmpty) {
@@ -386,6 +406,17 @@
       state.page = data.page;
       state.pages = data.pages;
       state.total = data.total;
+      if (directoryMode) {
+        for (const item of Array.isArray(data.categories) ? data.categories : []) {
+          if (Number.isSafeInteger(item.count) && Object.hasOwn(categories, item.id)) {
+            document.querySelectorAll('[data-directory-count="' + item.id + '"]').forEach(element => { element.textContent = item.count.toLocaleString('pt-BR'); });
+          }
+        }
+        if (lodgingType && Array.isArray(data.lodgingTypes)) for (const item of data.lodgingTypes) {
+          const option = [...lodgingType.options].find(option => option.value === item.id);
+          if (option && Number.isSafeInteger(item.count) && typeof item.label === 'string') option.textContent = item.label + ' (' + item.count + ')';
+        }
+      }
       const cards = data.businesses.map(renderCard);
       if (append) results.append(...cards);
       else {
@@ -398,7 +429,7 @@
       total.textContent = data.total + (data.total === 1 ? ' lugar' : ' lugares');
       status.textContent = data.total
         ? 'Mostrando ' + state.items.length + ' de ' + data.total + (data.total === 1 ? ' lugar.' : ' lugares.')
-        : 'Nenhum parceiro encontrado para esta seleção.';
+        : directoryMode ? 'Nenhum lugar encontrado para esta seleção.' : 'Nenhum parceiro encontrado para esta seleção.';
     }
 
     async function loadPage(page = 1, append = false) {
@@ -407,6 +438,7 @@
       const parameters = new URLSearchParams({ page: String(page), pageSize: String(pageSize) });
       if (state.q) parameters.set('q', state.q);
       if (state.category) parameters.set('category', state.category);
+      if (directoryMode && state.type) parameters.set('type', state.type);
       parameters.set('audience', state.audience);
       const requestKey = parameters.toString();
       if (state.loading && state.pendingKey === requestKey) return;
@@ -427,7 +459,7 @@
       try {
         let data = cacheRead(requestKey);
         if (!data) {
-          const endpoint = new URL('/piria/api/catalogue.php', window.location.origin);
+          const endpoint = new URL(directoryMode ? '/piria/api/directory.php' : '/piria/api/catalogue.php', window.location.origin);
           endpoint.search = requestKey;
           const response = await fetch(endpoint, { method: 'GET', headers: { Accept: 'application/json' }, credentials: 'omit', mode: 'same-origin', redirect: 'error', signal: controller.signal });
           if (!response.ok) throw new Error('catalogue_unavailable');
@@ -474,7 +506,8 @@
     function applyFilters(next, historyMode = 'push', anchor) {
       state.q = cleanQuery(next.q);
       state.category = cleanCategory(next.category);
-      state.audience = 'partners';
+      state.audience = directoryMode ? 'all' : 'partners';
+      state.type = state.category === 'hospedagem' ? cleanType(next.type) : '';
       syncFilters();
       if (historyMode) writeFilters(historyMode, anchor);
       start();
@@ -483,11 +516,12 @@
     form?.addEventListener('submit', event => {
       event.preventDefault();
       query?.blur();
-      applyFilters({ q: query?.value ?? '', category: category?.value ?? state.category });
+      applyFilters({ q: query?.value ?? '', category: category?.value ?? state.category, type: lodgingType?.value });
     });
     query?.addEventListener('search', () => {
-      if (!query.value.trim()) applyFilters({ q: '', category: category?.value ?? state.category });
+      if (!query.value.trim()) applyFilters({ q: '', category: category?.value ?? state.category, type: state.type });
     });
+    lodgingType?.addEventListener('change', () => applyFilters({ q: query?.value ?? state.q, category: 'hospedagem', type: lodgingType.value }));
     chips.forEach(chip => {
       chip.type = 'button';
       chip.addEventListener('click', () => {

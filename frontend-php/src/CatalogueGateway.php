@@ -34,22 +34,25 @@ final class CatalogueGateway
     private readonly Closure $transport;
     private readonly Closure $clock;
     private readonly string $cacheDirectory;
+    private readonly string $audience;
 
-    public function __construct(?string $cacheDirectory = null, ?callable $transport = null, ?callable $clock = null)
+    public function __construct(?string $cacheDirectory = null, ?callable $transport = null, ?callable $clock = null, string $audience = 'partners')
     {
+        if (!in_array($audience, ['partners', 'all'], true)) throw self::unavailable();
+        $this->audience = $audience;
         $directory = $cacheDirectory ?? (getenv('PIRITOUR_CACHE_DIR') ?: rtrim(sys_get_temp_dir(), '/\\') . '/piritour-catalogue-' . substr(hash('sha256', __DIR__), 0, 12));
         if (!preg_match('~^(?:[A-Za-z]:[\\\\/]|/)~', $directory)) {
             throw self::unavailable();
         }
-        $this->cacheDirectory = rtrim($directory, '/\\');
+        $this->cacheDirectory = rtrim($directory, '/\\') . ($audience === 'all' ? '/directory' : '');
         $this->transport = Closure::fromCallable($transport ?? [self::class, 'httpGet']);
         $this->clock = Closure::fromCallable($clock ?? static fn (): int => time());
     }
 
-    /** @return array{q:string,category:string,audience:string,page:int,pageSize:int} */
-    public static function validateQuery(array $raw): array
+    /** @return array{q:string,category:string,audience:string,type:string,page:int,pageSize:int} */
+    public static function validateQuery(array $raw, string $audience = 'partners'): array
     {
-        if (array_diff(array_keys($raw), ['q', 'category', 'audience', 'page', 'pageSize'])) {
+        if (array_diff(array_keys($raw), ['q', 'category', 'audience', 'page', 'pageSize', ...($audience === 'all' ? ['type'] : [])])) {
             throw self::invalidQuery();
         }
         $q = $raw['q'] ?? '';
@@ -63,22 +66,44 @@ final class CatalogueGateway
             if ((!is_string($value) && !is_int($value)) || !preg_match('/^[1-9][0-9]{0,5}$/D', (string) $value) || (int) $value > $maximum) throw self::invalidQuery();
             return (int) $value;
         };
-        $audience = $raw['audience'] ?? 'partners';
-        if (!is_string($audience) || !in_array($audience, ['all', 'partners'], true)) throw self::invalidQuery();
-        // Old shared links may still request "all". They use the same partner
-        // selection; a URL parameter never expands the website to city records.
-        return ['q' => trim($q), 'category' => $category, 'audience' => 'partners', 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
+        $requested = $raw['audience'] ?? $audience;
+        if (!is_string($requested) || !in_array($requested, ['all', 'partners'], true)) throw self::invalidQuery();
+        $type = $raw['type'] ?? '';
+        if (!is_string($type) || ($type !== '' && !isset(self::LODGING_TYPES[$type])) || ($type !== '' && $category !== 'hospedagem')) throw self::invalidQuery();
+        // Audience is selected by the PHP route, never by a visitor parameter.
+        return ['q' => trim($q), 'category' => $category, 'audience' => $audience, 'type' => $type, 'page' => $integer($raw['page'] ?? null, 1, 100000), 'pageSize' => $integer($raw['pageSize'] ?? null, 12, 100)];
+    }
+
+    public const LODGING_TYPES = ['pousadas' => 'Pousadas', 'casas-temporada' => 'Casas de temporada', 'hoteis' => 'Hotéis', 'chales-cabanas' => 'Chalés e cabanas', 'flats-lofts' => 'Flats e lofts', 'hostels-camping' => 'Hostels e camping', 'outros' => 'Outras hospedagens'];
+
+    /** Name and explicit tags only; a house mentioned in a pousada description is not a rental. */
+    public static function lodgingType(array $business): string
+    {
+        if (($business['category'] ?? '') !== 'hospedagem') return '';
+        $name = self::fold($business['name']);
+        $tags = array_map([self::class, 'fold'], $business['tags'] ?? []);
+        foreach (['pousadas', 'casas-temporada', 'hoteis', 'chales-cabanas', 'flats-lofts', 'hostels-camping'] as $type) {
+            if (in_array('tipo:' . $type, $tags, true)) return $type;
+        }
+        if (preg_match('/\bpousada\b/', $name)) return 'pousadas';
+        if (preg_match('/\b(?:hotel|hoteis|resort)\b/', $name)) return 'hoteis';
+        if (preg_match('/\b(?:hostel|albergue|camping|campings|acampamento)\b/', $name)) return 'hostels-camping';
+        if (preg_match('/\b(?:chales?|cabanas?|bangalos?)\b/', $name)) return 'chales-cabanas';
+        if (preg_match('/\b(?:flats?|lofts?|apartamentos?|studios?)\b/', $name)) return 'flats-lofts';
+        if (preg_match('/\b(?:casas?|chacaras?|sitios?|temporada|houses?)\b/', $name) || in_array('casa de temporada', $tags, true)) return 'casas-temporada';
+        return 'outros';
     }
 
     /** @return array{payload:array,age:int,stale:bool} */
     public function query(array $raw): array
     {
-        $query = self::validateQuery($raw);
+        $query = self::validateQuery($raw, $this->audience);
         $snapshot = $this->snapshot();
-        $all = array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
+        $all = $this->audience === 'all' ? $snapshot['businesses'] : array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
         $terms = self::searchTerms($query['q']);
         $matching = array_values(array_filter($all, static function (array $business) use ($query, $terms): bool {
             if ($query['category'] !== '' && $business['category'] !== $query['category']) return false;
+            if ($query['type'] !== '' && self::lodgingType($business) !== $query['type']) return false;
             $text = self::fold(implode(' ', [$business['name'], $business['summary'], $business['address'], ...$business['tags']]));
             $words = null;
             foreach ($terms as $term) {
@@ -92,7 +117,7 @@ final class CatalogueGateway
             return true;
         }));
         // Preserve source order within each group while showing featured partners first.
-        $matching = array_merge(
+        $matching = $this->audience === 'all' ? $matching : array_merge(
             array_values(array_filter($matching, static fn (array $business): bool => ($business['isFeatured'] ?? false) === true)),
             array_values(array_filter($matching, static fn (array $business): bool => ($business['isFeatured'] ?? false) !== true))
         );
@@ -103,7 +128,8 @@ final class CatalogueGateway
         }
         $age = max(0, ($this->clock)() - $snapshot['fetchedAt']);
         return ['payload' => ['businesses' => array_slice($matching, ($query['page'] - 1) * $query['pageSize'], $query['pageSize']),
-            'total' => $total, 'page' => $query['page'], 'pageSize' => $query['pageSize'], 'pages' => (int) ceil($total / $query['pageSize']), 'categories' => $categories],
+            'total' => $total, 'page' => $query['page'], 'pageSize' => $query['pageSize'], 'pages' => (int) ceil($total / $query['pageSize']), 'categories' => $categories,
+            ...($this->audience === 'all' ? ['updatedAt' => gmdate('Y-m-d', $snapshot['fetchedAt']), 'lodgingTypes' => array_map(static fn (string $id, string $label): array => ['id' => $id, 'label' => $label, 'count' => count(array_filter($all, static fn (array $b): bool => self::lodgingType($b) === $id))], array_keys(self::LODGING_TYPES), array_values(self::LODGING_TYPES))] : [])],
             'age' => $age, 'stale' => $age >= self::TTL];
     }
 
@@ -131,6 +157,7 @@ final class CatalogueGateway
             $lastAttempt = @file_get_contents($attemptPath);
             if (is_string($lastAttempt) && ctype_digit($lastAttempt) && ($this->clock)() - (int) $lastAttempt < self::FAILURE_COOLDOWN) {
                 if ($cached !== null) return $cached;
+                if (($bundled = $this->bundledSnapshot()) !== null) return $bundled;
                 throw self::unavailable();
             }
             if (@file_put_contents($attemptPath, (string) ($this->clock)(), LOCK_EX) === false) throw self::unavailable();
@@ -148,9 +175,25 @@ final class CatalogueGateway
                 return $snapshot;
             } catch (\Throwable) {
                 if ($cached !== null) return $cached;
+                if (($bundled = $this->bundledSnapshot()) !== null) return $bundled;
                 throw self::unavailable();
             }
         } finally { flock($lock, LOCK_UN); fclose($lock); }
+    }
+
+    /** Public allowlisted snapshot shipped with the site; no credentials or draft records. */
+    private function bundledSnapshot(): ?array
+    {
+        if ($this->audience !== 'all') return null;
+        $path = __DIR__ . '/data/directory.json';
+        if (!is_file($path) || filesize($path) > self::MAX_CACHE_BYTES) return null;
+        try {
+            $data = json_decode(file_get_contents($path), true, 32, JSON_THROW_ON_ERROR);
+            if (($data['version'] ?? null) !== 1 || !is_int($data['fetchedAt'] ?? null) || $data['fetchedAt'] > ($this->clock)() + 5
+                || !is_array($data['businesses'] ?? null) || !array_is_list($data['businesses']) || count($data['businesses']) > self::MAX_RECORDS) return null;
+            $data['businesses'] = array_map([self::class, 'sanitizeBusiness'], $data['businesses']);
+            return $data;
+        } catch (\Throwable) { return null; }
     }
 
     private function ensureDirectory(): void
@@ -191,7 +234,7 @@ final class CatalogueGateway
         for ($page = 1; $page <= (int) ceil(self::MAX_RECORDS / 100); $page++) {
             $remaining = $deadline - microtime(true);
             if ($remaining <= 0) throw self::unavailable();
-            $url = BackendConfig::endpoint('/api/piria/catalogue') . '?' . http_build_query(['page' => $page, 'pageSize' => 100], '', '&', PHP_QUERY_RFC3986);
+            $url = BackendConfig::endpoint($this->audience === 'all' ? '/api/piria/directory' : '/api/piria/catalogue') . '?' . http_build_query(['page' => $page, 'pageSize' => 100], '', '&', PHP_QUERY_RFC3986);
             $response = ($this->transport)($url, $remaining);
             if (!is_array($response) || ($response['status'] ?? null) !== 200 || !is_string($response['body'] ?? null)
                 || strlen($response['body']) > self::MAX_PAGE_BYTES || !preg_match('~^application/json(?:\s*;|$)~i', $response['type'] ?? '')) throw self::unavailable();
@@ -314,7 +357,7 @@ final class CatalogueGateway
     public static function httpGet(string $url, float $remaining): array
     {
         $parts = explode('?', $url, 2);
-        if (count($parts) !== 2 || !BackendConfig::allowedEndpoint($parts[0], '/api/piria/catalogue') || !preg_match('/^page=[1-9][0-9]{0,3}&pageSize=100$/D', $parts[1]) || $remaining <= 0) throw self::unavailable();
+        if (count($parts) !== 2 || !(BackendConfig::allowedEndpoint($parts[0], '/api/piria/catalogue') || BackendConfig::allowedEndpoint($parts[0], '/api/piria/directory')) || !preg_match('/^page=[1-9][0-9]{0,3}&pageSize=100$/D', $parts[1]) || $remaining <= 0) throw self::unavailable();
         $headers = array_merge(['Accept: application/json'], BackendConfig::headers());
         $timeout = max(0.1, min(8, $remaining));
         if (function_exists('curl_init')) {

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const nodes = [...document.querySelectorAll('.journey-hero, .discovery-section, .chapter-ribbon, .story-fold, .pc-section, .companion-stage, .journey-faq, .partner-invite, .travel-footer')];
+  const nodes = [...document.querySelectorAll('.journey-hero, .discovery-section, .directory-preview, .chapter-ribbon, .story-fold, .pc-section, .companion-stage, .journey-faq, .partner-invite, .travel-footer')];
   if (!nodes.length || !('IntersectionObserver' in window)) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12,6 +12,7 @@
     '.chapter-ribbon-caption a', '.fold-copy > *', '.fold-visual',
     '.pc-heading', '.pc-track', '.pc-footer', '.companion-art', '.companion-copy > *',
     '.faq-intro', '.faq-list > details', '.partner-invite-copy > *', '.footer-main > *',
+    '.directory-preview-heading > *', '.directory-niche', '.directory-preview-links a', '.directory-preview-all',
   ].join(',');
   const scenes = nodes.map(node => ({
     node,

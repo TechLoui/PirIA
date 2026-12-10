@@ -193,8 +193,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
-    // Website discovery is commercial inventory; city knowledge remains available
-    // through listPublic to the assistant and through authenticated admin views.
+    // Partner highlights and the full public city directory have separate routes.
     listPartners: query => list(query, false, true),
     async recordsAdmin(actor) { await admin(actor); return structuredClone(await read()); },
     async summaryAdmin(actor) {

@@ -8,7 +8,7 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
 
 // This deliberately small DOM harness exercises the shipped script through its public controls.
 // Assigning HTML fails the tests, including when catalogue text contains markup.
-function harness({ href = 'https://piritur.com.br/', ignoreAborts = false, withSearch = true } = {}) {
+function harness({ href = 'https://piritur.com.br/', ignoreAborts = false, withSearch = true, directoryMode = false } = {}) {
   let document;
   class Element {
     constructor(tag) {
@@ -82,6 +82,13 @@ function harness({ href = 'https://piritur.com.br/', ignoreAborts = false, withS
     const element = new Element(tag); element.id = id; controls[id] = element;
     const parent = ['place-dialog-content', 'place-close'].includes(id) ? controls['place-dialog'] : document.body;
     parent.append(element);
+  }
+  if (directoryMode) {
+    controls['discover-results'].dataset.catalogueAudience = 'all';
+    const wrapper = new Element('div'); wrapper.className = 'directory-type-filter'; document.body.append(wrapper);
+    const select = new Element('select'); select.id = 'discover-type';
+    select.options = ['', 'pousadas', 'casas-temporada', 'hoteis', 'chales-cabanas', 'flats-lofts', 'hostels-camping', 'outros'].map(value => ({ value, textContent: value }));
+    select.closest = () => wrapper; wrapper.append(select); controls['discover-type'] = select;
   }
   const chips = ['', 'hospedagem', 'gastronomia', 'passeios', 'compras', 'servicos'].map(value => {
     const element = new Element('button'); element.dataset.discoverCategory = value; document.body.append(element); return element;
@@ -429,4 +436,36 @@ test('free search submits typed words with the category and clearing the field r
   ui.requests[1].resolve(payload({total:0}));await settle();
   query.value='';query.dispatch('search');await settle();assert.equal(ui.requests.length,2);
   assert.equal(ui.window.location.searchParams.get('q'),null);assert.equal(ui.window.location.searchParams.get('category'),'gastronomia');assert.equal(ui.all('.place-card').length,1);
+});
+
+test('city guide loads nonpartners by lodging type, paginates and preserves its separate endpoint', async()=>{
+  const ui=harness({directoryMode:true,href:'https://piritur.com.br/explorar/?category=hospedagem&type=casas-temporada'});
+  ui.observers[0].trigger();
+  assert.equal(ui.requests[0].url.pathname,'/piria/api/directory.php');
+  assert.equal(ui.requests[0].url.searchParams.get('type'),'casas-temporada');
+  assert.equal(ui.requests[0].url.searchParams.get('pageSize'),'24');
+  const rows=Array.from({length:24},(_,index)=>business('casa-'+index,{isPartner:false}));
+  ui.requests[0].resolve({page:1,pageSize:24,pages:2,total:25,businesses:rows});await settle();
+  assert.equal(ui.all('.place-card').length,24);assert.equal(ui.controls['discover-load-more'].hidden,false);
+  ui.controls['discover-load-more'].dispatch('click');
+  ui.requests[1].resolve({page:2,pageSize:24,pages:2,total:25,businesses:[business('last',{isPartner:false})]});await settle();
+  assert.equal(ui.all('.place-card').length,25);assert.equal(ui.controls['discover-load-more'].hidden,true);
+  assert.equal(ui.window.location.searchParams.get('type'),'casas-temporada');
+  assert.equal(ui.window.location.searchParams.has('audience'),false);
+});
+
+test('city guide changes lodging type, clears it on another category and opens an informational listing',async()=>{
+  const ui=harness({directoryMode:true,href:'https://piritur.com.br/explorar/?category=hospedagem&type=pousadas'});
+  const select=ui.controls['discover-type'];select.value='casas-temporada';select.dispatch('change');
+  assert.equal(ui.requests[0].url.searchParams.get('type'),'casas-temporada');
+  ui.requests[0].resolve({page:1,pageSize:24,pages:1,total:1,businesses:[business('nova',{isPartner:false,verificationStatus:'unverified',sources:[{url:'https://www.destinopiri.com.br/casa-nova',title:'Anúncio',checkedAt:'2026-12-10'}]})]});await settle();
+  ui.all('.place-details')[0].dispatch('click');
+  assert.equal(ui.controls['place-dialog'].open,true);
+  assert.ok(ui.all('a').some(a=>a.textContent==='Ver anúncio da hospedagem'));
+  ui.controls['place-close'].dispatch('click');
+  ui.chips.find(c=>c.dataset.discoverCategory==='gastronomia').dispatch('click');
+  assert.equal(ui.requests[1].url.searchParams.get('category'),'gastronomia');
+  assert.equal(ui.requests[1].url.searchParams.has('type'),false);
+  assert.equal(select.disabled,true);assert.equal(select.closest().hidden,true);
+  assert.equal(ui.window.location.searchParams.has('type'),false);
 });

@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v24',
+    [string]$OutDirectory = 'output/PiriTur-Site-Hostinger-v25',
     [string]$PrivateConfig = '',
     [switch]$Check
 )
@@ -51,7 +51,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
         'cadastro/index.php', 'cadastro/api.php',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
-        'piria/api/catalogue.php', 'piria/api/chat.php',
+        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/chat.php',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
@@ -63,7 +63,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/ChatGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
+        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
     )
 }
 
@@ -174,7 +174,7 @@ function Get-PiriTurInputs {
             }
             $piriturRelative = $piriturItem.FullName.Substring($piriturPublic.Length + 1).Replace([char]92, [char]47)
             if ($piriturItem.PSIsContainer) {
-                if ($piriturRelative -cnotmatch '^(?:assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
+                if ($piriturRelative -cnotmatch '^(?:explorar|assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
                     throw ('Pasta fora do escopo publico: ' + $piriturRelative)
                 }
                 $piriturDirectories.Push($piriturItem.FullName)
@@ -192,6 +192,7 @@ function Get-PiriTurInputs {
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))
     }
+    $piriturInputs.Add((Get-PiriTurInput (Join-Path $piriturRoot 'frontend-php/src/data/directory.json') 'piria/_app/data/directory.json'))
     $piriturPolicyBytes = $piriturUtf8.GetBytes($piriturPrivatePolicy)
     $piriturInputs.Add([pscustomobject]@{
         Entry = 'piria/_app/.htaccess'

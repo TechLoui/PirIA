@@ -109,14 +109,15 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=3">
+  <link rel="stylesheet" href="/assets/piritur/directory.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=10"></script>
+  <script defer src="/assets/piritur/explore.js?v=11"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>
   <script defer src="/assets/piritur/journey.js?v=7"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=2"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
-  <script defer src="/assets/piritur/motion.js?v=3"></script>
+  <script defer src="/assets/piritur/motion.js?v=4"></script>
 </head>
 <body class="journey-page">
   <a class="skip-link" href="#hero-question">Pular para a busca</a>
@@ -125,7 +126,7 @@ function paintedEdge(): void { ?>
       <a class="brand" href="/" aria-label="PiriTur, início" data-header-brand><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a>
       <button class="menu-toggle" id="travel-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="travel-nav" aria-expanded="false"><span></span><span></span></button>
       <nav class="travel-nav" id="travel-nav" aria-label="Navegação principal">
-        <a href="#explorar">Explorar</a><a href="#cultura">Cultura</a><a href="#natureza">Natureza</a><a href="#duvidas">Dúvidas</a><a class="nav-business" href="/piria/#participar">Seja parceiro <?= travelIcon('up-right') ?></a>
+        <a href="/explorar/">Guia de Piri</a><a href="#cultura">Cultura</a><a href="#natureza">Natureza</a><a href="#duvidas">Dúvidas</a><a class="nav-business" href="/piria/#participar">Seja parceiro <?= travelIcon('up-right') ?></a>
       </nav>
     </div>
   </header>
@@ -183,6 +184,18 @@ function paintedEdge(): void { ?>
       <div class="discover-more"><button class="button button-outline" id="discover-load-more" type="button" hidden>Ver mais lugares</button></div>
     </section>
 
+    <section class="directory-preview" aria-labelledby="directory-preview-title">
+      <div class="container">
+        <div class="directory-preview-heading"><div><p class="eyebrow">PIRI, DO SEU JEITO</p><h2 id="directory-preview-title">Cada caminho,<br><em>uma descoberta.</em></h2></div><p>Encontre seu cantinho para ficar e conheça os sabores, os passeios e os negócios de Pirenópolis no guia da cidade.</p></div>
+        <div class="directory-niches">
+          <a class="directory-niche" href="/explorar/?category=hospedagem&amp;type=pousadas"><img src="/assets/piritur/art/matriz.webp?v=2" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div><p class="eyebrow">ACONCHEGO COM JEITO DE PIRI</p><h3>Pousadas</h3><p>Uma pausa para descansar e se sentir em casa.</p><span class="directory-niche-link">Encontrar minha pousada ↗</span></div></a>
+          <a class="directory-niche" href="/explorar/?category=hospedagem&amp;type=casas-temporada"><img src="/assets/piritur/art/casario.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async"><div><p class="eyebrow">ESPAÇO PARA VIVER A VIAGEM</p><h3>Casas de<br>temporada</h3><p>Casas e chácaras para reunir quem vem com você.</p><span class="directory-niche-link">Descobrir meu refúgio ↗</span></div></a>
+        </div>
+        <nav class="directory-preview-links" aria-label="Mais caminhos no guia de Pirenópolis"><a href="/explorar/?category=gastronomia"><?= travelArtIcon('gastronomia') ?> Sabores de Piri ↗</a><a href="/explorar/?category=passeios"><?= travelArtIcon('cachoeira') ?> Passeios e natureza ↗</a><a href="/explorar/?category=compras"><?= travelArtIcon('artesanato') ?> Arte e compras ↗</a><a href="/explorar/?category=servicos"><?= travelArtIcon('servicos') ?> Serviços locais ↗</a></nav>
+        <div class="directory-preview-all"><a class="button button-outline" href="/explorar/">Explorar o guia completo <?= travelIcon('arrow') ?></a></div>
+      </div>
+    </section>
+
     <?php photoRibbon($galleryById['casario'], 'town-ribbon'); ?>
 
     <section class="story-fold culture-fold" id="cultura" aria-labelledby="culture-title" data-paint>
@@ -214,7 +227,7 @@ function paintedEdge(): void { ?>
           <p class="eyebrow">RIOS, TRILHAS E CERRADO</p>
           <h2 id="nature-title">Do Rio das Almas<br><em>às cachoeiras.</em></h2>
           <p>Cruze a Ponte do Carmo para ver o rio de perto. Se quiser seguir viagem, descubra as trilhas e quedas d’água de Pirenópolis.</p>
-          <a class="button button-forest" href="/?category=passeios&amp;audience=partners#explorar" data-find-category="passeios">Encontrar passeios <?= travelIcon('arrow') ?></a>
+          <a class="button button-forest" href="/explorar/?category=passeios">Encontrar passeios <?= travelIcon('arrow') ?></a>
         </div>
         <div class="fold-visual" data-reveal>
           <a class="fold-photo" href="https://commons.wikimedia.org/wiki/File:Cachoeira_do_Abade_-_Piren%C3%B3polis,_Goi%C3%A1s.jpg" target="_blank" rel="noopener noreferrer">
@@ -281,7 +294,7 @@ function paintedEdge(): void { ?>
       <div class="container faq-layout">
         <div class="faq-intro" data-reveal><h2 id="faq-title">Dúvidas de <em>viagem.</em></h2></div>
         <div class="faq-list" data-reveal>
-          <details name="viagem"><summary>Como encontro um lugar em Pirenópolis?</summary><p>Pergunte à PirIA na <a href="#hero-question">abertura</a> ou escolha uma categoria entre os <a href="#explorar">parceiros do PiriTur</a>. Abra a ficha para ver os detalhes e os contatos do lugar.</p></details>
+          <details name="viagem"><summary>Como encontro um lugar em Pirenópolis?</summary><p>Pergunte à PirIA na <a href="#hero-question">abertura</a> ou escolha uma categoria no <a href="/explorar/">guia de Pirenópolis</a>. Abra a ficha para ver os detalhes, as fontes e os contatos disponíveis do lugar.</p></details>
           <details name="viagem"><summary>A PirIA pode ajudar a montar meu roteiro?</summary><p>Sim. Conte quanto tempo você tem, com quem viaja e o que quer conhecer. <button type="button" class="faq-link" data-open-piria>Abra a conversa com a PirIA</button> para receber sugestões.</p></details>
           <details name="viagem"><summary>Como confirmo preços e disponibilidade?</summary><p>Abra a ficha do lugar e use o canal indicado para consultar preços, horários e disponibilidade para as suas datas.</p></details>
           <details name="viagem"><summary>Como meu negócio pode participar?</summary><p><a href="/piria/#participar">Apresente sua empresa pelo formulário</a> para conhecer a proposta de participação no PiriTur.</p></details>
@@ -312,6 +325,7 @@ function paintedEdge(): void { ?>
       <nav class="footer-links" aria-label="Navegação do rodapé">
         <p class="footer-nav-title">CONTINUE DESCOBRINDO</p>
         <a href="#explorar">Explorar parceiros</a>
+        <a href="/explorar/">Guia completo de Pirenópolis</a>
         <a href="#cultura">Cultura e tradições</a>
         <a href="#natureza">Natureza e passeios</a>
         <a href="#duvidas">Dúvidas de viagem</a>

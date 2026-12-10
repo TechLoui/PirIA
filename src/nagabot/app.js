@@ -225,6 +225,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     next();
   }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPartners(req.query)); }));
+  publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await catalogue.listPublic(req.query)); }));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
   publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));
