@@ -19,9 +19,14 @@ export function createSerraCheckoutService({repository,env=process.env,publicUrl
    const controller=new AbortController(),abort=()=>controller.abort(),timer=setTimeout(abort,12000);signal?.addEventListener('abort',abort,{once:true});
    try{
     if(signal?.aborted)throw fail();const response=await fetchImpl(BASE+'/api/piria-checkout/availability',{method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({stay})});
-    if(!response.ok||!/^application\/json/i.test(response.headers.get('content-type')||''))throw fail();
+    if(!/^application\/json/i.test(response.headers.get('content-type')||''))throw fail();
     let size=0;const chunks=[];for await(const chunk of response.body){size+=chunk.length;if(size>32768)throw fail();chunks.push(Buffer.from(chunk));}
     const data=JSON.parse(Buffer.concat(chunks).toString('utf8')),offer=data.offer;
+    if(response.status===409&&data.error==='CHECKOUT_NO_AVAILABILITY'){
+     const after=await snapshot();if(!after||after.name!==before.name)throw fail();const at=now();
+     return{...descriptor(after),provider:'artax',readOnly:true,currency:'BRL',...stay,nights:(Date.parse(stay.departure)-Date.parse(stay.arrival))/86400000,available:false,rates:[],totalOffers:0,checkedAt:new Date(at).toISOString(),expiresAt:new Date(at+60000).toISOString()};
+    }
+    if(!response.ok)throw fail();
     if(!data.testOnly||!sameStay(data.stay||{},stay)||!offer||offer.amountCents!==500||offer.currency!=='BRL'||!Number.isSafeInteger(offer.roomTypeId)||!Number.isSafeInteger(offer.rateplanId)||typeof offer.name!=='string'||!offer.name.trim()||offer.name.length>160||!Number.isSafeInteger(data.checkedAt)||!Number.isSafeInteger(data.expiresAt)||data.checkedAt>now()+1000||data.checkedAt<now()-300000||data.expiresAt<=now()||data.expiresAt>data.checkedAt+60000)throw fail();
     const after=await snapshot();if(!after||after.name!==before.name)throw fail();
     return{...descriptor(after),provider:'artax',readOnly:true,currency:'BRL',...stay,nights:(Date.parse(stay.departure)-Date.parse(stay.arrival))/86400000,available:true,rates:[{roomId:String(offer.roomTypeId),rateplanId:String(offer.rateplanId),roomName:offer.name.trim(),rateplanName:String(offer.rateplanName||'Teste').slice(0,160),totalCents:500,availableUnits:1,capacity:{adults:1,kids:0},cancellationPolicy:String(offer.cancellationPolicy||'').slice(0,500),prepaymentPolicy:'Teste técnico autorizado. Pix integral de R$ 5; não é uma estadia comercial.'}],totalOffers:1,checkedAt:new Date(data.checkedAt).toISOString(),expiresAt:new Date(data.expiresAt).toISOString()};
