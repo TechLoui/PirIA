@@ -13,7 +13,7 @@
     const dialog = document.getElementById('place-dialog');
     const detail = document.getElementById('place-dialog-content');
     const close = document.getElementById('place-close');
-    if (![form, query, category, results, status, total, more, dialog, detail, close].every(Boolean)) return;
+    if (![results, status, total, more, dialog, detail, close].every(Boolean)) return;
 
     const categories = {
       hospedagem: 'Onde ficar', gastronomia: 'Onde comer', passeios: 'Passeios e natureza',
@@ -265,7 +265,7 @@
       const opener = state.opener;
       state.opener = null;
       if (opener?.isConnected) opener.focus({ preventScroll: true });
-      else query.focus({ preventScroll: true });
+      else (query ?? results).focus({ preventScroll: true });
     }
 
     function closeDetail() {
@@ -302,8 +302,8 @@
     }
 
     function syncFilters() {
-      query.value = state.q;
-      category.value = state.category;
+      if (query) query.value = state.q;
+      if (category) category.value = state.category;
       chips.forEach(chip => {
         const selected = chip.dataset.discoverCategory === state.category;
         chip.classList.toggle('is-active', selected);
@@ -478,19 +478,20 @@
       start();
     }
 
-    form.addEventListener('submit', event => {
+    form?.addEventListener('submit', event => {
       event.preventDefault();
-      query.blur?.();
-      applyFilters({ q: query.value, category: category.value });
+      query?.blur();
+      applyFilters({ q: query?.value ?? '', category: category?.value ?? state.category });
     });
-    query.addEventListener('search', () => {
-      if (!query.value.trim()) applyFilters({ q: '', category: category.value });
+    query?.addEventListener('search', () => {
+      if (!query.value.trim()) applyFilters({ q: '', category: category?.value ?? state.category });
     });
     chips.forEach(chip => {
       chip.type = 'button';
       chip.addEventListener('click', () => {
-        if (state.started && state.resultKey === filterKey() && state.category === chip.dataset.discoverCategory && state.q === cleanQuery(query.value)) return;
-        applyFilters({ q: query.value, category: chip.dataset.discoverCategory, audience: 'partners' });
+        const q = cleanQuery(query?.value ?? '');
+        if (state.started && state.resultKey === filterKey() && state.category === chip.dataset.discoverCategory && state.q === q) return;
+        applyFilters({ q, category: chip.dataset.discoverCategory, audience: 'partners' });
       });
     });
     document.querySelectorAll('[data-find-category]').forEach(link => {

@@ -8,7 +8,7 @@ const settle = () => new Promise(resolve => setImmediate(resolve));
 
 // This deliberately small DOM harness exercises the shipped script through its public controls.
 // Assigning HTML fails the tests, including when catalogue text contains markup.
-function harness({ href = 'https://piritur.com.br/', ignoreAborts = false } = {}) {
+function harness({ href = 'https://piritur.com.br/', ignoreAborts = false, withSearch = true } = {}) {
   let document;
   class Element {
     constructor(tag) {
@@ -78,6 +78,7 @@ function harness({ href = 'https://piritur.com.br/', ignoreAborts = false } = {}
   const controls = {};
   const tags = { 'discover-form': 'form', 'discover-query': 'input', 'discover-category': 'input', 'discover-results': 'div', 'discover-status': 'p', 'discover-total': 'p', 'discover-load-more': 'button', 'place-dialog': 'dialog', 'place-dialog-content': 'div', 'place-close': 'button', explorar: 'h2' };
   for (const [id, tag] of Object.entries(tags)) {
+    if (!withSearch && ['discover-form', 'discover-query', 'discover-category'].includes(id)) continue;
     const element = new Element(tag); element.id = id; controls[id] = element;
     const parent = ['place-dialog-content', 'place-close'].includes(id) ? controls['place-dialog'] : document.body;
     parent.append(element);
@@ -135,6 +136,18 @@ function business(id, values = {}) {
 function payload({ page = 1, total = 18, businesses } = {}) {
   return { page, pageSize: 9, pages: Math.ceil(total / 9), total, businesses: businesses ?? Array.from({ length: Math.min(9, Math.max(0, total - (page - 1) * 9)) }, (_, index) => business((page - 1) * 9 + index + 1)) };
 }
+
+test('a category-only partner rail loads, filters and opens details without the legacy form', async () => {
+  const ui = harness({ withSearch: false });
+  ui.observers[0].trigger();
+  ui.requests[0].resolve(payload({ total: 1 })); await settle();
+  ui.chips.find(chip => chip.dataset.discoverCategory === 'passeios').dispatch('click');
+  assert.equal(ui.requests[1].url.searchParams.get('category'), 'passeios');
+  assert.equal(ui.requests[1].url.searchParams.get('q'), null);
+  ui.requests[1].resolve(payload({ total: 1, businesses: [business('passeio', { category: 'passeios' })] })); await settle();
+  ui.all('.place-details')[0].dispatch('click');
+  assert.equal(ui.controls['place-dialog'].open, true);
+});
 
 test('original partner logos use the managed domain, preserve dark display and fall back safely on failure',async()=>{
   const ui=harness();ui.observers[0].trigger();

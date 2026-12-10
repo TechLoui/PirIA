@@ -244,8 +244,11 @@
       if (dialog.open && state.available && document.activeElement === send) input.focus({ preventScroll: true });
     }
   }
-  launcher.addEventListener('click', () => {
+  let returnFocus = launcher;
+  let requestedQuestion = 0;
+  function openConversation(opener = launcher) {
     if (dialog.open) return;
+    returnFocus = opener;
     dialog.showModal();
     launcher.setAttribute('aria-expanded', 'true');
     launcher.hidden = true;
@@ -257,6 +260,17 @@
     closeButton.focus({ preventScroll: true });
     // On mobile the keyboard opens only when the visitor chooses to type.
     availability().then(() => { if (dialog.open && state.available && !state.busy && window.matchMedia?.('(pointer: fine)').matches) input.focus({ preventScroll: true }); });
+  }
+  launcher.addEventListener('click', () => openConversation());
+  dialog.addEventListener('piria:ask', async event => {
+    const message = typeof event.detail?.message === 'string' ? event.detail.message.trim() : '';
+    if (!message || message.length > 1000 || state.busy) return;
+    const request = ++requestedQuestion;
+    openConversation(event.detail.opener);
+    input.value = message;
+    fitInput();
+    controls();
+    if (await availability() && dialog.open && request === requestedQuestion && input.value === message) sendMessage(message);
   });
   closeButton.addEventListener('click', () => dialog.close());
   dialog.addEventListener('click', event => {
@@ -266,9 +280,10 @@
   });
   dialog.addEventListener('cancel', event => { event.preventDefault(); dialog.close(); });
   dialog.addEventListener('close', () => {
+    requestedQuestion++;
     launcher.hidden = false;
     launcher.setAttribute('aria-expanded', 'false');
-    launcher.focus({ preventScroll: true });
+    (returnFocus?.isConnected === false ? launcher : returnFocus).focus({ preventScroll: true });
   });
   form.addEventListener('submit', event => { event.preventDefault(); sendMessage(input.value); });
   input.addEventListener('input', () => { fitInput(); controls(); });

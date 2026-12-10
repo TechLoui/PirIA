@@ -127,6 +127,34 @@ test('fast first submit completes welcome once and prevents duplicate requests o
   assert.equal(h.requests.length, 2);
 });
 
+test('the home search opens the chat and sends the question once when the service is available', async () => {
+  const h = harness();
+  const opener = { focus() { h.document.activeElement = opener; } };
+  const message = 'Quais cachoeiras posso conhecer em Pirenópolis?';
+  h.elements.dialog.dispatch('piria:ask', { detail: { message, opener } });
+  assert.equal(h.elements.dialog.open, true);
+  assert.equal(h.elements.input.value, message);
+  assert.deepEqual(h.requests.map(request => request.options.method), ['GET']);
+  h.requests[0].resolve({ available: true }); await settle();
+  assert.deepEqual(h.requests.map(request => request.options.method), ['GET', 'POST']);
+  assert.equal(JSON.parse(h.requests[1].options.body).message, message);
+  h.requests[1].resolve({ reply: 'Posso ajudar você a escolher uma cachoeira.', sources: [] }); await settle();
+  h.close();
+  assert.equal(h.document.activeElement, opener);
+});
+
+test('a question from home is kept as a draft if closed during startup or if chat is unavailable', async () => {
+  for (const closeEarly of [false, true]) {
+    const h = harness();
+    const message = 'Onde ficar em Pirenópolis?';
+    h.elements.dialog.dispatch('piria:ask', { detail: { message } });
+    if (closeEarly) h.close();
+    h.requests[0].resolve({ available: closeEarly }); await settle();
+    assert.equal(h.elements.input.value, message);
+    assert.equal(h.requests.length, 1);
+  }
+});
+
 test('closing during welcome or response never duplicates messages, loses text or repeats the intro', async () => {
   const h = harness(); h.open(); h.requests[0].resolve({ available: true }); await settle();
   h.elements.input.value = 'Uma pergunta'; h.close(); await h.tick(850);
