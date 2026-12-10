@@ -74,7 +74,7 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=6">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=8"></script>
+  <script defer src="/assets/piritur/explore.js?v=9"></script>
   <script defer src="/assets/piritur/carousel.js?v=1"></script>
   <script defer src="/assets/piritur/journey.js?v=4"></script>
 </head>

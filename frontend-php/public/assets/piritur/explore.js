@@ -114,7 +114,6 @@
       }
       if (!photo) { useContext(); return figure; }
       const image = node('img');
-      const caption = node('figcaption', 'place-photo-caption');
       image.width = 640;
       image.height = 480;
       image.loading = 'lazy';
@@ -122,15 +121,16 @@
       image.referrerPolicy = 'no-referrer';
       image.src = httpsUrl(photo.url);
       image.alt = text(photo.caption, 240) || business.name;
-      caption.textContent = expanded ? (text(photo.caption, 240) || 'Imagem do estabelecimento') : 'Imagem do estabelecimento';
+      figure.append(image);
       if (expanded) {
+        const caption = node('figcaption', 'place-photo-caption', text(photo.caption, 240) || 'Imagem do estabelecimento');
         const attribution = text(photo.attribution, 500);
         if (attribution) caption.append(node('span', 'place-photo-attribution', attribution));
         const source = externalLink('Origem da imagem', photo.sourceUrl, 'place-photo-source');
         if (source) caption.append(source);
+        figure.append(caption);
       }
       image.addEventListener('error', useContext, { once: true });
-      figure.append(image, caption);
       return figure;
     }
 
