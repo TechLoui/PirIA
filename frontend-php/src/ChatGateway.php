@@ -8,6 +8,7 @@ use RuntimeException;
 use Throwable;
 
 require_once __DIR__ . '/BackendConfig.php';
+require_once __DIR__ . '/ExperienceGateway.php';
 
 final class ChatError extends RuntimeException
 {
@@ -103,6 +104,11 @@ final class ChatGateway
                 }, $knowledge);
             }
             if (isset($raw['availability'])) $result['availability'] = self::publicAvailability($raw['availability'], $sources, ($this->clock)());
+            if (isset($raw['experienceQuote'])) {
+                $trusted=array_filter($sources,static fn($s)=>isset($s['experienceBooking'])&&$s['id']===($raw['experienceQuote']['businessId']??null));
+                if(!$trusted) throw self::unavailable();
+                $result['experienceQuote']=ExperienceGateway::sanitize($raw['experienceQuote'],true,'piria');
+            }
         } catch (Throwable) { throw self::unavailable(); }
         return $result;
     }
@@ -134,6 +140,8 @@ final class ChatGateway
             'summary' => self::text($raw['summary'] ?? '', 2400), 'address' => self::text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO',
             'isPartner' => ($raw['isPartner'] ?? false) === true];
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
+        $experience=ExperienceGateway::descriptor($raw);
+        if($experience!==null) $result['experienceBooking']=$experience;
         $booking = $raw['booking'] ?? null;
         $trustedExternal=is_array($booking)&&($booking['trustedExternalCheckout']??false)===true&&($booking['testOnly']??false)===true&&$result['id']==='diretorio-pousada-serra-do-jua';
         if (($result['isPartner']||$trustedExternal) && $result['category'] === 'hospedagem' && is_array($booking) && !array_is_list($booking)

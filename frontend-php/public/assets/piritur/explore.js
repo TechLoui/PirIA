@@ -221,19 +221,48 @@
       return /^[0-9]{7,15}$/.test(digits) ? 'https://wa.me/' + digits : null;
     }
 
+    let disposeExperience = null;
+    function detailGallery(business) {
+      const photos = approvedPhotos(business);
+      if (!photos.length) return null;
+      const gallery = node('section', 'detail-gallery'), figure = node('figure', 'detail-gallery-main');
+      const image = node('img'), caption = node('figcaption', 'detail-gallery-caption'), thumbnails = node('div', 'detail-gallery-thumbs');
+      image.decoding = 'async'; image.referrerPolicy = 'no-referrer'; image.width = 1200; image.height = 600;
+      figure.append(image, caption); gallery.append(figure);
+      const buttons = [];
+      function select(index) {
+        const photo = photos[index]; image.src = httpsUrl(photo.url); image.alt = text(photo.caption, 240) || business.name;
+        caption.replaceChildren(node('span', '', text(photo.caption, 240) || business.name), node('small', '', text(photo.attribution, 500)));
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+      }
+      photos.forEach((photo, index) => {
+        const button = node('button', 'detail-gallery-thumb'), thumb = node('img'); button.type = 'button'; button.setAttribute('aria-label', 'Ver foto ' + (index + 1) + ': ' + (text(photo.caption, 160) || business.name));
+        thumb.src = httpsUrl(photo.url); thumb.alt = ''; thumb.loading = 'lazy'; thumb.referrerPolicy = 'no-referrer'; button.append(thumb);
+        button.addEventListener('click', () => select(index)); thumbnails.append(button); buttons.push(button);
+      });
+      if (photos.length > 1) gallery.append(thumbnails); select(0);
+      image.addEventListener('error', () => { figure.replaceChildren(node('figcaption', 'place-context-note', 'Esta imagem está indisponível. Conheça o lugar pelas informações abaixo.')); }, { once: true });
+      return gallery;
+    }
     function openDetail(business, opener) {
+      disposeExperience?.(); disposeExperience = null;
       const article = node('article', 'place-detail');
+      const gallery = detailGallery(business); if (gallery) article.append(gallery);
+      const layout = node('div', 'detail-layout'), overview = node('div', 'detail-overview'), sidebar = node('aside', 'detail-sidebar');
       const heading = node('h2', 'detail-title', business.name);
       heading.id = 'place-detail-title';
       const logo = businessLogo(business, true), identity = node('div', 'detail-identity');
       const names = node('div'); names.append(node('p', 'place-category', categories[business.category]), heading);
       if (logo) identity.append(logo); identity.append(names);
-      article.append(identity, photoFigure(business, true));
-      if (business.summary) article.append(node('p', 'detail-description', business.summary));
+      overview.append(identity);
+      if (business.summary) overview.append(node('p', 'detail-description', business.summary));
+      const tags = (Array.isArray(business.tags) ? business.tags : []).filter(t => typeof t === 'string' && !t.startsWith('tipo:')).slice(0, 6);
+      if (tags.length) { const list = node('div', 'detail-tags'); tags.forEach(t => list.append(node('span', '', text(t, 60)))); overview.append(list); }
+      layout.append(overview, sidebar); article.append(layout);
       if (business.address) {
         const address = node('div', 'detail-address');
         address.append(node('h3', '', 'Onde encontrar'), node('p', '', business.address));
-        article.append(address);
+        sidebar.append(address);
       }
       const links = node('div', 'detail-links');
       const contacts = [[business.verificationStatus === 'unverified' ? 'Site informado' : 'Site oficial', business.website], ['WhatsApp', whatsappUrl(business.whatsapp)], ['Abrir no mapa', mapUrl(business)]];
@@ -253,15 +282,16 @@
       if (links.children.length) {
         const channels = node('section', 'detail-channels');
         channels.append(node('h3', '', 'Canais do lugar'), links);
-        article.append(channels);
+        sidebar.append(channels);
       }
-      if (business.phone) article.append(node('p', 'detail-phone', 'Telefone informado: ' + business.phone));
+      if (business.phone) sidebar.append(node('p', 'detail-phone', business.phone));
+      if (window.PiriturExperiences?.candidate(business)) disposeExperience = window.PiriturExperiences.render({ businessId: business.id, container: article });
       const sources = (Array.isArray(business.sources) ? business.sources : []).filter(source => source && httpsUrl(source.url) && validDate(source.checkedAt)).slice(0, 12);
       const checked = validDate(business.verifiedAt);
       const unverified = business.verificationStatus === 'unverified' || !checked;
       if (sources.length || checked || unverified) {
-        const provenance = node('section', 'detail-provenance');
-        provenance.append(node('h3', '', 'Fontes e informações'));
+        const provenance = node('details', 'detail-provenance');
+        provenance.append(node('summary', '', 'Fontes e atualização das informações'));
         provenance.append(node('p', '', unverified ? 'Informações a confirmar.' : 'Informações conferidas em ' + dateLabel(checked) + '.'));
         if (sources.length) {
           const list = node('ul', 'detail-sources');
@@ -288,6 +318,7 @@
     }
 
     function restoreFocus() {
+      disposeExperience?.(); disposeExperience = null;
       const opener = state.opener;
       state.opener = null;
       if (opener?.isConnected) opener.focus({ preventScroll: true });

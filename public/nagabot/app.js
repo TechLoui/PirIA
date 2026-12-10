@@ -144,6 +144,12 @@
       else if (state.page === 'assinatura' && state.selected && canManageTenant()) { const data = await api('/tenants/' + ids(state.selected) + '/billing'); if (ticket !== state.ticket) return; content = subscriptionPage(data.subscription); }
       else if (state.page === 'integracoes' || state.page === 'checkout') {
         if (state.selected) { state.tenantState = await api('/tenants/' + ids(state.selected) + '/state'); if (ticket !== state.ticket) return; const tenant = state.tenantState.tenant; if (tenant) { const at = state.tenants.findIndex(t => t.id === tenant.id); if (at >= 0) state.tenants[at] = tenant; renderChrome(); } }
+        state.externalCheckout = null;
+        if (selectedTenant()?.externalCheckout?.provider === 'vagafogo') {
+          try { state.externalCheckout = await api('/tenants/' + ids(state.selected) + '/external-checkout'); }
+          catch { state.externalCheckout = { connected: false, temporarilyUnavailable: true }; }
+          if (ticket !== state.ticket) return;
+        }
         content = state.page === 'checkout' ? checkoutPage() : integrationsPage();
       } else if (['atendimento', 'leads', 'ia', 'whatsapp', 'propriedades', 'reservas', 'relatorios'].includes(state.page)) content = tenantWorkspacePage(state.page, ticket);
       else content = modulePage(state.page);
@@ -392,7 +398,7 @@
     if (!tenant) return node('div', {}, heading('INTEGRAÇÕES COM CONTROLE', 'Cada empresa, suas conexões.', 'Escolha um cliente para acompanhar seu banco e as integrações liberadas.'), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(t => node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, t.name), node('p', {}, t.paymentProvider ? 'Banco selecionado: ' + (providers[t.paymentProvider]?.name || t.paymentProvider) : 'Nenhum banco selecionado')), statusTag(t.status)), button('Gerenciar integrações', () => { state.selected = t.id; navigate('integracoes'); }, 'secondary small')))) : empty('Primeiro, cadastre um cliente.', 'O administrador libera os provedores permitidos no cadastro de cada empresa.', 'plug', button('Adicionar cliente', () => openTenant(), 'primary')));
     const list = integrationList(tenant);
     const output = node('div', {}, heading('CADA EMPRESA, SUAS CONEXÕES', 'Integrações de ' + tenant.name + '.', 'Recebimentos da empresa e conexões com seus sistemas de reserva.'), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. As operações continuam bloqueadas no servidor.') : null,
-      tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
+      tenant.externalCheckout?.provider === 'vagafogo' ? externalCheckoutPanel(tenant) : tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
     if (list.length) {
       output.append(section('Sistemas de reserva', 'Hospedagem, passeios e experiências conforme o provedor'), node('div', { class: 'grid-three' }, list.map(({ id, provider, saved }) => {
         const last = saved?.lastTest?.checkedAt || saved?.lastTest?.at || saved?.testedAt || saved?.lastCheckedAt;
@@ -406,8 +412,28 @@
   }
   function checkoutPage() {
     const tenant = selectedTenant();
+    if (tenant?.externalCheckout?.provider === 'vagafogo') return node('div', {}, heading('EXPERIÊNCIAS DA VAGAFOGO', 'Da descoberta à reserva.', 'Catálogo, agenda e checkout oficial conectados ao PiriTur e à PirIA.'), externalCheckoutPanel(tenant));
     if (!tenant || !tenant.modules?.checkout) return empty('Checkout não liberado.', 'O administrador geral gerencia os módulos disponíveis para cada cliente.', 'lock');
     return node('div', {}, heading('RECEBIMENTOS NO LUGAR CERTO', 'Checkout da sua empresa.', 'Vincule uma conta própria e acompanhe a preparação do recebimento.'), paymentPanel(tenant), node('div', { class: 'notice spaced' }, node('strong', {}, 'Conexão bancária e vendas são etapas diferentes. '), 'O checkout e a confirmação de pagamentos continuam sujeitos à implementação e homologação do fluxo completo. Uma conexão verificada não libera cobranças automaticamente.'));
+  }
+  function externalCheckoutPanel(tenant) {
+    const data = state.externalCheckout;
+    const enabled = tenant.externalCheckout?.enabled === true;
+    const actions = node('div', { class: 'integration-actions' }, officialLink('Abrir checkout oficial', 'https://vagafogo.com.br/reservar?utm_source=piritur&utm_medium=referral&utm_campaign=experiencias', ['vagafogo.com.br']), button('Consultar conexão novamente', renderPage, 'secondary small'));
+    if (isSuper()) actions.append(button(enabled ? 'Desativar conexão' : 'Ativar conexão', async event => {
+      const control = event.currentTarget; control.disabled = true;
+      try { await api('/admin/tenants/' + ids(tenant.id) + '/external-checkout', { method: 'PUT', data: { provider: 'vagafogo', enabled: !enabled } }); await refreshSession(); await renderPage(); }
+      catch (error) { showError(error); control.disabled = false; }
+    }, 'secondary small'));
+    const panel = node('section', { class: 'card integration-card' }, node('div', { class: 'card-heading' }, node('div', {}, node('p', { class: 'provider-type' }, 'CHECKOUT OFICIAL · VAGAFOGO'), node('h2', {}, 'Experiências conectadas')), tag(data?.connected ? 'Conexão consultada' : enabled ? 'Aguardando consulta' : 'Desativado', data?.connected ? 'green' : 'amber')),
+      node('p', {}, 'O PiriTur apresenta as experiências e a PirIA consulta os valores por categoria e as vagas para a data escolhida. O visitante conclui seus dados e o pagamento diretamente na Vagafogo.'),
+      node('div', { class: 'integration-detail' }, node('div', {}, node('span', {}, 'Disponibilidade'), node('strong', {}, 'Agenda oficial da Vagafogo')), node('div', {}, node('span', {}, 'Recebimento'), node('strong', {}, 'Checkout existente da empresa')), node('div', {}, node('span', {}, 'Confirmação'), node('strong', {}, 'Sistema da Vagafogo após pagamento'))), actions);
+    if (data?.connected && Array.isArray(data.offers)) {
+      const adult = data.types?.find(t => /adulto/i.test(t.name));
+      panel.append(section('Catálogo ao vivo', 'Valores consultados no sistema da empresa'), node('div', { class: 'grid-three' }, data.offers.map(o => node('article', { class: 'card' }, node('h3', {}, o.name), node('p', {}, o.description || (o.type === 'combo' ? 'Experiências combinadas' : 'Visita à Vagafogo')), adult && Number.isInteger(o.prices?.[adult.id]) ? node('strong', {}, money(o.prices[adult.id]) + ' por adulto') : null, node('small', {}, 'Outras categorias e condições no checkout.')))), node('p', { class: 'field-note' }, 'Última consulta: ' + new Date(data.checkedAt).toLocaleString('pt-BR') + '. Valores e vagas podem mudar.'));
+    } else if (data?.temporarilyUnavailable) panel.append(node('p', { class: 'form-error' }, 'Não foi possível consultar a agenda e o catálogo agora. O checkout oficial continua disponível no link acima.'));
+    panel.append(node('p', { class: 'field-note' }, 'As vendas e confirmações ficam no sistema da Vagafogo. Esta conexão não importa pagamentos, não envia cobranças pelo painel e não altera o fluxo financeiro da empresa.'));
+    return panel;
   }
   function officialLink(label, value, domains = ['asaas.com', 'itau.com.br', 'ipag.com.br']) {
     try { const url = new URL(value); if (url.protocol !== 'https:' || url.username || url.password || url.port && url.port !== '443' || !domains.some(domain => url.hostname === domain || url.hostname.endsWith('.' + domain))) return null; return node('a', { class: 'button secondary small', href: url.href, target: '_blank', rel: 'noopener noreferrer' }, label, node('span', { 'aria-hidden': 'true' }, '↗')); }

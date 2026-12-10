@@ -67,9 +67,11 @@ $questions = [
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
   <link rel="stylesheet" href="assets/participation.css?v=1">
   <link rel="stylesheet" href="assets/circuits.css?v=1">
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=vagafogo-1">
+  <script defer src="/assets/piritur/experiences.js?v=vagafogo-1"></script>
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
-  <script src="assets/assistant.js?v=piritur-serra-checkout-1" defer></script>
+  <script src="assets/assistant.js?v=piritur-vagafogo-1" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>

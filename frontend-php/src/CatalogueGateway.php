@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace PiriTour;
+require_once __DIR__ . '/ExperienceGateway.php';
 
 use Closure;
 use RuntimeException;
@@ -284,6 +285,8 @@ final class CatalogueGateway
         $result['isFeatured'] = $result['isPartner'] && ($raw['isFeatured'] ?? false) === true;
         $logo = $result['isPartner'] ? self::safeLogo($raw['logo'] ?? null) : null;
         if ($logo !== null) $result['logo'] = $logo;
+        $experience=ExperienceGateway::descriptor($raw);
+        if($experience!==null) $result['experienceBooking']=$experience;
         $result['bookingBenefit'] = $result['partner'] && ($raw['bookingBenefit'] ?? false) === true;
         $result['bookingStatus'] = $result['bookingBenefit'] ? 'integration_pending' : 'not_enabled';
         $result['tags'] = [];

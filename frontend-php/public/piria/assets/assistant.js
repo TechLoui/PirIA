@@ -223,8 +223,13 @@
       }
       const reply = data.reply.trim().slice(0, 16000);
       const answer = bubble('assistant', reply);
-      const quotedId=addAvailability(answer.content,data.availability,data.sources);
+      const quotedId=addAvailability(answer.content,data.availability,data.sources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
       addSources(answer.content, data.sources,quotedId);
+      for(const source of (data.sources || [])) if(window.PiriturExperiences?.candidate(source)) {
+        const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');
+        experiences.append(summary); answer.content.append(experiences);
+        experiences.addEventListener('toggle',()=>{if(experiences.open&&!experiences.dataset.loaded){experiences.dataset.loaded='true';window.PiriturExperiences.render({businessId:source.id,container:experiences});}});
+      }
       addCitySources(answer.content, data.knowledgeSources);
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       status.textContent = 'Qual é a sua próxima descoberta?';

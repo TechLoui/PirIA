@@ -16,6 +16,12 @@ function answerText(result) {
   }
   for (const row of (result.sources || []).slice(0, 3)) {
     let booking = safeUrl(row.booking?.reservationUrl);
+    const experience=row.experienceBooking;
+    if(row.isPartner===true&&row.category==='passeios'&&experience?.provider==='vagafogo'&&row.id===experience.businessId){
+      const quote=result.experienceQuote;
+      const href=quote?.businessId===row.id&&quote.available===true?quote.checkoutUrl:experience.checkoutUrl;
+      try{const u=new URL(href);if(u.origin==='https://vagafogo.com.br'&&u.pathname==='/reservar'&&!u.username&&!u.password)booking=u.href;}catch{}
+    }
     if(row.id==='diretorio-pousada-serra-do-jua'&&row.booking?.trustedExternalCheckout===true&&booking==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua'&&result.availability?.businessId===row.id)booking=serraReservationUrl('https://piritur.com.br',row.id,Object.fromEntries(['arrival','departure','adults','kids','ages'].map(k=>[k,result.availability[k]])));
     const channels = [booking ? `Motor oficial: ${booking}` : '', safeUrl(row.website) ? `Site: ${safeUrl(row.website)}` : '', safeUrl(row.instagram) ? `Instagram: ${safeUrl(row.instagram)}` : '', row.name ? `Mapa: ${mapsLink(row)}` : ''].filter(Boolean);
     if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
