@@ -19,6 +19,14 @@ function fixture({ records = [record()], env = {}, fetchImpl = async () => respo
 }
 const send = (message = 'Quero conhecer a ponte', requestId = 'request-0001', history = []) => ({ message, history, requestId });
 
+test('public sources expose only region-valid coordinates and keep private visitor position outside the provider prompt', async () => {
+  let outbound;
+  const location = { latitude: -15.852, longitude: -48.959 };
+  const f = fixture({ records: [record('ponte', { location })], fetchImpl: async (_url, options) => { outbound = JSON.parse(options.body); return response(); } });
+  const result = await f.chat.chat(send('ponte')); assert.deepEqual(result.sources[0].location, location); assert.ok(!JSON.stringify(outbound).includes(String(location.latitude)));
+  const bad = fixture({ records: [record('ponte', { location: { latitude: 0, longitude: 0 } })] }); assert.equal((await bad.chat.chat(send('ponte'))).sources[0].location, null);
+});
+
 test('status is cheap, keys remain private and missing dedicated key or durable production budget fail closed', async () => {
   let calls = 0;
   const f = fixture({ fetchImpl: async () => { calls++; return response(); } });

@@ -85,7 +85,7 @@ test('model failure is honest and long questions do not consume model requests',
 test('approved sources and official booking links are visible in WhatsApp without insecure links', async () => {
   const f = fixture({ publicChat: { async chat() { return { reply: 'Confira as opções.', knowledgeSources: [{ title: 'Festa', source: 'Comunicado público da organização' }], sources: [{ name: 'Pousada', booking: { reservationUrl: 'https://example.com/reserva' } }, { name: 'Inválida', website: 'javascript:alert(1)' }] }; } } });
   await f.adapter.receive(event());
-  assert.match(f.sends[0].text, /Comunicado público/); assert.match(f.sends[0].text, /motor oficial: https:\/\/example.com\/reserva/);
+  assert.match(f.sends[0].text, /Comunicado público/); assert.match(f.sends[0].text, /motor oficial: https:\/\/example.com\/reserva/i);
   assert.ok(!f.sends[0].text.includes('javascript:'));
 });
 

@@ -12,7 +12,7 @@ const clean = (value, max = 1200) => String(value || '').replace(/[\u0000-\u0008
 const hostOf = url => url.hostname.replace(/^www\./, '').toLowerCase();
 const fail = code => Object.assign(new Error(code), { code });
 
-function publicAddress(address) {
+export function publicAddress(address) {
   const family = isIP(address);
   if (family === 4) {
     const [a, b, c] = address.split('.').map(Number);
@@ -27,7 +27,7 @@ function publicAddress(address) {
   return false;
 }
 
-function checkedUrl(value) {
+export function checkedUrl(value) {
   let url;
   try { url = new URL(value); } catch { throw fail('SOURCE_URL_INVALID'); }
   const hostname = url.hostname.toLowerCase();

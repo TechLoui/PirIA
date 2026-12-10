@@ -35,6 +35,14 @@ async function fixture(kind='memory'){
 }
 
 for(const provider of['memory','firestore']){
+  test(provider + ': localização privada não preenche nem envia um rascunho editorial', async () => {
+    const f = await fixture(provider); await f.authorize(); await f.receive('/contribuir');
+    const before = await f.rows();
+    const result = await f.receive('', { locationShared: true });
+    assert.equal(result.route, 'contribution'); assert.match(result.reply, /Use \/sair/); assert.deepEqual(await f.rows(), before);
+    await f.receive('/sair'); const conversation = await f.receive('', { locationShared: true }); assert.equal(conversation.route, 'conversation'); assert.equal(conversation.reply, '');
+    await assert.rejects(f.receive('', { locationShared: true, location: { latitude: 0, longitude: 0 } }), { code: 'ambassador_untrusted_origin' });
+  });
   test(`${provider}: autorização somente servidor e admin Firebase ativo`,async()=>{
     const f=await fixture(provider);
     await assert.rejects(()=>f.service.listAdmin({uid:'operator',platformRole:'superadmin'}),{code:'superadmin_required'});

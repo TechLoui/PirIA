@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { businessCoordinates, coordinates, mapsLink, directionsLink, straightLineMeters, distanceLabel, mediaIntent, chooseBusinesses, travelMode, fold } from './city-navigation.js';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const clean = (value, limit) => typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, limit) : '';
@@ -14,50 +15,151 @@ function answerText(result) {
   }
   for (const row of (result.sources || []).slice(0, 3)) {
     const booking = safeUrl(row.booking?.reservationUrl);
-    const url = booking || safeUrl(row.website) || safeUrl(row.mapsUrl);
-    if (url) links.push(`${clean(row.name, 160)}${booking ? ' · motor oficial' : ''}: ${url}`);
+    const channels = [booking ? `Motor oficial: ${booking}` : '', safeUrl(row.website) ? `Site: ${safeUrl(row.website)}` : '', safeUrl(row.instagram) ? `Instagram: ${safeUrl(row.instagram)}` : '', row.name ? `Mapa: ${mapsLink(row)}` : ''].filter(Boolean);
+    if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
   }
-  return reply + (links.length ? '\n\nReferências:\n' + [...new Set(links)].join('\n') : '');
+  let output = reply;
+  for (const link of [...new Set(links)]) if (output.length + link.length + 2 <= 11500) output += '\n\n' + link;
+  return output;
 }
 
 /** Internal adapter only. Call from the verified platform socket, never from an
  * HTTP body claiming to own a number. Conversations live in bounded memory and
  * are never sent to the editorial knowledge store. Disabled until rollout. */
-export function createCityWhatsApp({ ambassadors, publicChat, sendText, enabled = false, pilotOnly = true, now = Date.now } = {}) {
+export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, loadPhoto, getBusiness, routes, enabled = false, pilotOnly = true, now = Date.now } = {}) {
   const queues = new Map(), histories = new Map();
   const ttl = 30 * 60_000;
+  const sweep = setInterval(() => {
+    for (const [phone, entry] of histories) {
+      if (entry.at + ttl <= now()) histories.delete(phone);
+      else if (entry.originAt + ttl <= now()) { delete entry.origin; delete entry.originAt; }
+    }
+  }, 1000);
+  sweep.unref?.();
   function prune() {
     for (const [key, entry] of histories) if (entry.at + ttl <= now()) histories.delete(key);
     while (histories.size >= 500) histories.delete(histories.keys().next().value);
   }
+  const entryFor = phone => {
+    const saved = histories.get(phone);
+    if (!saved || saved.at + ttl <= now()) { histories.delete(phone); return { messages: [], sources: [] }; }
+    if (saved.originAt + ttl <= now()) { delete saved.origin; delete saved.originAt; }
+    return saved;
+  };
+  const remember = (phone, value) => { prune(); histories.set(phone, { ...value, at: now() }); };
+  const permitted = async phone => !pilotOnly || typeof ambassadors.isAuthorizedPhone !== 'function' || await ambassadors.isAuthorizedPhone(phone);
+  async function refresh(records) {
+    const rows = [];
+    for (const record of records.slice(0, 4)) {
+      const fresh = typeof getBusiness === 'function' ? record.id && await getBusiness(record.id) : record;
+      if (fresh && (!fresh.publicationStatus || fresh.publicationStatus === 'published')) rows.push(fresh);
+    }
+    return rows;
+  }
+  async function routeText(business, origin, mode) {
+    const link = directionsLink(business, origin, mode), destination = businessCoordinates(business);
+    if (!origin) return `Para calcular a distância até ${business.name}, compartilhe sua localização atual pelo clipe do WhatsApp → Localização. Ela fica somente nesta conversa por até 30 minutos. Para removê-la antes, escreva “apague minha localização”.\nAbrir rota no Google Maps: ${link}`;
+    if (!destination) return `Ainda não tenho coordenadas conferidas de ${business.name} para calcular a distância com segurança. Confira o destino no Google Maps:\n${link}`;
+    if (routes?.status?.().configured === true) {
+      try {
+        const result = await routes.compute({ origin, destination, mode });
+        if (Number.isFinite(result.distanceMeters) && result.distanceMeters >= 0 && Number.isFinite(result.durationSeconds) && result.durationSeconds >= 0) {
+          const transport = { driving: 'de carro', walking: 'a pé', bicycling: 'de bicicleta' }[mode];
+          return `${business.name}: ${distanceLabel(result.distanceMeters)} ${transport}, aproximadamente ${Math.max(1, Math.ceil(result.durationSeconds / 60))} min. Estimativa do Google Maps, sem trânsito em tempo real; confira as condições e o acesso.\nAbrir rota: ${link}`;
+        }
+      } catch { /* A failed or unconfigured route never becomes invented road distance. */ }
+    }
+    return `${business.name}: cerca de ${distanceLabel(straightLineMeters(origin, destination))} em linha reta. Isso não representa a distância por estrada nem o tempo de viagem. Confira o trajeto no Google Maps:\n${link}`;
+  }
+  async function extras(phone, eventId, selected, intent, state, mode) {
+    const key = suffix => 'piria-city-' + digest(phone + ':' + eventId) + '-' + suffix;
+    const say = async (text, suffix) => { if (await permitted(phone)) await sendText({ phone, text, idempotencyKey: key(suffix) }); };
+    for (const [index, business] of selected.slice(0, 3).entries()) {
+      if (!await permitted(phone)) { histories.delete(phone); return; }
+      if (intent.photo) {
+        const photo = (business.photos || []).find(row => row.provider === 'official_website' && row.reviewStatus === 'approved' && row.displayAllowed === true && row.attribution?.trim());
+        if (!photo || typeof loadPhoto !== 'function' || typeof sendImage !== 'function') await say(`Ainda não tenho uma foto autorizada de ${business.name} para enviar.${safeUrl(business.website) ? '\nSite: ' + safeUrl(business.website) : ''}`, 'no-photo-' + index);
+        else {
+          let bytes;
+          try { bytes = await loadPhoto(photo); } catch { await say(`Não consegui carregar a foto de ${business.name} agora.${safeUrl(business.website) ? '\nSite: ' + safeUrl(business.website) : ''}`, 'photo-unavailable-' + index); }
+          const latest = bytes && typeof getBusiness === 'function' ? await getBusiness(business.id) : business;
+          const stillApproved = latest && (latest.photos || []).some(row => row.url === photo.url && row.provider === 'official_website' && row.reviewStatus === 'approved' && row.displayAllowed === true && row.attribution === photo.attribution);
+          if (bytes && stillApproved && await permitted(phone)) await sendImage({ phone, bytes, caption: clean(`${business.name}${photo.caption ? '\n' + photo.caption : ''}\nFoto: ${photo.attribution}${safeUrl(photo.sourceUrl) ? '\nFonte: ' + safeUrl(photo.sourceUrl) : ''}`, 1800), idempotencyKey: key('photo-' + index) });
+        }
+      }
+      if ((intent.map || intent.route) && await permitted(phone)) {
+        const point = businessCoordinates(business);
+        if (point && typeof sendLocation === 'function') await sendLocation({ phone, ...point, name: clean(business.name, 160), address: clean(business.address, 400), idempotencyKey: key('location-' + index) });
+        else if (intent.map) await say(`${business.name}\n${clean(business.address, 400)}\nBuscar no Google Maps: ${mapsLink(business)}\nConfirme o endereço antes de sair.`, 'map-' + index);
+      }
+    }
+    if (intent.route && selected.length) {
+      // An explicit request comparing two businesses uses the first as origin.
+      const comparing = intent.between && selected.length === 2;
+      const between = comparing && businessCoordinates(selected[0]);
+      if (comparing && !between) { await say(`Ainda não tenho coordenadas conferidas de ${selected[0].name} para calcular esse trajeto. Confira a origem e o destino no Google Maps.`, 'missing-origin'); return; }
+      const destinations = comparing ? selected.slice(1) : selected.slice(0, 3);
+      if (!between && !state.origin) remember(phone, { ...state, pending: { ids: selected.map(row => row.id), mode } });
+      for (const [index, business] of destinations.entries()) await say(await routeText(business, between || state.origin, mode), 'route-' + index);
+    }
+  }
   async function handle(event, phone, eventId) {
     // The service rechecks the live registry and deduplicates the verified ID
     // transactionally, including across process restarts.
-    const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: event.text, authenticated: true });
+    const shared = coordinates(event.location);
+    const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : {}) });
     if (routed.duplicate) return { handled: false, duplicate: true };
     if (pilotOnly && routed.role !== 'ambassador') { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     let reply = routed.reply;
+    let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
+    if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }
+    if (routed.route === 'conversation' && !reply && intent.forget) {
+      delete state.origin; delete state.originAt; delete state.pending;
+      remember(phone, state); reply = 'Sua localização foi removida desta conversa.';
+    } else if (routed.route === 'conversation' && !reply && shared) {
+      state = { ...state, origin: shared, originAt: now() }; remember(phone, state);
+      if (state.pending) {
+        selected = (await refresh(state.sources)).filter(row => state.pending.ids.includes(row.id));
+        mode = state.pending.mode; intent = { route: true };
+        delete state.pending; remember(phone, state);
+      }
+      reply = selected.length ? 'Vou usar a localização que você compartilhou para este trajeto.' : 'Localização recebida. Vou usá-la somente nesta conversa por até 30 minutos. Para qual lugar você quer ir? Para removê-la antes, escreva “apague minha localização”.';
+    } else if (routed.route === 'conversation' && !reply) {
+      const wantsExtra = intent.photo || intent.map || intent.route;
+      const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
+      const named = (state.sources || []).some(row => fold(event.text).includes(fold(row.name)));
+      if (wantsExtra && (contextual || named) && state.sources?.length) {
+        selected = chooseBusinesses(event.text, await refresh(state.sources));
+        reply = selected.length ? 'Confira ' + selected.map(row => row.name).join(' e ') + ':' : 'De qual lugar você quer a informação? Diga o nome ou “primeiro”, “segundo”…\n' + state.sources.map((row, i) => `${i + 1}. ${row.name}`).join('\n');
+      }
+    }
     if (routed.route === 'conversation' && !reply) {
       prune();
       const message = clean(event.text, 2001);
       if (message.length > 1000) reply = 'Para conversar com a PirIA, envie uma mensagem de até 1.000 caracteres. Para colaborar, use /contribuir.';
       else {
-        const previous = histories.get(phone);
-        const history = previous && previous.at + ttl > now() ? previous.messages : [];
+        const history = state.messages;
         try {
           const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId) });
           reply = answerText(result);
+          const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
+          state = { ...state, sources, pending: undefined, choiceIntent: undefined };
+          if (intent.photo || intent.map || intent.route) {
+            selected = chooseBusinesses(message, await refresh(sources));
+            if (!selected.length && sources.length) { state.choiceIntent = intent; state.choiceMode = mode; reply += '\n\nQual desses lugares você quer ver? Diga o nome ou “primeiro”, “segundo”…'; }
+          }
           const messages = [...history, { role: 'user', content: message }, { role: 'assistant', content: result.reply }].slice(-8);
           while (messages.reduce((sum, row) => sum + row.content.length, 0) > 12000) messages.shift();
-          histories.set(phone, { at: now(), messages });
+          state.messages = messages; remember(phone, state);
         } catch {
           reply = 'Não consegui consultar a PirIA agora. Tente novamente em instantes. Para enviar informações para revisão, use /contribuir.';
         }
       }
-    } else histories.delete(phone);
+    } else if (routed.route !== 'conversation' || routed.reply) histories.delete(phone);
     if (!reply) return { handled: false };
     if (pilotOnly && typeof ambassadors.isAuthorizedPhone === 'function' && !await ambassadors.isAuthorizedPhone(phone)) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });
+    if (selected.length) await extras(phone, eventId, selected, intent, state, mode);
     return { handled: true, route: routed.route, role: routed.role };
   }
   return {
@@ -67,7 +169,7 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, enabled 
       // platform-whatsapp already resolves LID identities to personal E.164
       // numbers and excludes groups, self messages and non-text events.
       const phone = event?.phone, eventId = event?.id;
-      if (typeof phone !== 'string' || !/^\d{10,15}$/.test(phone) || typeof eventId !== 'string' || !eventId || eventId.length > 200 || typeof event?.text !== 'string' || !event.text.trim() || event.text.length > 2000 || event.fromMe || event.jid?.endsWith('@g.us')) return { handled: false, reason: 'invalid_event' };
+      if (typeof phone !== 'string' || !/^\d{10,15}$/.test(phone) || typeof eventId !== 'string' || !eventId || eventId.length > 200 || typeof event?.text !== 'string' || (!event.text.trim() && !coordinates(event.location)) || event.location !== undefined && !coordinates(event.location) || event.text.length > 2000 || event.fromMe || event.jid?.endsWith('@g.us')) return { handled: false, reason: 'invalid_event' };
       const previous = queues.get(phone);
       if (queues.size >= 100 && !previous || previous?.depth >= 10) return { handled: false, reason: 'busy' };
       const entry = { depth: (previous?.depth || 0) + 1 };
@@ -76,6 +178,6 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, enabled 
       try { return await entry.promise; }
       finally { if (queues.get(phone) === entry) queues.delete(phone); }
     },
-    close() { histories.clear(); },
+    close() { clearInterval(sweep); histories.clear(); },
   };
 }

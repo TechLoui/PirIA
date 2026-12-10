@@ -25,6 +25,17 @@ const inboundText = value => {
   }
   return '';
 };
+const inboundLocation = value => {
+  for (let depth = 0; value && depth < 4; depth++) {
+    if (value.protocolMessage || value.reactionMessage || value.liveLocationMessage) return null;
+    const point = value.locationMessage;
+    if (point) return Number.isFinite(point.degreesLatitude) && Number.isFinite(point.degreesLongitude)
+      && Math.abs(point.degreesLatitude) <= 90 && Math.abs(point.degreesLongitude) <= 180
+      ? { latitude: point.degreesLatitude, longitude: point.degreesLongitude } : null;
+    value = (value.ephemeralMessage || value.viewOnceMessage || value.viewOnceMessageV2)?.message;
+  }
+  return null;
+};
 const senderPhone = async (key,current) => {
   const read=jid=>typeof jid==='string'?jid.match(/^([1-9]\d{7,14})(?::\d+)?@s\.whatsapp\.net$/)?.[1]:'';
   if(read(key?.remoteJid))return read(key.remoteJid);
@@ -35,7 +46,7 @@ const senderPhone = async (key,current) => {
 
 /** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
 export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
-  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, normalizeRecipient = personalPhone } = {}) {
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, receiveLocations = false, normalizeRecipient = personalPhone } = {}) {
   if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
   const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
   const owner = randomUUID();
@@ -152,9 +163,9 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if(typeof onMessage==='function')current.ev.on('messages.upsert',({type,messages})=>{
       if(type!=='notify'||!live(generation,current))return;
       for(const message of messages||[]){
-        const key=message?.key,content=inboundText(message?.message).trim();
-        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||!content||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
-        void Promise.resolve().then(async()=>{await durable();if(!live(generation,current))return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,name:String(message.pushName||'').slice(0,160)});}).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
+        const key=message?.key,content=inboundText(message?.message).trim(),location=receiveLocations?inboundLocation(message?.message):null;
+        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||(!content&&!location)||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
+        void Promise.resolve().then(async()=>{await durable();if(!live(generation,current))return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,...(location?{location}:{}),name:String(message.pushName||'').slice(0,160)});}).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
       }
     });
   };
@@ -210,6 +221,38 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     connectPending = work;
     try { return await work; } finally { if (connectPending === work) connectPending = null; }
   };
+  // All message types share the same durable reservation and uncertain-send
+  // boundary. Only bytes are accepted for images; the SDK never fetches URLs.
+  async function sendPayload({ phone: rawPhone, idempotencyKey, payload, fingerprint }) {
+    permitted(); const phone = normalizeRecipient(rawPhone);
+    if (typeof phone !== 'string' || !/^\d{8,15}$/.test(phone)) throw fault('INVALID_RECIPIENT', 'Informe uma conversa individual válida.', 422);
+    if (typeof idempotencyKey !== 'string' || !idempotencyKey || idempotencyKey.length > 200 || /[\x00-\x1f]/.test(idempotencyKey)) throw fault('INVALID_MESSAGE', 'Confira a referência da mensagem.', 422);
+    const current = socket;
+    if (!current || state.status !== 'connected' || !desired || closing || failure) throw fault('NOT_CONNECTED', 'Conecte o WhatsApp da plataforma antes de enviar.');
+    await durable();
+    const id = sha(JSON.stringify(['send', idempotencyKey])), digest = sha(JSON.stringify([phone, fingerprint])); let replay = null;
+    await repository.updatePlatformCommunicationRecord('whatsapp-auth', id, previous => {
+      if (previous) {
+        const stored = vault.open(previous.sealed, context(id));
+        // Preserve idempotency for text records written before media support.
+        const legacy = typeof payload.text === 'string' ? sha(JSON.stringify([phone, payload.text])) : '';
+        if (stored.digest !== digest && stored.digest !== legacy) throw fault('IDEMPOTENCY_CONFLICT', 'Esta referência já foi usada em outra mensagem.', 409);
+        if (stored.status === 'accepted') { replay = { messageId: stored.messageId, accepted: true }; return previous; }
+        throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
+      }
+      return seal(id, { status: 'sending', digest, messageId: '', createdAt: timestamp() });
+    }, guard());
+    if (replay) return replay;
+    if (current !== socket || !desired || state.status !== 'connected') throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
+    try {
+      await durable(); const result = await current.sendMessage(phone + '@s.whatsapp.net', payload); await durable();
+      const messageId = result?.key?.id;
+      if (typeof messageId !== 'string' || !/^[A-Za-z0-9_-]{1,200}$/.test(messageId)) throw Error('unconfirmed');
+      await writeSealed(id, { status: 'accepted', digest, messageId, createdAt: timestamp() });
+      return { messageId, accepted: true };
+    } catch { throw fault('SEND_UNCERTAIN', 'O envio precisa de conferência na conversa antes de repetir.', 503, true); }
+  }
+  const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
     status: () => ({ ...state }),
     connect,
@@ -228,32 +271,19 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       return { ...state };
     },
     async sendText({ phone: rawPhone, text, idempotencyKey } = {}) {
-      permitted(); const phone = normalizeRecipient(rawPhone);
-      if(typeof phone!=='string'||!/^\d{8,15}$/.test(phone))throw fault('INVALID_RECIPIENT','Informe uma conversa individual válida.',422);
-      if (typeof text !== 'string' || !text.trim() || text.length > 12000 || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text) || typeof idempotencyKey !== 'string' || !idempotencyKey || idempotencyKey.length > 200 || /[\x00-\x1f]/.test(idempotencyKey)) throw fault('INVALID_MESSAGE', 'Confira o destinatário e o texto da mensagem.', 422);
-      const current = socket;
-      if (!current || state.status !== 'connected' || !desired || closing || failure) throw fault('NOT_CONNECTED', 'Conecte o WhatsApp da plataforma antes de enviar.');
-      await durable();
-      const id = sha(JSON.stringify(['send', idempotencyKey])), digest = sha(JSON.stringify([phone, text])); let replay = null;
-      await repository.updatePlatformCommunicationRecord('whatsapp-auth', id, previous => {
-        if (previous) {
-          const stored = vault.open(previous.sealed, context(id));
-          if (stored.digest !== digest) throw fault('IDEMPOTENCY_CONFLICT', 'Esta referência já foi usada em outra mensagem.', 409);
-          if (stored.status === 'accepted') { replay = { messageId: stored.messageId, accepted: true }; return previous; }
-          throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
-        }
-        return seal(id, { status: 'sending', digest, messageId: '', createdAt: timestamp() });
-      }, guard());
-      if (replay) return replay;
-      if (current !== socket || !desired || state.status !== 'connected') throw fault('SEND_UNCERTAIN', 'Confira a conversa antes de repetir este envio.', 409, true);
-      let result;
-      try {
-        await durable(); result = await current.sendMessage(phone + '@s.whatsapp.net', { text }); await durable();
-        const messageId = result?.key?.id;
-        if (typeof messageId !== 'string' || !/^[A-Za-z0-9_-]{1,200}$/.test(messageId)) throw Error('unconfirmed');
-        await writeSealed(id, { status: 'accepted', digest, messageId, createdAt: timestamp() });
-        return { messageId, accepted: true };
-      } catch { throw fault('SEND_UNCERTAIN', 'O envio precisa de conferência na conversa antes de repetir.', 503, true); }
+      if (!validText(text, 12000)) throw fault('INVALID_MESSAGE', 'Confira o texto da mensagem.', 422);
+      return sendPayload({ phone: rawPhone, idempotencyKey, payload: { text }, fingerprint: ['text', text] });
+    },
+    async sendImage({ phone, bytes, caption = '', idempotencyKey } = {}) {
+      if (!Buffer.isBuffer(bytes) || bytes.length < 4 || bytes.length > 5 * 1024 * 1024 || !validText(caption, 1800, true)
+        || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[bytes.length - 2] !== 0xff || bytes[bytes.length - 1] !== 0xd9) throw fault('INVALID_MESSAGE', 'Confira a foto JPEG e sua legenda.', 422);
+      const image = Buffer.from(bytes);
+      return sendPayload({ phone, idempotencyKey, payload: { image, caption, mimetype: 'image/jpeg' }, fingerprint: ['image', sha(image), caption] });
+    },
+    async sendLocation({ phone, latitude, longitude, name = '', address = '', idempotencyKey } = {}) {
+      if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180 || !validText(name, 160, true) || !validText(address, 400, true)) throw fault('INVALID_MESSAGE', 'Confira a localização.', 422);
+      const location = { degreesLatitude: latitude, degreesLongitude: longitude, name, address };
+      return sendPayload({ phone, idempotencyKey, payload: { location }, fingerprint: ['location', location] });
     },
     async close() {
       if (closed) return; closing = true; desired = false; localGeneration++; clearQr(); cancelTimer('heartbeat'); cancelTimer('retry');

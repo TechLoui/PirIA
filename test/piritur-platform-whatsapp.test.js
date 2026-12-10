@@ -33,6 +33,38 @@ function fixture(overrides = {}) {
   const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: true, ...transport, now: time.now, timers: time.timers, ...overrides });
   return { repository, vault, time, transport, whatsapp };
 }
+
+test('native photos and map pins share durable idempotency and reject URL downloads and invalid coordinates', async () => {
+  const env = fixture(); await connected(env);
+  const bytes = Buffer.from([255, 216, 1, 2, 255, 217]);
+  const image = { phone: '62999990011', bytes, caption: 'Foto: acervo autorizado', idempotencyKey: 'photo-native-1' };
+  const first = await env.whatsapp.sendImage(image); assert.deepEqual(await env.whatsapp.sendImage(image), first);
+  assert.equal(env.transport.sends.length, 1); assert.ok(Buffer.isBuffer(env.transport.sends[0].body.image)); assert.equal(env.transport.sends[0].body.mimetype, 'image/jpeg');
+  await assert.rejects(env.whatsapp.sendImage({ ...image, bytes: Buffer.from([255, 216, 3, 255, 217]) }), { code: 'PLATFORM_WHATSAPP_IDEMPOTENCY_CONFLICT' });
+  await assert.rejects(env.whatsapp.sendText({ phone: image.phone, text: 'different type', idempotencyKey: image.idempotencyKey }), { code: 'PLATFORM_WHATSAPP_IDEMPOTENCY_CONFLICT' });
+  await assert.rejects(env.whatsapp.sendImage({ ...image, bytes: { url: 'https://untrusted.com/photo' } }), { code: 'PLATFORM_WHATSAPP_INVALID_MESSAGE' });
+  const location = { phone: image.phone, latitude: 0, longitude: 0, name: 'Ponto', idempotencyKey: 'map-native-1' };
+  await env.whatsapp.sendLocation(location); await env.whatsapp.sendLocation(location); assert.equal(env.transport.sends.length, 2); assert.equal(env.transport.sends[1].body.location.degreesLatitude, 0);
+  for (const latitude of [NaN, Infinity, 91, '15']) await assert.rejects(env.whatsapp.sendLocation({ ...location, latitude }), { code: 'PLATFORM_WHATSAPP_INVALID_MESSAGE' });
+  env.transport.failSend(Error('network failed'));
+  await assert.rejects(env.whatsapp.sendLocation({ ...location, idempotencyKey: 'uncertain-map' }), { code: 'PLATFORM_WHATSAPP_SEND_UNCERTAIN' });
+  env.transport.failSend(null); const count = env.transport.sends.length;
+  await assert.rejects(env.whatsapp.sendLocation({ ...location, idempotencyKey: 'uncertain-map' }), { code: 'PLATFORM_WHATSAPP_SEND_UNCERTAIN' }); assert.equal(env.transport.sends.length, count);
+  await env.whatsapp.close();
+});
+
+test('only opted-in private static location notifications reach the trusted city callback', async () => {
+  const messages = [], env = fixture({ receiveLocations: true, onMessage: async event => messages.push(event) }); await connected(env);
+  const socket = env.transport.sockets[0], point = { degreesLatitude: -15.852, degreesLongitude: -48.959 };
+  const emit = (id, message, key = {}, type = 'notify') => socket.ev.emit('messages.upsert', { type, messages: [{ key: { id, remoteJid: '5562999990011@s.whatsapp.net', ...key }, message }] });
+  emit('static', { ephemeralMessage: { message: { locationMessage: point } } });
+  emit('live', { liveLocationMessage: point }); emit('bad', { locationMessage: { ...point, degreesLatitude: 100 } });
+  emit('group', { locationMessage: point }, { remoteJid: '123@g.us' }); emit('own', { locationMessage: point }, { fromMe: true }); emit('old', { locationMessage: point }, {}, 'append');
+  await settle(); assert.equal(messages.length, 1); assert.deepEqual(messages[0].location, { latitude: -15.852, longitude: -48.959 }); assert.equal(messages[0].text, ''); await env.whatsapp.close();
+  const disabled = fixture({ onMessage: async event => messages.push(event) }); await connected(disabled);
+  disabled.transport.sockets[0].ev.emit('messages.upsert', { type: 'notify', messages: [{ key: { id: 'no-opt-in', remoteJid: '5562999990011@s.whatsapp.net' }, message: { locationMessage: point } }] });
+  await settle(); assert.equal(messages.length, 1); await disabled.whatsapp.close();
+});
 async function connected(env) { await env.whatsapp.connect(); env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'open' }); await settle(); assert.equal(env.whatsapp.status().status, 'connected'); }
 
 test('construction, status, disabled/demo and unused resume perform no SDK or network work', async () => {

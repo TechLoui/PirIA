@@ -193,6 +193,13 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
     listPublic: query => list(query),
+    async getPublic(id) {
+      assertId(id, 'Empresa');
+      const record = (await read()).find(value => value.id === id && value.publicationStatus === 'published');
+      if (!record) return null;
+      const partners = await readPartners();
+      return publicBusiness(record, partners.get(record.tenantId));
+    },
     // Partner highlights and the full public city directory have separate routes.
     listPartners: query => list(query, false, true),
     async recordsAdmin(actor) { await admin(actor); return structuredClone(await read()); },

@@ -46,6 +46,12 @@ const activeDraft=context=>context.draft?.status==='draft'?context.draft:null;
 const summary=draft=>`Revise antes de enviar:\nID: ${draft.id}\nAssunto: ${draft.title}\nInformação: ${draft.content}\nFonte pública: ${draft.source}\nVálida até: ${draft.validUntil} (fim do dia em São Paulo)\n\nUse /enviar para encaminhar à revisão do administrador ou /cancelar para descartar. Ainda não foi publicado.`;
 function transition(context,event,at) {
   const registration=context.ambassador,enabled=registration?.active===true;
+  if (event.locationShared) {
+    // A private coordinate never becomes an editorial draft field, even if
+    // the sender is currently filling a contribution. Only this flag arrives.
+    const contributing = context.session?.mode === 'contribution';
+    return answer(enabled ? 'ambassador' : 'visitor', contributing ? 'contribution' : 'conversation', contributing ? 'Você está enviando uma contribuição. Use /sair antes de compartilhar sua localização para pedir uma rota.' : '', enabled ? (contributing ? context.session : session(registration.id, 'conversation', at)) : null);
+  }
   if(!enabled) {
     const requested=/^\/(?:contribuir|corrigir|enviar|menu)(?:\s|$)/i.test(event.text)||event.text.toLowerCase()==='menu';
     return answer('visitor',requested?'menu':'conversation',requested?'O envio de informações está disponível apenas para números autorizados. Você pode continuar conversando sobre Piri.':'');
@@ -152,13 +158,13 @@ export function createAmbassadorService({repository,now=Date.now}={}) {
       }});return{contribution};
     },
     async receiveTrusted(raw) {
-      storage();if(!plain(raw)||raw.authenticated!==true||Object.keys(raw).some(key=>!['phone','id','text','authenticated'].includes(key)))throw failure('Origem de mensagem não autenticada.','ambassador_untrusted_origin',403);
+      storage();if(!plain(raw)||raw.authenticated!==true||Object.keys(raw).some(key=>!['phone','id','text','authenticated','locationShared'].includes(key))||raw.locationShared!==undefined&&raw.locationShared!==true)throw failure('Origem de mensagem não autenticada.','ambassador_untrusted_origin',403);
       const phone=normalizeAmbassadorPhone(raw.phone),messageId=text(raw.id,256,1),body=text(raw.text,7000),phoneId=ambassadorPhoneId(phone);
       const eventId=createHash('sha256').update(JSON.stringify(['whatsapp',phoneId,messageId])).digest('hex');
       const correction=/^\/corrigir\s+([A-Za-z0-9_-]{1,128})$/i.exec(body);
       const lookupId=correction?.[1]||(/^[A-Za-z0-9_-]{1,128}$/.test(body)?body:null);
       const input={phoneId,eventId,at:at(),lookupId};
-      return repository.receiveAmbassadorEvent(input,context=>transition(context,{text:body,lookupId},input.at));
+      return repository.receiveAmbassadorEvent(input,context=>transition(context,{text:body,lookupId,locationShared:raw.locationShared===true},input.at));
     },
     async isAuthorizedPhone(phone) { storage();const id=ambassadorPhoneId(normalizeAmbassadorPhone(phone));if(typeof repository.getAmbassadorRecord!=='function')throw failure('A autorização está indisponível.','ambassador_unavailable',503);return(await repository.getAmbassadorRecord(id))?.active===true; },
     async publicKnowledge({query='',limit=10,now:observedAt}={}) {
