@@ -15,11 +15,29 @@ $categories = [
     ['servicos', 'Serviços locais', 'servicos'],
 ];
 $heroPaintings = ['casario', 'matriz', 'ponte', 'mascarado', 'cavalhadas', 'escultura', 'anoitecer'];
-$heroSuggestions = [
+$heroSuggestionPool = [
     ['Onde ficar', 'Onde ficar em Pirenópolis para um fim de semana?'],
     ['Cachoeiras', 'Quais cachoeiras posso conhecer em Pirenópolis?'],
     ['Centro Histórico', 'O que fazer no Centro Histórico de Pirenópolis?'],
+    ['Onde comer', 'Quero sugestões de lugares para comer em Pirenópolis.'],
+    ['Com crianças', 'O que fazer em Pirenópolis com crianças?'],
+    ['Fim de semana', 'Me ajude a montar um roteiro de fim de semana em Pirenópolis.'],
+    ['Mascarados', 'Quem são os mascarados das Cavalhadas de Pirenópolis?'],
+    ['Artesanato', 'Onde conhecer o artesanato e a arte local de Pirenópolis?'],
+    ['Trilhas', 'Quais trilhas posso conhecer em Pirenópolis e o que preciso saber antes de ir?'],
+    ['Pôr do sol', 'Onde posso apreciar o pôr do sol em Pirenópolis?'],
+    ['Café da manhã', 'Onde tomar um bom café da manhã em Pirenópolis?'],
+    ['Viagem a dois', 'Quero ideias para uma viagem a dois em Pirenópolis.'],
+    ['Um dia em Piri', 'Tenho um dia em Pirenópolis. O que posso conhecer?'],
+    ['Dias de chuva', 'O que fazer em Pirenópolis em um dia de chuva?'],
+    ['Sabores de Goiás', 'Quero experimentar a culinária goiana em Pirenópolis. Por onde começar?'],
+    ['História de Piri', 'Me conte um pouco da história e das curiosidades de Pirenópolis.'],
+    ['Acessibilidade', 'Como planejar um passeio acessível em Pirenópolis e o que devo confirmar com os locais?'],
+    ['Perto do Centro', 'Quero encontrar uma hospedagem perto do Centro Histórico de Pirenópolis.'],
 ];
+$heroSuggestions = $heroSuggestionPool;
+shuffle($heroSuggestions);
+$heroSuggestions = array_slice($heroSuggestions, 0, 3);
 function travelArtIcon(string $name): string {
     return '<img class="travel-watercolor-icon" src="/assets/piritur/icons/' . html($name) . '.webp" alt="" width="128" height="128" loading="lazy" decoding="async">';
 }
@@ -32,6 +50,7 @@ function travelIcon(string $name): string {
         'search' => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
         'pause' => '<path d="M9 5v14m6-14v14"/>',
         'play' => '<path d="m9 5 11 7-11 7V5Z"/>',
+        'refresh' => '<path d="M20 7v5h-5M4 17v-5h5M6.1 7a7 7 0 0 1 11.6-1.4L20 8M4 16l2.3 2.4A7 7 0 0 0 17.9 17"/>',
     ];
     return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[$name] . '</svg>';
 }
@@ -88,13 +107,13 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=13">
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
-  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=5">
+  <link rel="stylesheet" href="/assets/piritur/refinements.css?v=6">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=2">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=10"></script>
   <script defer src="/assets/piritur/carousel.js?v=3"></script>
-  <script defer src="/assets/piritur/journey.js?v=6"></script>
+  <script defer src="/assets/piritur/journey.js?v=7"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
   <script defer src="/assets/piritur/motion.js?v=3"></script>
@@ -129,9 +148,13 @@ function paintedEdge(): void { ?>
             <input id="hero-question" type="search" maxlength="1000" placeholder="Ex.: <?= html($heroSuggestions[0][1]) ?>" autocomplete="off" required>
             <button class="button button-forest" type="submit">Perguntar <span class="hero-query-destination">à PirIA</span> <?= travelIcon('arrow') ?></button>
           </form>
-          <div class="hero-suggestions" role="group" aria-label="Perguntas recomendadas">
-            <?php foreach ($heroSuggestions as [$label,$question]): ?><button type="button" data-hero-question="<?= html($question) ?>"><?= html($label) ?></button><?php endforeach; ?>
+          <div class="hero-suggestions" role="group" aria-label="Perguntas recomendadas" data-hero-suggestions="<?= html(json_encode($heroSuggestionPool, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) ?>">
+            <div class="hero-suggestion-list" id="hero-suggestion-list">
+              <?php foreach ($heroSuggestions as [$label,$question]): ?><button type="button" data-hero-question="<?= html($question) ?>"><?= html($label) ?></button><?php endforeach; ?>
+            </div>
+            <button class="hero-suggestions-more" type="button" data-hero-more aria-controls="hero-suggestion-list" hidden><?= travelIcon('refresh') ?> Outras ideias</button>
           </div>
+          <p class="assistant-visually-hidden" data-hero-suggestion-status role="status" aria-live="polite" aria-atomic="true"></p>
         </div>
         <div class="hero-controls">
           <a class="hero-discover-link" href="#explorar">Explorar parceiros <?= travelIcon('down') ?></a>

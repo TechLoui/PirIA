@@ -67,6 +67,27 @@
     const dialog = document.getElementById('assistant-dialog');
     if (!form || !field || !dialog) return;
     const suggestions = [...document.querySelectorAll('[data-hero-question]')];
+    const suggestionGroup = document.querySelector('[data-hero-suggestions]');
+    const more = document.querySelector('[data-hero-more]');
+    const suggestionStatus = document.querySelector('[data-hero-suggestion-status]');
+    let pool = [];
+    try {
+      const rows = JSON.parse(suggestionGroup?.dataset.heroSuggestions || '[]');
+      if (Array.isArray(rows)) {
+        pool = [...new Map(rows.filter(row => Array.isArray(row) && typeof row[0] === 'string' && typeof row[1] === 'string' && row[0].trim() && row[1].trim())
+          .map(([label, question]) => [question, { label, question }])).values()];
+      }
+    } catch { /* Keep the server-rendered suggestions if the pool is unavailable. */ }
+
+    function shuffled(items) {
+      const result = [...items];
+      for (let index = result.length - 1; index > 0; index--) {
+        const swap = Math.floor(Math.random() * (index + 1));
+        [result[index], result[swap]] = [result[swap], result[index]];
+      }
+      return result;
+    }
+    let bag = shuffled(pool.filter(item => !suggestions.some(button => button.dataset.heroQuestion === item.question)));
 
     function ask(message, opener) {
       dialog.dispatchEvent(new CustomEvent('piria:ask', { detail: { message, opener } }));
@@ -83,6 +104,28 @@
     }
     let sample = 0;
     let hintTimer;
+    if (more && pool.length > suggestions.length && suggestions.length) {
+      more.hidden = false;
+      more.addEventListener('click', () => {
+        const previous = new Set(suggestions.map(button => button.dataset.heroQuestion));
+        const next = [];
+        while (next.length < suggestions.length) {
+          if (!bag.length) bag = shuffled(pool.filter(item => !previous.has(item.question) && !next.some(chosen => chosen.question === item.question)));
+          if (!bag.length) break;
+          next.push(bag.shift());
+        }
+        for (let index = 0; index < next.length; index++) {
+          const button = suggestions[index];
+          button.textContent = next[index].label;
+          button.dataset.heroQuestion = next[index].question;
+          if (!reducedMotion.matches) button.animate?.([{ opacity: .3 }, { opacity: 1 }], { duration: 420, delay: index * 60, easing: 'ease-out' });
+        }
+        sample = 0;
+        if (!field.value && document.activeElement !== field) field.placeholder = 'Ex.: ' + suggestions[0].dataset.heroQuestion;
+        if (suggestionStatus) suggestionStatus.textContent = 'Novas sugestões: ' + suggestions.map(button => button.textContent).join(', ') + '.';
+        updateHints();
+      });
+    }
     function updateHints() {
       clearInterval(hintTimer);
       if (reducedMotion.matches || document.hidden || suggestions.length < 2) return;
