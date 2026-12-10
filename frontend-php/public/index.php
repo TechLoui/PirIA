@@ -8,11 +8,11 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
 function html(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $categories = [
-    ['hospedagem', 'Onde ficar', 'bed'],
-    ['gastronomia', 'Onde comer', 'food'],
-    ['passeios', 'O que fazer', 'mountain'],
-    ['compras', 'Arte e compras', 'bag'],
-    ['servicos', 'Serviços locais', 'pin'],
+    ['hospedagem', 'Onde ficar', 'hospedagem'],
+    ['gastronomia', 'Onde comer', 'gastronomia'],
+    ['passeios', 'O que fazer', 'cachoeira'],
+    ['compras', 'Arte e compras', 'artesanato'],
+    ['servicos', 'Serviços locais', 'servicos'],
 ];
 $heroPaintings = ['casario', 'matriz', 'ponte', 'mascarado', 'cavalhadas', 'escultura', 'anoitecer'];
 $heroSuggestions = [
@@ -20,19 +20,15 @@ $heroSuggestions = [
     ['Cachoeiras', 'Quais cachoeiras posso conhecer em Pirenópolis?'],
     ['Centro Histórico', 'O que fazer no Centro Histórico de Pirenópolis?'],
 ];
+function travelArtIcon(string $name): string {
+    return '<img class="travel-watercolor-icon" src="/assets/piritur/icons/' . html($name) . '.webp" alt="" width="128" height="128" loading="lazy" decoding="async">';
+}
 function travelIcon(string $name): string {
     $paths = [
         'arrow' => '<path d="M4 12h15m-6-6 6 6-6 6"/>',
         'left' => '<path d="M20 12H5m6-6-6 6 6 6"/>',
         'down' => '<path d="M12 4v15m-6-6 6 6 6-6"/>',
         'up-right' => '<path d="M6 18 18 6M7 6h11v11"/>',
-        'compass' => '<circle cx="12" cy="12" r="9"/><path d="m16 8-2.5 5.5L8 16l2.5-5.5L16 8Z"/>',
-        'pin' => '<path d="M19 10c0 5-7 10-7 10S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/>',
-        'bed' => '<path d="M3 6v13m18-7v7M3 16h18M7 12V9h4v3m2 0V9h4a4 4 0 0 1 4 4v3M3 12h18"/>',
-        'food' => '<path d="M4 3v6a3 3 0 0 0 6 0V3M7 3v18m12 0V3c-3 2-4 6-4 10h4"/>',
-        'mountain' => '<path d="m2 20 7-13 5 9 3-5 5 9H2Zm5-9 2 2 2-2"/><circle cx="17.5" cy="5.5" r="2"/>',
-        'bag' => '<path d="M5 8h14l2 13H3L5 8Zm4 2V6a3 3 0 0 1 6 0v4"/>',
-        'spark' => '<path d="M12 2c0 7 3 10 10 10-7 0-10 3-10 10 0-7-3-10-10-10 7 0 10-3 10-10Z"/>',
         'search' => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
         'pause' => '<path d="M9 5v14m6-14v14"/>',
         'play' => '<path d="m9 5 11 7-11 7V5Z"/>',
@@ -71,7 +67,7 @@ $gallery = [
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/journey.css?v=6">
+  <link rel="stylesheet" href="/assets/piritur/journey.css?v=8">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=9"></script>
@@ -100,7 +96,7 @@ $gallery = [
       <div class="container hero-content">
         <div class="journey-intro">
           <img class="hero-brand" data-hero-brand src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263">
-          <p class="journey-location"><?= travelIcon('pin') ?> Pirenópolis, Goiás</p>
+          <p class="journey-location"><?= travelArtIcon('servicos') ?> Pirenópolis, Goiás</p>
           <h1 id="home-title">Viva Piri <em>de perto.</em></h1>
           <p>Descubra o que fazer, onde ficar e os sabores de Pirenópolis.</p>
           <form class="hero-query" data-hero-query role="search" aria-label="Perguntar à PirIA" action="/piria/">
@@ -129,8 +125,8 @@ $gallery = [
         </div>
       </div>
       <div class="discovery-categories" role="group" aria-label="Filtrar parceiros por categoria">
-        <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><?= travelIcon('compass') ?><span>Todos</span></button>
-        <?php foreach ($categories as [$id,$name,$icon]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><?= travelIcon($icon) ?><span><?= html($name) ?></span></button><?php endforeach; ?>
+        <button type="button" class="category-chip is-active" data-discover-category="" aria-pressed="true" aria-controls="discover-results"><?= travelArtIcon('bussola') ?><span>Todos</span></button>
+        <?php foreach ($categories as [$id,$name,$icon]): ?><button type="button" class="category-chip" data-discover-category="<?= html($id) ?>" aria-pressed="false" aria-controls="discover-results"><?= travelArtIcon($icon) ?><span><?= html($name) ?></span></button><?php endforeach; ?>
       </div>
       <div class="discover-results-top"><p id="discover-status" role="status" aria-live="polite">Escolha uma categoria para conhecer os parceiros.</p><span id="discover-total" hidden></span></div>
       <div class="discover-results" id="discover-results" role="region" aria-label="Sugestões de parceiros" tabindex="0" aria-busy="false"></div>
@@ -141,7 +137,7 @@ $gallery = [
       <img class="paint-image" src="/assets/piritur/art/mascarado.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
       <div class="container fold-layout">
         <div class="fold-copy" data-reveal>
-          <span class="fold-icon" aria-hidden="true"><?= travelIcon('spark') ?></span>
+          <span class="fold-icon" aria-hidden="true"><?= travelArtIcon('mascarado') ?></span>
           <p class="eyebrow">CULTURA E TRADIÇÃO</p>
           <h2 id="culture-title">A cidade veste<br><em>a festa.</em></h2>
           <p>Os mascarados dão cor à Festa do Divino. Nas Cavalhadas, suas máscaras de boi, flores e fitas fazem parte de uma tradição que atravessa gerações.</p>
@@ -161,7 +157,7 @@ $gallery = [
       <img class="paint-image" src="/assets/piritur/art/ponte.webp" alt="" width="1536" height="1024" loading="lazy" decoding="async">
       <div class="container fold-layout">
         <div class="fold-copy" data-reveal>
-          <span class="fold-icon" aria-hidden="true"><?= travelIcon('mountain') ?></span>
+          <span class="fold-icon" aria-hidden="true"><?= travelArtIcon('cachoeira') ?></span>
           <p class="eyebrow">RIOS, TRILHAS E CERRADO</p>
           <h2 id="nature-title">Do Rio das Almas<br><em>às cachoeiras.</em></h2>
           <p>Cruze a Ponte do Carmo para ver o rio de perto. Se quiser seguir viagem, descubra as trilhas e quedas d’água de Pirenópolis.</p>
@@ -172,7 +168,7 @@ $gallery = [
             <img src="/assets/piritur/photos/natureza.webp" alt="Queda d’água da Cachoeira do Abade em Pirenópolis." width="1280" height="853" loading="lazy" decoding="async">
             <span>Cachoeira do Abade <?= travelIcon('up-right') ?></span>
           </a>
-          <span class="float-icon fold-compass" aria-hidden="true"><?= travelIcon('compass') ?></span>
+          <span class="float-icon fold-compass" aria-hidden="true"><?= travelArtIcon('bussola') ?></span>
         </div>
       </div>
     </section>

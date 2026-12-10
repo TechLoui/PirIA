@@ -45,7 +45,8 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .hero-brand { width: clamp(156px, 19vw, 246px); height: auto; margin: 0 auto 24px; transition: opacity .23s ease; }
 .hero-scrolled .hero-brand { opacity: 0; }
 .journey-location { display: inline-flex; align-items: center; gap: 7px; color: var(--clay); font-size: .8rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-.journey-location svg { width: 17px; height: 17px; }
+.travel-watercolor-icon { flex: none; object-fit: contain; }
+.journey-location .travel-watercolor-icon { width: 21px; height: 21px; }
 .journey-intro h1 { margin-block: 13px 17px; font-size: clamp(61px, 8vw, 113px); line-height: .94; letter-spacing: -.06em; text-wrap: balance; }
 .journey-intro h1 em { color: var(--clay); white-space: nowrap; }
 .journey-intro > p:not(.journey-location) { max-width: 44ch; margin-inline: auto; color: #394e40; font-size: clamp(1rem, 1.45vw, 1.15rem); line-height: 1.55; }
@@ -103,13 +104,14 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .fold-photo span { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 4px 1px; font-size: .76rem; font-weight: 800; }
 .fold-photo svg { width: 16px; height: 16px; }
 .float-icon { display: grid; place-items: center; position: absolute; width: 58px; height: 58px; border-radius: 50%; background: var(--paper); color: var(--clay); border: 1px solid #e5dcc6; box-shadow: 0 9px 27px #433b1922; animation: journal-float 5.5s ease-in-out infinite; }
-.float-icon svg { width: 29px; height: 29px; }
+.float-icon .travel-watercolor-icon { width: 43px; height: 43px; }
 @keyframes journal-float { 50% { transform: translateY(-8px) rotate(7deg); } }
 
 .journey-page .discovery-section { margin-top: 0; padding-block: 38px 66px; scroll-margin-top: 0; }
 .journey-page .discovery-section .discovery-categories { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 11px; }
 .journey-page .discovery-section .category-chip { display: flex; align-items: center; min-height: 42px; min-width: 0; gap: 8px; padding: 8px 15px; border-radius: 99px; }
-.journey-page .discovery-section .category-chip svg { width: 17px; height: 17px; }
+.journey-page .discovery-section .category-chip .travel-watercolor-icon { width: 28px; height: 28px; }
+.journey-page .discovery-section .category-chip.is-active .travel-watercolor-icon { padding: 3px; background: var(--paper); border-radius: 50%; }
 .journey-page .discovery-section .category-chip > span { font-size: .79rem; white-space: nowrap; }
 .partner-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 11px; }
 .partner-heading h2 { font-size: clamp(29px, 4vw, 48px); }
@@ -147,25 +149,26 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .story-fold { position: relative; isolation: isolate; overflow: clip; padding-block: clamp(62px, 8vw, 119px); border-block: 1px solid #e7e4d7; }
 .culture-fold { background: #f8f2e8; }
 .nature-fold { background: #f3f5e9; border-top: 0; }
-.story-fold > .paint-image { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .68; }
+.story-fold > .paint-image, .faq-painting, .partner-painting { --paint-finish: saturate(1.17) contrast(1.035); filter: var(--paint-finish); }
+.story-fold > .paint-image { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .96; }
 .culture-fold > .paint-image { right: 0; object-position: center 50%; transform-origin: 70% 60%; }
-.nature-fold > .paint-image { left: 0; object-position: center 55%; opacity: .61; transform-origin: 38% 55%; }
+.nature-fold > .paint-image { left: 0; object-position: center 55%; transform-origin: 38% 55%; }
 .story-fold::before { content: ''; position: absolute; inset: 0; pointer-events: none; }
-.culture-fold::before { background: linear-gradient(90deg, #f8f2e8 0%, #f8f2e8f0 24%, #f8f2e89e 45%, #f8f2e800 75%); }
-.nature-fold::before { background: linear-gradient(270deg, #f3f5e9 0%, #f3f5e9ee 24%, #f3f5e992 47%, #f3f5e900 75%); }
+.culture-fold::before { background: linear-gradient(90deg, #f8f2e8f7 0%, #f8f2e8e8 23%, #f8f2e8b3 33%, #f8f2e837 49%, #f8f2e800 64%); }
+.nature-fold::before { background: linear-gradient(270deg, #f3f5e9f7 0%, #f3f5e9e8 23%, #f3f5e9b8 35%, #f3f5e937 52%, #f3f5e900 68%); }
 .fold-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 8%; }
 .fold-copy { position: relative; z-index: 1; }
-.fold-icon { display: inline-grid; width: 48px; height: 48px; place-items: center; border-radius: 50%; background: var(--paper); color: var(--clay); border: 1px solid #ded5bf; margin-bottom: 17px; }
-.fold-icon svg { width: 25px; height: 25px; }
+.fold-icon { display: inline-grid; width: 63px; height: 63px; place-items: center; border-radius: 50%; background: var(--paper); border: 1px solid #ded5bf; margin-bottom: 17px; box-shadow: 0 8px 20px #403c211c; }
+.fold-icon .travel-watercolor-icon { width: 47px; height: 47px; }
 .fold-copy h2, .faq-intro h2 { font-size: clamp(40px, 5.5vw, 74px); line-height: .98; letter-spacing: -.065em; margin-top: 10px; text-wrap: pretty; }
-.fold-copy > p:not(.eyebrow) { margin: 19px 0 23px; max-width: 39ch; color: var(--muted); line-height: 1.7; }
+.fold-copy > p:not(.eyebrow) { margin: 19px 0 23px; max-width: 39ch; color: #344b3e; line-height: 1.7; }
 .fold-visual { position: relative; min-width: 0; }
-.fold-photo { position: relative; display: block; width: min(90%, 500px); margin-inline: auto; transform: rotate(3deg); }
+.fold-photo { position: relative; display: block; width: min(80%, 445px); margin-inline: auto; transform: rotate(3deg); }
 .nature-fold .fold-copy { grid-column: 2; grid-row: 1; }
 .nature-fold .fold-visual { grid-column: 1; grid-row: 1; }
 .nature-fold .fold-photo { transform: rotate(-3deg); }
 .nature-fold .fold-photo:hover { transform: translateY(-5px); }
-.fold-compass { left: 1%; bottom: -8%; }
+.fold-compass { left: 6%; bottom: -52px; }
 .fold-study { position: absolute; z-index: 2; mix-blend-mode: multiply; pointer-events: none; }
 .culture-study { width: min(38%, 205px); height: auto; bottom: -13%; left: -6%; transform: rotate(-7deg); padding: 4px; background: var(--paper); border: 1px solid #ded5bf; border-radius: 8px; box-shadow: 0 7px 20px #343f2826; mix-blend-mode: normal; }
 .journey-page .pc-section { padding-block: 72px; background: var(--cream); }
@@ -187,8 +190,8 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .faq-painting { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 49%; }
 .journey-faq::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #fffaf0a0, #fffaf035 38%, #fffaf0b5 64%, #fffaf0ca),
-    linear-gradient(180deg, #fffaf0e6, #fffaf018 55%);
+  background: linear-gradient(90deg, #fffaf07d, #fffaf018 37%, #fffaf052 63%, #fffaf071),
+    linear-gradient(180deg, #fffaf0c4, #fffaf029 47%);
 }
 .faq-layout { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: 8%; align-items: start; }
 .faq-intro h2 { max-width: 11ch; margin-top: 13px; text-wrap: balance; }
@@ -208,7 +211,7 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 .partner-painting { position: absolute; z-index: -2; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 53%; }
 .partner-invite::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #f4f6eb 2%, #f4f6ebf5 25%, #f4f6ebc9 40%, #f4f6eb20 68%, #f4f6eb0a),
+  background: linear-gradient(90deg, #f4f6ebf8 2%, #f4f6ebe8 24%, #f4f6eb90 43%, #f4f6eb13 66%, #f4f6eb02),
     linear-gradient(0deg, #edf2e76e, transparent 19%);
 }
 .partner-invite-copy { width: min(53%, 550px); }
@@ -229,7 +232,7 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
 @keyframes pigment-bloom {
   0% { --pigment-spread: 0%; filter: blur(9px) saturate(.15); }
   40% { --pigment-spread: 52%; filter: blur(2px) saturate(.72); }
-  100% { --pigment-spread: 116%; filter: none; }
+  100% { --pigment-spread: 116%; filter: var(--paint-finish, none); }
 }
 
 @media (max-width: 850px) {
@@ -263,10 +266,11 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
   .hero-suggestions button { padding-inline: 10px; font-size: .75rem; }
   .fold-photo span { font-size: .66rem; }
   .float-icon { width: 42px; height: 42px; }
-  .float-icon svg { width: 22px; height: 22px; }
+  .float-icon .travel-watercolor-icon { width: 34px; height: 34px; }
   .hero-controls { bottom: 22px; }
   .journey-page .discovery-section { padding-block: 25px 42px; }
   .journey-page .discovery-section .category-chip { gap: 4px; padding-inline: 8px; min-height: 40px; }
+  .journey-page .discovery-section .category-chip .travel-watercolor-icon { width: 23px; height: 23px; }
   .journey-page .discovery-section .category-chip > span { font-size: .73rem; }
   .partner-heading { gap: 7px; }
   .partner-heading h2 { font-size: 25px; }
@@ -279,10 +283,11 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
   .nature-fold .fold-copy, .nature-fold .fold-visual { grid-column: auto; grid-row: auto; }
   .story-fold { padding-block: 46px 54px; }
   .story-fold > .paint-image { object-position: center; }
-  .culture-fold::before, .nature-fold::before { background: linear-gradient(180deg,#fbf8f0 2%,#fbf8f0d4 34%,#fbf8f000 75%); }
+  .culture-fold::before, .nature-fold::before { background: linear-gradient(180deg, #fbf8f0f5 2%, #fbf8f0d5 33%, #fbf8f070 55%, #fbf8f008 77%); }
   .fold-copy h2, .faq-intro h2 { font-size: clamp(39px, 11.2vw, 58px); }
   .fold-copy p { max-width: 34ch; }
   .fold-photo { width: 88%; }
+  .fold-compass { bottom: -38px; }
   .culture-study { left: 0; bottom: -12%; width: 35%; }
   .journey-page .pc-section { padding-block: 46px; }
   .journey-page .pc-heading { text-align: left; }
@@ -294,13 +299,13 @@ html:has(.journey-page) { scroll-padding-top: 92px; }
   .companion-art { min-height: 0; }
   .companion-float { right: 2%; bottom: 0; }
   .journey-faq { padding-block: 58px 45px; }
-  .journey-faq::before { background: linear-gradient(180deg, #fffaf0ee, #fffaf054 52%, #fffaf0a0); }
+  .journey-faq::before { background: linear-gradient(180deg, #fffaf0dd, #fffaf02f 50%, #fffaf062); }
   .faq-painting { object-position: 45% 58%; }
   .faq-intro h2 { max-width: none; }
   .faq-list { margin-top: 62px; }
   .faq-list summary { font-size: .92rem; }
   .partner-invite { align-content: start; min-height: 470px; padding-block: 45px 145px; }
-  .partner-invite::before { background: linear-gradient(180deg, #f4f6ebf7 0%, #f4f6ebdd 42%, #f4f6eb3d 78%); }
+  .partner-invite::before { background: linear-gradient(180deg, #f4f6ebf0 0%, #f4f6ebc8 42%, #f4f6eb21 78%); }
   .partner-painting { object-position: 66% 59%; }
   .partner-invite-copy { width: 100%; }
 }

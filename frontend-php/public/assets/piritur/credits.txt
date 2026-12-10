@@ -122,3 +122,6 @@ AQUARELAS DO PIRITUR
 Matriz, escultura do mascarado, Ponte do Carmo, casario, anoitecer, Cavalhadas e mascarado diante da Matriz.
 Ilustrações criadas com ImageGen a partir das sete fotografias de referência fornecidas para o site.
 Crédito visível na fotografia de referência da Matriz: Click Foto.
+
+Ícones em aquarela do PiriTur
+Mascarado, cachoeira, bússola, pousada, gastronomia, artesanato e localização. Ilustrações originais criadas com ImageGen para a interface do PiriTur.
