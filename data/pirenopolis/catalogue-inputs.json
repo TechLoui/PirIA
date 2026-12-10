@@ -1,7 +1,33 @@
 {
-  "curated": ["hospedagem.json", "gastronomia-passeios.json", "hospedagem-lote2.json", "comercio-gastronomia-lote2.json", "compras-lote3.json", "servicos-lote3.json", "passeios-cultura-lote3.json", "lote5-new-verified.json"],
-  "candidates": ["directory-candidates.json", "guide-candidates.json", "cartografia-candidates.json", "piriservicos-candidates.json", "lote5-new-candidates.json"],
-  "enrichments": ["enrichment-lote1.json", "enrichment-hospedagem.json", "enrichment-lote3-fotos.json", "enrichment-gastronomia-lote4.json"],
-  "revisions": ["natureza-experiencias-lote4.json", "gastronomia-lote4.json", "artesanato-cultura-lote4.json"],
+  "curated": [
+    "hospedagem.json",
+    "gastronomia-passeios.json",
+    "hospedagem-lote2.json",
+    "comercio-gastronomia-lote2.json",
+    "compras-lote3.json",
+    "servicos-lote3.json",
+    "passeios-cultura-lote3.json",
+    "lote5-new-verified.json",
+    "lote6-new-published.json"
+  ],
+  "candidates": [
+    "directory-candidates.json",
+    "guide-candidates.json",
+    "cartografia-candidates.json",
+    "piriservicos-candidates.json",
+    "lote5-new-candidates.json"
+  ],
+  "enrichments": [
+    "enrichment-lote1.json",
+    "enrichment-hospedagem.json",
+    "enrichment-lote3-fotos.json",
+    "enrichment-gastronomia-lote4.json"
+  ],
+  "revisions": [
+    "natureza-experiencias-lote4.json",
+    "gastronomia-lote4.json",
+    "artesanato-cultura-lote4.json",
+    "lote6-existing-revisions.json"
+  ],
   "publicationPolicy": "open-publication-policy.json"
 }

@@ -1,0 +1,179 @@
+[
+  {
+    "name": "Baru Hotel Spa",
+    "category": "hospedagem",
+    "idExisting": null,
+    "summary": "Hotel voltado ao público adulto, na Estrada Bom Sucesso. O site próprio apresenta bangalôs com piscina privativa aquecida e banheira ou ofurô, spa, restaurante de cozinha regional e espaços para eventos. Pode atender buscas por descanso a dois; categorias, regras e disponibilidade devem ser consultadas diretamente com o hotel.",
+    "address": "Estrada Bom Sucesso, s/n, Quadra 33, Lote 01A, Pirenópolis – GO, CEP 72980-535",
+    "website": "https://baruhotelspa.com.br/",
+    "instagram": "",
+    "phone": "+55 61 2101-7818",
+    "whatsapp": "",
+    "tags": ["hotel", "somente adultos", "bangalôs", "piscina privativa", "spa", "gastronomia regional", "eventos"],
+    "sources": [
+      {"url": "https://baruhotelspa.com.br/", "title": "Baru Hotel Spa — apresentação, estrutura e contato no site próprio", "checkedAt": "2026-12-09"},
+      {"url": "https://gpsbrasilia.com.br/pirenopolis-ganhou-um-novo-endereco-de-luxo-e-sofisticacao-com-baru-hotel-spa/", "title": "GPS Brasília — inauguração do Baru Hotel Spa, matéria de 15/10/2026", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Fonte própria aberta e conferida: público adulto, comodidades e contato. Matéria datada de 15/10/2026 complementa a evidência de inauguração; não confundir a referência a soft opening no site com fechamento atual. Não é uma nova ficha da Pousada dos Pireneus Resort: nome e endereço próprios distintos.",
+    "uncertainties": ["Não houve contato com o operador nem consulta de disponibilidade. Não declarar acesso ao restaurante/spa para não hóspedes sem confirmação."],
+    "newCandidate": true,
+    "primaryConfirmed": true
+  },
+  {
+    "name": "Olho do Dragão Mountain House",
+    "category": "hospedagem",
+    "idExisting": null,
+    "summary": "Unidade de glamping para duas pessoas dentro da Shambala Piri, às margens da GO-431. O gestor descreve um domo com ar-condicionado, cozinha, Wi-Fi, deck e banheira externa com vista para a serra. É uma acomodação nomeada do complexo, não um novo operador independente. Reservas e condições pelo canal do gestor.",
+    "address": "Chácara Shambala Piri, Rodovia GO-431, zona rural de Pirenópolis – GO",
+    "website": "https://www.temporadaempiri.com.br/pt/apartment/QI01G/olho-do-dragao-mountain-house",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["glamping", "casais", "domo geodésico", "banheira", "cozinha", "Shambala Piri", "unidade do complexo"],
+    "sources": [
+      {"url": "https://www.temporadaempiri.com.br/pt/apartment/QI01G/olho-do-dragao-mountain-house", "title": "Temporada em Piri — página individual do gestor do Olho do Dragão Mountain House", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Página individual do gestor aberta: nome, Pirenópolis, vínculo Shambala, capacidade e estrutura. A unidade não tem recepção, telefone ou bilheteria independente presumidos. O anúncio menciona rampa, mas isso não foi convertido em promessa de acessibilidade integral. Sem avaliações e sem preços coletados.",
+    "uncertainties": ["As distâncias de 7 e 8 km aparecem na mesma página: não registrar distância exata.", "Contato telefônico específico não conferido."],
+    "newCandidate": true,
+    "primaryConfirmed": true
+  },
+  {
+    "name": "Cabana Energia",
+    "category": "hospedagem",
+    "idExisting": null,
+    "summary": "Hospedagem de temporada em ambiente rural de Pirenópolis. Uma reportagem individual de 2026 descreve quartos no térreo e mezanino, cozinha para preparo de refeições e área externa com piscina, churrasqueira e fogueira; informa ausência de café da manhã e serviço de quarto. Dados editoriais a confirmar com o operador antes da reserva.",
+    "address": "Referência editorial: código de localização 32CW+MJ, Pirenópolis – GO; trajeto final a confirmar com o operador",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99315-8780",
+    "whatsapp": "",
+    "tags": ["cabana", "temporada", "cozinha", "natureza", "piscina", "fonte editorial", "informações a confirmar"],
+    "sources": [
+      {"url": "https://piri.com.br/melhor-de-piri/cabana-energia-em-pirenopolis-entrega-imersao-no-cerrado/", "title": "Portal Piri — ficha e reportagem individual sobre Cabana Energia, de 22/04/2026", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Reportagem individual aberta e identificada. Telefone e referência de localização constam da ficha editorial; não foram apresentados como canais conferidos com o proprietário. Não usar só CNPJ ou inventário antigo para deduzir operação atual. Não afirmar que a Casa de Vidro seja a mesma acomodação ou criar unidade extra sem identidade individual.",
+    "uncertainties": ["Sem conferência no canal próprio do operador.", "Endereço de acesso e telefone precisam de confirmação direta."],
+    "newCandidate": true,
+    "primaryConfirmed": false
+  },
+  {
+    "name": "Pousada Oxente Uai!",
+    "category": "hospedagem",
+    "idExisting": null,
+    "summary": "Hospedagem anunciada na Rua do Carmo, em Pirenópolis. O anúncio público apresenta quartos com banheiro privativo e opções para famílias, além de Wi-Fi e ar-condicionado. É uma referência de hospedagem urbana para pesquisar; comodidades, regras e operação atual precisam ser confirmadas com o responsável antes de reservar.",
+    "address": "Rua do Carmo, 34, Pirenópolis – GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["pousada", "Rua do Carmo", "quartos familiares", "hospedagem urbana", "informações a confirmar"],
+    "sources": [
+      {"url": "https://www.booking.com/hotel/br/pousada-oxente-uai.pt-br.html", "title": "Booking — anúncio público individual Pousada Oxente Uai!, sem copiar avaliações ou preços", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Identidade, município e endereço observados no anúncio público. Não foi deduzido contato oficial a partir de cadastro de sócio ou e-mail pessoal da razão social. Fonte intermediária, sem alegar confirmação direta. Nenhuma avaliação, fotografia ou tarifa incorporada.",
+    "uncertainties": ["Canal próprio e telefone comercial não conferidos.", "Anúncio intermediário não garante funcionamento ou disponibilidade atual."],
+    "newCandidate": true,
+    "primaryConfirmed": false
+  },
+  {
+    "name": "Chalés Holanda",
+    "category": "hospedagem",
+    "idExisting": null,
+    "summary": "Hospedagem de temporada anunciada em Pirenópolis, com chalés de decoração inspirada na Holanda e proposta de descanso em casal. O anúncio do anfitrião destaca ambiente rural. Como os diretórios divergem sobre endereço e telefone, o acesso e as condições devem ser confirmados pelo canal da hospedagem antes do deslocamento.",
+    "address": "Zona rural de Pirenópolis – GO; ponto de chegada sujeito a confirmação do anfitrião",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["chalés", "casais", "decoração temática", "natureza", "localização a confirmar"],
+    "sources": [
+      {"url": "https://www.booking.com/hotel/br/chales-holanda.pt-br.html", "title": "Booking — anúncio e apresentação do anfitrião de Chalés Holanda", "checkedAt": "2026-12-09"},
+      {"url": "https://ficaonde.com.br/go/pirenopolis/hospedagem/chales-holanda/", "title": "FicaOnde — referência de endereço divergente, usada apenas para registrar pendência", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Anúncio individual identifica Pirenópolis e o conceito dos chalés. Referências externas variam entre Rodovia Frederico Jayme, GO-338 e Avenida Benjamin Constant, com telefones diferentes: não consolidar esses campos. Nome não apareceu na base local, mas exige revisão de identidade/rota antes de publicação como recomendação.",
+    "uncertainties": ["Endereços divergentes e rota não conciliada.", "Não recomendar deslocamento até que o responsável confirme o ponto de chegada."],
+    "newCandidate": true,
+    "primaryConfirmed": false,
+    "holdDraft": true
+  },
+  {
+    "name": "Villa Quintais de Piri",
+    "category": "hospedagem",
+    "idExisting": "geo-91a0c776becdee422b61",
+    "summary": "Hospedagem de aluguel exclusivo de casas inteiras na GO-338. O site do operador apresenta Casa Ipê Rosa e Casa Mato Verde, cada uma com duas suítes, cozinha e churrasqueira, sem compartilhamento das áreas da casa com outros grupos. Atende buscas de casais e famílias por autonomia; confirme capacidade e regras antes da reserva.",
+    "address": "Rodovia GO-338, Km 61–62, zona rural de Pirenópolis – GO",
+    "website": "https://quintaisdepiri.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99611-4387",
+    "whatsapp": "https://wa.me/5562996114387",
+    "tags": ["casa inteira", "aluguel exclusivo", "duas suítes", "cozinha", "churrasqueira", "casais", "famílias"],
+    "sources": [
+      {"url": "https://quintaisdepiri.com.br/", "title": "Villa Quintais de Piri — casas, infraestrutura e contato no site próprio", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Fonte própria aberta. Enriquecer ficha existente, sem criar duas novas empresas para os nomes das casas. O telefone existente é compatível após normalização. Não coletar reputação, número de avaliações, tempo de deslocamento ou perfil pessoal do anfitrião.",
+    "uncertainties": ["Capacidade da reserva e regras variam por casa e precisam ser confirmadas."],
+    "newCandidate": false,
+    "primaryConfirmed": true
+  },
+  {
+    "name": "Piri Cabanas",
+    "category": "hospedagem",
+    "idExisting": "geo-f0913ae8058cc442c231",
+    "summary": "Hospedagem em cabanas nomeadas dentro do complexo Piri Park. O site próprio lista cozinha, ofurô, Wi-Fi e estacionamento, e apresenta cestas e decoração romântica como serviços extras. A unidade e suas condições devem ser escolhidas pelo canal oficial; há divergência entre fontes sobre a política de idade, que precisa de confirmação.",
+    "address": "Fazenda Fogaça, Rodovia GO-225, Km 4, zona rural de Pirenópolis – GO",
+    "website": "https://www.piricabanas.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99691-2338",
+    "whatsapp": "https://wa.me/5562996912338",
+    "tags": ["cabanas", "Piri Park", "ofurô", "cozinha", "romântico", "serviços extras"],
+    "sources": [
+      {"url": "https://www.piricabanas.com.br/", "title": "Piri Cabanas — comodidades, serviços extras e WhatsApp próprios", "checkedAt": "2026-12-09"},
+      {"url": "https://www.piripark.com.br/blog/piri-cabanas/novas-cabanas-piri-cabanas-terra-mar-sol/", "title": "Piri Park — localização das cabanas e regras publicadas em 04/01/2026", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "As duas páginas são do operador/complexo. O site das cabanas fala em casais e famílias; o artigo do complexo informa maiores de 12 anos. Não presumir política infantil atual. O endereço rural diverge do endereço cartográfico existente na Rua do Sul, 225: registrar a proposta como conflito, sem substituir endereço preenchido.",
+    "uncertainties": ["Política de idade divergente entre fontes próprias.", "Endereço rural do complexo e endereço cartográfico existente precisam ser conciliados."],
+    "newCandidate": false,
+    "primaryConfirmed": true
+  },
+  {
+    "name": "POUSADA REFÚGIO DA SERRA",
+    "category": "hospedagem",
+    "idExisting": "diretorio-pousada-refugio-da-serra",
+    "summary": "Pousada na Estrada dos Pireneus, com chalés que incluem cozinha e churrasqueira. O operador informa piscina natural de água corrente, trilhas e mirante na propriedade, quadra de areia e área de fogueira. Aceita animais sob condições próprias. O café da manhã é informado para fins de semana e feriados; confirme o serviço para a data escolhida.",
+    "address": "Estrada dos Pireneus, Km 12, Pirenópolis – GO",
+    "website": "https://pousadarefugiodaserra.com/",
+    "instagram": "",
+    "phone": "+55 62 99620-0405",
+    "whatsapp": "",
+    "tags": ["chalés", "cozinha", "churrasqueira", "piscina natural", "trilhas", "mirante", "pets sob consulta"],
+    "sources": [
+      {"url": "https://pousadarefugiodaserra.com/", "title": "Refúgio da Serra — infraestrutura, condições de alimentação e contato no site próprio", "checkedAt": "2026-12-09"},
+      {"url": "https://caminhodecoracoralina.com.br/pontos-de-carimbo/", "title": "Caminho de Cora Coralina — Refúgio da Serra como ponto do percurso", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Site próprio aberto e cotejado com ponto de apoio no Caminho de Cora Coralina. Número e estrada compatíveis com a ficha existente. O café da manhã não foi generalizado para todos os dias. Não inserir tarifas ou taxa de pet, que podem variar.",
+    "uncertainties": ["Confirmar condições e custos para animais e alimentação no período pretendido."],
+    "newCandidate": false,
+    "primaryConfirmed": true
+  },
+  {
+    "name": "Sanctuary Pirenópolis Suítes e Flats",
+    "category": "hospedagem",
+    "idExisting": "geo-f03f656557261de839f7",
+    "summary": "Hospedagem com suítes e flats em área verde de Pirenópolis. O site próprio descreve piscina externa climatizada, piscina coberta aquecida, bar, sala de massagem e estacionamento; os flats possuem minicozinha, e algumas acomodações têm hidromassagem. A categoria deve ser confirmada na reserva, sem atribuir a mesma estrutura a todos os quartos.",
+    "address": "",
+    "website": "https://www.sanctuarypirenopolis.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99851-1110",
+    "whatsapp": "",
+    "tags": ["suítes", "flats", "minicozinha", "piscina coberta", "piscina climatizada", "casais", "famílias"],
+    "sources": [
+      {"url": "https://www.sanctuarypirenopolis.com.br/", "title": "Sanctuary Pirenópolis — suítes, flats, lazer e contato no site próprio", "checkedAt": "2026-12-09"},
+      {"url": "https://linktr.ee/pousadasanctuary", "title": "Sanctuary — hub de canais próprios com referência ao site oficial", "checkedAt": "2026-12-09"}
+    ],
+    "evidenceNotes": "Site próprio aberto e vínculo confirmado no hub do estabelecimento. O telefone corresponde à ficha existente. Existem duas fichas na base (geo e diretório municipal); enriquecer somente a selecionada sem fundir/excluir automaticamente. Não deduzir localização completa a partir da distância à Igreja do Bonfim.",
+    "uncertainties": ["Endereço mantido conforme cadastro existente, sem atribuir nova verificação.", "Comodidades variam pela categoria da acomodação."],
+    "newCandidate": false,
+    "primaryConfirmed": true
+  }
+]

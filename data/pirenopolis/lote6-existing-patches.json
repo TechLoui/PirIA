@@ -1,0 +1,608 @@
+[
+  {
+    "proposal": {
+      "id": "geo-91a0c776becdee422b61",
+      "name": "Villa Quintais de Piri",
+      "category": "hospedagem",
+      "summary": "Hospedagem de aluguel exclusivo de casas inteiras na GO-338. O site do operador apresenta Casa Ipê Rosa e Casa Mato Verde, cada uma com duas suítes, cozinha e churrasqueira, sem compartilhamento das áreas da casa com outros grupos. Atende buscas de casais e famílias por autonomia; confirme capacidade e regras antes da reserva.",
+      "sources": [
+        {
+          "url": "https://quintaisdepiri.com.br/",
+          "title": "Villa Quintais de Piri — casas, infraestrutura e contato no site próprio",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "casa inteira",
+        "aluguel exclusivo",
+        "duas suítes",
+        "cozinha",
+        "churrasqueira",
+        "casais",
+        "famílias"
+      ],
+      "address": "Rodovia GO-338, Km 61–62, zona rural de Pirenópolis – GO",
+      "website": "https://quintaisdepiri.com.br/",
+      "phone": "+55 62 99611-4387",
+      "whatsapp": "https://wa.me/5562996114387"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Fonte própria aberta. Enriquecer ficha existente, sem criar duas novas empresas para os nomes das casas. O telefone existente é compatível após normalização. Não coletar reputação, número de avaliações, tempo de deslocamento ou perfil pessoal do anfitrião.\nPendente: Capacidade da reserva e regras variam por casa e precisam ser confirmadas.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-f0913ae8058cc442c231",
+      "name": "Piri Cabanas",
+      "category": "hospedagem",
+      "summary": "Hospedagem em cabanas nomeadas dentro do complexo Piri Park. O site próprio lista cozinha, ofurô, Wi-Fi e estacionamento, e apresenta cestas e decoração romântica como serviços extras. A unidade e suas condições devem ser escolhidas pelo canal oficial; há divergência entre fontes sobre a política de idade, que precisa de confirmação.",
+      "sources": [
+        {
+          "url": "https://www.piricabanas.com.br/",
+          "title": "Piri Cabanas — comodidades, serviços extras e WhatsApp próprios",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://www.piripark.com.br/blog/piri-cabanas/novas-cabanas-piri-cabanas-terra-mar-sol/",
+          "title": "Piri Park — localização das cabanas e regras publicadas em 04/01/2026",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "cabanas",
+        "Piri Park",
+        "ofurô",
+        "cozinha",
+        "romântico",
+        "serviços extras"
+      ],
+      "address": "Fazenda Fogaça, Rodovia GO-225, Km 4, zona rural de Pirenópolis – GO",
+      "website": "https://www.piricabanas.com.br/",
+      "phone": "+55 62 99691-2338",
+      "whatsapp": "https://wa.me/5562996912338"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. As duas páginas são do operador/complexo. O site das cabanas fala em casais e famílias; o artigo do complexo informa maiores de 12 anos. Não presumir política infantil atual. O endereço rural diverge do endereço cartográfico existente na Rua do Sul, 225: registrar a proposta como conflito, sem substituir endereço preenchido.\nPendente: Política de idade divergente entre fontes próprias.\nPendente: Endereço rural do complexo e endereço cartográfico existente precisam ser conciliados.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "diretorio-pousada-refugio-da-serra",
+      "name": "POUSADA REFÚGIO DA SERRA",
+      "category": "hospedagem",
+      "summary": "Pousada na Estrada dos Pireneus, com chalés que incluem cozinha e churrasqueira. O operador informa piscina natural de água corrente, trilhas e mirante na propriedade, quadra de areia e área de fogueira. Aceita animais sob condições próprias. O café da manhã é informado para fins de semana e feriados; confirme o serviço para a data escolhida.",
+      "sources": [
+        {
+          "url": "https://pousadarefugiodaserra.com/",
+          "title": "Refúgio da Serra — infraestrutura, condições de alimentação e contato no site próprio",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://caminhodecoracoralina.com.br/pontos-de-carimbo/",
+          "title": "Caminho de Cora Coralina — Refúgio da Serra como ponto do percurso",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "chalés",
+        "cozinha",
+        "churrasqueira",
+        "piscina natural",
+        "trilhas",
+        "mirante",
+        "pets sob consulta"
+      ],
+      "address": "Estrada dos Pireneus, Km 12, Pirenópolis – GO",
+      "website": "https://pousadarefugiodaserra.com/",
+      "phone": "+55 62 99620-0405"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Site próprio aberto e cotejado com ponto de apoio no Caminho de Cora Coralina. Número e estrada compatíveis com a ficha existente. O café da manhã não foi generalizado para todos os dias. Não inserir tarifas ou taxa de pet, que podem variar.\nPendente: Confirmar condições e custos para animais e alimentação no período pretendido.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-f03f656557261de839f7",
+      "name": "Sanctuary Pirenópolis Suítes e Flats",
+      "category": "hospedagem",
+      "summary": "Hospedagem com suítes e flats em área verde de Pirenópolis. O site próprio descreve piscina externa climatizada, piscina coberta aquecida, bar, sala de massagem e estacionamento; os flats possuem minicozinha, e algumas acomodações têm hidromassagem. A categoria deve ser confirmada na reserva, sem atribuir a mesma estrutura a todos os quartos.",
+      "sources": [
+        {
+          "url": "https://www.sanctuarypirenopolis.com.br/",
+          "title": "Sanctuary Pirenópolis — suítes, flats, lazer e contato no site próprio",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://linktr.ee/pousadasanctuary",
+          "title": "Sanctuary — hub de canais próprios com referência ao site oficial",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "suítes",
+        "flats",
+        "minicozinha",
+        "piscina coberta",
+        "piscina climatizada",
+        "casais",
+        "famílias"
+      ],
+      "website": "https://www.sanctuarypirenopolis.com.br/",
+      "phone": "+55 62 99851-1110"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Site próprio aberto e vínculo confirmado no hub do estabelecimento. O telefone corresponde à ficha existente. Existem duas fichas na base (geo e diretório municipal); enriquecer somente a selecionada sem fundir/excluir automaticamente. Não deduzir localização completa a partir da distância à Igreja do Bonfim.\nPendente: Endereço mantido conforme cadastro existente, sem atribuir nova verificação.\nPendente: Comodidades variam pela categoria da acomodação.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-cabbdd46dc3bce276ca2",
+      "name": "Divino Lounge Café",
+      "category": "gastronomia",
+      "summary": "Café no Centro Histórico de Pirenópolis, ao lado da Igreja do Bonfim. A casa apresenta um cardápio variado e associa a experiência à vista da cidade e da serra, especialmente no fim da tarde. Seu site mantém seção de cardápio e canais próprios para dúvidas e reservas.",
+      "sources": [
+        {
+          "url": "https://divinoloungecafe.com.br/",
+          "title": "Divino Lounge Café — site próprio e contato",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "cafeteria",
+        "Centro Histórico",
+        "Igreja do Bonfim",
+        "vista da cidade"
+      ],
+      "address": "Rua do Bonfim, 1, Centro Histórico, Pirenópolis - GO",
+      "website": "https://divinoloungecafe.com.br/",
+      "phone": "+5562995496673"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. O site próprio sustenta localização, proposta, telefone e endereço. Amplia o resumo existente sem importar o superlativo promocional nem tratar vista ou cardápio como garantia de atendimento.\nPendente: Horários e conteúdo integral do cardápio não foram fixados nesta ficha.\nPendente: O site também exibe outro domínio no rodapé; manteve-se apenas o domínio consultado.\nPendente: O telefone não foi classificado como WhatsApp sem confirmação explícita.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "gastronomia-levier-cafes",
+      "name": "Levier Cafés",
+      "category": "gastronomia",
+      "summary": "Cafeteria na Rua Matutina, no Centro Histórico, com proposta ligada a cafés especiais, torrefação e diferentes métodos de preparo. A apresentação editorial também menciona winebar e acompanhamentos artesanais, reunindo café e vinho em uma mesma experiência gastronômica.",
+      "sources": [
+        {
+          "url": "https://curtamais.com.br/pirenopolis/2026/08/11/as-melhores-cafeterias-e-docerias-de-pirenopolis/",
+          "title": "Curta Mais — Levier Cafés",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://caxu.com.br/estes-sao-os-lugares-em-pirenopolis-para-comer-e-beber-bem/",
+          "title": "CAXU — cafés e gastronomia em Pirenópolis",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "cafeteria",
+        "cafés especiais",
+        "torrefação",
+        "winebar",
+        "Centro Histórico"
+      ],
+      "address": "Rua Matutina, 1, Centro, Pirenópolis - GO",
+      "instagram": "https://www.instagram.com/leviercafes/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. As duas seleções editoriais corroboram nome, endereço e Instagram. Torrefação, métodos e winebar são descritos no Curta Mais. Não foram importadas notas de avaliações.\nPendente: Perfil próprio não foi aberto nesta rodada; o Instagram é o canal indicado pelas fontes.\nPendente: Não há telefone confirmado nas páginas consultadas.\nPendente: Métodos e acompanhamentos disponíveis devem ser confirmados diretamente.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-9bdb37e2d311c2be6cdc",
+      "name": "Valenttine Doceria e Café",
+      "category": "gastronomia",
+      "summary": "Doceria e cafeteria na Rua do Rosário, no Centro de Pirenópolis. O cardápio digital reúne cafés quentes e gelados, incluindo preparo turco e extração a frio, além de bebidas com gelato e frutas. A proposta combina a pausa para café com opções de sobremesas e confeitaria.",
+      "sources": [
+        {
+          "url": "https://valenttine-cafe.ola.click/products",
+          "title": "Valenttine Café — cardápio digital do estabelecimento",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://caxu.com.br/estes-sao-os-lugares-em-pirenopolis-para-comer-e-beber-bem/",
+          "title": "CAXU — Valenttine Doceria e Café",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "doceria",
+        "cafeteria",
+        "sobremesas",
+        "cafés gelados",
+        "Centro"
+      ],
+      "address": "Rua do Rosário, 44, Centro, Pirenópolis - GO",
+      "website": "https://valenttine-cafe.ola.click/products",
+      "instagram": "https://www.instagram.com/valenttinecafe/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. O cardápio OlaClick confirma nome, endereço e preparos. O perfil social consta na CAXU. Esta ficha não representa as unidades de gelateria da marca.\nPendente: Telefone omitido: Curta Mais informa 62 99629-2427 e a seleção CAXU informa 62 99138-6090; falta confirmação própria.\nPendente: Produtos do cardápio são exemplos da proposta, sem garantia de estoque ou preço.\nPendente: Confirmar acesso e endereço da unidade antes da visita, distinguindo-a das gelaterias.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-efbd9bb8df41ff3bea1b",
+      "name": "Jobim Piano Bar",
+      "category": "gastronomia",
+      "summary": "Casa que reúne gastronomia e música em Pirenópolis. O Quintal do Jobim amplia o espaço do restaurante para uma área ao ar livre nos jardins, com apresentações instrumentais e programação cultural. É um complemento da mesma casa, e não um estabelecimento independente.",
+      "sources": [
+        {
+          "url": "https://piri.com.br/gastronomia/quintal-do-jobim-estreia-com-musica-e-gastronomia/",
+          "title": "Portal Piri — Quintal do Jobim estreia com música e gastronomia",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "piano bar",
+        "música instrumental",
+        "gastronomia",
+        "jardim",
+        "Quintal do Jobim"
+      ]
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Reportagem de junho de 2026 identifica expressamente o Quintal como área nos fundos do Jobim Piano Bar. O enriquecimento evita criar uma ficha duplicada para a extensão do restaurante.\nPendente: A programação citada descreve a proposta do espaço, sem assegurar música ou evento em uma data específica.\nPendente: Endereço e canais não foram reconfirmados pela fonte utilizada; campos vazios significam ausência de atualização, não instrução para apagar dados existentes.\nPendente: Confirmar funcionamento e agenda com a casa.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "montserrat-gastronomia",
+      "name": "Montserrat Gastronomia",
+      "category": "gastronomia",
+      "summary": "Restaurante na Rua Ramalhuda, junto ao Rio das Almas, na área central de Pirenópolis. A apresentação turística descreve refeições com opções de carnes, frango, peixe e vegetais, além de vinhos. A localização permite combinar a refeição com um passeio pela região central.",
+      "sources": [
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Visite Pirenópolis — Montserrat Gastronomia",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "restaurante",
+        "refeições",
+        "vinhos",
+        "Rio das Almas",
+        "Centro"
+      ],
+      "address": "Rua Ramalhuda, 11, Centro, Pirenópolis - GO",
+      "instagram": "https://www.instagram.com/montserratgastronomia/",
+      "phone": "+5562996882628"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. A apresentação turística sustenta endereço, telefone, perfil social e proposta. O site herdado da base não foi reconfirmado.\nPendente: Não há garantia de pratos específicos ou opções para restrições alimentares sem consulta ao restaurante.\nPendente: Horários e serviço de almoço ou jantar devem ser reconfirmados.\nPendente: Há registro semelhante chamado Monserrat na base; revisar duplicidade antes de integrar.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "haikai-jardim-gastronomico",
+      "name": "Haikai Jardim Gastronômico",
+      "category": "gastronomia",
+      "summary": "Restaurante na Rua do Rosário, no trecho conhecido como Rua do Lazer, em Pirenópolis. Sua proposta combina referências japonesas, fusion e contemporâneas com o conceito de jardim gastronômico. É uma alternativa para quem procura culinária asiática na região central.",
+      "sources": [
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Visite Pirenópolis — Haikai Jardim Gastronômico",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "restaurante",
+        "culinária asiática",
+        "cozinha japonesa",
+        "fusion",
+        "Rua do Lazer"
+      ],
+      "address": "Rua do Rosário, 28, Centro, Pirenópolis - GO",
+      "instagram": "https://www.instagram.com/haikaipirenopolis/",
+      "phone": "+556233312005"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. A apresentação turística informa endereço, telefone, perfil social e proposta de cozinha. O domínio antigo negocio.site não foi reutilizado.\nPendente: Não foram confirmados cardápio, reserva, horários ou funcionamento atual diretamente.\nPendente: O telefone foi preservado como contato telefônico, sem presumir uso de WhatsApp.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "guia-cactos-gastrobar",
+      "name": "Cactos Gastrobar",
+      "category": "gastronomia",
+      "summary": "Gastrobar da Rua Matutina, no Centro de Pirenópolis, listado pelo guia municipal nas categorias bar, petiscaria e serviço à la carte. A ficha da Secretaria de Turismo também indica um domínio próprio para o menu, permitindo consultar a proposta antes de planejar a visita.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria de Turismo de Pirenópolis — Cactos Gastrobar",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "gastrobar",
+        "bar",
+        "petiscaria",
+        "à la carte",
+        "Centro"
+      ],
+      "address": "Rua Matutina, 51, Centro, Pirenópolis - GO"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Endereço, categoria e domínio do menu constam na fonte municipal. Substitui apenas o resumo genérico de cadastro, sem inferir pratos, serviços ou reputação.\nPendente: O domínio é indicado pelo guia; a página e seu cardápio não foram abertos nesta rodada.\nPendente: Nenhum telefone ou perfil social foi confirmado com segurança.\nPendente: Operação atual e horários precisam de confirmação.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "mellilotus-emporio-cafe-bistro",
+      "name": "Mellilotus — Empório, Café e Bistrô",
+      "category": "gastronomia",
+      "summary": "Empório, café e bistrô situado na Avenida Comendador Joaquim Alves de Oliveira, no Centro de Pirenópolis. O guia da Secretaria de Turismo o apresenta como cafeteria com serviço à la carte e identifica a loja 04, informação útil para localizar o estabelecimento no roteiro central.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria de Turismo de Pirenópolis — Mellilotus",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "empório",
+        "cafeteria",
+        "bistrô",
+        "à la carte",
+        "Centro"
+      ],
+      "address": "Avenida Comendador Joaquim Alves de Oliveira, 3A, loja 04, Centro, Pirenópolis - GO",
+      "phone": "+556233314197"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. A fonte municipal sustenta nome, classificação, endereço e telefone. O resumo amplia a ficha curta sem presumir itens do cardápio ou funcionamento.\nPendente: Não foram confirmados site, perfil social, WhatsApp, cardápio ou horários.\nPendente: O endereço e o telefone provêm de guia municipal sem data de atualização individual; confirmar antes da visita.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "savanah-ecoturismo",
+      "name": "Savanah Ecoturismo",
+      "category": "servicos",
+      "summary": "Agência receptiva com roteiros que combinam natureza e patrimônio de Pirenópolis. O catálogo próprio apresenta caminhadas, travessia dos Pireneus, cavalgadas, cicloturismo, canionismo e passeios históricos por museus, igrejas e fazendas coloniais. A modalidade e o percurso devem ser combinados com a operadora.",
+      "sources": [
+        {
+          "url": "https://savanah.tur.br/",
+          "title": "Savanah Ecoturismo — apresentação e contato",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://savanah.tur.br/atividades",
+          "title": "Savanah Ecoturismo — modalidades de atividades",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://savanah.tur.br/roteiros/especiais/passeios",
+          "title": "Savanah Ecoturismo — passeios de um dia",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "agência receptiva",
+        "ecoturismo",
+        "caminhadas",
+        "cicloturismo",
+        "turismo histórico"
+      ],
+      "address": "Rua Direita, 57, Centro Histórico, Pirenópolis - GO",
+      "website": "https://savanah.tur.br/",
+      "phone": "+5562996241207"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Site próprio confirma agência receptiva, endereço e telefone. A página de atividades identifica o circuito de aventura na mata como em manutenção; essa atividade não foi apresentada como disponível. O endereço próprio, número 57, prevalece sobre editorial que informa 62.\nPendente: Confirmar quais modalidades e roteiros estão operando na data desejada.\nPendente: Não foi comprovado que o telefone publicado atende por WhatsApp.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "angico-ceramicas",
+      "name": "Angico Cerâmicas",
+      "category": "compras",
+      "summary": "Loja e ateliê de cerâmica com catálogo próprio de xícaras, canecas, pratos, bowls e utilitários de mesa, como azeiteiras, meleiras e manteigueiras. As linhas Botânica, Floral, Joaninhas e Maresia ajudam a explorar diferentes desenhos e acabamentos; há também peças decorativas e itens para chá.",
+      "sources": [
+        {
+          "url": "https://angicoceramicas.com.br/",
+          "title": "Angico Cerâmicas — catálogo próprio de peças",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://piri.com.br/melhor-de-piri/angico-ceramicas-pirenopolis/",
+          "title": "Portal Piri — Angico Cerâmicas em Pirenópolis",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "cerâmica",
+        "artesanato",
+        "mesa posta",
+        "decoração",
+        "loja virtual"
+      ],
+      "website": "https://angicoceramicas.com.br/",
+      "phone": "+5562992233908",
+      "whatsapp": "+5562992233908"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Página própria acessada e catálogo conferido; o link de WhatsApp aponta para 5562992233908. Página editorial individual confirma a relação do ateliê com Pirenópolis. Não foram copiados preços, estoque ou horários.\nPendente: O endereço presencial detalhado não foi revalidado no canal próprio e foi omitido.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "atelie-da-filigrana",
+      "name": "Ateliê da Filigrana",
+      "category": "compras",
+      "summary": "Ateliê com loja virtual dedicada à filigrana, técnica que aparece em anéis, alianças, brincos, colares, pulseiras e pingentes. O catálogo combina desenhos geométricos e referências a flores, folhas e borboletas; também apresenta pingentes aromáticos e uma peça com o Divino Espírito Santo.",
+      "sources": [
+        {
+          "url": "https://ateliedafiligrana.com.br/",
+          "title": "Ateliê da Filigrana — catálogo próprio de joias",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://piri.com.br/melhor-de-piri/atelie-da-filigrana-joias-feitas-a-mao-em-pirenopolis/",
+          "title": "Portal Piri — Ateliê da Filigrana em Pirenópolis",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "joalheria artesanal",
+        "filigrana",
+        "joias",
+        "loja virtual",
+        "Divino Espírito Santo"
+      ],
+      "address": "Rua do Bonfim, 15, Centro, Pirenópolis - GO",
+      "website": "https://ateliedafiligrana.com.br/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Catálogo próprio acessado e tipos de peças conferidos. O endereço é apoiado pela página editorial individual, não pela lista de produtos. Não se presumiu composição metálica uniforme de todas as peças.\nPendente: Confirmar a localização presencial antes da visita; endereço apoiado apenas por fonte editorial.\nPendente: Telefone e WhatsApp atuais não foram comprovados nesta rodada.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "mapa-avalon",
+      "name": "Refúgio Avalon",
+      "category": "passeios",
+      "summary": "Refúgio com Jardim Sensorial apresentado em seu site próprio como um labirinto de plantas medicinais, condimentares e ornamentais. A proposta inclui percorrer o espaço com olhos vendados e pés descalços, explorando texturas, aromas e sons da natureza, em uma experiência diferente das trilhas de cachoeira.",
+      "sources": [
+        {
+          "url": "https://refugioavalon.com.br/jardim-sensorial-refugio-avalon/",
+          "title": "Refúgio Avalon — Jardim Sensorial",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "jardim sensorial",
+        "agroecologia",
+        "natureza",
+        "experiência sensorial"
+      ],
+      "website": "https://refugioavalon.com.br/",
+      "instagram": "https://www.instagram.com/refugio.avalon/",
+      "phone": "+5562999744248",
+      "whatsapp": "+5562999744248"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Página própria acessada; descrição do jardim, telefone, link de WhatsApp e Instagram confirmados. O rodapé identifica Mandala Turismo como nome fantasia do mesmo responsável; não foi criado um segundo cadastro para esse nome. O Jardim Sensorial foi incorporado ao estabelecimento existente, sem criar atração duplicada.\nPendente: Confirmar a oferta atual da experiência, necessidade de acompanhamento e eventuais restrições.\nPendente: Endereço completo não publicado na página consultada.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "feira-das-artes-coreto",
+      "name": "Feira das Artes da Praça do Coreto",
+      "category": "compras",
+      "summary": "Feira de artesanato na Praça do Coreto, no Centro Histórico, próxima às ruas do Lazer e Aurora. O guia municipal destaca trabalhos de produção pirenopolina e artigos em prata, tornando o espaço uma referência para quem deseja procurar lembranças e conhecer parte da produção manual local.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria Municipal de Turismo — Feira das Artes",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "feira de artesanato",
+        "artesanato local",
+        "prata",
+        "Centro Histórico",
+        "lembranças"
+      ],
+      "address": "Praça do Coreto, Centro Histórico, Pirenópolis - GO"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. Localização e perfil de produtos constam da seção Feira das Artes do guia municipal. Não foram mantidos os horários publicados no guia, pois a realização de cada edição não foi confirmada.\nPendente: Confirmar a realização da feira no dia da visita.\nPendente: A composição de expositores e produtos varia entre edições.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "cipo-ecotur",
+      "name": "Cipó Ecotur",
+      "category": "servicos",
+      "summary": "Prestador associado pelo guia turístico municipal ao cicloturismo em Pirenópolis. A referência reúne possibilidades de trajetos urbanos, entre casarões e monumentos, e percursos pelo entorno com morros e cachoeiras. É um ponto de contato para conversar sobre o tipo de roteiro de bicicleta pretendido.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria Municipal de Turismo — Cicloturismo e Cipó Ecotur",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "cicloturismo",
+        "bicicleta",
+        "roteiros urbanos",
+        "natureza"
+      ],
+      "instagram": "https://www.instagram.com/cipoecotur/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. A seção Cicloturismo do guia municipal divulga @cipoecotur e descreve trajetos possíveis na cidade e nos arredores. O número telefônico da lista de agências está incompleto e não foi aproveitado. Não se presumiram aluguel de bicicleta ou equipamentos incluídos.\nPendente: Confirmar operação atual, percursos conduzidos e serviços efetivamente oferecidos.\nPendente: Telefone municipal incompleto; contato por esse número foi omitido.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "caminho-cora-pirenopolis",
+      "name": "Caminho de Cora Coralina — trechos de Pirenópolis",
+      "category": "passeios",
+      "summary": "Rota de longo curso destinada a caminhantes e ciclistas, com trechos em Pirenópolis e conexão com outros municípios históricos de Goiás. O guia municipal descreve um percurso aproximado de 300 km que liga povoados, fazendas e atrativos por antigos caminhos, permitindo planejar viagens por etapas.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria Municipal de Turismo — Caminho de Cora Coralina",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "caminhada",
+        "cicloturismo",
+        "trilha de longo curso",
+        "rota cultural",
+        "turismo rural"
+      ],
+      "website": "https://caminhodecoracoralina.com.br/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. O guia municipal confirma o percurso aproximado, o público caminhante/ciclista e a passagem por Pirenópolis. O site informado é divulgado nessa fonte institucional, mas não foi acessado nesta rodada. Não se trata de um operador comercial nem de uma trilha inteira situada apenas em Pirenópolis.\nPendente: Conferir sinalização, acessos e condições de cada etapa antes de partir.\nPendente: Não foram confirmados transporte de apoio, reservas ou acompanhamento por guia.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "voe-balao-piri",
+      "name": "Voe de Balão em Piri",
+      "category": "passeios",
+      "summary": "Experiência de balonismo divulgada pelo guia municipal para observar Pirenópolis e sua paisagem do alto. A referência institucional identifica o perfil Voe de Balão em Piri e um contato telefônico, que podem ser usados para consultar as condições da experiência e combinar a participação.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+          "title": "Secretaria Municipal de Turismo — Voo de Balão",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "balonismo",
+        "vista panorâmica",
+        "paisagem",
+        "passeio aéreo"
+      ],
+      "instagram": "https://www.instagram.com/voedebalaoempiri/",
+      "phone": "+5562999245800"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. O perfil @voedebalaoempiri e o número 62 9 9924 5800 aparecem juntos na seção Voo de Balão do guia municipal. Não foram copiados duração, altitude, horário ou preço, nem presumido que o número é WhatsApp.\nPendente: Confirmar disponibilidade, condições meteorológicas, local de encontro e critérios de participação diretamente com o operador.\nPendente: Não foi comprovado WhatsApp para o telefone divulgado.",
+    "replaceGenericSummary": true
+  },
+  {
+    "proposal": {
+      "id": "geo-d367a82a06e867f98110",
+      "name": "Centro Histórico de Pirenópolis",
+      "category": "passeios",
+      "summary": "Conjunto urbano de casarões, igrejas e museus que preserva referências à formação de Pirenópolis. O portal municipal destaca as ruas de pedra quartzítica e a relação do casario com o Rio das Almas, oferecendo contexto para um passeio a pé voltado à arquitetura e à história da cidade.",
+      "sources": [
+        {
+          "url": "https://turismo.pirenopolis.go.gov.br/about/",
+          "title": "Secretaria Municipal de Turismo — História e Cultura",
+          "checkedAt": "2026-12-09"
+        },
+        {
+          "url": "https://pirenopolis.tur.br/turismo/atrativos/centro-historico",
+          "title": "Pirenópolis.tur.br — O Centro Histórico",
+          "checkedAt": "2026-12-09"
+        }
+      ],
+      "tags": [
+        "patrimônio",
+        "arquitetura",
+        "história",
+        "caminhada urbana",
+        "Rio das Almas"
+      ],
+      "address": "Centro Histórico, Pirenópolis - GO",
+      "website": "https://turismo.pirenopolis.go.gov.br/about/"
+    },
+    "appendNote": "Pesquisa de 09/12/2026. As descrições institucional e turística individual convergem quanto ao casario, às ruas de pedra, aos templos e à proximidade do Rio das Almas. A recomendação é do conjunto urbano, não de uma visita interna garantida aos edifícios.\nPendente: Acesso interno e programação de cada museu, igreja e espaço cultural precisam de consulta própria.",
+    "replaceGenericSummary": true
+  }
+]

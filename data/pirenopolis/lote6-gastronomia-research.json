@@ -1,0 +1,224 @@
+[
+  {
+    "name": "Touché Ateliê & Café",
+    "category": "gastronomia",
+    "idExisting": null,
+    "summary": "Cafeteria de cafés especiais, doces e salgados artesanais no Centro de Pirenópolis. A apresentação própria informa uma unidade na Avenida Benjamin Constant, sala 03, e reúne links de cardápio, localização e pedidos. É uma opção de pausa para café no roteiro urbano.",
+    "address": "Avenida Benjamin Constant, 64, sala 03, Centro, Pirenópolis - GO",
+    "website": "https://linktr.ee/touchecafe",
+    "instagram": "",
+    "phone": "+5562984281677",
+    "whatsapp": "",
+    "tags": ["cafeteria", "cafés especiais", "doces artesanais", "salgados", "Centro"],
+    "sources": [
+      { "url": "https://linktr.ee/touchecafe", "title": "Touché Ateliê & Café — apresentação própria e links", "checkedAt": "2026-12-09" },
+      { "url": "https://piri.com.br/melhor-de-piri/cafe-touche-pirenopolis/", "title": "Portal Piri — Café Touché em Pirenópolis", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "Nome, proposta e endereço constam na apresentação própria indexada. A ficha individual do Portal Piri confirma o endereço e informa o telefone. Nenhum vínculo comercial foi presumido.",
+    "uncertainties": ["A abertura direta do Linktree falhou na ferramenta; o conteúdo indexado estava disponível.", "Cardápio completo, horários e funcionamento presencial devem ser confirmados; não foram registrados como fatos atuais.", "O telefone editorial não foi classificado como WhatsApp sem confirmação explícita."],
+    "newCandidate": true
+  },
+  {
+    "name": "Marco Zero Alimentos Saudáveis",
+    "category": "gastronomia",
+    "idExisting": null,
+    "summary": "Cantina de alimentação natural situada, segundo a apresentação local, dentro da Academia Oficina do Corpo, em Pirenópolis. O trabalho da culinarista Cleo Burjack valoriza ingredientes de produtores locais e reúne refeições e lanches com proposta de cozinha autoral.",
+    "address": "",
+    "website": "",
+    "instagram": "https://www.instagram.com/marcozeroalimentos.ofc/",
+    "phone": "+5562981023916",
+    "whatsapp": "+5562981023916",
+    "tags": ["cantina", "alimentação natural", "refeições", "lanches", "produtores locais"],
+    "sources": [
+      { "url": "https://piri.com.br/melhor-de-piri/marco-novo-alimentos-saudaveis-sabor-e-bem-estar-em-piri/", "title": "Portal Piri — Marco Zero Alimentos Saudáveis", "checkedAt": "2026-12-09" },
+      { "url": "https://www.waze.com/live-map/directions/br/go/marco-zero-alimentos-saudaveis?to=place.ChIJ39M6dBNtXJMRgN6jmFpyc28", "title": "Waze — Marco Zero Alimentos Saudáveis", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "A ficha editorial individual apresenta responsável, proposta, Instagram, telefone e campo explícito de WhatsApp. O Waze corrobora o nome, o telefone e o perfil social, mas diverge na quadra.",
+    "uncertainties": ["Endereço omitido: Portal Piri indica Rua Pirenéus, quadra 49, lote 54; Waze indica quadra 40, lote 54.", "Alegações sobre ausência de glúten, lactose ou transgênicos não foram convertidas em garantia de adequação alimentar ou ausência de contaminação cruzada.", "Horários, operação atual e cardápio exigem confirmação direta."],
+    "newCandidate": true
+  },
+  {
+    "name": "Confeitaria Doce Deleite",
+    "category": "gastronomia",
+    "idExisting": null,
+    "summary": "Confeitaria na Rua JK, no Centro de Pirenópolis, apresentada em reportagem local por suas receitas artesanais. A seleção descrita inclui tortas, quiches, pavês e brigadeiros, reunindo opções doces e salgadas para uma pausa de café durante a visita à cidade.",
+    "address": "Rua JK, 44, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["confeitaria", "tortas", "quiches", "doces artesanais", "Centro"],
+    "sources": [
+      { "url": "https://piri.com.br/gastronomia/doce-deleite-aconchego-e-delicias-no-coracao-de-piri/", "title": "Portal Piri — Doce Deleite em Pirenópolis", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "A página individual do Portal Piri sustenta endereço, produção artesanal e produtos citados. Síntese original, sem avaliações ou preços.",
+    "uncertainties": ["Não foi localizado canal próprio com segurança no limite desta pesquisa; site, Instagram e telefones permanecem vazios.", "As receitas citadas descrevem a proposta documentada, sem garantir disponibilidade no dia da visita.", "Funcionamento atual e horários não foram confirmados diretamente."],
+    "newCandidate": true
+  },
+  {
+    "name": "Sky Piri",
+    "category": "gastronomia",
+    "idExisting": null,
+    "summary": "Experiência gastronômica suspensa instalada no Piri Lounge, na Fazenda Fogaça, com proposta de refeições e bebidas acompanhadas da vista da Serra dos Pireneus. A página do anfitrião informa temporada em pausa; a retomada precisa ser confirmada antes de incluir a atração no roteiro.",
+    "address": "Piri Lounge, Fazenda Fogaça, GO-225, km 4, zona rural, Pirenópolis - GO",
+    "website": "https://skypiri.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["experiência gastronômica", "gastrobar suspenso", "zona rural", "temporada em pausa", "Piri Lounge"],
+    "sources": [
+      { "url": "https://skypiri.com.br/", "title": "Sky Piri — apresentação própria", "checkedAt": "2026-12-09" },
+      { "url": "https://www.pirilounge.com.br/", "title": "Piri Lounge — localização e situação da experiência Sky Piri", "checkedAt": "2026-12-09" },
+      { "url": "https://www.piripark.com.br/blog/sky-piri/sky-piri-o-primeiro-gastrobar-suspenso-do-centro-oeste/", "title": "Piri Park — apresentação da experiência Sky Piri", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "As páginas próprias identificam Sky Piri como experiência dentro do Piri Lounge, que já existe no catálogo. Candidato de experiência vinculada, não nova empresa independente. O aviso de pausa do anfitrião prevalece sobre botões de ingresso da página da atração.",
+    "uncertainties": ["Temporada em pausa segundo o Piri Lounge; não recomendar como disponível sem nova confirmação.", "Confirmar se a modelagem do catálogo deve usar experiência vinculada ou enriquecer o registro existente de Piri Lounge, evitando duplicação.", "Não foram registrados preços, duração, lotação ou alegações de segurança operacional.", "Telefone da atração aparece com formatação ambígua; foi omitido."],
+    "newCandidate": true
+  },
+  {
+    "name": "Divino Lounge Café",
+    "category": "gastronomia",
+    "idExisting": "geo-cabbdd46dc3bce276ca2",
+    "summary": "Café no Centro Histórico de Pirenópolis, ao lado da Igreja do Bonfim. A casa apresenta um cardápio variado e associa a experiência à vista da cidade e da serra, especialmente no fim da tarde. Seu site mantém seção de cardápio e canais próprios para dúvidas e reservas.",
+    "address": "Rua do Bonfim, 1, Centro Histórico, Pirenópolis - GO",
+    "website": "https://divinoloungecafe.com.br/",
+    "instagram": "",
+    "phone": "+5562995496673",
+    "whatsapp": "",
+    "tags": ["cafeteria", "Centro Histórico", "Igreja do Bonfim", "vista da cidade"],
+    "sources": [
+      { "url": "https://divinoloungecafe.com.br/", "title": "Divino Lounge Café — site próprio e contato", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "O site próprio sustenta localização, proposta, telefone e endereço. Amplia o resumo existente sem importar o superlativo promocional nem tratar vista ou cardápio como garantia de atendimento.",
+    "uncertainties": ["Horários e conteúdo integral do cardápio não foram fixados nesta ficha.", "O site também exibe outro domínio no rodapé; manteve-se apenas o domínio consultado.", "O telefone não foi classificado como WhatsApp sem confirmação explícita."],
+    "newCandidate": false
+  },
+  {
+    "name": "Levier Cafés",
+    "category": "gastronomia",
+    "idExisting": "gastronomia-levier-cafes",
+    "summary": "Cafeteria na Rua Matutina, no Centro Histórico, com proposta ligada a cafés especiais, torrefação e diferentes métodos de preparo. A apresentação editorial também menciona winebar e acompanhamentos artesanais, reunindo café e vinho em uma mesma experiência gastronômica.",
+    "address": "Rua Matutina, 1, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/leviercafes/",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["cafeteria", "cafés especiais", "torrefação", "winebar", "Centro Histórico"],
+    "sources": [
+      { "url": "https://curtamais.com.br/pirenopolis/2026/08/11/as-melhores-cafeterias-e-docerias-de-pirenopolis/", "title": "Curta Mais — Levier Cafés", "checkedAt": "2026-12-09" },
+      { "url": "https://caxu.com.br/estes-sao-os-lugares-em-pirenopolis-para-comer-e-beber-bem/", "title": "CAXU — cafés e gastronomia em Pirenópolis", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "As duas seleções editoriais corroboram nome, endereço e Instagram. Torrefação, métodos e winebar são descritos no Curta Mais. Não foram importadas notas de avaliações.",
+    "uncertainties": ["Perfil próprio não foi aberto nesta rodada; o Instagram é o canal indicado pelas fontes.", "Não há telefone confirmado nas páginas consultadas.", "Métodos e acompanhamentos disponíveis devem ser confirmados diretamente."],
+    "newCandidate": false
+  },
+  {
+    "name": "Valenttine Doceria e Café",
+    "category": "gastronomia",
+    "idExisting": "geo-9bdb37e2d311c2be6cdc",
+    "summary": "Doceria e cafeteria na Rua do Rosário, no Centro de Pirenópolis. O cardápio digital reúne cafés quentes e gelados, incluindo preparo turco e extração a frio, além de bebidas com gelato e frutas. A proposta combina a pausa para café com opções de sobremesas e confeitaria.",
+    "address": "Rua do Rosário, 44, Centro, Pirenópolis - GO",
+    "website": "https://valenttine-cafe.ola.click/products",
+    "instagram": "https://www.instagram.com/valenttinecafe/",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["doceria", "cafeteria", "sobremesas", "cafés gelados", "Centro"],
+    "sources": [
+      { "url": "https://valenttine-cafe.ola.click/products", "title": "Valenttine Café — cardápio digital do estabelecimento", "checkedAt": "2026-12-09" },
+      { "url": "https://caxu.com.br/estes-sao-os-lugares-em-pirenopolis-para-comer-e-beber-bem/", "title": "CAXU — Valenttine Doceria e Café", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "O cardápio OlaClick confirma nome, endereço e preparos. O perfil social consta na CAXU. Esta ficha não representa as unidades de gelateria da marca.",
+    "uncertainties": ["Telefone omitido: Curta Mais informa 62 99629-2427 e a seleção CAXU informa 62 99138-6090; falta confirmação própria.", "Produtos do cardápio são exemplos da proposta, sem garantia de estoque ou preço.", "Confirmar acesso e endereço da unidade antes da visita, distinguindo-a das gelaterias."],
+    "newCandidate": false
+  },
+  {
+    "name": "Jobim Piano Bar",
+    "category": "gastronomia",
+    "idExisting": "geo-efbd9bb8df41ff3bea1b",
+    "summary": "Casa que reúne gastronomia e música em Pirenópolis. O Quintal do Jobim amplia o espaço do restaurante para uma área ao ar livre nos jardins, com apresentações instrumentais e programação cultural. É um complemento da mesma casa, e não um estabelecimento independente.",
+    "address": "",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["piano bar", "música instrumental", "gastronomia", "jardim", "Quintal do Jobim"],
+    "sources": [
+      { "url": "https://piri.com.br/gastronomia/quintal-do-jobim-estreia-com-musica-e-gastronomia/", "title": "Portal Piri — Quintal do Jobim estreia com música e gastronomia", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "Reportagem de junho de 2026 identifica expressamente o Quintal como área nos fundos do Jobim Piano Bar. O enriquecimento evita criar uma ficha duplicada para a extensão do restaurante.",
+    "uncertainties": ["A programação citada descreve a proposta do espaço, sem assegurar música ou evento em uma data específica.", "Endereço e canais não foram reconfirmados pela fonte utilizada; campos vazios significam ausência de atualização, não instrução para apagar dados existentes.", "Confirmar funcionamento e agenda com a casa."],
+    "newCandidate": false
+  },
+  {
+    "name": "Montserrat Gastronomia",
+    "category": "gastronomia",
+    "idExisting": "montserrat-gastronomia",
+    "summary": "Restaurante na Rua Ramalhuda, junto ao Rio das Almas, na área central de Pirenópolis. A apresentação turística descreve refeições com opções de carnes, frango, peixe e vegetais, além de vinhos. A localização permite combinar a refeição com um passeio pela região central.",
+    "address": "Rua Ramalhuda, 11, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/montserratgastronomia/",
+    "phone": "+5562996882628",
+    "whatsapp": "",
+    "tags": ["restaurante", "refeições", "vinhos", "Rio das Almas", "Centro"],
+    "sources": [
+      { "url": "https://visitepirenopolis.com.br/turismo-gastronomico/", "title": "Visite Pirenópolis — Montserrat Gastronomia", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "A apresentação turística sustenta endereço, telefone, perfil social e proposta. O site herdado da base não foi reconfirmado.",
+    "uncertainties": ["Não há garantia de pratos específicos ou opções para restrições alimentares sem consulta ao restaurante.", "Horários e serviço de almoço ou jantar devem ser reconfirmados.", "Há registro semelhante chamado Monserrat na base; revisar duplicidade antes de integrar."],
+    "newCandidate": false
+  },
+  {
+    "name": "Haikai Jardim Gastronômico",
+    "category": "gastronomia",
+    "idExisting": "haikai-jardim-gastronomico",
+    "summary": "Restaurante na Rua do Rosário, no trecho conhecido como Rua do Lazer, em Pirenópolis. Sua proposta combina referências japonesas, fusion e contemporâneas com o conceito de jardim gastronômico. É uma alternativa para quem procura culinária asiática na região central.",
+    "address": "Rua do Rosário, 28, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/haikaipirenopolis/",
+    "phone": "+556233312005",
+    "whatsapp": "",
+    "tags": ["restaurante", "culinária asiática", "cozinha japonesa", "fusion", "Rua do Lazer"],
+    "sources": [
+      { "url": "https://visitepirenopolis.com.br/turismo-gastronomico/", "title": "Visite Pirenópolis — Haikai Jardim Gastronômico", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "A apresentação turística informa endereço, telefone, perfil social e proposta de cozinha. O domínio antigo negocio.site não foi reutilizado.",
+    "uncertainties": ["Não foram confirmados cardápio, reserva, horários ou funcionamento atual diretamente.", "O telefone foi preservado como contato telefônico, sem presumir uso de WhatsApp."],
+    "newCandidate": false
+  },
+  {
+    "name": "Cactos Gastrobar",
+    "category": "gastronomia",
+    "idExisting": "guia-cactos-gastrobar",
+    "summary": "Gastrobar da Rua Matutina, no Centro de Pirenópolis, listado pelo guia municipal nas categorias bar, petiscaria e serviço à la carte. A ficha da Secretaria de Turismo também indica um domínio próprio para o menu, permitindo consultar a proposta antes de planejar a visita.",
+    "address": "Rua Matutina, 51, Centro, Pirenópolis - GO",
+    "website": "https://cactosbar.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": ["gastrobar", "bar", "petiscaria", "à la carte", "Centro"],
+    "sources": [
+      { "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/", "title": "Secretaria de Turismo de Pirenópolis — Cactos Gastrobar", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "Endereço, categoria e domínio do menu constam na fonte municipal. Substitui apenas o resumo genérico de cadastro, sem inferir pratos, serviços ou reputação.",
+    "uncertainties": ["O domínio é indicado pelo guia; a página e seu cardápio não foram abertos nesta rodada.", "Nenhum telefone ou perfil social foi confirmado com segurança.", "Operação atual e horários precisam de confirmação."],
+    "newCandidate": false
+  },
+  {
+    "name": "Mellilotus — Empório, Café e Bistrô",
+    "category": "gastronomia",
+    "idExisting": "mellilotus-emporio-cafe-bistro",
+    "summary": "Empório, café e bistrô situado na Avenida Comendador Joaquim Alves de Oliveira, no Centro de Pirenópolis. O guia da Secretaria de Turismo o apresenta como cafeteria com serviço à la carte e identifica a loja 04, informação útil para localizar o estabelecimento no roteiro central.",
+    "address": "Avenida Comendador Joaquim Alves de Oliveira, 3A, loja 04, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+556233314197",
+    "whatsapp": "",
+    "tags": ["empório", "cafeteria", "bistrô", "à la carte", "Centro"],
+    "sources": [
+      { "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/", "title": "Secretaria de Turismo de Pirenópolis — Mellilotus", "checkedAt": "2026-12-09" }
+    ],
+    "evidenceNotes": "A fonte municipal sustenta nome, classificação, endereço e telefone. O resumo amplia a ficha curta sem presumir itens do cardápio ou funcionamento.",
+    "uncertainties": ["Não foram confirmados site, perfil social, WhatsApp, cardápio ou horários.", "O endereço e o telefone provêm de guia municipal sem data de atualização individual; confirmar antes da visita."],
+    "newCandidate": false
+  }
+]

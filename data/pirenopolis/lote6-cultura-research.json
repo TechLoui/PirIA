@@ -1,0 +1,428 @@
+[
+  {
+    "name": "Savanah Ecoturismo",
+    "category": "servicos",
+    "idExisting": "savanah-ecoturismo",
+    "summary": "Agência receptiva com roteiros que combinam natureza e patrimônio de Pirenópolis. O catálogo próprio apresenta caminhadas, travessia dos Pireneus, cavalgadas, cicloturismo, canionismo e passeios históricos por museus, igrejas e fazendas coloniais. A modalidade e o percurso devem ser combinados com a operadora.",
+    "address": "Rua Direita, 57, Centro Histórico, Pirenópolis - GO",
+    "website": "https://savanah.tur.br/",
+    "instagram": "",
+    "phone": "+5562996241207",
+    "whatsapp": "",
+    "tags": [
+      "agência receptiva",
+      "ecoturismo",
+      "caminhadas",
+      "cicloturismo",
+      "turismo histórico"
+    ],
+    "sources": [
+      {
+        "url": "https://savanah.tur.br/",
+        "title": "Savanah Ecoturismo — apresentação e contato",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://savanah.tur.br/atividades",
+        "title": "Savanah Ecoturismo — modalidades de atividades",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://savanah.tur.br/roteiros/especiais/passeios",
+        "title": "Savanah Ecoturismo — passeios de um dia",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio confirma agência receptiva, endereço e telefone. A página de atividades identifica o circuito de aventura na mata como em manutenção; essa atividade não foi apresentada como disponível. O endereço próprio, número 57, prevalece sobre editorial que informa 62.",
+    "uncertainties": [
+      "Confirmar quais modalidades e roteiros estão operando na data desejada.",
+      "Não foi comprovado que o telefone publicado atende por WhatsApp."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Angico Cerâmicas",
+    "category": "compras",
+    "idExisting": "angico-ceramicas",
+    "summary": "Loja e ateliê de cerâmica com catálogo próprio de xícaras, canecas, pratos, bowls e utilitários de mesa, como azeiteiras, meleiras e manteigueiras. As linhas Botânica, Floral, Joaninhas e Maresia ajudam a explorar diferentes desenhos e acabamentos; há também peças decorativas e itens para chá.",
+    "address": "",
+    "website": "https://angicoceramicas.com.br/",
+    "instagram": "",
+    "phone": "+5562992233908",
+    "whatsapp": "+5562992233908",
+    "tags": [
+      "cerâmica",
+      "artesanato",
+      "mesa posta",
+      "decoração",
+      "loja virtual"
+    ],
+    "sources": [
+      {
+        "url": "https://angicoceramicas.com.br/",
+        "title": "Angico Cerâmicas — catálogo próprio de peças",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/angico-ceramicas-pirenopolis/",
+        "title": "Portal Piri — Angico Cerâmicas em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página própria acessada e catálogo conferido; o link de WhatsApp aponta para 5562992233908. Página editorial individual confirma a relação do ateliê com Pirenópolis. Não foram copiados preços, estoque ou horários.",
+    "uncertainties": [
+      "O endereço presencial detalhado não foi revalidado no canal próprio e foi omitido."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Ateliê da Filigrana",
+    "category": "compras",
+    "idExisting": "atelie-da-filigrana",
+    "summary": "Ateliê com loja virtual dedicada à filigrana, técnica que aparece em anéis, alianças, brincos, colares, pulseiras e pingentes. O catálogo combina desenhos geométricos e referências a flores, folhas e borboletas; também apresenta pingentes aromáticos e uma peça com o Divino Espírito Santo.",
+    "address": "Rua do Bonfim, 15, Centro, Pirenópolis - GO",
+    "website": "https://ateliedafiligrana.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "joalheria artesanal",
+      "filigrana",
+      "joias",
+      "loja virtual",
+      "Divino Espírito Santo"
+    ],
+    "sources": [
+      {
+        "url": "https://ateliedafiligrana.com.br/",
+        "title": "Ateliê da Filigrana — catálogo próprio de joias",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/atelie-da-filigrana-joias-feitas-a-mao-em-pirenopolis/",
+        "title": "Portal Piri — Ateliê da Filigrana em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Catálogo próprio acessado e tipos de peças conferidos. O endereço é apoiado pela página editorial individual, não pela lista de produtos. Não se presumiu composição metálica uniforme de todas as peças.",
+    "uncertainties": [
+      "Confirmar a localização presencial antes da visita; endereço apoiado apenas por fonte editorial.",
+      "Telefone e WhatsApp atuais não foram comprovados nesta rodada."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Refúgio Avalon",
+    "category": "passeios",
+    "idExisting": "mapa-avalon",
+    "summary": "Refúgio com Jardim Sensorial apresentado em seu site próprio como um labirinto de plantas medicinais, condimentares e ornamentais. A proposta inclui percorrer o espaço com olhos vendados e pés descalços, explorando texturas, aromas e sons da natureza, em uma experiência diferente das trilhas de cachoeira.",
+    "address": "",
+    "website": "https://refugioavalon.com.br/",
+    "instagram": "https://www.instagram.com/refugio.avalon/",
+    "phone": "+5562999744248",
+    "whatsapp": "+5562999744248",
+    "tags": [
+      "jardim sensorial",
+      "agroecologia",
+      "natureza",
+      "experiência sensorial"
+    ],
+    "sources": [
+      {
+        "url": "https://refugioavalon.com.br/jardim-sensorial-refugio-avalon/",
+        "title": "Refúgio Avalon — Jardim Sensorial",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página própria acessada; descrição do jardim, telefone, link de WhatsApp e Instagram confirmados. O rodapé identifica Mandala Turismo como nome fantasia do mesmo responsável; não foi criado um segundo cadastro para esse nome. O Jardim Sensorial foi incorporado ao estabelecimento existente, sem criar atração duplicada.",
+    "uncertainties": [
+      "Confirmar a oferta atual da experiência, necessidade de acompanhamento e eventuais restrições.",
+      "Endereço completo não publicado na página consultada."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Feira das Artes da Praça do Coreto",
+    "category": "compras",
+    "idExisting": "feira-das-artes-coreto",
+    "summary": "Feira de artesanato na Praça do Coreto, no Centro Histórico, próxima às ruas do Lazer e Aurora. O guia municipal destaca trabalhos de produção pirenopolina e artigos em prata, tornando o espaço uma referência para quem deseja procurar lembranças e conhecer parte da produção manual local.",
+    "address": "Praça do Coreto, Centro Histórico, Pirenópolis - GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "feira de artesanato",
+      "artesanato local",
+      "prata",
+      "Centro Histórico",
+      "lembranças"
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Feira das Artes",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Localização e perfil de produtos constam da seção Feira das Artes do guia municipal. Não foram mantidos os horários publicados no guia, pois a realização de cada edição não foi confirmada.",
+    "uncertainties": [
+      "Confirmar a realização da feira no dia da visita.",
+      "A composição de expositores e produtos varia entre edições."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Cipó Ecotur",
+    "category": "servicos",
+    "idExisting": "cipo-ecotur",
+    "summary": "Prestador associado pelo guia turístico municipal ao cicloturismo em Pirenópolis. A referência reúne possibilidades de trajetos urbanos, entre casarões e monumentos, e percursos pelo entorno com morros e cachoeiras. É um ponto de contato para conversar sobre o tipo de roteiro de bicicleta pretendido.",
+    "address": "",
+    "website": "",
+    "instagram": "https://www.instagram.com/cipoecotur/",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "cicloturismo",
+      "bicicleta",
+      "roteiros urbanos",
+      "natureza"
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Cicloturismo e Cipó Ecotur",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "A seção Cicloturismo do guia municipal divulga @cipoecotur e descreve trajetos possíveis na cidade e nos arredores. O número telefônico da lista de agências está incompleto e não foi aproveitado. Não se presumiram aluguel de bicicleta ou equipamentos incluídos.",
+    "uncertainties": [
+      "Confirmar operação atual, percursos conduzidos e serviços efetivamente oferecidos.",
+      "Telefone municipal incompleto; contato por esse número foi omitido."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Caminho de Cora Coralina — trechos de Pirenópolis",
+    "category": "passeios",
+    "idExisting": "caminho-cora-pirenopolis",
+    "summary": "Rota de longo curso destinada a caminhantes e ciclistas, com trechos em Pirenópolis e conexão com outros municípios históricos de Goiás. O guia municipal descreve um percurso aproximado de 300 km que liga povoados, fazendas e atrativos por antigos caminhos, permitindo planejar viagens por etapas.",
+    "address": "",
+    "website": "https://caminhodecoracoralina.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "caminhada",
+      "cicloturismo",
+      "trilha de longo curso",
+      "rota cultural",
+      "turismo rural"
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Caminho de Cora Coralina",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O guia municipal confirma o percurso aproximado, o público caminhante/ciclista e a passagem por Pirenópolis. O site informado é divulgado nessa fonte institucional, mas não foi acessado nesta rodada. Não se trata de um operador comercial nem de uma trilha inteira situada apenas em Pirenópolis.",
+    "uncertainties": [
+      "Conferir sinalização, acessos e condições de cada etapa antes de partir.",
+      "Não foram confirmados transporte de apoio, reservas ou acompanhamento por guia."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Voe de Balão em Piri",
+    "category": "passeios",
+    "idExisting": "voe-balao-piri",
+    "summary": "Experiência de balonismo divulgada pelo guia municipal para observar Pirenópolis e sua paisagem do alto. A referência institucional identifica o perfil Voe de Balão em Piri e um contato telefônico, que podem ser usados para consultar as condições da experiência e combinar a participação.",
+    "address": "",
+    "website": "",
+    "instagram": "https://www.instagram.com/voedebalaoempiri/",
+    "phone": "+5562999245800",
+    "whatsapp": "",
+    "tags": [
+      "balonismo",
+      "vista panorâmica",
+      "paisagem",
+      "passeio aéreo"
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Voo de Balão",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "O perfil @voedebalaoempiri e o número 62 9 9924 5800 aparecem juntos na seção Voo de Balão do guia municipal. Não foram copiados duração, altitude, horário ou preço, nem presumido que o número é WhatsApp.",
+    "uncertainties": [
+      "Confirmar disponibilidade, condições meteorológicas, local de encontro e critérios de participação diretamente com o operador.",
+      "Não foi comprovado WhatsApp para o telefone divulgado."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Centro Histórico de Pirenópolis",
+    "category": "passeios",
+    "idExisting": "geo-d367a82a06e867f98110",
+    "summary": "Conjunto urbano de casarões, igrejas e museus que preserva referências à formação de Pirenópolis. O portal municipal destaca as ruas de pedra quartzítica e a relação do casario com o Rio das Almas, oferecendo contexto para um passeio a pé voltado à arquitetura e à história da cidade.",
+    "address": "Centro Histórico, Pirenópolis - GO",
+    "website": "https://turismo.pirenopolis.go.gov.br/about/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "patrimônio",
+      "arquitetura",
+      "história",
+      "caminhada urbana",
+      "Rio das Almas"
+    ],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/about/",
+        "title": "Secretaria Municipal de Turismo — História e Cultura",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://pirenopolis.tur.br/turismo/atrativos/centro-historico",
+        "title": "Pirenópolis.tur.br — O Centro Histórico",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "As descrições institucional e turística individual convergem quanto ao casario, às ruas de pedra, aos templos e à proximidade do Rio das Almas. A recomendação é do conjunto urbano, não de uma visita interna garantida aos edifícios.",
+    "uncertainties": [
+      "Acesso interno e programação de cada museu, igreja e espaço cultural precisam de consulta própria."
+    ],
+    "newCandidate": false
+  },
+  {
+    "name": "Piri Azulejos",
+    "category": "compras",
+    "idExisting": null,
+    "summary": "Ateliê apresentado pelo Portal Piri como produtor de azulejos personalizados, painéis decorativos e peças religiosas por encomenda. A proposta inclui imagens sacras, frases e composições para fachadas e ambientes internos, uma alternativa para procurar artesanato cerâmico aplicado à decoração.",
+    "address": "Rua Pireneus, 27, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/piriazulejos/",
+    "phone": "+5562999816238",
+    "whatsapp": "",
+    "tags": [
+      "azulejos",
+      "cerâmica",
+      "decoração",
+      "arte religiosa",
+      "encomendas"
+    ],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/piri-azulejos-pirenopolis/",
+        "title": "Portal Piri — Piri Azulejos: personalizados, religiosos e artesanais",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página editorial individual acessada integralmente; confirma nome, linha de produção, endereço, telefone e link para @piriazulejos. Nenhum cadastro de nome equivalente foi encontrado entre os 1.469 registros. Um diretório de CNPJ informa outro endereço e outro telefone, que não foram incorporados por poderem representar sede fiscal; exige validação primária antes da publicação.",
+    "uncertainties": [
+      "Candidato com evidência editorial: confirmar identidade, endereço e contato pelo canal próprio antes de publicar como verificado.",
+      "Perfil próprio foi identificado por link editorial; o conteúdo do Instagram não foi acessado.",
+      "WhatsApp não comprovado."
+    ],
+    "newCandidate": true
+  },
+  {
+    "name": "88 Woodshop",
+    "category": "compras",
+    "idExisting": null,
+    "summary": "Ateliê de marcenaria autoral em Pirenópolis, apresentado pelo Portal Piri com produção artesanal em madeira maciça. O trabalho inclui mobiliário e objetos utilitários ou decorativos, com cortes, encaixes e acabamento manual; o contato divulgado permite consultar o portfólio e projetos sob demanda.",
+    "address": "",
+    "website": "",
+    "instagram": "https://www.instagram.com/88woodshop/",
+    "phone": "+5562996260332",
+    "whatsapp": "+5562996260332",
+    "tags": [
+      "marcenaria",
+      "madeira",
+      "design autoral",
+      "mobiliário",
+      "decoração"
+    ],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/88-woodshop-em-pirenopolis/",
+        "title": "Portal Piri — 88 Woodshop e o design autoral",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página editorial individual acessada integralmente; links de telefone e WhatsApp apontam para 5562996260332 e o perfil divulgado é @88woodshop. Não há endereço na página. Nenhum registro de nome equivalente foi encontrado na base.",
+    "uncertainties": [
+      "Candidato com evidência editorial: confirmar a produção e o atendimento diretamente com o ateliê antes de publicar como verificado.",
+      "Não foi comprovada loja aberta à visitação nem endereço de atendimento.",
+      "Perfil próprio localizado por link editorial, sem acesso ao conteúdo do Instagram."
+    ],
+    "newCandidate": true
+  },
+  {
+    "name": "Atelier Casarão",
+    "category": "compras",
+    "idExisting": null,
+    "summary": "Espaço de artes visuais na Rua do Rosário, apresentado pelo Portal Piri com obras autorais e criações relacionadas a Pirenópolis e ao Cerrado. A página descreve exposição de peças e a realização de vivências, oficinas e encontros, combinando contato com a produção artística e uma visita ao Centro Histórico.",
+    "address": "Rua Nossa Senhora do Rosário, 8, Centro, Pirenópolis - GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/ateliercasarao/",
+    "phone": "+5562999542253",
+    "whatsapp": "+5562999542253",
+    "tags": [
+      "artes visuais",
+      "ateliê",
+      "exposições",
+      "oficinas",
+      "Centro Histórico"
+    ],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/atelier-casarao-arte-e-cultura-no-coracao-de-pirenopolis/",
+        "title": "Portal Piri — Atelier Casarão: arte e cultura em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Página editorial individual acessada integralmente; endereço e links tel/WhatsApp conferidos, além do perfil @ateliercasarao. Não se encontrou o nome na base de 1.469 registros. Programação de oficina não foi tratada como agenda garantida.",
+    "uncertainties": [
+      "Candidato com evidência editorial: validar identidade e funcionamento pelo canal próprio antes de publicar como verificado.",
+      "Oficinas, vivências e exposições dependem da programação atual.",
+      "Perfil próprio localizado por link editorial, sem acesso ao conteúdo do Instagram."
+    ],
+    "newCandidate": true
+  },
+  {
+    "name": "Roteiro de Charme Piri",
+    "category": "passeios",
+    "idExisting": null,
+    "summary": "Experiência turística apresentada em site próprio com duas rotas por pontos de Pirenópolis. A proposta destaca o contato com caminhos históricos e uma atividade de fim de tarde com música em um mirante, com encaminhamento para reserva on-line. É uma opção a consultar para quem procura um passeio organizado.",
+    "address": "",
+    "website": "https://roteirodecharmepiri.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "tags": [
+      "roteiro turístico",
+      "história",
+      "mirante",
+      "passeio organizado"
+    ],
+    "sources": [
+      {
+        "url": "https://roteirodecharmepiri.com.br/",
+        "title": "Roteiro de Charme Piri — apresentação das duas rotas",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "evidenceNotes": "Site próprio localizado em resultado indexado que descreve duas rotas, reserva on-line e mirante com música. A abertura direta falhou tanto na ferramenta web quanto no cliente HTTP; por isso o cadastro permanece candidato, sem contatos, endereço ou garantia de operação. Não se encontrou nome equivalente na base.",
+    "uncertainties": [
+      "Confirmar se o projeto está operando e se as duas rotas continuam disponíveis.",
+      "A evidência é o conteúdo indexado do site próprio; a página ao vivo não foi acessada.",
+      "Contato do operador e ponto de encontro não confirmados."
+    ],
+    "newCandidate": true
+  }
+]

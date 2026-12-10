@@ -1,0 +1,415 @@
+[
+  {
+    "id": "montserrat-gastronomia",
+    "name": "Montserrat Gastronomia",
+    "category": "gastronomia",
+    "summary": "Restaurante com cardápio variado de carnes, peixes e vegetais, com atendimento para almoço e jantar.",
+    "address": "Rua Ramalhuda, 11, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://montserrat-gastronomia.ueniweb.com/",
+    "instagram": "https://www.instagram.com/montserratgastronomia/",
+    "phone": "+55 62 99688-2628",
+    "whatsapp": "",
+    "mapsUrl": "https://maps.google.com/?q=Rua+Ramalhuda+N%C3%BAmero+11%2C+%0APirenopolis%2C+%0AGoi%C3%A1s%2C+%0A72980-000",
+    "location": {
+      "latitude": -15.848113,
+      "longitude": -48.9559548
+    },
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://montserrat-gastronomia.ueniweb.com/",
+        "title": "Montserrat Gastronomia — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Turismo de Pirenópolis — guia oficial de viagem",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Visite Pirenópolis — Montserrat Gastronomia",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "restaurante",
+      "cardápio variado",
+      "refeições",
+      "vinhos",
+      "Rio das Almas",
+      "Centro"
+    ],
+    "tenantId": null,
+    "internalNotes": "[Pesquisa complementar]\nPesquisa de 09/12/2026. A apresentação turística sustenta endereço, telefone, perfil social e proposta. O site herdado da base não foi reconfirmado.\nPendente: Não há garantia de pratos específicos ou opções para restrições alimentares sem consulta ao restaurante.\nPendente: Horários e serviço de almoço ou jantar devem ser reconfirmados.\nPendente: Há registro semelhante chamado Monserrat na base; revisar duplicidade antes de integrar."
+  },
+  {
+    "id": "haikai-jardim-gastronomico",
+    "name": "Haikai Jardim Gastronômico",
+    "category": "gastronomia",
+    "summary": "Restaurante de culinária asiática na Rua do Rosário.",
+    "address": "Rua do Rosário, 28, Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/haikaipirenopolis/",
+    "phone": "+55 62 3331-2005",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+        "title": "Pesquisa documental — visitepirenopolis.com.br",
+        "checkedAt": "2026-12-04"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cozinha asiática",
+      "Rua do Lazer",
+      "restaurante",
+      "culinária asiática",
+      "cozinha japonesa",
+      "fusion"
+    ],
+    "tenantId": null,
+    "internalNotes": "[Pesquisa complementar]\nPesquisa documental de 04/12/2026.\n\n[Pesquisa complementar]\nPesquisa de 09/12/2026. A apresentação turística informa endereço, telefone, perfil social e proposta de cozinha. O domínio antigo negocio.site não foi reutilizado.\nPendente: Não foram confirmados cardápio, reserva, horários ou funcionamento atual diretamente.\nPendente: O telefone foi preservado como contato telefônico, sem presumir uso de WhatsApp."
+  },
+  {
+    "id": "mellilotus-emporio-cafe-bistro",
+    "name": "Mellilotus — Empório, Café e Bistrô",
+    "category": "gastronomia",
+    "summary": "Cafeteria e bistrô no Centro.",
+    "address": "Avenida Comendador Joaquim Alves de Oliveira, 3A, loja 04, Centro",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 3331-4197",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Prefeitura de Pirenópolis — Guia de Viagem: Alimentação",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cafeteria",
+      "bistrô",
+      "empório",
+      "à la carte",
+      "Centro"
+    ],
+    "tenantId": null,
+    "internalNotes": "[Pesquisa complementar]\nPesquisa de 09/12/2026. A fonte municipal sustenta nome, classificação, endereço e telefone. O resumo amplia a ficha curta sem presumir itens do cardápio ou funcionamento.\nPendente: Não foram confirmados site, perfil social, WhatsApp, cardápio ou horários.\nPendente: O endereço e o telefone provêm de guia municipal sem data de atualização individual; confirmar antes da visita."
+  },
+  {
+    "id": "savanah-ecoturismo",
+    "name": "Savanah Ecoturismo",
+    "category": "servicos",
+    "summary": "Agência receptiva e operadora de ecoturismo e aventura, com roteiros de natureza e cultura na região.",
+    "address": "Rua Direita, 57, Centro Histórico, Pirenópolis – GO, 72980-000",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://savanah.tur.br/",
+    "instagram": "",
+    "phone": "+55 62 99624-1207",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://savanah.tur.br/public/images/template/thumbs/2021-01_picoPireneus%282560w1024%29.jpg",
+        "caption": "Pico dos Pireneus em imagem de divulgação da agência",
+        "sourceUrl": "https://savanah.tur.br/",
+        "attribution": "Empresa / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://savanah.tur.br/",
+        "title": "Savanah Ecoturismo — site oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://savanah.tur.br/atividades",
+        "title": "Savanah Ecoturismo — modalidades de atividades",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://savanah.tur.br/roteiros/especiais/passeios",
+        "title": "Savanah Ecoturismo — passeios de um dia",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "ecoturismo",
+      "aventura",
+      "agência receptiva",
+      "caminhadas",
+      "cicloturismo",
+      "turismo histórico"
+    ],
+    "tenantId": null,
+    "internalNotes": "[Pesquisa complementar]\nPesquisa de 09/12/2026. Site próprio confirma agência receptiva, endereço e telefone. A página de atividades identifica o circuito de aventura na mata como em manutenção; essa atividade não foi apresentada como disponível. O endereço próprio, número 57, prevalece sobre editorial que informa 62.\nPendente: Confirmar quais modalidades e roteiros estão operando na data desejada.\nPendente: Não foi comprovado que o telefone publicado atende por WhatsApp."
+  },
+  {
+    "id": "atelie-da-filigrana",
+    "name": "Ateliê da Filigrana",
+    "category": "compras",
+    "summary": "Ateliê de joias artesanais em filigrana com catálogo de anéis, brincos, colares, alianças, pulseiras e peças aromáticas. Mantém loja virtual e canal próprio de atendimento.",
+    "address": "Rua do Bonfim, 15, Centro, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://ateliedafiligrana.com.br/",
+    "instagram": "",
+    "phone": "+55 62 99438-0182",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/04/foto-da-loja-atelie-da-filigrana.jpg",
+        "caption": "Fotografia da loja apresentada no site oficial",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/05/trabalho-artesanal-atelie-da-filigrana-2.png",
+        "caption": "Trabalho artesanal apresentado pelo Ateliê da Filigrana",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/wp-content/uploads/2025/04/colecao-filha-da-lua-joias-em-prata.png",
+        "caption": "Imagem da coleção Filha da Lua",
+        "sourceUrl": "https://ateliedafiligrana.com.br/",
+        "attribution": "Ateliê da Filigrana / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://ateliedafiligrana.com.br/",
+        "title": "Ateliê da Filigrana — catálogo oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/fale-conosco/",
+        "title": "Ateliê da Filigrana — contato oficial",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://ateliedafiligrana.com.br/historia-do-atelie/",
+        "title": "Ateliê da Filigrana — trajetória ligada a Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/atelie-da-filigrana-joias-feitas-a-mao-em-pirenopolis/",
+        "title": "Portal Piri — Ateliê da Filigrana em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "joias artesanais",
+      "filigrana",
+      "prata",
+      "loja virtual",
+      "joalheria artesanal",
+      "joias",
+      "Divino Espírito Santo"
+    ],
+    "tenantId": null,
+    "internalNotes": "Omitido endereço: fontes secundárias divergem entre números 15 e 17 na Rua do Bonfim; a página atual de contato própria não informa endereço.\n\n[Pesquisa complementar]\nPesquisa de 09/12/2026. Catálogo próprio acessado e tipos de peças conferidos. O endereço é apoiado pela página editorial individual, não pela lista de produtos. Não se presumiu composição metálica uniforme de todas as peças.\nPendente: Confirmar a localização presencial antes da visita; endereço apoiado apenas por fonte editorial.\nPendente: Telefone e WhatsApp atuais não foram comprovados nesta rodada."
+  },
+  {
+    "id": "feira-das-artes-coreto",
+    "name": "Feira das Artes da Praça do Coreto",
+    "category": "compras",
+    "summary": "Feira de artesanato no Centro Histórico com peças locais, artigos em prata, doces caseiros e alimentação. A programação deve ser confirmada nos canais locais antes da visita.",
+    "address": "Praça do Coreto — Centro Histórico",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Portal de Turismo da Prefeitura — seção Feira das Artes",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://sapl.pirenopolis.go.leg.br/media/sapl/public/materialegislativa/2023/391/indicacao_118_2023.pdf",
+        "title": "Câmara Municipal — registro da feira e venda de artesanato na Praça do Coreto",
+        "checkedAt": "2026-12-02"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "feira",
+      "artesanato",
+      "prata",
+      "doces",
+      "centro histórico",
+      "feira de artesanato",
+      "artesanato local",
+      "lembranças"
+    ],
+    "tenantId": null,
+    "internalNotes": "[Pesquisa complementar]\nPesquisa de 09/12/2026. Localização e perfil de produtos constam da seção Feira das Artes do guia municipal. Não foram mantidos os horários publicados no guia, pois a realização de cada edição não foi confirmada.\nPendente: Confirmar a realização da feira no dia da visita.\nPendente: A composição de expositores e produtos varia entre edições."
+  },
+  {
+    "id": "caminho-cora-pirenopolis",
+    "name": "Caminho de Cora Coralina — trechos de Pirenópolis",
+    "category": "passeios",
+    "summary": "Trilha de longo curso para caminhada e bicicleta que atravessa Pirenópolis. O trecho vindo da Serra dos Pireneus percorre paisagens do Cerrado; a continuidade para Caxambu integra antigas rotas e áreas rurais.",
+    "address": "Trechos da Serra dos Pireneus, Pirenópolis e Caxambu",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://caminhodecoracoralina.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/wp-content/uploads/2023/10/Foto-Bike-1.webp",
+        "caption": "Ciclismo no Caminho de Cora Coralina — imagem de apresentação geral do percurso, sem identificação do trecho",
+        "sourceUrl": "https://caminhodecoracoralina.com.br/",
+        "attribution": "Associação Caminho de Cora Coralina / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      },
+      {
+        "url": "https://caminhodecoracoralina.com.br/wp-content/uploads/2023/10/Foto-a-pe-2.webp",
+        "caption": "Caminhada no Caminho de Cora Coralina — imagem de apresentação geral do percurso, sem identificação do trecho",
+        "sourceUrl": "https://caminhodecoracoralina.com.br/",
+        "attribution": "Associação Caminho de Cora Coralina / site oficial",
+        "reviewStatus": "pending",
+        "displayAllowed": false,
+        "provider": "official_website"
+      }
+    ],
+    "sources": [
+      {
+        "url": "https://caminhodecoracoralina.com.br/trechos-hospedagem/",
+        "title": "Associação Caminho de Cora Coralina — trechos oficiais",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://caminhodecoracoralina.com.br/",
+        "title": "Caminho de Cora Coralina — apresentação oficial das modalidades caminhada e bicicleta",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Caminho de Cora Coralina",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-02",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "trilha",
+      "cicloturismo",
+      "caminhada",
+      "turismo rural",
+      "trilha de longo curso",
+      "rota cultural"
+    ],
+    "tenantId": null,
+    "internalNotes": "Ficha da rota, não de um estabelecimento. Não foram importados contatos de comentários de visitantes nem presumidas condições de acesso às propriedades do trajeto.\n\n[Pesquisa complementar]\nPesquisa de 09/12/2026. O guia municipal confirma o percurso aproximado, o público caminhante/ciclista e a passagem por Pirenópolis. O site informado é divulgado nessa fonte institucional, mas não foi acessado nesta rodada. Não se trata de um operador comercial nem de uma trilha inteira situada apenas em Pirenópolis.\nPendente: Conferir sinalização, acessos e condições de cada etapa antes de partir.\nPendente: Não foram confirmados transporte de apoio, reservas ou acompanhamento por guia."
+  }
+]

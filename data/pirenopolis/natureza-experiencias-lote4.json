@@ -314,6 +314,21 @@
         "url": "https://refugioavalon.com.br/",
         "title": "Refúgio Avalon — canal próprio",
         "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://goias.cc/api/locais/?cidade=pirenopolis",
+        "title": "goiás.cc — catálogo cartográfico de Pirenópolis",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://docs.overturemaps.org/guides/places/",
+        "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
+        "checkedAt": "2026-12-02"
+      },
+      {
+        "url": "https://refugioavalon.com.br/jardim-sensorial-refugio-avalon/",
+        "title": "Refúgio Avalon — Jardim Sensorial",
+        "checkedAt": "2026-12-09"
       }
     ],
     "verifiedAt": "2026-12-03",
@@ -325,10 +340,12 @@
       "jardim sensorial",
       "trilhas",
       "day use",
-      "restaurante"
+      "restaurante",
+      "natureza",
+      "experiência sensorial"
     ],
     "tenantId": null,
-    "internalNotes": "Preserva o mesmo local do candidato municipal Avalon. A hospedagem e o day use são ofertas da mesma propriedade, sem criar empresa duplicada. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    "internalNotes": "Preserva o mesmo local do candidato municipal Avalon. A hospedagem e o day use são ofertas da mesma propriedade, sem criar empresa duplicada. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos.\n\n[Pesquisa complementar]\nPesquisa de 09/12/2026. Página própria acessada; descrição do jardim, telefone, link de WhatsApp e Instagram confirmados. O rodapé identifica Mandala Turismo como nome fantasia do mesmo responsável; não foi criado um segundo cadastro para esse nome. O Jardim Sensorial foi incorporado ao estabelecimento existente, sem criar atração duplicada.\nPendente: Confirmar a oferta atual da experiência, necessidade de acompanhamento e eventuais restrições.\nPendente: Endereço completo não publicado na página consultada."
   },
   {
     "id": "mapa-meia-lua",
@@ -1233,6 +1250,11 @@
         "url": "https://pirenopolis.go.gov.br/experiencias-turisticas/",
         "title": "Prefeitura — experiências turísticas",
         "checkedAt": "2026-12-03"
+      },
+      {
+        "url": "https://turismo.pirenopolis.go.gov.br/guia-de-viagem/",
+        "title": "Secretaria Municipal de Turismo — Voo de Balão",
+        "checkedAt": "2026-12-09"
       }
     ],
     "verifiedAt": "2026-12-03",
@@ -1243,10 +1265,13 @@
       "balonismo",
       "passeio de balão",
       "experiência",
-      "agendamento"
+      "agendamento",
+      "vista panorâmica",
+      "paisagem",
+      "passeio aéreo"
     ],
     "tenantId": null,
-    "internalNotes": "Cadastro informativo do operador; não houve validação de autorização aeronáutica, contratação ou reserva pela PirIA. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos."
+    "internalNotes": "Cadastro informativo do operador; não houve validação de autorização aeronáutica, contratação ou reserva pela PirIA. Informações documentais das fontes indicadas. Não houve contato telefônico ou confirmação presencial. Horários, tarifas e disponibilidade não são presumidos.\n\n[Pesquisa complementar]\nPesquisa de 09/12/2026. O perfil @voedebalaoempiri e o número 62 9 9924 5800 aparecem juntos na seção Voo de Balão do guia municipal. Não foram copiados duração, altitude, horário ou preço, nem presumido que o número é WhatsApp.\nPendente: Confirmar disponibilidade, condições meteorológicas, local de encontro e critérios de participação diretamente com o operador.\nPendente: Não foi comprovado WhatsApp para o telefone divulgado."
   },
   {
     "id": "espaco-hipico-bonsucesso-experiencia",

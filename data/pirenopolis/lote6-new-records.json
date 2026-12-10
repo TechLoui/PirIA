@@ -1,0 +1,531 @@
+[
+  {
+    "id": "research6-baru-hotel-spa",
+    "name": "Baru Hotel Spa",
+    "category": "hospedagem",
+    "summary": "Hotel voltado ao público adulto, na Estrada Bom Sucesso. O site próprio apresenta bangalôs com piscina privativa aquecida e banheira ou ofurô, spa, restaurante de cozinha regional e espaços para eventos. Pode atender buscas por descanso a dois; categorias, regras e disponibilidade devem ser consultadas diretamente com o hotel.",
+    "address": "Estrada Bom Sucesso, s/n, Quadra 33, Lote 01A, Pirenópolis – GO, CEP 72980-535",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://baruhotelspa.com.br/",
+    "instagram": "",
+    "phone": "+55 61 2101-7818",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://baruhotelspa.com.br/",
+        "title": "Baru Hotel Spa — apresentação, estrutura e contato no site próprio",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://gpsbrasilia.com.br/pirenopolis-ganhou-um-novo-endereco-de-luxo-e-sofisticacao-com-baru-hotel-spa/",
+        "title": "GPS Brasília — inauguração do Baru Hotel Spa, matéria de 15/10/2026",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "hotel",
+      "somente adultos",
+      "bangalôs",
+      "piscina privativa",
+      "spa",
+      "gastronomia regional",
+      "eventos"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Fonte própria aberta e conferida: público adulto, comodidades e contato. Matéria datada de 15/10/2026 complementa a evidência de inauguração; não confundir a referência a soft opening no site com fechamento atual. Não é uma nova ficha da Pousada dos Pireneus Resort: nome e endereço próprios distintos.\nPendente: Não houve contato com o operador nem consulta de disponibilidade. Não declarar acesso ao restaurante/spa para não hóspedes sem confirmação.",
+    "verificationStatus": "documented"
+  },
+  {
+    "id": "research6-olho-do-dragao-mountain-house",
+    "name": "Olho do Dragão Mountain House",
+    "category": "hospedagem",
+    "summary": "Unidade de glamping para duas pessoas dentro da Shambala Piri, às margens da GO-431. O gestor descreve um domo com ar-condicionado, cozinha, Wi-Fi, deck e banheira externa com vista para a serra. É uma acomodação nomeada do complexo, não um novo operador independente. Reservas e condições pelo canal do gestor.",
+    "address": "Chácara Shambala Piri, Rodovia GO-431, zona rural de Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://www.temporadaempiri.com.br/pt/apartment/QI01G/olho-do-dragao-mountain-house",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.temporadaempiri.com.br/pt/apartment/QI01G/olho-do-dragao-mountain-house",
+        "title": "Temporada em Piri — página individual do gestor do Olho do Dragão Mountain House",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "2026-12-09",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "glamping",
+      "casais",
+      "domo geodésico",
+      "banheira",
+      "cozinha",
+      "Shambala Piri",
+      "unidade do complexo"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Página individual do gestor aberta: nome, Pirenópolis, vínculo Shambala, capacidade e estrutura. A unidade não tem recepção, telefone ou bilheteria independente presumidos. O anúncio menciona rampa, mas isso não foi convertido em promessa de acessibilidade integral. Sem avaliações e sem preços coletados.\nPendente: As distâncias de 7 e 8 km aparecem na mesma página: não registrar distância exata.\nPendente: Contato telefônico específico não conferido.",
+    "verificationStatus": "documented"
+  },
+  {
+    "id": "research6-cabana-energia",
+    "name": "Cabana Energia",
+    "category": "hospedagem",
+    "summary": "Hospedagem de temporada em ambiente rural de Pirenópolis. Uma reportagem individual de 2026 descreve quartos no térreo e mezanino, cozinha para preparo de refeições e área externa com piscina, churrasqueira e fogueira; informa ausência de café da manhã e serviço de quarto. Dados editoriais a confirmar com o operador antes da reserva. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Referência editorial: código de localização 32CW+MJ, Pirenópolis – GO; trajeto final a confirmar com o operador",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "+55 62 99315-8780",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/cabana-energia-em-pirenopolis-entrega-imersao-no-cerrado/",
+        "title": "Portal Piri — ficha e reportagem individual sobre Cabana Energia, de 22/04/2026",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cabana",
+      "temporada",
+      "cozinha",
+      "natureza",
+      "piscina",
+      "fonte editorial",
+      "informações a confirmar"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Reportagem individual aberta e identificada. Telefone e referência de localização constam da ficha editorial; não foram apresentados como canais conferidos com o proprietário. Não usar só CNPJ ou inventário antigo para deduzir operação atual. Não afirmar que a Casa de Vidro seja a mesma acomodação ou criar unidade extra sem identidade individual.\nPendente: Sem conferência no canal próprio do operador.\nPendente: Endereço de acesso e telefone precisam de confirmação direta.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-pousada-oxente-uai",
+    "name": "Pousada Oxente Uai!",
+    "category": "hospedagem",
+    "summary": "Hospedagem anunciada na Rua do Carmo, em Pirenópolis. O anúncio público apresenta quartos com banheiro privativo e opções para famílias, além de Wi-Fi e ar-condicionado. É uma referência de hospedagem urbana para pesquisar; comodidades, regras e operação atual precisam ser confirmadas com o responsável antes de reservar. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Rua do Carmo, 34, Pirenópolis – GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.booking.com/hotel/br/pousada-oxente-uai.pt-br.html",
+        "title": "Booking — anúncio público individual Pousada Oxente Uai!, sem copiar avaliações ou preços",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "pousada",
+      "Rua do Carmo",
+      "quartos familiares",
+      "hospedagem urbana",
+      "informações a confirmar"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Identidade, município e endereço observados no anúncio público. Não foi deduzido contato oficial a partir de cadastro de sócio ou e-mail pessoal da razão social. Fonte intermediária, sem alegar confirmação direta. Nenhuma avaliação, fotografia ou tarifa incorporada.\nPendente: Canal próprio e telefone comercial não conferidos.\nPendente: Anúncio intermediário não garante funcionamento ou disponibilidade atual.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-chales-holanda",
+    "name": "Chalés Holanda",
+    "category": "hospedagem",
+    "summary": "Hospedagem de temporada anunciada em Pirenópolis, com chalés de decoração inspirada na Holanda e proposta de descanso em casal. O anúncio do anfitrião destaca ambiente rural. Como os diretórios divergem sobre endereço e telefone, o acesso e as condições devem ser confirmados pelo canal da hospedagem antes do deslocamento.",
+    "address": "Zona rural de Pirenópolis – GO; ponto de chegada sujeito a confirmação do anfitrião",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://www.booking.com/hotel/br/chales-holanda.pt-br.html",
+        "title": "Booking — anúncio e apresentação do anfitrião de Chalés Holanda",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://ficaonde.com.br/go/pirenopolis/hospedagem/chales-holanda/",
+        "title": "FicaOnde — referência de endereço divergente, usada apenas para registrar pendência",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "chalés",
+      "casais",
+      "decoração temática",
+      "natureza",
+      "localização a confirmar"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Anúncio individual identifica Pirenópolis e o conceito dos chalés. Referências externas variam entre Rodovia Frederico Jayme, GO-338 e Avenida Benjamin Constant, com telefones diferentes: não consolidar esses campos. Nome não apareceu na base local, mas exige revisão de identidade/rota antes de publicação como recomendação.\nPendente: Endereços divergentes e rota não conciliada.\nPendente: Não recomendar deslocamento até que o responsável confirme o ponto de chegada.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-touche-atelie-cafe",
+    "name": "Touché Ateliê & Café",
+    "category": "gastronomia",
+    "summary": "Cafeteria de cafés especiais, doces e salgados artesanais no Centro de Pirenópolis. A apresentação própria informa uma unidade na Avenida Benjamin Constant, sala 03, e reúne links de cardápio, localização e pedidos. É uma opção de pausa para café no roteiro urbano. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Avenida Benjamin Constant, 64, sala 03, Centro, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://linktr.ee/touchecafe",
+    "instagram": "",
+    "phone": "+5562984281677",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://linktr.ee/touchecafe",
+        "title": "Touché Ateliê & Café — apresentação própria e links",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://piri.com.br/melhor-de-piri/cafe-touche-pirenopolis/",
+        "title": "Portal Piri — Café Touché em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cafeteria",
+      "cafés especiais",
+      "doces artesanais",
+      "salgados",
+      "Centro"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Nome, proposta e endereço constam na apresentação própria indexada. A ficha individual do Portal Piri confirma o endereço e informa o telefone. Nenhum vínculo comercial foi presumido.\nPendente: A abertura direta do Linktree falhou na ferramenta; o conteúdo indexado estava disponível.\nPendente: Cardápio completo, horários e funcionamento presencial devem ser confirmados; não foram registrados como fatos atuais.\nPendente: O telefone editorial não foi classificado como WhatsApp sem confirmação explícita.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-marco-zero-alimentos-saudaveis",
+    "name": "Marco Zero Alimentos Saudáveis",
+    "category": "gastronomia",
+    "summary": "Cantina de alimentação natural situada, segundo a apresentação local, dentro da Academia Oficina do Corpo, em Pirenópolis. O trabalho da culinarista Cleo Burjack valoriza ingredientes de produtores locais e reúne refeições e lanches com proposta de cozinha autoral. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Nas dependências da Academia Oficina do Corpo, Pirenópolis – GO; endereço da unidade a confirmar",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/marcozeroalimentos.ofc/",
+    "phone": "+5562981023916",
+    "whatsapp": "+5562981023916",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/marco-novo-alimentos-saudaveis-sabor-e-bem-estar-em-piri/",
+        "title": "Portal Piri — Marco Zero Alimentos Saudáveis",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.waze.com/live-map/directions/br/go/marco-zero-alimentos-saudaveis?to=place.ChIJ39M6dBNtXJMRgN6jmFpyc28",
+        "title": "Waze — Marco Zero Alimentos Saudáveis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "cantina",
+      "alimentação natural",
+      "refeições",
+      "lanches",
+      "produtores locais"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. A ficha editorial individual apresenta responsável, proposta, Instagram, telefone e campo explícito de WhatsApp. O Waze corrobora o nome, o telefone e o perfil social, mas diverge na quadra.\nPendente: Endereço omitido: Portal Piri indica Rua Pirenéus, quadra 49, lote 54; Waze indica quadra 40, lote 54.\nPendente: Alegações sobre ausência de glúten, lactose ou transgênicos não foram convertidas em garantia de adequação alimentar ou ausência de contaminação cruzada.\nPendente: Horários, operação atual e cardápio exigem confirmação direta.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-confeitaria-doce-deleite",
+    "name": "Confeitaria Doce Deleite",
+    "category": "gastronomia",
+    "summary": "Confeitaria na Rua JK, no Centro de Pirenópolis, apresentada em reportagem local por suas receitas artesanais. A seleção descrita inclui tortas, quiches, pavês e brigadeiros, reunindo opções doces e salgadas para uma pausa de café durante a visita à cidade. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Rua JK, 44, Centro, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/gastronomia/doce-deleite-aconchego-e-delicias-no-coracao-de-piri/",
+        "title": "Portal Piri — Doce Deleite em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "confeitaria",
+      "tortas",
+      "quiches",
+      "doces artesanais",
+      "Centro"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. A página individual do Portal Piri sustenta endereço, produção artesanal e produtos citados. Síntese original, sem avaliações ou preços.\nPendente: Não foi localizado canal próprio com segurança no limite desta pesquisa; site, Instagram e telefones permanecem vazios.\nPendente: As receitas citadas descrevem a proposta documentada, sem garantir disponibilidade no dia da visita.\nPendente: Funcionamento atual e horários não foram confirmados diretamente.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-sky-piri",
+    "name": "Sky Piri",
+    "category": "gastronomia",
+    "summary": "Experiência gastronômica suspensa instalada no Piri Lounge, na Fazenda Fogaça, com proposta de refeições e bebidas acompanhadas da vista da Serra dos Pireneus. A página do anfitrião informa temporada em pausa; a retomada precisa ser confirmada antes de incluir a atração no roteiro.",
+    "address": "Piri Lounge, Fazenda Fogaça, GO-225, km 4, zona rural, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://skypiri.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://skypiri.com.br/",
+        "title": "Sky Piri — apresentação própria",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.pirilounge.com.br/",
+        "title": "Piri Lounge — localização e situação da experiência Sky Piri",
+        "checkedAt": "2026-12-09"
+      },
+      {
+        "url": "https://www.piripark.com.br/blog/sky-piri/sky-piri-o-primeiro-gastrobar-suspenso-do-centro-oeste/",
+        "title": "Piri Park — apresentação da experiência Sky Piri",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "experiência gastronômica",
+      "gastrobar suspenso",
+      "zona rural",
+      "temporada em pausa",
+      "Piri Lounge"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. As páginas próprias identificam Sky Piri como experiência dentro do Piri Lounge, que já existe no catálogo. Candidato de experiência vinculada, não nova empresa independente. O aviso de pausa do anfitrião prevalece sobre botões de ingresso da página da atração.\nPendente: Temporada em pausa segundo o Piri Lounge; não recomendar como disponível sem nova confirmação.\nPendente: Confirmar se a modelagem do catálogo deve usar experiência vinculada ou enriquecer o registro existente de Piri Lounge, evitando duplicação.\nPendente: Não foram registrados preços, duração, lotação ou alegações de segurança operacional.\nPendente: Telefone da atração aparece com formatação ambígua; foi omitido.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-piri-azulejos",
+    "name": "Piri Azulejos",
+    "category": "compras",
+    "summary": "Ateliê apresentado pelo Portal Piri como produtor de azulejos personalizados, painéis decorativos e peças religiosas por encomenda. A proposta inclui imagens sacras, frases e composições para fachadas e ambientes internos, uma alternativa para procurar artesanato cerâmico aplicado à decoração. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Rua Pireneus, 27, Centro, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/piriazulejos/",
+    "phone": "+5562999816238",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/piri-azulejos-pirenopolis/",
+        "title": "Portal Piri — Piri Azulejos: personalizados, religiosos e artesanais",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "azulejos",
+      "cerâmica",
+      "decoração",
+      "arte religiosa",
+      "encomendas"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Página editorial individual acessada integralmente; confirma nome, linha de produção, endereço, telefone e link para @piriazulejos. Nenhum cadastro de nome equivalente foi encontrado entre os 1.469 registros. Um diretório de CNPJ informa outro endereço e outro telefone, que não foram incorporados por poderem representar sede fiscal; exige validação primária antes da publicação.\nPendente: Candidato com evidência editorial: confirmar identidade, endereço e contato pelo canal próprio antes de publicar como verificado.\nPendente: Perfil próprio foi identificado por link editorial; o conteúdo do Instagram não foi acessado.\nPendente: WhatsApp não comprovado.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-88-woodshop",
+    "name": "88 Woodshop",
+    "category": "compras",
+    "summary": "Ateliê de marcenaria autoral em Pirenópolis, apresentado pelo Portal Piri com produção artesanal em madeira maciça. O trabalho inclui mobiliário e objetos utilitários ou decorativos, com cortes, encaixes e acabamento manual; o contato divulgado permite consultar o portfólio e projetos sob demanda.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/88woodshop/",
+    "phone": "+5562996260332",
+    "whatsapp": "+5562996260332",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/88-woodshop-em-pirenopolis/",
+        "title": "Portal Piri — 88 Woodshop e o design autoral",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "marcenaria",
+      "madeira",
+      "design autoral",
+      "mobiliário",
+      "decoração"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Página editorial individual acessada integralmente; links de telefone e WhatsApp apontam para 5562996260332 e o perfil divulgado é @88woodshop. Não há endereço na página. Nenhum registro de nome equivalente foi encontrado na base.\nPendente: Candidato com evidência editorial: confirmar a produção e o atendimento diretamente com o ateliê antes de publicar como verificado.\nPendente: Não foi comprovada loja aberta à visitação nem endereço de atendimento.\nPendente: Perfil próprio localizado por link editorial, sem acesso ao conteúdo do Instagram.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-atelier-casarao",
+    "name": "Atelier Casarão",
+    "category": "compras",
+    "summary": "Espaço de artes visuais na Rua do Rosário, apresentado pelo Portal Piri com obras autorais e criações relacionadas a Pirenópolis e ao Cerrado. A página descreve exposição de peças e a realização de vivências, oficinas e encontros, combinando contato com a produção artística e uma visita ao Centro Histórico. Informações de fonte pública; confirme funcionamento e condições com o estabelecimento.",
+    "address": "Rua Nossa Senhora do Rosário, 8, Centro, Pirenópolis - GO",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "",
+    "instagram": "https://www.instagram.com/ateliercasarao/",
+    "phone": "+5562999542253",
+    "whatsapp": "+5562999542253",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://piri.com.br/melhor-de-piri/atelier-casarao-arte-e-cultura-no-coracao-de-pirenopolis/",
+        "title": "Portal Piri — Atelier Casarão: arte e cultura em Pirenópolis",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "published",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "artes visuais",
+      "ateliê",
+      "exposições",
+      "oficinas",
+      "Centro Histórico"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Página editorial individual acessada integralmente; endereço e links tel/WhatsApp conferidos, além do perfil @ateliercasarao. Não se encontrou o nome na base de 1.469 registros. Programação de oficina não foi tratada como agenda garantida.\nPendente: Candidato com evidência editorial: validar identidade e funcionamento pelo canal próprio antes de publicar como verificado.\nPendente: Oficinas, vivências e exposições dependem da programação atual.\nPendente: Perfil próprio localizado por link editorial, sem acesso ao conteúdo do Instagram.",
+    "verificationStatus": "unverified"
+  },
+  {
+    "id": "research6-roteiro-de-charme-piri",
+    "name": "Roteiro de Charme Piri",
+    "category": "passeios",
+    "summary": "Experiência turística apresentada em site próprio com duas rotas por pontos de Pirenópolis. A proposta destaca o contato com caminhos históricos e uma atividade de fim de tarde com música em um mirante, com encaminhamento para reserva on-line. É uma opção a consultar para quem procura um passeio organizado.",
+    "address": "",
+    "city": "Pirenópolis",
+    "state": "GO",
+    "website": "https://roteirodecharmepiri.com.br/",
+    "instagram": "",
+    "phone": "",
+    "whatsapp": "",
+    "mapsUrl": "",
+    "location": null,
+    "googlePlaceId": "",
+    "photos": [],
+    "sources": [
+      {
+        "url": "https://roteirodecharmepiri.com.br/",
+        "title": "Roteiro de Charme Piri — apresentação das duas rotas",
+        "checkedAt": "2026-12-09"
+      }
+    ],
+    "verifiedAt": "",
+    "publicationStatus": "draft",
+    "partner": false,
+    "bookingBenefit": false,
+    "tags": [
+      "roteiro turístico",
+      "história",
+      "mirante",
+      "passeio organizado"
+    ],
+    "tenantId": null,
+    "internalNotes": "Pesquisa de 09/12/2026. Site próprio localizado em resultado indexado que descreve duas rotas, reserva on-line e mirante com música. A abertura direta falhou tanto na ferramenta web quanto no cliente HTTP; por isso o cadastro permanece candidato, sem contatos, endereço ou garantia de operação. Não se encontrou nome equivalente na base.\nPendente: Confirmar se o projeto está operando e se as duas rotas continuam disponíveis.\nPendente: A evidência é o conteúdo indexado do site próprio; a página ao vivo não foi acessada.\nPendente: Contato do operador e ponto de encontro não confirmados.",
+    "verificationStatus": "unverified"
+  }
+]
