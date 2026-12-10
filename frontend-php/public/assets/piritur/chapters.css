@@ -140,58 +140,8 @@
 .chapter-ribbon-caption a:hover { background: white; }
 .cerrado-ribbon .chapter-ribbon-caption { text-align: right; }
 .cerrado-ribbon .chapter-ribbon-caption a { text-align: left; }
-.culture-fold::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -1px;
-  height: clamp(14px, 3vw, 42px);
-  background: #f3f5e9;
-  clip-path: polygon(0 24%, 21% 57%, 45% 69%, 69% 45%, 87% 22%, 100% 5%, 100% 100%, 0 100%);
-  pointer-events: none;
-}
 .culture-fold .culture-study { z-index: 0; bottom: -18%; }
 .culture-fold .fold-photo { z-index: 1; }
-
-@media (prefers-reduced-motion: no-preference) {
-  @supports (animation-timeline: view()) {
-    .chapter-ribbon-media img {
-      animation: ribbon-camera linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% exit 100%;
-    }
-    .motion-ready [data-paint]:is(.story-fold, .journey-faq, .partner-invite) > .paint-image {
-      visibility: visible;
-      animation: ribbon-pigment linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 88%;
-      mask-image:
-        radial-gradient(ellipse at 48% 55%, #000 max(0%, calc(var(--pigment-spread) - 24%)), transparent var(--pigment-spread)),
-        radial-gradient(ellipse at 68% 36%, #000 max(0%, calc(var(--pigment-spread) - 47%)), transparent max(0%, calc(var(--pigment-spread) - 23%)));
-    }
-    .motion-ready :is(.fold-copy, .fold-visual, .faq-intro, .faq-list, .partner-invite-copy)[data-reveal] {
-      opacity: 1;
-      translate: none;
-      transition: none;
-      animation: fold-scroll linear both;
-      animation-timeline: view(block);
-      animation-range: entry 0% entry 89%;
-    }
-    .culture-fold .fold-copy, .nature-fold .fold-visual, .faq-intro, .partner-invite-copy { --chapter-slide-x: -26px; }
-    .culture-fold .fold-visual, .nature-fold .fold-copy, .faq-list { --chapter-slide-x: 26px; }
-  }
-}
-@keyframes ribbon-camera {
-  from { transform: scale(1.13) translateY(-3%); }
-  to { transform: scale(1.13) translateY(3%); }
-}
-@keyframes ribbon-pigment {
-  from { --pigment-spread: 11%; opacity: .25; filter: blur(6px) saturate(.55); }
-  to { --pigment-spread: 123%; filter: var(--paint-finish, none); }
-}
-@keyframes fold-scroll {
-  from { opacity: .42; transform: translate(var(--chapter-slide-x, 0px), 24px) scale(.98); }
-  to { opacity: 1; transform: none; }
-}
 
 @media (max-width: 630px) {
   .partner-rail-stage { margin-inline: -7px; }
@@ -201,8 +151,6 @@
   .chapter-ribbon { min-height: 205px; }
   .cerrado-ribbon { min-height: 180px; }
   .cerrado-ribbon .chapter-ribbon-caption { text-align: left; }
-  .culture-fold .fold-copy, .nature-fold .fold-visual, .faq-intro, .partner-invite-copy { --chapter-slide-x: -12px; }
-  .culture-fold .fold-visual, .nature-fold .fold-copy, .faq-list { --chapter-slide-x: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .place-card-surface { transform: none; }

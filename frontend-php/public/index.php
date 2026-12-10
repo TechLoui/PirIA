@@ -54,6 +54,15 @@ function photoRibbon(array $photo, string $class): void {
     </figure>
     <?php
 }
+function paintedEdge(): void { ?>
+    <div class="chapter-edge" aria-hidden="true">
+      <svg viewBox="0 0 1440 160" preserveAspectRatio="none" focusable="false">
+        <path class="edge-wash" d="M0 58C110 13 193 90 330 62S523 7 670 37 858 97 1004 55 1250 8 1440 35V160H0Z"/>
+        <path class="edge-pigment" d="M0 84C125 44 222 114 360 82S567 43 736 75 959 105 1108 70 1301 47 1440 73V160H0Z"/>
+        <path d="M0 111C93 101 119 125 208 117S324 87 418 101 547 124 642 113 746 90 845 106 977 127 1089 109 1300 90 1440 105V160H0Z"/>
+      </svg>
+    </div>
+<?php }
 ?>
 <!doctype html>
 <html lang="pt-BR">
@@ -78,8 +87,9 @@ function photoRibbon(array $photo, string $class): void {
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/companion.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/journey.css?v=10">
-  <link rel="stylesheet" href="/assets/piritur/chapters.css?v=3">
+  <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=2">
+  <link rel="stylesheet" href="/assets/piritur/motion.css?v=1">
   <script defer src="/piria/assets/assistant.js?v=piritur-hero-ask-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=10"></script>
@@ -87,6 +97,7 @@ function photoRibbon(array $photo, string $class): void {
   <script defer src="/assets/piritur/journey.js?v=5"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=1"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
+  <script defer src="/assets/piritur/motion.js?v=1"></script>
 </head>
 <body class="journey-page">
   <a class="skip-link" href="#hero-question">Pular para a busca</a>
@@ -127,6 +138,7 @@ function photoRibbon(array $photo, string $class): void {
           <button class="hero-motion-button" type="button" data-hero-pause aria-label="Pausar animação das aquarelas" hidden><span data-hero-pause-icon><?= travelIcon('pause') ?></span><span data-hero-play-icon hidden><?= travelIcon('play') ?></span></button>
         </div>
       </div>
+      <?php paintedEdge(); ?>
     </section>
 
     <section class="discovery-section container" id="explorar" aria-labelledby="discover-title">
@@ -169,6 +181,7 @@ function photoRibbon(array $photo, string $class): void {
           </a>
         </div>
       </div>
+      <?php paintedEdge(); ?>
     </section>
 
     <section class="story-fold nature-fold" id="natureza" aria-labelledby="nature-title" data-paint>
@@ -206,9 +219,11 @@ function photoRibbon(array $photo, string $class): void {
         </div>
         <div class="pc-footer"><p class="pc-index" role="status" aria-live="polite" aria-atomic="true"><strong data-pc-current>01</strong> / <?= str_pad((string) count($gallery), 2, '0', STR_PAD_LEFT) ?></p><div class="pc-tabs" role="group" aria-label="Escolher uma foto"><?php foreach ($gallery as $index => [$id,$kicker,$title]): ?><button class="pc-tab" type="button" data-pc-to="<?= $index ?>" aria-label="Ver foto: <?= html($title) ?>" aria-pressed="<?= $index === 0 ? 'true' : 'false' ?>" disabled><img src="/assets/piritur/photos/thumbs/<?= html($id) ?>.webp" alt="" width="168" height="112" loading="lazy" decoding="async"></button><?php endforeach; ?></div></div>
       </div>
+      <?php paintedEdge(); ?>
     </section>
 
 
+    <div class="companion-stage">
     <section class="companion-section container" id="sua-companhia" aria-labelledby="companion-title" data-paint>
       <div class="companion-art" data-reveal>
         <img class="companion-mascot" src="/assets/piritur/art/piria-mascot-watercolor.webp" alt="Mascarado da PirIA em aquarela branca e azul, com flores nos chifres e circuitos, olhando para a direita." width="960" height="1152" loading="lazy" decoding="async">
@@ -234,6 +249,8 @@ function photoRibbon(array $photo, string $class): void {
         <a class="companion-page-link" href="/piria/">Conheça a PirIA <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </div>
     </section>
+    <?php paintedEdge(); ?>
+    </div>
 
     <section class="journey-faq" id="duvidas" aria-labelledby="faq-title" data-paint>
       <img class="paint-image faq-painting" src="/assets/piritur/art/anoitecer.webp" alt="" width="960" height="640" loading="lazy" decoding="async">
@@ -246,6 +263,7 @@ function photoRibbon(array $photo, string $class): void {
           <details name="viagem"><summary>Como meu negócio pode participar?</summary><p><a href="/piria/#participar">Apresente sua empresa pelo formulário</a> para conhecer a proposta de participação no PiriTur.</p></details>
         </div>
       </div>
+      <?php paintedEdge(); ?>
     </section>
 
     <section class="partner-invite" aria-labelledby="business-title" data-paint>
@@ -257,6 +275,7 @@ function photoRibbon(array $photo, string $class): void {
           <a class="button button-forest" href="/piria/#participar">Quero ser parceiro <?= travelIcon('up-right') ?></a>
         </div>
       </div>
+      <?php paintedEdge(); ?>
     </section>
   </main>
   <footer class="travel-footer">
