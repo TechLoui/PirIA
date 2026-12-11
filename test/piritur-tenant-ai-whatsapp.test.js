@@ -6,6 +6,7 @@ import { createMemoryRepository, createFirestoreRepository } from '../src/nagabo
 import { createTenantAi } from '../src/nagabot/tenant-ai.js';
 import { createTenantWhatsApp } from '../src/nagabot/tenant-whatsapp.js';
 import { createVault } from '../src/nagabot/vault.js';
+import { allowBusinessWhatsApp } from './helpers/tenant-business-whatsapp.js';
 const settle=async()=>{for(let index=0;index<8;index++)await new Promise(resolve=>setImmediate(resolve));};
 const response=(reply='Resposta fictícia somente do cliente A.')=>new Response(JSON.stringify({choices:[{message:{role:'assistant',content:reply}}]}),{headers:{'content-type':'application/json'}});
 function firestore(){
@@ -93,6 +94,7 @@ function sdkFixture(){
 }
 async function whatsappFixture({ai,options={}}={}){
   const base=await fixture(),transport=sdkFixture(),answers=[];
+  for(const tid of ['a','b'])await allowBusinessWhatsApp(base.repository,tid);
   const assistant=ai||{respond:async input=>{answers.push(input);return{reply:'Resposta do cliente '+input.tenantId};}};
   const vault=createVault({masterKey:randomBytes(32)}),whatsapp=createTenantWhatsApp({repository:base.repository,vault,ai:assistant,enabled:true,demo:false,loadSdk:transport.loadSdk,now:base.now,...options});
   const connect=async tid=>{await whatsapp.connect(tid);const socket=transport.sockets.at(-1);socket.ev.emit('connection.update',{connection:'open'});await settle();return socket;};
@@ -137,4 +139,20 @@ test('Ativação exclusiva da Serra não habilita outras conexões e ritmo usa p
    const socket=await f.connect('a');await f.repository.updateTenantWorkspaceRecord('a','settings','main',p=>({...p,serraBridge:{behavior:{greeting:'Bem-vindo à Serra!',responseDelayMs:600,typingEnabled:true,typingMinMs:900,typingMaxMs:3500,typingMsPerChar:18}}}),{internal:true});
    f.incoming(socket);await settle();await settle();assert.equal(f.transport.sends.length,1);assert.ok(f.transport.sends[0].body.text.startsWith('Bem-vindo à Serra!'));assert.equal(delays[0],600);assert.ok(delays[1]>=900);assert.ok(f.transport.presences.some(p=>p.state==='composing'));assert.ok(f.transport.presences.some(p=>p.state==='paused'));
  }finally{await f.whatsapp.close();}
+});
+
+test('Business and partner gates block pairing, resuming and a response already being generated',async()=>{
+  let release;const barrier=new Promise(resolve=>{release=resolve;});
+  const env=await whatsappFixture({ai:{respond:async()=>{await barrier;return{reply:'Não enviar após suspender a parceria.'};}}});
+  try{
+    await env.repository.updateTenantWorkspaceRecord('b','whatsapp-settings','business-account',p=>({...p,accountType:'personal'}),{internal:true});
+    await assert.rejects(env.whatsapp.connect('b'),{code:'tenant_whatsapp_business_required'});
+    const socket=await env.connect('a');env.incoming(socket);await settle();
+    await env.repository.updateTenantCrm('a',p=>({...p,partnerStatus:'inactive'}));
+    release();await settle();await settle();assert.equal(env.transport.sends.length,0);
+    await assert.rejects(env.whatsapp.connect('a'),{code:'tenant_whatsapp_partner_required'});
+    const before=env.transport.loads();await env.whatsapp.resume();assert.equal(env.transport.loads(),before);
+    env.incoming(socket,'after-revocation');await settle();
+    assert.equal((await env.repository.listTenantWorkspaceRecords('a','conversations'))[0].mode,'human');
+  }finally{release();await env.whatsapp.close();}
 });

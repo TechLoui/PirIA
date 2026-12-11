@@ -103,6 +103,16 @@ test('QR polling resumes after returning to the visible tab, stays bounded and s
   h.view.dispose();h.document.dispatch('visibilitychange');assert.equal(h.timers.size,0);assert.equal(h.requests.length,2);
 });
 
+test('Business pairing is explicit, the partner gate hides QR and QR refresh never reconnects',async()=>{
+  const locked=harness('whatsapp');await settle();locked.requests[0].resolve({connection:{status:'disconnected',policy:{partnerActive:false},qrDataUrl:'data:image/png;base64,dGVzdA=='}});await settle();
+  assert.equal(locked.button(locked.view,'Aguardando liberação do parceiro').disabled,true);assert.equal(locked.view.querySelectorAll('img').filter(n=>n.alt?.startsWith('QR Code')).length,0);assert.equal(locked.requests.length,1);locked.view.dispose();
+  const h=harness('whatsapp');await settle();h.requests[0].resolve({connection:{status:'disconnected',policy:{partnerActive:true,businessAccountConfirmed:false}}});await settle();
+  await h.button(h.view,'Conectar WhatsApp Business').dispatch('click');assert.equal(h.requests.length,1);assert.match(h.dialogs.at(-1).body.textContent,/você declara.*WhatsApp Business/);
+  const saving=h.dialogs.at(-1).body.dispatch('submit');assert.deepEqual(JSON.parse(JSON.stringify(h.requests[1].options.data)),{confirm:true,businessAccount:true});
+  h.deactivate();h.requests[1].resolve({connection:{status:'qr'}});await saving;h.view.dispose();
+  const qr=harness('whatsapp');await settle();qr.requests[0].resolve({connection:{status:'qr'}});await settle();const refresh=qr.button(qr.view,'Verificar QR Code').dispatch('click');assert.equal(qr.requests[1].path,'/tenants/tenant-a/workspace/whatsapp');assert.equal(qr.requests[1].options,undefined);qr.deactivate();qr.requests[1].resolve({connection:{status:'qr'}});await refresh;qr.view.dispose();
+});
+
 test('a verified Artax connection is presented as read-only quotes, never as automatic reservation or payment',async()=>{
   const h=harness('overview');await settle();h.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'live_quotes',liveInventory:true,provider:'artax',readOnly:true}}});await settle();
   assert.match(h.view.textContent,/Artax conectado/);assert.match(h.view.textContent,/não cria reservas nem cobranças/);assert.equal(h.requests.length,1);h.view.dispose();

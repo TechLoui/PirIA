@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createMemoryRepository } from '../src/nagabot/repository.js';
 import { createTenantWorkspaceService } from '../src/nagabot/tenant-workspace.js';
+import { allowBusinessWhatsApp } from './helpers/tenant-business-whatsapp.js';
 
 async function fixture(options = {}) {
   const repository = createMemoryRepository();
@@ -14,6 +15,35 @@ async function fixture(options = {}) {
   return { repository, service: createTenantWorkspaceService({ repository, now, ...options }) };
 }
 const leadInput = { name: 'Pessoa de teste', email: 'teste@example.test', phone: '+55 62 99999-9999', notes: '', stage: 'new' };
+
+test('pairing requires an active partner and an explicit Business declaration by the owning admin', async () => {
+  let connects=0,disconnects=0;
+  const {service,repository}=await fixture({whatsapp:{status:async()=>({configured:true,status:'disconnected'}),connect:async()=>{connects++;},disconnect:async()=>{disconnects++;}}});
+  await assert.rejects(service.connectWhatsApp('owner','alpha',{confirm:true,businessAccount:true}),{code:'tenant_whatsapp_partner_required'});
+  await allowBusinessWhatsApp(repository,'alpha');
+  await assert.rejects(service.connectWhatsApp('owner','alpha',{confirm:true}),{code:'tenant_whatsapp_business_required'});
+  await assert.rejects(service.connectWhatsApp('operator','alpha',{confirm:true,businessAccount:true}),{status:403});
+  await assert.rejects(service.connectWhatsApp('stranger','alpha',{confirm:true,businessAccount:true}),{status:403});
+  assert.equal(connects,0);
+  const before=await repository.getTenantWorkspaceRecord('alpha','whatsapp-settings','business-account');
+  await service.whatsappStatus('owner','alpha');
+  assert.deepEqual(await repository.getTenantWorkspaceRecord('alpha','whatsapp-settings','business-account'),before);
+  const result=await service.connectWhatsApp('owner','alpha',{confirm:true,businessAccount:true});
+  const declaration=await repository.getTenantWorkspaceRecord('alpha','whatsapp-settings','business-account');
+  assert.equal(connects,1);assert.equal(declaration.confirmedBy,'owner');assert.equal(declaration.confirmedAt,'2026-12-03T15:00:00.000Z');
+  assert.equal(result.connection.policy.businessAccountConfirmed,true);
+  assert.equal(await repository.getTenantWorkspaceRecord('beta','whatsapp-settings','business-account'),null);
+  await repository.updateTenantCrm('alpha',previous=>({...previous,partnerStatus:'inactive'}));
+  await service.connectWhatsApp('owner','alpha',{confirm:true},true);assert.equal(disconnects,1);
+});
+
+test('an enabled assistant remains operationally pending until Business pairing and partnership are ready', async () => {
+  const {service,repository}=await fixture({ai:{status:()=>({configured:true})},whatsapp:{status:async()=>({configured:true,status:'connected'})}});
+  await service.saveSettings('owner','alpha',{ai:{enabled:true,languages:['pt-BR'],handoffText:'Equipe',dailyLimit:20}});
+  assert.equal((await service.settings('owner','alpha')).readiness.ai.ready,false);
+  await allowBusinessWhatsApp(repository,'alpha');
+  assert.equal((await service.settings('owner','alpha')).readiness.ai.ready,true);
+});
 
 test('tenant contacts remain private and revoked or suspended actors cannot read or write', async () => {
   const { service, repository } = await fixture(); const { lead } = await service.createLead('owner', 'alpha', leadInput);

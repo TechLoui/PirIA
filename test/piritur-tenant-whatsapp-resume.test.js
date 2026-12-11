@@ -5,6 +5,7 @@ import { randomBytes } from 'node:crypto';
 import { createMemoryRepository } from '../src/nagabot/repository.js';
 import { createTenantWhatsApp } from '../src/nagabot/tenant-whatsapp.js';
 import { createVault } from '../src/nagabot/vault.js';
+import { allowBusinessWhatsApp } from './helpers/tenant-business-whatsapp.js';
 
 const STATE_ID = 'platform-whatsapp-state';
 const settle = async () => { for (let index = 0; index < 8; index++) await new Promise(resolve => setImmediate(resolve)); };
@@ -33,6 +34,7 @@ function transport() {
 async function fixture() {
   const repository = createMemoryRepository(), vault = createVault({ masterKey: randomBytes(32) }), time = clock();
   for (const id of ['a', 'b']) await repository.createTenant({ id, name: 'Cliente ' + id, status: 'active', modules: { whatsapp: true } });
+  for (const id of ['a', 'b']) await allowBusinessWhatsApp(repository, id);
   const make = (storage = repository, options = {}) => {
     const sdk = transport();
     return { sdk, whatsapp: createTenantWhatsApp({ repository: storage, vault, enabled: true, loadSdk: sdk.loadSdk, now: time.now, timers: time.timers, ...options }) };

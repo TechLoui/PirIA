@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { assertId, failure, requireTenantRole, resolveActor } from './policy.js';
+import { BUSINESS_ACCOUNT_RECORD, tenantWhatsAppPolicy, requirePartnerWhatsApp } from './tenant-whatsapp-policy.js';
 
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'workspace_invalid_input');
@@ -44,15 +45,19 @@ export function createTenantWorkspaceService({ repository, ai, pms, experiences,
   const readiness = async tenant => {
     const settings = await repository.getTenantWorkspaceRecord(tenant.id, 'settings', 'main') || defaults();
     const connection = tenant.status === 'active' && tenant.modules?.whatsapp === true && whatsapp?.status ? await whatsapp.status(tenant.id) : { configured: false, status: 'not_configured' };
+    const policy = connection.policy || await tenantWhatsAppPolicy(repository, tenant.id);
+    const agentReady = ai?.status?.().configured === true && settings.ai.enabled === true && connection.status === 'connected' && policy.partnerActive && policy.businessAccountConfirmed;
+    const aiState = { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, ready: agentReady, reason: !ai?.status?.().configured ? 'Configure o provedor privado da assistente.' : settings.ai.enabled && !agentReady ? 'O atendimento automático aguarda a parceria ativa e a conexão do WhatsApp Business confirmada pelo responsável.' : '' };
+    const whatsappState = { configured: connection.configured === true, status: connection.status, policy };
     const availability = pms?.readiness ? await pms.readiness(tenant.id) : { available: false };
     const experience = tenant.externalCheckout?.provider === 'vagafogo' && experiences?.describe ? (await experiences.describe(['tenant-' + tenant.id]))[0] : null;
     if (experience) return {
-      ai: { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, reason: ai?.status?.().configured ? '' : 'Configure o provedor privado da assistente.' },
-      whatsapp: { configured: connection.configured === true, status: connection.status },
+      ai: aiState,
+      whatsapp: whatsappState,
       booking: { mode: 'live_experiences', url: experience.checkoutUrl, liveInventory: true, readOnly: true, provider: 'vagafogo' },
       checkout: { available: true, mode: 'external_checkout', url: experience.checkoutUrl, provider: 'vagafogo', reason: 'Consulta de catálogo e agenda. Pagamento e confirmação no checkout oficial da Vagafogo.' },
     };
-    return { ai: { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, reason: ai?.status?.().configured ? '' : 'Configure o provedor privado da assistente.' }, whatsapp: { configured: connection.configured === true, status: connection.status }, booking: { mode: availability.available ? 'live_quotes' : tenant.businessProfile?.reservationUrl ? 'external_link' : 'manual_requests', url: tenant.businessProfile?.reservationUrl || '', liveInventory: availability.available === true, readOnly: true, provider: availability.available ? availability.provider : null }, checkout: { available: false, reason: 'A emissão depende de uma integração homologada e liberada para o estabelecimento.' } };
+    return { ai: aiState, whatsapp: whatsappState, booking: { mode: availability.available ? 'live_quotes' : tenant.businessProfile?.reservationUrl ? 'external_link' : 'manual_requests', url: tenant.businessProfile?.reservationUrl || '', liveInventory: availability.available === true, readOnly: true, provider: availability.available ? availability.provider : null }, checkout: { available: false, reason: 'A emissão depende de uma integração homologada e liberada para o estabelecimento.' } };
   };
   const entity = (tid, id, user) => ({ id, tenantId: tid, createdAt: at(), updatedAt: at(), createdBy: user.uid, updatedBy: user.uid });
   const service = {
@@ -150,8 +155,18 @@ export function createTenantWorkspaceService({ repository, ai, pms, experiences,
       return { tenant: { id: tenant.id, name: tenant.name }, period: { from, to, timeZone: 'America/Sao_Paulo' }, metrics: { leads: selectedLeads.length, conversations: selectedConversations.length, openRequests: selectedRequests.filter(value => ['requested', 'contacted'].includes(value.status)).length, confirmedExternalRequests: selectedRequests.filter(value => value.status === 'confirmed_externally').length, properties: properties.filter(value => value.status === 'active').length, manualInventory: properties.filter(value => value.status === 'active').reduce((sum, value) => sum + value.inventory, 0) }, series, readiness: await readiness(tenant), leadStages: Object.fromEntries(['new', 'contacted', 'qualified', 'won', 'lost'].map(stage => [stage, selectedLeads.filter(value => value.stage === stage).length])), generatedAt: at() };
     },
     async preview(actor, tid, raw) { const { user, tenant } = await access(actor, tid, 'ia', true); fields(raw, ['message', 'requestId']); if (!ai?.preview) throw failure('Assistente não configurada.', 'tenant_ai_unavailable', 503); return ai.preview({ user, tenant, message: text(raw, 'message', 1000, true), requestId: assertId(raw.requestId) }); },
-    async whatsappStatus(actor, tid) { await access(actor, tid, 'whatsapp'); return { connection: whatsapp?.status ? await whatsapp.status(tid) : { configured: false, status: 'not_configured', qrDataUrl: null, phoneMasked: '', lastError: 'Conexão por cliente aguardando habilitação.' } }; },
-    async connectWhatsApp(actor, tid, raw, disconnect = false) { await access(actor, tid, 'whatsapp', true); fields(raw, ['confirm']); if (raw.confirm !== true) throw invalid('Confirme a alteração da conexão.'); if (!whatsapp) throw failure('Conexão por cliente indisponível.', 'tenant_whatsapp_unavailable', 503); await whatsapp[disconnect ? 'disconnect' : 'connect'](tid); return service.whatsappStatus(actor, tid); },
+    async whatsappStatus(actor, tid) { await access(actor, tid, 'whatsapp'); const connection = whatsapp?.status ? await whatsapp.status(tid) : { configured: false, status: 'not_configured', qrDataUrl: null, phoneMasked: '', lastError: 'Conexão por cliente aguardando habilitação.' }, policy = connection.policy || await tenantWhatsAppPolicy(repository, tid); return { connection: { ...connection, ...(!policy.partnerActive || !policy.businessAccountConfirmed ? { qrDataUrl: null } : {}), policy } }; },
+    async connectWhatsApp(actor, tid, raw, disconnect = false) {
+      const { user } = await access(actor, tid, 'whatsapp', true); fields(raw, disconnect ? ['confirm'] : ['confirm', 'businessAccount']);
+      if (raw.confirm !== true) throw invalid('Confirme a alteração da conexão.');
+      if (!whatsapp) throw failure('Conexão por cliente indisponível.', 'tenant_whatsapp_unavailable', 503);
+      if (!disconnect) {
+        requirePartnerWhatsApp(await tenantWhatsAppPolicy(repository, tid), false);
+        if (raw.businessAccount !== true) throw failure('O agente exige WhatsApp Business. Confirme o aplicativo utilizado pelo número da empresa.', 'tenant_whatsapp_business_required', 422);
+        await update(user, tid, 'whatsapp-settings', BUSINESS_ACCOUNT_RECORD, 'whatsapp', previous => ({ ...entity(tid, BUSINESS_ACCOUNT_RECORD, user), ...previous, accountType: 'whatsapp_business', confirmedAt: at(), confirmedBy: user.uid, updatedAt: at(), updatedBy: user.uid }), true);
+      }
+      await whatsapp[disconnect ? 'disconnect' : 'connect'](tid); return service.whatsappStatus(actor, tid);
+    },
   };
   return service;
 }
