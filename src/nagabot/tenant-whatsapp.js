@@ -64,7 +64,7 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
         await signal();presence=timers.setInterval(()=>void signal(),8000);presence?.unref?.();
       }
       const history=conversation.messages.slice(0,-1).slice(-6).map(value=>({role:value.role==='user'?'user':'assistant',content:value.text.slice(0,2000)}));
-      const answer=await ai.respond({tenantId:tid,message:event.text,requestId:mid,history});
+      const answer=await ai.respond({tenantId:tid,message:event.text,requestId:mid,history,conversationId:cid});
       if(typeof answer?.reply==='string'&&answer.reply.trim()){
         let reply=answer.reply;
         if(behavior?.greeting&&history.length===0)reply=behavior.greeting+'\n\n'+reply;

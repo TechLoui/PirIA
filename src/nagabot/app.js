@@ -18,6 +18,7 @@ import { createSerraCheckoutService } from './serra-checkout.js';
 import { createSerraAssistantRouter } from './serra-assistant.js';
 import { createSerraConnectionService } from './serra-connection.js';
 import { createSerraInlineBooking } from './serra-inline-booking.js';
+import {createSerraContinuation} from './serra-continuation.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -59,7 +60,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
   const partnerMetrics = createPartnerMetricsService({ repository });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, experiences, knowledge: ambassadors, metrics: partnerMetrics });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: ambassadors, metrics: partnerMetrics });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
