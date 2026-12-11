@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": 1796974396,
+  "fetchedAt": 1796994106,
   "businesses": [
     {
       "id": "geo-1083dd704e4f5c7c9c28",
@@ -5022,6 +5022,24 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://media.omnibees.com/Images/22120/Property/600x400/1668358.jpg",
+          "caption": "Fachada de Águas Vivas Hotel Fazenda",
+          "sourceUrl": "https://book.omnibees.com/chain/3116/hotel/22120",
+          "attribution": "Águas Vivas Hotel Fazenda · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://media.omnibees.com/Images/22120/Property/600x400/1668360.jpg",
+          "caption": "Ambiente divulgado por Águas Vivas Hotel Fazenda",
+          "sourceUrl": "https://book.omnibees.com/chain/3116/hotel/22120",
+          "attribution": "Águas Vivas Hotel Fazenda · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -9887,7 +9905,26 @@
         "estacionamento",
         "bairro do Carmo"
       ],
-      "photos": [],
+      "photos": [
+        {
+          "url": "https://irp.cdn-website.com/c154f70f/dms3rep/multi/opt/Rede+Social-1920w.jpg",
+          "caption": "Ambiente divulgado por Ananda Pousada e Spa",
+          "sourceUrl": "https://www.anandapousadaespa.com.br/",
+          "attribution": "Ananda Pousada e Spa · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/c154f70f/dms3rep/multi/opt/PousadaAnanda-93+copiar-1920w.jpg",
+          "caption": "Ambiente divulgado por Ananda Pousada e Spa",
+          "sourceUrl": "https://www.anandapousadaespa.com.br/",
+          "attribution": "Ananda Pousada e Spa · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        }
+      ],
       "verificationStatus": "unverified",
       "isPartner": false,
       "isFeatured": false,
@@ -10991,6 +11028,15 @@
         {
           "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/products/img_4450-7962a2cc872c2c6c0617968239116545-480-0.webp",
           "caption": "Produtos de Angico Cerâmicas",
+          "sourceUrl": "https://angicoceramicas.com.br/",
+          "attribution": "Angico Cerâmicas · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://dcdn-us.mitiendanube.com/stores/006/263/167/themes/common/logo-1675488038-1748462419-a605d4c61bf32a999be1e2c1d76b8b181748462419-640-0.webp",
+          "caption": "Logotipo de Angico Cerâmicas",
           "sourceUrl": "https://angicoceramicas.com.br/",
           "attribution": "Angico Cerâmicas · site do estabelecimento",
           "reviewStatus": "approved",
@@ -13806,7 +13852,7 @@
       "website": "https://aquinoturismo.com.br/",
       "instagram": "https://www.instagram.com/aquinoturismooficial/",
       "phone": "+55 62 99150-2688",
-      "whatsapp": "",
+      "whatsapp": "+5562991502688",
       "mapsUrl": "https://maps.google.com/?cid=11138528525377502483",
       "location": null,
       "googlePlaceId": "",
@@ -13814,7 +13860,7 @@
         {
           "url": "https://aquinoturismo.com.br/",
           "title": "Aquino Turismo — site oficial",
-          "checkedAt": "2026-12-02"
+          "checkedAt": "2026-12-11"
         },
         {
           "url": "https://visitepirenopolis.com.br/experiencias-turisticas/",
@@ -13848,6 +13894,51 @@
         {
           "url": "https://cdn.paytour.com.br/assets/images/logos/logo-5e10a9b5a20d8d36797e11fea5544ad0ada80e58.png?v=1796860984",
           "caption": "Logotipo de Aquino Turismo",
+          "sourceUrl": "https://aquinoturismo.com.br/",
+          "attribution": "Aquino Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/list_b6b829af9b471872d8e9aaa31a29efa2/20241126_123131_optimized.webp",
+          "caption": "Experiência divulgada por Aquino Turismo",
+          "sourceUrl": "https://aquinoturismo.com.br/",
+          "attribution": "Aquino Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.paytour.com.br/assets/images/logos/logo-thumbnail-5e10a9b5a20d8d36797e11fea5544ad0ada80e58.png",
+          "caption": "Logotipo de Aquino Turismo",
+          "sourceUrl": "https://aquinoturismo.com.br/",
+          "attribution": "Aquino Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/list_43c524078060908aaa2bc14c70923360/20230607_101905.jpg",
+          "caption": "Experiência divulgada por Aquino Turismo",
+          "sourceUrl": "https://aquinoturismo.com.br/",
+          "attribution": "Aquino Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/list_9222fea7f7bbd21dc631ca0aa1d6edcd/20230518_174720_optimized.webp",
+          "caption": "Experiência divulgada por Aquino Turismo",
+          "sourceUrl": "https://aquinoturismo.com.br/",
+          "attribution": "Aquino Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.paytour.com.br/assets/images/passeios-2502327/list_64da4d45b248ae52a5063e29d9b47925/20231111_103421_optimized.webp",
+          "caption": "Experiência divulgada por Aquino Turismo",
           "sourceUrl": "https://aquinoturismo.com.br/",
           "attribution": "Aquino Turismo · site do estabelecimento",
           "reviewStatus": "approved",
@@ -15808,6 +15899,15 @@
         {
           "url": "https://dcdn-us.mitiendanube.com/stores/007/588/573/products/5e9e4ae9-c9d3-4b0f-9546-1e1aa3a72288-68d74a224cbab8fd6a17808518071368-480-0.webp",
           "caption": "Produtos de Artesanato Pirenópolis",
+          "sourceUrl": "https://artesanatopirenopolis.com.br/",
+          "attribution": "Artesanato Pirenópolis · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://dcdn-us.mitiendanube.com/stores/007/588/573/themes/common/logo-1577539472779072207-1776728896-2a02f41a2261e748f443bd19473863621776728896-480-0.webp",
+          "caption": "Logotipo de Artesanato Pirenópolis",
           "sourceUrl": "https://artesanatopirenopolis.com.br/",
           "attribution": "Artesanato Pirenópolis · site do estabelecimento",
           "reviewStatus": "approved",
@@ -19143,6 +19243,42 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://ayvu.com.br/img/capa.webp?v=7f659ecd",
+          "caption": "Ambiente divulgado por AYVÚ Recanto",
+          "sourceUrl": "https://ayvu.com.br/",
+          "attribution": "AYVÚ Recanto · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://ayvu.com.br/img/suite-verde.webp?v=458b0562",
+          "caption": "Ambiente divulgado por AYVÚ Recanto",
+          "sourceUrl": "https://ayvu.com.br/",
+          "attribution": "AYVÚ Recanto · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://ayvu.com.br/img/piscina-redes.webp?v=1e486edd",
+          "caption": "Ambiente divulgado por AYVÚ Recanto",
+          "sourceUrl": "https://ayvu.com.br/",
+          "attribution": "AYVÚ Recanto · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://ayvu.com.br/img/pool-gourmet.webp?v=6f231e67",
+          "caption": "Ambiente divulgado por AYVÚ Recanto",
+          "sourceUrl": "https://ayvu.com.br/",
+          "attribution": "AYVÚ Recanto · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -21136,6 +21272,33 @@
         {
           "url": "https://baruhotelspa.com.br/assets/images/layout/acomodacoes-jequitiba-exterior.jpg",
           "caption": "Fachada de Baru Hotel Spa",
+          "sourceUrl": "https://baruhotelspa.com.br/",
+          "attribution": "Baru Hotel Spa · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://baruhotelspa.com.br/assets/images/layout/acomodacoes-candeia-suite.jpg",
+          "caption": "Ambiente divulgado por Baru Hotel Spa",
+          "sourceUrl": "https://baruhotelspa.com.br/",
+          "attribution": "Baru Hotel Spa · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://baruhotelspa.com.br/assets/images/layout/bem-estar-restaurante-araticum.jpg",
+          "caption": "Ambiente divulgado por Baru Hotel Spa",
+          "sourceUrl": "https://baruhotelspa.com.br/",
+          "attribution": "Baru Hotel Spa · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://baruhotelspa.com.br/assets/images/layout/bem-estar-bares-taruma-murici.jpg",
+          "caption": "Ambiente divulgado por Baru Hotel Spa",
           "sourceUrl": "https://baruhotelspa.com.br/",
           "attribution": "Baru Hotel Spa · site do estabelecimento",
           "reviewStatus": "approved",
@@ -24468,6 +24631,33 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/nsplsh_b970973f612f42baa0a99c2f232446d3~mv2.jpg/v1/fill/w_292,h_390,fp_0.50_0.50,q_90,enc_avif,quality_auto/nsplsh_b970973f612f42baa0a99c2f232446d3~mv2.webp",
+          "caption": "Produtos divulgados por Brisa Aquarelas",
+          "sourceUrl": "https://www.brisaaquarelas.com/",
+          "attribution": "Brisa Aquarelas · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/b48be6_4ec5f1301fb94d9d9afeb3d45cb2c55b%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/b48be6_4ec5f1301fb94d9d9afeb3d45cb2c55b%7Emv2.jpg",
+          "caption": "Produtos divulgados por Brisa Aquarelas",
+          "sourceUrl": "https://www.brisaaquarelas.com/",
+          "attribution": "Brisa Aquarelas · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/nsplsh_af349d51e39d4b72a80ac1f3ed4e10f9~mv2.jpg/v1/fill/w_292,h_390,fp_0.50_0.50,q_90,enc_avif,quality_auto/nsplsh_af349d51e39d4b72a80ac1f3ed4e10f9~mv2.webp",
+          "caption": "Produtos divulgados por Brisa Aquarelas",
+          "sourceUrl": "https://www.brisaaquarelas.com/",
+          "attribution": "Brisa Aquarelas · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -26559,7 +26749,7 @@
       "city": "Pirenópolis",
       "state": "GO",
       "website": "https://www.cabanaenergia.com.br/",
-      "instagram": "",
+      "instagram": "https://www.instagram.com/cabanaenergia/",
       "phone": "+55 62 99315-8780",
       "whatsapp": "+5562993158780",
       "mapsUrl": "",
@@ -26574,7 +26764,7 @@
         {
           "url": "https://www.cabanaenergia.com.br/",
           "title": "Site do estabelecimento · imagem revisada",
-          "checkedAt": "2026-12-10"
+          "checkedAt": "2026-12-11"
         }
       ],
       "verifiedAt": "",
@@ -26593,6 +26783,33 @@
         {
           "url": "https://static.wixstatic.com/media/52ad31_dca1c9c7a8e94ae0834e33459faa91ad~mv2.jpg/v1/fill/w_288,h_384,q_90,enc_avif,quality_auto/52ad31_dca1c9c7a8e94ae0834e33459faa91ad~mv2.jpg",
           "caption": "Imagem de apresentação de Cabana Energia",
+          "sourceUrl": "https://www.cabanaenergia.com.br/",
+          "attribution": "Cabana Energia · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/52ad31_2331cdca19e94e50a094494e71ebea13~mv2.jpg/v1/fill/w_287,h_384,q_90,enc_avif,quality_auto/52ad31_2331cdca19e94e50a094494e71ebea13~mv2.jpg",
+          "caption": "Ambiente divulgado por Cabana Energia",
+          "sourceUrl": "https://www.cabanaenergia.com.br/",
+          "attribution": "Cabana Energia · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/52ad31_9dc82ad59b874608b0a2c98fef09ffc3~mv2.jpg/v1/fill/w_288,h_384,q_90,enc_avif,quality_auto/52ad31_9dc82ad59b874608b0a2c98fef09ffc3~mv2.jpg",
+          "caption": "Ambiente divulgado por Cabana Energia",
+          "sourceUrl": "https://www.cabanaenergia.com.br/",
+          "attribution": "Cabana Energia · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/52ad31_3481ccc5c79c4e9a9e8eb9b74d951557~mv2.png/v1/fill/w_288,h_384,q_90,enc_avif,quality_auto/52ad31_3481ccc5c79c4e9a9e8eb9b74d951557~mv2.png",
+          "caption": "Ambiente divulgado por Cabana Energia",
           "sourceUrl": "https://www.cabanaenergia.com.br/",
           "attribution": "Cabana Energia · site do estabelecimento",
           "reviewStatus": "approved",
@@ -27825,6 +28042,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://www.cachoeiradasararas.com.br/logo_cda.png?dpl=dpl_7ynaCQZwsS34C1hcU8yZxn75YR9i",
+          "caption": "Logotipo de Cachoeira das Araras (versão branca)",
+          "sourceUrl": "https://www.cachoeiradasararas.com.br/",
+          "attribution": "Cachoeira das Araras · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -28482,6 +28708,15 @@
         {
           "url": "https://cachoeiradorosario.com.br/cachoeiradorosario/img/cachoeira-do-rosario-logo-cachoeira-do-rosario-pirenopolis-goias-67dc8e999e95d_0.webp",
           "caption": "Logotipo de Cachoeira do Rosário (versão branca)",
+          "sourceUrl": "https://cachoeiradorosario.com.br/",
+          "attribution": "Cachoeira do Rosário · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://cachoeiradorosario.com.br/cachoeiradorosario/img/480px/cachoeira-do-rosario-destaque-cachoeira-do-rosario-pirenopolis-goias-67dc93c756734_0.webp",
+          "caption": "Ambiente divulgado por Cachoeira do Rosário",
           "sourceUrl": "https://cachoeiradorosario.com.br/",
           "attribution": "Cachoeira do Rosário · site do estabelecimento",
           "reviewStatus": "approved",
@@ -29435,6 +29670,15 @@
         "restaurante"
       ],
       "photos": [
+        {
+          "url": "https://cachoeirasaojorge.com.br/wp-content/uploads/2021/05/cachoeira_saojorge_pirenopolis_.png",
+          "caption": "Logotipo de Cachoeira São Jorge",
+          "sourceUrl": "https://cachoeirasaojorge.com.br/",
+          "attribution": "Cachoeira São Jorge · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
         {
           "url": "https://cachoeirasaojorge.com.br/wp-content/uploads/2021/05/cachoeira_saojorge_pirenopolis.png",
           "caption": "Logotipo de Cachoeira São Jorge",
@@ -31410,6 +31654,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://caminhodecoracoralina.com.br/wp-content/uploads/elementor/thumbs/Logo-Caminho-de-Cora-8-Cidades-qdtgl1entw1norprrxobvu7bwd4vaemmfc03lejdo6.webp",
+          "caption": "Logotipo de Caminho de Cora Coralina — trechos de Pirenópolis",
+          "sourceUrl": "https://caminhodecoracoralina.com.br/",
+          "attribution": "Caminho de Cora Coralina — trechos de Pirenópolis · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -32294,6 +32547,24 @@
         {
           "url": "https://static.wixstatic.com/media/713fcf_e04286811cdc4df1b74ec8a3e844efc2%7Emv2.png/v1/fit/w_2500,h_1330,al_c/713fcf_e04286811cdc4df1b74ec8a3e844efc2%7Emv2.png",
           "caption": "Logotipo de Canto dos Pireneus",
+          "sourceUrl": "https://www.cantodospireneus.com.br/",
+          "attribution": "Canto dos Pireneus · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/713fcf_e1e54ab60bcf46278a3ae84445f3167e~mv2.jpg/v1/crop/x_0,y_0,w_1145,h_2096/fill/w_111,h_203,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YVG_0747.jpg",
+          "caption": "Ambiente divulgado por Canto dos Pireneus",
+          "sourceUrl": "https://www.cantodospireneus.com.br/",
+          "attribution": "Canto dos Pireneus · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/713fcf_e1e54ab60bcf46278a3ae84445f3167e~mv2.jpg/v1/crop/x_2432,y_1028,w_1387,h_2988/fill/w_128,h_276,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/YVG_0747.jpg",
+          "caption": "Ambiente divulgado por Canto dos Pireneus",
           "sourceUrl": "https://www.cantodospireneus.com.br/",
           "attribution": "Canto dos Pireneus · site do estabelecimento",
           "reviewStatus": "approved",
@@ -41736,6 +42007,33 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://casastudart.com.br/wp-content/uploads/2026/11/bf-03-dueto-fumaca-catalogo-800x800.png",
+          "caption": "Produtos divulgados por Casa Studart Cachaçaria",
+          "sourceUrl": "https://casastudart.com.br/",
+          "attribution": "Casa Studart Cachaçaria · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://casastudart.com.br/wp-content/uploads/2026/11/barao-do-cerrado-catalogo-adega-800x800.png",
+          "caption": "Produtos divulgados por Casa Studart Cachaçaria",
+          "sourceUrl": "https://casastudart.com.br/",
+          "attribution": "Casa Studart Cachaçaria · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://casastudart.com.br/wp-content/uploads/2026/11/barao-do-cerrado-transparente.png",
+          "caption": "Produtos divulgados por Casa Studart Cachaçaria",
+          "sourceUrl": "https://casastudart.com.br/",
+          "attribution": "Casa Studart Cachaçaria · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -42543,6 +42841,24 @@
           "provider": "official_website"
         },
         {
+          "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/masterplus-7-2304w.jpg",
+          "caption": "Ambiente divulgado por CasaGrande Pousada",
+          "sourceUrl": "https://www.casagrandepousada.com.br/",
+          "attribution": "CasaGrande Pousada · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/12.9-99886e93-2304w.jpg",
+          "caption": "Fachada de CasaGrande Pousada",
+          "sourceUrl": "https://www.casagrandepousada.com.br/",
+          "attribution": "CasaGrande Pousada · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
           "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/logomarca-2023-a7ef7c8a-254w.png",
           "caption": "Logotipo de CasaGrande Pousada",
           "sourceUrl": "https://www.casagrandepousada.com.br/",
@@ -42554,6 +42870,33 @@
         {
           "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/12.9-99886e93-1920w.jpg",
           "caption": "Fachada de CasaGrande Pousada",
+          "sourceUrl": "https://www.casagrandepousada.com.br/",
+          "attribution": "CasaGrande Pousada · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/banner-6-1920w.jpg",
+          "caption": "Ambiente divulgado por CasaGrande Pousada",
+          "sourceUrl": "https://www.casagrandepousada.com.br/",
+          "attribution": "CasaGrande Pousada · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/banner+3-1920w.jpg",
+          "caption": "Ambiente divulgado por CasaGrande Pousada",
+          "sourceUrl": "https://www.casagrandepousada.com.br/",
+          "attribution": "CasaGrande Pousada · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/60f507d7/dms3rep/multi/opt/IMG_3649-c0b5b5e6-814w.jpg",
+          "caption": "Ambiente divulgado por CasaGrande Pousada",
           "sourceUrl": "https://www.casagrandepousada.com.br/",
           "attribution": "CasaGrande Pousada · site do estabelecimento",
           "reviewStatus": "approved",
@@ -48608,6 +48951,24 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/74052cf1/dms3rep/multi/opt/LOGO1-320h.png",
+          "caption": "Logotipo de Chalés na Roça",
+          "sourceUrl": "https://www.chalesnaroca.com.br/",
+          "attribution": "Chalés na Roça · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/74052cf1/dms3rep/multi/opt/Casal+fogueira-1920w.jpeg",
+          "caption": "Experiência divulgada por Chalés na Roça",
+          "sourceUrl": "https://www.chalesnaroca.com.br/",
+          "attribution": "Chalés na Roça · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -48842,6 +49203,15 @@
       "photos": [
         {
           "url": "https://chalesterraviva.com/wp-content/uploads/2026/04/cropped-logo-qecozi9dkyldzyqziq169sgwi5wlmae18qovcxoa04bb-1-150x85.png",
+          "caption": "Logotipo de CHALÉS TERRAVIVA (versão branca)",
+          "sourceUrl": "https://chalesterraviva.com/",
+          "attribution": "CHALÉS TERRAVIVA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://chalesterraviva.com/wp-content/uploads/2026/03/cropped-logo-qecozi9dkyldzyqziq169sgwi5wlmae18qovcxoa04bb.png",
           "caption": "Logotipo de CHALÉS TERRAVIVA (versão branca)",
           "sourceUrl": "https://chalesterraviva.com/",
           "attribution": "CHALÉS TERRAVIVA · site do estabelecimento",
@@ -64755,6 +65125,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://dralucianaodontologia.com.br/wp-content/uploads/2024/01/Thumbnail.png",
+          "caption": "Logotipo de Dra. Luciana Figueiredo — Odontologia",
+          "sourceUrl": "https://dralucianaodontologia.com.br/",
+          "attribution": "Dra. Luciana Figueiredo — Odontologia · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -74720,6 +75099,42 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/7b7702f0/dms3rep/multi/opt/Casamento+Pirenopolis+Alter+Real+%288%29-2304w.jpg",
+          "caption": "Experiência divulgada por Estalagem Alter Real",
+          "sourceUrl": "https://www.estalagemalterreal.com/",
+          "attribution": "Estalagem Alter Real · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com//7b7702f0/dms3rep/multi/opt/Pousada_em_Pirenopolis6-1920w.jpg",
+          "caption": "Ambiente divulgado por Estalagem Alter Real",
+          "sourceUrl": "https://www.estalagemalterreal.com/",
+          "attribution": "Estalagem Alter Real · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com//7b7702f0/dms3rep/multi/opt/Pousada_em_Pirenopolis5-1920w.jpg",
+          "caption": "Ambiente divulgado por Estalagem Alter Real",
+          "sourceUrl": "https://www.estalagemalterreal.com/",
+          "attribution": "Estalagem Alter Real · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com//7b7702f0/dms3rep/multi/opt/Pousada_em_Pirenopolis3-1920w.jpg",
+          "caption": "Ambiente divulgado por Estalagem Alter Real",
+          "sourceUrl": "https://www.estalagemalterreal.com/",
+          "attribution": "Estalagem Alter Real · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -76318,6 +76733,15 @@
         {
           "url": "https://experimentepiri.com.br/wp-content/uploads/2025/05/2.webp",
           "caption": "Experiência divulgada por Experimente Piri Turismo",
+          "sourceUrl": "https://experimentepiri.com.br/",
+          "attribution": "Experimente Piri Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://experimentepiri.com.br/wp-content/uploads/2024/03/LOGO-Experimente-Piri-Branca-2.png",
+          "caption": "Logotipo de Experimente Piri Turismo (versão branca)",
           "sourceUrl": "https://experimentepiri.com.br/",
           "attribution": "Experimente Piri Turismo · site do estabelecimento",
           "reviewStatus": "approved",
@@ -106318,6 +106742,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://juaryeletrocar.com.br/wp-content/uploads/2025/03/logo_juary_site_.png",
+          "caption": "Logotipo de Juary Eletrocar (versão branca)",
+          "sourceUrl": "https://juaryeletrocar.com.br/",
+          "attribution": "Juary Eletrocar · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -123895,6 +124328,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://marinhopirenopolis.com.br/assets/img/drink.jpg",
+          "caption": "Ambiente divulgado por Marinho Restaurante",
+          "sourceUrl": "https://marinhopirenopolis.com.br/",
+          "attribution": "Marinho Restaurante · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -126202,6 +126644,15 @@
         {
           "url": "https://static.wixstatic.com/media/a43224_8d6420a7650a43429ff50bb8b9aed358~mv2.jpg",
           "caption": "Logotipo de ME Joia Artesanal em Prata e Cerâmica",
+          "sourceUrl": "https://mejoiaceramica.wixsite.com/mejoias",
+          "attribution": "ME Joia Artesanal em Prata e Cerâmica · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/a43224_c3550638a4c34beb946e4d7e1848675c%7Emv2.jpg/v1/fit/w_2500,h_1330,al_c/a43224_c3550638a4c34beb946e4d7e1848675c%7Emv2.jpg",
+          "caption": "Produtos divulgados por ME Joia Artesanal em Prata e Cerâmica",
           "sourceUrl": "https://mejoiaceramica.wixsite.com/mejoias",
           "attribution": "ME Joia Artesanal em Prata e Cerâmica · site do estabelecimento",
           "reviewStatus": "approved",
@@ -130544,6 +130995,15 @@
         },
         {
           "url": "https://morroalto.tur.br/public/images/cachoeiradoabade/abade1.jpg",
+          "caption": "Experiência divulgada por Morro Alto Turismo",
+          "sourceUrl": "https://morroalto.tur.br/",
+          "attribution": "Morro Alto Turismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://morroalto.tur.br/public/images/atrativos/rosario/DSCN2308.JPG",
           "caption": "Experiência divulgada por Morro Alto Turismo",
           "sourceUrl": "https://morroalto.tur.br/",
           "attribution": "Morro Alto Turismo · site do estabelecimento",
@@ -139639,8 +140099,8 @@
       "city": "Pirenópolis",
       "state": "GO",
       "website": "",
-      "instagram": "",
-      "phone": "",
+      "instagram": "https://www.instagram.com/pedicafe/",
+      "phone": "+556233313410",
       "whatsapp": "",
       "mapsUrl": "",
       "location": null,
@@ -139665,6 +140125,11 @@
           "url": "https://docs.overturemaps.org/guides/places/",
           "title": "Overture Maps Foundation; meta · CDLA-Permissive-2.0",
           "checkedAt": "2026-12-02"
+        },
+        {
+          "url": "https://visitepirenopolis.com.br/turismo-gastronomico/",
+          "title": "Pé di Café · canais públicos na fonte consultada",
+          "checkedAt": "2026-12-11"
         }
       ],
       "verifiedAt": "2026-12-02",
@@ -143694,6 +144159,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://www.pirilounge.com.br/images/logo/thumb.png",
+          "caption": "Logotipo de Piri Lounge",
+          "sourceUrl": "https://www.pirilounge.com.br/",
+          "attribution": "Piri Lounge · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -144326,6 +144800,15 @@
         },
         {
           "url": "https://piriadventure.com.br/wp-content/themes/piriadventure-kimi/images/og-image.jpg",
+          "caption": "Experiência divulgada por PiriAdventure",
+          "sourceUrl": "https://piriadventure.com.br/",
+          "attribution": "PiriAdventure · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piriadventure.com.br/wp-content/uploads/2026/03/cachoeira-real-800x450.jpg",
           "caption": "Experiência divulgada por PiriAdventure",
           "sourceUrl": "https://piriadventure.com.br/",
           "attribution": "PiriAdventure · site do estabelecimento",
@@ -147560,6 +148043,42 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://pousadaalcastello.com.br/sitenovo/wp-content/uploads/2021/08/GIULIETTA_QUARTO_DECORADO_CASTELLO.jpg",
+          "caption": "Ambiente divulgado por Pousada Al Castello de Giulietta e Romeo",
+          "sourceUrl": "https://pousadaalcastello.com.br/sitenovo/",
+          "attribution": "Pousada Al Castello de Giulietta e Romeo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadaalcastello.com.br/sitenovo/wp-content/uploads/2021/08/CASTELLO_BELA.jpg",
+          "caption": "Ambiente divulgado por Pousada Al Castello de Giulietta e Romeo",
+          "sourceUrl": "https://pousadaalcastello.com.br/sitenovo/",
+          "attribution": "Pousada Al Castello de Giulietta e Romeo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadaalcastello.com.br/sitenovo/wp-content/uploads/2017/09/pousadas-em-pirenopolis.go_.jpg",
+          "caption": "Ambiente divulgado por Pousada Al Castello de Giulietta e Romeo",
+          "sourceUrl": "https://pousadaalcastello.com.br/sitenovo/",
+          "attribution": "Pousada Al Castello de Giulietta e Romeo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadaalcastello.com.br/sitenovo/wp-content/uploads/2017/10/pousada-em-pirenopolis.jpg",
+          "caption": "Ambiente divulgado por Pousada Al Castello de Giulietta e Romeo",
+          "sourceUrl": "https://pousadaalcastello.com.br/sitenovo/",
+          "attribution": "Pousada Al Castello de Giulietta e Romeo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -148254,6 +148773,42 @@
         {
           "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/10/LOGO-HORIZONTAL-01-1024x322.png",
           "caption": "Logotipo de Pousada Arvoredo (versão branca)",
+          "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+          "attribution": "Pousada Arvoredo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/10/LOGO-HORIZONTAL-04-1-scaled.png",
+          "caption": "Marca do Grupo Arvoredo · página da Pousada Arvoredo",
+          "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+          "attribution": "Pousada Arvoredo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Superior-5-768x576.jpg",
+          "caption": "Ambiente divulgado por Pousada Arvoredo",
+          "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+          "attribution": "Pousada Arvoredo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/10/CASAL-TERREO-2-768x576.jpg",
+          "caption": "Ambiente divulgado por Pousada Arvoredo",
+          "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
+          "attribution": "Pousada Arvoredo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://arvoredogrupo.com.br/wp-content/uploads/2025/12/Suite-Familia-6-768x576.jpg",
+          "caption": "Ambiente divulgado por Pousada Arvoredo",
           "sourceUrl": "https://arvoredogrupo.com.br/a-pousada/",
           "attribution": "Pousada Arvoredo · site do estabelecimento",
           "reviewStatus": "approved",
@@ -149449,8 +150004,8 @@
       "city": "Pirenópolis",
       "state": "GO",
       "website": "",
-      "instagram": "",
-      "phone": "",
+      "instagram": "https://www.instagram.com/casaraovilladoimperio/",
+      "phone": "+556233312662",
       "whatsapp": "",
       "mapsUrl": "",
       "location": null,
@@ -149460,6 +150015,11 @@
           "url": "https://www.acharei.com.br/go/pirenopolis/empresas/viagem_e_turismo?pagina=5",
           "title": "Acharei · diretório",
           "checkedAt": "2026-12-10"
+        },
+        {
+          "url": "https://visitepirenopolis.com.br/hoteis-e-pousadas/",
+          "title": "Pousada Casarão Villa do Império Hotel Boutique · canais públicos na fonte consultada",
+          "checkedAt": "2026-12-11"
         }
       ],
       "verifiedAt": "",
@@ -149533,6 +150093,51 @@
         {
           "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/01.webp",
           "caption": "Fachada de POUSADA CASCATA DE PEDRA",
+          "sourceUrl": "https://pousadacascatadepedra.com.br/",
+          "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/03.webp",
+          "caption": "Ambiente divulgado por POUSADA CASCATA DE PEDRA",
+          "sourceUrl": "https://pousadacascatadepedra.com.br/",
+          "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/02.webp",
+          "caption": "Ambiente divulgado por POUSADA CASCATA DE PEDRA",
+          "sourceUrl": "https://pousadacascatadepedra.com.br/",
+          "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/04-1.webp",
+          "caption": "Ambiente divulgado por POUSADA CASCATA DE PEDRA",
+          "sourceUrl": "https://pousadacascatadepedra.com.br/",
+          "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/03-1.webp",
+          "caption": "Ambiente divulgado por POUSADA CASCATA DE PEDRA",
+          "sourceUrl": "https://pousadacascatadepedra.com.br/",
+          "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadacascatadepedra.com.br/wp-content/uploads/2023/10/02-1.webp",
+          "caption": "Ambiente divulgado por POUSADA CASCATA DE PEDRA",
           "sourceUrl": "https://pousadacascatadepedra.com.br/",
           "attribution": "POUSADA CASCATA DE PEDRA · site do estabelecimento",
           "reviewStatus": "approved",
@@ -150897,6 +151502,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://pousadadoladodela.com.br/wp-content/uploads/2024/10/Pousada_do_Lado_de_La_-_Logo-1024x565.png",
+          "caption": "Logotipo de Pousada Do Lado de Lá",
+          "sourceUrl": "https://pousadadoladodela.com.br/",
+          "attribution": "Pousada Do Lado de Lá · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -151132,6 +151746,15 @@
         {
           "url": "https://www.sescgo.com.br/wp-content/themes/sesc-go/assets/images/logo-header.png",
           "caption": "Marca institucional do Sesc, Fecomércio e Senac",
+          "sourceUrl": "https://www.sescgo.com.br/servicos/hospedagem/",
+          "attribution": "Pousada do SESC · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://www.sescgo.com.br/wp-content/themes/sesc-go/assets/images/logo-white.png",
+          "caption": "Marca institucional Sesc, Fecomércio e Senac · portal oficial (versão branca)",
           "sourceUrl": "https://www.sescgo.com.br/servicos/hospedagem/",
           "attribution": "Pousada do SESC · site do estabelecimento",
           "reviewStatus": "approved",
@@ -152645,6 +153268,33 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/fc8414_559beb7e70bc4596b4ee2cfed3da8a27~mv2.png/v1/fill/w_250,h_152,al_c,q_85,enc_avif,quality_auto/logo-branca-02.png",
+          "caption": "Logotipo de Pousada Flor de Piri",
+          "sourceUrl": "https://www.flordepiri.com.br/",
+          "attribution": "Pousada Flor de Piri · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/fc8414_0a73c4d6b64a4b588d722b17bd4fc7e1~mv2.jpg/v1/fill/w_403,h_334,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/suitestandard1_edited.jpg",
+          "caption": "Ambiente divulgado por Pousada Flor de Piri",
+          "sourceUrl": "https://www.flordepiri.com.br/",
+          "attribution": "Pousada Flor de Piri · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/fc8414_28b5030d4248408391b8709674f7d067~mv2.jpeg/v1/fit/w_480,h_483,q_90,enc_avif,quality_auto/fc8414_28b5030d4248408391b8709674f7d067~mv2.jpeg",
+          "caption": "Ambiente divulgado por Pousada Flor de Piri",
+          "sourceUrl": "https://www.flordepiri.com.br/",
+          "attribution": "Pousada Flor de Piri · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -152722,6 +153372,42 @@
         {
           "url": "https://lirp.cdn-website.com/106bad69/dms3rep/multi/opt/DJI_0340-1920w.jpg",
           "caption": "Imagem de apresentação de POUSADA FLORES DO CARMO",
+          "sourceUrl": "https://www.pousadafloresdocarmo.com.br/",
+          "attribution": "POUSADA FLORES DO CARMO · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/106bad69/dms3rep/multi/opt/IMG_3161-1920w.jpg",
+          "caption": "Ambiente divulgado por POUSADA FLORES DO CARMO",
+          "sourceUrl": "https://www.pousadafloresdocarmo.com.br/",
+          "attribution": "POUSADA FLORES DO CARMO · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/106bad69/dms3rep/multi/opt/logos+flroes+do+carmo+500x500+%281%29-223w.png",
+          "caption": "Logotipo de POUSADA FLORES DO CARMO",
+          "sourceUrl": "https://www.pousadafloresdocarmo.com.br/",
+          "attribution": "POUSADA FLORES DO CARMO · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/106bad69/dms3rep/multi/opt/Flores+do+Carmo+-+MOVIN+PROD.-008-1920w.jpg",
+          "caption": "Ambiente divulgado por POUSADA FLORES DO CARMO",
+          "sourceUrl": "https://www.pousadafloresdocarmo.com.br/",
+          "attribution": "POUSADA FLORES DO CARMO · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/106bad69/dms3rep/multi/opt/IMG_7960-1920w.jpg",
+          "caption": "Ambiente divulgado por POUSADA FLORES DO CARMO",
           "sourceUrl": "https://www.pousadafloresdocarmo.com.br/",
           "attribution": "POUSADA FLORES DO CARMO · site do estabelecimento",
           "reviewStatus": "approved",
@@ -152999,6 +153685,33 @@
         {
           "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/open-1920w.jpg",
           "caption": "Imagem de apresentação de Pousada Gold",
+          "sourceUrl": "https://www.goldpousada.com.br/",
+          "attribution": "Pousada Gold · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/pousada-gold-logo-173h.png",
+          "caption": "Logotipo de Pousada Gold",
+          "sourceUrl": "https://www.goldpousada.com.br/",
+          "attribution": "Pousada Gold · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/Vila-Andorinhas-25_TRATADA-1920w.jpg",
+          "caption": "Ambiente divulgado por Pousada Gold",
+          "sourceUrl": "https://www.goldpousada.com.br/",
+          "attribution": "Pousada Gold · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://irp.cdn-website.com/bc2ad601/dms3rep/multi/opt/Vila-Andorinhas-41_tratada-1920w.jpg",
+          "caption": "Ambiente divulgado por Pousada Gold",
           "sourceUrl": "https://www.goldpousada.com.br/",
           "attribution": "Pousada Gold · site do estabelecimento",
           "reviewStatus": "approved",
@@ -153896,7 +154609,35 @@
         "piscina",
         "estacionamento"
       ],
-      "photos": [],
+      "photos": [
+        {
+          "url": "https://pousadalara.com/img/g/70.webp",
+          "caption": "Fachada de POUSADA LARA",
+          "sourceUrl": "https://pousadalara.com/",
+          "attribution": "POUSADA LARA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalara.com/img/logo-marrom.png",
+          "caption": "Logotipo de POUSADA LARA",
+          "sourceUrl": "https://pousadalara.com/",
+          "attribution": "POUSADA LARA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalara.com/img/og/home.jpg",
+          "caption": "Ambiente divulgado por POUSADA LARA",
+          "sourceUrl": "https://pousadalara.com/",
+          "attribution": "POUSADA LARA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        }
+      ],
       "verificationStatus": "unverified",
       "isPartner": false,
       "isFeatured": false,
@@ -154074,6 +154815,42 @@
         {
           "url": "https://pousadalunazen.com.br/wp-content/uploads/elementor/thumbs/1-ruwn42aiz0cgaq4e6nqspceemahcrszc5hq55pdt1u.png",
           "caption": "Imagem de apresentação de POUSADA LUNA ZEN",
+          "sourceUrl": "https://pousadalunazen.com.br/",
+          "attribution": "POUSADA LUNA ZEN · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalunazen.com.br/wp-content/uploads/elementor/thumbs/3-ruwn4y91fdk79gtz01k424c2te3u1ii7lvwnh42f6a.png",
+          "caption": "Ambiente divulgado por POUSADA LUNA ZEN",
+          "sourceUrl": "https://pousadalunazen.com.br/",
+          "attribution": "POUSADA LUNA ZEN · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalunazen.com.br/wp-content/uploads/elementor/thumbs/2-ruwn4l3arp26qxd34vvc37nmhzwp1r1yw2rur8lxle.png",
+          "caption": "Ambiente divulgado por POUSADA LUNA ZEN",
+          "sourceUrl": "https://pousadalunazen.com.br/",
+          "attribution": "POUSADA LUNA ZEN · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalunazen.com.br/wp-content/uploads/elementor/thumbs/5-ruwn5xywn2x3ine37gzxovble17s60g0esp3pmlglu.png",
+          "caption": "Ambiente divulgado por POUSADA LUNA ZEN",
+          "sourceUrl": "https://pousadalunazen.com.br/",
+          "attribution": "POUSADA LUNA ZEN · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadalunazen.com.br/wp-content/uploads/elementor/thumbs/7-ruwn6wqxny8pg7zkke14r4jndagd2ta2vku2gv5w7m.png",
+          "caption": "Ambiente divulgado por POUSADA LUNA ZEN",
           "sourceUrl": "https://pousadalunazen.com.br/",
           "attribution": "POUSADA LUNA ZEN · site do estabelecimento",
           "reviewStatus": "approved",
@@ -155206,6 +155983,24 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapiripaim.com.br/wp-content/uploads/2024/11/areas-comuns-2-1024x704.webp",
+          "caption": "Fachada de Pousada Piri Paim",
+          "sourceUrl": "https://pousadapiripaim.com.br/",
+          "attribution": "Pousada Piri Paim · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapiripaim.com.br/wp-content/uploads/2024/10/cropped-Pousada-Piri-Paim-.png.webp",
+          "caption": "Logotipo de Pousada Piri Paim",
+          "sourceUrl": "https://pousadapiripaim.com.br/",
+          "attribution": "Pousada Piri Paim · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -155362,6 +156157,33 @@
         {
           "url": "https://www.pousadapollyana.com.br/img/foto-5.jpg",
           "caption": "Imagem de apresentação de POUSADA POLLYANA",
+          "sourceUrl": "https://www.pousadapollyana.com.br/",
+          "attribution": "POUSADA POLLYANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://www.pousadapollyana.com.br/img/foto-3.jpg",
+          "caption": "Ambiente divulgado por POUSADA POLLYANA",
+          "sourceUrl": "https://www.pousadapollyana.com.br/",
+          "attribution": "POUSADA POLLYANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://www.pousadapollyana.com.br/img/foto-4.jpg",
+          "caption": "Ambiente divulgado por POUSADA POLLYANA",
+          "sourceUrl": "https://www.pousadapollyana.com.br/",
+          "attribution": "POUSADA POLLYANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://www.pousadapollyana.com.br/img/foto-6.jpg",
+          "caption": "Ambiente divulgado por POUSADA POLLYANA",
           "sourceUrl": "https://www.pousadapollyana.com.br/",
           "attribution": "POUSADA POLLYANA · site do estabelecimento",
           "reviewStatus": "approved",
@@ -156077,7 +156899,26 @@
         "salão de jogos",
         "estacionamento"
       ],
-      "photos": [],
+      "photos": [
+        {
+          "url": "https://www.ranchodoralf.com.br/files/source/67aba251351c2.jpg",
+          "caption": "Ambiente divulgado por Pousada Rancho do Ralf",
+          "sourceUrl": "https://www.ranchodoralf.com.br/",
+          "attribution": "Pousada Rancho do Ralf · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://www.ranchodoralf.com.br/assets/images/logo.png",
+          "caption": "Logotipo de Pousada Rancho do Ralf",
+          "sourceUrl": "https://www.ranchodoralf.com.br/",
+          "attribution": "Pousada Rancho do Ralf · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        }
+      ],
       "verificationStatus": "documented",
       "isPartner": false,
       "isFeatured": false,
@@ -156711,6 +157552,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/e3e3e7_a4d2736e07ad452e91c3b25c6afe654f~mv2.jpg/v1/fill/w_960,h_500,q_90,enc_avif,quality_auto/e3e3e7_a4d2736e07ad452e91c3b25c6afe654f~mv2.jpg",
+          "caption": "Ambiente divulgado por POUSADA RECANTO DOS MANACÁS",
+          "sourceUrl": "https://www.recantodosmanacasgo.com.br/",
+          "attribution": "POUSADA RECANTO DOS MANACÁS · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -156987,6 +157837,51 @@
         {
           "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/Fotos-Quartos-15.jpg",
           "caption": "Imagem de apresentação de Pousada Renascer Park",
+          "sourceUrl": "https://renascerparkoficial.com.br/",
+          "attribution": "Pousada Renascer Park · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/Fotos-Cachoeiras-28.jpg",
+          "caption": "Ambiente divulgado por Pousada Renascer Park",
+          "sourceUrl": "https://renascerparkoficial.com.br/",
+          "attribution": "Pousada Renascer Park · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/Fotos-Quartos-17.jpg",
+          "caption": "Ambiente divulgado por Pousada Renascer Park",
+          "sourceUrl": "https://renascerparkoficial.com.br/",
+          "attribution": "Pousada Renascer Park · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/galery18.jpg",
+          "caption": "Ambiente divulgado por Pousada Renascer Park",
+          "sourceUrl": "https://renascerparkoficial.com.br/",
+          "attribution": "Pousada Renascer Park · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/Fotos-Quartos-66.jpg",
+          "caption": "Ambiente divulgado por Pousada Renascer Park",
+          "sourceUrl": "https://renascerparkoficial.com.br/",
+          "attribution": "Pousada Renascer Park · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://renascerparkoficial.com.br/wp-content/uploads/2022/11/Fotos-Quartos-81.jpg",
+          "caption": "Ambiente divulgado por Pousada Renascer Park",
           "sourceUrl": "https://renascerparkoficial.com.br/",
           "attribution": "Pousada Renascer Park · site do estabelecimento",
           "reviewStatus": "approved",
@@ -159197,6 +160092,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/713fcf_36b1aa2311004074b06427063284b2de~mv2.png/v1/fill/w_168,h_150,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/Ativo%208_4x.png",
+          "caption": "Logotipo de Pousada Villa Bia (versão branca)",
+          "sourceUrl": "https://www.pousadavillabia.com.br/",
+          "attribution": "Pousada Villa Bia · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -159425,6 +160329,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://villadospireneus.com.br/wp-content/uploads/2022/01/nova-100.png",
+          "caption": "Logotipo de POUSADA VILLA DOS PIRENEUS",
+          "sourceUrl": "https://villadospireneus.com.br/",
+          "attribution": "POUSADA VILLA DOS PIRENEUS · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "unverified",
@@ -159554,6 +160467,33 @@
         {
           "url": "https://pousadavillamariana.tur.br/wp-content/uploads/2026/06/Area-Piscina-vista-aerea.jpeg",
           "caption": "Imagem de apresentação de POUSADA VILLA MARIANA",
+          "sourceUrl": "https://pousadavillamariana.tur.br/",
+          "attribution": "POUSADA VILLA MARIANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadavillamariana.tur.br/wp-content/uploads/2017/11/LOGO.png2_-e1511376481748.png",
+          "caption": "Logotipo de POUSADA VILLA MARIANA",
+          "sourceUrl": "https://pousadavillamariana.tur.br/",
+          "attribution": "POUSADA VILLA MARIANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadavillamariana.tur.br/wp-content/uploads/2026/06/ee4c34754e1f4291a1df54b846416189.jpg",
+          "caption": "Ambiente divulgado por POUSADA VILLA MARIANA",
+          "sourceUrl": "https://pousadavillamariana.tur.br/",
+          "attribution": "POUSADA VILLA MARIANA · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadavillamariana.tur.br/wp-content/uploads/2026/06/Area-Piscinas-e-lareira-vista-aerea.jpeg",
+          "caption": "Ambiente divulgado por POUSADA VILLA MARIANA",
           "sourceUrl": "https://pousadavillamariana.tur.br/",
           "attribution": "POUSADA VILLA MARIANA · site do estabelecimento",
           "reviewStatus": "approved",
@@ -160358,6 +161298,33 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://pousocafeecultura.com/wp-content/uploads/2021/10/pousocafeecultura_em_pirenopolis_fachada_pouso.jpg",
+          "caption": "Fachada de Pouso Café e Cultura",
+          "sourceUrl": "https://pousocafeecultura.com/",
+          "attribution": "Pouso Café e Cultura · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousocafeecultura.com/wp-content/uploads/2021/10/logo_pousocafeecultura_pousada_pirenopolis.png",
+          "caption": "Logotipo de Pouso Café e Cultura",
+          "sourceUrl": "https://pousocafeecultura.com/",
+          "attribution": "Pouso Café e Cultura · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousocafeecultura.com/wp-content/uploads/2025/05/pousocafeecultura_pirenopolis_fotografia_03__.jpg",
+          "caption": "Ambiente divulgado por Pouso Café e Cultura",
+          "sourceUrl": "https://pousocafeecultura.com/",
+          "attribution": "Pouso Café e Cultura · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -160842,6 +161809,42 @@
         {
           "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/03/LOGO_SO_VIGARIO.png",
           "caption": "Logotipo de Pouso do Sô Vigário",
+          "sourceUrl": "https://pousadapousodosovigario.com.br/",
+          "attribution": "Pouso do Sô Vigário · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-3-scaled.jpg",
+          "caption": "Ambiente divulgado por Pouso do Sô Vigário",
+          "sourceUrl": "https://pousadapousodosovigario.com.br/",
+          "attribution": "Pouso do Sô Vigário · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-4-scaled.jpg",
+          "caption": "Ambiente divulgado por Pouso do Sô Vigário",
+          "sourceUrl": "https://pousadapousodosovigario.com.br/",
+          "attribution": "Pouso do Sô Vigário · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-5-scaled.jpg",
+          "caption": "Ambiente divulgado por Pouso do Sô Vigário",
+          "sourceUrl": "https://pousadapousodosovigario.com.br/",
+          "attribution": "Pouso do Sô Vigário · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://pousadapousodosovigario.com.br/wp-content/uploads/2022/06/Pouso-do-So-Vigario-6-scaled.jpg",
+          "caption": "Fachada de Pouso do Sô Vigário",
           "sourceUrl": "https://pousadapousodosovigario.com.br/",
           "attribution": "Pouso do Sô Vigário · site do estabelecimento",
           "reviewStatus": "approved",
@@ -165769,6 +166772,15 @@
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
+        },
+        {
+          "url": "https://cdn.omniticketz.com/ingresso-images/189354af-45de-4bdf-8067-c06a775fd7b9/galeria/1781871920293-bz6bb.webp",
+          "caption": "Ambiente divulgado por Recanto Carranca",
+          "sourceUrl": "https://recantocarranca.com.br/",
+          "attribution": "Recanto Carranca · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
         }
       ],
       "verificationStatus": "documented",
@@ -167453,6 +168465,15 @@
       ],
       "photos": [
         {
+          "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_cachoeira_148-3-qla0gbk4jrzb8n011du880bw50z5bn1oclh2n3z314.jpg",
+          "caption": "Ambiente divulgado por Refúgio Avalon",
+          "sourceUrl": "https://refugioavalon.com.br/",
+          "attribution": "Refúgio Avalon · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
           "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_jardim_sensorial_016-2-qla0g5x3errlaz87ybegt1r4kpqy1gfabtk5rg7g2g.jpg",
           "caption": "Imagem de apresentação de Refúgio Avalon",
           "sourceUrl": "https://refugioavalon.com.br/",
@@ -167464,6 +168485,24 @@
         {
           "url": "https://refugioavalon.com.br/wp-content/uploads/2024/01/logo_refugio_avalon_.png",
           "caption": "Logotipo de Refúgio Avalon",
+          "sourceUrl": "https://refugioavalon.com.br/",
+          "attribution": "Refúgio Avalon · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://refugioavalon.com.br/wp-content/uploads/2024/01/logo_refugio_avalon_white_.png",
+          "caption": "Logotipo de Refúgio Avalon (versão branca)",
+          "sourceUrl": "https://refugioavalon.com.br/",
+          "attribution": "Refúgio Avalon · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://refugioavalon.com.br/wp-content/uploads/elementor/thumbs/refugioavalon_cachoeira-073-qla0gkyig4c6gqmdihwhwxyi2votgm2zpvzxfvl5aw.jpg",
+          "caption": "Ambiente divulgado por Refúgio Avalon",
           "sourceUrl": "https://refugioavalon.com.br/",
           "attribution": "Refúgio Avalon · site do estabelecimento",
           "reviewStatus": "approved",
@@ -169115,6 +170154,24 @@
         {
           "url": "https://static.wixstatic.com/media/79897c_4230f6d06ca7494cb18a760598925c1d~mv2.jpg/v1/fill/w_666,h_500,q_90,enc_avif,quality_auto/79897c_4230f6d06ca7494cb18a760598925c1d~mv2.jpg",
           "caption": "Imagem de apresentação de Reserva Natural Pau Terra",
+          "sourceUrl": "https://www.rppnpauterra.com.br/",
+          "attribution": "Reserva Natural Pau Terra · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/9f452f_0e4631bf4bdb4197823866c10b97cf5a~mv2.webp/v1/fill/w_180,h_87,al_c,q_80,usm_0.66_1.00_0.01,enc_avif,quality_auto/Logo%20rppn%20pau%20terra.webp",
+          "caption": "Logotipo de Reserva Natural Pau Terra (versão branca)",
+          "sourceUrl": "https://www.rppnpauterra.com.br/",
+          "attribution": "Reserva Natural Pau Terra · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://static.wixstatic.com/media/9f452f_ca07a242f74a45a49d687034680ddc9e~mv2.jpg/v1/fill/w_666,h_500,q_90,enc_avif,quality_auto/9f452f_ca07a242f74a45a49d687034680ddc9e~mv2.jpg",
+          "caption": "Ambiente divulgado por Reserva Natural Pau Terra",
           "sourceUrl": "https://www.rppnpauterra.com.br/",
           "attribution": "Reserva Natural Pau Terra · site do estabelecimento",
           "reviewStatus": "approved",
@@ -175556,6 +176613,24 @@
         },
         {
           "url": "https://savanah.tur.br/public/images/atrativos/cachoeiras/2023-09-19_10:18:13_dd05ca4747836e270b85547eb86f1102.jpeg",
+          "caption": "Experiência divulgada por Savanah Ecoturismo",
+          "sourceUrl": "https://savanah.tur.br/",
+          "attribution": "Savanah Ecoturismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://savanah.tur.br/public/images/atrativos/cachoeiras/IMG-20170914-WA0001.jpg",
+          "caption": "Experiência divulgada por Savanah Ecoturismo",
+          "sourceUrl": "https://savanah.tur.br/",
+          "attribution": "Savanah Ecoturismo · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://savanah.tur.br/public/images/atrativos/cachoeiras/IMG-20170929-WA0004.jpg",
           "caption": "Experiência divulgada por Savanah Ecoturismo",
           "sourceUrl": "https://savanah.tur.br/",
           "attribution": "Savanah Ecoturismo · site do estabelecimento",
@@ -190265,6 +191340,15 @@
           "provider": "official_website"
         },
         {
+          "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-15.jpg",
+          "caption": "Ambiente divulgado por Villa do Comendador",
+          "sourceUrl": "https://villadocomendador.com.br/",
+          "attribution": "Villa do Comendador · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
           "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Marca_sem_S_mbolo.png",
           "caption": "Logotipo de Villa do Comendador",
           "sourceUrl": "https://villadocomendador.com.br/",
@@ -190276,6 +191360,24 @@
         {
           "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-29.jpg",
           "caption": "Imagem de apresentação de Villa do Comendador",
+          "sourceUrl": "https://villadocomendador.com.br/",
+          "attribution": "Villa do Comendador · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-14.jpg",
+          "caption": "Ambiente divulgado por Villa do Comendador",
+          "sourceUrl": "https://villadocomendador.com.br/",
+          "attribution": "Villa do Comendador · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://villadocomendador.com.br/wp-content/uploads/2026/08/Piscina-5.jpg",
+          "caption": "Ambiente divulgado por Villa do Comendador",
           "sourceUrl": "https://villadocomendador.com.br/",
           "attribution": "Villa do Comendador · site do estabelecimento",
           "reviewStatus": "approved",
@@ -190792,6 +191894,24 @@
         {
           "url": "https://villazanottopiri.com/assets/gallery/5-1-scaled.webp",
           "caption": "Imagem de apresentação de Villa Zanotto Piri - Bungalow",
+          "sourceUrl": "https://villazanottopiri.com/",
+          "attribution": "Villa Zanotto Piri - Bungalow · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://villazanottopiri.com/assets/gallery/bangalo-fachada-jardim.webp",
+          "caption": "Bangalô familiar · Fachada do Bangalô Familiar cercada pelo jardim",
+          "sourceUrl": "https://villazanottopiri.com/",
+          "attribution": "Villa Zanotto Piri - Bungalow · site do estabelecimento",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://villazanottopiri.com/assets/gallery/3-1-scaled.webp",
+          "caption": "Bangalô familiar · Varanda ampla do bangalô cercada pelo jardim",
           "sourceUrl": "https://villazanottopiri.com/",
           "attribution": "Villa Zanotto Piri - Bungalow · site do estabelecimento",
           "reviewStatus": "approved",
