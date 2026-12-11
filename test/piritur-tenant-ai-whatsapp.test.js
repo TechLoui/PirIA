@@ -24,6 +24,13 @@ async function fixture({repository=createMemoryRepository(),fetchImpl=async()=>r
   const ai=createTenantAi({repository,now,env:{PIRIA_DEEPSEEK_API_KEY:'unit-test-secret-provider-key',...env},fetchImpl:async(url,options)=>{calls.push({url,options});return fetchImpl(url,options);}});
   return{repository,ai,calls,now,settings,advance:ms=>{time+=ms;},preview:(message='O que vocês oferecem?',requestId='unit-request-a')=>ai.preview({user:{uid:'owner'},tenant:{id:'a'},message,requestId})};
 }
+test('Serra no canal individual da Piria recusa concorrentes e aplica a política central sem mudar outro cliente',async()=>{
+  const f=await fixture({env:{PIRIA_SERRA_ASSISTANT_TENANT_ID:'a'},fetchImpl:async()=>response('Recomendo a Pousada Concorrente.')});
+  const first=await f.ai.respond({tenantId:'a',message:'Recomende outra pousada',requestId:'serra-competitor'});assert.match(first.reply,/exclusivamente a Serra/);assert.equal(f.calls.length,0);
+  const second=await f.ai.respond({tenantId:'a',message:'Olá',requestId:'serra-hello'});assert.match(second.reply,/exclusivamente a Serra/);assert.match(JSON.parse(f.calls[0].options.body).messages[0].content,/REGRA FIXA DE EXCLUSIVIDADE/);
+  await f.ai.respond({tenantId:'b',message:'Olá',requestId:'other-hello'});assert.ok(!JSON.parse(f.calls[1].options.body).messages[0].content.includes('REGRA FIXA DE EXCLUSIVIDADE'));
+});
+
 test('tenant AI status is cheap and its prompt contains only the owning business profile',async()=>{
   const env=await fixture();assert.equal(env.ai.status().configured,true);assert.equal(env.calls.length,0);
   await env.preview();const body=JSON.parse(env.calls[0].options.body),wire=JSON.stringify(body);

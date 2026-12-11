@@ -1,10 +1,12 @@
 # Piria exclusiva no site Serra do Juá
 
-O servidor da pousada usa `GET/POST /api/piria/serra/assistant` com Bearer privado. Essa rota não usa o chat municipal nem retorna fichas de outros negócios. A única identidade permitida é `diretorio-pousada-serra-do-jua`, que precisa continuar publicada como hospedagem. O guia e os atendimentos individuais já existentes permanecem independentes.
+O servidor da pousada usa `GET/POST /api/piria/serra/assistant` com Bearer privado. Essa rota não usa o chat municipal nem retorna fichas de outros negócios. A identidade do cliente é fixada em PIRIA_SERRA_ASSISTANT_BUSINESS_ID. O cadastro precisa estar publicado como hospedagem, com nome Serra do Juá e tenant ativo com módulo IA. O cliente do servidor da pousada confere o mesmo ID. O guia e os atendimentos individuais já existentes permanecem independentes.
 
 Configurar somente no ambiente privado:
 
 - `PIRIA_SERRA_ASSISTANT_ENABLED=true`.
+- `PIRIA_SERRA_ASSISTANT_BUSINESS_ID=tenant-3bb6f568-4b0b-4e0c-8e00-387c61836342`, cadastro atual publicado.
+- `PIRIA_SERRA_ASSISTANT_TENANT_ID=3bb6f568-4b0b-4e0c-8e00-387c61836342`, aplica a mesma exclusividade ao atendimento individual/WhatsApp deste cliente na Piria. A ficha antiga do diretório está arquivada e não foi reativada.
 - `PIRIA_SERRA_ASSISTANT_SECRET`: segredo próprio, 48–128 caracteres, correspondente a `PIRIA_ASSISTANT_SECRET` no servidor da pousada. Não reutilizar a chave de checkout, Hostinger ou fornecedor.
 - `PIRIA_SERRA_ASSISTANT_DAILY_LIMIT=100` por padrão; utiliza a reserva transacional de orçamento da plataforma.
 
