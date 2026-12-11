@@ -117,7 +117,7 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     const shared = coordinates(event.location);
     const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : {}) });
     if (routed.duplicate) return { handled: false, duplicate: true };
-    if (pilotOnly && routed.role !== 'ambassador') { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
+    if (pilotOnly && routed.role !== 'ambassador' && !(typeof ambassadors.isAuthorizedPhone === 'function' && await ambassadors.isAuthorizedPhone(phone))) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     let reply = routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
     if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }

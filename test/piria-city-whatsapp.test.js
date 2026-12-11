@@ -26,6 +26,10 @@ test('pilot accepts only the trusted registered number; visitors trigger no mode
   assert.deepEqual(f.inputs[0], { phone, id: 'message-1', text: event().text, authenticated: true });
 });
 
+test('an authorized partner can converse without gaining ambassador contribution permissions, and revocation stops its replies',async()=>{
+ let active=true;const f=fixture({ambassadors:{receiveTrusted:async()=>({role:'visitor',route:'conversation',reply:''}),isAuthorizedPhone:async()=>active}});
+ const first=await f.adapter.receive(event('partner-city'));assert.equal(first.handled,true);assert.equal(first.role,'visitor');assert.equal(f.calls.length,1);active=false;const second=await f.adapter.receive(event('partner-revoked'));assert.equal(second.reason,'outside_pilot');assert.equal(f.calls.length,1);assert.equal(f.sends.length,1);f.adapter.close();
+});
 test('contributions never reach the model; ordinary chats retain only bounded conversational history', async () => {
   const f = fixture();
   await f.adapter.receive(event());
