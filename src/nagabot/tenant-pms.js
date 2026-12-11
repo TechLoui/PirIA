@@ -1,4 +1,5 @@
 import { assertId, failure } from './policy.js';
+import {createArtaxContentSource,officialArtaxOrigin,artaxPhotoUrl} from './adapters/artax-content.js';
 
 const DAY = 86400000;
 const PROVIDER = 'artax';
@@ -54,7 +55,7 @@ function publicAvailability(value, tenantId, stay, now) {
 }
 
 /** A separate read-only boundary. It exposes no payment or reservation operation. */
-export function createTenantPmsService({ repository, vault, adapters = {}, now = Date.now } = {}) {
+export function createTenantPmsService({ repository, vault, adapters = {}, now = Date.now, contentSource=createArtaxContentSource({now}) } = {}) {
   const adapter = adapters.pms?.[PROVIDER] || adapters[PROVIDER] || adapters['pms:' + PROVIDER];
   const snapshot = async tenantId => {
     const tenant = await repository.getTenant(assertId(tenantId));
@@ -70,6 +71,18 @@ export function createTenantPmsService({ repository, vault, adapters = {}, now =
     async readiness(tenantId) {
       try { return { available: Boolean(await snapshot(tenantId)), provider: PROVIDER, readOnly: true }; }
       catch { return { available: false, provider: PROVIDER, readOnly: true }; }
+    },
+    async getContent({tenantId,signal}={}) {
+      assertId(tenantId);aborted(signal);
+      const before=await snapshot(tenantId);if(!before)return null;
+      const profile=before.tenant.businessProfile||{};let origin;
+      try{origin=officialArtaxOrigin(profile.reservationUrl||profile.website);}catch{return null;}
+      const result=await contentSource.getContent({tenantId,sourceUrl:origin,expectedName:profile.businessName||before.tenant.name,credentialVersion:before.integration.credentialVersion,signal});
+      const saved=await repository.getTenantWorkspaceRecord(tenantId,'settings','integration-artax-content');
+      const checked=Date.parse(saved?.checkedAt),rooms=saved?.provider==='artax'&&saved.sourceUrl===origin+'/'&&checked<=now()&&checked>=now()-7*DAY&&Array.isArray(saved.rooms)?saved.rooms.slice(0,20).map(r=>({name:clean(r.name,160),description:clean(r.description,600),...(Number.isSafeInteger(r.maxGuests)&&r.maxGuests>=1&&r.maxGuests<=100?{maxGuests:r.maxGuests}:{}),amenities:Array.isArray(r.amenities)?r.amenities.slice(0,30).map(v=>clean(v,100)):[],photos:Array.isArray(r.photos)?r.photos.slice(0,2).map(p=>({url:artaxPhotoUrl(p.url,origin),caption:clean(p.caption,240)})).filter(p=>p.url):[]})).filter(r=>r.name):[];
+      aborted(signal);const after=await snapshot(tenantId);
+      if(!after||after.integration.credentialVersion!==before.integration.credentialVersion||(after.tenant.businessProfile?.reservationUrl||after.tenant.businessProfile?.website)!==(profile.reservationUrl||profile.website))throw unavailable();
+      return {...result,...(rooms.length?{rooms,catalogueCheckedAt:saved.checkedAt}:{})};
     },
     async getAvailability({ tenantId, signal, ...raw }) {
       assertId(tenantId); const stay = validateTenantPmsStay(raw, now()); aborted(signal);

@@ -19,6 +19,13 @@ function fixture({ records = [record()], env = {}, fetchImpl = async () => respo
 }
 const send = (message = 'Quero conhecer a ponte', requestId = 'request-0001', history = []) => ({ message, history, requestId });
 
+test('public partner answers use official integration facts only for the selected owning tenant and survive source outage',async()=>{
+  const calls=[],bodies=[],records=[record('tenant-hotel-a',{name:'Hotel Azul',category:'hospedagem',isPartner:true}),record('tenant-hotel-b',{name:'Hotel Verde',category:'hospedagem',isPartner:false})];
+  const f=fixture({records,integrationContent:{getContent:async input=>{calls.push(input);return{provider:'artax',description:'Café até 11h'};}},fetchImpl:async(_,options)=>{bodies.push(JSON.parse(options.body));return response('Café até 11h.');}});
+  await f.chat.chat(send('Hotel Azul','official-content'));assert.deepEqual(calls.map(c=>c.tenantId),['hotel-a']);assert.match(bodies[0].messages[0].content,/Café até 11h/);
+  const offline=fixture({records:[records[0]],integrationContent:{getContent:async()=>{throw Error('offline');}}});assert.ok((await offline.chat.chat(send('Hotel Azul','official-offline'))).reply);
+});
+
 test('public sources expose only region-valid coordinates and keep private visitor position outside the provider prompt', async () => {
   let outbound;
   const location = { latitude: -15.852, longitude: -48.959 };

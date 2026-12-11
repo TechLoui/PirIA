@@ -64,6 +64,26 @@ test('tenant PMS requires its own current verified credentials and rechecks perm
  const g=await fixture({fetchImpl:async()=>{await g.repository.updateTenant('a',value=>({...value,status:'suspended'}));return json(rooms());}});await assert.rejects(g.pms.getAvailability({tenantId:'a',...stay}),{code:'tenant_pms_unavailable'});
 });
 
+test('official content is resolved only from the owning verified integration and is rechecked after the read',async()=>{
+ const f=await fixture(),calls=[];await f.repository.updateTenant('a',t=>({...t,businessProfile:{...t.businessProfile,reservationUrl:'https://hotel-a.artaxnet.com/'}}));
+ const source={getContent:async input=>{calls.push(input);return{provider:'artax',description:'Café até 11h',sourceUrl:input.sourceUrl};}};
+ const pms=createTenantPmsService({repository:f.repository,vault:f.vault,adapters:{artax:{getAvailability(){}}},contentSource:source,now});
+ assert.equal((await pms.getContent({tenantId:'a'})).description,'Café até 11h');assert.equal(calls[0].tenantId,'a');assert.equal(calls[0].credentials,undefined);assert.equal(await pms.getContent({tenantId:'b'}),null);assert.equal(calls.length,1);
+ await f.repository.updateTenantWorkspaceRecord('a','settings','integration-artax-content',()=>({id:'integration-artax-content',tenantId:'a',provider:'artax',sourceUrl:'https://hotel-a.artaxnet.com/',checkedAt:new Date(timestamp).toISOString(),rooms:[{name:'Suíte Azul',description:'Suíte com varanda',maxGuests:2,privateKey:'must-not-leak',price:999,amenities:['Cama King'],photos:[{url:'https://evil.test/a.jpg',caption:'Invalid'}]}]}),{internal:true});
+ const saved=await pms.getContent({tenantId:'a'});assert.equal(saved.rooms[0].name,'Suíte Azul');assert.equal(saved.rooms[0].photos.length,0);assert.equal(saved.rooms[0].price,undefined);assert.ok(!JSON.stringify(saved).includes('must-not-leak'));
+ source.getContent=async()=>{await f.repository.putIntegration('a','pms','artax',{...f.integration,status:'failed'});return{description:'Não deve chegar ao modelo'};};await assert.rejects(pms.getContent({tenantId:'a'}),{code:'tenant_pms_unavailable'});
+});
+
+test('tenant answers receive recent official content and only that tenant gallery; source outage preserves the reviewed briefing',async()=>{
+ const f=await fixture(),bodies=[],calls=[];
+ await f.repository.updateTenant('a',t=>({...t,businessProfile:{...t.businessProfile,photos:[{url:'https://example.test/suite-a.webp',caption:'Suíte A'}]}}));
+ const ai=createTenantAi({repository:f.repository,now,env:{PIRIA_DEEPSEEK_API_KEY:'unit-key'},pms:{getContent:async input=>{calls.push(input);return{provider:'artax',description:'Café até 11h',checkedAt:new Date(timestamp).toISOString()};}},fetchImpl:async(_,options)=>{bodies.push(JSON.parse(options.body));return model({content:'Café até 11h.'});}});
+ await ai.preview({user:'owner',tenant:{id:'a'},message:'Café e fotos?',requestId:'content-a'});
+ const prompt=bodies[0].messages[0].content;assert.match(prompt,/Café até 11h/);assert.match(prompt,/suite-a.webp/);assert.ok(!prompt.includes('REGRA_DO_CLIENTE_b'));assert.equal(calls[0].tenantId,'a');
+ const offline=createTenantAi({repository:f.repository,now,env:{PIRIA_DEEPSEEK_API_KEY:'unit-key'},pms:{getContent:async()=>{throw Error('down');}},fetchImpl:async(_,options)=>{assert.match(JSON.parse(options.body).messages[0].content,/REGRA_DO_CLIENTE_a/);return model({content:'Estamos em Pirenópolis.'});}});
+ assert.ok((await offline.preview({user:'owner',tenant:{id:'a'},message:'Onde fica?',requestId:'content-offline'})).reply);
+});
+
 test('tenant AI executes one read-only tool then one answer, keeps tenant scope and reuses a durable receipt',async()=>{
  const f=await fixture(),bodies=[];
  const ai=createTenantAi({repository:f.repository,pms:f.pms,now,env:{PIRIA_DEEPSEEK_API_KEY:'unit-secret-deepseek'},fetchImpl:async(_url,options)=>{const body=JSON.parse(options.body);bodies.push(body);return bodies.length===1?model(tool(stay)):model({content:'Suíte Jardim: R$ 750,50 no total para o período consultado. Sujeito à disponibilidade.'});}});
