@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { randomBytes, createHash } from 'node:crypto';
 import { createMemoryRepository, createFirestoreRepository } from '../src/nagabot/repository.js';
+import {checkedSerraBehavior} from '../src/nagabot/serra-channel.js';
 import { createTenantAi } from '../src/nagabot/tenant-ai.js';
 import { createTenantWhatsApp } from '../src/nagabot/tenant-whatsapp.js';
 import { createVault } from '../src/nagabot/vault.js';
@@ -137,4 +138,11 @@ test('Ativação exclusiva da Serra não habilita outras conexões e ritmo usa p
    const socket=await f.connect('a');await f.repository.updateTenantWorkspaceRecord('a','settings','main',p=>({...p,serraBridge:{behavior:{greeting:'Bem-vindo à Serra!',responseDelayMs:600,typingEnabled:true,typingMinMs:900,typingMaxMs:3500,typingMsPerChar:18}}}),{internal:true});
    f.incoming(socket);await settle();await settle();assert.equal(f.transport.sends.length,1);assert.ok(f.transport.sends[0].body.text.startsWith('Bem-vindo à Serra!'));assert.equal(delays[0],600);assert.ok(delays[1]>=900);assert.ok(f.transport.presences.some(p=>p.state==='composing'));assert.ok(f.transport.presences.some(p=>p.state==='paused'));
  }finally{await f.whatsapp.close();}
+});
+
+test('Piria WhatsApp inclui FAQ e comportamento atualizados do site somente no cliente Serra',async()=>{
+ const f=await fixture({env:{PIRIA_SERRA_ASSISTANT_TENANT_ID:'a'}});
+ await f.repository.updateTenantWorkspaceRecord('a','settings','main',p=>({...p,serraBridge:{knowledge:{duvidas:[{question:'Qual o horário?',answer:'INFORMAÇÃO_PUBLICADA_DO_SITE'}]},behavior:checkedSerraBehavior({tone:'TOM_PUBLICADO_NO_PAINEL',useEmojis:false})}}),{internal:true});
+ await f.ai.respond({tenantId:'a',message:'Qual o horário?',requestId:'current-site-info'});const body=JSON.parse(f.calls[0].options.body);assert.ok(body.messages[0].content.includes('INFORMAÇÃO_PUBLICADA_DO_SITE'));assert.ok(body.messages[0].content.includes('TOM_PUBLICADO_NO_PAINEL'));assert.ok(body.messages[0].content.includes('Não utilize emojis.'));
+ await f.ai.respond({tenantId:'b',message:'Qual o horário?',requestId:'other-current-site-info'});assert.ok(!f.calls[1].options.body.includes('INFORMAÇÃO_PUBLICADA_DO_SITE'));
 });
