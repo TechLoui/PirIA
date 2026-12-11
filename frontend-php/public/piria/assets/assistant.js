@@ -173,7 +173,7 @@
     const gallery=node('details','assistant-place-gallery'),summary=node('summary','',photos.length===1?'Ver foto':'Ver as '+photos.length+' fotos'),strip=node('div','assistant-place-thumbs');strip.setAttribute('aria-label','Fotos de '+source.name);const zoom=node('a','assistant-place-zoom','Ampliar foto ↗');zoom.target='_blank';zoom.rel='noopener noreferrer';zoom.setAttribute('aria-label','Ampliar foto de '+source.name);let built=false;
     const select=index=>{const photo=photos[index];media.hidden=false;image.src=https(photo.url);zoom.href=https(photo.url);image.alt=typeof photo.caption==='string'&&photo.caption.trim()?photo.caption.slice(0,240):source.name;credit.textContent=(photo.caption?photo.caption.slice(0,240)+' · ':'')+photo.attribution.slice(0,500);for(const button of strip.children)button.setAttribute('aria-pressed',String(Number(button.dataset.photoIndex)===index));};
     gallery.addEventListener('toggle',()=>{media.classList.toggle('is-expanded',gallery.open);if(!gallery.open||built)return;built=true;photos.forEach((photo,index)=>{const button=node('button','assistant-place-thumb');button.type='button';button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Ver foto '+(index+1)+' de '+source.name);button.setAttribute('aria-pressed',String(index===0));const thumb=node('img','');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.referrerPolicy='no-referrer';thumb.src=https(photo.url);button.append(thumb);button.addEventListener('click',()=>select(index));strip.append(button);});});
-    image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip,zoom);select(0);card.append(media);return gallery;
+    image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip,zoom);select(0);return {media,gallery};
   }
   function addSources(content, sources,quotedId='') {
     if (!Array.isArray(sources)) return;
@@ -188,9 +188,9 @@
       const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':'')),gallery=addSourceGallery(card,source,photos),link=node('a','assistant-source');
       link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,href===profile.href?'profile_view':booking?'checkout_click':https(source.website)?'website_click':'map_click'));
       const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
-      link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);
+      link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);if(gallery)card.append(gallery.media);
       if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
-      if(gallery)card.append(gallery);container.append(card);count++;
+      if(gallery)card.append(gallery.gallery);container.append(card);count++;
     }
     if(count)content.append(container);
   }
@@ -215,7 +215,7 @@
     state.busy = true;
     setNotice();
     suggestions.hidden = true;
-    let turn;
+    let turn, responseAnchor;
     if (state.failed?.message === message) { turn = state.failed.turn; turn.article.classList.remove('is-failed'); }
     else turn = bubble('user', message);
     state.failed = null;
@@ -237,6 +237,7 @@
       const answer = bubble('assistant', reply);
       const quotedId=addAvailability(answer.content,data.availability,data.sources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
       addSources(answer.content, data.sources,quotedId);
+      if(answer.content.querySelector('.assistant-place-card'))responseAnchor=answer.article;
       for(const source of (data.sources || [])) if(window.PiriturExperiences?.candidate(source)) {
         const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');
         experiences.append(summary); answer.content.append(experiences);
@@ -257,7 +258,9 @@
       clearTimeout(timeout);
       state.busy = false;
       controls();
-      scrollToLatest();
+      if(responseAnchor&&dialog.open&&state.followLatest){
+        scroll.scrollTop=Math.max(0,scroll.scrollTop+responseAnchor.getBoundingClientRect().top-scroll.getBoundingClientRect().top-12);
+      }else scrollToLatest();
       // Do not pull a reader away from an older message or reopen their keyboard.
       if (dialog.open && state.available && document.activeElement === send) input.focus({ preventScroll: true });
     }
