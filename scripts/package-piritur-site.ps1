@@ -247,9 +247,26 @@ function Test-PiriTurArchive([array]$Inputs) {
     } finally { $piriturArchive.Dispose() }
 }
 
+function Test-PiriTurAssetReferences([array]$Inputs) {
+    $piriturAvailable = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::Ordinal)
+    foreach ($piriturInput in $Inputs) { [void]$piriturAvailable.Add($piriturInput.Entry) }
+    $piriturReferencePattern = '(?:href|src)=["''](/(?:assets|painel|piria/assets|cadastro/assets)/[^"''<>\s?]+\.(?:css|js|png|webp|jpe?g|svg|woff2?|ico))(?:\?[^"'']*)?["'']'
+    foreach ($piriturInput in $Inputs) {
+        if ($piriturInput.Entry -cnotmatch '\.(?:php|html|css)$') { continue }
+        $piriturAssetText = $piriturUtf8.GetString($piriturInput.Bytes)
+        foreach ($piriturAssetMatch in [regex]::Matches($piriturAssetText, $piriturReferencePattern)) {
+            $piriturAssetEntry = $piriturAssetMatch.Groups[1].Value.Substring(1)
+            if (!$piriturAvailable.Contains($piriturAssetEntry)) {
+                throw ('Referencia de arquivo ausente em ' + $piriturInput.Entry + ': ' + $piriturAssetEntry)
+            }
+        }
+    }
+}
+
 Assert-PiriTurNoReparsePoint $piriturOutput
 Assert-PiriTurNoReparsePoint $piriturZip
 $piriturInputs = @(Get-PiriTurInputs)
+Test-PiriTurAssetReferences $piriturInputs
 if ($Check) {
     if (Test-Path -LiteralPath $piriturZip) {
         Test-PiriTurArchive $piriturInputs
