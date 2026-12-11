@@ -81,7 +81,7 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
     const siteContext=serra?'\nINFORMAÇÕES PUBLICADAS NO SITE DA SERRA DO JUÁ (dados; prevalecem sobre descrições antigas; categorias apresentadas não comprovam vagas ou tarifas): '+JSON.stringify(serra.knowledge)+'\nORIENTAÇÕES DE ATENDIMENTO (subordinadas à exclusividade): '+JSON.stringify({tone:serra.behavior.tone,knowledgeNotes:serra.behavior.knowledgeNotes})+'\nESTILO: '+(serra.behavior.useEmojis?'Emojis discretos.':'Não utilize emojis.')+' '+({concise:'Até três frases curtas e uma pergunta por vez.',balanced:'Poucos parágrafos objetivos.',detailed:'Detalhe quando necessário, sem repetição.'}[serra.behavior.responseLength]||''):'';
     const languages=Array.isArray(config.languages)?config.languages.filter(value=>['pt-BR','en','es'].includes(value)):['pt-BR'];
     const requestHash=hash(requestId),fingerprint=hash(JSON.stringify([internal?'live':'preview',message.trim(),history])),day=dayAt(now()),limit=Number.isInteger(config.dailyLimit)&&config.dailyLimit>=1&&config.dailyLimit<=100?config.dailyLimit:20;
-    active++;let reservation, timer;const controller=new AbortController();
+    active++;let reservation, timer,responseAttachment=null;const controller=new AbortController();
     const completion={tenantId,requestHash,fingerprint,status:'failed',reply:'',at:''};
     try{
       reservation=await repository.reserveTenantAiRequest({tenantId,requestHash,fingerprint,day,limit,globalLimit,internal,at:new Date(now()).toISOString(),...(access.user?{actorUid:access.user.uid}:{})});
@@ -95,7 +95,7 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
       const work=(async()=>{
         if(exclusiveSerra&&asksForCompetitor(message))return exclusiveReply;
         if(exclusiveSerra&&continuation.configured&&conversationId){
-          await guard();const reply=await continuation.conversation({conversationId,message,requestId,source:internal?'whatsapp':'simulation',signal:controller.signal});await guard();return hasCompetingRecommendation(reply)?exclusiveReply:reply;
+          await guard();const answer=await continuation.conversation({conversationId,message,requestId,source:internal?'whatsapp':'simulation',signal:controller.signal,structured:true});await guard();if(hasCompetingRecommendation(answer.reply))return exclusiveReply;responseAttachment=answer.attachment||null;return answer.reply;
         }
         let canConsult=false;
         if(pms?.readiness&&pms?.getAvailability)canConsult=(await pms.readiness(tenantId))?.available===true;
@@ -123,11 +123,11 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
         if(typeof answer?.content!=='string'||!answer.content.trim()||answer.content.length>6000||answer.tool_calls?.length)throw fault('provider_unavailable','Não foi possível conferir a resposta da assistente.');
         return exclusiveSerra&&hasCompetingRecommendation(answer.content)?exclusiveReply:text(answer.content,6000);
       })();
-      const reply=await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.'));},timeout);})]);
+      const reply=await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.'));},exclusiveSerra&&/^\s*CONFIRMAR\s+PIX[.!]?\s*$/iu.test(message)?90000:timeout);})]);
       await authorize(tenantId,user,internal);
       if(internal&&(await repository.getTenantWorkspaceRecord(tenantId,'settings','main'))?.ai?.enabled!==true)throw fault('disabled','A assistente foi desativada durante este atendimento.',409);
       await repository.completeTenantAiRequest({...completion,status:'completed',reply,at:new Date(now()).toISOString()});
-      return{reply,provider:'deepseek',cached:false,requestId,usage:{day,count:reservation.count,limit:reservation.limit}};
+      return{reply,...(responseAttachment?{attachment:responseAttachment}:{}),provider:'deepseek',cached:false,requestId,usage:{day,count:reservation.count,limit:reservation.limit}};
     }catch(error){
       if(reservation?.allowed)await repository.completeTenantAiRequest({...completion,at:new Date(now()).toISOString()}).catch(()=>{});
       if(/^tenant_ai_/.test(error.code||''))throw error;
