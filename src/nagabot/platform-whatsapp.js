@@ -36,6 +36,15 @@ const inboundLocation = value => {
   }
   return null;
 };
+const inboundMedia = value => {
+  for(let depth=0;value&&depth<4;depth++){
+    if(value.viewOnceMessage||value.viewOnceMessageV2||value.viewOnceMessageV2Extension)return{kind:'unsupported'};
+    if(value.imageMessage)return{kind:'image',image:value.imageMessage};
+    if(value.videoMessage||value.documentMessage||value.stickerMessage)return{kind:'unsupported'};
+    value=value.ephemeralMessage?.message;
+  }
+  return null;
+};
 const senderPhone = async (key,current) => {
   const read=jid=>typeof jid==='string'?jid.match(/^([1-9]\d{7,14})(?::\d+)?@s\.whatsapp\.net$/)?.[1]:'';
   if(read(key?.remoteJid))return read(key.remoteJid);
@@ -46,7 +55,7 @@ const senderPhone = async (key,current) => {
 
 /** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
 export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
-  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, receiveLocations = false, normalizeRecipient = personalPhone } = {}) {
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, receiveLocations = false, receiveImages = false, normalizeRecipient = personalPhone } = {}) {
   if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
   const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
   const owner = randomUUID();
@@ -163,9 +172,23 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if(typeof onMessage==='function')current.ev.on('messages.upsert',({type,messages})=>{
       if(type!=='notify'||!live(generation,current))return;
       for(const message of messages||[]){
-        const key=message?.key,content=inboundText(message?.message).trim(),location=receiveLocations?inboundLocation(message?.message):null;
-        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||(!content&&!location)||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
-        void Promise.resolve().then(async()=>{await durable();if(!live(generation,current))return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,...(location?{location}:{}),name:String(message.pushName||'').slice(0,160)});}).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
+        const key=message?.key,media=receiveImages?inboundMedia(message?.message):null,content=(inboundText(message?.message)||String(media?.image?.caption||'')).trim(),location=receiveLocations?inboundLocation(message?.message):null;
+        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||(!content&&!location&&!media)||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
+        void Promise.resolve().then(async()=>{
+          await durable();if(!live(generation,current))return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;
+          let photo;
+          if(media?.kind==='image'){
+            const image=media.image;let downloading;
+            photo={kind:'image',mime:String(image.mimetype||''),load:()=>downloading??=(async()=>{
+              if(!live(generation,current)||!['image/jpeg','image/png','image/webp'].includes(image.mimetype)||Number(image.fileLength||0)>8388608)throw Error('Invalid photo');
+              if(image.url){const u=new URL(image.url);if(u.protocol!=='https:'||u.username||u.password||u.port&&u.port!=='443'||!/(?:^|\.)(?:whatsapp\.net|whatsapp\.com|fbcdn\.net)$/.test(u.hostname))throw Error('Invalid media host');}
+              if(image.directPath&&(!image.directPath.startsWith('/')||image.directPath.startsWith('//')||image.directPath.length>4096||/[\r\n]/.test(image.directPath)))throw Error('Invalid media path');
+              await durable();const controller=new AbortController();let stream;const timer=setTimeout(()=>{controller.abort();stream?.destroy(new Error('Photo timeout'));},10000);
+              try{stream=await baileys.downloadContentFromMessage(image,'image',{options:{signal:controller.signal,redirect:'error'}});const chunks=[];let size=0;for await(const b of stream){size+=b.length;if(size>8388608)throw Error('Photo too large');chunks.push(Buffer.from(b));}return Buffer.concat(chunks,size);}finally{clearTimeout(timer);controller.abort();stream?.destroy();}
+            })()};
+          }else if(media)photo={kind:'unsupported'};
+          await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)});
+        }).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
       }
     });
   };

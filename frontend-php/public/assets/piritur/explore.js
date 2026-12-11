@@ -180,7 +180,7 @@
         if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) available.push(['Instagram ↗', instagram, 'Instagram de ' + business.name]);
         for (const [label, href, description] of available) {
           const link = externalLink(label, href, 'place-channel-link');
-          if (link) { link.setAttribute('aria-label', description); channels.append(link); }
+          if (link) { link.setAttribute('aria-label', description); link.addEventListener('click',()=>window.PiriturMetrics?.record(business.id,label.includes('Instagram')?'instagram_click':'website_click')); channels.append(link); }
         }
         if (channels.children.length) body.append(channels);
       }
@@ -245,6 +245,7 @@
       return gallery;
     }
     function openDetail(business, opener) {
+      window.PiriturMetrics?.record(business.id, 'profile_view');
       disposeExperience?.(); disposeExperience = null;
       const article = node('article', 'place-detail');
       const gallery = detailGallery(business); if (gallery) article.append(gallery);
@@ -256,6 +257,7 @@
       if (logo) identity.append(logo); identity.append(names);
       overview.append(identity);
       if (business.summary) overview.append(node('p', 'detail-description', business.summary));
+      if (business.visitorInfo) { const information=node('section','detail-visitor-info'); information.append(node('h3','','Para sua visita'),node('p','',text(business.visitorInfo,6000))); overview.append(information); }
       const tags = (Array.isArray(business.tags) ? business.tags : []).filter(t => typeof t === 'string' && !t.startsWith('tipo:')).slice(0, 6);
       if (tags.length) { const list = node('div', 'detail-tags'); tags.forEach(t => list.append(node('span', '', text(t, 60)))); overview.append(list); }
       layout.append(overview, sidebar); article.append(layout);
@@ -277,7 +279,7 @@
       if (instagram && ['instagram.com', 'www.instagram.com'].includes(new URL(instagram).hostname)) contacts.splice(1, 0, ['Instagram', instagram]);
       for (const [label, href] of contacts) {
         const link = externalLink(label, href);
-        if (link) links.append(link);
+        if (link) { const kind=label.includes('Instagram')?'instagram_click':label.includes('WhatsApp')?'whatsapp_click':label.includes('mapa')?'map_click':'website_click';link.addEventListener('click',()=>window.PiriturMetrics?.record(business.id,kind));links.append(link); }
       }
       if (links.children.length) {
         const channels = node('section', 'detail-channels');

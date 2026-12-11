@@ -176,6 +176,7 @@
       seen.add(href);
       const link = node('a', 'assistant-source');
       link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
+      link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,booking?'checkout_click':https(source.website)?'website_click':'map_click'));
       const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(node('small','assistant-partner-label','Parceiro PiriTur'));
       link.append(label, node('small', booking?'assistant-source-booking':'', booking?'Reservar no site oficial':'Conhecer'));
       container.append(link); count++;

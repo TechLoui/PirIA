@@ -267,6 +267,7 @@ final class CatalogueGateway
             return trim($value);
         };
         $result = ['id' => $raw['id'], 'name' => $text($raw['name'] ?? '', 160), 'category' => $raw['category'], 'summary' => $text($raw['summary'] ?? '', 2400), 'address' => $text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO'];
+        if(isset($raw['visitorInfo']))$result['visitorInfo']=$text($raw['visitorInfo'],6000);
         if (strlen($result['name']) < 2 || (isset($raw['city']) && $raw['city'] !== 'Pirenópolis') || (isset($raw['state']) && $raw['state'] !== 'GO')) throw self::unavailable();
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
         $result['phone'] = $text($raw['phone'] ?? '', 60);

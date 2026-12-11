@@ -64,7 +64,7 @@ export function normalizeMapsUrl(raw) {
 /** Explicit public facts only: no credentials, conversations, pricing or inventory. */
 export function normalizeBusiness(raw, id) {
   assertId(id, 'Empresa');
-  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'verificationStatus', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes'], 'O cadastro');
+  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'verificationStatus', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes', 'visitorInfo'], 'O cadastro');
   if (raw.id !== undefined && raw.id !== id) throw bad('A empresa não corresponde ao identificador solicitado.');
   const name = string(raw.name, 160, 'Nome'), summary = string(raw.summary, 2400, 'Resumo');
   if (name.length < 2 || !categories.has(raw.category)) throw bad('Informe o nome e uma categoria válida.');
@@ -108,7 +108,7 @@ export function normalizeBusiness(raw, id) {
     internalNotes: string(raw.internalNotes, 2400, 'Anotações internas'),
     // Keep legacy normalized objects byte-compatible with their persisted
     // research/triage fingerprints. Publication does not fabricate a visit.
-    ...(verificationStatus !== undefined ? { verificationStatus } : {}) };
+    ...(verificationStatus !== undefined ? { verificationStatus } : {}), ...(raw.visitorInfo !== undefined ? { visitorInfo: string(raw.visitorInfo, 6000, 'Informações para visitantes') } : {}) };
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
@@ -119,7 +119,7 @@ export function publicBusiness(business, partnership = null) {
   const photos = business.photos.filter(photo => photo.provider === 'official_website' && photo.reviewStatus === 'approved' && photo.displayAllowed).map(photo => structuredClone(photo));
   const isPartner = partnership?.partnerStatus === 'active';
   const logo = isPartner ? safePublicTenantLogo(partnership.logo, business.tenantId) : null;
-  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), photos,
+  return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), ...(typeof business.visitorInfo === 'string' ? { visitorInfo: business.visitorInfo } : {}), photos,
     verificationStatus: business.verificationStatus ?? (business.verifiedAt ? 'documented' : 'unverified'),
     isPartner, isFeatured: isPartner && partnership.isFeatured === true, ...(logo ? { logo } : {}),
     bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
@@ -187,7 +187,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     const partners = privateView ? null : await readPartners();
     const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published' && (!partnersOnly || partners.has(value.tenantId)));
     const terms = fold(q).split(/\s+/).filter(Boolean);
-    const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, ...value.tags].join(' ')).includes(term)));
+    const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, value.visitorInfo || '', ...value.tags].join(' ')).includes(term)));
     return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value, partners.get(value.tenantId))), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
   };
   return {

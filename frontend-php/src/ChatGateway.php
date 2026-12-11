@@ -140,6 +140,7 @@ final class ChatGateway
             'summary' => self::text($raw['summary'] ?? '', 2400), 'address' => self::text($raw['address'] ?? '', 400), 'city' => 'Pirenópolis', 'state' => 'GO',
             'isPartner' => ($raw['isPartner'] ?? false) === true];
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
+        if(isset($raw['visitorInfo']))$result['visitorInfo']=self::text($raw['visitorInfo'],6000);
         $experience=ExperienceGateway::descriptor($raw);
         if($experience!==null) $result['experienceBooking']=$experience;
         $booking = $raw['booking'] ?? null;

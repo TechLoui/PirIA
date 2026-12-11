@@ -51,11 +51,12 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=vagafogo-1">
-  <script defer src="/assets/piritur/experiences.js?v=vagafogo-1"></script>
-  <script defer src="/piria/assets/assistant.js?v=piritur-vagafogo-1"></script>
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=partners-1">
+  <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
+  <script defer src="/assets/piritur/experiences.js?v=partners-1"></script>
+  <script defer src="/piria/assets/assistant.js?v=piritur-partners-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=vagafogo-1"></script>
+  <script defer src="/assets/piritur/explore.js?v=partners-1"></script>
 </head>
 <body class="journey-page directory-page">
   <a class="skip-link" href="#discover-query">Pular para a busca</a>

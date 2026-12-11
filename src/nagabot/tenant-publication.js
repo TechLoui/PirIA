@@ -48,7 +48,7 @@ export function createTenantPublicationService({ repository, publicUrl = DEFAULT
     });
     const record = normalizeBusiness({
       id: canonicalId(tenant.id), tenantId: tenant.id,
-      name: profile.businessName, category: profile.businessCategory, summary: profile.summary,
+      name: profile.businessName, category: profile.businessCategory, summary: profile.summary, ...(profile.visitorInfo !== undefined ? { visitorInfo: profile.visitorInfo } : {}),
       address: profile.address, website: profile.website, instagram: profile.instagram,
       phone: profile.phone, whatsapp: profile.whatsapp, mapsUrl: profile.mapsUrl, location: profile.location,
       photos, sources, verifiedAt: date, publicationStatus: 'published', partner: false, bookingBenefit: false,
@@ -64,6 +64,8 @@ export function createTenantPublicationService({ repository, publicUrl = DEFAULT
   });
 
   return {
+    // Internal, pure publication builder shared with the scoped WhatsApp flow.
+    buildReviewedBusiness: candidate,
     async getAdmin(actor, tenantId) {
       const { tenant } = await access(actor, tenantId), at = new Date(now()).toISOString();
       const blockers = [];

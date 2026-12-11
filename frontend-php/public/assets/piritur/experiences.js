@@ -5,7 +5,7 @@
   const money = value => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(value / 100);
   const el = (tag, cls = '', text = '') => { const n = document.createElement(tag); n.className = cls; n.textContent = text; return n; };
   const official = value => { try { const u = new URL(value); return u.origin === 'https://vagafogo.com.br' && u.pathname === '/reservar' && !u.hash && !u.username && !u.password ? u.href : ''; } catch { return ''; } };
-  function link(label, href) { const a = el('a', 'experience-checkout', label); a.href = official(href); a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  function link(label, href) { const a = el('a', 'experience-checkout', label); a.href = official(href); a.target = '_blank'; a.rel = 'noopener noreferrer'; a.addEventListener('click',()=>window.PiriturMetrics?.record(BUSINESS,'checkout_click'));return a; }
   function candidate(b) { return b?.id === BUSINESS && b.isPartner === true && b.category === 'passeios' && ['https://vagafogo.com.br/', 'https://www.vagafogo.com.br/'].includes(b.website); }
   function renderQuote(q, host) {
     if (q?.businessId !== BUSINESS || q.provider !== 'vagafogo' || q.currency !== 'BRL' || !Number.isSafeInteger(q.totalCents) || q.totalCents < 0 || !/^\d{4}-\d{2}-\d{2}$/.test(q.date || '')) return '';

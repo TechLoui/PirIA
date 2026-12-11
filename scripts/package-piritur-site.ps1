@@ -51,7 +51,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
         'cadastro/index.php', 'cadastro/api.php',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
-        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/chat.php', 'piria/reservar/index.php',
+        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/reservar/index.php',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
@@ -63,7 +63,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
+        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/MetricsGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
     )
 }
 
@@ -190,7 +190,7 @@ function Get-PiriTurInputs {
         }
     }
     foreach ($piriturPanelInput in Get-PiriTurPanelInputs) { $piriturInputs.Add($piriturPanelInput) }
-    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php')) {
+    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'MetricsGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php')) {
         $piriturSource = Join-Path $piriturRoot ('frontend-php/src/' + $piriturGateway)
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))

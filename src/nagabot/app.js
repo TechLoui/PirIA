@@ -32,9 +32,11 @@ import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
+import { createPartnerManagementService } from './partner-management.js';
+import { createPartnerMetricsService } from './partner-metrics.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
-export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
+export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, partnerManagementOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
   const app = express();
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
@@ -49,7 +51,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const serraCheckout=createSerraCheckoutService({repository,env:publicChatOptions.env||process.env,publicUrl:'https://piritur.com.br'});
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await tenantPublicBooking.describe(ids),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, experiences, knowledge: ambassadors });
+  const partnerMetrics = createPartnerMetricsService({ repository });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, experiences, knowledge: ambassadors, metrics: partnerMetrics });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -61,6 +64,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const bookingNotificationSettings = createBookingNotificationSettingsService({ repository, notifications: bookingNotifications, whatsapp: tenantWhatsApp });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, pms: tenantPms, experiences, whatsapp: tenantWhatsApp });
   const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
+  const partnerManagement = createPartnerManagementService({ ...partnerManagementOptions, repository, vault, publication, catalogue, publicChat, metrics: partnerMetrics, storage: tenantMediaStorage, whatsapp });
   const crm = createTenantCrmService({ repository, vault });
   const crmProspects = createCrmProspectsService({ repository });
   const boletoReconciliation = createPlatformBoletoReconciliationService({ repository, adapter: boletoAdapter, signatureKey: callbackSignatureKey });
@@ -104,6 +108,10 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
   api.get('/tenants/:id/external-checkout',run(async(req,res)=>res.json(await experiences.workspace(req.actor,req.params.id))));
+  api.get('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.listAdmin(req.actor))));
+  api.post('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.saveAdmin(req.actor,req.body))));
+  api.put('/admin/partner-managers/:id', run(async(req,res)=>res.json(await partnerManagement.updateAdmin(req.actor,req.params.id,req.body))));
+  api.get('/tenants/:id/partner-metrics', run(async(req,res)=>res.json(await partnerManagement.metrics(req.actor,req.params.id,req.query))));
   api.put('/admin/tenants/:id/external-checkout',run(async(req,res)=>res.json(await experiences.configure(req.actor,req.params.id,req.body))));
   api.get('/providers', run(async (_req, res) => res.json({ providers: providerCatalog() })));
   api.get('/admin/tenants', run(async (req, res) => res.json({ tenants: await service.listTenants(req.actor) })));
@@ -234,6 +242,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPartners(req.query))); }));
   publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPublic(req.query))); }));
   const experienceLimit=rateLimit({windowMs:60000,limit:24,standardHeaders:'draft-7',legacyHeaders:false});
+  publicCatalogue.post('/events',rateLimit({windowMs:60000,limit:40,standardHeaders:'draft-7',legacyHeaders:false}),(req,res,next)=>{
+    res.set('Cache-Control','no-store');
+    if(!['https://piritur.com.br','http://localhost:8086',allowedOrigin].includes(req.get('origin'))||req.get('sec-fetch-site')==='cross-site')return res.sendStatus(403);
+    if(!req.is('application/json'))return res.sendStatus(415);next();
+  },express.json({limit:'2kb'}),run(async(req,res)=>{await partnerMetrics.recordPublic(req.body);res.sendStatus(204);}));
   publicCatalogue.get('/experiences',experienceLimit,run(async(req,res)=>{res.set('Cache-Control','no-store');if(Object.keys(req.query).length!==1||typeof req.query.businessId!=='string')return res.status(422).json({error:'Escolha um estabelecimento.'});res.json(await experiences.catalogue(req.query.businessId));}));
   publicCatalogue.post('/experiences/quote',experienceLimit,(req,res,next)=>{res.set('Cache-Control','no-store');if(!['https://piritur.com.br','http://localhost:8086',allowedOrigin].includes(req.get('origin')))return res.status(403).json({error:'Origem não autorizada.'});if(!req.is('application/json'))return res.status(415).json({error:'Envie JSON.'});next();},express.json({limit:'12kb'}),run(async(req,res)=>res.json(await experiences.quote({...req.body,channel:'piritur'}))));
   publicCatalogue.get('/checkout/start',rateLimit({windowMs:60000,limit:12,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{
@@ -286,5 +299,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, partnerManagement, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }

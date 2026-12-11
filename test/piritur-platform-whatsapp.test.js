@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { EventEmitter } from 'node:events';
 import { randomBytes } from 'node:crypto';
+import { Readable } from 'node:stream';
 import { createMemoryRepository } from '../src/nagabot/repository.js';
 import { createVault } from '../src/nagabot/vault.js';
 import { createPlatformWhatsApp } from '../src/nagabot/platform-whatsapp.js';
@@ -66,6 +67,19 @@ test('only opted-in private static location notifications reach the trusted city
   await settle(); assert.equal(messages.length, 1); await disabled.whatsapp.close();
 });
 async function connected(env) { await env.whatsapp.connect(); env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'open' }); await settle(); assert.equal(env.whatsapp.status().status, 'connected'); }
+
+test('partner photo notifications stay lazy, reject view-once and groups, and bound the authenticated media stream', async () => {
+  const received=[], downloads=[], transport=sdkFixture();
+  transport.sdk.baileys.downloadContentFromMessage=async (image,type,options)=>{downloads.push({image,type,options});return Readable.from([Buffer.alloc(image.testSize||4)]);};
+  const env=fixture({transport,receiveImages:true,onMessage:async e=>received.push(e)});await connected(env);
+  const socket=transport.sockets[0],emit=(id,message,key={})=>socket.ev.emit('messages.upsert',{type:'notify',messages:[{key:{id,remoteJid:'556291150376@s.whatsapp.net',...key},message}]}),image={mimetype:'image/jpeg',url:'https://mmg.whatsapp.net/photo',directPath:'/v/t/test',caption:'Nossa trilha'};
+  emit('plain',{ephemeralMessage:{message:{imageMessage:image}}});emit('once',{viewOnceMessageV2:{message:{imageMessage:image}}});emit('group',{imageMessage:image},{remoteJid:'123@g.us'});emit('own',{imageMessage:image},{fromMe:true});
+  await settle();assert.equal(received.length,2);assert.equal(downloads.length,0);assert.equal(received[0].phone,'556291150376');assert.equal(received[0].text,'Nossa trilha');assert.equal(received[1].media.kind,'unsupported');
+  assert.deepEqual(await received[0].media.load(),Buffer.alloc(4));await received[0].media.load();assert.equal(downloads.length,1);assert.equal(downloads[0].options.options.redirect,'error');
+  emit('oversize',{imageMessage:{...image,testSize:8388609}});emit('host',{imageMessage:{...image,url:'https://whatsapp.net.attacker.example/photo'}});emit('type',{imageMessage:{...image,mimetype:'image/svg+xml'}});await settle();
+  await assert.rejects(received[2].media.load());await assert.rejects(received[3].media.load());await assert.rejects(received[4].media.load());assert.equal(downloads.length,2);
+  emit('after-close',{imageMessage:image});await settle();const lazy=received.at(-1).media;await env.whatsapp.close();await assert.rejects(lazy.load());assert.equal(downloads.length,2);
+});
 
 test('construction, status, disabled/demo and unused resume perform no SDK or network work', async () => {
   const env = fixture(); assert.equal(env.whatsapp.status().configured, true); assert.equal(env.transport.loads.length, 0);
