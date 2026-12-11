@@ -2,6 +2,7 @@ import express from 'express';
 import rateLimit from 'express-rate-limit';
 import {createHash,timingSafeEqual} from 'node:crypto';
 import {asksForCompetitor,hasCompetingRecommendation,exclusiveReply} from './serra-exclusivity.js';
+import {createSerraChannel} from './serra-channel.js';
 
 const allowedTools=new Set(['atualizar_estadia','consultar_disponibilidade','preparar_checkout','continuar_no_site','chamar_equipe']);
 const fault=(code,status=503)=>Object.assign(Error(code),{code,status});
@@ -51,10 +52,13 @@ export function createSerraAssistant({repository,env=process.env,budget,demo=fal
 }
 
 export function createSerraAssistantRouter(options){
-  const service=createSerraAssistant(options),router=express.Router();
-  router.use(rateLimit({windowMs:60000,limit:30,standardHeaders:'draft-7',legacyHeaders:false}));
+  const service=createSerraAssistant(options),channel=createSerraChannel(options),router=express.Router();
+  router.use(rateLimit({windowMs:60000,limit:180,standardHeaders:'draft-7',legacyHeaders:false}));
   router.use((req,res,next)=>{res.set('Cache-Control','no-store');try{service.authorize(req.get('authorization'));next();}catch(error){res.status(error.status||503).json({error:error.code});}});
   router.get('/',async(_req,res,next)=>{try{res.json(await service.status());}catch(error){next(error);}});
+  router.get('/whatsapp',async(_req,res)=>{try{res.json(await channel.status());}catch(error){res.status(error.status||503).json({error:error.code||'PIRIA_UNAVAILABLE'});}});
+  router.post('/whatsapp/:action',rateLimit({windowMs:60000,limit:6,standardHeaders:'draft-7',legacyHeaders:false}),express.json({limit:'1kb'}),async(req,res)=>{try{if(!['connect','disconnect'].includes(req.params.action)||Object.keys(req.body||{}).length!==1||req.body.confirm!==true)throw fault('PIRIA_INPUT_INVALID',422);res.json(await channel.connect(req.params.action==='disconnect'));}catch(error){res.status(error.status||503).json({error:error.code||'PIRIA_UNAVAILABLE'});}});
+  router.post('/context',express.json({limit:'80kb'}),async(req,res)=>{try{res.json(await channel.sync(req.body));}catch(error){res.status(error.status||503).json({error:error.code||'PIRIA_UNAVAILABLE'});}});
   router.post('/',express.json({limit:'96kb'}),async(req,res)=>{try{res.json(await service.complete(req.body));}catch(error){res.status(error.status||503).json({error:error.code||'PIRIA_UNAVAILABLE'});}});
   return router;
 }

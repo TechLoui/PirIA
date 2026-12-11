@@ -278,6 +278,13 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
     status: () => ({ ...state }),
+    async typing({phone,active}){
+      if(typeof active!=='boolean')throw fault('INVALID_MESSAGE','Estado de digitação inválido.',422);
+      permitted();const number=normalizeRecipient(phone),current=socket;
+      if(!/^\d{8,15}$/.test(number)||!current||state.status!=='connected'||!desired||closing||failure)return;
+      await durable();if(current!==socket||!desired)return;
+      await current.sendPresenceUpdate?.(active?'composing':'paused',number+'@s.whatsapp.net');
+    },
     connect,
     async resume() {
       if (!configured || closed) return { ...state };

@@ -84,17 +84,17 @@ test('global capacity survives a Firestore adapter restart and a revoked actor c
 });
 
 function sdkFixture(){
-  const sockets=[],sends=[];let loads=0;
+  const sockets=[],sends=[],presences=[];let loads=0;
   const sdk={logger:{trace(){},debug(){},info(){},warn(){},error(){},child(){return this;}},qrToDataURL:async value=>'data:image/png;base64,'+Buffer.from(value).toString('base64'),baileys:{
     BufferJSON:{replacer:(_key,value)=>value?.type==='Buffer'?{type:'Buffer',data:Buffer.from(value.data).toString('base64')}:value,reviver:(_key,value)=>value?.type==='Buffer'?Buffer.from(value.data,'base64'):value},initAuthCreds:()=>({registered:false,privateKey:Buffer.from('private-session')}),fetchLatestBaileysVersion:async()=>({version:[2,3000,123]}),
-    default(options){const socket={options,ev:new EventEmitter(),user:{id:'5562999999999@s.whatsapp.net'},end(){},async logout(){},async sendMessage(jid,body){sends.push({socket:sockets.indexOf(socket),jid,body});return{key:{id:'SENT_'+sends.length}};}};sockets.push(socket);return socket;}
+    default(options){const socket={options,ev:new EventEmitter(),user:{id:'5562999999999@s.whatsapp.net'},end(){},async logout(){},async sendPresenceUpdate(state,jid){presences.push({state,jid});},async sendMessage(jid,body){sends.push({socket:sockets.indexOf(socket),jid,body});return{key:{id:'SENT_'+sends.length}};}};sockets.push(socket);return socket;}
   }};
-  return{sockets,sends,loads:()=>loads,loadSdk:async()=>{loads++;return sdk;}};
+  return{sockets,sends,presences,loads:()=>loads,loadSdk:async()=>{loads++;return sdk;}};
 }
-async function whatsappFixture({ai}={}){
+async function whatsappFixture({ai,options={}}={}){
   const base=await fixture(),transport=sdkFixture(),answers=[];
   const assistant=ai||{respond:async input=>{answers.push(input);return{reply:'Resposta do cliente '+input.tenantId};}};
-  const vault=createVault({masterKey:randomBytes(32)}),whatsapp=createTenantWhatsApp({repository:base.repository,vault,ai:assistant,enabled:true,demo:false,loadSdk:transport.loadSdk,now:base.now});
+  const vault=createVault({masterKey:randomBytes(32)}),whatsapp=createTenantWhatsApp({repository:base.repository,vault,ai:assistant,enabled:true,demo:false,loadSdk:transport.loadSdk,now:base.now,...options});
   const connect=async tid=>{await whatsapp.connect(tid);const socket=transport.sockets.at(-1);socket.ev.emit('connection.update',{connection:'open'});await settle();return socket;};
   const incoming=(socket,id='incoming-one',text='Olá, gostaria de conhecer o serviço.',extra={})=>socket.ev.emit('messages.upsert',{type:'notify',messages:[{key:{id,remoteJid:'5562991111111@s.whatsapp.net',...extra},pushName:'Visitante',message:{conversation:text}}]});
   return{...base,vault,whatsapp,transport,answers,connect,incoming};
@@ -128,4 +128,13 @@ test('a guest international number is preserved and disabling AI during a respon
   const env=await whatsappFixture();try{const socket=await env.connect('a');env.incoming(socket,'international','Hello',{remoteJid:'14155552671@s.whatsapp.net'});await settle();assert.equal(env.transport.sends[0].jid,'14155552671@s.whatsapp.net');assert.equal((await env.repository.listTenantWorkspaceRecords('a','conversations'))[0].phone,'+14155552671');}finally{await env.whatsapp.close();}
   let release;const barrier=new Promise(resolve=>{release=resolve;});const disabled=await whatsappFixture({ai:{respond:async()=>{await barrier;return{reply:'Não deve sair depois da desativação'};}}});
   try{const socket=await disabled.connect('a');disabled.incoming(socket);await settle();await disabled.settings('a',{enabled:false});release();await settle();assert.equal(disabled.transport.sends.length,0);}finally{release();await disabled.whatsapp.close();}
+});
+
+test('Ativação exclusiva da Serra não habilita outras conexões e ritmo usa presença sem atrasos reais no teste',async()=>{
+ const delays=[],f=await whatsappFixture({options:{enabled:false,enabledTenantIds:['a'],waitImpl:async ms=>delays.push(ms)}});
+ try{
+   assert.equal((await f.whatsapp.status('a')).configured,true);assert.equal((await f.whatsapp.status('b')).configured,false);await f.whatsapp.resume();assert.equal(f.transport.loads(),0);
+   const socket=await f.connect('a');await f.repository.updateTenantWorkspaceRecord('a','settings','main',p=>({...p,serraBridge:{behavior:{greeting:'Bem-vindo à Serra!',responseDelayMs:600,typingEnabled:true,typingMinMs:900,typingMaxMs:3500,typingMsPerChar:18}}}),{internal:true});
+   f.incoming(socket);await settle();await settle();assert.equal(f.transport.sends.length,1);assert.ok(f.transport.sends[0].body.text.startsWith('Bem-vindo à Serra!'));assert.equal(delays[0],600);assert.ok(delays[1]>=900);assert.ok(f.transport.presences.some(p=>p.state==='composing'));assert.ok(f.transport.presences.some(p=>p.state==='paused'));
+ }finally{await f.whatsapp.close();}
 });

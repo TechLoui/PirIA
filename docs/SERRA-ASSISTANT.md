@@ -17,3 +17,11 @@ A política central proíbe recomendar, comparar ou divulgar hospedagens e prest
 As únicas ferramentas são atualizar resumo, consultar disponibilidade, verificar checkout, continuar no site e solicitar equipe. A execução permanece no servidor da pousada; não há ferramenta de cobrança ou confirmação arbitrária. A ponte não habilita vendas comerciais nem baixa financeira no Artax. Esses controles continuam no checkout da Serra do Juá.
 
 Validação: testes de segredo/escopo, política imutável, recusa de concorrentes, resposta inadequada, ferramentas, repetição, orçamento e autenticação HTTP. Não cria reservas, Pix, pagamentos ou mensagens a contatos para testar.
+
+## Gestão do WhatsApp no painel da pousada
+
+A ponte agora oferece status, conexão/desconexão por QR Code e sincronização do contexto. Todas as operações são fixadas no tenant atual da Serra, exigem sua credencial privada e não permitem escolher outro cliente pelo corpo ou URL. O backend da pousada exige administrador, origem e CSRF. Status não abre sockets; conexão só ocorre após clique explícito. O QR não é persistido e a sessão nativa da Piria continua cifrada e isolada por cliente.
+
+PIRIA_SERRA_ASSISTANT_WHATSAPP_ENABLED=true habilita o transporte apenas para o tenant configurado, sem ativar os demais números da plataforma. Ler o QR é ação do responsável no celular. Conectar não envia mensagens espontâneas. A ativação das respostas é um controle separado.
+
+O site sincroniza FAQ visível, categorias ativas, contatos/políticas públicos, parcelamento e comportamento. Não envia dados de hóspedes, documentos, cartão ou credenciais dos fornecedores. Vetores de revisão impedem que uma publicação antiga substitua informações novas. O servidor verifica atualizações a cada minuto; o painel também permite sincronização manual e informa falhas. A configuração de tom, saudação, emojis e ritmo é aplicada ao WhatsApp desta empresa. A presença de digitação acompanha a resposta e termina inclusive após falhas; pausa e intervenção humana impedem envio tardio.
