@@ -11,7 +11,8 @@ test('Serra resolves to the active Serra do Juá partner before ambiguous direct
  const partner=place('serra-jua',{name:'Serra do Juá',isPartner:true,summary:'Pousada com 12 acomodações, piscina e café da manhã.'});
  const records=[place('serra-a',{name:'Pousada Serra'}),place('serra-b',{name:'POUSADA SERRA'}),place('vereda',{name:'Pousada Vereda da Serra',summary:'Ecopousada na Serra dos Pireneus, com chalés, piscina natural, jacuzzi e restaurante.'}),place('restaurante',{name:'Restaurante Serra',category:'gastronomia'}),partner,...Array.from({length:12},(_,i)=>place('serra-'+i,{name:'Pousada Serra '+i}))];
  assert.equal(choose(records,'Serra')[0].id,'serra-jua');
- const selected=choose(records,'Onde ficar',[{role:'user',content:'Serra'},{role:'assistant',content:'Você procura hospedagem ou gastronomia?'}]);assert.equal(selected[0].id,'serra-jua');assert.ok(selected.every(r=>r.category==='hospedagem'));
+ const selected=choose(records,'Onde ficar',[{role:'user',content:'Serra'},{role:'assistant',content:'Você procura hospedagem ou gastronomia?'}]);assert.deepEqual(ids(selected),['serra-jua']);
+ const withFoodPartner=records.map(r=>r.id==='restaurante'?{...r,isPartner:true}:r);assert.deepEqual(new Set(ids(choose(withFoodPartner,'Serra'))),new Set(['serra-jua','restaurante']));assert.deepEqual(ids(choose(withFoodPartner,'Onde ficar',[{role:'user',content:'Serra'}])),['serra-jua']);
  assert.equal(choose(records,'Pousada Vereda da Serra')[0].id,'vereda');assert.notEqual(choose(records,'Onde comer',[{role:'user',content:'Serra'}])[0]?.id,'serra-jua');
  assert.notEqual(choose(records.map(r=>r.id===partner.id?{...r,isPartner:'true'}:r),'Serra')[0]?.id,'serra-jua');
 });

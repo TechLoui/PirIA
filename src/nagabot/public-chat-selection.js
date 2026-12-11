@@ -89,6 +89,12 @@ export function selectPublicChatCandidates(records, input) {
     .sort((a, b) => b.named - a.named || b.featureMatches - a.featureMatches
       || (requested.length ? Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || Number(b.record.booking?.availabilityQueryAvailable === true) - Number(a.record.booking?.availabilityQueryAvailable === true) || b.score - a.score : Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || b.score - a.score)
       || String(a.record.name).localeCompare(String(b.record.name), 'pt-BR') || a.record.id.localeCompare(b.record.id));
+  // A partial brand reference resolves among matching active partners. Keep
+  // unrelated directory names out of the answer once that reference is clear.
+  const first=ranked[0];
+  if(first?.record.isPartner===true&&first.named>0&&!Number.isInteger(first.named)&&!first.incompatible&&requested.length<=1){
+    return ranked.filter(item=>item.record.isPartner===true&&item.named===first.named&&!item.incompatible).slice(0,6).map(item=>item.record);
+  }
   const selected = ranked.length ? [ranked[0].record] : [];
   // Cover each interest before filling remaining slots, so source cards as well
   // as model facts include both a nature outing and lunch, for example.
