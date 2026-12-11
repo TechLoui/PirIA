@@ -9,6 +9,7 @@ use Throwable;
 
 require_once __DIR__ . '/BackendConfig.php';
 require_once __DIR__ . '/ExperienceGateway.php';
+require_once __DIR__ . '/BookingGateway.php';
 
 final class ChatError extends RuntimeException
 {
@@ -153,6 +154,8 @@ final class ChatGateway
         $experience=ExperienceGateway::descriptor($raw);
         if($experience!==null) $result['experienceBooking']=$experience;
         $booking = $raw['booking'] ?? null;
+        $inlineBooking=BookingGateway::descriptor($raw);
+        if($inlineBooking!==null)$result['booking']=$inlineBooking;
         $trustedExternal=is_array($booking)&&($booking['trustedExternalCheckout']??false)===true&&($booking['testOnly']??false)===true&&$result['id']==='diretorio-pousada-serra-do-jua';
         if (($result['isPartner']||$trustedExternal) && $result['category'] === 'hospedagem' && is_array($booking) && !array_is_list($booking)
             && ($booking['confirmationMode'] ?? '') === 'external_motor' && is_bool($booking['availabilityQueryAvailable'] ?? null)) {

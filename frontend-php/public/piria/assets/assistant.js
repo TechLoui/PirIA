@@ -175,7 +175,7 @@
     gallery.addEventListener('toggle',()=>{media.classList.toggle('is-expanded',gallery.open);if(!gallery.open||built)return;built=true;photos.forEach((photo,index)=>{const button=node('button','assistant-place-thumb');button.type='button';button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Ver foto '+(index+1)+' de '+source.name);button.setAttribute('aria-pressed',String(index===0));const thumb=node('img','');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.referrerPolicy='no-referrer';thumb.src=https(photo.url);button.append(thumb);button.addEventListener('click',()=>select(index));strip.append(button);});});
     image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip,zoom);select(0);return {media,gallery};
   }
-  function addSources(content, sources,quotedId='') {
+  function addSources(content, sources,quotedId='',question='') {
     if (!Array.isArray(sources)) return;
     const container=node('div','assistant-sources');let count=0;const seen=new Set();
     const sorted=[...sources].sort((a,b)=>Number(b?.isPartner===true)-Number(a?.isPartner===true));
@@ -190,7 +190,7 @@
       const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
       link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);if(gallery)card.append(gallery.media);
       if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
-      if(gallery)card.append(gallery.gallery);container.append(card);count++;
+      if(gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{autoOpen:count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
     }
     if(count)content.append(container);
   }
@@ -236,7 +236,7 @@
       const reply = data.reply.trim().slice(0, 16000);
       const answer = bubble('assistant', reply);
       const quotedId=addAvailability(answer.content,data.availability,data.sources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
-      addSources(answer.content, data.sources,quotedId);
+      addSources(answer.content, data.sources,quotedId,message);
       if(answer.content.querySelector('.assistant-place-card'))responseAnchor=answer.article;
       for(const source of (data.sources || [])) if(window.PiriturExperiences?.candidate(source)) {
         const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');

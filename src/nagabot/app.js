@@ -16,6 +16,7 @@ import { createPublicBookingService } from './public-booking.js';
 import {createVagafogoService} from './vagafogo.js';
 import { createSerraCheckoutService } from './serra-checkout.js';
 import { createSerraConnectionService } from './serra-connection.js';
+import { createSerraInlineBooking } from './serra-inline-booking.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -51,7 +52,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const serraConnection=createSerraConnectionService({repository,env:publicChatOptions.env||process.env});
   const tenantPublicBooking = createPublicBookingService({ repository, pms: tenantPms });
   const serraCheckout=createSerraCheckoutService({repository,env:publicChatOptions.env||process.env,publicUrl:'https://piritur.com.br'});
-  const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await tenantPublicBooking.describe(ids),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
+  const inlineBooking=createSerraInlineBooking({repository,env:publicChatOptions.env||process.env});
+  const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
   const partnerMetrics = createPartnerMetricsService({ repository });
   const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, experiences, knowledge: ambassadors, metrics: partnerMetrics });
@@ -258,6 +260,13 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     if(!/^[1-9]\d?$/.test(req.query.adults)||!/^\d{1,2}$/.test(req.query.kids))return res.status(422).json({code:'CHECKOUT_INPUT_INVALID',error:'Confira a quantidade de hóspedes.'});
     res.json(await serraCheckout.start({businessId:req.query.businessId,arrival:req.query.arrival,departure:req.query.departure,adults:Number(req.query.adults),kids:Number(req.query.kids),ages}));
   }));
+  const inlineLimit=rateLimit({windowMs:60000,limit:24,standardHeaders:'draft-7',legacyHeaders:false});
+  publicCatalogue.get('/booking',inlineLimit,run(async(req,res)=>{res.set('Cache-Control','no-store');if(Object.keys(req.query).length!==1||typeof req.query.businessId!=='string')return res.sendStatus(422);res.json(await inlineBooking.status(req.query.businessId));}));
+  publicCatalogue.post('/booking',inlineLimit,(req,res,next)=>{
+    res.set('Cache-Control','no-store');
+    if(!['https://piritur.com.br','http://localhost:8086',allowedOrigin].includes(req.get('origin'))||req.get('sec-fetch-site')==='cross-site')return res.sendStatus(403);
+    if(!req.is('application/json'))return res.sendStatus(415);next();
+  },express.json({limit:'12kb'}),run(async(req,res)=>{const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>abort.abort());res.json(await inlineBooking.request(req.body,{signal:AbortSignal.any([abort.signal,AbortSignal.timeout(22000)])}));}));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
   publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));
