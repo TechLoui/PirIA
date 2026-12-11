@@ -4,7 +4,7 @@ header('Content-Type: text/html; charset=UTF-8');
 header('Cache-Control: no-cache, must-revalidate');
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: strict-origin-when-cross-origin');
-header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' https:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
+header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'");
 function esc(string $value): string { return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
 $contactUrl = 'https://wa.me/556282253764?text=' . rawurlencode('Olá! Quero saber como integrar meu negócio à PirIA, no Piritur.');
 $desktopCircuit = 'M1510 0v620l-145 145v600l-470 470v650l-720 720v500l210 210v885';
@@ -59,7 +59,7 @@ $questions = [
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
-  <link rel="stylesheet" href="assets/assistant.css?v=partners-gallery-1">
+  <link rel="stylesheet" href="assets/assistant.css?v=inline-booking-1">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=3">
   <link rel="stylesheet" href="assets/platform.css?v=1">
@@ -67,12 +67,13 @@ $questions = [
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
   <link rel="stylesheet" href="assets/participation.css?v=1">
   <link rel="stylesheet" href="assets/circuits.css?v=1">
-  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=partners-gallery-1">
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=inline-booking-1">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="/assets/piritur/experiences.js?v=partners-1"></script>
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
-  <script src="assets/assistant.js?v=partners-gallery-1" defer></script>
+  <script defer src="assets/inline-booking.js?v=inline-booking-1"></script>
+  <script src="assets/assistant.js?v=inline-booking-1" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>
