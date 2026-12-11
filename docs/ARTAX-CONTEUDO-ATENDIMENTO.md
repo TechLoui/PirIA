@@ -22,7 +22,7 @@ O briefing e as informações públicas foram enriquecidos com descrições e co
 
 Reservas seguem para o motor oficial Artax; não foi habilitado checkout interno. Nenhuma reserva, cobrança, mensagem de WhatsApp ou conexão de aparelho foi criada nesta sincronização.
 
-Os ajustes de obrigatoriedade do WhatsApp Business do commit `1710d02` permanecem separados desta publicação, pois exigem atualização coordenada da interface PHP. Este trabalho preserva o comportamento já publicado do QR e a continuação de reserva do Serra do Juá.
+Os ajustes de obrigatoriedade do WhatsApp Business foram preparados separadamente no commit `1710d02` e depois incorporados à entrega completa da Hostinger de 11/12/2026. O backend dessas regras já está publicado; a interface correspondente depende do upload da pasta entregue. Consulte `VILA-RICA-WHATSAPP-BUSINESS.md`. A continuação de reserva do Serra do Juá foi preservada.
 
 ## Publicação e testes
 
