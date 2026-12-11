@@ -146,7 +146,7 @@
       else if (state.page === 'integracoes' || state.page === 'checkout') {
         if (state.selected) { state.tenantState = await api('/tenants/' + ids(state.selected) + '/state'); if (ticket !== state.ticket) return; const tenant = state.tenantState.tenant; if (tenant) { const at = state.tenants.findIndex(t => t.id === tenant.id); if (at >= 0) state.tenants[at] = tenant; renderChrome(); } }
         state.externalCheckout = null;
-        if (selectedTenant()?.externalCheckout?.provider === 'vagafogo') {
+        if (['vagafogo','serra_do_jua'].includes(selectedTenant()?.externalCheckout?.provider)) {
           try { state.externalCheckout = await api('/tenants/' + ids(state.selected) + '/external-checkout'); }
           catch { state.externalCheckout = { connected: false, temporarilyUnavailable: true }; }
           if (ticket !== state.ticket) return;
@@ -399,7 +399,7 @@
     if (!tenant) return node('div', {}, heading('INTEGRAÇÕES COM CONTROLE', 'Cada empresa, suas conexões.', 'Escolha um cliente para acompanhar seu banco e as integrações liberadas.'), state.tenants.length ? node('div', { class: 'grid-two' }, state.tenants.map(t => node('section', { class: 'card' }, node('div', { class: 'card-heading' }, node('div', {}, node('h2', {}, t.name), node('p', {}, t.paymentProvider ? 'Banco selecionado: ' + (providers[t.paymentProvider]?.name || t.paymentProvider) : 'Nenhum banco selecionado')), statusTag(t.status)), button('Gerenciar integrações', () => { state.selected = t.id; navigate('integracoes'); }, 'secondary small')))) : empty('Primeiro, cadastre um cliente.', 'O administrador libera os provedores permitidos no cadastro de cada empresa.', 'plug', button('Adicionar cliente', () => openTenant(), 'primary')));
     const list = integrationList(tenant);
     const output = node('div', {}, heading('CADA EMPRESA, SUAS CONEXÕES', 'Integrações de ' + tenant.name + '.', 'Recebimentos da empresa e conexões com seus sistemas de reserva.'), tenant.status === 'suspended' ? node('div', { class: 'notice' }, 'Este cliente está suspenso. As operações continuam bloqueadas no servidor.') : null,
-      tenant.externalCheckout?.provider === 'vagafogo' ? externalCheckoutPanel(tenant) : tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
+      ['vagafogo','serra_do_jua'].includes(tenant.externalCheckout?.provider) ? externalCheckoutPanel(tenant) : tenant.modules?.checkout ? paymentPanel(tenant) : node('div', { class: 'notice' }, 'Este cliente utiliza atendimento sem checkout. Não é necessário vincular uma conta bancária.'));
     if (list.length) {
       output.append(section('Sistemas de reserva', 'Hospedagem, passeios e experiências conforme o provedor'), node('div', { class: 'grid-three' }, list.map(({ id, provider, saved }) => {
         const last = saved?.lastTest?.checkedAt || saved?.lastTest?.at || saved?.testedAt || saved?.lastCheckedAt;
@@ -413,11 +413,16 @@
   }
   function checkoutPage() {
     const tenant = selectedTenant();
+    if (tenant?.externalCheckout?.provider === 'serra_do_jua') return node('div', {}, heading('RESERVAS DO SERRA DO JUÁ', 'Preparado para receber.', 'Acompanhe a conexão da pousada e as etapas para liberar reservas comerciais.'), externalCheckoutPanel(tenant));
     if (tenant?.externalCheckout?.provider === 'vagafogo') return node('div', {}, heading('EXPERIÊNCIAS DA VAGAFOGO', 'Da descoberta à reserva.', 'Catálogo, agenda e checkout oficial conectados ao PiriTur e à PirIA.'), externalCheckoutPanel(tenant));
     if (!tenant || !tenant.modules?.checkout) return empty('Checkout não liberado.', 'O administrador geral gerencia os módulos disponíveis para cada cliente.', 'lock');
     return node('div', {}, heading('RECEBIMENTOS NO LUGAR CERTO', 'Checkout da sua empresa.', 'Vincule uma conta própria e acompanhe a preparação do recebimento.'), paymentPanel(tenant), node('div', { class: 'notice spaced' }, node('strong', {}, 'Conexão bancária e vendas são etapas diferentes. '), 'O checkout e a confirmação de pagamentos continuam sujeitos à implementação e homologação do fluxo completo. Uma conexão verificada não libera cobranças automaticamente.'));
   }
   function externalCheckoutPanel(tenant) {
+    if(tenant.externalCheckout?.provider==='serra_do_jua') {
+      const data=state.externalCheckout;
+      return node('section',{class:'card integration-card'},node('div',{class:'card-heading'},node('h2',{},'Serra do Juá · Artax e checkout próprio'),tag(data?.connected?'Conexão verificada':'Aguardando consulta',data?.connected?'green':'amber')),node('p',{},data?.notice||'As fotos e informações da pousada estão disponíveis. A conexão de reservas aguarda consulta.'),node('div',{class:'integration-detail'},node('div',{},node('span',{},'Acomodações comerciais'),node('strong',{},Number.isInteger(data?.commercialRoomCount)?String(data.commercialRoomCount):'Aguardando consulta')),node('div',{},node('span',{},'Reservas pela PirIA'),node('strong',{},'Aguardando cadastro e validação')),node('div',{},node('span',{},'Recebimento'),node('strong',{},'Checkout Cielo da pousada'))),node('div',{class:'integration-actions'},officialLink('Abrir site da pousada','https://serra-do-ju-production.up.railway.app/',['serra-do-ju-production.up.railway.app']),button('Consultar conexão novamente',renderPage,'secondary small')));
+    }
     const data = state.externalCheckout;
     const enabled = tenant.externalCheckout?.enabled === true;
     const actions = node('div', { class: 'integration-actions' }, officialLink('Abrir checkout oficial', 'https://vagafogo.com.br/reservar?utm_source=piritur&utm_medium=referral&utm_campaign=experiencias', ['vagafogo.com.br']), button('Consultar conexão novamente', renderPage, 'secondary small'));

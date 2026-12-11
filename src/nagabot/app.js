@@ -15,6 +15,7 @@ import { createConfiguredPublicChat } from './public-chat.js';
 import { createPublicBookingService } from './public-booking.js';
 import {createVagafogoService} from './vagafogo.js';
 import { createSerraCheckoutService } from './serra-checkout.js';
+import { createSerraConnectionService } from './serra-connection.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -47,6 +48,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const catalogue = createCatalogueService({ ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
   const experiences=createVagafogoService({repository});
+  const serraConnection=createSerraConnectionService({repository,env:publicChatOptions.env||process.env});
   const tenantPublicBooking = createPublicBookingService({ repository, pms: tenantPms });
   const serraCheckout=createSerraCheckoutService({repository,env:publicChatOptions.env||process.env,publicUrl:'https://piritur.com.br'});
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await tenantPublicBooking.describe(ids),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
@@ -107,7 +109,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/auth/login', loginLimit, run(async (req, res) => res.json(await session(await auth.login(req, res)))));
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
-  api.get('/tenants/:id/external-checkout',run(async(req,res)=>res.json(await experiences.workspace(req.actor,req.params.id))));
+  api.get('/tenants/:id/external-checkout',run(async(req,res)=>{const tenant=await repository.getTenant(req.params.id);res.json(await (tenant?.externalCheckout?.provider==='serra_do_jua'?serraConnection:experiences).workspace(req.actor,req.params.id));}));
   api.get('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.listAdmin(req.actor))));
   api.post('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.saveAdmin(req.actor,req.body))));
   api.put('/admin/partner-managers/:id', run(async(req,res)=>res.json(await partnerManagement.updateAdmin(req.actor,req.params.id,req.body))));
