@@ -13,7 +13,7 @@ require_once __DIR__ . '/BookingGateway.php';
 
 final class ChatError extends RuntimeException
 {
-    public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message)
+    public function __construct(public readonly string $publicCode, public readonly int $httpStatus, string $message, public readonly int $retryAfterSeconds = 0)
     {
         parent::__construct($message);
     }
@@ -122,7 +122,21 @@ final class ChatGateway
             $upstreamOrigin = BackendConfig::bridgeKey() !== '' ? BackendConfig::publicOrigin() : $origin;
             $response = ($this->transport)($method, $this->endpoint, $body, $upstreamOrigin, 30.0);
             if (!is_array($response) || !is_int($response['status'] ?? null)) throw self::unavailable();
-            if ($response['status'] === 429) throw self::rateLimited();
+            if ($response['status'] === 429) {
+                $code = '';
+                if (is_string($response['body'] ?? null) && strlen($response['body']) <= self::MAX_RESPONSE_BYTES
+                    && is_string($response['type'] ?? null) && preg_match('~^application/json(?:\s*;|$)~i', $response['type'])) {
+                    try { $limited = json_decode($response['body'], true, 16, JSON_THROW_ON_ERROR); $code = is_array($limited) ? ($limited['code'] ?? '') : ''; }
+                    catch (Throwable) { /* Unknown upstream bodies never reach the browser. */ }
+                }
+                if ($code === 'CHAT_DAILY_LIMIT') {
+                    $now = ($this->clock)();
+                    $retry = max(1, (int) ((floor($now / 86400) + 1) * 86400 - $now));
+                    throw new ChatError('CHAT_DAILY_LIMIT', 429, 'O limite de consultas deste período foi atingido. Aguarde a renovação do atendimento.', $retry);
+                }
+                if ($code === 'CHAT_BUSY') throw new ChatError('CHAT_BUSY', 429, 'A PirIA está atendendo outras pessoas. Tente novamente em alguns segundos.', 3);
+                throw self::rateLimited();
+            }
             if ($response['status'] !== 200) throw self::unavailable();
             if (!is_string($response['body'] ?? null) || strlen($response['body']) > self::MAX_RESPONSE_BYTES
                 || !is_string($response['type'] ?? null) || !preg_match('~^application/json(?:\s*;|$)~i', $response['type'])) throw self::unavailable();
@@ -335,6 +349,6 @@ final class ChatGateway
     public static function invalid(): ChatError { return new ChatError('INVALID_CHAT_MESSAGE', 422, 'Confira o texto da mensagem e tente novamente.'); }
     public static function tooLarge(): ChatError { return new ChatError('CHAT_MESSAGE_TOO_LARGE', 413, 'A mensagem ficou longa demais. Envie um texto menor.'); }
     public static function unavailable(): ChatError { return new ChatError('CHAT_TEMPORARILY_UNAVAILABLE', 503, 'A PirIA não conseguiu responder agora. Tente novamente em instantes.'); }
-    private static function rateLimited(): ChatError { return new ChatError('CHAT_RATE_LIMITED', 429, 'Aguarde um instante antes de enviar outra mensagem.'); }
+    private static function rateLimited(): ChatError { return new ChatError('CHAT_RATE_LIMITED', 429, 'Aguarde um minuto antes de enviar outra mensagem.', 60); }
     private static function originRejected(): ChatError { return new ChatError('CHAT_ORIGIN_REJECTED', 403, 'Abra a conversa na página da PirIA.'); }
 }

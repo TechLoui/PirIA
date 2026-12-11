@@ -73,7 +73,7 @@ $questions = [
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
   <script defer src="assets/inline-booking.js?v=reservation-steps-2"></script>
-  <script src="assets/assistant.js?v=reservation-steps-2" defer></script>
+  <script src="assets/assistant.js?v=chat-limits-20261211" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>

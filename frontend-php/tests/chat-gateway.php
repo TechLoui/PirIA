@@ -127,6 +127,20 @@ try {
     }
     $tests++;
 
+    // Known quota reasons stay distinct; raw upstream error text never crosses the gateway.
+    $quotaClock = strtotime('2026-12-11T23:59:50Z');
+    foreach ([['CHAT_DAILY_LIMIT', 'CHAT_DAILY_LIMIT', 10], ['CHAT_BUSY', 'CHAT_BUSY', 3], ['UNKNOWN_PRIVATE_CODE', 'CHAT_RATE_LIMITED', 60]] as [$upstream, $expected, $retry]) {
+        $gateway = new ChatGateway(rateDirectory: privateDirectory(), clock: static fn(): int => $quotaClock,
+            transport: static fn(): array => jsonResponse(['code' => $upstream, 'error' => 'PRIVATE_UPSTREAM_DETAIL'], 429));
+        try { $gateway->chat(['message' => 'Piri'], 'https://piritur.com.br', '203.0.113.44'); throw new RuntimeException('Quota não recusada.'); }
+        catch (ChatError $error) {
+            check($error->publicCode === $expected && $error->httpStatus === 429, 'Motivo da pausa incorreto.');
+            check($error->retryAfterSeconds === $retry, 'Prazo da pausa incorreto.');
+            check(!str_contains($error->getMessage(), 'PRIVATE_'), 'Detalhe privado exposto.');
+        }
+    }
+    $tests++;
+
     // Quotas are shared across PHP workers, reserved before upstream, and expire without storing transcripts.
     $now = 5000; $calls = 0; $dir = privateDirectory();
     $transport = static function () use (&$calls): array { $calls++; return jsonResponse(answer()); };

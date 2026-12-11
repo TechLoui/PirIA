@@ -39,7 +39,9 @@ try {
     $known = $error instanceof ChatError;
     $status = $known ? $error->httpStatus : 503;
     http_response_code($status);
-    if (in_array($status, [429, 503], true)) header('Retry-After: ' . ($status === 429 ? '60' : '15'));
+    $retryAfter = $known && $error->retryAfterSeconds > 0 ? min(86400, $error->retryAfterSeconds) : ($status === 429 ? 60 : 15);
+    if (in_array($status, [429, 503], true)) header('Retry-After: ' . $retryAfter);
     echo json_encode(['error' => $known ? $error->getMessage() : 'A PirIA não conseguiu responder agora. Tente novamente em instantes.',
-        'code' => $known ? $error->publicCode : 'CHAT_TEMPORARILY_UNAVAILABLE'], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+        'code' => $known ? $error->publicCode : 'CHAT_TEMPORARILY_UNAVAILABLE',
+        ...(in_array($status, [429, 503], true) ? ['retryAfterSeconds' => $retryAfter] : [])], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
 }

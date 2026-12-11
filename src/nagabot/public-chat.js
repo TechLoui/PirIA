@@ -100,8 +100,8 @@ async function deadline(work, ms, code, message, controller) {
 export function createConfiguredPublicChat({ catalogue, booking, continuation, experiences, knowledge, metrics, integrationContent, env = process.env, budget, demo = false, fetchImpl = fetch, now = Date.now, timeoutMs = 25000, maxConcurrent = 2 } = {}) {
   const key = typeof env.PIRIA_DEEPSEEK_API_KEY === 'string' ? env.PIRIA_DEEPSEEK_API_KEY.trim() : '';
   const model = env.PIRIA_DEEPSEEK_MODEL || 'deepseek-flash';
-  const dailyLimit = env.PIRIA_CHAT_DAILY_LIMIT === undefined ? 100 : Number(env.PIRIA_CHAT_DAILY_LIMIT);
-  const configured = /^[\x21-\x7e]{8,500}$/.test(key) && typeof model === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(model) && Number.isInteger(dailyLimit) && dailyLimit > 0 && dailyLimit <= 1000 && typeof budget?.reserve === 'function' && (budget.durable === true || demo) && typeof catalogue?.listPublic === 'function';
+  const dailyLimit = env.PIRIA_CHAT_DAILY_LIMIT === 'unlimited' ? null : env.PIRIA_CHAT_DAILY_LIMIT === undefined ? 100 : Number(env.PIRIA_CHAT_DAILY_LIMIT);
+  const configured = /^[\x21-\x7e]{8,500}$/.test(key) && typeof model === 'string' && /^[A-Za-z0-9][A-Za-z0-9._-]{0,79}$/.test(model) && (dailyLimit === null || Number.isInteger(dailyLimit) && dailyLimit > 0 && dailyLimit <= 1000) && typeof budget?.reserve === 'function' && (budget.durable === true || demo) && typeof catalogue?.listPublic === 'function';
   const concurrency = Math.max(1, Math.min(2, Number.isInteger(maxConcurrent) ? maxConcurrent : 2));
   const timeout = Math.max(100, Math.min(25000, Number(timeoutMs) || 25000));
   let active = 0, cache, pending, generation = 0;
@@ -147,7 +147,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
   return {
     invalidate(){generation++;cache=undefined;pending=undefined;},
     warm: () => load().then(() => undefined),
-    status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: Number.isInteger(dailyLimit) ? dailyLimit : 0, resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
+    status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: dailyLimit === null ? null : Number.isInteger(dailyLimit) ? dailyLimit : 0, dailyLimitMode: dailyLimit === null ? 'unlimited' : 'limited', resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
     async chat(raw) {
       const input = validatePublicChatInput(raw);
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');

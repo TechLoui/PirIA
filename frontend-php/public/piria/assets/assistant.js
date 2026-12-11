@@ -231,6 +231,8 @@
       if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
         if (response.status === 503 || data.available === false) state.available = false;
         const error = new Error(response.status === 429 ? 'rate_limit' : 'response_unavailable');
+        error.code = typeof data.code === 'string' ? data.code : '';
+        error.retryAfterSeconds = Number.isInteger(data.retryAfterSeconds) && data.retryAfterSeconds > 0 && data.retryAfterSeconds <= 86400 ? data.retryAfterSeconds : 0;
         throw error;
       }
       const reply = data.reply.trim().slice(0, 16000);
@@ -252,7 +254,12 @@
       state.failed = { message, turn };
       input.value = message;
       fitInput();
-      const text = error.message === 'rate_limit' ? 'Vamos fazer uma pequena pausa. Sua mensagem está guardada aqui para tentar novamente em instantes.' : error.name === 'AbortError' ? 'A resposta demorou mais que o esperado. Sua mensagem continua aqui para tentar novamente.' : 'Não consegui responder agora. Sua mensagem continua aqui para tentar novamente.';
+      let text;
+      if (error.code === 'CHAT_DAILY_LIMIT') {
+        const renewal = error.retryAfterSeconds ? ' Previsão de renovação: ' + new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).format(new Date(Date.now() + error.retryAfterSeconds * 1000)) + '.' : '';
+        text = 'O limite de consultas deste período foi atingido.' + renewal + ' Sua mensagem continua aqui para tentar novamente depois.';
+      } else if (error.code === 'CHAT_BUSY') text = 'A PirIA está atendendo outras pessoas. Sua mensagem continua aqui; tente novamente em alguns segundos.';
+      else text = error.message === 'rate_limit' ? 'Aguarde um minuto antes de tentar novamente. Sua mensagem continua aqui.' : error.name === 'AbortError' ? 'A resposta demorou mais que o esperado. Sua mensagem continua aqui para tentar novamente.' : 'Não consegui responder agora. Sua mensagem continua aqui para tentar novamente.';
       setNotice(text, state.available ? 'message' : 'availability');
       status.textContent = 'Você pode tentar novamente quando quiser.';
       return false;

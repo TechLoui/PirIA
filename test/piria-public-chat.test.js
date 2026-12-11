@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { randomBytes } from 'node:crypto';
+import { randomBytes, createHash } from 'node:crypto';
 import { createConfiguredPublicChat, validatePublicChatInput } from '../src/nagabot/public-chat.js';
 import { createMemoryPublicChatBudget, createFirestorePublicChatBudget } from '../src/nagabot/public-chat-budget.js';
 import { createNagabotApp } from '../src/nagabot/app.js';
@@ -214,9 +214,25 @@ test('Firestore daily budget is atomic across service instances and persists onl
   const f = fakeFirestore(), a = createFirestorePublicChatBudget({ db: f.db }), b = createFirestorePublicChatBudget({ db: f.db });
   const input = id => ({ day: '2026-12-03', limit: 2, requestId: 'request-' + id });
   const results = await Promise.all([a.reserve(input('a0000001')), b.reserve(input('b0000002')), a.reserve(input('c0000003'))]);
-  assert.equal(results.filter(r => r.allowed).length, 2); const saved = f.records.get('nagabot/main/publicChatUsage/2026-12-03'); assert.equal(saved.requests, 2); assert.equal(Object.keys(saved.requestIds).length, 2); assert.ok(Object.keys(saved.requestIds).every(k => /^[a-f0-9]{64}$/.test(k)));
+  assert.equal(results.filter(r => r.allowed).length, 2); const saved = f.records.get('nagabot/main/publicChatUsage/2026-12-03'); assert.equal(saved.requests, 2); assert.equal(Object.keys(saved.requestIds).length, 0);
+  const receipts=[...f.records.keys()].filter(path=>path.startsWith('nagabot/main/publicChatReceipts/'));assert.equal(receipts.length,2);assert.ok(receipts.every(path=>/\/[a-f0-9]{64}$/.test(path)));
   assert.ok(!JSON.stringify(saved).includes('request-')); assert.deepEqual(await b.reserve(input('a0000001')), { allowed: false, duplicate: true });
   assert.throws(() => createFirestorePublicChatBudget({ db: {} }), { code: 'CHAT_BUDGET_UNAVAILABLE' });
+});
+
+test('unlimited chat has no daily ceiling and retains durable deduplication beyond a thousand requests',async()=>{
+  const f=fakeFirestore(),day='2026-12-11',legacyId='request-legacy001',hash=createHash('sha256').update(legacyId).digest('hex');
+  f.records.set('nagabot/main/publicChatUsage/'+day,{date:day,requests:100,requestIds:{[hash]:true}});
+  const a=createFirestorePublicChatBudget({db:f.db});
+  for(let index=0;index<1100;index++)assert.equal((await a.reserve({day,limit:null,requestId:'unlimited-request-'+index})).allowed,true);
+  const b=createFirestorePublicChatBudget({db:f.db});
+  assert.deepEqual(await b.reserve({day,limit:null,requestId:'unlimited-request-1099'}),{allowed:false,duplicate:true});
+  assert.deepEqual(await b.reserve({day,limit:null,requestId:legacyId}),{allowed:false,duplicate:true});
+  assert.deepEqual(await b.reserve({day,limit:1000,requestId:'new-finite-request'}),{allowed:false,duplicate:false});
+  const count=f.records.get('nagabot/main/publicChatUsage/'+day);assert.equal(count.requests,1200);assert.equal(Object.keys(count.requestIds).length,1);
+  assert.equal([...f.records.keys()].filter(path=>path.includes('/publicChatReceipts/')).length,1100);
+  const chat=fixture({env:{PIRIA_CHAT_DAILY_LIMIT:'unlimited'}});assert.equal(chat.chat.status().available,true);assert.equal(chat.chat.status().limits.dailyRequests,null);assert.equal(chat.chat.status().limits.dailyLimitMode,'unlimited');
+  await chat.chat.chat(send('Quero conhecer Piri','unlimited-chat-request'));await assert.rejects(chat.chat.chat(send('Quero conhecer Piri','unlimited-chat-request')),{code:'CHAT_DUPLICATE'});
 });
 
 test('public HTTP chat enforces origin/JSON, no-store and an eight-request per-minute limit', async t => {

@@ -185,6 +185,16 @@ test('reduced motion reveals welcome immediately and failed sends retain text fo
   assert.equal(h.elements.messages.children.length, 2, 'retry reuses the failed user bubble');
 });
 
+test('daily capacity and concurrent traffic have distinct notices, keep the input and never retry automatically', async () => {
+  for (const [code, pattern] of [['CHAT_DAILY_LIMIT', /limite de consultas.*Previsão de renovação/s], ['CHAT_BUSY', /atendendo outras pessoas/]]) {
+    const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();
+    h.clock.now=Date.parse('2026-12-11T20:00:00Z');h.submit('Quero comer com minha família');
+    h.requests[1].resolve({code,retryAfterSeconds:14400,error:'PRIVATE_UPSTREAM_DETAIL'},429);await settle();
+    assert.match(h.elements['notice-text'].textContent,pattern);assert.doesNotMatch(h.elements['notice-text'].textContent,/PRIVATE_|pequena pausa/);
+    assert.equal(h.elements.input.value,'Quero comer com minha família');await h.tick(10000);assert.equal(h.requests.length,2);
+  }
+});
+
 test('responses do not pull a reader away from older messages and hostile text remains text', async () => {
   const h = harness({ reducedMotion: true }); h.open(); h.requests[0].resolve({ available: true }); await settle();
   h.submit('Me conte sobre Piri');
