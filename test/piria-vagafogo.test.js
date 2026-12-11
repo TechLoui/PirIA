@@ -10,7 +10,7 @@ import { createNagabotAuth } from '../src/nagabot/auth.js';
 import { createVault } from '../src/nagabot/vault.js';
 
 const tid='4967d21b-a24f-4301-adaa-33e957cb6b66',bid='tenant-'+tid,stamp=Date.parse('2026-12-10T15:00:00Z'),now=()=>stamp;
-const catalogue={tiposClientes:[{id:'adult',nome:'Adulto',perguntarIdade:false},{id:'child',nome:'Criança',perguntarIdade:true,idadeMinima:5,idadeMaxima:12},{id:'free',nome:'Não pagante',perguntarIdade:true,idadeMinima:0,idadeMaxima:4}],pacotes:[{id:'brunch',nome:'Brunch',modoHorario:'lista',horarios:['09:00','11:00'],precosPorTipo:{adult:130,child:55,free:0}},{id:'trail',nome:'Trilha',modoHorario:'intervalo',horarioInicio:'09:00',horarioFim:'16:00',precosPorTipo:{adult:40,child:20,free:0}}],combos:[{id:'combo',nome:'Brunch + Trilha',pacoteIds:['brunch','trail'],preco:0,precosPorTipo:{adult:160,child:70,free:0}}]};
+const catalogue={tiposClientes:[{id:'adult',nome:'Adulto',perguntarIdade:false},{id:'child',nome:'Criança',perguntarIdade:true,idadeMinima:5,idadeMaxima:12},{id:'free',nome:'Não pagante',perguntarIdade:true,idadeMinima:0,idadeMaxima:4}],pacotes:[{id:'brunch',nome:'Brunch',modoHorario:'lista',horarios:['09:00','11:00'],precosPorTipo:{adult:130,child:55,free:0}},{id:'trail',nome:'Trilha',modoHorario:'intervalo',horarioInicio:'09:00',horarioFim:'16:00',precosPorTipo:{adult:40,child:20,free:0}}],combos:[{id:'combo',nome:'Brunch + Trilha',iconeUrl:'/icons/reservas/combo-brunch-trilha.png',pacoteIds:['brunch','trail'],preco:0,precosPorTipo:{adult:160,child:70,free:0}}]};
 const agenda={mes:'2026-12',dias:{'2026-12-12':{brunch:['09:00','11:00'],trail:['']}},vagas:{'2026-12-12':{brunch:{'09:00':2,'11:00':4},trail:{'':null}}}};
 const crm = partnerStatus => ({id:tid,tenantId:tid,personType:'pj',stage:'active',partnerStatus,isFeatured:false,paymentMethod:'not_defined',legalName:'',contactName:'',email:'',phone:'',nextContactDate:'',notes:'',sealedDocument:null,documentVersion:'',documentMasked:''});
 const input={businessId:bid,offerId:'combo',offerType:'combo',date:'2026-12-12',participants:{adult:2,child:1,free:1},ages:{child:[8],free:[0]}};
@@ -32,7 +32,7 @@ async function fixture(overrides={}) {
 }
 test('Vagafogo uses current per-type prices including a free baby, actual party capacity and a fixed provider checkout',async()=>{
  const f=await fixture(),data=await f.service.catalogue(bid);assert.equal(data.offers.find(o=>o.type==='combo').prices.adult,16000);
- const q=await f.service.quote(input);assert.equal(q.totalCents,39000);assert.equal(q.count,4);assert.deepEqual(q.times,['11:00']);assert.equal(q.available,true);
+ const q=await f.service.quote(input);assert.equal(q.offer.iconUrl,'https://vagafogo.com.br/icons/reservas/combo-brunch-trilha.png');assert.equal(data.offers.find(o=>o.type==='combo').iconUrl,q.offer.iconUrl);assert.equal(q.totalCents,39000);assert.equal(q.count,4);assert.deepEqual(q.times,['11:00']);assert.equal(q.available,true);
  const u=new URL(q.checkoutUrl);assert.equal(u.origin,'https://vagafogo.com.br');assert.equal(u.pathname,'/reservar');assert.equal(u.searchParams.get('combo'),'combo');assert.equal(u.searchParams.get('data'),input.date);assert.deepEqual(JSON.parse(u.searchParams.get('idades')),{child:[8],free:[0]});assert.equal(u.searchParams.get('utm_source'),'piritur');
  assert.equal(f.requests.filter(r=>r.url.endsWith('/catalogo')).length,1);assert.ok(f.requests.every(r=>r.url.startsWith('https://vagafogo-production.up.railway.app/atendimento/site/')&&r.options.redirect==='error'&&!r.options.body));
 });

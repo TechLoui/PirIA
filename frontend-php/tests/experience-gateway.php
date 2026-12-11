@@ -16,4 +16,7 @@ check(E::descriptor($b)!==null,'Partner descriptor missing');
 check(E::descriptor(array_replace($b,['isPartner'=>false]))===null,'Untrusted partner accepted');
 $selection=['businessId'=>E::BUSINESS,'offerId'=>'combo1','offerType'=>'combo','date'=>'2026-12-12','participants'=>['adult'=>2],'ages'=>[]];
 E::request($selection,'https://piritur.com.br',function($method,$url,$body,$headers)use($q){check($method==='POST'&&str_ends_with($url,'/api/piria/experiences/quote'),'Wrong endpoint');check(json_decode($body)->ages instanceof stdClass,'Empty ages must remain an object');return ['status'=>200,'body'=>json_encode($q)];});
+$withIcon=array_replace($q,['offer'=>array_replace($q['offer'],['iconUrl'=>'https://vagafogo.com.br/icons/reservas/combo-brunch-trilha.png','emoji'=>''])]);
+check(E::sanitize($withIcon,true)['offer']['iconUrl']===$withIcon['offer']['iconUrl'],'Official experience icon was dropped');
+$withIcon['offer']['iconUrl']='https://attacker.example/icon.png';check(E::sanitize($withIcon,true)['offer']['iconUrl']==='','Foreign experience icon accepted');
 echo "Experience gateway: fixed checkout, party/ages, prices, expiry and public projection OK\n";

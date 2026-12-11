@@ -7,6 +7,9 @@ require_once __DIR__ . '/BackendConfig.php';
 final class ExperienceGateway
 {
     public const BUSINESS = 'tenant-4967d21b-a24f-4301-adaa-33e957cb6b66';
+    private static function icon(mixed $value): string {
+        return is_string($value)&&preg_match('~\Ahttps://(?:vagafogo-production\.up\.railway\.app|(?:www\.)?vagafogo\.com\.br)/icons/reservas/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)\z~D',$value)?$value:'';
+    }
     private static function invalid(): \RuntimeException { return new \RuntimeException('Não foi possível consultar as experiências. Tente novamente.'); }
     private static function id(mixed $v): string {
         if (!is_string($v) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $v) || in_array($v,['__proto__','prototype','constructor'],true)) throw self::invalid(); return $v;
@@ -44,7 +47,7 @@ final class ExperienceGateway
             foreach($ages as $id=>$values) { if(!isset($p[$id])||!is_array($values)||!array_is_list($values)||count($values)!==$p[$id]) throw self::invalid(); foreach($values as $v) if(!is_int($v)||$v<0||$v>120) throw self::invalid(); }
             $times=$r['times']??null; if(!is_array($times)||!array_is_list($times)||count($times)>30) throw self::invalid();
             foreach($times as $t) if(!is_string($t)||!preg_match('/^(?:[01]\d|2[0-3]):[0-5]\d$/D',$t)) throw self::invalid();
-            $out+=['offer'=>['id'=>self::id($o['id']??null),'type'=>$o['type'],'name'=>self::text($o['name']??'',160)],'date'=>$r['date'],'time'=>$r['time'],'participants'=>$p,'ages'=>(object)$ages,'count'=>$r['count'],'totalCents'=>self::money($r['totalCents']??null),'available'=>$r['available'],'times'=>$times,'notice'=>self::text($r['notice']??'')];
+            $out+=['offer'=>['id'=>self::id($o['id']??null),'type'=>$o['type'],'name'=>self::text($o['name']??'',160),'iconUrl'=>self::icon($o['iconUrl']??''),'emoji'=>self::text($o['emoji']??'',16)],'date'=>$r['date'],'time'=>$r['time'],'participants'=>$p,'ages'=>(object)$ages,'count'=>$r['count'],'totalCents'=>self::money($r['totalCents']??null),'available'=>$r['available'],'times'=>$times,'notice'=>self::text($r['notice']??'')];
             if($r['available']) $out['checkoutUrl']=self::checkoutUrl(['offerId'=>$o['id'],'offerType'=>$o['type'],'date'=>$r['date'],'time'=>$r['time'],'participants'=>$p,'ages'=>$ages],$channel);
             return $out;
         }
@@ -59,7 +62,7 @@ final class ExperienceGateway
         foreach($r['offers'] as $o) {
             if(!is_array($o)||!in_array($o['type']??'',['package','combo'],true)||!is_array($o['prices']??null)) throw self::invalid();
             $prices=[]; foreach($out['types'] as $t) $prices[$t['id']]=self::money($o['prices'][$t['id']]??null);
-            $out['offers'][]=['id'=>self::id($o['id']??null),'type'=>$o['type'],'name'=>self::text($o['name']??'',160),'description'=>self::text($o['description']??''),'prices'=>$prices,'currency'=>'BRL','notice'=>self::text($o['notice']??''),'petsAllowed'=>is_bool($o['petsAllowed']??null)?$o['petsAllowed']:null,'checkoutUrl'=>self::checkoutUrl(['offerId'=>$o['id'],'offerType'=>$o['type']],$channel)];
+            $out['offers'][]=['id'=>self::id($o['id']??null),'type'=>$o['type'],'name'=>self::text($o['name']??'',160),'description'=>self::text($o['description']??''),'iconUrl'=>self::icon($o['iconUrl']??''),'emoji'=>self::text($o['emoji']??'',16),'prices'=>$prices,'currency'=>'BRL','notice'=>self::text($o['notice']??''),'petsAllowed'=>is_bool($o['petsAllowed']??null)?$o['petsAllowed']:null,'checkoutUrl'=>self::checkoutUrl(['offerId'=>$o['id'],'offerType'=>$o['type']],$channel)];
         }
         return $out;
     }

@@ -103,7 +103,7 @@ function paintedEdge(): void { ?>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/piritur/brand/apple-touch-icon.png?v=1">
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/piria/assets/assistant.css?v=inline-booking-1">
+  <link rel="stylesheet" href="/piria/assets/assistant.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
@@ -113,13 +113,13 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=inline-booking-1">
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
-  <script defer src="/assets/piritur/experiences.js?v=partners-1"></script>
-  <script defer src="/piria/assets/inline-booking.js?v=inline-booking-1"></script>
-  <script defer src="/piria/assets/assistant.js?v=inline-booking-1"></script>
+  <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
+  <script defer src="/piria/assets/inline-booking.js?v=reservation-steps-2"></script>
+  <script defer src="/piria/assets/assistant.js?v=reservation-steps-2"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=inline-booking-1"></script>
+  <script defer src="/assets/piritur/explore.js?v=reservation-steps-2"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>
   <script defer src="/assets/piritur/journey.js?v=7"></script>
   <script defer src="/assets/piritur/partner-rail.js?v=2"></script>

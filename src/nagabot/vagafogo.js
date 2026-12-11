@@ -1,6 +1,9 @@
 import{randomUUID}from'node:crypto';
 import{resolveActor,requireSuperadmin,requireTenantRole,failure}from'./policy.js';
 const API='https://vagafogo-production.up.railway.app',SITE='https://vagafogo.com.br';
+export function vagafogoExperienceIcon(value){
+ try{if(typeof value!=='string'||value.length>500)return '';const url=new URL(value,SITE);return [API,SITE,'https://www.vagafogo.com.br'].includes(url.origin)&&!url.username&&!url.password&&!url.search&&!url.hash&&/^\/icons\/reservas\/[A-Za-z0-9_-]+\.(?:png|webp|jpe?g)$/.test(url.pathname)?url.href:'';}catch{return '';}
+}
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v)&&Object.getPrototypeOf(v)===Object.prototype;
 const validId=v=>typeof v==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(v)&&!['__proto__','prototype','constructor'].includes(v);
 const text=(v,n=800)=>typeof v==='string'?v.trim().slice(0,n):'';
@@ -37,7 +40,7 @@ export function createVagafogoService({repository,fetchImpl=fetch,now=Date.now}=
    const offers=[...raw.pacotes.map(p=>({...p,kind:'package',packageIds:[p.id]})),...raw.combos.map(p=>({...p,kind:'combo',packageIds:p.pacoteIds}))].map(p=>{
     if(!validId(p.id)||!text(p.nome,160)||!Array.isArray(p.packageIds)||!p.packageIds.length||p.packageIds.length>3||p.packageIds.some(id=>!validId(id))||!plain(p.precosPorTipo))throw unavailable();
     const prices=Object.fromEntries(types.map(t=>[t.id,cents(p.precosPorTipo[t.id])]));
-    return{id:p.id,type:p.kind,name:text(p.nome,160),description:text(p.descricao),packageIds:p.packageIds,prices,currency:'BRL',scheduleMode:p.modoHorario==='intervalo'?'interval':'times',times:(p.horarios||[]).filter(t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)).slice(0,30),start:text(p.horarioInicio,5),end:text(p.horarioFim,5),notice:text(p.aviso),...(typeof p.aceitaPet==='boolean'?{petsAllowed:p.aceitaPet}:{}),checkoutUrl:vagafogoCheckoutUrl({offerId:p.id,offerType:p.kind})};
+    return{id:p.id,type:p.kind,name:text(p.nome,160),description:text(p.descricao),iconUrl:vagafogoExperienceIcon(p.iconeUrl),emoji:text(p.emoji,16),packageIds:p.packageIds,prices,currency:'BRL',scheduleMode:p.modoHorario==='intervalo'?'interval':'times',times:(p.horarios||[]).filter(t=>/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t)).slice(0,30),start:text(p.horarioInicio,5),end:text(p.horarioFim,5),notice:text(p.aviso),...(typeof p.aceitaPet==='boolean'?{petsAllowed:p.aceitaPet}:{}),checkoutUrl:vagafogoCheckoutUrl({offerId:p.id,offerType:p.kind})};
    });
    if(new Set(types.map(t=>t.id)).size!==types.length||new Set(offers.map(o=>o.id)).size!==offers.length||offers.some(o=>o.packageIds.some(id=>!raw.pacotes.some(p=>p.id===id))))throw unavailable();
    const value={types,offers,currency:'BRL',checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+60000).toISOString()};cache={value,until:now()+60000};return value;
@@ -62,7 +65,7 @@ export function createVagafogoService({repository,fetchImpl=fetch,now=Date.now}=
    const slots=Object.fromEntries(offer.packageIds.map(id=>{const day=agenda.dias[date]?.[id],remaining=agenda.vagas[date]?.[id];if(day!==undefined&&(!Array.isArray(day)||!plain(remaining)))throw unavailable();return[id,(day||[]).filter(t=>{if(typeof t!=='string'||t!==''&&!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(t))throw unavailable();const n=remaining?.[t];if(n!==null&&(!Number.isSafeInteger(n)||n<0))throw unavailable();return n===null||n>=count;})];}));
    const times=[...new Set(Object.values(slots).flat().filter(Boolean))],available=Object.values(slots).every(s=>s.length>0)&&(!raw.time||Object.values(slots).every(s=>s.includes('')||s.includes(raw.time)));
    const current=await binding(raw.businessId);if(!current)throw unavailable();const at=now(),totalCents=Object.entries(participants).reduce((sum,[id,n])=>sum+offer.prices[id]*n,0);
-   return{businessId:raw.businessId,provider:'vagafogo',name:data.name,offer:{id:offer.id,type:offer.type,name:offer.name},date,time:raw.time||'',participants,ages,count,currency:'BRL',totalCents,available,times,checkedAt:new Date(at).toISOString(),expiresAt:new Date(at+30000).toISOString(),notice:'O checkout da Vagafogo confere novamente vagas, categorias e condições antes do pagamento.',...(available?{checkoutUrl:vagafogoCheckoutUrl({...raw,participants,ages},raw.channel)}:{})};
+   return{businessId:raw.businessId,provider:'vagafogo',name:data.name,offer:{id:offer.id,type:offer.type,name:offer.name,iconUrl:offer.iconUrl,emoji:offer.emoji},date,time:raw.time||'',participants,ages,count,currency:'BRL',totalCents,available,times,checkedAt:new Date(at).toISOString(),expiresAt:new Date(at+30000).toISOString(),notice:'O checkout da Vagafogo confere novamente vagas, categorias e condições antes do pagamento.',...(available?{checkoutUrl:vagafogoCheckoutUrl({...raw,participants,ages},raw.channel)}:{})};
   },
   async workspace(actor,tenantId){const user=await resolveActor(repository,actor),tenant=await repository.getTenant(tenantId);requireTenantRole(user,tenant);const d=await binding('tenant-'+tenantId);return d?{connected:true,...await service.catalogue(d.business.id)}:{connected:false,provider:'vagafogo'};},
   async configure(actor,tenantId,raw){const user=await resolveActor(repository,actor);requireSuperadmin(user);if(!plain(raw)||raw.provider!=='vagafogo'||typeof raw.enabled!=='boolean'||Object.keys(raw).some(k=>!['provider','enabled'].includes(k)))throw bad('Confira a conexão do checkout.');

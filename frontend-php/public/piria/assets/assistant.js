@@ -190,7 +190,7 @@
       const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
       link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);if(gallery)card.append(gallery.media);
       if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
-      if(gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{autoOpen:count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
+      if(gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{onSubmit:sendMessage,autoOpen:!quoted&&count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
     }
     if(count)content.append(container);
   }
@@ -246,6 +246,7 @@
       addCitySources(answer.content, data.knowledgeSources);
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       status.textContent = 'Qual é a sua próxima descoberta?';
+      return true;
     } catch (error) {
       turn.article.classList.add('is-failed');
       state.failed = { message, turn };
@@ -254,6 +255,7 @@
       const text = error.message === 'rate_limit' ? 'Vamos fazer uma pequena pausa. Sua mensagem está guardada aqui para tentar novamente em instantes.' : error.name === 'AbortError' ? 'A resposta demorou mais que o esperado. Sua mensagem continua aqui para tentar novamente.' : 'Não consegui responder agora. Sua mensagem continua aqui para tentar novamente.';
       setNotice(text, state.available ? 'message' : 'availability');
       status.textContent = 'Você pode tentar novamente quando quiser.';
+      return false;
     } finally {
       clearTimeout(timeout);
       state.busy = false;

@@ -60,7 +60,7 @@ test('missing stay data, forged tenant ids, multiple tools and provider errors c
  for(const scenario of ['missing','foreign','write','multi','failure']){
   const f=chatFixture({pmsFailure:scenario==='failure',answer:()=>{let value=call({businessId:'tenant-a',...stay,...(scenario==='missing'?{adults:undefined}:{})});if(scenario==='foreign')value=call({businessId:'tenant-b',...stay});if(scenario==='write')value=call({businessId:'tenant-a',...stay},'criar_reserva');if(scenario==='multi')value.tool_calls.push(value.tool_calls[0]);return json(value);}});
   const work=f.chat.chat({message:'Vila Rica',requestId:'public-scenario-'+scenario});
-  if(['foreign','write','multi'].includes(scenario))await assert.rejects(work,{code:'CHAT_UNAVAILABLE'});else{const result=await work;assert.equal(result.availability,undefined);assert.match(result.reply,scenario==='missing'?/me informe/:/Não consegui confirmar/);}
+  if(['foreign','write','multi'].includes(scenario))await assert.rejects(work,{code:'CHAT_UNAVAILABLE'});else{const result=await work;assert.equal(result.availability,undefined);assert.match(result.reply,scenario==='missing'?/Etapa 2/:/Não consegui confirmar/);if(scenario==='missing')assert.doesNotMatch(result.reply,/data de entrada|data de saída|idade/);}
   assert.equal(f.providers(),scenario==='failure'?1:0);assert.equal(f.models(),1);
  }
 });

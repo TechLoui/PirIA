@@ -59,7 +59,7 @@ $questions = [
   <link rel="stylesheet" href="assets/integrations.css?v=14">
   <link rel="stylesheet" href="assets/chat.css?v=14">
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
-  <link rel="stylesheet" href="assets/assistant.css?v=inline-booking-1">
+  <link rel="stylesheet" href="assets/assistant.css?v=reservation-steps-2">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=3">
   <link rel="stylesheet" href="assets/platform.css?v=1">
@@ -67,13 +67,13 @@ $questions = [
   <link rel="stylesheet" href="assets/conversation-motion.css?v=1">
   <link rel="stylesheet" href="assets/participation.css?v=1">
   <link rel="stylesheet" href="assets/circuits.css?v=1">
-  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=inline-booking-1">
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
-  <script defer src="/assets/piritur/experiences.js?v=partners-1"></script>
+  <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
-  <script defer src="assets/inline-booking.js?v=inline-booking-1"></script>
-  <script src="assets/assistant.js?v=inline-booking-1" defer></script>
+  <script defer src="assets/inline-booking.js?v=reservation-steps-2"></script>
+  <script src="assets/assistant.js?v=reservation-steps-2" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>
