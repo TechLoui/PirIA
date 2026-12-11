@@ -45,7 +45,7 @@ export function createTenantWorkspaceService({ repository, ai, pms, experiences,
   const readiness = async tenant => {
     const settings = await repository.getTenantWorkspaceRecord(tenant.id, 'settings', 'main') || defaults();
     const connection = tenant.status === 'active' && tenant.modules?.whatsapp === true && whatsapp?.status ? await whatsapp.status(tenant.id) : { configured: false, status: 'not_configured' };
-    const policy = connection.policy || await tenantWhatsAppPolicy(repository, tenant.id);
+    const policy = connection.policy || (tenant.status === 'active' && tenant.modules?.whatsapp === true ? await tenantWhatsAppPolicy(repository, tenant.id) : { partnerActive: false, businessAccountRequired: true, businessAccountConfirmed: false });
     const agentReady = ai?.status?.().configured === true && settings.ai.enabled === true && connection.status === 'connected' && policy.partnerActive && policy.businessAccountConfirmed;
     const aiState = { configured: ai?.status?.().configured === true, enabled: settings.ai.enabled, ready: agentReady, reason: !ai?.status?.().configured ? 'Configure o provedor privado da assistente.' : settings.ai.enabled && !agentReady ? 'O atendimento automático aguarda a parceria ativa e a conexão do WhatsApp Business confirmada pelo responsável.' : '' };
     const whatsappState = { configured: connection.configured === true, status: connection.status, policy };

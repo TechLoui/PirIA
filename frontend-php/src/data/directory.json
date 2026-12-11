@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "fetchedAt": 1796994106,
+  "fetchedAt": 1797005492,
   "businesses": [
     {
       "id": "geo-1083dd704e4f5c7c9c28",
@@ -159673,7 +159673,7 @@
       "id": "tenant-232db5f8-3c5f-414b-a8cc-f9c5650d9cfd",
       "name": "Pousada Vila Rica",
       "category": "hospedagem",
-      "summary": "Pousada em Pirenópolis exclusiva para casais, com ambiente intimista, piscina, café da manhã até 13h e suítes voltadas ao descanso e a momentos a dois. A Suíte Vila Colonial Premium anunciada recebe duas pessoas e tem cama queen. Disponibilidade, valores e reservas são confirmados pela equipe.",
+      "summary": "Pousada em Pirenópolis exclusiva para casais, com decoração temática, piscina, café da manhã e suítes Premium e Master. O motor oficial apresenta sete categorias para até duas pessoas, com cama King e comodidades específicas por acomodação. Consulte disponibilidade e condições no Artax.",
       "address": "Rua Lourival Mendonça, esquina com Praça Santana, quadra 11, lote 02, Setor Meia Ponte, Pirenópolis - GO, CEP 72982-150",
       "city": "Pirenópolis",
       "state": "GO",
@@ -159686,26 +159686,84 @@
       "googlePlaceId": "",
       "sources": [
         {
-          "url": "https://www.airbnb.com.br/rooms/1653073597874670452",
-          "title": "Anúncio informado pelo usuário — fonte do briefing existente",
-          "checkedAt": "2026-12-03"
-        },
-        {
           "url": "https://pousada-vila-rica.artaxnet.com/",
-          "title": "Motor público oficial — fonte do briefing existente",
-          "checkedAt": "2026-12-03"
+          "title": "Site informado pelo estabelecimento",
+          "checkedAt": "2026-12-11"
         }
       ],
-      "verifiedAt": "2026-12-04",
+      "verifiedAt": "2026-12-11",
       "partner": false,
       "bookingBenefit": false,
       "tags": [],
       "photos": [
         {
-          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/56552dbe-3e32-4800-be22-3eb3f1453e71",
-          "caption": "Vila Rica · Suíte Vila Colonial Premium do anúncio fornecido",
-          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/56552dbe-3e32-4800-be22-3eb3f1453e71",
-          "attribution": "Fonte: Vila Rica · www.airbnb.com.br",
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/49d335fb-e584-4747-86bf-1313155142f1",
+          "caption": "Piscina e áreas externas da Pousada Vila Rica",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/49d335fb-e584-4747-86bf-1313155142f1",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/properties/2026-02/24-101305-66a71c6b.jpeg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/c5366b91-4671-4a58-b4eb-c1ae7390f938",
+          "caption": "Vila Aurora Premium",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/c5366b91-4671-4a58-b4eb-c1ae7390f938",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-164316-04e9d7fd.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/203dedee-c80d-4f34-a769-082a74823b31",
+          "caption": "Vila Velha Premium",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/203dedee-c80d-4f34-a769-082a74823b31",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-174345-f5b256c6.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/7780fde7-2627-49b2-b7c2-d35dcca3edb3",
+          "caption": "Vila Boa Premium",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/7780fde7-2627-49b2-b7c2-d35dcca3edb3",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-175804-975f749d.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/5881e14b-d075-4d1a-b733-8365eaeef80f",
+          "caption": "Vila Colonial Premium",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/5881e14b-d075-4d1a-b733-8365eaeef80f",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-180259-013bdabd.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/22c70bf8-22b5-4fcd-8cc0-c7248673141a",
+          "caption": "Vila Real Master",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/22c70bf8-22b5-4fcd-8cc0-c7248673141a",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-181410-712cb547.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/b796906c-7a00-477b-88e7-61be5c4210a1",
+          "caption": "Vila Pireneus Master",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/b796906c-7a00-477b-88e7-61be5c4210a1",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-10/16-105927-bec4f392.jpg",
+          "reviewStatus": "approved",
+          "displayAllowed": true,
+          "provider": "official_website"
+        },
+        {
+          "url": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/e0925076-4242-4d66-ae07-09196b1a08fe",
+          "caption": "Vila Luna Master",
+          "sourceUrl": "https://piritur.com.br/painel/api/piria/media/232db5f8-3c5f-414b-a8cc-f9c5650d9cfd/e0925076-4242-4d66-ae07-09196b1a08fe",
+          "attribution": "Acervo oficial Pousada Vila Rica · Artax · https://artaxnet-assets.s3.amazonaws.com/uploads/roomTypes/2026-03/13-182448-f92207ca.jpg",
           "reviewStatus": "approved",
           "displayAllowed": true,
           "provider": "official_website"
@@ -159758,7 +159816,8 @@
         "attribution": "Marca divulgada por Pousada Vila Rica em seu canal oficial.",
         "displayTone": "light"
       },
-      "bookingStatus": "not_enabled"
+      "bookingStatus": "not_enabled",
+      "visitorInfo": "Informações do motor oficial Artax, conferidas em 11/12/2026.\nExclusiva para casais, a Pousada Vila Rica é um convite à tranquilidade e ao romance.Aqui, cada detalhe foi pensado para proporcionar uma experiência única: suítes com hidromassagem, decoração sofisticada, café da manhã servido até às 11h e uma atmosfera de puro aconchego.Localizada no coração de Pirenópolis, somos o cenário perfeito para quem busca momentos inesquecíveis em meio à história, charme e exclusividade.\nCheck-in após 14:00. Check-out antes das 12:00.\nCategorias encontradas no motor (não representa estoque disponível):\nVila Aurora Premium — até 2 pessoas; Uma mescla de artigos contemporâneos e clássicos, compõe a releitura da decoração da acomodação. Proporcionando um ambiente aconchegante e exclus; detalhes: Frigobar, Acesso à internet.\nVila Velha Premium — até 2 pessoas; A pousada com foco em atender exclusivamente casais propõe uma decoração temática para cada Acomodação. A proposta da Suíte Vila Velha é de um am; detalhes: Frigobar, Acesso à internet.\nVila Boa Premium — até 2 pessoas; Como o próprio nome sugere, a suíte Vila Boa remete à qualidade de uma estadia tranquila. A cor predominante “Mantra” favorece um estado de relax; detalhes: Frigobar, Acesso à internet.\nVila Colonial Premium — até 2 pessoas; Com a presença de peças em estilo art déco, a suíte propõe uma decoração colonial que oferece harmonia em cada detalhe, proporcionanando uma esta; detalhes: Frigobar, Acesso à internet, Acesso por escadas.\nVila Real Master — até 2 pessoas; Com a proposta de uma decoração clean e contemporânea, a suíte Vila Real apresenta em seus 24m² um ambiente romântico e intimista. Cada detalhe d; detalhes: Frigobar, Acesso à internet, Acesso por escadas.\nVila Pireneus Master — até 2 pessoas; Com elegância na decoração de estilo rústico, a suíte Vila Pireneus remete ao frescor das pedras e ao charme da madeira. A proposta é oferecer ao; detalhes: .\nVila Luna Master — até 2 pessoas; Para proporcinar momentos inesquecíveis, a Suíte Vila Luna dispõe de muito conforto e elegância. Localizada no andar superior, a principal caract; detalhes: Frigobar, Roupão de banho, Acesso à internet, Banheira com hidromassagem.\nComodidades presentes nas sete categorias: Ar Condicionado, Secador de cabelo, Armários no quarto, Smart TV, Serviço de camareira, Cama King, Toalha de rosto, Toalha de banho, Cafeteira, Banheiro privativo, Amenities.\nAs condições e valores dependem do período e da tarifa. Reserva concluída no motor oficial https://pousada-vila-rica.artaxnet.com/"
     },
     {
       "id": "geo-86e468b212f79627952d",

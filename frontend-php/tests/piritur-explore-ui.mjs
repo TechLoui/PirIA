@@ -313,7 +313,15 @@ test('long card headings use an explicit brand prefix while full names and descr
   ui.all('.place-details')[0].dispatch('click');
   assert.equal(ui.all('.detail-title')[0].textContent, fullName);
   assert.equal(ui.all('.detail-description')[0].textContent, summary);
-  assert.ok(ui.all('.detail-photo')[0].textContent.includes(fullName), 'the approved photo caption retains the full name');
+  assert.ok(ui.all('.detail-gallery-caption')[0].textContent.includes(fullName), 'the approved photo caption retains the full name');
+});
+
+test('the detail gallery recovers when selecting another photo after a failed image',async()=>{
+  const ui=harness();ui.submit();const photos=['first','second'].map(name=>({url:'https://pousadacasa.com.br/'+name+'.jpg',sourceUrl:'https://pousadacasa.com.br/galeria',caption:name,attribution:'Acervo oficial',reviewStatus:'approved',displayAllowed:true,provider:'official_website'}));
+  ui.requests[0].resolve(payload({total:1,businesses:[business('gallery',{photos})]}));await settle();ui.all('.place-details')[0].dispatch('click');
+  const figure=ui.all('.detail-gallery-main')[0],image=figure.querySelectorAll('img')[0];image.dispatch('error');assert.equal(figure.querySelectorAll('img').length,0);
+  ui.all('.detail-gallery-thumb')[1].dispatch('click');assert.equal(figure.querySelectorAll('img')[0].src,photos[1].url);assert.equal(ui.all('.detail-gallery-caption')[0].textContent.includes('second'),true);
+  image.dispatch('error');assert.equal(figure.querySelectorAll('img').length,0);ui.all('.detail-gallery-thumb')[0].dispatch('click');assert.equal(figure.querySelectorAll('img')[0].src,photos[0].url);
 });
 
 test('dialog closes with Escape or an outside click and restores the originating button', async () => {

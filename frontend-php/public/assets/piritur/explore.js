@@ -231,8 +231,12 @@
       figure.append(image, caption); gallery.append(figure);
       const buttons = [];
       function select(index) {
+        figure.replaceChildren(image, caption);
         const photo = photos[index]; image.src = httpsUrl(photo.url); image.alt = text(photo.caption, 240) || business.name;
-        caption.replaceChildren(node('span', '', text(photo.caption, 240) || business.name), node('small', '', text(photo.attribution, 500)));
+        caption.replaceChildren(node('span', '', text(photo.caption, 240) || business.name));
+        const attribution = text(photo.attribution, 500), source = externalLink('Fonte da foto', photo.sourceUrl, 'place-photo-source');
+        if (attribution) caption.append(node('small', 'place-photo-attribution', attribution));
+        if (source) caption.append(source);
         buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
       }
       photos.forEach((photo, index) => {
@@ -241,7 +245,7 @@
         button.addEventListener('click', () => select(index)); thumbnails.append(button); buttons.push(button);
       });
       if (photos.length > 1) gallery.append(thumbnails); select(0);
-      image.addEventListener('error', () => { figure.replaceChildren(node('figcaption', 'place-context-note', 'Esta imagem está indisponível. Conheça o lugar pelas informações abaixo.')); }, { once: true });
+      image.addEventListener('error', () => { figure.replaceChildren(node('figcaption', 'place-context-note', 'Esta imagem está indisponível. Conheça o lugar pelas informações abaixo.')); });
       return gallery;
     }
     function openDetail(business, opener) {

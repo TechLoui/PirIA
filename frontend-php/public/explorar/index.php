@@ -51,13 +51,13 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="stylesheet" href="/assets/piritur/chapters.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
-  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
+  <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=hostinger-20261211">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
   <script defer src="/piria/assets/inline-booking.js?v=reservation-steps-2"></script>
   <script defer src="/piria/assets/assistant.js?v=reservation-steps-2"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=reservation-steps-2"></script>
+  <script defer src="/assets/piritur/explore.js?v=hostinger-20261211"></script>
 </head>
 <body class="journey-page directory-page">
   <a class="skip-link" href="#discover-query">Pular para a busca</a>

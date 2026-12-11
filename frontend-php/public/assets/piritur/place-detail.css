@@ -20,3 +20,5 @@
 .assistant-experiences .experience-progress li.is-current{background:#0955d9}.assistant-experiences .experience-progress li.is-complete{background:#78a4e9}.assistant-experiences .experience-step-label{color:#3566aa}.assistant-experiences .experience-back{border-color:#c9d9f1;color:#1753a2}
 .experience-offer:focus-visible,.experience-submit:focus-visible,.experience-back:focus-visible{outline:3px solid #8fa981;outline-offset:3px}
 @media(max-width:720px){.experience-offer-icon{grid-row:1/3;width:42px;height:42px;margin:0}.experience-offer{grid-template-columns:44px 1fr}.experience-offer strong,.experience-offer small{grid-column:2}}
+
+.detail-gallery-caption .place-photo-source{display:inline-block;margin-top:4px;color:inherit;font-size:11px;text-decoration:underline;text-underline-offset:3px}
