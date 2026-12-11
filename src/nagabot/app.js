@@ -15,6 +15,7 @@ import { createConfiguredPublicChat } from './public-chat.js';
 import { createPublicBookingService } from './public-booking.js';
 import {createVagafogoService} from './vagafogo.js';
 import { createSerraCheckoutService } from './serra-checkout.js';
+import { createSerraAssistantRouter } from './serra-assistant.js';
 import { createSerraConnectionService } from './serra-connection.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
@@ -42,6 +43,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   if (trustProxy) app.set('trust proxy', 1);
   app.disable('x-powered-by');
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'blob:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
+  // Ponte privada e independente do guia municipal e do acesso administrativo.
+  app.use('/api/piria/serra/assistant', createSerraAssistantRouter({repository,env:publicChatOptions.env||process.env,budget:publicChatOptions.budget,demo:publicChatOptions.demo===true}));
   const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
   app.use(bridge.middleware);
   const service = createNagabotService({ repository, vault, adapters, publicUrl });
