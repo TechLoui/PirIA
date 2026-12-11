@@ -23,3 +23,7 @@ Prints e evidências: `C:/Users/Lenovo/Documents/ChatGPT/PiriIA/output/vila-rica
 ## Publicação
 
 O backend e os arquivos estáticos do painel são entregas separadas. Após publicar o backend, os arquivos atualizados da pasta Hostinger ainda precisam ser enviados ao site. Até esse upload, o painel público mantém sua interface anterior. A tela não deve ser apresentada como uma reserva confirmada ou pagamento homologado.
+
+Backend publicado no Railway com sucesso: commit `96ae426f1d8fac97b77967831d24318b1becff71`, implantação `4f9e37b9-7349-4a9d-b7c8-51631fdc573a`. Foram preservadas as atualizações recentes da IA Juá e do envio de Pix da Serra, junto às regras de parceria/WhatsApp Business. A suíte completa passou com **1.183 testes**. A ponte PHP pública retornou 200 na nova consulta e em duas mensagens sequenciais do acesso real do Vila Rica; o acesso cruzado ao outro cliente retornou 403. Não houve reserva, pagamento nem mensagem externa.
+
+O teste confirmou que a Hostinger **ainda não recebeu** a interface nova. Entrega incremental: `C:/Users/Lenovo/Documents/ChatGPT/PiriIA/output/hostinger-vila-rica-teste/Atualizacao-Painel-Vila-Rica.zip`. Contém quatro arquivos em `painel/`, sem segredos, para extrair em `public_html`. SHA256 `FA94D87D3997227F9EAD323C0084CE9471085CC8601700FD9399BC75E97820B7`.
