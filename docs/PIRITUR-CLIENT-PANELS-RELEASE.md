@@ -41,3 +41,15 @@
 - Cada cliente precisa concluir seu cadastro, ativar o acesso e conectar o próprio WhatsApp. A autorização de um módulo não significa que o número já esteja conectado.
 - A iPag ainda precisa autorizar as credenciais existentes e fornecer a chave de assinatura do callback. A consulta anterior retornou 401. Emissão real continua desativada; os painéis não ocultam esse bloqueio.
 - Reserva automática e checkout dependem de homologação e liberação dos conectores de cada fornecedor. O fluxo de solicitações e encaminhamento ao motor externo já é separado dessas capacidades.
+
+## Auditoria dos painéis publicados — 11/12/2026
+
+O painel em `https://piritur.com.br/painel/` está publicado. Os arquivos públicos de aplicação, workspace, gestão de parceiros, notificações e mídia coincidem por SHA-256 com a fonte atual. 107 testes de acesso, isolamento, publicação, atendimento, workspace, IA/WhatsApp, métricas e dashboard passaram. As verificações de produção foram autenticadas pela ponte PHP pública, em sessões temporárias de contas existentes, encerradas ao final; nenhuma conta, senha, cobrança, reserva ou mensagem externa foi criada ou alterada.
+
+O administrador geral recebeu 200 em sessão, clientes, usuários, financeiro, dashboard, gestores pelo WhatsApp e comunicações. Há 17 registros de clientes e 19 usuários na plataforma; esses números não representam a quantidade de estabelecimentos do diretório. Perfil, galeria, dashboard, configurações, conexão externa e PDF dos clientes Serra do Juá e Vagafogo responderam 200. As métricas também responderam 200 com período explícito. Os dois perfis estão publicados, com apresentação, briefing e 12 fotos, e o Storage está configurado.
+
+A Vagafogo tem um administrador de cliente ativo: o painel próprio responde 200, e as rotas administrativas e de outra empresa respondem 403. A sessão mostra somente sua empresa, sem papel de administração geral. O Serra do Juá está com `pending_access`, sem membro de cliente ativo ou cadastro de ativação vinculado; seu responsável ainda precisa de acesso legítimo. A IA da Vagafogo está habilitada; a do Serra está desabilitada.
+
+Pendências operacionais verificadas: WhatsApp da plataforma e os dois números de clientes consultados estão desconectados; o gestor cadastrado ainda não teve contato verificado para relatórios semanais. Mensalidades da plataforma permanecem em `sandbox`, sem assinatura vinculada a nenhum dos 17 registros. O cadastro de acomodações no workspace continua manual e não cria estoque no PMS. Solicitações não comprovam reservas/pagamentos; o fluxo comercial do Serra segue bloqueado por catálogo/homologação. A Vagafogo consulta experiências reais e finaliza no seu checkout externo. Ainda é necessário homologar o registro e a atualização dos estados das vendas efetivas na operação do cliente antes de apresentar o painel como gestão completa dessas vendas.
+
+Evidência sanitizada: `C:/Users/Lenovo/Documents/ChatGPT/PiriIA/output/painel-auditoria/estado-producao.json`.
