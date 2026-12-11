@@ -200,7 +200,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
           if(message?.tool_calls?.[0]?.function?.name==='continuar_reserva_serra'){
             if(!exclusiveContinuation||message.tool_calls.length!==1)throw unavailable();let args;try{args=JSON.parse(message.tool_calls[0].function.arguments);}catch{throw unavailable();}
             if(!plain(args)||Object.keys(args).length!==1||!plain(args.draft))throw unavailable();
-            const result=await continuation.handoff({draft:args.draft,source:'piria',signal:controller.signal});remaining();return{reply:result.reply,sources:[structuredClone(inline)],provider:'deepseek'};
+            const result=await continuation.handoff({draft:args.draft,source:'piria',signal:controller.signal});remaining();return{reply:result.reply,sources:[{...structuredClone(inline),booking:{confirmationMode:'external_motor',availabilityQueryAvailable:false,reservationUrl:result.url}}],provider:'deepseek'};
           }
           if(message?.tool_calls?.[0]?.function?.name==='consultar_experiencia'){
             if(message.tool_calls.length!==1||!experienceTool)throw unavailable();const call=message.tool_calls[0];let args;try{args=JSON.parse(call.function.arguments);}catch{throw unavailable();}
