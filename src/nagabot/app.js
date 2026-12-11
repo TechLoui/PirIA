@@ -215,6 +215,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/tenants/:id/workspace/requests', run(async (req, res) => res.status(201).json(await workspace.createRequest(req.actor, req.params.id, req.body))));
   api.patch('/tenants/:id/workspace/requests/:requestId', run(async (req, res) => res.json(await workspace.saveRequest(req.actor, req.params.id, req.params.requestId, req.body))));
   api.post('/tenants/:id/workspace/ai/preview', rateLimit({ windowMs: 60_000, limit: 5, standardHeaders: 'draft-7', legacyHeaders: false }), run(async (req, res) => res.json(await workspace.preview(req.actor, req.params.id, req.body))));
+  api.post('/tenants/:id/workspace/booking/quote', rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false }), run(async (req, res) => {res.set('Cache-Control','no-store');res.json(await workspace.bookingQuote(req.actor,req.params.id,req.body));}));
   api.get('/tenants/:id/workspace/whatsapp', run(async (req, res) => res.json(await workspace.whatsappStatus(req.actor, req.params.id))));
   api.get('/tenants/:id/workspace/booking-notifications', run(async (req, res) => res.json(await bookingNotificationSettings.get(req.actor, req.params.id))));
   api.put('/tenants/:id/workspace/booking-notifications', run(async (req, res) => res.json(await bookingNotificationSettings.save(req.actor, req.params.id, req.body))));

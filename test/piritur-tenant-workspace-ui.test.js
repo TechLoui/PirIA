@@ -5,7 +5,7 @@ import {readFileSync} from 'node:fs';
 
 const source=readFileSync(new URL('../public/nagabot/tenant-workspace.js',import.meta.url),'utf8');
 const settle=()=>new Promise(resolve=>setImmediate(resolve));
-function harness(page,{admin=true,properties=true,mobile=false}={}){
+function harness(page,{admin=true,properties=true,mobile=false,preview=false}={}){
   class Node{
     constructor(tag=''){this.tagName=tag.toUpperCase();this.children=[];this.attributes=new Map();this.listeners=new Map();this.value='';this.checked=false;this.disabled=false;this.required=false;this.hidden=false;this.type='';this.name='';this.src='';this.href='';this.className='';this.minLength=0;this.min='';this.max='';this.validationMessage='';this.parentNode=null;this._text='';this.isConnected=true;}
     get childElementCount(){return this.children.filter(child=>child.tagName).length;}
@@ -32,7 +32,8 @@ function harness(page,{admin=true,properties=true,mobile=false}={}){
   const scrolls=[],window={matchMedia:()=>({matches:mobile}),scrollTo:value=>scrolls.push(value)},requests=[],dialogs=[],toasts=[],timers=new Map();let active=true,uuid=0,closed=0,timerId=0;
   const api=(path,options)=>new Promise((resolve,reject)=>requests.push({path,options,resolve,reject}));
   const dialog={open(title,body){dialogs.push({title,body});},close(){closed++;}};
-  vm.runInNewContext(source,{Node,document,window,Intl,Date:ClockDate,URL,URLSearchParams,crypto:{randomUUID:()=>`request-${++uuid}`},queueMicrotask,setTimeout:callback=>{const id=++timerId;timers.set(id,callback);return id;},clearTimeout:id=>timers.delete(id)});
+  const scripts=(preview?readFileSync(new URL('../public/nagabot/tenant-ai-preview.js',import.meta.url),'utf8')+'\n':'')+source;
+  vm.runInNewContext(scripts,{Node,document,window,Intl,Date:ClockDate,URL,URLSearchParams,crypto:{randomUUID:()=>`request-${++uuid}`},queueMicrotask,setTimeout:callback=>{const id=++timerId;timers.set(id,callback);return id;},clearTimeout:id=>timers.delete(id)});
   const tenant={id:'tenant-a',name:'Empresa de teste',modules:{atendimento:true,leads:true,ia:true,whatsapp:true,propriedades:properties,reservas:true,relatorios:true}};
   const view=window.PiriturTenantWorkspace.create({api,tenant,page,isAdmin:admin,isCurrent:()=>active,toast:(...values)=>toasts.push(values),dialog});
   const button=(root,title)=>{const result=root.all().find(node=>node.tagName==='BUTTON'&&node.textContent===title);assert.ok(result,'button exists: '+title);return result;};
@@ -42,6 +43,32 @@ function harness(page,{admin=true,properties=true,mobile=false}={}){
 const lead={id:'lead-a',name:'Pessoa <script>literal</script>',email:'qa@example.test',phone:'5562999999999',stage:'new',nextContactAt:'2026-12-04T15:00:00.000Z',notes:'Contexto do contato',history:[]};
 const property={id:'property-a',name:'Suíte de teste',category:'Casal',capacity:2,inventory:3,services:['Café da manhã'],status:'active'};
 const conversation={id:'conversation-a',contactName:'Contato de teste',phoneMasked:'+55 •• •••••-9999',channel:'manual',mode:'human',status:'open',updatedAt:'2026-12-03T15:00:00.000Z',lastMessage:'Olá',messages:[],notes:[]};
+
+test('continuous panel preview carries previous turns, resets explicitly and never sends WhatsApp messages',async()=>{
+ const h=harness('ia',{preview:true});await settle();h.requests[0].resolve({settings:{ai:{languages:['pt-BR']}},readiness:{booking:{liveInventory:true}}});await settle();
+ const form=h.view.querySelector('.tw-ai-preview-form');assert.ok(form,h.view.textContent);const message=form.querySelector('textarea');
+ message.value='Quero reservar';await message.dispatch('input');const first=form.dispatch('submit');
+ assert.deepEqual(JSON.parse(JSON.stringify(h.requests[1].options.data.history)),[]);h.requests[1].resolve({reply:'Quais datas?'});await first;
+ message.value='20 a 22 de dezembro';await message.dispatch('input');const second=form.dispatch('submit');
+ assert.deepEqual(JSON.parse(JSON.stringify(h.requests[2].options.data.history)),[{role:'user',content:'Quero reservar'},{role:'assistant',content:'Quais datas?'}]);
+ h.requests[2].resolve({reply:'Quantos adultos e crianças?'});await second;assert.match(h.view.textContent,/Quais datas/);
+ await h.button(h.view,'Nova conversa').dispatch('click');assert.equal(h.view.textContent.includes('Quais datas?'),false);
+ assert.ok(h.requests.every(request=>!request.path.endsWith('/messages')));h.view.dispose();
+});
+
+test('guided panel reservation queries owning PMS once, shows exact photo and continues with safe Artax URL',async()=>{
+ const h=harness('ia',{preview:true});await settle();h.requests[0].resolve({settings:{ai:{languages:['pt-BR']}},readiness:{booking:{liveInventory:true}}});await settle();
+ assert.ok(h.view.textContent.includes('Testar reserva por etapas'),h.view.textContent);await h.button(h.view,'Testar reserva por etapas').dispatch('click');
+ h.field(h.view,'Entrada').value='2026-12-20';h.field(h.view,'Saída').value='2026-12-22';
+ await h.button(h.view,'Continuar para hóspedes').dispatch('click');
+ h.field(h.view,'Adultos').value='2';h.field(h.view,'Crianças (0 se não houver)').value='0';
+ const work=h.button(h.view,'Consultar acomodações').dispatch('click');assert.equal(h.requests.length,2);assert.equal(h.requests[1].path,'/tenants/tenant-a/workspace/booking/quote');
+ const url='https://pousada-vila-rica.artaxnet.com/search?start=2026-12-20&end=2026-12-22&adults=2&kids=0&room_type_id=7033';
+ h.requests[1].resolve({booking:{available:true,reservationUrl:url,expiresAt:'2026-12-03T15:31:00Z',rates:[{roomId:'7033',roomName:'Vila Aurora Premium',rateplanName:'Padrão',totalCents:103600,photo:{url:'https://piritur.com.br/aurora.webp'},reservationUrl:url}]}});await work;
+ assert.match(h.view.textContent,/1.036,00/);assert.ok(h.view.querySelectorAll('img').some(img=>img.src==='https://piritur.com.br/aurora.webp'));
+ await h.button(h.view,'Conferir esta acomodação').dispatch('click');assert.match(h.view.textContent,/Pix na PirIA ainda não está disponível/);
+ const link=h.view.querySelectorAll('a').find(link=>link.textContent==='Continuar no Artax');assert.equal(link.href,url);assert.equal(link.getAttribute('rel'),'noopener noreferrer');assert.equal(h.requests.length,2);h.view.dispose();
+});
 
 test('all workspace pages load their actual scoped resource and never call AI or send messages on entry',async()=>{
   const fixtures={overview:{metrics:{leads:2,conversations:3,openRequests:1,confirmedExternalRequests:1},series:[],readiness:{}},leads:{leads:[lead]},propriedades:{properties:[property]},reservas:{requests:[]},ia:{settings:{ai:{enabled:false,languages:['pt-BR'],dailyLimit:5,handoffText:'Chame a equipe.'}}},whatsapp:{connection:{configured:false,status:'disconnected'}},relatorios:{metrics:{leads:0},series:[]}};

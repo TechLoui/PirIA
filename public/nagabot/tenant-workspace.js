@@ -39,7 +39,7 @@
     const base='/tenants/'+encodeURIComponent(tenant.id)+'/workspace';
     const [glyph,title,description]=PAGE[page] || PAGE.overview;
     let disposed=false,loadTicket=0,detailTicket=0,dialogTicket=0,loading=false,pollTimer,selectedConversation='',connection={status:'disconnected'},data={};
-    let range=monthRange(),profileEditor,bookingCard,conversationOpen=false;const replyDrafts=new Map();
+    let range=monthRange(),profileEditor,bookingCard,previewController,conversationOpen=false;const replyDrafts=new Map();
     const active=()=>!disposed&&isCurrent();
     const headingActions=el('div',{class:'tw-heading-actions'});
     const notice=el('div',{class:'tw-error',role:'alert',hidden:true});
@@ -203,6 +203,7 @@
       wizard('Acompanhar '+existing.guestName,[{label:'Solicitação',panel:el('div',{class:'tw-stack'},el('dl',{class:'tw-facts'},fact('Chegada',dayLabel(existing.checkIn)),fact('Saída',dayLabel(existing.checkOut)),fact('Contato',existing.phone||existing.email)),field('Situação',status),referenceField,field('Observações',notes))},{label:'Conferir',panel:el('div',{class:'tw-stack'},el('h3',{},'Confira no seu sistema.'),el('p',{},'Confirmar externamente apenas registra que sua equipe já concluiu a reserva em outro sistema. O PiriTur não cria a reserva no PMS e não recebe pagamento nesta ação.'))}],'Salvar acompanhamento',async()=>{await api(base+'/requests/'+encodeURIComponent(existing.id),{method:'PATCH',data:{status:status.value,notes:notes.value.trim(),...(status.value==='confirmed_externally'?{externalReference:reference.value.trim()}:{})}});await changed('Solicitação atualizada.');});}
     function aiView(value){
       profileEditor?.dispose?.();
+      previewController?.dispose?.();
       const aiRevisions=window.PiriturProfileAI?.create({api,tenantId:tenant.id,tenantName:tenant.name,canEdit:isAdmin,isCurrent:active,dialog,toast,onSaved:async()=>{await onSaved();if(active())await load();}});
       profileEditor=aiRevisions;
       const settings=value.settings||{},ai=settings.ai||{},languages=Array.isArray(ai.languages)?ai.languages:['pt-BR'];
@@ -214,6 +215,7 @@
       if(!isAdmin)config.append(el('p',{class:'tw-footnote'},'Somente a administração da empresa altera essas configurações.'));
       let saving=false;
       config.addEventListener('submit',async event=>{event.preventDefault();if(saving||!isAdmin||!active())return;const chosen=languageControls.filter(({control})=>control.checked).map(({id})=>id),error=config.querySelector('.tw-form-error');if(!chosen.length){error.textContent='Selecione ao menos um idioma.';error.hidden=false;return;}saving=true;const submit=config.querySelector('button');submit.disabled=true;error.hidden=true;try{await api(base+'/settings',{method:'PUT',data:{ai:{enabled:enabled.checked,languages:chosen,handoffText:handoff.value.trim(),dailyLimit:Number(limit.value)}}});toast('Configurações da assistente salvas.');}catch(failure){error.textContent=failure.message;error.hidden=false;}finally{saving=false;submit.disabled=false;}});
+      if(window.PiriturAiPreview){previewController=window.PiriturAiPreview.create({api,base,isAdmin,isCurrent:active,readiness:value.readiness||{}});return el('div',{class:'tw-ai-grid'},aiRevisions||null,config,previewController.element);}
       const message=el('textarea',{required:true,maxLength:1000,rows:3,disabled:!isAdmin,placeholder:'Ex.: O que vocês oferecem para uma família com crianças?'}),answer=el('div',{class:'tw-ai-preview-answer','aria-live':'polite'}),submit=el('button',{type:'submit',class:'button primary',disabled:!isAdmin},'Testar resposta'),previewForm=el('form',{class:'tw-ai-preview-form'},field('Pergunta de teste',message),submit);let testing=false,previewId=requestId();
       message.addEventListener('input',()=>previewId=requestId());
       previewForm.addEventListener('submit',async event=>{event.preventDefault();if(testing||!isAdmin||!active())return;if(!message.checkValidity()){message.reportValidity();return;}testing=true;submit.disabled=true;answer.replaceChildren(el('p',{class:'tw-typing',role:'status'},'A PirIA está preparando a resposta…'));try{const response=await api(base+'/ai/preview',{method:'POST',data:{message:message.value.trim(),requestId:previewId}});if(!active())return;if(typeof response.reply!=='string')throw new Error('Não foi possível interpretar a resposta.');answer.replaceChildren(el('article',{class:'tw-ai-answer'},el('div',{},art('brain'),el('strong',{},'PirIA · prévia')),el('p',{},response.reply),el('small',{},'Resposta de teste. Não enviada a nenhum cliente.')));previewId=requestId();}catch(failure){if(active())answer.replaceChildren(el('p',{class:'tw-form-error',role:'alert'},failure.message));}finally{testing=false;submit.disabled=!isAdmin;}});
@@ -240,7 +242,7 @@
     function pollConnection(){clearTimeout(pollTimer);const generation=++pollGeneration;if(!['connecting','qr'].includes(connection.status)||!active()||document.hidden)return;let remaining=30;const tick=async()=>{if(generation!==pollGeneration||!active()||!root.isConnected||document.hidden||remaining--<=0)return;try{const result=await api(base+'/whatsapp');if(generation!==pollGeneration||!active())return;connection=result.connection||connection;drawWhatsApp();if(['connecting','qr'].includes(connection.status))pollTimer=setTimeout(tick,4000);}catch{if(generation===pollGeneration&&active())pollTimer=setTimeout(tick,6000);}};pollTimer=setTimeout(tick,4000);}
     const resumeQr=()=>{if(page==='whatsapp'&&active())pollConnection();};
     if(page==='whatsapp')document.addEventListener?.('visibilitychange',resumeQr);
-    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();bookingCard?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
+    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();bookingCard?.dispose?.();previewController?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
     queueMicrotask(()=>{if(active())load();});return root;
   }
   window.PiriturTenantWorkspace=Object.freeze({create});

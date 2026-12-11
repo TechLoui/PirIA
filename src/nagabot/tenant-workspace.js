@@ -1,6 +1,8 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { assertId, failure, requireTenantRole, resolveActor } from './policy.js';
 import { BUSINESS_ACCOUNT_RECORD, tenantWhatsAppPolicy, requirePartnerWhatsApp } from './tenant-whatsapp-policy.js';
+import { validateTenantPmsStay } from './tenant-pms.js';
+import { artaxReservationView } from './artax-reservation-view.js';
 
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'workspace_invalid_input');
@@ -154,7 +156,23 @@ export function createTenantWorkspaceService({ repository, ai, pms, experiences,
       }
       return { tenant: { id: tenant.id, name: tenant.name }, period: { from, to, timeZone: 'America/Sao_Paulo' }, metrics: { leads: selectedLeads.length, conversations: selectedConversations.length, openRequests: selectedRequests.filter(value => ['requested', 'contacted'].includes(value.status)).length, confirmedExternalRequests: selectedRequests.filter(value => value.status === 'confirmed_externally').length, properties: properties.filter(value => value.status === 'active').length, manualInventory: properties.filter(value => value.status === 'active').reduce((sum, value) => sum + value.inventory, 0) }, series, readiness: await readiness(tenant), leadStages: Object.fromEntries(['new', 'contacted', 'qualified', 'won', 'lost'].map(stage => [stage, selectedLeads.filter(value => value.stage === stage).length])), generatedAt: at() };
     },
-    async preview(actor, tid, raw) { const { user, tenant } = await access(actor, tid, 'ia', true); fields(raw, ['message', 'requestId']); if (!ai?.preview) throw failure('Assistente não configurada.', 'tenant_ai_unavailable', 503); return ai.preview({ user, tenant, message: text(raw, 'message', 1000, true), requestId: assertId(raw.requestId) }); },
+    async preview(actor, tid, raw) {
+      const { user, tenant } = await access(actor, tid, 'ia', true); fields(raw, ['message', 'requestId', 'history']);
+      const history=raw.history===undefined?[]:raw.history;
+      if(!Array.isArray(history)||history.length>6||history.some(item=>!plain(item)||Object.keys(item).some(key=>!['role','content'].includes(key))||!['user','assistant'].includes(item.role)||typeof item.content!=='string'||item.content.length>2000)||history.reduce((sum,item)=>sum+item.content.length,0)>8000)throw invalid('Confira o histórico da prévia.');
+      if (!ai?.preview) throw failure('Assistente não configurada.', 'tenant_ai_unavailable', 503);
+      return ai.preview({ user, tenant, message: text(raw, 'message', 1000, true), requestId: assertId(raw.requestId), history });
+    },
+    async bookingQuote(actor,tid,raw) {
+      await access(actor,tid,'reservas',true);
+      const stay=validateTenantPmsStay(fields(raw,['arrival','departure','adults','kids','ages']),now());
+      if(!pms?.getAvailability)throw failure('A consulta ao motor ainda não está disponível.','tenant_pms_unavailable',503);
+      const quote=await pms.getAvailability({tenantId:tid,...stay});
+      const {tenant}=await access(actor,tid,'reservas',true);
+      const booking=artaxReservationView(quote,tenant.businessProfile);
+      if(!booking)throw failure('O motor oficial deste estabelecimento precisa ser conferido.','tenant_pms_unavailable',503);
+      return {booking};
+    },
     async whatsappStatus(actor, tid) { await access(actor, tid, 'whatsapp'); const connection = whatsapp?.status ? await whatsapp.status(tid) : { configured: false, status: 'not_configured', qrDataUrl: null, phoneMasked: '', lastError: 'Conexão por cliente aguardando habilitação.' }, policy = connection.policy || await tenantWhatsAppPolicy(repository, tid); return { connection: { ...connection, ...(!policy.partnerActive || !policy.businessAccountConfirmed ? { qrDataUrl: null } : {}), policy } }; },
     async connectWhatsApp(actor, tid, raw, disconnect = false) {
       const { user } = await access(actor, tid, 'whatsapp', true); fields(raw, disconnect ? ['confirm'] : ['confirm', 'businessAccount']);
