@@ -23,3 +23,13 @@ O briefing e as informações públicas foram enriquecidos com descrições e co
 Reservas seguem para o motor oficial Artax; não foi habilitado checkout interno. Nenhuma reserva, cobrança, mensagem de WhatsApp ou conexão de aparelho foi criada nesta sincronização.
 
 Os ajustes de obrigatoriedade do WhatsApp Business do commit `1710d02` permanecem separados desta publicação, pois exigem atualização coordenada da interface PHP. Este trabalho preserva o comportamento já publicado do QR e a continuação de reserva do Serra do Juá.
+
+## Publicação e testes
+
+Backend publicado com sucesso no Railway: commit `070b227491d5b9b9fdce95e63d3e10067a3b11da`, implantação `74cb8e04-36f7-490b-9d96-70797e1a02c7`. A base preservada foi a continuação de reservas do Serra do Juá (`28b161d5`). Nenhuma alteração de interface PHP foi necessária para esta entrega.
+
+Os 1.169 testes Node passaram. As 12 fotos publicadas responderam 200 com tipo de imagem. Uma leitura real pela integração retornou descrição atual, regras e as sete categorias, sem criação de reserva ou cobrança.
+
+A prévia autenticada do próprio cliente respondeu 200, retornou o link exato da foto publicada da Vila Luna Master e informou café até 11h. O chat público pela ponte PHP também respondeu 200, usou o mesmo horário atual e retornou a ficha parceira com as 12 fotos. Foram duas consultas reais à IA para validação, sem mensagens externas de WhatsApp ou pareamento de aparelho.
+
+Evidências e prévia da galeria: `C:/Users/Lenovo/Documents/ChatGPT/PiriIA/output/vila-rica-artax/`.
