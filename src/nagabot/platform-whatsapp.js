@@ -305,10 +305,11 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       return sendPayload({ phone: rawPhone, idempotencyKey, payload: { text }, fingerprint: ['text', text] });
     },
     async sendImage({ phone, bytes, caption = '', idempotencyKey } = {}) {
+      const png=Buffer.isBuffer(bytes)&&bytes.length>16&&bytes.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10]));
       if (!Buffer.isBuffer(bytes) || bytes.length < 4 || bytes.length > 5 * 1024 * 1024 || !validText(caption, 1800, true)
-        || bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[bytes.length - 2] !== 0xff || bytes[bytes.length - 1] !== 0xd9) throw fault('INVALID_MESSAGE', 'Confira a foto JPEG e sua legenda.', 422);
+        || !png&&(bytes[0] !== 0xff || bytes[1] !== 0xd8 || bytes[bytes.length - 2] !== 0xff || bytes[bytes.length - 1] !== 0xd9)) throw fault('INVALID_MESSAGE', 'Confira a foto JPEG e sua legenda.', 422);
       const image = Buffer.from(bytes);
-      return sendPayload({ phone, idempotencyKey, payload: { image, caption, mimetype: 'image/jpeg' }, fingerprint: ['image', sha(image), caption] });
+      return sendPayload({ phone, idempotencyKey, payload: { image, caption, mimetype: png?'image/png':'image/jpeg' }, fingerprint: ['image', sha(image), caption] });
     },
     async sendLocation({ phone, latitude, longitude, name = '', address = '', idempotencyKey } = {}) {
       if (!Number.isFinite(latitude) || !Number.isFinite(longitude) || Math.abs(latitude) > 90 || Math.abs(longitude) > 180 || !validText(name, 160, true) || !validText(address, 400, true)) throw fault('INVALID_MESSAGE', 'Confira a localização.', 422);

@@ -9,14 +9,15 @@ const fault=()=>Object.assign(Error('Não foi possível preparar a continuação
 export function createSerraContinuation({repository,env=process.env,fetchImpl=fetch}={}){
  const secret=env.PIRIA_SERRA_ASSISTANT_SECRET;
  const configured=env.PIRIA_SERRA_ASSISTANT_ENABLED==='true'&&env.PIRIA_SERRA_ASSISTANT_TENANT_ID===SERRA_TENANT&&/^[\w-]{48,128}$/.test(secret||'');
- return{configured,async conversation({conversationId,message,requestId,source='whatsapp',signal}){
+ return{configured,async conversation({conversationId,message,requestId,source='whatsapp',signal,structured=false}){
   if(!configured||typeof conversationId!=='string'||!conversationId||conversationId.length>200||typeof message!=='string'||message.length>1800)throw fault();
   const tenant=await repository.getTenant(SERRA_TENANT);if(tenant?.status!=='active'||tenant.modules?.ia!==true||tenant.catalogueBusinessId!==SERRA_BUSINESS)throw fault();
+  const contact=source==='whatsapp'&&/^wa-[a-f0-9]{64}$/.test(conversationId)&&repository.getTenantWorkspaceRecord?await repository.getTenantWorkspaceRecord(SERRA_TENANT,'conversations',conversationId):null;
   const conversation=createHmac('sha256',secret).update(SERRA_TENANT+'|'+conversationId).digest('hex');
-  const response=await fetchImpl(BASE+'/api/booking/piria-conversation',{method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(40000)]):AbortSignal.timeout(40000),headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({conversation,requestId:createHash('sha256').update(String(requestId)).digest('hex'),message,source})});
+  const response=await fetchImpl(BASE+'/api/booking/piria-conversation',{method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(90000)]):AbortSignal.timeout(40000),headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({conversation,requestId:createHash('sha256').update(String(requestId)).digest('hex'),message,source,...(contact?.channel==='whatsapp'?{deliveryConversationId:conversationId,contactPhone:contact.phone}:{})})});
   if(!response.ok||!/^application\/json/i.test(response.headers.get('content-type')||''))throw fault();
-  let bytes=0;const parts=[];for await(const c of response.body){bytes+=c.length;if(bytes>12000)throw fault();parts.push(Buffer.from(c));}const result=JSON.parse(Buffer.concat(parts).toString('utf8'));
-  if(result.provider!=='piria'||result.exclusive!==true||typeof result.reply!=='string'||result.reply.length>6000||result.reservationCreated!==false)throw fault();return result.reply;
+  let bytes=0;const parts=[];for await(const c of response.body){bytes+=c.length;if(bytes>131072)throw fault();parts.push(Buffer.from(c));}const result=JSON.parse(Buffer.concat(parts).toString('utf8'));
+  if(result.provider!=='piria'||result.exclusive!==true||typeof result.reply!=='string'||result.reply.length>6000||typeof result.reservationCreated!=='boolean')throw fault();if(result.attachment){const a=result.attachment;if(!['pix','pix-review','payment-status'].includes(a.kind)||a.kind==='pix'&&(!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.qrImage||'')||a.qrImage.length>100000||typeof a.pix!=='string'||a.pix.length>3000))throw fault();}return structured?{reply:result.reply,...(result.attachment?{attachment:result.attachment}:{})}:result.reply;
  },async handoff({draft,source='piria',signal}){
   if(!configured||!draft||typeof draft!=='object'||Array.isArray(draft)||Object.keys(draft).some(k=>!Object.hasOwn(properties,k))||JSON.stringify(draft).length>4000||!['piria','whatsapp','simulation'].includes(source))throw fault();
   const [tenant,business]=await Promise.all([repository.getTenant(SERRA_TENANT),repository.getBusiness(SERRA_BUSINESS)]);

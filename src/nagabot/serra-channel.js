@@ -39,5 +39,6 @@ export function createSerraChannel({repository,whatsapp,env=process.env,now=Date
     },{internal:true});
     return status();
   }
-  return{status,connect,sync};
+  async function notify(raw){await tenant();if(!plain(raw)||Object.keys(raw).some(k=>!['conversationId','noticeId','reply'].includes(k))||!whatsapp?.bookingNotice)throw fail('PIRIA_INPUT_INVALID');await whatsapp.bookingNotice(tid,raw);return envelope({received:true});}
+  return{status,connect,sync,notify};
 }
