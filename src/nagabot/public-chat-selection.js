@@ -3,7 +3,7 @@ const fold = value => typeof value === 'string' ? value.normalize('NFD').replace
 const canonical = word => ({ casais: 'casal', familias: 'familia', criancas: 'crianca', piscinas: 'piscina', pets: 'pet' })[word] || word;
 const tokens = value => [...new Set(fold(value).split(' ').filter(word => word.length >= 3).map(canonical))];
 const hints = [
-  ['hospedagem', /\b(?:pousad\w*|hote\w*|hosped\w*|acomod\w*|aloj\w*|stay|sleep|accommod\w*)\b/],
+  ['hospedagem', /\b(?:pousad\w*|hote\w*|hosped\w*|acomod\w*|aloj\w*|ficar|dormir|stay|sleep|accommod\w*)\b/],
   ['gastronomia', /\b(?:restaur\w*|comer|comida|cafe\w*|coffee|eat|food|jantar|almoc\w*|cenar|desayun\w*)\b/],
   ['passeios', /\b(?:cachoeir\w*|waterfall\w*|cascad\w*|trilh\w*|nature\w*|naturaleza|passeio\w*|paseo\w*|aventur\w*|experienc\w*)\b/],
   ['compras', /\b(?:artesan\w*|compr\w*|souvenir\w*|shop\w*|loja\w*|tienda\w*)\b/],
@@ -50,7 +50,9 @@ export function selectPublicChatCandidates(records, input) {
   const message = fold(input?.message), currentCategories = requestedCategories(message);
   // A short answer inherits the visitor's interests. A new explicit category
   // starts a new request instead of carrying unrelated earlier preferences.
-  const context = (currentCategories.length ? [message] : [...history.map(fold), message]);
+  const previous=history.map(fold),previousCategories=requestedCategories(previous.join(' '));
+  const clarification=currentCategories.length&&tokens(message).every(genericNameWord)&&(!previousCategories.length||currentCategories.some(c=>previousCategories.includes(c)));
+  const context = (currentCategories.length&&!clarification ? [message] : [...previous, message]);
   const query = context.join(' '), requested = currentCategories.length ? currentCategories : requestedCategories(query);
   const words = tokens(query).filter(word => !stopWords.has(word));
   const features = words.filter(word => !broadWords.has(word) && !genericNameWords.has(word) && !requestedCategories(word).length);
@@ -74,7 +76,10 @@ export function selectPublicChatCandidates(records, input) {
     let named = 0;
     contextTokens.forEach((set, index) => {
       const shortNameMatch = fullShortName && ` ${context[index]} `.includes(` ${fullShortName} `);
-      if (shortNameMatch || signature.length && (signature.every(word => set.has(word)) || signature.some(word => owners.get(word) === 1 && set.has(word)))) named = index + 1;
+      const literalName=fold(record.name).split(' ').length>1&&signature.length>0&&` ${context[index]} `.includes(` ${fold(record.name)} `);
+      const fullSignature=signature.length>0&&signature.every(word=>set.has(word))&&(signature.length>1||owners.get(signature[0])===1);
+      if(shortNameMatch||literalName||fullSignature||signature.some(word=>owners.get(word)===1&&set.has(word)))named=index+1;
+      else if(record.isPartner===true&&(!requested.length||requested.includes(record.category))&&signature.some(word=>set.has(word)))named=Math.max(named,index+0.5);
     });
     const score = (requested.includes(record.category) ? 12 : 0) + words.reduce((sum, word) => sum + (name.has(word) ? 6 : 0) + (tags.has(word) ? 4 : 0) + (summary.has(word) ? 2 : 0), 0);
     const featureMatches = features.filter(word => name.has(word) || tags.has(word) || summary.has(word)).length;
@@ -82,7 +87,7 @@ export function selectPublicChatCandidates(records, input) {
     return { record, named, score, featureMatches, incompatible };
   }).filter(item => (item.named || requested.length ? item.named || requested.includes(item.record.category) : item.score > 0) && (!item.incompatible || item.named))
     .sort((a, b) => b.named - a.named || b.featureMatches - a.featureMatches
-      || (requested.length ? Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || Number(b.record.booking?.availabilityQueryAvailable === true) - Number(a.record.booking?.availabilityQueryAvailable === true) || b.score - a.score : b.score - a.score || Number(b.record.isPartner === true) - Number(a.record.isPartner === true))
+      || (requested.length ? Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || Number(b.record.booking?.availabilityQueryAvailable === true) - Number(a.record.booking?.availabilityQueryAvailable === true) || b.score - a.score : Number(b.record.isPartner === true) - Number(a.record.isPartner === true) || b.score - a.score)
       || String(a.record.name).localeCompare(String(b.record.name), 'pt-BR') || a.record.id.localeCompare(b.record.id));
   const selected = ranked.length ? [ranked[0].record] : [];
   // Cover each interest before filling remaining slots, so source cards as well

@@ -7,6 +7,15 @@ const vilaRica = patch => place('vila-rica', { name: 'Pousada Vila Rica Piri', s
 const ids = records => records.map(record => record.id);
 const choose = (records, message, history = []) => selectPublicChatCandidates(records, { message, history });
 
+test('Serra resolves to the active Serra do Juá partner before ambiguous directory names and survives a lodging clarification',()=>{
+ const partner=place('serra-jua',{name:'Serra do Juá',isPartner:true,summary:'Pousada com 12 acomodações, piscina e café da manhã.'});
+ const records=[place('serra-a',{name:'Pousada Serra'}),place('serra-b',{name:'POUSADA SERRA'}),place('vereda',{name:'Pousada Vereda da Serra',summary:'Ecopousada na Serra dos Pireneus, com chalés, piscina natural, jacuzzi e restaurante.'}),place('restaurante',{name:'Restaurante Serra',category:'gastronomia'}),partner,...Array.from({length:12},(_,i)=>place('serra-'+i,{name:'Pousada Serra '+i}))];
+ assert.equal(choose(records,'Serra')[0].id,'serra-jua');
+ const selected=choose(records,'Onde ficar',[{role:'user',content:'Serra'},{role:'assistant',content:'Você procura hospedagem ou gastronomia?'}]);assert.equal(selected[0].id,'serra-jua');assert.ok(selected.every(r=>r.category==='hospedagem'));
+ assert.equal(choose(records,'Pousada Vereda da Serra')[0].id,'vereda');assert.notEqual(choose(records,'Onde comer',[{role:'user',content:'Serra'}])[0]?.id,'serra-jua');
+ assert.notEqual(choose(records.map(r=>r.id===partner.id?{...r,isPartner:'true'}:r),'Serra')[0]?.id,'serra-jua');
+});
+
 test('actual typo and couple/any-budget follow-up keep active Vila Rica first despite many unverified couple titles', () => {
   const records = [
     ...Array.from({ length: 14 }, (_, index) => place('directory-' + index, { name: 'Suíte para Casal ' + index, summary: 'Referência de hospedagem para casal, informações a confirmar.', tags: ['casal'] })),

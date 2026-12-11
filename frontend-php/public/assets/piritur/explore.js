@@ -153,7 +153,7 @@
     }
 
     function renderCard(business) {
-      const card = node('article', 'place-card');
+      const card = node('article', 'place-card'+(business.isPartner===true?' is-partner':''));
       card.dataset.category = business.category;
       const surface = node('div', 'place-card-surface');
       const body = node('div', 'place-body');
@@ -166,7 +166,7 @@
       if (logo) identity.append(logo); identity.append(names); body.append(identity);
       if (business.summary) body.append(node('p', 'place-summary', shortSummary(business.summary)));
       if (directoryMode && business.address) body.append(node('p', 'place-locality', text(business.address, 160)));
-      if (directoryMode && business.isPartner === true) body.append(node('span', 'place-partner-label', 'Parceiro PiriTur'));
+      if (business.isPartner === true) { const badge=node('span','place-partner-label'),star=node('span','place-partner-icon','★');star.setAttribute('aria-hidden','true');badge.append(star,node('span','','Parceiro PiriTur'));body.append(badge); }
       const tags = (Array.isArray(business.tags) ? business.tags : []).map(tag => text(tag, 60)).filter(tag => tag && !tag.startsWith('tipo:')).slice(0, 2);
       if (tags.length) {
         const list = node('ul', 'place-tags');

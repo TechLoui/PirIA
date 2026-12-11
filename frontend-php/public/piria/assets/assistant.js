@@ -157,31 +157,42 @@
     const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
     if(!url||availability.reservationUrl!==url||availability.currency!=='BRL'||!Array.isArray(availability.rates)||availability.rates.length>4||!/^\d{4}-\d{2}-\d{2}$/.test(availability.arrival||'')||!/^\d{4}-\d{2}-\d{2}$/.test(availability.departure||'')||!Number.isFinite(Date.parse(availability.checkedAt)))return '';
     const date=value=>value.split('-').reverse().join('/'),quote=node('section','assistant-quote');
-    quote.append(node('span','assistant-partner-label',source.booking?.testOnly?'Teste técnico de integração':'Parceiro PiriTur'),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
+    quote.append(source.booking?.testOnly?node('span','assistant-partner-label','Teste técnico de integração'):partnerBadge(),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
     for(const rate of availability.rates){if(!Number.isSafeInteger(rate.totalCents)||rate.totalCents<1||rate.totalCents>100000000||typeof rate.roomName!=='string'||typeof rate.rateplanName!=='string')return '';const row=node('div','assistant-quote-rate');row.append(node('span','',rate.roomName.slice(0,160)),node('strong','',new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(rate.totalCents/100)),node('small','',rate.rateplanName.slice(0,160)+' · total da estadia'));quote.append(row);}
     if(!availability.rates.length)quote.append(node('p','','A consulta não retornou opções para este período.'));
     quote.append(node('p','assistant-quote-notice','Consulta realizada às '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date(availability.checkedAt))+'. Valores e vagas podem mudar; confirme no motor oficial.'));
     const action=node('a','assistant-booking-link','Continuar no motor de reservas');const destination=new URL(url);if(source.booking?.trustedExternalCheckout===true)for(const key of ['arrival','departure','adults','kids','ages'])destination.searchParams.set(key,Array.isArray(availability[key])?JSON.stringify(availability[key]):String(availability[key]));action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';quote.append(action);content.append(quote);return availability.businessId;
   }
+  function partnerBadge(){
+    const badge=node('small','assistant-partner-label');const icon=node('span','assistant-partner-icon','★');icon.setAttribute('aria-hidden','true');badge.append(icon,node('span','','Parceiro PiriTur'));return badge;
+  }
+  function sourcePhotos(source){return (Array.isArray(source.photos)?source.photos:[]).filter(p=>p&&p.provider==='official_website'&&p.reviewStatus==='approved'&&p.displayAllowed===true&&https(p.url)&&typeof p.attribution==='string'&&p.attribution.trim()).slice(0,12);}
+  function addSourceGallery(card,source,photos){
+    if(!photos.length)return;
+    const media=node('figure','assistant-place-media'),image=node('img','assistant-place-photo'),credit=node('figcaption','assistant-place-credit');image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.width=720;image.height=450;media.append(image,credit);
+    const gallery=node('details','assistant-place-gallery'),summary=node('summary','',photos.length===1?'Ver foto':'Ver as '+photos.length+' fotos'),strip=node('div','assistant-place-thumbs');strip.setAttribute('aria-label','Fotos de '+source.name);let built=false;
+    const select=index=>{const photo=photos[index];media.hidden=false;image.src=https(photo.url);image.alt=typeof photo.caption==='string'&&photo.caption.trim()?photo.caption.slice(0,240):source.name;credit.textContent=(photo.caption?photo.caption.slice(0,240)+' · ':'')+photo.attribution.slice(0,500);for(const button of strip.children)button.setAttribute('aria-pressed',String(Number(button.dataset.photoIndex)===index));};
+    gallery.addEventListener('toggle',()=>{media.classList.toggle('is-expanded',gallery.open);if(!gallery.open||built)return;built=true;photos.forEach((photo,index)=>{const button=node('button','assistant-place-thumb');button.type='button';button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Ver foto '+(index+1)+' de '+source.name);button.setAttribute('aria-pressed',String(index===0));const thumb=node('img','');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.referrerPolicy='no-referrer';thumb.src=https(photo.url);button.append(thumb);button.addEventListener('click',()=>select(index));strip.append(button);});});
+    image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip);select(0);card.append(media);return gallery;
+  }
   function addSources(content, sources,quotedId='') {
     if (!Array.isArray(sources)) return;
-    const container = node('div', 'assistant-sources');
-    let count = 0;
-    const seen = new Set();
-    for (const source of sources) {
-      if (count === 3) break;
-      if (!source || typeof source.name !== 'string' || !source.name.trim()||source.id===quotedId) continue;
-      const booking=motorUrl(source),href = booking||https(source.website) || https(source.mapsUrl);
-      if (!href || seen.has(href)) continue;
-      seen.add(href);
-      const link = node('a', 'assistant-source');
-      link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer';
-      link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,booking?'checkout_click':https(source.website)?'website_click':'map_click'));
-      const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(node('small','assistant-partner-label','Parceiro PiriTur'));
-      link.append(label, node('small', booking?'assistant-source-booking':'', booking?'Reservar no site oficial':'Conhecer'));
-      container.append(link); count++;
+    const container=node('div','assistant-sources');let count=0;const seen=new Set();
+    const sorted=[...sources].sort((a,b)=>Number(b?.isPartner===true)-Number(a?.isPartner===true));
+    for(const source of sorted){
+      if(count===3)break;if(!source||typeof source.id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(source.id)||typeof source.name!=='string'||!source.name.trim())continue;
+      const photos=sourcePhotos(source),quoted=source.id===quotedId;if(quoted&&!photos.length)continue;
+      const booking=quoted?'':motorUrl(source),profile=new URL('/explorar/',location.origin);profile.searchParams.set('q',source.name.slice(0,160));
+      const href=quoted?profile.href:booking||https(source.website)||https(source.mapsUrl)||(source.isPartner===true&&source.id.startsWith('tenant-')?profile.href:'');if(!href)continue;
+      if(seen.has(source.id||href))continue;seen.add(source.id||href);
+      const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':'')),gallery=addSourceGallery(card,source,photos),link=node('a','assistant-source');
+      link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,href===profile.href?'profile_view':booking?'checkout_click':https(source.website)?'website_click':'map_click'));
+      const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
+      link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);
+      if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
+      if(gallery)card.append(gallery);container.append(card);count++;
     }
-    if (count) content.append(container);
+    if(count)content.append(container);
   }
   function addCitySources(content, sources) {
     if (!Array.isArray(sources)) return;

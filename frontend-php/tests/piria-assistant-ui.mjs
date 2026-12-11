@@ -216,6 +216,14 @@ test('partner cards offer the official booking engine without claiming vacancies
   const answer=h.elements.messages.children[2],link=answer.querySelector('.assistant-source');assert.equal(link.href,url);assert.match(link.textContent,/Parceiro PiriTur/);assert.match(link.textContent,/Reservar no site oficial/);assert.equal(answer.querySelectorAll('.assistant-quote').length,0);assert.equal(answer.querySelectorAll('.assistant-inline-strong').length,1);assert.doesNotMatch(answer.textContent,/\*\*/);
 });
 
+test('partners appear first with a gold marker and their approved gallery opens locally without another model request',async()=>{
+ const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Serra');
+ const approved=[1,2,3].map(i=>({url:'https://piritur.com.br/photos/'+i+'.webp',caption:'Foto '+i,attribution:'Acervo Serra do Juá',provider:'official_website',reviewStatus:'approved',displayAllowed:true}));
+ h.requests[1].resolve({reply:'Conheça o Serra do Juá.',sources:[{id:'generic',name:'Pousada Serra',website:'https://example.org/',isPartner:false},{id:'tenant-serra',name:'Serra do Juá',website:'https://serra-do-ju-production.up.railway.app/',isPartner:true,photos:[...approved,{...approved[0],reviewStatus:'pending'},{...approved[0],url:'javascript:alert(1)'}]}]});await settle();
+ const answer=h.elements.messages.children[2],cards=answer.querySelectorAll('.assistant-place-card');assert.ok(cards[0].classList.contains('is-partner'));assert.match(cards[0].textContent,/Serra do Juá/);assert.ok(cards[0].querySelector('.assistant-partner-icon'));assert.equal(cards[1].querySelector('.assistant-partner-label'),null);
+ const gallery=cards[0].querySelector('.assistant-place-gallery');assert.match(gallery.textContent,/3 fotos/);assert.equal(gallery.querySelectorAll('.assistant-place-thumb').length,0);gallery.open=true;gallery.dispatch('toggle');
+ const thumbs=gallery.querySelectorAll('.assistant-place-thumb');assert.equal(thumbs.length,3);thumbs[2].dispatch('click');assert.equal(cards[0].querySelector('.assistant-place-photo').src,approved[2].url);assert.equal(thumbs[2].getAttribute('aria-pressed'),'true');assert.equal(h.requests.length,2);
+});
 test('a matched quote shows exact stay totals and its motor action; foreign or unmatched motor links never become booking buttons',async()=>{
   const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Vila Rica em dezembro');const url='https://pousada-vila-rica.artaxnet.com/';
   const source={id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};

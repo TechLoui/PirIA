@@ -24,7 +24,7 @@ final class ChatGateway
     public const ENDPOINT = BackendConfig::DEFAULT_BASE_URL . '/api/piria/chat';
     public const LOCAL_ENDPOINT = 'http://127.0.0.1:8093/api/piria/chat';
     public const MAX_BODY_BYTES = 16384;
-    private const MAX_RESPONSE_BYTES = 65536;
+    private const MAX_RESPONSE_BYTES = 262144;
     private const MAX_RATE_BYTES = 131072;
     private const CATEGORIES = ['hospedagem', 'gastronomia', 'passeios', 'compras', 'servicos'];
     private readonly string $endpoint;
@@ -141,6 +141,15 @@ final class ChatGateway
             'isPartner' => ($raw['isPartner'] ?? false) === true];
         foreach (['website', 'instagram', 'mapsUrl'] as $field) $result[$field] = self::safeUrl($raw[$field] ?? '');
         if(isset($raw['visitorInfo']))$result['visitorInfo']=self::text($raw['visitorInfo'],6000);
+        $photos=[];
+        foreach(is_array($raw['photos']??null)?$raw['photos']:[] as $photo){
+            if(count($photos)>=12)break;
+            if(!is_array($photo)||($photo['provider']??'')!=='official_website'||($photo['reviewStatus']??'')!=='approved'||($photo['displayAllowed']??false)!==true)continue;
+            $url=self::safeUrl($photo['url']??'');$credit=is_string($photo['attribution']??null)?trim($photo['attribution']):'';
+            if($url===''||$credit==='')continue;
+            $photos[]=['url'=>$url,'caption'=>self::text($photo['caption']??'',240),'attribution'=>self::text($credit,500),'provider'=>'official_website','reviewStatus'=>'approved','displayAllowed'=>true];
+        }
+        if($photos)$result['photos']=$photos;
         $experience=ExperienceGateway::descriptor($raw);
         if($experience!==null) $result['experienceBooking']=$experience;
         $booking = $raw['booking'] ?? null;

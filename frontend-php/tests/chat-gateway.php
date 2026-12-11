@@ -90,6 +90,14 @@ try {
     check(!str_contains($stored, '203.0.113.2') && !str_contains($stored, 'Onde comer') && !str_contains($stored, 'Vou a Piri'), 'Identificação ou conversa foi persistida.');
     $tests++;
 
+    // Approved galleries survive the bridge, while pending media and private metadata do not.
+    $approved=['url'=>'https://piritur.com.br/photo.webp','caption'=>'Vista da pousada','attribution'=>'Acervo Serra do Juá','provider'=>'official_website','reviewStatus'=>'approved','displayAllowed'=>true,'mediaKey'=>'private-media-key'];
+    $photos=array_merge([array_replace($approved,['reviewStatus'=>'pending']),array_replace($approved,['url'=>'https://127.0.0.1/private'])],array_fill(0,14,$approved));
+    $galleryGateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn():array=>jsonResponse(answer(['sources'=>[source(['isPartner'=>true,'photos'=>$photos])]])));
+    $galleryResult=$galleryGateway->chat(['message'=>'Quero fotos'],'https://piritur.com.br','203.0.113.80');
+    check(count($galleryResult['sources'][0]['photos'])===12,'Galeria aprovada não atravessou a ponte com seu limite.');
+    check($galleryResult['sources'][0]['isPartner']===true&&!str_contains(json_encode($galleryResult),'private-media-key'),'Marca de parceiro ou proteção da galeria incorreta.');$tests++;
+
     // Reviewed city references cross the PHP bridge without author identity or drafts.
     $citySource = ['id' => 'city-reference-1', 'title' => '<b>Agenda cultural</b>', 'source' => 'Comunicado público da organização', 'validUntil' => '2026-12-09', 'phone' => 'private-phone', 'history' => ['private-history']];
     $clock = strtotime('2026-12-10T02:59:59Z');

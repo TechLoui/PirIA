@@ -4,3 +4,5 @@
 @media(prefers-reduced-motion:reduce){.experience-offer{transition:none}.experience-offer:hover{transform:none}}
 
 .detail-visitor-info{margin-top:24px;border-top:1px solid #dde5d5;padding-top:20px}.detail-visitor-info h3{font-size:15px}.detail-visitor-info p{white-space:pre-line;font-size:14px;line-height:1.8;color:#536656}
+
+.place-card.is-partner .place-card-surface{border-color:#c6aa65;box-shadow:0 12px 32px #96701e17,inset 0 0 0 1px #f2e6be}.place-partner-label{display:inline-flex;align-items:center;gap:6px;color:#806018;background:#fff7de;border:1px solid #e5d29a;border-radius:999px;padding:4px 9px;width:fit-content;font-size:11px;font-weight:750;line-height:1.5}.place-partner-icon{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;color:#8a6414;background:linear-gradient(145deg,#fff9dd,#edd18b);font-size:11px}
