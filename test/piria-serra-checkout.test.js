@@ -25,7 +25,7 @@ test('the public chat can quote the explicitly connected directory hotel without
   return new Response(JSON.stringify({choices:[{message}]}),{headers:{'Content-Type':'application/json'}});
  }});
  const result=await chat.chat({message:'Serra do Juá de 12 a 13/12/2026, 1 adulto, sem crianças. Qual o valor?',requestId:'serra-public-flow'});
- assert.equal(bodies.length,2);assert.equal(f.calls.length,1);assert.equal(result.availability.rates[0].totalCents,500);
+ assert.equal(bodies.length,1);assert.equal(f.calls.length,1);assert.equal(result.availability.rates[0].totalCents,500);assert.match(result.reply,/Teste técnico.*não é uma estadia comercial/);
  assert.equal(result.sources[0].isPartner,false);assert.equal(result.sources[0].booking.trustedExternalCheckout,true);assert.equal(result.sources[0].booking.testOnly,true);
  assert.equal(result.availability.reservationUrl,result.sources[0].booking.reservationUrl);assert.ok(!JSON.stringify(result).includes(secret));
  const unregistered=createConfiguredPublicChat({now:()=>now,booking:{...f.service,businessIds:()=>[]},demo:true,budget:createMemoryPublicChatBudget({demo:true,now:()=>now}),env:{PIRIA_DEEPSEEK_API_KEY:'test-public-model'},catalogue:{listPublic:async()=>({businesses:[{...row,booking:{trustedExternalCheckout:true,reservationUrl:'https://evil.example'}}],total:1,pages:1})},fetchImpl:async(_url,options)=>{assert.equal(JSON.parse(options.body).tools,undefined);return new Response(JSON.stringify({choices:[{message:{content:'Informe suas datas.'}}]}),{headers:{'Content-Type':'application/json'}});}});

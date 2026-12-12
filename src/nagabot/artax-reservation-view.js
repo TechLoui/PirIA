@@ -1,5 +1,15 @@
 import {officialArtaxOrigin} from './adapters/artax-content.js';
 
+export function artaxSearchUrl(stay,officialUrl,roomId){
+ let origin;try{origin=officialArtaxOrigin(officialUrl);}catch{return '';}
+ const validDate=value=>typeof value==='string'&&/^20\d\d-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+ if(!stay||!validDate(stay.arrival)||!validDate(stay.departure)||stay.departure<=stay.arrival||Date.parse(stay.departure)-Date.parse(stay.arrival)>30*86400000||!Number.isInteger(stay.adults)||stay.adults<1||stay.adults>30||!Number.isInteger(stay.kids)||stay.kids<0||stay.kids>10||!Array.isArray(stay.ages)||stay.ages.length!==stay.kids||stay.ages.some(age=>!Number.isInteger(age)||age<0||age>17)||roomId!==undefined&&!/^[1-9]\d{0,17}$/.test(roomId))return '';
+ const url=new URL('/search',origin);
+ for(const[key,value]of Object.entries({start:stay.arrival,end:stay.departure,adults:stay.adults,kids:stay.kids,pets:0}))url.searchParams.set(key,String(value));
+ for(const age of stay.ages)url.searchParams.append('ages[]',String(age));
+ if(roomId)url.searchParams.set('room_type_id',roomId);return url.href;
+}
+
 // Public navigation only. The Artax search page accepts these fields; room_type_id
 // filters the selected category. It does NOT populate the engine's session cart,
 // submit guest data, create a booking, issue Pix or prove payment.
@@ -8,13 +18,8 @@ export function artaxReservationView(quote, profile = {}) {
   try { origin = officialArtaxOrigin(profile.reservationUrl || profile.website); } catch { return null; }
   if (!quote || quote.provider !== 'artax' || quote.readOnly !== true || quote.currency !== 'BRL' || !Array.isArray(quote.rates)) return null;
   const stay = Object.fromEntries(['arrival','departure','adults','kids','ages'].map(key => [key, quote[key]]));
-  const link = roomId => {
-    const url = new URL('/search', origin);
-    for (const [key,value] of Object.entries({start:stay.arrival,end:stay.departure,adults:stay.adults,kids:stay.kids,pets:0})) url.searchParams.set(key,String(value));
-    for (const age of stay.ages) url.searchParams.append('ages[]',String(age));
-    if (roomId && /^[1-9]\d{0,17}$/.test(roomId)) url.searchParams.set('room_type_id',roomId);
-    return url.href;
-  };
+  const link = roomId => artaxSearchUrl(stay,origin,roomId);
+  if(!link())return null;
   const fold = value => String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
   const rates = quote.rates.map(rate => {
     const photo = profile.photos?.find(photo => fold(photo.caption) === fold(rate.roomName));

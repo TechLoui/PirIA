@@ -68,6 +68,24 @@ test('only opted-in private static location notifications reach the trusted city
 });
 async function connected(env) { await env.whatsapp.connect(); env.transport.sockets.at(-1).ev.emit('connection.update', { connection: 'open' }); await settle(); assert.equal(env.whatsapp.status().status, 'connected'); }
 
+test('offline notifications are not held until reconnect and old catch-up messages never trigger replies',async()=>{
+ const received=[],env=fixture({onMessage:async message=>received.push(message)});await env.whatsapp.connect();const socket=env.transport.sockets[0];
+ const emit=(id,at)=>socket.ev.emit('messages.upsert',{type:'notify',messages:[{key:{id,remoteJid:'5562999990011@s.whatsapp.net'},messageTimestamp:at,message:{conversation:'Vila Rica'}}]});
+ emit('before-ready',env.time.now()/1000);await settle();assert.equal(received.length,0);
+ socket.ev.emit('connection.update',{connection:'open'});await settle();assert.equal(env.whatsapp.status().status,'connected');
+ emit('old-notify',(env.time.now()-300000)/1000);emit('recent-but-before-resume',(env.time.now()-5000)/1000);emit('fresh',Math.floor(env.time.now()/1000));await settle();
+ assert.equal(received.length,1);assert.equal(received[0].id,'fresh');assert.equal(received[0].sentAt,Math.floor(env.time.now()/1000)*1000);await env.whatsapp.close();
+});
+
+test('large auth updates persist concurrently within the bound and survive a restart',async()=>{
+ const repository=createMemoryRepository(),update=repository.updatePlatformCommunicationRecord.bind(repository);let active=0,maximum=0;
+ repository.updatePlatformCommunicationRecord=async(...args)=>{if(args[0]!=='whatsapp-auth')return update(...args);active++;maximum=Math.max(maximum,active);try{await new Promise(resolve=>setImmediate(resolve));return await update(...args);}finally{active--;}};
+ const env=fixture({repository});await connected(env);const socket=env.transport.sockets[0],keys=Object.fromEntries(Array.from({length:40},(_,i)=>['key-'+i,{keyData:Buffer.from([i])}]));
+ await socket.options.auth.keys.set({'pre-key':keys});assert.ok(maximum>1&&maximum<=8);assert.deepEqual(await socket.options.auth.keys.get('pre-key',Object.keys(keys)),keys);
+ socket.options.auth.creds.registered=true;socket.ev.emit('creds.update',{});await settle();await env.whatsapp.close();
+ const restarted=fixture({repository,vault:env.vault,time:env.time});await restarted.whatsapp.resume();assert.deepEqual(await restarted.transport.sockets[0].options.auth.keys.get('pre-key',Object.keys(keys)),keys);await restarted.whatsapp.close();
+});
+
 test('partner photo notifications stay lazy, reject view-once and groups, and bound the authenticated media stream', async () => {
   const received=[], downloads=[], transport=sdkFixture();
   transport.sdk.baileys.downloadContentFromMessage=async (image,type,options)=>{downloads.push({image,type,options});return Readable.from([Buffer.alloc(image.testSize||4)]);};

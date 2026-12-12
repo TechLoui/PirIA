@@ -89,7 +89,7 @@ test('model failure is honest and long questions do not consume model requests',
 test('approved sources and official booking links are visible in WhatsApp without insecure links', async () => {
   const f = fixture({ publicChat: { async chat() { return { reply: 'Confira as opções.', knowledgeSources: [{ title: 'Festa', source: 'Comunicado público da organização' }], sources: [{ name: 'Pousada', booking: { reservationUrl: 'https://example.com/reserva' } }, { name: 'Inválida', website: 'javascript:alert(1)' }] }; } } });
   await f.adapter.receive(event());
-  assert.match(f.sends[0].text, /Comunicado público/); assert.match(f.sends[0].text, /motor oficial: https:\/\/example.com\/reserva/i);
+  assert.match(f.sends[0].text, /Comunicado público/); assert.match(f.sends[0].text, /Reservar: https:\/\/example.com\/reserva/);
   assert.ok(!f.sends[0].text.includes('javascript:'));
 });
 
@@ -108,7 +108,33 @@ test('a conversation mode command uses the service reply without spending a mode
 test('city WhatsApp signals typing, remembers the selected partner and avoids repeating its links',async()=>{
  const presences=[],delays=[],place={id:'vila',name:'Vila Rica',website:'https://example.com/',instagram:'https://instagram.com/vila',booking:{reservationUrl:'https://example.com/reservar'}};
  const f=fixture({typing:async x=>presences.push(x.active),waitImpl:async ms=>delays.push(ms),randomImpl:()=>.5,publicChat:{async chat(input){f.calls.push(input);return{reply:'O café está incluído.',sources:[place],focusedBusinessId:'vila'};}}});
- try{await f.adapter.receive(event('first','Vila Rica'));assert.deepEqual(presences,[true,false]);assert.match(f.sends[0].text,/Motor oficial:/);assert.doesNotMatch(f.sends[0].text,/Instagram:|Mapa:/);await f.adapter.receive(event('second','E até que horas?'));assert.equal(f.calls[1].focusBusinessId,'vila');assert.equal(f.sends[1].text,'O café está incluído.');assert.equal(delays.length,4);await f.adapter.receive(event('third','Qual o instagram?'));assert.match(f.sends[2].text,/Instagram:/);const count=presences.length;await f.adapter.receive(event('third','Qual o instagram?'));assert.equal(presences.length,count);}finally{f.adapter.close();}
+ try{await f.adapter.receive(event('first','Vila Rica'));assert.deepEqual(presences,[true,false]);assert.match(f.sends[0].text,/Reservar:/);assert.doesNotMatch(f.sends[0].text,/Instagram:|Mapa:/);await f.adapter.receive(event('second','E até que horas?'));assert.equal(f.calls[1].focusBusinessId,'vila');assert.equal(f.sends[1].text,'O café está incluído.');assert.equal(delays.length,4);await f.adapter.receive(event('third','Qual o instagram?'));assert.match(f.sends[2].text,/Instagram:/);const count=presences.length;await f.adapter.receive(event('third','Qual o instagram?'));assert.equal(presences.length,count);}finally{f.adapter.close();}
+});
+
+test('newer visitor messages suppress obsolete answers and preserve the collected details for one current reply',async()=>{
+ let started,release;const began=new Promise(resolve=>{started=resolve;}),barrier=new Promise(resolve=>{release=resolve;});
+ const f=fixture({publicChat:{chat:async input=>{f.calls.push(input);if(f.calls.length===1){started();await barrier;return{reply:'Resposta antiga que não deve sair',sources:[]};}return{reply:'São dois adultos, sem crianças?',sources:[]};}}});
+ try{
+  const first=f.adapter.receive(event('slow','Vila Rica'));await began;
+  const dates=f.adapter.receive(event('dates','Entrada em 18/01/2027 e saída em 20/01/2027.'));
+  const party=f.adapter.receive(event('party','2 pessoas'));release();const results=await Promise.all([first,dates,party]);
+  assert.deepEqual(results.map(result=>result.reason||'sent'),['superseded','superseded','sent']);assert.equal(f.calls.length,2);assert.equal(f.sends.length,1);
+  assert.equal(f.sends[0].text,'São dois adultos, sem crianças?');assert.deepEqual(f.calls[1].history,[{role:'user',content:'Vila Rica'},{role:'user',content:'Entrada em 18/01/2027 e saída em 20/01/2027.'}]);
+ }finally{f.adapter.close();}
+});
+
+test('Artax links wait for the room choice and carry only the focused property, real category, dates and party',async()=>{
+ const source={id:'tenant-vila',name:'Pousada Vila Rica',category:'hospedagem',isPartner:true,website:'https://pousada-vila-rica.artaxnet.com/',booking:{confirmationMode:'external_motor',reservationUrl:'https://pousada-vila-rica.artaxnet.com/'}},quote={businessId:source.id,provider:'artax',readOnly:true,currency:'BRL',arrival:'2027-01-18',departure:'2027-01-20',adults:2,kids:0,ages:[],nights:2,available:true,rates:[{roomId:'7033',roomName:'Vila Aurora Premium',totalCents:103600},{roomId:'7038',roomName:'Vila Pireneus Master',totalCents:125600}]};
+ const f=fixture({publicChat:{chat:async input=>{f.calls.push(input);return{reply:f.calls.length===1?'Qual acomodação você prefere?':'O café vai até as 11h.',sources:[source],focusedBusinessId:source.id,...(f.calls.length===1?{availability:quote}:{})};}}});
+ try{
+  await f.adapter.receive(event('quote','Vila Rica: 18 a 20/01/2027, dois adultos, sem crianças.'));
+  assert.doesNotMatch(f.sends[0].text,/https:|motor/i);
+  await f.adapter.receive(event('breakfast','E o café?'));assert.doesNotMatch(f.sends[1].text,/https:|motor/i);
+  await f.adapter.receive(event('room','Quero a primeira'));assert.equal(f.calls.length,2);
+  const url=new URL(f.sends[2].text.match(/https:\/\/\S+/)[0]);assert.equal(url.hostname,'pousada-vila-rica.artaxnet.com');assert.equal(url.pathname,'/search');
+  assert.equal(url.searchParams.get('room_type_id'),'7033');assert.equal(url.searchParams.get('start'),'2027-01-18');assert.equal(url.searchParams.get('end'),'2027-01-20');assert.equal(url.searchParams.get('adults'),'2');assert.equal(url.searchParams.get('kids'),'0');assert.doesNotMatch(f.sends[2].text,/motor|reserva confirmada/i);
+  await f.adapter.receive(event('changed','Quero mudar as datas.'));await f.adapter.receive(event('stale-room','primeira'));assert.equal(f.calls.length,4);assert.doesNotMatch(f.sends.at(-1).text,/room_type_id/);
+ }finally{f.adapter.close();}
 });
 
 test('closing the city adapter stops presence and prevents an in-flight answer from being sent',async()=>{
