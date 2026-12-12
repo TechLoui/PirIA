@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { selectPublicChatCandidates } from '../src/nagabot/public-chat-selection.js';
+import { selectPublicChatCandidates,publicChatInterest } from '../src/nagabot/public-chat-selection.js';
 
 const place = (id, patch = {}) => ({ id, name: id, category: 'hospedagem', summary: 'Hospedagem em Pirenópolis.', tags: [], isPartner: false, verificationStatus: 'unverified', ...patch });
 const vilaRica = patch => place('vila-rica', { name: 'Pousada Vila Rica Piri', summary: 'Pousada exclusiva para casais em Pirenópolis.', isPartner: true, ...patch });
@@ -188,4 +188,19 @@ test('a named Vila Rica remains exclusive during booking, dates and room questio
  assert.equal(selectPublicChatCandidates(records,{message:'Onde comer?',focusBusinessId:'vila-rica'})[0].id,'food');
  assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Pousada Fênix',focusBusinessId:'vila-rica'})),['fenix']);
  assert.deepEqual(ids(choose(records,'Tem outras suítes?',history)),['vila-rica']);
+});
+
+test('calendar words and guest counts never replace Vila Rica with Bradesco Dia&Noite',()=>{
+ const records=[place('bank',{name:'Bradesco Dia&Noite',category:'servicos'}),place('january',{name:'Hotel Janeiro',isPartner:true}),vilaRica(),place('room',{name:'Suíte para duas pessoas'})],history=[{role:'user',content:'Vila Rica'},{role:'assistant',content:'Qual a entrada e a saída?'}];
+ for(const message of ['Quero fazer uma reserva','Dia 12 e dia 13 de dezembro','dia12 e dia13 de dezembro','12/12/2026 a 13/12/2026','18 a 20 de janeiro','2 pessoas','dois adultos','sem crianças','Sim','Pix']){
+  for(const input of [{message,focusBusinessId:'vila-rica'},{message,history}]){assert.equal(publicChatInterest(records,input).focus?.id,'vila-rica',message);assert.deepEqual(ids(selectPublicChatCandidates(records,input)),['vila-rica'],message);}
+ }
+ assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Bradesco Dia&Noite',focusBusinessId:'vila-rica'})),['bank']);
+ assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Hotel Janeiro',focusBusinessId:'vila-rica'})),['january']);
+ assert.deepEqual(ids(choose(records,'2 pessoas')),[]);assert.deepEqual(ids(choose(records,'Dia 12 e dia 13 de dezembro')),[]);
+});
+
+test('date-only historic replies cannot establish a bank as the selected business',()=>{
+ const records=[place('bank',{name:'Bradesco Dia&Noite',category:'servicos'}),vilaRica()];
+ const history=[{role:'user',content:'Vila Rica'},{role:'assistant',content:'Qual período?'},{role:'user',content:'Dia 12 e dia 13 de dezembro'},{role:'assistant',content:'Quantas pessoas?'}];assert.deepEqual(ids(choose(records,'2 pessoas',history)),['vila-rica']);
 });

@@ -14,13 +14,31 @@ const stopWords = new Set(('para como onde uma uns que quero queria gostaria ind
   'the and with where what want los las una con puedo qualquer faixa orcamento preco valor tanto faz preferencia').split(' '));
 const broadWords = new Set(('casal familia crianca adulto adultos pessoa pessoas dois duas tres bebe filho filhos romantica romantico ' +
   'viagem viajar fim semana feriado cidade manha tarde noite depois hoje amanha').split(' '));
+// Dates, quantities and ordinary booking replies are data for the selected
+// place. A word such as "dia" must never resolve to "Bradesco Dia&Noite".
+const bookingDetailWords = new Set(('dia dias data datas entrada saida check in out checkin checkout chegada partida noite noites hora horas minuto minutos ' +
+  'janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro segunda terca quarta quinta sexta sabado domingo feira ' +
+  'january february march april may june july august september october november december monday tuesday wednesday thursday friday saturday sunday ' +
+  'enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre lunes martes miercoles jueves viernes sabado domingo ' +
+  'hoje amanha ontem ano anos mes meses proximo proxima seguinte adulto adultos crianca criancas pessoa pessoas hospede hospedes casal casais bebe bebes filho filhos ' +
+  'um uma dois duas tres quatro cinco seis sete oito nove dez onze doze treze quatorze catorze quinze dezesseis dezessete dezoito dezenove vinte trinta ' +
+  'somos sao ser sera vamos ficar hospedar periodo sem nenhum nenhuma zero sim nao isso certo correto confirmo confirmado confirmar ' +
+  'reservar reserva reservas fazer quero gostaria preciso pode podemos ate de do da dos das no na nos nas em e a ao as com para pelo pela ' +
+  'pix cartao credito debito pagar pagamento parcelas parcela valor valores obrigado obrigada valeu ok').split(' '));
+const bookingAcknowledgements = new Set('sim nao isso certo correto confirmo confirmado confirmar obrigado obrigada valeu ok pode podemos'.split(' '));
+export function isBookingDetailMessage(value){
+ const words=fold(value).replace(/([a-z])(?=\d)|(\d)(?=[a-z])/g,'$1$2 ').split(' ').filter(Boolean);
+ return words.length>0&&words.every(word=>/^\d+$/.test(word)||bookingDetailWords.has(word))
+  && words.some(word=>/^\d+$/.test(word)||bookingDetailWords.has(word)&&!bookingAcknowledgements.has(word)&&!shortNameStopWords.has(word)&&!stopWords.has(word));
+}
 // These describe a type of place, amenity or visitor, rather than a named business.
 // A title like "Suíte para Casal" must not become an explicit-name request.
 const genericNameWords = new Set(('suite suites quarto quartos casa casas chalé chale chales hostel domiciliar destino exclusivo exclusiva ' +
   'centro historico parque reserva natureza piscina pet estacionamento cafe almoco jantar cultura passeio passeios trilha trilhas cachoeira cachoeiras ' +
   'hospedagem pousada pousadas hotel hoteis restaurante restaurantes gastronomia compras servicos sem nao informacao publico dados informado confirmar').split(' '));
 const requestedCategories = query => hints.filter(([, pattern]) => pattern.test(query)).map(([category]) => category);
-const genericNameWord = word => stopWords.has(word) || broadWords.has(word) || genericNameWords.has(word) || requestedCategories(word).length > 0;
+const baseGenericNameWord = word => stopWords.has(word) || broadWords.has(word) || genericNameWords.has(word) || requestedCategories(word).length > 0;
+const genericNameWord = word => /^\d+$/.test(word) || bookingDetailWords.has(word) || baseGenericNameWord(word);
 const shortNameStopWords = new Set('as ao de do da di du em eu el en es ha ja la lo na no os ou se so te tu um vc an at be by if in is it of on or to we'.split(' '));
 
 function fullNameWithShortBrand(value) {
@@ -55,18 +73,22 @@ export function publicChatInterest(records, input) {
   const owners=new Map();for(const {signature} of signatures)for(const word of signature)owners.set(word,(owners.get(word)||0)+1);
   const matches=value=>{
     const query=fold(value),words=new Set(tokens(value));
-    const found=signatures.filter(({record,signature,short})=>short&&` ${query} `.includes(` ${short} `)||signature.length>0&&(signature.every(word=>words.has(word))&&(signature.length>1||owners.get(signature[0])===1)||signature.some(word=>owners.get(word)===1&&words.has(word))));
+    const found=signatures.filter(({record,signature,short})=>{
+      const full=fold(record.name),parts=full.split(' '),literal=parts.length>1&&parts.some(word=>!baseGenericNameWord(word)&&!shortNameStopWords.has(word))&&` ${query} `.includes(` ${full} `);
+      return literal||short&&` ${query} `.includes(` ${short} `)||signature.length>0&&(signature.every(word=>words.has(word))&&(signature.length>1||owners.get(signature[0])===1)||signature.some(word=>owners.get(word)===1&&words.has(word)));
+    });
     if(found.length===1)return found.map(value=>value.record);
     const partners=found.filter(value=>value.record.isPartner===true);
     // Duplicate directory listings of the same name do not displace its partner.
     if(partners.length===1&&found.every(value=>fold(value.record.name).includes(fold(partners[0].record.name))||tokens(value.record.name).filter(word=>!genericNameWord(word)).join(' ')===partners[0].signature.join(' ')))return[partners[0].record];
     return found.map(value=>value.record);
   };
-  const current=matches(input?.message),discovery=input?.discoverPartners===true||alternativeRequest(input?.message);
+  const current=isBookingDetailMessage(input?.message)?[]:matches(input?.message),discovery=input?.discoverPartners===true||alternativeRequest(input?.message);
   let previous=places.find(record=>record.id===input?.focusBusinessId)||null;
   if(!previous)for(const turn of [...(Array.isArray(input?.history)?input.history:[])].reverse()){
     if(turn?.role!=='user'||typeof turn.content!=='string')continue;
     if(alternativeRequest(turn.content))return{focus:null,reset:true};
+    if(isBookingDetailMessage(turn.content))continue;
     const named=matches(turn.content);if(named.length){previous=named.length===1?named[0]:null;break;}
     if(requestedCategories(fold(turn.content)).length&&newSearch(fold(turn.content)))break;
   }
@@ -89,6 +111,7 @@ export function selectPublicChatCandidates(records, input) {
   // A short answer inherits the visitor's interests. A new explicit category
   // starts a new request instead of carrying unrelated earlier preferences.
   const previous=history.map(fold),previousCategories=requestedCategories(previous.join(' '));
+  if(isBookingDetailMessage(input?.message)&&!currentCategories.length&&!previousCategories.length)return[];
   const clarification=currentCategories.length&&tokens(message).every(genericNameWord)&&(!previousCategories.length||currentCategories.some(c=>previousCategories.includes(c)));
   const context = (currentCategories.length&&!clarification ? [message] : [...previous, message]);
   const query = context.join(' '), requested = currentCategories.length ? currentCategories : requestedCategories(query);
