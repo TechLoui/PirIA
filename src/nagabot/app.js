@@ -38,6 +38,8 @@ import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
 import { createPartnerManagementService } from './partner-management.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
+import {createAgentTestPages} from './agent-test-pages.js';
+import {createAgentTestApi,createAgentTestShell} from './agent-test-router.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, partnerManagementOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
@@ -47,6 +49,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.use(helmet({ contentSecurityPolicy: { directives: { 'default-src': ["'self'"], 'img-src': ["'self'", 'data:', 'blob:', 'https:'], 'font-src': ["'self'"], 'script-src': ["'self'"], 'style-src': ["'self'"], 'connect-src': ["'self'"], 'upgrade-insecure-requests': null } }, referrerPolicy: { policy: 'no-referrer' } }));
   // Ponte privada e independente do guia municipal e do acesso administrativo.
   app.use('/api/piria/serra/assistant', createSerraAssistantRouter({repository,whatsapp:tenantWhatsApp,env:publicChatOptions.env||process.env,budget:publicChatOptions.budget,demo:publicChatOptions.demo===true}));
+  let agentTests;
+  const testEnv=publicChatOptions.env||process.env;
+  const agentTestPageUrl=testEnv.PIRITUR_AGENT_TEST_PUBLIC_URL||'https://nagabot-production.up.railway.app/testar/';
+  app.use('/testar',createAgentTestShell());
+  app.use('/api/piria/agent-test',createAgentTestApi({service:()=>agentTests,origins:[new URL(agentTestPageUrl).origin,new URL(publicUrl).origin,'https://piritur.com.br','http://localhost:8086']}));
   const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
   app.use(bridge.middleware);
   const service = createNagabotService({ repository, vault, adapters, publicUrl });
@@ -71,6 +78,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const bookingNotifications = createTenantBookingNotifications({ repository, whatsapp: tenantWhatsApp, verifyBooking: bookingNotificationVerifier });
   const bookingNotificationSettings = createBookingNotificationSettingsService({ repository, notifications: bookingNotifications, whatsapp: tenantWhatsApp });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, pms: tenantPms, experiences, whatsapp: tenantWhatsApp });
+  agentTests=createAgentTestPages({repository,workspace,ai:tenantAI,pms:tenantPms,signingKey:testEnv.NAGABOT_ENCRYPTION_KEY,publicPageUrl:agentTestPageUrl});
   const publication = createTenantPublicationService({ repository, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const partnerManagement = createPartnerManagementService({ ...partnerManagementOptions, repository, vault, publication, catalogue, publicChat, metrics: partnerMetrics, storage: tenantMediaStorage, whatsapp });
   const crm = createTenantCrmService({ repository, vault });
@@ -116,6 +124,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
   api.get('/tenants/:id/external-checkout',run(async(req,res)=>{const tenant=await repository.getTenant(req.params.id);res.json(await (tenant?.externalCheckout?.provider==='serra_do_jua'?serraConnection:experiences).workspace(req.actor,req.params.id));}));
+  api.get('/tenants/:id/workspace/agent-test',run(async(req,res)=>res.json(await agentTests.get(req.actor,req.params.id))));
+  api.post('/tenants/:id/workspace/agent-test',run(async(req,res)=>res.status(201).json(await agentTests.create(req.actor,req.params.id,req.body))));
+  api.post('/tenants/:id/workspace/agent-test/revoke',run(async(req,res)=>res.json(await agentTests.revoke(req.actor,req.params.id,req.body))));
   api.get('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.listAdmin(req.actor))));
   api.post('/admin/partner-managers', run(async(req,res)=>res.json(await partnerManagement.saveAdmin(req.actor,req.body))));
   api.put('/admin/partner-managers/:id', run(async(req,res)=>res.json(await partnerManagement.updateAdmin(req.actor,req.params.id,req.body))));

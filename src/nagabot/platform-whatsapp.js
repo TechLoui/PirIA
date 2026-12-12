@@ -61,7 +61,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const owner = randomUUID();
   let state = { status: 'disconnected', qrDataUrl: null, phoneMasked: '', lastError: '', configured }, socket = null, sdk = null, pending = null, connectPending = null;
   let lease = null, authGeneration = '', localGeneration = 0, desired = false, closing = false, closed = false, failure = null;
-  let heartbeat = null, retry = null, qrTimer = null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
+  let heartbeat = null, retry = null, qrTimer = null, pairingTimer=null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
   const timestamp = at => new Date(at ?? now()).toISOString();
   const permitted = () => { if (!configured || closed) throw fault('NOT_CONFIGURED', 'Habilite o WhatsApp da plataforma e confira sua persistência.'); };
   const setState = (status, lastError = '') => { state = { status, qrDataUrl: null, phoneMasked: '', lastError, configured }; };
@@ -108,7 +108,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const latch = error => {
     if (!failure) failure = fault('PERSISTENCE_FAILED', 'A sessão não pôde ser confirmada. Envios foram bloqueados.');
     if (closed || closing) return failure;
-    desired = false; localGeneration++; cancelTimer('heartbeat'); cancelTimer('retry'); cancelTimer('qr'); stopSocket(); setState('error', failure.message);
+    desired = false; localGeneration++; cancelTimer('heartbeat'); cancelTimer('retry'); cancelTimer('qr');stopPairingTimer(); stopSocket(); setState('error', failure.message);
     return failure;
   };
   const durable = async () => { await saveTail; if (failure) throw failure; await renew(); };
@@ -118,10 +118,11 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   };
   const scheduleHeartbeat = () => {
     cancelTimer('heartbeat');
-    heartbeat = timers.setTimeout(() => { heartbeat = null; void renew().then(() => { if (desired && !closed && !closing) scheduleHeartbeat(); }).catch(latch); }, heartbeatMs);
+    heartbeat = timers.setTimeout(() => { heartbeat = null;if(!desired||closed||closing)return;void renew().then(() => { if (desired && !closed && !closing) scheduleHeartbeat(); }).catch(error=>{if(desired&&!closed&&!closing)latch(error);}); }, heartbeatMs);
     heartbeat?.unref?.();
   };
-  const clearQr = () => { qrRevision++; cancelTimer('qr'); state.qrDataUrl = null; };
+  const clearQr = () => { qrRevision++; cancelTimer('qr'); state.qrDataUrl = null;state.qrExpiresAt=null; };
+  const stopPairingTimer=()=>{if(pairingTimer)timers.clearTimeout(pairingTimer);pairingTimer=null;};
   const makeAuth = async baileys => {
     if (!baileys?.BufferJSON?.replacer || !baileys.BufferJSON.reviver || typeof baileys.initAuthCreds !== 'function') throw fault('SDK_INVALID', 'O módulo de conexão está indisponível.');
     const encode = value => {
@@ -195,7 +196,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const runStart = generation => {
     const running = start(generation).catch(async error => {
       if (generation !== localGeneration || closed || closing) return;
-      desired = false; cancelTimer('heartbeat'); stopSocket(); setState('error', error.code === 'PLATFORM_WHATSAPP_VERSION_UNAVAILABLE' ? error.message : 'Não foi possível iniciar o WhatsApp. Confira a conexão e tente novamente.');
+      desired = false;stopPairingTimer(); cancelTimer('heartbeat'); stopSocket(); setState('error', error.code === 'PLATFORM_WHATSAPP_VERSION_UNAVAILABLE' ? error.message : 'Não foi possível iniciar o WhatsApp. Confira a conexão e tente novamente.');
       await release().catch(() => {});
     });
     pending = running; void running.finally(() => { if (pending === running) pending = null; }); return running;
@@ -206,23 +207,24 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       const revision = ++qrRevision;
       const qr = sdk.qrToDataURL ? await sdk.qrToDataURL(update.qr) : await (await import('qrcode')).default.toDataURL(update.qr, { width: 320, margin: 2 });
       if (!live(generation, current) || revision !== qrRevision) return;
-      state = { status: 'qr', qrDataUrl: qr, phoneMasked: '', lastError: '', configured };
+      state = { status: 'qr', qrDataUrl: qr, qrExpiresAt:timestamp(now()+qrTtlMs),phoneMasked: '', lastError: '', configured };
+      if(!pairingTimer){pairingTimer=timers.setTimeout(()=>{pairingTimer=null;if(!desired||closed||closing||state.status==='connected')return;desired=false;localGeneration++;clearQr();cancelTimer('heartbeat');cancelTimer('retry');stopSocket();setState('disconnected','A tentativa de conexão expirou. Solicite um novo QR Code quando estiver com o celular.');void release({disable:true}).catch(latch);},180000);pairingTimer?.unref?.();}
       cancelTimer('qr'); qrTimer = timers.setTimeout(() => { qrTimer = null; if (revision !== qrRevision || !live(generation, current)) return; clearQr(); state.status = 'connecting'; state.lastError = 'QR Code expirado. Aguarde o próximo ou conecte novamente.'; }, qrTtlMs); qrTimer?.unref?.();
     }
     if (update.connection === 'open') {
-      await durable(); if (!live(generation, current)) return; clearQr(); retries = 0;
+      await durable(); if (!live(generation, current)) return; clearQr();stopPairingTimer(); retries = 0;
       const phone = String(current.user?.id || '').split('@')[0].split(':')[0];
       state = { status: 'connected', qrDataUrl: null, phoneMasked: /^\d{10,15}$/.test(phone) ? '+** *****-' + phone.slice(-4) : '', lastError: '', configured };
     }
     if (update.connection !== 'close') return;
     clearQr(); socket = null; cancelTimer('heartbeat');
     const code = Number(update.lastDisconnect?.error?.output?.statusCode || update.lastDisconnect?.error?.statusCode || 0);
-    const terminal = [baileys.DisconnectReason?.loggedOut || 401, baileys.DisconnectReason?.connectionReplaced || 440, baileys.DisconnectReason?.badSession || 500].includes(code);
+    const terminal = [baileys.DisconnectReason?.loggedOut || 401, baileys.DisconnectReason?.connectionReplaced || 440, baileys.DisconnectReason?.badSession || 500,516].includes(code);
     if (terminal || retries >= 4) {
-      desired = false; setState('disconnected', terminal ? 'Sessão encerrada. Conecte novamente pelo QR Code.' : 'Reconexão interrompida após quatro tentativas. Conecte pelo painel.');
-      await release({ logout: code === (baileys.DisconnectReason?.loggedOut || 401), disable: true }); return;
+      desired = false;stopPairingTimer();setState('disconnected', code===516?'O WhatsApp recusou o pareamento deste dispositivo (516). A tentativa foi interrompida. Solicite um novo QR ou peça à equipe para verificar a compatibilidade da conta Business.':terminal ? 'Sessão encerrada. Conecte novamente pelo QR Code.' : 'Reconexão interrompida após quatro tentativas. Conecte pelo painel.');state.lastDisconnectCode=code;
+      await release({ logout: [401,500,516].includes(code), disable: true }); return;
     }
-    retries++; setState('connecting', 'Conexão interrompida. Tentando reconectar.');
+    retries++; setState('connecting', 'Conexão interrompida. Tentando reconectar.');state.lastDisconnectCode=code;
     const delay = code === (baileys.DisconnectReason?.restartRequired || 515) ? 300 : Math.min(15000, 1000 * 2 ** (retries - 1));
     retry = timers.setTimeout(() => { retry = null; if (desired && localGeneration === generation && !closed && !closing) void runStart(generation); }, delay); retry?.unref?.();
   }
@@ -277,7 +279,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   }
   const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
-    status: () => ({ ...state }),
+    status: () => ({ ...state,serverNow:timestamp() }),
     async typing({phone,active}){
       if(typeof active!=='boolean')throw fault('INVALID_MESSAGE','Estado de digitação inválido.',422);
       permitted();const number=normalizeRecipient(phone),current=socket;
@@ -290,11 +292,17 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       if (!configured || closed) return { ...state };
       const saved = await repository.getPlatformCommunicationRecord('settings', STATE_ID);
       if (!saved || !stateRecord(saved).desiredConnection) return { ...state };
+      // A QR waiting for a person is not an established session. Deploying or
+      // reopening a panel must not start a fresh unrequested pairing loop.
+      authGeneration=saved.authGeneration;
+      const creds=await readSealed(sha(JSON.stringify(['auth',authGeneration,'creds','primary'])));
+      let registered=false;try{const value=JSON.parse(creds?.json||'null');registered=value?.registered===true;}catch{}
+      if(!registered)return{...state};
       return connect();
     },
     async disconnect() {
       permitted(); if (closing) throw fault('BUSY', 'Aguarde o encerramento da conexão.', 409);
-      closing = true; desired = false; localGeneration++; clearQr(); cancelTimer('heartbeat'); cancelTimer('retry');
+      closing = true; desired = false; localGeneration++; clearQr();stopPairingTimer(); cancelTimer('heartbeat'); cancelTimer('retry');
       const current = socket; socket = null;
       try { await connectPending; await pending; await saveTail; if (!lease) await acquire(); await release({ logout: true }); await current?.logout?.(); }
       finally { endSocket(current, 'Desconectado pelo painel.'); desired = false; closing = false; setState('disconnected'); }
@@ -317,7 +325,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       return sendPayload({ phone, idempotencyKey, payload: { location }, fingerprint: ['location', location] });
     },
     async close() {
-      if (closed) return; closing = true; desired = false; localGeneration++; clearQr(); cancelTimer('heartbeat'); cancelTimer('retry');
+      if (closed) return; closing = true; desired = false; localGeneration++; clearQr();stopPairingTimer(); cancelTimer('heartbeat'); cancelTimer('retry');
       const current = socket; socket = null;
       try { await connectPending; await pending; await saveTail; await release(); } finally { endSocket(current, 'Encerrando a instância da plataforma.'); closed = true; setState('disconnected'); }
     },

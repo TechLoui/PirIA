@@ -130,6 +130,12 @@ test('QR polling resumes after returning to the visible tab, stays bounded and s
   h.view.dispose();h.document.dispatch('visibilitychange');assert.equal(h.timers.size,0);assert.equal(h.requests.length,2);
 });
 
+test('QR countdown appears and cancellation immediately stops polling and ignores a stale QR response',async()=>{
+ const h=harness('whatsapp');await settle();const connection={configured:true,status:'qr',qrDataUrl:'data:image/png;base64,dGVzdA==',qrExpiresAt:'2026-12-03T15:31:00Z',serverNow:'2026-12-03T15:30:00Z'};h.requests[0].resolve({connection});await settle();assert.match(h.view.textContent,/Próximo QR em 60s/);assert.equal(h.timers.size,2);
+ const polling=[...h.timers.values()].at(-1);h.timers.delete([...h.timers.keys()].at(-1));polling();assert.equal(h.requests[1].path,'/tenants/tenant-a/workspace/whatsapp');
+ const cancel=h.button(h.view,'Cancelar conexão').dispatch('click');assert.equal(h.timers.size,0);assert.equal(h.requests[2].path,'/tenants/tenant-a/workspace/whatsapp/disconnect');assert.equal(h.requests[2].options.data.confirm,true);h.requests[1].resolve({connection});await settle();assert.doesNotMatch(h.view.textContent,/Próximo QR em/);h.requests[2].resolve({connection:{status:'disconnected'}});await settle();h.requests[3].resolve({connection:{status:'disconnected'}});await cancel;assert.equal(h.timers.size,0);assert.match(h.view.textContent,/Conectar WhatsApp Business/);h.view.dispose();
+});
+
 test('Business pairing is explicit, the partner gate hides QR and QR refresh never reconnects',async()=>{
   const locked=harness('whatsapp');await settle();locked.requests[0].resolve({connection:{status:'disconnected',policy:{partnerActive:false},qrDataUrl:'data:image/png;base64,dGVzdA=='}});await settle();
   assert.equal(locked.button(locked.view,'Aguardando liberação do parceiro').disabled,true);assert.equal(locked.view.querySelectorAll('img').filter(n=>n.alt?.startsWith('QR Code')).length,0);assert.equal(locked.requests.length,1);locked.view.dispose();

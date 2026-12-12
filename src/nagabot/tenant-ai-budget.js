@@ -34,7 +34,8 @@ const finish = (input, previous) => {
   assertId(input.tenantId);
   if (!previous || previous.fingerprint !== input.fingerprint || previous.requestHash !== input.requestHash || !['completed','failed'].includes(input.status) || typeof input.reply !== 'string' || input.reply.length > 6000 || !Number.isFinite(Date.parse(input.at))) throw invalid();
   if (previous.status !== 'pending') return previous;
-  return { ...previous, status: input.status, reply: input.status === 'completed' ? input.reply : '', updatedAt: input.at };
+  if(input.booking!==undefined&&(!input.booking||input.booking.provider!=='artax'||input.booking.readOnly!==true||!Array.isArray(input.booking.rates)||input.booking.rates.length>12||JSON.stringify(input.booking).length>40000))throw invalid();
+  return { ...previous, status: input.status, reply: input.status === 'completed' ? input.reply : '',...(input.status==='completed'&&input.booking?{booking:copy(input.booking)}:{}), updatedAt: input.at };
 };
 export function createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }) {
   const key = (tid, kind, id) => `${tid}/${kind}/${id}`;

@@ -9,6 +9,7 @@ import { allowBusinessWhatsApp } from './helpers/tenant-business-whatsapp.js';
 
 const STATE_ID = 'platform-whatsapp-state';
 const settle = async () => { for (let index = 0; index < 8; index++) await new Promise(resolve => setImmediate(resolve)); };
+async function pairedFirst(env){await env.first.whatsapp.connect('a');const socket=env.first.sdk.sockets[0];socket.options.auth.creds.registered=true;socket.ev.emit('creds.update',{});socket.ev.emit('connection.update',{connection:'open'});await settle();}
 function clock() {
   let time = Date.parse('2026-12-04T12:00:00Z'), sequence = 0;
   const tasks = new Map();
@@ -46,7 +47,7 @@ async function fixture() {
 test('rolling deploy resumes the prior tenant session after release, without connecting unused tenants or duplicating retries', async () => {
   const env = await fixture(), next = env.make();
   try {
-    await env.first.whatsapp.connect('a');
+    await pairedFirst(env);
     await next.whatsapp.resume(); await next.whatsapp.resume();
     assert.equal(next.sdk.loads(), 0);
     assert.equal(env.time.count(), 2); // Existing heartbeat and exactly one resume retry.
@@ -65,7 +66,7 @@ test('a held lease is retried only six times at 15 second intervals and never lo
   const storage = { ...env.repository, getTenantWorkspaceRecord: async (tid, kind, id) => { if (tid === 'a' && kind === 'whatsapp-settings' && id === STATE_ID) reads++; return env.repository.getTenantWorkspaceRecord(tid, kind, id); } };
   const next = env.make(storage);
   try {
-    await env.first.whatsapp.connect('a'); await next.whatsapp.resume(); assert.equal(reads, 1);
+    await pairedFirst(env); await next.whatsapp.resume(); assert.equal(reads, 1);
     for (let retry = 1; retry <= 6; retry++) { await env.time.advance(15000); assert.equal(reads, retry + 1); }
     await env.time.advance(15000); assert.equal(reads, 7); assert.equal(next.sdk.loads(), 0);
     assert.equal((await next.whatsapp.status('a')).status, 'error');
@@ -77,7 +78,7 @@ test('a held lease is retried only six times at 15 second intervals and never lo
 test('manual disconnect cancels a pending resume and persists the disconnected intention', async () => {
   const env = await fixture(), next = env.make();
   try {
-    await env.first.whatsapp.connect('a'); await next.whatsapp.resume(); await env.first.whatsapp.close();
+    await pairedFirst(env); await next.whatsapp.resume(); await env.first.whatsapp.close();
     await next.whatsapp.disconnect('a');
     assert.equal((await env.repository.getTenantWorkspaceRecord('a', 'whatsapp-settings', STATE_ID)).desiredConnection, false);
     await env.time.advance(120000); await next.whatsapp.resume();
@@ -88,7 +89,7 @@ test('manual disconnect cancels a pending resume and persists the disconnected i
 test('disconnect during a held lease prevents later automatic acquisition even when the disconnect must be retried manually', async () => {
   const env = await fixture(), next = env.make();
   try {
-    await env.first.whatsapp.connect('a'); await next.whatsapp.resume();
+    await pairedFirst(env); await next.whatsapp.resume();
     await assert.rejects(next.whatsapp.disconnect('a'), { code: 'PLATFORM_WHATSAPP_LEASE_HELD' });
     await env.first.whatsapp.close(); await env.time.advance(120000); await next.whatsapp.resume();
     assert.equal(next.sdk.loads(), 0); assert.equal(env.time.count(), 0);
@@ -100,7 +101,7 @@ test('resume rereads shared desiredConnection and tenant permission before a sch
   for (const change of ['disconnect', 'suspend', 'disable']) {
     const env = await fixture(), next = env.make();
     try {
-      await env.first.whatsapp.connect('a'); await next.whatsapp.resume();
+      await pairedFirst(env); await next.whatsapp.resume();
       if (change === 'disconnect') await env.first.whatsapp.disconnect('a');
       else {
         await env.first.whatsapp.close();
@@ -114,11 +115,11 @@ test('resume rereads shared desiredConnection and tenant permission before a sch
 
 test('close cancels waiting retries and an in-flight state read cannot create a socket after shutdown', async () => {
   const env = await fixture(), next = env.make();
-  await env.first.whatsapp.connect('a'); await next.whatsapp.resume(); await next.whatsapp.close(); await env.first.whatsapp.close();
+  await pairedFirst(env); await next.whatsapp.resume(); await next.whatsapp.close(); await env.first.whatsapp.close();
   await env.time.advance(120000); await next.whatsapp.resume(); assert.equal(next.sdk.loads(), 0); assert.equal(env.time.count(), 0);
   await assert.rejects(next.whatsapp.connect('b'), { code: 'tenant_whatsapp_closed' });
 
-  const race = await fixture(); await race.first.whatsapp.connect('a'); await race.first.whatsapp.close();
+  const race = await fixture(); await pairedFirst(race); await race.first.whatsapp.close();
   let release, started; const readStarted = new Promise(resolve => { started = resolve; }), barrier = new Promise(resolve => { release = resolve; });
   const storage = { ...race.repository, async getTenantWorkspaceRecord(tid, kind, id) { if (tid === 'a' && kind === 'whatsapp-settings' && id === STATE_ID) { started(); await barrier; } return race.repository.getTenantWorkspaceRecord(tid, kind, id); } };
   const delayed = race.make(storage), resuming = delayed.whatsapp.resume();

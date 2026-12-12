@@ -113,6 +113,17 @@ test('QR remains memory-only, expires, and is cleared after a durable connected 
   assert.equal(JSON.stringify(env.whatsapp.status()).includes('5562999999999'), false); await env.whatsapp.close();
 });
 
+test('pairing has a deadline and explicit cancellation clears QR, timers and persisted resumption',async()=>{
+ const env=fixture();await env.whatsapp.connect();const socket=env.transport.sockets[0];socket.ev.emit('connection.update',{qr:'temporary-qr'});await settle();assert.equal(Date.parse(env.whatsapp.status().qrExpiresAt)-env.time.now(),60000);
+ await env.whatsapp.disconnect();assert.equal(env.time.count(),0);assert.equal(env.whatsapp.status().qrDataUrl,null);await env.time.advance(300000);assert.equal(env.transport.sockets.length,1);assert.equal((await env.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state')).desiredConnection,false);await env.whatsapp.close();
+ const expires=fixture();await expires.whatsapp.connect();expires.transport.sockets[0].ev.emit('connection.update',{qr:'expires-without-a-person'});await settle();await expires.time.advance(180001);assert.equal(expires.whatsapp.status().status,'disconnected');assert.match(expires.whatsapp.status().lastError,/tentativa.*expirou/);assert.equal(expires.time.count(),0);assert.equal((await expires.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state')).desiredConnection,false);await expires.whatsapp.close();
+});
+
+test('an unfinished QR does not resume after restart and a Business rejection never loops',async()=>{
+ const env=fixture();await env.whatsapp.connect();await env.whatsapp.close();const next=fixture({repository:env.repository,vault:env.vault,time:env.time});await next.whatsapp.resume();assert.equal(next.transport.sockets.length,0);await next.whatsapp.close();
+ const rejection=fixture();await rejection.whatsapp.connect();const before=await rejection.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state');rejection.transport.sockets[0].ev.emit('connection.update',{connection:'close',lastDisconnect:{error:{output:{statusCode:516}}}});await settle();assert.equal(rejection.whatsapp.status().lastDisconnectCode,516);assert.match(rejection.whatsapp.status().lastError,/recusou o pareamento/);await rejection.time.advance(300000);assert.equal(rejection.transport.sockets.length,1);const after=await rejection.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state');assert.notEqual(after.authGeneration,before.authGeneration);assert.equal(after.desiredConnection,false);await rejection.whatsapp.close();
+});
+
 test('keys and credential Buffers survive an encrypted restart; close releases lease without logging out', async () => {
   const env = fixture(); await connected(env); const first = env.transport.sockets[0];
   await first.options.auth.keys.set({ session: { 'unit-key:1': { bytes: Buffer.from([1,2,3]), counter: 2 } }, 'app-state-sync-key': { 'app-key': { keyData: Buffer.from([4,5,6]) } } });

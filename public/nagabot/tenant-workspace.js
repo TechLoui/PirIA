@@ -38,8 +38,8 @@
   function create({api,tenant,page='overview',isAdmin=false,isCurrent=()=>true,toast=()=>{},dialog,onSaved=async()=>{},onOnboardingAction=()=>{}}) {
     const base='/tenants/'+encodeURIComponent(tenant.id)+'/workspace';
     const [glyph,title,description]=PAGE[page] || PAGE.overview;
-    let disposed=false,loadTicket=0,detailTicket=0,dialogTicket=0,loading=false,pollTimer,selectedConversation='',connection={status:'disconnected'},data={};
-    let range=monthRange(),profileEditor,bookingCard,previewController,conversationOpen=false;const replyDrafts=new Map();
+    let disposed=false,loadTicket=0,detailTicket=0,dialogTicket=0,loading=false,pollTimer,qrClockTimer,qrCancelling=false,selectedConversation='',connection={status:'disconnected'},data={};
+    let range=monthRange(),profileEditor,bookingCard,previewController,testLinksController,conversationOpen=false;const replyDrafts=new Map();
     const active=()=>!disposed&&isCurrent();
     const headingActions=el('div',{class:'tw-heading-actions'});
     const notice=el('div',{class:'tw-error',role:'alert',hidden:true});
@@ -53,7 +53,7 @@
     async function changed(message){if(!active())return;toast(message);await onSaved();if(active())await load();}
     async function action(control,fn){if(control?.disabled||!active())return;const old=control?.disabled;if(control)control.disabled=true;try{await fn();}catch(error){if(active())toast(error.message || 'Não foi possível concluir.',true);}finally{if(control)control.disabled=old===true;}}
     async function load(){
-      if(loading||!active())return;loading=true;const ticket=++loadTicket;refresh.disabled=true;notice.hidden=true;root.setAttribute('aria-busy','true');
+      if(loading||qrCancelling||!active())return;loading=true;const ticket=++loadTicket;refresh.disabled=true;notice.hidden=true;root.setAttribute('aria-busy','true');
       if(!dynamic.childElementCount)dynamic.append(el('div',{class:'tw-loading',role:'status'},'Consultando sua operação…'));
       try{
         let result;
@@ -204,6 +204,8 @@
     function aiView(value){
       profileEditor?.dispose?.();
       previewController?.dispose?.();
+      testLinksController?.dispose?.();
+      testLinksController=isAdmin&&window.PiriturAgentTestLinks?window.PiriturAgentTestLinks.create({api,base,isCurrent:active}):null;
       const aiRevisions=window.PiriturProfileAI?.create({api,tenantId:tenant.id,tenantName:tenant.name,canEdit:isAdmin,isCurrent:active,dialog,toast,onSaved:async()=>{await onSaved();if(active())await load();}});
       profileEditor=aiRevisions;
       const settings=value.settings||{},ai=settings.ai||{},languages=Array.isArray(ai.languages)?ai.languages:['pt-BR'];
@@ -215,15 +217,24 @@
       if(!isAdmin)config.append(el('p',{class:'tw-footnote'},'Somente a administração da empresa altera essas configurações.'));
       let saving=false;
       config.addEventListener('submit',async event=>{event.preventDefault();if(saving||!isAdmin||!active())return;const chosen=languageControls.filter(({control})=>control.checked).map(({id})=>id),error=config.querySelector('.tw-form-error');if(!chosen.length){error.textContent='Selecione ao menos um idioma.';error.hidden=false;return;}saving=true;const submit=config.querySelector('button');submit.disabled=true;error.hidden=true;try{await api(base+'/settings',{method:'PUT',data:{ai:{enabled:enabled.checked,languages:chosen,handoffText:handoff.value.trim(),dailyLimit:Number(limit.value)}}});toast('Configurações da assistente salvas.');}catch(failure){error.textContent=failure.message;error.hidden=false;}finally{saving=false;submit.disabled=false;}});
-      if(window.PiriturAiPreview){previewController=window.PiriturAiPreview.create({api,base,isAdmin,isCurrent:active,readiness:value.readiness||{}});return el('div',{class:'tw-ai-grid'},aiRevisions||null,config,previewController.element);}
+      if(window.PiriturAiPreview){previewController=window.PiriturAiPreview.create({api,base,isAdmin,isCurrent:active,readiness:value.readiness||{}});return el('div',{class:'tw-ai-grid'},testLinksController?.element||null,aiRevisions||null,config,previewController.element);}
       const message=el('textarea',{required:true,maxLength:1000,rows:3,disabled:!isAdmin,placeholder:'Ex.: O que vocês oferecem para uma família com crianças?'}),answer=el('div',{class:'tw-ai-preview-answer','aria-live':'polite'}),submit=el('button',{type:'submit',class:'button primary',disabled:!isAdmin},'Testar resposta'),previewForm=el('form',{class:'tw-ai-preview-form'},field('Pergunta de teste',message),submit);let testing=false,previewId=requestId();
       message.addEventListener('input',()=>previewId=requestId());
       previewForm.addEventListener('submit',async event=>{event.preventDefault();if(testing||!isAdmin||!active())return;if(!message.checkValidity()){message.reportValidity();return;}testing=true;submit.disabled=true;answer.replaceChildren(el('p',{class:'tw-typing',role:'status'},'A PirIA está preparando a resposta…'));try{const response=await api(base+'/ai/preview',{method:'POST',data:{message:message.value.trim(),requestId:previewId}});if(!active())return;if(typeof response.reply!=='string')throw new Error('Não foi possível interpretar a resposta.');answer.replaceChildren(el('article',{class:'tw-ai-answer'},el('div',{},art('brain'),el('strong',{},'PirIA · prévia')),el('p',{},response.reply),el('small',{},'Resposta de teste. Não enviada a nenhum cliente.')));previewId=requestId();}catch(failure){if(active())answer.replaceChildren(el('p',{class:'tw-form-error',role:'alert'},failure.message));}finally{testing=false;submit.disabled=!isAdmin;}});
       return el('div',{class:'tw-ai-grid'},aiRevisions||null,config,el('section',{class:'tw-card tw-ai-preview'},el('div',{class:'tw-section-heading'},el('div',{},el('h2',{},'Converse antes de publicar.'),el('p',{},'Uma prévia com as orientações do seu estabelecimento.')),art('chat')),el('p',{class:'tw-note'},'Cada teste faz uma consulta à IA e conta no limite configurado. Abrir esta tela não gera consultas.'),previewForm,answer));
     }
     function drawWhatsApp(){
+      clearTimeout(qrClockTimer);
       if(!bookingCard&&tenant.mode==='hospedagem'&&tenant.modules?.reservas===true)bookingCard=window.PiriturBookingNotifications?.create({api,tenant,canEdit:isAdmin,isCurrent:active,dialog,toast});
       dynamic.replaceChildren(...[whatsappView(),bookingCard].filter(Boolean));
+      const countdown=dynamic.querySelector('.tw-qr-countdown'),expires=Date.parse(connection.qrExpiresAt),offset=Number.isFinite(Date.parse(connection.serverNow))?Date.parse(connection.serverNow)-Date.now():0;
+      if(countdown&&Number.isFinite(expires)){const tick=()=>{if(!active()||document.hidden||qrCancelling)return;const seconds=Math.max(0,Math.ceil((expires-Date.now()-offset)/1000));countdown.textContent=seconds?'Próximo QR em '+seconds+'s':'Atualizando QR Code…';if(seconds)qrClockTimer=setTimeout(tick,1000);};tick();}
+    }
+    async function cancelPairing(){
+      if(qrCancelling||!active())return;qrCancelling=true;pollGeneration++;loadTicket++;loading=false;clearTimeout(pollTimer);clearTimeout(qrClockTimer);connection={...connection,status:'disconnected',qrDataUrl:null,qrExpiresAt:null,lastError:''};drawWhatsApp();
+      try{await api(base+'/whatsapp/disconnect',{method:'POST',data:{confirm:true}});if(active())toast('Tentativa cancelada. O QR só será solicitado quando você conectar novamente.');}
+      catch(error){if(active())showError(error);}
+      finally{qrCancelling=false;if(active())await load();}
     }
     function whatsappView(){
       const status=connection.status||'disconnected',labels={connected:'Conectado',connecting:'Conectando',qr:'Aguardando leitura do QR',disconnected:'Desconectado',error:'Conferir conexão'},policy=connection.policy||{},released=policy.partnerActive!==false;
@@ -234,15 +245,16 @@
         if(status==='connected'){
           if(policy.businessAccountConfirmed===false&&released)actions.append(button('Confirmar WhatsApp Business',connectBusiness,true));
           actions.append(button('Desconectar',()=>confirm('Desconectar o número da empresa?','Os novos envios ficarão indisponíveis até reconectar.',async()=>{await api(base+'/whatsapp/disconnect',{method:'POST',data:{confirm:true}});await changed('WhatsApp desconectado.');})));
-        }else actions.append(['connecting','qr'].includes(status)?button('Verificar QR Code',()=>load(),true):button(released?'Conectar WhatsApp Business':'Aguardando liberação do parceiro',connectBusiness,true,{disabled:!released}));
+        }else if(['connecting','qr'].includes(status))actions.append(button('Verificar QR Code',()=>load(),true),button('Cancelar conexão',cancelPairing));
+        else actions.append(button(released?'Conectar WhatsApp Business':'Aguardando liberação do parceiro',connectBusiness,true,{disabled:!released||qrCancelling}));
       }
-      return el('section',{class:'tw-card tw-whatsapp'},el('div',{class:'tw-whatsapp-copy'},art('phone'),badge(labels[status]||'Conferir conexão',status==='connected'?'positive':'warm'),el('h2',{},status==='connected'?'Seu número está conectado.':'Conecte seu WhatsApp Business.'),el('p',{},connection.phoneMasked?'Número: '+connection.phoneMasked:'Uma sessão exclusiva, separada dos demais negócios do PiriTur.'),el('p',{class:'tw-note'},!released?'O QR Code do agente será liberado após a ativação da parceria.':'WhatsApp Business é obrigatório para o agente. A confirmação é uma declaração do responsável; este QR não verifica o tipo de aplicativo pela Meta.'),el('ol',{class:'tw-connection-steps'},el('li',{},'Abra Aparelhos conectados no WhatsApp Business.'),el('li',{},'Toque em Conectar aparelho.'),el('li',{},'Leia o QR Code desta tela.')),connection.lastError?el('p',{class:'tw-form-error'},connection.lastError):null,actions,!isAdmin?el('p',{class:'tw-footnote'},'Peça à administração da empresa para conectar ou desconectar o número.'):null),el('div',{class:'tw-qr'},released&&qr?el('img',{src:qr,alt:'QR Code do WhatsApp Business da empresa',width:280,height:280}):el('div',{},art(status==='connected'?'chat':'phone'),el('strong',{},!released?'Aguardando ativação da parceria':status==='connected'?'WhatsApp conectado':status==='connecting'?'Preparando o QR Code…':'Seu QR Code aparece aqui'),el('p',{},'As conversas recebidas ficam na aba Atendimento.'))));
+      return el('section',{class:'tw-card tw-whatsapp'},el('div',{class:'tw-whatsapp-copy'},art('phone'),badge(labels[status]||'Conferir conexão',status==='connected'?'positive':'warm'),el('h2',{},status==='connected'?'Seu número está conectado.':'Conecte seu WhatsApp Business.'),el('p',{},connection.phoneMasked?'Número: '+connection.phoneMasked:'Uma sessão exclusiva, separada dos demais negócios do PiriTur.'),el('p',{class:'tw-note'},!released?'O QR Code do agente será liberado após a ativação da parceria.':'WhatsApp Business é obrigatório para o agente. A confirmação é uma declaração do responsável; este QR não verifica o tipo de aplicativo pela Meta.'),el('ol',{class:'tw-connection-steps'},el('li',{},'Abra Aparelhos conectados no WhatsApp Business.'),el('li',{},'Toque em Conectar aparelho.'),el('li',{},'Leia o QR Code desta tela.')),connection.lastError?el('p',{class:'tw-form-error'},connection.lastError):null,actions,!isAdmin?el('p',{class:'tw-footnote'},'Peça à administração da empresa para conectar ou desconectar o número.'):null),el('div',{class:'tw-qr'},released&&qr?el('div',{},el('img',{src:qr,alt:'QR Code do WhatsApp Business da empresa',width:280,height:280}),el('p',{class:'tw-qr-countdown',role:'timer','aria-live':'off'},'Conferindo validade do QR…'),el('small',{},'A tentativa encerra automaticamente em até 3 minutos.')):el('div',{},art(status==='connected'?'chat':'phone'),el('strong',{},!released?'Aguardando ativação da parceria':status==='connected'?'WhatsApp conectado':status==='connecting'?'Preparando o QR Code…':'Seu QR Code aparece aqui'),el('p',{},'As conversas recebidas ficam na aba Atendimento.'))));
     }
     let pollGeneration=0;
     function pollConnection(){clearTimeout(pollTimer);const generation=++pollGeneration;if(!['connecting','qr'].includes(connection.status)||!active()||document.hidden)return;let remaining=30;const tick=async()=>{if(generation!==pollGeneration||!active()||!root.isConnected||document.hidden||remaining--<=0)return;try{const result=await api(base+'/whatsapp');if(generation!==pollGeneration||!active())return;connection=result.connection||connection;drawWhatsApp();if(['connecting','qr'].includes(connection.status))pollTimer=setTimeout(tick,4000);}catch{if(generation===pollGeneration&&active())pollTimer=setTimeout(tick,6000);}};pollTimer=setTimeout(tick,4000);}
-    const resumeQr=()=>{if(page==='whatsapp'&&active())pollConnection();};
+    const resumeQr=()=>{if(page==='whatsapp'&&active()){clearTimeout(qrClockTimer);if(!document.hidden)drawWhatsApp();pollConnection();}};
     if(page==='whatsapp')document.addEventListener?.('visibilitychange',resumeQr);
-    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();bookingCard?.dispose?.();previewController?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
+    root.dispose=()=>{disposed=true;pollGeneration++;loadTicket++;detailTicket++;dialogTicket++;replyDrafts.clear();profileEditor?.dispose?.();bookingCard?.dispose?.();previewController?.dispose?.();testLinksController?.dispose?.();onboarding?.dispose?.();clearTimeout(pollTimer);clearTimeout(qrClockTimer);document.removeEventListener?.('visibilitychange',resumeQr);};
     queueMicrotask(()=>{if(active())load();});return root;
   }
   window.PiriturTenantWorkspace=Object.freeze({create});

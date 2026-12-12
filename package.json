@@ -16,7 +16,7 @@
     "node": ">=20"
   },
   "dependencies": {
-    "@whiskeysockets/baileys": "7.0.0-rc14",
+    "@whiskeysockets/baileys": "7.2.1",
     "cheerio": "1.1.2",
     "cors": "^2.8.5",
     "dotenv": "^16.4.5",
