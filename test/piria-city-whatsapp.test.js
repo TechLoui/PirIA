@@ -105,6 +105,17 @@ test('a conversation mode command uses the service reply without spending a mode
   assert.equal(f.calls.length, 0); assert.match(f.sends[0].text, /Modo conversa/);
 });
 
+test('city WhatsApp signals typing, remembers the selected partner and avoids repeating its links',async()=>{
+ const presences=[],delays=[],place={id:'vila',name:'Vila Rica',website:'https://example.com/',instagram:'https://instagram.com/vila',booking:{reservationUrl:'https://example.com/reservar'}};
+ const f=fixture({typing:async x=>presences.push(x.active),waitImpl:async ms=>delays.push(ms),randomImpl:()=>.5,publicChat:{async chat(input){f.calls.push(input);return{reply:'O café está incluído.',sources:[place],focusedBusinessId:'vila'};}}});
+ try{await f.adapter.receive(event('first','Vila Rica'));assert.deepEqual(presences,[true,false]);assert.match(f.sends[0].text,/Motor oficial:/);assert.doesNotMatch(f.sends[0].text,/Instagram:|Mapa:/);await f.adapter.receive(event('second','E até que horas?'));assert.equal(f.calls[1].focusBusinessId,'vila');assert.equal(f.sends[1].text,'O café está incluído.');assert.equal(delays.length,4);await f.adapter.receive(event('third','Qual o instagram?'));assert.match(f.sends[2].text,/Instagram:/);const count=presences.length;await f.adapter.receive(event('third','Qual o instagram?'));assert.equal(presences.length,count);}finally{f.adapter.close();}
+});
+
+test('closing the city adapter stops presence and prevents an in-flight answer from being sent',async()=>{
+ let release;const barrier=new Promise(r=>{release=r;}),presences=[];const f=fixture({typing:async x=>presences.push(x.active),waitImpl:async()=>{},publicChat:{async chat(){await barrier;return{reply:'Resposta tardia',sources:[]};}}});
+ const request=f.adapter.receive(event('closing'));for(let i=0;i<4;i++)await new Promise(r=>setImmediate(r));f.adapter.close();release();await request;assert.deepEqual(presences,[true,false]);assert.equal(f.sends.length,0);
+});
+
 test('revocation while the model is working prevents the pending pilot reply', async () => {
   const f = fixture({ ambassadors: { async receiveTrusted() { return { role: 'ambassador', route: 'conversation', reply: '' }; }, async isAuthorizedPhone() { return false; } } });
   const result = await f.adapter.receive(event());

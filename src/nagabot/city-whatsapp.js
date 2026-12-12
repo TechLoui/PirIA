@@ -1,12 +1,13 @@
 import { createHash } from 'node:crypto';
 import {serraReservationUrl} from './serra-checkout.js';
 import { businessCoordinates, coordinates, mapsLink, directionsLink, straightLineMeters, distanceLabel, mediaIntent, chooseBusinesses, travelMode, fold } from './city-navigation.js';
+import {createWhatsAppTyping} from './whatsapp-typing.js';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const clean = (value, limit) => typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, limit) : '';
 const safeUrl = value => { try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; } catch { return ''; } };
 
-function answerText(result) {
+function answerText(result,message='',previousSources=[]) {
   const reply = clean(result?.reply, 6000);
   if (!reply) throw new Error('CITY_WHATSAPP_EMPTY_REPLY');
   const links = [];
@@ -23,7 +24,11 @@ function answerText(result) {
       try{const u=new URL(href);if(u.origin==='https://vagafogo.com.br'&&u.pathname==='/reservar'&&!u.username&&!u.password)booking=u.href;}catch{}
     }
     if(row.id==='diretorio-pousada-serra-do-jua'&&row.booking?.trustedExternalCheckout===true&&booking==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua'&&result.availability?.businessId===row.id)booking=serraReservationUrl('https://piritur.com.br',row.id,Object.fromEntries(['arrival','departure','adults','kids','ages'].map(k=>[k,result.availability[k]])));
-    const channels = [booking ? `Motor oficial: ${booking}` : '', safeUrl(row.website) ? `Site: ${safeUrl(row.website)}` : '', safeUrl(row.instagram) ? `Instagram: ${safeUrl(row.instagram)}` : '', row.name ? `Mapa: ${mapsLink(row)}` : ''].filter(Boolean);
+    const request=fold(message),repeated=previousSources.some(previous=>previous.id===row.id),wantsBooking=/\b(reserv|disponib|vaga|tarifa|pagamento)/.test(request)||!!result.availability||!!result.experienceQuote,wantsInstagram=/\binstagram\b/.test(request),wantsSite=/\b(site|link|contato)\b/.test(request);
+    // One useful channel per business. Follow-up replies do not repeat a whole
+    // directory of links; maps and photos are sent on an explicit request.
+    const channel=wantsInstagram&&safeUrl(row.instagram)?`Instagram: ${safeUrl(row.instagram)}`:booking&&(wantsBooking||!repeated)?`Motor oficial: ${booking}`:(!repeated||wantsSite)&&safeUrl(row.website)?`Site: ${safeUrl(row.website)}`:'';
+    const channels=channel?[channel]:[];
     if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
   }
   let output = reply;
@@ -34,8 +39,8 @@ function answerText(result) {
 /** Internal adapter only. Call from the verified platform socket, never from an
  * HTTP body claiming to own a number. Conversations live in bounded memory and
  * are never sent to the editorial knowledge store. Disabled until rollout. */
-export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, loadPhoto, getBusiness, routes, enabled = false, pilotOnly = true, now = Date.now } = {}) {
-  const queues = new Map(), histories = new Map();
+export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, enabled = false, pilotOnly = true, now = Date.now } = {}) {
+  const queues = new Map(), histories = new Map(),typingTurns=new Set();let closed=false;
   const ttl = 30 * 60_000;
   const sweep = setInterval(() => {
     for (const [phone, entry] of histories) {
@@ -55,7 +60,7 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     return saved;
   };
   const remember = (phone, value) => { prune(); histories.set(phone, { ...value, at: now() }); };
-  const permitted = async phone => !pilotOnly || typeof ambassadors.isAuthorizedPhone !== 'function' || await ambassadors.isAuthorizedPhone(phone);
+  const permitted = async phone => !closed&&(!pilotOnly || typeof ambassadors.isAuthorizedPhone !== 'function' || await ambassadors.isAuthorizedPhone(phone));
   async function refresh(records) {
     const rows = [];
     for (const record of records.slice(0, 4)) {
@@ -112,12 +117,16 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     }
   }
   async function handle(event, phone, eventId) {
+    if(closed)return{handled:false,reason:'closed'};
     // The service rechecks the live registry and deduplicates the verified ID
     // transactionally, including across process restarts.
     const shared = coordinates(event.location);
     const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : {}) });
     if (routed.duplicate) return { handled: false, duplicate: true };
     if (pilotOnly && routed.role !== 'ambassador' && !(typeof ambassadors.isAuthorizedPhone === 'function' && await ambassadors.isAuthorizedPhone(phone))) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
+    const turn=createWhatsAppTyping({typing:typeof sendTyping==='function'?value=>sendTyping({phone,...value}):undefined,allowed:()=>permitted(phone),now,waitImpl,random:randomImpl,timers});typingTurns.add(turn);
+    try{
+    await turn.start();if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
     let reply = routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
     if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }
@@ -148,10 +157,10 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       else {
         const history = state.messages;
         try {
-          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId) });
-          reply = answerText(result);
+          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) });
+          reply = answerText(result,message,state.sources);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
-          state = { ...state, sources, pending: undefined, choiceIntent: undefined };
+          state = { ...state, sources,focusedBusinessId:typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined,pending: undefined, choiceIntent: undefined };
           if (intent.photo || intent.map || intent.route) {
             selected = chooseBusinesses(message, await refresh(sources));
             if (!selected.length && sources.length) { state.choiceIntent = intent; state.choiceMode = mode; reply += '\n\nQual desses lugares você quer ver? Diga o nome ou “primeiro”, “segundo”…'; }
@@ -165,15 +174,19 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       }
     } else if (routed.route !== 'conversation' || routed.reply) histories.delete(phone);
     if (!reply) return { handled: false };
+    if(routed.route==='conversation'&&selected.length===1){state.focusedBusinessId=selected[0].id;remember(phone,state);}
+    await turn.complete(reply);
     if (pilotOnly && typeof ambassadors.isAuthorizedPhone === 'function' && !await ambassadors.isAuthorizedPhone(phone)) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
-    await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });
+    if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
+    await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });await turn.stop();
     if (selected.length) await extras(phone, eventId, selected, intent, state, mode);
     return { handled: true, route: routed.route, role: routed.role };
+    }finally{await turn.stop();typingTurns.delete(turn);}
   }
   return {
     status: () => ({ enabled: enabled === true, pilotOnly: pilotOnly !== false }),
     async receive(event) {
-      if (enabled !== true) return { handled: false, reason: 'disabled' };
+      if (enabled !== true||closed) return { handled: false, reason: 'disabled' };
       // platform-whatsapp already resolves LID identities to personal E.164
       // numbers and excludes groups, self messages and non-text events.
       const phone = event?.phone, eventId = event?.id;
@@ -186,6 +199,6 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       try { return await entry.promise; }
       finally { if (queues.get(phone) === entry) queues.delete(phone); }
     },
-    close() { clearInterval(sweep); histories.clear(); },
+    close() {closed=true; clearInterval(sweep); histories.clear();for(const turn of typingTurns)void turn.stop();},
   };
 }

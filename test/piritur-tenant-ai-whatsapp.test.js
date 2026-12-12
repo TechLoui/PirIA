@@ -96,7 +96,7 @@ async function whatsappFixture({ai,options={}}={}){
   const base=await fixture(),transport=sdkFixture(),answers=[];
   for(const tid of ['a','b'])await allowBusinessWhatsApp(base.repository,tid);
   const assistant=ai||{respond:async input=>{answers.push(input);return{reply:'Resposta do cliente '+input.tenantId};}};
-  const vault=createVault({masterKey:randomBytes(32)}),whatsapp=createTenantWhatsApp({repository:base.repository,vault,ai:assistant,enabled:true,demo:false,loadSdk:transport.loadSdk,now:base.now,...options});
+  const vault=createVault({masterKey:randomBytes(32)}),whatsapp=createTenantWhatsApp({repository:base.repository,vault,ai:assistant,enabled:true,demo:false,loadSdk:transport.loadSdk,now:base.now,waitImpl:async()=>{},randomImpl:()=>.5,...options});
   const connect=async tid=>{await whatsapp.connect(tid);const socket=transport.sockets.at(-1);socket.ev.emit('connection.update',{connection:'open'});await settle();return socket;};
   const incoming=(socket,id='incoming-one',text='Olá, gostaria de conhecer o serviço.',extra={})=>socket.ev.emit('messages.upsert',{type:'notify',messages:[{key:{id,remoteJid:'5562991111111@s.whatsapp.net',...extra},pushName:'Visitante',message:{conversation:text}}]});
   return{...base,vault,whatsapp,transport,answers,connect,incoming};
@@ -156,4 +156,15 @@ test('Business and partner gates block pairing, resuming and a response already 
     env.incoming(socket,'after-revocation');await settle();
     assert.equal((await env.repository.listTenantWorkspaceRecords('a','conversations'))[0].mode,'human');
   }finally{release();await env.whatsapp.close();}
+});
+
+test('ordinary clients get composing presence and randomized pacing without requiring Serra configuration',async()=>{
+ const delays=[],samples=[0,0,.9,.9];let index=0;const f=await whatsappFixture({options:{waitImpl:async ms=>delays.push(ms),randomImpl:()=>samples[index++%samples.length]}});
+ try{const socket=await f.connect('b');f.incoming(socket,'ordinary-typing-one','O que está incluído?');await settle();await settle();f.incoming(socket,'ordinary-typing-two','E o café?');await settle();await settle();assert.equal(f.transport.sends.length,2);assert.equal(f.transport.sends[0].body.text,'Resposta do cliente b');assert.equal(f.transport.sends[1].body.text,'Resposta do cliente b');assert.notEqual(delays[0],delays[2]);assert.deepEqual(f.transport.presences.map(x=>x.state),['composing','paused','composing','paused']);assert.ok(f.transport.presences.every(x=>x.jid==='5562991111111@s.whatsapp.net'));assert.equal(f.answers[1].history.length,2);}finally{await f.whatsapp.close();}
+});
+
+test('WhatsApp retains twelve bounded messages while administrative previews keep their smaller contract',async()=>{
+ const f=await fixture(),history=Array.from({length:12},(_,i)=>({role:i%2?'assistant':'user',content:i===0?'Entrada dia 18, saída dia 20 de janeiro de 2027.':'Contexto '+i}));
+ await f.ai.respond({tenantId:'a',message:'Sim, pode ser essa.',requestId:'longer-context',history});const body=JSON.parse(f.calls[0].options.body);assert.ok(body.messages.some(x=>x.content===history[0].content));assert.equal(body.messages.length,14);
+ await assert.rejects(f.ai.preview({user:{uid:'owner'},tenant:{id:'a'},message:'Teste',requestId:'preview-bound',history}),{status:422});await assert.rejects(f.ai.respond({tenantId:'a',message:'Teste',requestId:'internal-bound',history:[...history,history[0]]}),{status:422});assert.equal(f.calls.length,1);
 });

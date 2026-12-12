@@ -18,7 +18,7 @@ test('photos and pins follow the named public business, retain credits and never
   const f = fixture(); await f.event('Quero conhecer a Pousada Aurora'); await f.event('Manda uma foto dela');
   assert.equal(f.calls.length, 1); assert.equal(f.images.length, 1); assert.match(f.images[0].caption, /Acervo da pousada/); assert.match(f.images[0].caption, /Fonte: https:\/\/pousada.com\/galeria/);
   await f.event('Onde fica?'); assert.equal(f.calls.length, 1); assert.equal(f.pins.length, 1); assert.equal(f.pins[0].latitude, point.latitude);
-  assert.match(f.sends[0].text, /Mapa: https:\/\/www.google.com\/maps/);
+  assert.match(f.sends[0].text, /Site: https:\/\/pousada.com/);assert.doesNotMatch(f.sends[0].text,/Mapa:/);
 });
 test('pending, disallowed, missing-credit photos and unreviewed coordinates are never sent', async () => {
   const f = fixture(); await f.event('Pousada Aurora');

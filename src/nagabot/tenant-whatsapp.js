@@ -2,7 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { createPlatformWhatsApp } from './platform-whatsapp.js';
 import { assertId, failure } from './policy.js';
 import {setTimeout as wait} from 'node:timers/promises';
-import {serraTypingMs} from './serra-channel.js';
+import {createWhatsAppTyping} from './whatsapp-typing.js';
 import {tenantWhatsAppPolicy, requirePartnerWhatsApp} from './tenant-whatsapp-policy.js';
 const hash=value=>createHash('sha256').update(value).digest('hex');
 const phoneOf=value=>{
@@ -12,9 +12,9 @@ const phoneOf=value=>{
 };
 const humanRequest=value=>/\b(?:atendente|human\s+agent|atencion\s+humana|atención\s+humana)\b|(?:falar|conversar|talk|speak|hablar).{0,35}\b(?:humano|pessoa|human|person|persona)\b/i.test(value);
 
-export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledTenantIds=[],demo=false,loadSdk,now=Date.now,waitImpl=wait,...engineOptions}={}){
+export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledTenantIds=[],demo=false,loadSdk,now=Date.now,waitImpl=wait,randomImpl=Math.random,...engineOptions}={}){
   const enabledFor=tid=>enabled||enabledTenantIds.includes(tid);
-  const engines=new Map(),queues=new Map(),resumptions=new Map(),stopped=new Set();
+  const engines=new Map(),queues=new Map(),resumptions=new Map(),stopped=new Set(),typingTurns=new Set();
   const timers=engineOptions.timers||globalThis;
   let closed=false;
   const at=()=>new Date(now()).toISOString();
@@ -56,28 +56,25 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
     if(duplicate)return;
     if(handoff){const notice=typeof config.handoffText==='string'?config.handoffText.trim():'';if(notice)await deliver(tid,cid,'out-'+hash(mid+'handoff'),notice.slice(0,2000),'human');return;}
     if(conversation.mode!=='assistant'||config.enabled!==true||tenant.modules?.ia!==true||!ai?.respond)return;
-    let presence;
     const behavior=settings?.serraBridge?.behavior;
     const stillAutomatic=async()=>{const [s,c,allowed]=await Promise.all([repository.getTenantWorkspaceRecord(tid,'settings','main'),repository.getTenantWorkspaceRecord(tid,'conversations',cid),automaticAllowed(tid)]);return allowed&&s?.ai?.enabled===true&&c?.mode==='assistant'&&c.status==='open'&&!closed&&!stopped.has(tid);};
+    const typing=createWhatsAppTyping({typing:value=>engineFor(tid).typing({phone:'+'+event.phone,...value}),allowed:stillAutomatic,behavior,now,waitImpl,random:randomImpl,timers});typingTurns.add(typing);
     try{
-      if(behavior?.responseDelayMs)await waitImpl(behavior.responseDelayMs);
+      await typing.start();
       if(!await stillAutomatic())return;
-      if(behavior?.typingEnabled){
-        const signal=()=>engineFor(tid).typing({phone:'+'+event.phone,active:true}).catch(()=>{});
-        await signal();presence=timers.setInterval(()=>void signal(),8000);presence?.unref?.();
-      }
-      const history=conversation.messages.slice(0,-1).slice(-6).map(value=>({role:value.role==='user'?'user':'assistant',content:value.text.slice(0,2000)}));
+      const history=conversation.messages.slice(0,-1).slice(-12).map(value=>({role:value.role==='user'?'user':'assistant',content:value.text.slice(0,2000)}));
+      while(history.reduce((sum,value)=>sum+value.content.length,0)>16000)history.shift();
       const answer=await ai.respond({tenantId:tid,message:event.text,requestId:mid,history,conversationId:cid});
       if(typeof answer?.reply==='string'&&answer.reply.trim()){
         let reply=answer.reply;
         if(behavior?.greeting&&history.length===0)reply=behavior.greeting+'\n\n'+reply;
         if(behavior?.useEmojis===false)reply=reply.replace(/\p{Extended_Pictographic}(?:\uFE0F|\u200D\p{Extended_Pictographic})*/gu,'').trim();
-        const delay=serraTypingMs(reply,behavior);if(delay)await waitImpl(delay);
+        await typing.complete(reply);
         if(await stillAutomatic())await deliver(tid,cid,'out-'+hash(mid),reply.slice(0,6000),'assistant',answer.attachment||null);
       }
     }catch{
       await update(tid,'conversations',cid,previous=>previous.mode!=='assistant'?previous:{...previous,mode:'human',notes:previous.notes.length<100?[...previous.notes,{id:randomUUID(),note:'A assistente não confirmou uma resposta. Continue este atendimento pela equipe.',at:at(),actorUid:'whatsapp'}]:previous.notes,updatedAt:at()}).catch(()=>{});
-    }finally{if(presence)timers.clearInterval(presence);if(behavior?.typingEnabled)await engineFor(tid).typing({phone:'+'+event.phone,active:false}).catch(()=>{});}
+    }finally{await typing.stop();typingTurns.delete(typing);}
   });
   const engineFor=tid=>{
     assertId(tid);if(engines.has(tid))return engines.get(tid);
@@ -115,6 +112,6 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
     async connect(tid){await tenantFor(tid);if(closed)throw failure('A instância WhatsApp foi encerrada.','tenant_whatsapp_closed',503);requirePartnerWhatsApp(await tenantWhatsAppPolicy(repository,tid));cancelResume(tid);stopped.delete(tid);return engineFor(tid).connect();},
     async disconnect(tid){assertId(tid);cancelResume(tid);stopped.add(tid);await tenantFor(tid);return engineFor(tid).disconnect();},sendText,
     async resume(){if(closed||(!enabled&&!enabledTenantIds.length)||demo)return;for(const tenant of (enabled?await repository.listTenants():await Promise.all(enabledTenantIds.map(tid=>repository.getTenant(tid)))) .filter(Boolean))if(!closed&&enabledFor(tenant.id)&&tenant.status==='active'&&tenant.modules?.whatsapp===true&&!stopped.has(tenant.id)&&!resumptions.has(tenant.id)){const task={timer:null,retries:0};resumptions.set(tenant.id,task);await resumeTenant(tenant.id,task);}},
-    async close(){closed=true;for(const tid of resumptions.keys())cancelResume(tid);await Promise.allSettled([...engines.values()].map(engine=>engine.close()));},
+    async close(){closed=true;for(const tid of resumptions.keys())cancelResume(tid);await Promise.allSettled([...typingTurns].map(turn=>turn.stop()));await Promise.allSettled([...engines.values()].map(engine=>engine.close()));},
   };
 }

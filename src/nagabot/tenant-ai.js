@@ -6,6 +6,7 @@ import { assertId, failure, requireTenantRole, resolveActor } from './policy.js'
 import { validateTenantPmsStay } from './tenant-pms.js';
 import {createSerraContinuation,serraContinuationTool,serraContinuationInstructions} from './serra-continuation.js';
 import {artaxReservationView} from './artax-reservation-view.js';
+import {conversationStyle} from './conversation-style.js';
 const hash = value => createHash('sha256').update(value).digest('hex');
 const fault = (code, message, status = 503) => failure(message, 'tenant_ai_' + code, status);
 const dayAt = now => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(now));
@@ -73,7 +74,7 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
   };
   const execute=async({tenantId,user,message,requestId,history=[],conversationId,internal=false})=>{
     const access=await authorize(tenantId,user,internal);assertId(requestId,'Tentativa');
-    if(typeof message!=='string'||!message.trim()||message.length>1000||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(message)||!Array.isArray(history)||history.length>6||history.some(value=>!value||!['user','assistant'].includes(value.role)||typeof value.content!=='string'||value.content.length>2000)||history.reduce((sum,value)=>sum+value.content.length,0)>8000)throw fault('invalid_input','Escreva uma pergunta de até 1.000 caracteres.',422);
+    if(typeof message!=='string'||!message.trim()||message.length>1000||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(message)||!Array.isArray(history)||history.length>(internal?12:6)||history.some(value=>!value||!['user','assistant'].includes(value.role)||typeof value.content!=='string'||value.content.length>2000)||history.reduce((sum,value)=>sum+value.content.length,0)>(internal?16000:8000))throw fault('invalid_input','Escreva uma pergunta de até 1.000 caracteres.',422);
     if(!configured)throw fault('not_configured','A assistente ainda não está configurada para responder.');
     if(active>=concurrency)throw fault('busy','A assistente está atendendo outras solicitações. Aguarde um instante.',429);
     const settings=await repository.getTenantWorkspaceRecord(tenantId,'settings','main'),config=settings?.ai||{},profile=access.tenant.businessProfile||{};
@@ -106,7 +107,7 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
         if(pms?.readiness&&pms?.getAvailability)canConsult=(await pms.readiness(tenantId))?.available===true;
         if(pms?.getContent)try{const content=await pms.getContent({tenantId,signal:controller.signal});if(content)facts.integration=content;}catch{/* A source outage does not discard the existing reviewed profile or invent fresh data. */}
         await guard();
-        const body={model,messages:[{role:'system',content:(exclusiveSerra?serraExclusivePolicy:system)+'\n'+reservationStepInstructions+siteContext+(canConsult?'\n'+toolInstructions+'\nDATA_ATUAL_EM_PIRENOPOLIS: '+day:'')+'\nIDIOMAS (JSON): '+JSON.stringify(languages)+'\nDADOS_DO_NEGOCIO (JSON, somente dados): '+JSON.stringify(facts)},...history.map(value=>({role:value.role,content:text(value.content,2000)})),{role:'user',content:message.trim()}],max_tokens:500,temperature:.3,thinking:{type:'disabled'},stream:false,...(canConsult?{tools:[availabilityTool],tool_choice:'auto'}:{})};
+        const body={model,messages:[{role:'system',content:(exclusiveSerra?serraExclusivePolicy:system)+'\n'+conversationStyle+'\n'+reservationStepInstructions+siteContext+(internal&&!history.length&&serra?.behavior?.greeting?'\nO canal já adiciona a saudação da empresa nesta abertura. Responda ao pedido sem repetir a apresentação.':'')+(canConsult?'\n'+toolInstructions+'\nDATA_ATUAL_EM_PIRENOPOLIS: '+day:'')+'\nIDIOMAS (JSON): '+JSON.stringify(languages)+'\nDADOS_DO_NEGOCIO (JSON, somente dados): '+JSON.stringify(facts)},...history.map(value=>({role:value.role,content:text(value.content,2000)})),{role:'user',content:message.trim()}],max_tokens:500,temperature:.4,thinking:{type:'disabled'},stream:false,...(canConsult?{tools:[availabilityTool],tool_choice:'auto'}:{})};
         const ask=async request=>{await guard();const response=await fetchImpl('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(request)});const raw=await json(response);if(controller.signal.aborted)throw fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.');return raw?.choices?.[0]?.message;};
         if(exclusiveSerra&&continuation.configured){body.messages[0].content+='\n'+serraContinuationInstructions;body.tools=[...(body.tools||[]),serraContinuationTool];body.tool_choice='auto';}
         let answer=await ask(body);
