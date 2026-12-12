@@ -3,6 +3,7 @@ import {assertId,failure,requireTenantRole,resolveActor} from './policy.js';
 import {ownedTenantLogo,publicTenantLogo} from './tenant-branding-view.js';
 
 const RECORD='agent-test-page',DAY=86400000;
+export const DEFAULT_AGENT_TEST_PAGE_URL='https://piritur.com.br/testar/';
 const plain=value=>value&&typeof value==='object'&&!Array.isArray(value);
 const text=(value,max)=>typeof value==='string'?value.replace(/[\x00-\x1f\x7f]/g,'').trim().slice(0,max):'';
 const unavailable=()=>failure('Este link de teste está indisponível ou expirou. Peça um novo link à equipe.','agent_test_unavailable',404);
@@ -15,7 +16,7 @@ function pageBase(value){const u=new URL(value);if(u.username||u.password||u.sea
 
 /** A revocable capability grants only the owning agent preview and read-only
  * quotes. It never creates a panel login or exposes a briefing/credential. */
-export function createAgentTestPages({repository,workspace,ai,pms,signingKey,publicPageUrl='https://nagabot-production.up.railway.app/testar/',now=Date.now}={}){
+export function createAgentTestPages({repository,workspace,ai,pms,signingKey,publicPageUrl=DEFAULT_AGENT_TEST_PAGE_URL,now=Date.now}={}){
  const key=keyOf(signingKey),base=pageBase(publicPageUrl),configured=Boolean(key&&workspace?.preview&&workspace?.bookingQuote&&ai?.status?.().configured);
  const requireReady=()=>{if(!configured)throw failure('As páginas de teste ainda não estão configuradas.','agent_test_not_configured',503);};
  const access=async(actor,tid)=>{
@@ -28,8 +29,8 @@ export function createAgentTestPages({repository,workspace,ai,pms,signingKey,pub
  const view=row=>{if(!row)return{version:'',status:'not_created',url:'',expiresAt:null};const status=active(row)?'active':row.status==='revoked'?'revoked':'expired';return{version:row.version,status,url:status==='active'?new URL('#'+tokenFor(row),base).href:'',createdAt:row.createdAt,expiresAt:row.expiresAt};};
  const resolve=async token=>{
   requireReady();if(typeof token!=='string'||token.length>512||!/^[A-Za-z0-9_-]{10,300}\.[A-Za-z0-9_-]{43}$/.test(token))throw unavailable();
-  const [payload,signature]=token.split('.'),expected=createHmac('sha256',key).update(payload).digest();
-  if(!timingSafeEqual(Buffer.from(signature,'base64url'),expected))throw unavailable();
+  const [payload,signature]=token.split('.'),expected=createHmac('sha256',key).update(payload).digest(),decoded=Buffer.from(signature,'base64url');
+  if(decoded.toString('base64url')!==signature||!timingSafeEqual(decoded,expected))throw unavailable();
   let claims;try{claims=JSON.parse(Buffer.from(payload,'base64url').toString('utf8'));}catch{throw unavailable();}
   if(!plain(claims)||Object.keys(claims).length!==2||!['t','v'].every(k=>typeof claims[k]==='string'&&/^[A-Za-z0-9_-]{1,128}$/.test(claims[k])))throw unavailable();
   const row=await repository.getTenantWorkspaceRecord(claims.t,'settings',RECORD);

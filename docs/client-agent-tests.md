@@ -8,7 +8,9 @@ Abrir a página não chama o modelo. Mensagens utilizam o limite diário de pré
 
 A reserva Artax segue em etapas: datas, hóspedes/idades e acomodação. Usa tarifas reais da integração e não cria reserva, bloqueio de vaga, cobrança ou Pix. A continuação oficial leva datas, hóspedes e filtro da categoria; no Artax o hóspede seleciona a quantidade, confere a tarifa, informa seus dados e paga.
 
-O backend serve `/testar/` e `/api/piria/agent-test` sem o segredo da ponte Hostinger, exigindo a capacidade válida em toda consulta. Os demais endpoints administrativos continuam autenticados. `PIRITUR_AGENT_TEST_PUBLIC_URL` pode selecionar outro endereço HTTPS após publicar a página no domínio próprio. O padrão funcional é `https://nagabot-production.up.railway.app/testar/`. A mesma página e seu gateway PHP fazem parte do pacote Hostinger.
+A página e seus assets são servidos pela Hostinger em `https://piritur.com.br/testar/`. Esse é o endereço padrão de todos os links gerados ou recuperados no painel. O gateway PHP de mesma origem consulta o backend apenas para metadados, respostas da IA e disponibilidade. Abrir HTML, CSS e JavaScript não usa o Railway. Esses arquivos fazem parte do pacote Hostinger e não são copiados para a imagem do backend.
+
+O endereço antigo `/testar/` no backend redireciona para o domínio próprio, preservando o fragmento do navegador. A assinatura do token não depende do domínio: o mesmo link do cliente continua válido sem renovação, login novo ou mudança de prazo. `PIRITUR_AGENT_TEST_PUBLIC_URL` pode selecionar outro endereço HTTPS da página. O backend mantém `/api/piria/agent-test` com capacidade válida obrigatória em toda consulta, sem conceder login administrativo; os demais endpoints administrativos continuam autenticados.
 
 ## Pareamento WhatsApp
 

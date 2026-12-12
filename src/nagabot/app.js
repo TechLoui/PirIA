@@ -38,8 +38,8 @@ import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
 import { createPartnerManagementService } from './partner-management.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
-import {createAgentTestPages} from './agent-test-pages.js';
-import {createAgentTestApi,createAgentTestShell} from './agent-test-router.js';
+import {createAgentTestPages,DEFAULT_AGENT_TEST_PAGE_URL} from './agent-test-pages.js';
+import {createAgentTestApi,createAgentTestRedirect} from './agent-test-router.js';
 
 const publicDir = fileURLToPath(new URL('../../public/nagabot/', import.meta.url));
 export function createNagabotApp({ repository, vault, auth, adapters = {}, billingAdapter, boletoAdapter, boletoOptions = {}, callbackSignatureKey = '', whatsapp, tenantWhatsApp, tenantAI, tenantPms, bookingNotificationVerifier, tenantMediaStorage, tenantReport, registrationOptions = {}, communicationsOptions = {}, partnerManagementOptions = {}, publicUrl, bridgeKey = '', bridgeRequired = false, trustProxy = false, healthCacheMs = 5000, healthTimeoutMs = 5000, catalogueOptions = {}, placesAdapter = createGooglePlacesAdapter(), publicChatOptions = {}, triageOptions = {}, profileAiRevisionOptions = {} }) {
@@ -51,8 +51,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   app.use('/api/piria/serra/assistant', createSerraAssistantRouter({repository,whatsapp:tenantWhatsApp,env:publicChatOptions.env||process.env,budget:publicChatOptions.budget,demo:publicChatOptions.demo===true}));
   let agentTests;
   const testEnv=publicChatOptions.env||process.env;
-  const agentTestPageUrl=testEnv.PIRITUR_AGENT_TEST_PUBLIC_URL||'https://nagabot-production.up.railway.app/testar/';
-  app.use('/testar',createAgentTestShell());
+  const agentTestPageUrl=testEnv.PIRITUR_AGENT_TEST_PUBLIC_URL||DEFAULT_AGENT_TEST_PAGE_URL;
+  app.use('/testar',createAgentTestRedirect({publicPageUrl:agentTestPageUrl}));
   app.use('/api/piria/agent-test',createAgentTestApi({service:()=>agentTests,origins:[new URL(agentTestPageUrl).origin,new URL(publicUrl).origin,'https://piritur.com.br','http://localhost:8086']}));
   const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
   app.use(bridge.middleware);

@@ -4,7 +4,7 @@ import express from 'express';
 import {createMemoryRepository} from '../src/nagabot/repository.js';
 import {createTenantWorkspaceService} from '../src/nagabot/tenant-workspace.js';
 import {createAgentTestPages} from '../src/nagabot/agent-test-pages.js';
-import {createAgentTestApi,createAgentTestShell} from '../src/nagabot/agent-test-router.js';
+import {createAgentTestApi,createAgentTestShell,createAgentTestRedirect} from '../src/nagabot/agent-test-router.js';
 import {createTenantAi} from '../src/nagabot/tenant-ai.js';
 
 const stay={arrival:'2027-01-18',departure:'2027-01-20',adults:2,kids:0,ages:[]};
@@ -22,7 +22,19 @@ async function fixture(){
 test('only an authorized admin creates and reads the client link; metadata has no briefing or CRM and opens without AI I/O',async()=>{
  const f=await fixture();for(const uid of ['operator','stranger']){await assert.rejects(f.service.get(uid,'vila'),{status:403});await assert.rejects(f.service.create(uid,'vila',{expectedVersion:'',expiresInDays:7}),{status:403});}
  const link=await f.create(),metadata=await f.service.describe(f.tokenOf(link));assert.equal(metadata.name,'Pousada Vila Rica');assert.equal(metadata.bookingAvailable,true);assert.equal(metadata.photos.length,1);assert.equal(f.calls.length,0);assert.ok(!JSON.stringify(metadata).includes('PRIVATE_'));
+ assert.equal(new URL(link.link.url).origin,'https://piritur.com.br');assert.equal(new URL(link.link.url).pathname,'/testar/');
  const stored=await f.repository.getTenantWorkspaceRecord('vila','settings','agent-test-page');assert.ok(!JSON.stringify(stored).includes(f.tokenOf(link)));assert.equal(new URL(link.link.url).search,'');
+});
+
+test('changing the page host preserves existing capabilities, versions and expiration',async()=>{
+ const f=await fixture(),created=await f.create(),before=await f.repository.getTenantWorkspaceRecord('vila','settings','agent-test-page');
+ const legacy=createAgentTestPages({repository:f.repository,workspace:f.workspace,ai:f.ai,pms:f.pms,signingKey:Buffer.alloc(32,7),publicPageUrl:'https://legacy.example/testar/',now:()=>Date.parse('2026-12-12T12:00:00Z')});
+ const old=await legacy.get('owner','vila'),current=await f.service.get('owner','vila');assert.equal(new URL(old.link.url).hash,new URL(current.link.url).hash);assert.equal(current.link.version,created.link.version);assert.equal(current.link.expiresAt,created.link.expiresAt);assert.equal((await f.service.describe(f.tokenOf(old))).name,'Pousada Vila Rica');assert.deepEqual(await f.repository.getTenantWorkspaceRecord('vila','settings','agent-test-page'),before);
+});
+
+test('the backend redirects old page and asset URLs to Hostinger without serving the HTML',async()=>{
+ const app=express();app.use('/testar',createAgentTestRedirect({publicPageUrl:'https://piritur.com.br/testar/'}));const server=await new Promise(resolve=>{const s=app.listen(0,'127.0.0.1',()=>resolve(s));});
+ try{for(const[path,location]of [['/testar/','https://piritur.com.br/testar/'],['/testar/client-chat.js','https://piritur.com.br/testar/client-chat.js'],['/testar/agent-test.css','https://piritur.com.br/testar/agent-test.css']]){const r=await fetch('http://127.0.0.1:'+server.address().port+path,{redirect:'manual'});assert.equal(r.status,302);assert.equal(r.headers.get('location'),location);assert.equal(r.headers.get('cache-control'),'no-store');assert.doesNotMatch(await r.text(),/class="chat-shell"|data-api=/);}}finally{await new Promise(resolve=>server.close(resolve));}
 });
 test('token binds the owning tenant and cannot accept caller tenant IDs or bypass permissions',async()=>{
  const f=await fixture(),token=f.tokenOf(await f.create());await f.service.message(token,{message:'Olá',requestId:'request-one',history:[]});assert.equal(f.calls[0].tenant.id,'vila');assert.equal(f.calls[0].user.uid,'owner');

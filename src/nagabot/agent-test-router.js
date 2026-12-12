@@ -5,6 +5,16 @@ import {fileURLToPath} from 'node:url';
 
 const directory=fileURLToPath(new URL('../../frontend-php/public/testar/',import.meta.url));
 const noStore=(_req,res,next)=>{res.set({'Cache-Control':'no-store','Referrer-Policy':'no-referrer','X-Robots-Tag':'noindex, nofollow, noarchive'});next();};
+export function createAgentTestRedirect({publicPageUrl}){
+ const router=express.Router(),target=new URL(publicPageUrl);router.use(noStore);
+ // The browser retains the original fragment when Location has none. Tokens
+ // remain outside server logs; old shared links reach the same Hostinger page.
+ router.get(['/', '/index.php'],(_req,res)=>res.redirect(302,target.href));
+ for(const asset of ['client-chat.js','agent-test.css'])router.get('/'+asset,(_req,res)=>res.redirect(302,new URL(asset,target).href));
+ return router;
+}
+// Local preview/test helper only. Production serves HTML and assets in PHP on
+// Hostinger and mounts createAgentTestRedirect instead of this file server.
 export function createAgentTestShell(){
  const router=express.Router();router.use(noStore);
  router.get('/',(_req,res)=>res.type('html').send(readFileSync(directory+'shell.html','utf8').replace('data-api="api.php"','data-api="/api/piria/agent-test"')));
