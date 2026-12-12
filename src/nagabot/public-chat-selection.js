@@ -44,10 +44,48 @@ function excludesChildren(query) {
     || /\b(?:nao (?:aceita\w*|recebe\w*|permite\w*|acomoda\w*) (?:a presenca de )?criancas|sem criancas|adults only|18 mais)\b/.test(facts);
 }
 
+const alternativeRequest = message => /\b(?:outr[oa]s?|mais) (?:parceir\w*|pousadas?|hoteis|hospedagens|lugares?|opcoes|opcao|restaurantes?|passeios?)\b|\b(?:nova busca|buscar outros|ver parceiros|mostrar parceiros)\b/.test(fold(message));
+const newSearch = message => /\b(?:onde|indique|recomende|procuro|procurando|busco|buscar)\b|\bquero (?:comer|jantar|almocar|conhecer|visitar)\b/.test(message) && !/\b(?:ai|la|nesse|nessa|neste|nesta)\b/.test(message);
+
+// Interest is a public-record selection, never authority to access private data.
+// Only visitor messages establish a name; names in assistant recommendations do not.
+export function publicChatInterest(records, input) {
+  const places=(Array.isArray(records)?records:[]).filter(record=>record&&typeof record.id==='string'&&typeof record.name==='string');
+  const signatures=places.map(record=>({record,signature:tokens(record.name).filter(word=>!genericNameWord(word)&&!shortNameStopWords.has(word)),short:fullNameWithShortBrand(record.name)}));
+  const owners=new Map();for(const {signature} of signatures)for(const word of signature)owners.set(word,(owners.get(word)||0)+1);
+  const matches=value=>{
+    const query=fold(value),words=new Set(tokens(value));
+    const found=signatures.filter(({record,signature,short})=>short&&` ${query} `.includes(` ${short} `)||signature.length>0&&(signature.every(word=>words.has(word))&&(signature.length>1||owners.get(signature[0])===1)||signature.some(word=>owners.get(word)===1&&words.has(word))));
+    if(found.length===1)return found.map(value=>value.record);
+    const partners=found.filter(value=>value.record.isPartner===true);
+    // Duplicate directory listings of the same name do not displace its partner.
+    if(partners.length===1&&found.every(value=>fold(value.record.name).includes(fold(partners[0].record.name))||tokens(value.record.name).filter(word=>!genericNameWord(word)).join(' ')===partners[0].signature.join(' ')))return[partners[0].record];
+    return found.map(value=>value.record);
+  };
+  const current=matches(input?.message),discovery=input?.discoverPartners===true||alternativeRequest(input?.message);
+  let previous=places.find(record=>record.id===input?.focusBusinessId)||null;
+  if(!previous)for(const turn of [...(Array.isArray(input?.history)?input.history:[])].reverse()){
+    if(turn?.role!=='user'||typeof turn.content!=='string')continue;
+    if(alternativeRequest(turn.content))return{focus:null,reset:true};
+    const named=matches(turn.content);if(named.length){previous=named.length===1?named[0]:null;break;}
+    if(requestedCategories(fold(turn.content)).length&&newSearch(fold(turn.content)))break;
+  }
+  if(discovery){const origin=previous||(current.length===1?current[0]:null);return{focus:null,reset:true,excludeId:origin?.id||'',category:origin?.category||'',partnersOnly:input?.discoverPartners===true||/\bparceir/.test(fold(input?.message))};}
+  if(requestedCategories(fold(input?.message)).length>1)return{focus:null,reset:true};
+  if(current.length)return{focus:current.length===1?current[0]:null,reset:current.length>1};
+  const categories=requestedCategories(fold(input?.message));
+  if(previous&&categories.length&&!categories.includes(previous.category)&&newSearch(fold(input?.message)))return{focus:null,reset:true};
+  return{focus:previous,reset:false};
+}
+
 /** Select at most six already-projected public records, without consulting tenant data. */
 export function selectPublicChatCandidates(records, input) {
+  const interest=publicChatInterest(records,input);
+  if(interest.focus)return[interest.focus];
+  if(interest.reset){input={...input,history:[]};records=records.filter(record=>record.id!==interest.excludeId&&(!interest.partnersOnly||record.isPartner===true));}
   const history = Array.isArray(input?.history) ? input.history.filter(message => message?.role === 'user' && typeof message.content === 'string').slice(-2).map(message => message.content) : [];
   const message = fold(input?.message), currentCategories = requestedCategories(message);
+  if(interest.category&&!currentCategories.length)currentCategories.push(interest.category);
   // A short answer inherits the visitor's interests. A new explicit category
   // starts a new request instead of carrying unrelated earlier preferences.
   const previous=history.map(fold),previousCategories=requestedCategories(previous.join(' '));

@@ -147,8 +147,27 @@ test('a named nonpartner remains ahead of generic partners and unrelated partner
   ] });
   const result = await f.chat.chat(send('Quero a Cachoeira Aurora', 'request-partners2'));
   assert.equal(result.sources[0].id, 'named');
-  assert.ok(result.sources.some(item => item.id === 'generic-partner'));
+  assert.equal(result.sources.some(item => item.id === 'generic-partner'), false);
   assert.equal(result.sources.some(item => item.id === 'unrelated-partner'), false);
+});
+
+test('focused chat sends one business to the model and alternatives require an explicit visitor request',async()=>{
+ const requests=[],records=[record('vila',{name:'Pousada Vila Rica',category:'hospedagem',isPartner:true}),record('fenix',{name:'Pousada Fênix',category:'hospedagem',isPartner:true}),record('velha',{name:'Pousada Vila Velha',category:'hospedagem',isPartner:true})];
+ const f=fixture({records,fetchImpl:async(_url,options)=>{requests.push(JSON.parse(options.body));return response('Vamos conferir as datas.');}});
+ const named=await f.chat.chat(send('Vila Rica','focus-initial'));assert.equal(named.focusedBusinessId,'vila');assert.deepEqual(named.sources.map(r=>r.id),['vila']);assert.match(requests[0].messages[0].content,/ESTABELECIMENTO EM FOCO/);
+ const continued=await f.chat.chat({...send('Quero reservar','focus-next'),focusBusinessId:'vila'});assert.deepEqual(continued.sources.map(r=>r.id),['vila']);
+ const browse=await f.chat.chat({...send('Quero conhecer outros parceiros.','focus-others'),focusBusinessId:'vila',discoverPartners:true});assert.equal(browse.focusedBusinessId,null);assert.deepEqual(new Set(browse.sources.map(r=>r.id)),new Set(['fenix','velha']));
+ for(const patch of [{focusBusinessId:'../private'},{discoverPartners:'true'}])await assert.rejects(f.chat.chat({...send('Oi','focus-invalid'),...patch}),{status:400});
+});
+
+test('opening other partners does not enter the first inline reservation automatically',async()=>{
+ const serra='diretorio-pousada-serra-do-jua',requests=[];
+ const f=fixture({records:[record('vila',{name:'Pousada Vila Rica',category:'hospedagem',isPartner:true}),record(serra,{name:'Serra do Juá',category:'hospedagem',isPartner:true}),record('fenix',{name:'Pousada Fênix',category:'hospedagem',isPartner:true})],
+  booking:{businessIds:()=>[],describe:async ids=>ids.includes(serra)?[{businessId:serra,confirmationMode:'piria_inline',bookingEnabled:true,state:'ready'}]:[]},
+  continuation:{configured:true,handoff:()=>{throw Error('A browsing request must not start a reservation');}},
+  fetchImpl:async(_url,options)=>{requests.push(JSON.parse(options.body));return response('Veja estes outros parceiros.');}});
+ const result=await f.chat.chat({...send('Quero conhecer outros parceiros.','browse-inline'),focusBusinessId:'vila',discoverPartners:true});
+ assert.equal(result.focusedBusinessId,null);assert.equal(result.sources.length,2);assert.equal(requests.length,1);assert.ok(!requests[0].messages[0].content.includes('REGRA FIXA DE EXCLUSIVIDADE'));
 });
 
 test('mixed requests retain nonpartner city knowledge while selecting relevant partners in each category', async () => {

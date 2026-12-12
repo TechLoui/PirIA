@@ -41,7 +41,7 @@ test('an explicitly requested nonpartner remains first, including an abbreviated
   for (const message of ['Quero conhecer a Pousada dos Templários', 'Templários']) {
     assert.equal(choose(records, message)[0].id, 'templarios');
   }
-  assert.equal(choose(records, 'Pousada dos Templários')[1].id, 'vila-rica');
+  assert.deepEqual(ids(choose(records, 'Pousada dos Templários')), ['templarios']);
 });
 
 test('a generic couple description never becomes a named request for a title made of generic words', () => {
@@ -175,4 +175,17 @@ test('a suitable connected partner stays visible before the six-result cutoff fo
   const records=[...Array.from({length:10},(_,index)=>place('partner-'+index,{name:'Pousada Aroeira'+index,isPartner:true})),connected];
   assert.equal(choose(records,'Quais pousadas vc tem disponível?')[0].id,'vila-rica');
   assert.equal(choose(records,'Pousada Aroeira2')[0].id,'partner-2');
+});
+
+test('a named Vila Rica remains exclusive during booking, dates and room questions until alternatives are requested',()=>{
+ const records=[vilaRica(),place('velha',{name:'Pousada Vila Velha',isPartner:true}),place('fenix',{name:'Pousada Fênix',isPartner:true}),place('raw',{name:'Pousada do Bosque'}),place('food',{name:'Restaurante da Praça',category:'gastronomia',isPartner:true})];
+ assert.deepEqual(ids(choose(records,'Vila Rica')),['vila-rica']);
+ const history=[{role:'user',content:'Vila Rica'},{role:'assistant',content:'A Vila Rica tem suítes. Pousada Vila Velha e Fênix são outros lugares.'},{role:'user',content:'quero reservar'},{role:'assistant',content:'Quais datas?'}];
+ assert.deepEqual(ids(choose(records,'18 a 20 de janeiro',history)),['vila-rica']);
+ assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Tem fotos da suíte?',history:[],focusBusinessId:'vila-rica'})),['vila-rica']);
+ const alternatives=selectPublicChatCandidates(records,{message:'Quero conhecer outros parceiros.',history,focusBusinessId:'vila-rica',discoverPartners:true});
+ assert.deepEqual(new Set(ids(alternatives)),new Set(['velha','fenix']));
+ assert.equal(selectPublicChatCandidates(records,{message:'Onde comer?',focusBusinessId:'vila-rica'})[0].id,'food');
+ assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Pousada Fênix',focusBusinessId:'vila-rica'})),['fenix']);
+ assert.deepEqual(ids(choose(records,'Tem outras suítes?',history)),['vila-rica']);
 });

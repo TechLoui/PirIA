@@ -90,6 +90,16 @@ try {
     check(!str_contains($stored, '203.0.113.2') && !str_contains($stored, 'Onde comer') && !str_contains($stored, 'Vou a Piri'), 'Identificação ou conversa foi persistida.');
     $tests++;
 
+    // Public focus and explicit discovery cross the bridge without authorizing private IDs.
+    $focusPayload=ChatGateway::validatePayload(['message'=>'Quero reservar','focusBusinessId'=>'cafe-serra','discoverPartners'=>false]);
+    check($focusPayload['focusBusinessId']==='cafe-serra'&&$focusPayload['discoverPartners']===false,'Foco do visitante descartado.');
+    foreach ([['focusBusinessId'=>'../private'],['discoverPartners'=>'true']] as $patch) rejection(static fn()=>ChatGateway::validatePayload(array_merge(['message'=>'Oi'],$patch)));
+    $focusGateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['focusedBusinessId'=>'cafe-serra'])));
+    check($focusGateway->chat(['message'=>'Oi'],'https://piritur.com.br','203.0.113.81')['focusedBusinessId']==='cafe-serra','Foco público não foi preservado.');
+    $foreignFocus=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['focusedBusinessId'=>'foreign-private'])));
+    rejection(static fn()=>$foreignFocus->chat(['message'=>'Oi'],'https://piritur.com.br','203.0.113.82'),503);
+    $tests++;
+
     // Approved galleries survive the bridge, while pending media and private metadata do not.
     $approved=['url'=>'https://piritur.com.br/photo.webp','caption'=>'Vista da pousada','attribution'=>'Acervo Serra do Juá','provider'=>'official_website','reviewStatus'=>'approved','displayAllowed'=>true,'mediaKey'=>'private-media-key'];
     $photos=array_merge([array_replace($approved,['reviewStatus'=>'pending']),array_replace($approved,['url'=>'https://127.0.0.1/private'])],array_fill(0,14,$approved));

@@ -234,6 +234,18 @@ test('partners appear first with a gold marker and their approved gallery opens 
  const gallery=cards[0].querySelector('.assistant-place-gallery');assert.match(gallery.textContent,/3 fotos/);assert.equal(gallery.querySelectorAll('.assistant-place-thumb').length,0);gallery.open=true;gallery.dispatch('toggle');
  const thumbs=gallery.querySelectorAll('.assistant-place-thumb');assert.equal(thumbs.length,3);thumbs[2].dispatch('click');assert.equal(cards[0].querySelector('.assistant-place-photo').src,approved[2].url);assert.equal(thumbs[2].getAttribute('aria-pressed'),'true');assert.equal(h.requests.length,2);
 });
+
+test('a focused business hides competing cards and offers one search button whose click explicitly requests other partners',async()=>{
+ const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Vila Rica');
+ const vila={id:'vila',name:'Pousada Vila Rica',category:'hospedagem',website:'https://pousada-vila-rica.artaxnet.com/',isPartner:true},other={id:'fenix',name:'Pousada Fênix',category:'hospedagem',website:'https://pousadafenix.com.br/',isPartner:true};
+ h.requests[1].resolve({reply:'Vamos falar da Vila Rica.',sources:[vila,other],focusedBusinessId:'vila'});await settle();
+ const answer=h.elements.messages.children[2];assert.equal(answer.querySelectorAll('.assistant-place-card').length,1);assert.doesNotMatch(answer.textContent,/Fênix/);
+ const button=answer.querySelector('.assistant-other-partners');assert.equal(button.textContent,'Outros parceiros');assert.ok(button.querySelector('.assistant-other-partners-icon'));assert.equal(h.requests.length,2);
+ h.submit('Quero reservar');assert.equal(JSON.parse(h.requests[2].options.body).focusBusinessId,'vila');h.requests[2].resolve({reply:'Quais são as datas?',sources:[vila],focusedBusinessId:'vila'});await settle();
+ const latest=h.elements.messages.children[4];latest.querySelector('.assistant-other-partners').dispatch('click');const data=JSON.parse(h.requests[3].options.body);assert.equal(data.discoverPartners,true);assert.equal(data.focusBusinessId,'vila');
+ h.requests[3].resolve({reply:'Veja outros parceiros.',sources:[other],focusedBusinessId:null});await settle();
+ h.submit('Quero saber mais');assert.equal(JSON.parse(h.requests[4].options.body).focusBusinessId,undefined);h.requests[4].resolve({reply:'O que você procura?',sources:[],focusedBusinessId:null});await settle();
+});
 test('a matched quote shows exact stay totals and its motor action; foreign or unmatched motor links never become booking buttons',async()=>{
   const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Vila Rica em dezembro');const url='https://pousada-vila-rica.artaxnet.com/';
   const source={id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};

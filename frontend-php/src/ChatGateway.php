@@ -62,7 +62,7 @@ final class ChatGateway
     /** @return array{message:string,history:array} */
     public static function validatePayload(mixed $raw): array
     {
-        if (!is_array($raw) || array_is_list($raw) || array_diff(array_keys($raw), ['message', 'history'])) throw self::invalid();
+        if (!is_array($raw) || array_is_list($raw) || array_diff(array_keys($raw), ['message', 'history', 'focusBusinessId', 'discoverPartners'])) throw self::invalid();
         $message = self::text($raw['message'] ?? null, 1000, true);
         $history = $raw['history'] ?? [];
         if (!is_array($history) || !array_is_list($history) || count($history) > 8) throw self::invalid();
@@ -72,6 +72,14 @@ final class ChatGateway
             $safe[] = ['role' => $entry['role'], 'content' => self::text($entry['content'] ?? null, 2000, true)];
         }
         $result = ['message' => $message, 'history' => $safe];
+        if (array_key_exists('focusBusinessId', $raw)) {
+            if (!is_string($raw['focusBusinessId']) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $raw['focusBusinessId'])) throw self::invalid();
+            $result['focusBusinessId'] = $raw['focusBusinessId'];
+        }
+        if (array_key_exists('discoverPartners', $raw)) {
+            if (!is_bool($raw['discoverPartners'])) throw self::invalid();
+            $result['discoverPartners'] = $raw['discoverPartners'];
+        }
         if (strlen(json_encode($result, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR)) > self::MAX_BODY_BYTES) throw self::tooLarge();
         return $result;
     }
@@ -95,6 +103,11 @@ final class ChatGateway
             if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
             $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            if (array_key_exists('focusedBusinessId', $raw)) {
+                $focus = $raw['focusedBusinessId'];
+                if ($focus !== null && (!is_string($focus) || !in_array($focus, array_column($sources, 'id'), true))) throw self::unavailable();
+                $result['focusedBusinessId'] = $focus;
+            }
             if (isset($raw['knowledgeSources'])) {
                 $knowledge = $raw['knowledgeSources'];
                 if (!is_array($knowledge) || !array_is_list($knowledge) || count($knowledge) > 4) throw self::unavailable();

@@ -103,7 +103,7 @@ function paintedEdge(): void { ?>
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/piritur/brand/apple-touch-icon.png?v=1">
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/piria/assets/assistant.css?v=reservation-steps-2">
+  <link rel="stylesheet" href="/piria/assets/assistant.css?v=partner-focus-20261212">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
@@ -117,7 +117,7 @@ function paintedEdge(): void { ?>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
   <script defer src="/piria/assets/inline-booking.js?v=reservation-steps-2"></script>
-  <script defer src="/piria/assets/assistant.js?v=chat-limits-20261211"></script>
+  <script defer src="/piria/assets/assistant.js?v=partner-focus-20261212"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=hostinger-20261211"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>

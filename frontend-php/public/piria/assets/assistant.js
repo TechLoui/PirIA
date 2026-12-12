@@ -22,7 +22,7 @@
   const portrait = new URL('assets/brand/chat/piria-avatar.webp', base).href;
   const greeting = messages.querySelector('.assistant-message-piria');
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
-  const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0, introduction: 'idle', introductionTimer: 0, followLatest: true };
+  const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], focusBusinessId: '', maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0, introduction: 'idle', introductionTimer: 0, followLatest: true };
   // The welcome is local: opening the panel never spends a model request.
   if (greeting) greeting.hidden = true;
   suggestions.hidden = true;
@@ -72,6 +72,7 @@
     input.disabled = locked;
     send.disabled = locked || !input.value.trim();
     chips.forEach(chip => { chip.disabled = locked; });
+    messages.querySelectorAll('.assistant-other-partners').forEach(button => { button.disabled = locked; });
     retry.disabled = state.busy || Boolean(state.checking);
     typing.hidden = !state.busy && state.introduction !== 'typing';
     form.setAttribute('aria-busy', String(state.busy));
@@ -193,6 +194,12 @@
       if(gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{onSubmit:sendMessage,autoOpen:!quoted&&count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
     }
     if(count)content.append(container);
+    if(count&&state.focusBusinessId){
+      const alternatives=node('button','assistant-other-partners'),icon=node('span','assistant-other-partners-icon');
+      alternatives.type='button';icon.setAttribute('aria-hidden','true');alternatives.append(icon,node('span','','Outros parceiros'));
+      alternatives.addEventListener('click',()=>sendMessage('Quero conhecer outros parceiros.',{discoverPartners:true}));
+      content.append(alternatives);
+    }
   }
   function addCitySources(content, sources) {
     if (!Array.isArray(sources)) return;
@@ -205,7 +212,7 @@
     }
     if (container.children.length) content.append(container);
   }
-  async function sendMessage(value) {
+  async function sendMessage(value, { discoverPartners = false } = {}) {
     if (state.busy || state.available !== true) return;
     const message = String(value).trim();
     if (!message) { input.focus(); return; }
@@ -226,7 +233,7 @@
     const timeout = setTimeout(() => controller.abort(), 35000);
     try {
       const history = state.history.slice(-state.maxHistory).map(item => ({ role: item.role, content: item.content.slice(0, state.maxChars) }));
-      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history }), signal: controller.signal });
+      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(state.focusBusinessId?{focusBusinessId:state.focusBusinessId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
       const data = await response.json();
       if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
         if (response.status === 503 || data.available === false) state.available = false;
@@ -236,11 +243,14 @@
         throw error;
       }
       const reply = data.reply.trim().slice(0, 16000);
+      if(Object.hasOwn(data,'focusedBusinessId'))state.focusBusinessId=typeof data.focusedBusinessId==='string'&&data.sources?.some(source=>source.id===data.focusedBusinessId)?data.focusedBusinessId:'';
+      else if(discoverPartners)state.focusBusinessId='';
+      const visibleSources=state.focusBusinessId?(data.sources||[]).filter(source=>source.id===state.focusBusinessId):data.sources;
       const answer = bubble('assistant', reply);
-      const quotedId=addAvailability(answer.content,data.availability,data.sources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
-      addSources(answer.content, data.sources,quotedId,message);
+      const quotedId=addAvailability(answer.content,data.availability,visibleSources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
+      addSources(answer.content, visibleSources,quotedId,message);
       if(answer.content.querySelector('.assistant-place-card'))responseAnchor=answer.article;
-      for(const source of (data.sources || [])) if(window.PiriturExperiences?.candidate(source)) {
+      for(const source of (visibleSources || [])) if(window.PiriturExperiences?.candidate(source)) {
         const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');
         experiences.append(summary); answer.content.append(experiences);
         experiences.addEventListener('toggle',()=>{if(experiences.open&&!experiences.dataset.loaded){experiences.dataset.loaded='true';window.PiriturExperiences.render({businessId:source.id,container:experiences});}});
@@ -251,7 +261,7 @@
       return true;
     } catch (error) {
       turn.article.classList.add('is-failed');
-      state.failed = { message, turn };
+      state.failed = { message, turn, discoverPartners };
       input.value = message;
       fitInput();
       let text;
@@ -321,7 +331,7 @@
   chips.forEach(chip => chip.addEventListener('click', () => sendMessage(chip.dataset.assistantQuestion)));
   retry.addEventListener('click', () => {
     if (state.busy) return;
-    if (state.retryMode === 'message' && state.available) sendMessage(input.value || state.failed?.message || '');
+    if (state.retryMode === 'message' && state.available) sendMessage(input.value || state.failed?.message || '', {discoverPartners:state.failed?.discoverPartners===true});
     else availability(true).then(() => { if (dialog.open && state.available) input.focus({ preventScroll: true }); });
   });
   // Keep the small mobile launcher clear of the primary invitation on the cover.
