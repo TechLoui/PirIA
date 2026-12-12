@@ -1,4 +1,5 @@
 import { createHash, randomUUID } from 'node:crypto';
+import {WHATSAPP_SESSION_MAX_BYTES} from './vault.js';
 
 const STATE_ID = 'platform-whatsapp-state';
 const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code: 'PLATFORM_WHATSAPP_' + code, status, requestMayHaveSucceeded });
@@ -72,7 +73,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   let state = { status: 'disconnected', qrDataUrl: null, phoneMasked: '', lastError: '', configured }, socket = null, sdk = null, pending = null, connectPending = null, readyAt=0;
   let lease = null, authGeneration = '', localGeneration = 0, desired = false, closing = false, closed = false, failure = null;
   let heartbeat = null, retry = null, qrTimer = null, pairingTimer=null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
-  const diagnostics={received:0,skippedBeforeReady:0,skippedOld:0,dispatched:0,handled:0,lastInboundAt:null,lastHandledAt:null,lastFailureCode:null,lastFailureStage:null,lastFailureAt:null};
+  const diagnostics={received:0,skippedBeforeReady:0,skippedOld:0,dispatched:0,handled:0,lastInboundAt:null,lastHandledAt:null,lastFailureCode:null,lastFailureStage:null,lastFailureAt:null,lastFailureBytes:null};
   const timestamp = at => new Date(at ?? now()).toISOString();
   const permitted = () => { if (!configured || closed) throw fault('NOT_CONFIGURED', 'Habilite o WhatsApp da plataforma e confira sua persistência.'); };
   const setState = (status, lastError = '') => { state = { status, qrDataUrl: null, phoneMasked: '', lastError, configured }; };
@@ -117,7 +118,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const readSealed = async id => { const stored = await repository.getPlatformCommunicationRecord('whatsapp-auth', id); if (!stored) return null; if (stored.id !== id || !stored.sealed) throw fault('AUTH_INVALID', 'A sessão privada não pôde ser validada.'); return vault.open(stored.sealed, context(id)); };
   const writeSealed = (id, value) => repository.updatePlatformCommunicationRecord('whatsapp-auth', id, () => seal(id, value), guard());
   const latch = (error,stage='session') => {
-    if(!failure){diagnostics.lastFailureCode=persistenceCode(error);diagnostics.lastFailureStage=stage;diagnostics.lastFailureAt=timestamp();console.warn('PirIA WhatsApp persistence: '+diagnostics.lastFailureCode+' ('+stage+')');}
+    if(!failure){diagnostics.lastFailureCode=persistenceCode(error);diagnostics.lastFailureStage=stage;diagnostics.lastFailureAt=timestamp();diagnostics.lastFailureBytes=Number.isSafeInteger(error?.sizeBytes)?error.sizeBytes:null;console.warn('PirIA WhatsApp persistence: '+diagnostics.lastFailureCode+' ('+stage+')');}
     if (!failure) failure = fault('PERSISTENCE_FAILED', 'A sessão não pôde ser confirmada. Envios foram bloqueados.');
     if (closed || closing) return failure;
     desired = false; localGeneration++; cancelTimer('heartbeat'); cancelTimer('retry'); cancelTimer('qr');stopPairingTimer(); stopSocket(); setState('error', failure.message);
@@ -139,7 +140,8 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if (!baileys?.BufferJSON?.replacer || !baileys.BufferJSON.reviver || typeof baileys.initAuthCreds !== 'function') throw fault('SDK_INVALID', 'O módulo de conexão está indisponível.');
     const encode = value => {
       const json = JSON.stringify(value, baileys.BufferJSON.replacer);
-        if (typeof json !== 'string' || Buffer.byteLength(json) > 65000) throw fault('AUTH_TOO_LARGE', 'Uma chave da sessão excedeu o limite seguro.');
+        const sizeBytes=typeof json==='string'?Buffer.byteLength(JSON.stringify({json})):0;
+        if (typeof json !== 'string' || sizeBytes > WHATSAPP_SESSION_MAX_BYTES) throw Object.assign(fault('AUTH_TOO_LARGE', 'Uma chave da sessão excedeu o limite seguro.'),{sizeBytes});
       return json;
     };
     const decode = value => JSON.parse(value, (name, item) => item?.type === 'Buffer' && Array.isArray(item.data) ? Buffer.from(item.data) : baileys.BufferJSON.reviver(name, item));

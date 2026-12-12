@@ -86,6 +86,14 @@ test('large auth updates persist concurrently within the bound and survive a res
  const restarted=fixture({repository,vault:env.vault,time:env.time});await restarted.whatsapp.resume();assert.deepEqual(await restarted.transport.sockets[0].options.auth.keys.get('pre-key',Object.keys(keys)),keys);await restarted.whatsapp.close();
 });
 
+test('a real-sized app-state map no longer stops WhatsApp and survives encrypted restart',async()=>{
+ const env=fixture();await connected(env);const socket=env.transport.sockets[0],indexValueMap=Object.fromEntries(Array.from({length:1600},(_,i)=>['hash-'+String(i).padStart(5,'0'),{valueMac:Buffer.alloc(32,i%256)}])),value={version:1,indexValueMap};
+ assert.ok(Buffer.byteLength(JSON.stringify(value,env.transport.sdk.baileys.BufferJSON.replacer))>65000);
+ await socket.options.auth.keys.set({'app-state-sync-version':{regular:value}});assert.equal(env.whatsapp.status().status,'connected');assert.equal(env.whatsapp.status().diagnostics.lastFailureCode,null);
+ socket.options.auth.creds.registered=true;socket.ev.emit('creds.update',{});await settle();await env.whatsapp.close();
+ const next=fixture({repository:env.repository,vault:env.vault,time:env.time});await connected(next);assert.deepEqual((await next.transport.sockets[0].options.auth.keys.get('app-state-sync-version',['regular'])).regular,value);await next.whatsapp.close();
+});
+
 test('partner photo notifications stay lazy, reject view-once and groups, and bound the authenticated media stream', async () => {
   const received=[], downloads=[], transport=sdkFixture();
   transport.sdk.baileys.downloadContentFromMessage=async (image,type,options)=>{downloads.push({image,type,options});return Readable.from([Buffer.alloc(image.testSize||4)]);};
