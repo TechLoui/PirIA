@@ -3,6 +3,7 @@ import { createHash, randomUUID } from 'node:crypto';
 const STATE_ID = 'platform-whatsapp-state';
 const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code: 'PLATFORM_WHATSAPP_' + code, status, requestMayHaveSucceeded });
 const sha = value => createHash('sha256').update(value).digest('hex');
+const persistenceCode=error=>Number.isInteger(error?.code)?'FIRESTORE_'+error.code:/^PLATFORM_WHATSAPP_[A-Z_]{1,60}$/.test(error?.code||'')?error.code:['ABORTED','UNAVAILABLE','DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','INVALID_RECORD','vault_integrity_failed','invalid_credentials'].includes(error?.code)?error.code:'UNKNOWN';
 const messageTime = value => { const seconds=typeof value==='number'?value:typeof value?.toNumber==='function'?value.toNumber():Number(value);return Number.isFinite(seconds)&&seconds>0?seconds*1000:null; };
 const context = id => ({ tenantId: 'platform', kind: 'payments', provider: 'platform-whatsapp', environment: 'production', version: id });
 // QR pairing persists the signed account and me identity without necessarily
@@ -71,6 +72,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   let state = { status: 'disconnected', qrDataUrl: null, phoneMasked: '', lastError: '', configured }, socket = null, sdk = null, pending = null, connectPending = null, readyAt=0;
   let lease = null, authGeneration = '', localGeneration = 0, desired = false, closing = false, closed = false, failure = null;
   let heartbeat = null, retry = null, qrTimer = null, pairingTimer=null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
+  const diagnostics={received:0,skippedBeforeReady:0,skippedOld:0,dispatched:0,handled:0,lastInboundAt:null,lastHandledAt:null,lastFailureCode:null,lastFailureStage:null,lastFailureAt:null};
   const timestamp = at => new Date(at ?? now()).toISOString();
   const permitted = () => { if (!configured || closed) throw fault('NOT_CONFIGURED', 'Habilite o WhatsApp da plataforma e confira sua persistência.'); };
   const setState = (status, lastError = '') => { state = { status, qrDataUrl: null, phoneMasked: '', lastError, configured }; };
@@ -114,7 +116,8 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const seal = (id, value) => ({ id, sealed: vault.seal(value, context(id)), updatedAt: timestamp() });
   const readSealed = async id => { const stored = await repository.getPlatformCommunicationRecord('whatsapp-auth', id); if (!stored) return null; if (stored.id !== id || !stored.sealed) throw fault('AUTH_INVALID', 'A sessão privada não pôde ser validada.'); return vault.open(stored.sealed, context(id)); };
   const writeSealed = (id, value) => repository.updatePlatformCommunicationRecord('whatsapp-auth', id, () => seal(id, value), guard());
-  const latch = error => {
+  const latch = (error,stage='session') => {
+    if(!failure){diagnostics.lastFailureCode=persistenceCode(error);diagnostics.lastFailureStage=stage;diagnostics.lastFailureAt=timestamp();console.warn('PirIA WhatsApp persistence: '+diagnostics.lastFailureCode+' ('+stage+')');}
     if (!failure) failure = fault('PERSISTENCE_FAILED', 'A sessão não pôde ser confirmada. Envios foram bloqueados.');
     if (closed || closing) return failure;
     desired = false; localGeneration++; cancelTimer('heartbeat'); cancelTimer('retry'); cancelTimer('qr');stopPairingTimer(); stopSocket(); setState('error', failure.message);
@@ -122,12 +125,12 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   };
   const durable = async () => { await saveTail; if (failure) throw failure; await renew(); };
   const queueSave = work => {
-    const running = saveTail.then(async () => { if (failure) throw failure; return work(); }).catch(error => { throw latch(error); });
+    const running = saveTail.then(async () => { if (failure) throw failure; return work(); }).catch(error => { throw latch(error,'auth_write'); });
     saveTail = running.catch(() => {}); return running;
   };
   const scheduleHeartbeat = () => {
     cancelTimer('heartbeat');
-    heartbeat = timers.setTimeout(() => { heartbeat = null;if(!desired||closed||closing)return;void renew().then(() => { if (desired && !closed && !closing) scheduleHeartbeat(); }).catch(error=>{if(desired&&!closed&&!closing)latch(error);}); }, heartbeatMs);
+    heartbeat = timers.setTimeout(() => { heartbeat = null;if(!desired||closed||closing)return;void renew().then(() => { if (desired && !closed && !closing) scheduleHeartbeat(); }).catch(error=>{if(desired&&!closed&&!closing)latch(error,'lease_heartbeat');}); }, heartbeatMs);
     heartbeat?.unref?.();
   };
   const clearQr = () => { qrRevision++; cancelTimer('qr'); state.qrDataUrl = null;state.qrExpiresAt=null; };
@@ -136,7 +139,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if (!baileys?.BufferJSON?.replacer || !baileys.BufferJSON.reviver || typeof baileys.initAuthCreds !== 'function') throw fault('SDK_INVALID', 'O módulo de conexão está indisponível.');
     const encode = value => {
       const json = JSON.stringify(value, baileys.BufferJSON.replacer);
-      if (typeof json !== 'string' || Buffer.byteLength(json) > 65000) throw fault('AUTH_TOO_LARGE', 'Uma chave da sessão excedeu o limite seguro.');
+        if (typeof json !== 'string' || Buffer.byteLength(json) > 65000) throw fault('AUTH_TOO_LARGE', 'Uma chave da sessão excedeu o limite seguro.');
       return json;
     };
     const decode = value => JSON.parse(value, (name, item) => item?.type === 'Buffer' && Array.isArray(item.data) ? Buffer.from(item.data) : baileys.BufferJSON.reviver(name, item));
@@ -188,14 +191,16 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     current.ev.on('creds.update', () => { if (live(generation, current)) void persistence.saveCreds().catch(latch); });
     current.ev.on('connection.update', update => { void handleConnection(update, generation, current, baileys).catch(latch); });
     if(typeof onMessage==='function')current.ev.on('messages.upsert',({type,messages})=>{
-      if(type!=='notify'||!live(generation,current)||state.status!=='connected')return;
+      if(type!=='notify'||!live(generation,current))return;
+      if(state.status!=='connected'){diagnostics.skippedBeforeReady+=(messages||[]).length;return;}
       for(const message of messages||[]){
         const receivedAt=now(),sentAt=messageTime(message?.messageTimestamp);
         // Offline catch-up is also delivered as notify. Never turn it into a
         // fresh reply, or hold it behind auth writes until reconnect completes.
-        if(sentAt!==null&&(sentAt<readyAt-1000||receivedAt-sentAt>90000||sentAt>receivedAt+30000))continue;
+        if(sentAt!==null&&(sentAt<readyAt-1000||receivedAt-sentAt>90000||sentAt>receivedAt+30000)){diagnostics.skippedOld++;continue;}
         const key=message?.key,media=receiveImages?inboundMedia(message?.message):null,content=(inboundText(message?.message)||String(media?.image?.caption||'')).trim(),location=receiveLocations?inboundLocation(message?.message):null;
         if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||(!content&&!location&&!media)||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
+        diagnostics.received++;diagnostics.lastInboundAt=timestamp();
         void Promise.resolve().then(async()=>{
           await durable();if(!live(generation,current)||state.status!=='connected'||sentAt!==null&&now()-sentAt>90000)return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;
           let photo;
@@ -209,7 +214,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
               try{stream=await baileys.downloadContentFromMessage(image,'image',{options:{signal:controller.signal,redirect:'error'}});const chunks=[];let size=0;for await(const b of stream){size+=b.length;if(size>8388608)throw Error('Photo too large');chunks.push(Buffer.from(b));}return Buffer.concat(chunks,size);}finally{clearTimeout(timer);controller.abort();stream?.destroy();}
             })()};
           }else if(media)photo={kind:'unsupported'};
-          await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)});
+          diagnostics.dispatched++;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)});diagnostics.handled++;diagnostics.lastHandledAt=timestamp();
         }).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
       }
     });
@@ -301,7 +306,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   }
   const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
-    status: () => ({ ...state,serverNow:timestamp() }),
+    status: () => ({ ...state,serverNow:timestamp(),diagnostics:{...diagnostics} }),
     async typing({phone,active}){
       if(typeof active!=='boolean')throw fault('INVALID_MESSAGE','Estado de digitação inválido.',422);
       permitted();const number=normalizeRecipient(phone),current=socket;
