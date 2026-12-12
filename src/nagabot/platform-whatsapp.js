@@ -4,6 +4,14 @@ const STATE_ID = 'platform-whatsapp-state';
 const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code: 'PLATFORM_WHATSAPP_' + code, status, requestMayHaveSucceeded });
 const sha = value => createHash('sha256').update(value).digest('hex');
 const context = id => ({ tenantId: 'platform', kind: 'payments', provider: 'platform-whatsapp', environment: 'production', version: id });
+// QR pairing persists the signed account and me identity without necessarily
+// setting `registered`. A preliminary pairing-code me value alone is not proof
+// of pairing and must not restart an unfinished QR/session on deployment.
+const pairedAuth = value => value?.registered === true || Boolean(
+  /^[1-9]\d{7,19}(?::\d{1,5})?@(?:s\.whatsapp\.net|lid)$/.test(value?.me?.id || '')
+  && value.account?.details && value.account?.accountSignatureKey && value.account?.accountSignature
+  && value.account?.deviceSignature && Array.isArray(value.signalIdentities) && value.signalIdentities.length
+);
 const personalPhone = value => {
   if (typeof value !== 'string' || value.length > 32 || /[^\d+().\s-]/.test(value)) throw fault('INVALID_RECIPIENT', 'Informe um WhatsApp individual com DDD.', 422);
   let phone = value.replace(/\D/g, '');
@@ -296,7 +304,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       // reopening a panel must not start a fresh unrequested pairing loop.
       authGeneration=saved.authGeneration;
       const creds=await readSealed(sha(JSON.stringify(['auth',authGeneration,'creds','primary'])));
-      let registered=false;try{const value=JSON.parse(creds?.json||'null');registered=value?.registered===true;}catch{}
+      let registered=false;try{registered=pairedAuth(JSON.parse(creds?.json||'null'));}catch{}
       if(!registered)return{...state};
       return connect();
     },

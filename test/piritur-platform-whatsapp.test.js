@@ -140,6 +140,17 @@ test('keys and credential Buffers survive an encrypted restart; close releases l
   await restarted.whatsapp.close();
 });
 
+test('a completed QR session resumes with its signed identity even when registered remains false',async()=>{
+ const first=fixture();await first.whatsapp.connect();const socket=first.transport.sockets[0];Object.assign(socket.options.auth.creds,{registered:false,me:{id:'5562999999999:14@s.whatsapp.net'},account:{details:Buffer.from('verified-details'),accountSignatureKey:Buffer.alloc(32,1),accountSignature:Buffer.alloc(64,2),deviceSignature:Buffer.alloc(64,3)},signalIdentities:[{identifier:{name:'own-lid',deviceId:14},identifierKey:Buffer.alloc(33,4)}]});socket.ev.emit('creds.update',{});socket.ev.emit('connection.update',{connection:'open'});await settle();const before=await first.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state');await first.whatsapp.close();
+ const next=fixture({repository:first.repository,vault:first.vault,time:first.time});await next.whatsapp.resume();assert.equal(next.transport.sockets.length,1);assert.equal(next.transport.created(),0);assert.equal(next.transport.sockets[0].options.auth.creds.registered,false);assert.equal(next.transport.sockets[0].options.auth.creds.me.id,'5562999999999:14@s.whatsapp.net');assert.equal((await first.repository.getPlatformCommunicationRecord('settings','platform-whatsapp-state')).authGeneration,before.authGeneration);await next.whatsapp.close();
+});
+
+test('a preliminary me value without the verified signed account does not resume after deployment',async()=>{
+ for(const extra of [{me:{id:'5562999999999:14@s.whatsapp.net'}},{me:{id:'5562999999999:14@s.whatsapp.net'},account:{},signalIdentities:[]}]){
+  const first=fixture();await first.whatsapp.connect();Object.assign(first.transport.sockets[0].options.auth.creds,extra);first.transport.sockets[0].ev.emit('creds.update',{});await settle();await first.whatsapp.close();const next=fixture({repository:first.repository,vault:first.vault,time:first.time});await next.whatsapp.resume();assert.equal(next.transport.sockets.length,0);assert.equal(next.transport.loads.length,0);await next.whatsapp.close();
+ }
+});
+
 test('durable lease excludes another instance and a later lease fences stale auth writes and sends', async () => {
   const first = fixture(); await connected(first);
   const second = fixture({ repository: first.repository, vault: first.vault, time: first.time });

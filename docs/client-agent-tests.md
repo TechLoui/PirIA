@@ -17,3 +17,5 @@ O endereço antigo `/testar/` no backend redireciona para o domínio próprio, p
 A página de WhatsApp mostra a validade do QR e permite **Cancelar conexão** durante a geração ou leitura. Cancelar invalida o QR, encerra o socket, impede reconexões automáticas e invalida respostas atrasadas de consulta no painel. Um pareamento sem conclusão encerra após três minutos. Reiniciar o servidor retoma somente credenciais registradas, sem gerar QR para sessões nunca pareadas. Rejeições 516 param a tentativa com mensagem específica, sem repetir indefinidamente.
 
 O cliente ainda precisa ler o QR pelo WhatsApp Business para confirmar o pareamento real. Gerar uma imagem de QR não comprova que um telefone aceitou vincular o dispositivo.
+
+A retomada reconhece também o pareamento QR com identidade própria e conta assinada, mesmo quando o SDK mantém `registered=false`. Uma identidade preliminar sem a conta assinada não é retomada. Isso preserva sessões QR válidas entre atualizações do backend sem reiniciar tentativas nunca concluídas.
