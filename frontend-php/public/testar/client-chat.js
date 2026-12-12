@@ -65,7 +65,7 @@
   try{const result=await api('message',request);waiting.remove();const card=bubble(result.reply);showPhotos(card,result.photos);if(result.booking)offers(card,result.booking);input.value='';input.style.height='auto';}
   catch(error){waiting.remove();const card=bubble(error.message,'assistant',false);if(!blocked)card.append(el('button',{type:'button',class:'secondary retry',onclick:()=>ask(message,false,request)},'Tentar novamente'));}finally{lock(false);scroll();}
  }
- $('composer').addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text||busy||blocked)return;if(company.bookingAvailable&&/^(quero\s+)?(reservar|fazer uma reserva|consultar (uma )?estadia)[.!?\s]*$/i.test(text)){input.value='';startBooking();}else ask(text);});
+ $('composer').addEventListener('submit',e=>{e.preventDefault();const text=input.value.trim();if(!text||busy||blocked)return;const reserveIntent=/\b(?:quero|gostaria(?: de)?|preciso(?: de)?|vamos)\s+(?:fazer\s+(?:uma\s+)?)?(?:reservar|uma reserva|reserva|consultar\s+(?:uma\s+)?(?:estadia|disponibilidade))\b|^\s*(?:reservar|fazer uma reserva|consultar (?:uma )?estadia)\b/i.test(text);if(company.bookingAvailable&&reserveIntent){input.value='';startBooking();}else ask(text);});
  input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('composer').requestSubmit();}});
  input.addEventListener('input',()=>{input.style.height='auto';input.style.height=Math.min(input.scrollHeight,120)+'px';});
  $('close-photo').addEventListener('click',()=>$('photo-dialog').close());
