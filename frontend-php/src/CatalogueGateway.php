@@ -100,7 +100,9 @@ final class CatalogueGateway
     {
         $query = self::validateQuery($raw, $this->audience);
         $snapshot = $this->snapshot();
-        $all = $this->audience === 'all' ? $snapshot['businesses'] : array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
+        $now = ($this->clock)();
+        $visible = array_values(array_filter($snapshot['businesses'], static fn (array $business): bool => is_string($business['commercialVisibleUntil'] ?? null) && strtotime($business['commercialVisibleUntil']) > $now));
+        $all = $this->audience === 'all' ? $visible : array_values(array_filter($visible, static fn (array $business): bool => ($business['isPartner'] ?? false) === true));
         $terms = self::searchTerms($query['q']);
         $matching = array_values(array_filter($all, static function (array $business) use ($query, $terms): bool {
             if ($query['category'] !== '' && $business['category'] !== $query['category']) return false;
@@ -185,16 +187,9 @@ final class CatalogueGateway
     /** Public allowlisted snapshot shipped with the site; no credentials or draft records. */
     private function bundledSnapshot(): ?array
     {
-        if ($this->audience !== 'all') return null;
-        $path = __DIR__ . '/data/directory.json';
-        if (!is_file($path) || filesize($path) > self::MAX_CACHE_BYTES) return null;
-        try {
-            $data = json_decode(file_get_contents($path), true, 32, JSON_THROW_ON_ERROR);
-            if (($data['version'] ?? null) !== 1 || !is_int($data['fetchedAt'] ?? null) || $data['fetchedAt'] > ($this->clock)() + 5
-                || !is_array($data['businesses'] ?? null) || !array_is_list($data['businesses']) || count($data['businesses']) > self::MAX_RECORDS) return null;
-            $data['businesses'] = array_map([self::class, 'sanitizeBusiness'], $data['businesses']);
-            return $data;
-        } catch (\Throwable) { return null; }
+        // An editorial export cannot establish a live trial or paid period.
+        // Never restore the former free directory after a network failure.
+        return null;
     }
 
     private function ensureDirectory(): void
@@ -284,6 +279,8 @@ final class CatalogueGateway
         $result['partner'] = ($raw['partner'] ?? false) === true;
         $result['isPartner'] = ($raw['isPartner'] ?? false) === true;
         $result['isFeatured'] = $result['isPartner'] && ($raw['isFeatured'] ?? false) === true;
+        $expiry = $raw['commercialVisibleUntil'] ?? '';
+        $result['commercialVisibleUntil'] = is_string($expiry) && preg_match('/^20\d{2}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.\d{3}Z$/D', $expiry) && strtotime($expiry) !== false ? $expiry : '';
         $logo = $result['isPartner'] ? self::safeLogo($raw['logo'] ?? null) : null;
         if ($logo !== null) $result['logo'] = $logo;
         $experience=ExperienceGateway::descriptor($raw);

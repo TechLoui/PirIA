@@ -52,7 +52,8 @@ test('HTTP communication management is private and preview/queue never connects 
   assert.equal((await f.request('/api/nagabot/admin/communications/state')).status, 401);
   await f.request('/api/nagabot/auth/demo', 'POST', {});
   const state = await f.request('/api/nagabot/admin/communications/state');
-  assert.equal(state.status, 200); assert.equal(state.data.templates.length, 3); assert.deepEqual(state.data.queue, []);
+  assert.equal(state.status, 200); assert.equal(state.data.templates.length, 4); assert.deepEqual(state.data.queue, []);
+  assert.match(state.data.templates.find(row=>row.id==='piria-demonstracao').body,/15 dias/);
   assert.equal((await f.request('/api/nagabot/admin/communications/connection/connect', 'POST', { confirm: true })).status, 409);
   const callback = await f.request('/api/piria/ipag/callback', 'POST', { resource: 'transactions', id: 1 }, { Origin: 'https://not-the-site.invalid' });
   assert.notEqual(callback.status, 403); assert.notEqual(callback.status, 200);

@@ -44,7 +44,7 @@ export function createAgentTestPages({repository,workspace,ai,pms,signingKey,pub
   async get(actor,tid){await access(actor,tid);return{configured,link:configured?view(await repository.getTenantWorkspaceRecord(tid,'settings',RECORD)):{version:'',status:'not_configured',url:'',expiresAt:null}};},
   async create(actor,tid,raw){
    requireReady();const {user}=await access(actor,tid);fields(raw,['expectedVersion','expiresInDays']);
-   if(typeof raw.expectedVersion!=='string'||![1,7,30].includes(raw.expiresInDays))throw invalid();
+   if(typeof raw.expectedVersion!=='string'||![1,7,15,30].includes(raw.expiresInDays))throw invalid();
    const timestamp=new Date(now()).toISOString(),version=randomUUID();
    const row=await repository.updateTenantWorkspaceRecord(tid,'settings',RECORD,previous=>{
     if((previous?.version||'')!==raw.expectedVersion)throw failure('O link mudou. Atualize a página antes de gerar outro.','agent_test_version_conflict',409);

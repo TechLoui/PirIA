@@ -4,7 +4,7 @@ require dirname(__DIR__) . '/src/CatalogueGateway.php';
 use PiriTour\CatalogueGateway;
 use PiriTour\CatalogueError;
 function expect(bool $ok, string $message): void { if (!$ok) throw new RuntimeException($message); }
-function row(string $id, string $name, array $extra = []): array { return array_replace(['id'=>$id, 'name'=>$name, 'category'=>'hospedagem', 'summary'=>'Informações de hospedagem em Pirenópolis a confirmar.', 'address'=>'', 'tags'=>[], 'sources'=>[], 'isPartner'=>false], $extra); }
+function row(string $id, string $name, array $extra = []): array { return array_replace(['id'=>$id, 'name'=>$name, 'category'=>'hospedagem', 'summary'=>'Informações de hospedagem em Pirenópolis a confirmar.', 'address'=>'', 'tags'=>[], 'sources'=>[], 'isPartner'=>false,'commercialVisibleUntil'=>'2099-12-31T23:59:59.999Z'], $extra); }
 $root = sys_get_temp_dir() . '/piritur-directory-test-' . bin2hex(random_bytes(8));
 $tests=0;
 try {
@@ -28,9 +28,7 @@ try {
     expect(count($calls)===2&&str_contains($calls[1],'/api/piria/catalogue?'),'Os caches das duas fontes se misturaram.');$tests++;
     foreach([['type'=>'../../private'],['category'=>'hospedagem','type'=>['casas-temporada']],['publicationStatus'=>'draft']] as $bad){try{$guide->query($bad);throw new RuntimeException('Filtro inválido aceito.');}catch(CatalogueError $e){expect($e->httpStatus===422,'Resposta incorreta para filtro inválido.');}}$tests++;
     $fallback=new CatalogueGateway($root.'/offline',static function():never{throw new RuntimeException('PRIVATE failure');},null,'all');
-    $snapshot=$fallback->query(['category'=>'hospedagem','type'=>'casas-temporada'])['payload'];
-    expect($snapshot['total']>60&&isset($snapshot['updatedAt']),'Cópia pública indisponível sem o backend.');
-    expect(!str_contains(json_encode($snapshot),'PRIVATE failure'),'Falha interna apareceu na resposta.');$tests++;
+    try{$fallback->query(['category'=>'hospedagem','type'=>'casas-temporada']);throw new RuntimeException('O catálogo editorial restaurou empresas sem situação comercial.');}catch(CatalogueError $e){expect(!str_contains($e->getMessage(),'PRIVATE failure'),'Falha interna apareceu na resposta.');}$tests++;
     echo json_encode(['tests'=>$tests,'passed'=>$tests,'externalRequests'=>0]).PHP_EOL;
 } finally {
     // The only targets are the three test-owned absolute directories created above.

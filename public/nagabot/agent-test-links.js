@@ -5,7 +5,7 @@
   const element=el('section',{class:'tw-card tw-agent-test-links'},el('h2',{},'Página de teste do cliente'),el('p',{class:'tw-note'},'Compartilhe uma página com a logo da empresa e somente o chat do agente. O cliente testa sem entrar no painel, com fotos e as reservas disponíveis na integração.'),content,error);
   function draw(){
    content.replaceChildren();if(!state?.configured){content.append(el('p',{},'A página de teste aguarda a configuração do atendimento.'));return;}
-   const link=state.link||{},days=el('select',{'aria-label':'Validade do link'},[1,7,30].map(d=>el('option',{value:d,...(d===7?{selected:'selected'}:{})},d===1?'1 dia':d+' dias')));
+   const link=state.link||{},days=el('select',{'aria-label':'Validade do link'},[1,7,15,30].map(d=>el('option',{value:d,...(d===15?{selected:'selected'}:{})},d===1?'1 dia':d+' dias')));
    if(link.status==='active'){
     const url=el('input',{type:'url',readonly:'readonly',value:link.url,'aria-label':'Link de teste do cliente'});url.value=link.url;
     const copy=el('button',{type:'button',class:'button ghost',onclick:async()=>{try{await navigator.clipboard.writeText(link.url);if(active())copy.textContent='Link copiado';}catch{url.focus();url.select();if(active())error.textContent='Selecione e copie o link exibido acima.';}}},'Copiar link');

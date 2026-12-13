@@ -9,6 +9,7 @@ import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } f
 import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
 import { createMemoryAmbassadorRecords, createFirestoreAmbassadorRecords } from './ambassador-records.js';
 import { createMemoryPartnerManagementRecords, createFirestorePartnerManagementRecords } from './partner-management-records.js';
+import {commercialDate,COMMERCIAL_TRIAL_DAYS} from './commercial-access.js';
 
 const copy = value => value == null ? null : structuredClone(value);
 const validId = value => {
@@ -65,7 +66,7 @@ function businessRecord(value, id) {
   if (!plain(value) || value.id !== validId(id)) throw identityConflict();
   return value;
 }
-const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'billingAddress', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'commercialStartDate', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
+const crmFields = ['id', 'tenantId', 'personType', 'legalName', 'contactName', 'email', 'phone', 'billingAddress', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'commercialStartDate', 'commercialPaidUntil', 'commercialPaymentNote', 'trialStartedAt', 'trialEndsAt', 'documentMasked', 'documentVersion', 'sealedDocument', 'createdAt', 'updatedAt', 'updatedBy'];
 function crmRecord(value, id) {
   if (!plain(value) || value.id !== validId(id) || value.tenantId !== id) throw identityConflict();
   if (Object.keys(value).some(key => !crmFields.includes(key))) throw invalidRecord();
@@ -73,6 +74,10 @@ function crmRecord(value, id) {
   const sizes = { legalName: 160, contactName: 120, email: 254, phone: 13, nextContactDate: 10, notes: 2000 };
   if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max)) throw invalidRecord();
   if (value.commercialStartDate !== undefined && !billingDate(value.commercialStartDate)) throw invalidRecord();
+  if (value.commercialPaidUntil !== undefined && value.commercialPaidUntil !== '' && !commercialDate(value.commercialPaidUntil) || value.commercialPaymentNote !== undefined && (typeof value.commercialPaymentNote !== 'string' || value.commercialPaymentNote.length > 500) || value.commercialPaidUntil && !value.commercialPaymentNote?.trim()) throw invalidRecord();
+  if (value.trialStartedAt !== undefined || value.trialEndsAt !== undefined) {
+    if (!observedDate(value.trialStartedAt) || !observedDate(value.trialEndsAt) || Date.parse(value.trialEndsAt) - Date.parse(value.trialStartedAt) !== COMMERCIAL_TRIAL_DAYS * 86400000) throw invalidRecord();
+  }
   if (value.billingAddress !== undefined) {
     const address = value.billingAddress, limits = { street: 120, number: 20, district: 80, city: 100, state: 2, zipcode: 8, complement: 80 };
     if (!plain(address) || Object.keys(address).some(key => !Object.hasOwn(limits, key)) || Object.entries(limits).some(([key, max]) => typeof address[key] !== 'string' || address[key].length > max)) throw invalidRecord();
@@ -87,7 +92,7 @@ function crmRecord(value, id) {
 }
 function publicPartnerRecord(value, id) {
   if (!plain(value) || value.id !== validId(id) || value.tenantId !== id || !['inactive', 'active'].includes(value.partnerStatus) || typeof value.isFeatured !== 'boolean') throw identityConflict();
-  return { tenantId: id, partnerStatus: value.partnerStatus, isFeatured: value.isFeatured };
+  return { tenantId: id, partnerStatus: value.partnerStatus, isFeatured: value.isFeatured, ...(value.commercialPaidUntil?{commercialPaidUntil:value.commercialPaidUntil}:{}), ...(value.trialStartedAt?{trialStartedAt:value.trialStartedAt,trialEndsAt:value.trialEndsAt}:{}) };
 }
 const prospectFields = ['id', 'name', 'personType', 'contactName', 'email', 'phone', 'stage', 'nextContactAt', 'notes', 'contactHistory', 'contactHistoryCount', 'lastContact', 'source', 'sourceKey', 'createdAt', 'updatedAt', 'createdBy', 'updatedBy'];
 const prospectWithSummary = value => ({ ...value, contactHistoryCount: value.contactHistory?.length, lastContact: value.contactHistory?.at(-1) || null });
@@ -307,6 +312,10 @@ export function createMemoryRepository() {
       if (tenantCrm.size > 500 || tenants.size > 500) throw paginationRequired();
       return [...tenantCrm.entries()].map(([id, value]) => publicPartnerRecord(value, id)).filter(value => value.partnerStatus === 'active' && tenants.get(value.tenantId)?.status === 'active').map(value => { const logo = publicTenantLogo(tenants.get(value.tenantId)); return { ...value, ...(logo ? { logo } : {}) }; });
     },
+    async listPublicCommercialAccess() {
+      const partners=await this.listPublicPartners();
+      return partners.map(value=>{const s=subscriptions.get(value.tenantId);return{...value,...(s?{subscription:{environment:s.environment,status:s.status,paymentConfirmed:s.paymentConfirmed,nextDueDate:s.nextDueDate}}:{})};});
+    },
     async getPlatformSubscription(id) { validId(id); const value = subscriptions.get(id); return value ? copy(subscriptionRecord(value, id)) : null; },
     async listPlatformSubscriptions() { return [...subscriptions.entries()].map(([id,value]) => copy(subscriptionRecord(value,id))); },
     putPlatformSubscription: (id, value) => updateSubscription(id, () => value),
@@ -470,11 +479,18 @@ export function createFirestoreRepository(db) {
     async listPublicPartners() {
       // Closed projections keep private CRM documents and contacts out of the public catalogue path.
       const [partners, tenants] = await Promise.all([
-        list(root.collection('tenantCrm').select('id', 'tenantId', 'partnerStatus', 'isFeatured'), publicPartnerRecord),
+        list(root.collection('tenantCrm').select('id', 'tenantId', 'partnerStatus', 'isFeatured', 'commercialPaidUntil', 'trialStartedAt', 'trialEndsAt'), publicPartnerRecord),
         list(root.collection('tenants').select('id', 'status', ...PUBLIC_BRANDING_FIELDS), tenantRecord),
       ]);
       const active = new Map(tenants.filter(value => value.status === 'active').map(value => [value.id, value]));
       return partners.filter(value => value.partnerStatus === 'active' && active.has(value.tenantId)).map(value => { const logo = publicTenantLogo(active.get(value.tenantId)); return { ...value, ...(logo ? { logo } : {}) }; });
+    },
+    async listPublicCommercialAccess() {
+      const partners=await this.listPublicPartners();
+      const payments=await root.collection('platformSubscriptions').select('tenantId','environment','status','paymentConfirmed','nextDueDate').limit(501).get();
+      if(payments.size>500)throw paginationRequired();
+      const byId=new Map(payments.docs.map(doc=>[doc.id,doc.data()]));
+      return partners.map(value=>{const s=byId.get(value.tenantId);return{...value,...(s?.tenantId===value.tenantId?{subscription:{environment:s.environment,status:s.status,paymentConfirmed:s.paymentConfirmed,nextDueDate:s.nextDueDate}}:{})};});
     },
     getPlatformSubscription: id => read(subscription(id), subscriptionRecord),
     listPlatformSubscriptions: () => list(root.collection('platformSubscriptions'), subscriptionRecord),

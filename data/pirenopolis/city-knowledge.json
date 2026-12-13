@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "researchedAt": "2026-12-13",
+  "scope": "Sínteses editoriais de fontes públicas, não ingestão integral de livros. Não altera o catálogo comercial.",
+  "records": [
+    {
+      "id": "city-fundacao", "title": "Fundação e formação de Meia Ponte", "overview": true,
+      "keywords": ["fundação", "fundou", "fundada", "origem", "1727", "Meia Ponte", "história de Pirenópolis", "Manoel Rodrigues Tomás"],
+      "content": "A Prefeitura situa a fundação em 1727 e o aniversário municipal em 7 de outubro. Seu relato associa a chegada de Manoel Rodrigues Tomás à procura de ouro. O arraial era chamado Minas de Nossa Senhora do Rosário de Meia Ponte. A formação local envolveu exploração de trabalho de pessoas negras e indígenas escravizadas; não deve ser narrada apenas como uma aventura dos bandeirantes.",
+      "source": "Prefeitura de Pirenópolis — História: https://pirenopolis.go.gov.br/historia/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-nome", "title": "De Meia Ponte a Pirenópolis", "overview": true,
+      "keywords": ["nome", "Meia Ponte", "Pirenópolis significa", "Pireneus", "1890", "mudou"],
+      "content": "O nome oficial passou a Pirenópolis em 1890, em referência à Serra dos Pireneus. A história municipal relaciona o nome da serra aos Pireneus entre França e Espanha. A mudança consta do Decreto Estadual nº 18, de 27 de fevereiro de 1890. Esse marco é diferente da fundação do arraial.",
+      "source": "Prefeitura de Pirenópolis — História e formação administrativa: https://pirenopolis.go.gov.br/historia/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-economia-historica", "title": "Ouro, agricultura e transformação econômica",
+      "keywords": ["ouro", "mineração", "economia", "algodão", "agricultura", "século XVIII"],
+      "content": "O crescimento inicial esteve ligado ao ouro. A crise da mineração na segunda metade do século XVIII foi seguida por uma retomada em torno de 1800, apoiada em agricultura, especialmente algodão, pecuária e comércio, segundo a história municipal.",
+      "source": "Prefeitura de Pirenópolis — História: https://pirenopolis.go.gov.br/historia/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-matutina", "title": "Matutina Meyapontense e a imprensa goiana", "overview": true,
+      "keywords": ["Matutina", "Matutina Meiapontense", "Matutina Meyapontense", "jornal", "imprensa", "1830", "1834", "Fleury", "Joaquim Alves de Oliveira"],
+      "content": "A Biblioteca Nacional registra a Matutina Meyapontense de 5 de março de 1830 a 24 de maio de 1834, com 526 números. Foi publicada em Meia Ponte, atual Pirenópolis, tendo Joaquim Alves de Oliveira como proprietário e padre Luís Gonzaga de Camargo Fleury na direção. A história municipal a apresenta como o primeiro jornal goiano. As edições históricas podem ser consultadas na Hemeroteca Digital.",
+      "source": "Biblioteca Nacional — catálogo Matutina Meyapontense: https://acervo.bn.gov.br/sophia_web/acervo/detalhe/1778427", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-festa-divino", "title": "Festa do Divino Espírito Santo", "overview": true,
+      "keywords": ["Festa do Divino", "Divino", "Pentecostes", "1819", "2010", "patrimônio imaterial", "tradições"],
+      "content": "O Ministério do Turismo e o Iphan situam o primeiro registro da Festa do Divino de Pirenópolis em 1819. Ela foi reconhecida como Patrimônio Cultural do Brasil em 2010 e inscrita no Livro de Registro das Celebrações. O ciclo acompanha Pentecostes, 50 dias após a Páscoa; a data varia. Essa referência histórica não é uma programação confirmada para a próxima edição.",
+      "source": "Ministério do Turismo / Iphan — Plano de Salvaguarda: https://www.gov.br/turismo/pt-br/secretaria-especial-da-cultura/assuntos/noticias/plano-de-salvaguarda-da-festa-do-divino-sera-entregue-a-comunidade-de-pirenopolis", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-cavalhadas", "title": "Cavalhadas: encenação e registro de 1826",
+      "keywords": ["Cavalhadas", "cavaleiros", "1826", "Manuel Amâncio da Luz", "mouros", "cristãos", "batalha"],
+      "content": "O Iphan associa a primeira encenação das Cavalhadas em Pirenópolis a 1826, por iniciativa do padre Manuel Amâncio da Luz. A representação teatral de batalhas medievais entre mouros e cristãos se estende por três dias e integra a Festa do Divino. É um enredo histórico e religioso da celebração, não uma descrição de pessoas ou religiões atuais.",
+      "source": "Iphan — Festa do Divino e Cavalhadas: https://www.gov.br/iphan/pt-br/assuntos/noticias/festa-do-divino-e-cavalhadas-movimentam-a-cidade-pirenopolis-go", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-mascarados-origens", "title": "Mascarados: versões de origem e seus limites",
+      "keywords": ["mascarados", "cucurucus", "origem dos mascarados", "escravizados", "máscaras", "espião"],
+      "content": "O dossiê do Iphan afirma que não há registro conclusivo do surgimento dos mascarados na Festa do Divino de Pirenópolis. Reúne versões que os associam à participação de escravizados, a cavaleiros excluídos das Cavalhadas ou ao personagem do espião. São versões de origem, não fatos comprovados entre os quais se possa escolher uma como definitiva.",
+      "source": "Iphan — Dossiê Festa do Divino, p. 63 (Origens e Transformações): https://portal.iphan.gov.br/uploads/ckfinder/arquivos/Dossie_festa_%20do_divino_pirenopolis.pdf#page=68", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-mascaras-artesanato", "title": "Máscaras, chifres e flores dos mascarados",
+      "keywords": ["mascarados", "máscara de boi", "chifres", "flores", "papel machê", "cucurucus", "artesanato"],
+      "content": "Elder Rocha Lima descreve os mascarados, também chamados cucurucus, com roupas coloridas e máscaras de diferentes figuras. As cabeças de boi com grandes chifres e flores de papel se tornaram um ícone da cidade. O guia menciona a modelagem em papel machê.",
+      "source": "Elder Rocha Lima / Iphan — Guia sentimental da cidade de Pirenópolis (2010), p. 121: https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf#page=121", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-divino-simbolos", "title": "Símbolos e participação comunitária no Divino",
+      "keywords": ["Divino", "pomba", "bandeira", "coroa", "folia", "império", "pastorinhas", "congadas", "famílias"],
+      "content": "O compêndio de salvaguarda do Iphan relaciona a Festa do Divino à participação comunitária e familiar. Pomba, bandeiras e coroa integram seu universo simbólico. Folias, império, mascarados, Cavalhadas, pastorinhas e outras expressões compõem um ciclo maior do que a apresentação dos cavaleiros.",
+      "source": "Iphan — Compêndio das Ações de Salvaguarda (2023), Festa do Divino: https://portal.iphan.gov.br/uploads/publicacao/compendio_acoes_salvaguarda_s_2023.pdf#page=56", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-matriz", "title": "Igreja Matriz: construção e incêndio de 2002",
+      "keywords": ["Igreja Matriz", "Nossa Senhora do Rosário", "incêndio", "2002", "1728", "1732", "arquitetura", "taipa"],
+      "content": "O Guia sentimental situa o início da construção da Matriz em 1728, sua primeira fase concluída em 1732 e as duas torres em 1736. Em 5 de setembro de 2002, um incêndio destruiu grande parte do templo e do acervo. A comunidade salvou imagens e a restauração foi conduzida com participação do Iphan.",
+      "source": "Elder Rocha Lima / Iphan — Guia sentimental (2010), pp. 93 e 99: https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf#page=93", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-cine-divergencia", "title": "Cine Pireneus: arquitetura e divergência de datas",
+      "keywords": ["Cine Pireneus", "cinema", "teatro", "art déco", "1919", "1930", "1936"],
+      "content": "Há divergência: o portal municipal de turismo informa construção em 1919; o Guia sentimental de Elder Rocha Lima indica 1930. Ambos mencionam a transformação de 1936, com fachada art déco. A data de construção exige confronto documental; não se deve apresentar uma versão como consenso.",
+      "source": "Turismo municipal: https://turismo.pirenopolis.go.gov.br/about/ | Elder Rocha Lima / Iphan, Guia sentimental, p. 107: https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf#page=107", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-carmo", "title": "Igreja do Carmo e arte sacra",
+      "keywords": ["Igreja do Carmo", "Nossa Senhora do Monte do Carmo", "arte sacra", "museu", "1750", "Luciano Nunes Teixeira"],
+      "content": "O portal municipal de turismo situa a construção da Igreja do Carmo em 1750, por Luciano Nunes Teixeira e seu genro Antônio Rodrigues Frota, inicialmente como capela particular. Descreve seu acervo de arte sacra com objetos de culto, sinos, altares e imagens. O texto histórico não confirma horários atuais de visitação.",
+      "source": "Turismo de Pirenópolis — História & Cultura: https://turismo.pirenopolis.go.gov.br/about/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-bonfim", "title": "Igreja do Bonfim e o século XVIII",
+      "keywords": ["Igreja do Bonfim", "Senhor do Bonfim", "1750", "1754", "Antônio José de Campos", "imagem"],
+      "content": "O portal municipal de turismo situa a construção da Igreja do Bonfim entre 1750 e 1754, por iniciativa do sargento-mor Antônio José de Campos. A imagem de Jesus crucificado, trazida da Bahia, é descrita como talha em madeira em tamanho natural.",
+      "source": "Turismo de Pirenópolis — História & Cultura: https://turismo.pirenopolis.go.gov.br/about/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-camara-cadeia", "title": "Casa de Câmara e Cadeia",
+      "keywords": ["Casa de Câmara e Cadeia", "1919", "museus", "edifício", "câmara"],
+      "content": "A atual Casa de Câmara e Cadeia foi construída em 1919 como réplica de um edifício anterior que ficava junto à Matriz, segundo o turismo municipal. Portanto, sua aparência colonial não significa que a construção existente seja do século XVIII.",
+      "source": "Turismo de Pirenópolis — História & Cultura: https://turismo.pirenopolis.go.gov.br/about/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-teatro", "title": "Teatro Sebastião Pompeu de Pina",
+      "keywords": ["Teatro Sebastião Pompeu de Pina", "teatro de Pirenópolis", "teatro", "século XIX"],
+      "content": "O Teatro Sebastião Pompeu de Pina é apresentado pelo turismo municipal como uma construção do século XIX, integrante do patrimônio do perímetro histórico. É uma referência para a história cultural da cidade. Essa descrição não informa a programação atual de espetáculos.",
+      "source": "Turismo de Pirenópolis — História & Cultura: https://turismo.pirenopolis.go.gov.br/about/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-jarbas-jayme", "title": "Jarbas Jayme, memória e famílias pirenopolinas",
+      "keywords": ["Jarbas Jayme", "Jarbas Jaime", "famílias tradicionais", "Famílias Pirenopolinas", "Esboço Histórico", "genealogia", "historiador", "livros"],
+      "content": "Jarbas Jayme (1895–1968), nascido na Fazenda Água Limpa, foi professor, jornalista, genealogista e historiador. Entre seus trabalhos estão Esboço Histórico de Pirenópolis e Famílias Pirenopolinas, esta organizada em cinco volumes. A biografia informa que foi prefeito de Palmeiras de Goiás; isso não o torna prefeito de Pirenópolis. Seu estudo é uma referência para pesquisar famílias, não autorização para inventar parentescos ou classificar moradores atuais como mais tradicionais que outros.",
+      "source": "Pirenópolis.tur.br — biografia de Jarbas Jayme, baseada em José Sizenando Jayme: https://pirenopolis.tur.br/cultura/biografias/jarbas-jayme", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-bibliografia-esboco", "title": "Esboço Histórico de Pirenópolis: referência bibliográfica",
+      "keywords": ["Esboço Histórico de Pirenópolis", "livro de Pirenópolis", "Jarbas Jayme", "1971", "bibliografia", "ler livro"],
+      "content": "Esboço Histórico de Pirenópolis, de Jarbas Jayme, foi publicado pela Universidade Federal de Goiás em 1971, em dois volumes. Esta base registra a referência bibliográfica e sínteses de outras fontes consultadas; não contém a transcrição integral da obra. Um detalhe ou árvore genealógica do livro exige localizar e conferir a passagem correspondente.",
+      "source": "Pirenópolis.tur.br — História e bibliografia: https://pirenopolis.tur.br/cultura/historia", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-bibliografia-guia", "title": "Guia sentimental da cidade de Pirenópolis",
+      "keywords": ["Guia sentimental", "Elder Rocha Lima", "livro", "livros", "bibliografia", "2010"],
+      "content": "Guia sentimental da cidade de Pirenópolis é de Elder Rocha Lima, com fotografias de Marcelo Feijó, publicado pelo Iphan em 2010, com 144 páginas. Esta base usa trechos pesquisados e referências, não uma leitura integral comprovada da obra.",
+      "source": "Iphan — Guia sentimental, ficha catalográfica, p. 4: https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf#page=4", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-veiga-valle", "title": "Veiga Valle e a escultura religiosa",
+      "keywords": ["Veiga Valle", "José Joaquim da Veiga Valle", "escultor", "escultura", "arte", "1806", "1874"],
+      "content": "José Joaquim da Veiga Valle (1806–1874) nasceu em Meia Ponte, atual Pirenópolis. O Tribunal de Justiça de Goiás o apresenta como artista cuja formação e início de trajetória se relacionam à cidade, antes de se tornar uma referência da escultura religiosa goiana. Não atribua uma imagem específica a ele sem identificação da obra.",
+      "source": "TJGO — I Semana Veiga Valle: https://www.tjgo.jus.br/index.php/agencia-de-noticias/noticias-ccs/17-tribunal/28459-de-21-a-27-de-janeiro-i-semana-veiga-valle-tem-apoio-do-tjgo", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-santa-dica", "title": "Santa Dica e Lagolândia: memória e tradição oral",
+      "keywords": ["Santa Dica", "Benedita Cipriano Gomes", "Lagolândia", "liderança", "religiosa", "milagre", "1970"],
+      "content": "Benedita Cipriano Gomes, conhecida como Santa Dica, foi uma liderança religiosa e comunitária ligada à formação de Lagolândia, no município de Pirenópolis. A Secretaria Municipal de Educação de Goiânia trabalha sua história como tradição oral e mito feminino. Relatos de ressurreição e curas devem ser atribuídos à crença dos seguidores, não afirmados como acontecimentos médicos comprovados. Morreu em 1970 e foi sepultada em Lagolândia.",
+      "source": "SME de Goiânia — Santa Dica, um mito feminino: https://sme.goiania.go.gov.br/conexaoescola/eaja/lingua-portuguesa-santa-dica-um-mito-feminino/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-parque-pireneus", "title": "Parque Estadual dos Pireneus e águas do Cerrado",
+      "keywords": ["Parque Estadual dos Pireneus", "Pireneus", "pico", "1380", "Cerrado", "Rio das Almas", "Corumbá", "bacias", "natureza", "1987"],
+      "content": "A Semad informa que o Parque Estadual dos Pireneus foi criado em 1987. O Pico dos Pireneus tem altitude de 1.380 metros. A região é um divisor entre as bacias do Tocantins e do Paraná e abriga nascentes dos rios das Almas e Corumbá. Sua vegetação inclui diferentes fisionomias do Cerrado. Isso não confirma acesso, clima ou condições de trilha em tempo real.",
+      "source": "Semad Goiás — Parque Estadual dos Pireneus: https://goias.gov.br/meioambiente/parque-estadual-dos-pirineus-pep/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-apa-pireneus", "title": "APA dos Pireneus e Parque Estadual são unidades distintas",
+      "keywords": ["APA Pireneus", "APA dos Pireneus", "área de proteção ambiental", "Cocalzinho", "Corumbá de Goiás", "parque"],
+      "content": "A Área de Proteção Ambiental dos Pireneus abrange partes de Pirenópolis, Cocalzinho de Goiás e Corumbá de Goiás. É distinta do Parque Estadual dos Pireneus. O portal estadual relaciona sua proteção ao Cerrado, às águas e ao uso sustentável, incluindo a vida das comunidades residentes.",
+      "source": "Parques de Goiás / Semad — APA Pireneus: https://goias.gov.br/parquesdegoias/parque-apa-e-unidade/apa-pireneus/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-joias-prata", "title": "Joias artesanais em prata: Indicação de Procedência",
+      "keywords": ["joias em prata", "joias de prata", "prata", "artesanato", "indicação geográfica", "indicação de procedência", "2019", "INPI"],
+      "content": "O INPI concedeu a Pirenópolis uma Indicação de Procedência para joias artesanais em prata em 9 de julho de 2019, registro BR402017000008-3. Essa certificação se refere ao produto e à sua origem conforme o registro; não significa que toda loja ou qualquer peça vendida na cidade tenha o selo.",
+      "source": "INPI — ficha técnica da IG Pirenópolis: https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/arquivos/fichas-tecnicas-de-indicacoes-geograficas/Pirenpolis.pdf", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-ourivesaria", "title": "Ourivesaria e artesãos da prata",
+      "keywords": ["ourivesaria", "artesãos", "prata", "joalheria", "1970", "hippies"],
+      "content": "O Sebrae Goiás relaciona a formação do polo de joias em prata à chegada de artesãos na década de 1970, que compartilharam o ofício com moradores da região. É uma história de produção artesanal e transmissão de saberes; não deve ser confundida com extração de prata no município.",
+      "source": "Agência Sebrae Goiás — joias de prata de Pirenópolis: https://go.agenciasebrae.com.br/cultura-empreendedora/acafrao-da-regiao-de-mara-rosa-e-joias-de-prata-de-pirenopolis-ganham-destaque-durante-evento-em-gramado/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+    },
+    {
+      "id": "city-ibge-populacao", "title": "População, território e gentílico",
+      "keywords": ["população", "habitantes", "quantos habitantes", "gentílico", "pirenopolino", "área", "IBGE", "censo"],
+      "content": "O IBGE registra 26.690 moradores no Censo de 2022 e uma estimativa de 28.292 habitantes para 2026. São medidas com datas e métodos diferentes; não chame a estimativa de censo. A área territorial informada para 2025 é de 2.200,369 km². O gentílico é pirenopolino.",
+      "source": "IBGE — Cidades e Estados / Pirenópolis, consultado em 13/12/2026: https://www.ibge.gov.br/cidades-e-estados/go/pirenopolis", "checkedAt": "2026-12-13", "validUntil": "2027-03-13"
+    },
+    {
+      "id": "city-prefeito-atual", "title": "Prefeito: referência oficial consultada em dezembro de 2026",
+      "keywords": ["prefeito", "prefeito atual", "Nivaldo", "Nivaldo Melo", "Nivaldo Antônio de Melo", "política", "governo"],
+      "content": "Na consulta de 13 de dezembro de 2026, a ficha de Pirenópolis no IBGE apresenta Nivaldo Antônio de Melo como prefeito, com ano de referência 2025. Responda atribuindo e datando essa informação; não extrapole para partido atual, desempenho, denúncias ou mudanças de mandato que não estejam documentadas nesta base.",
+      "source": "IBGE — Pirenópolis, campo Prefeito [2025], consulta em 13/12/2026: https://www.ibge.gov.br/cidades-e-estados/go/pirenopolis", "checkedAt": "2026-12-13", "validUntil": "2026-12-20"
+    },
+    {
+      "id": "city-governo-municipal", "title": "Gabinete do Prefeito e informação pública",
+      "keywords": ["Gabinete do Prefeito", "prefeitura", "administração", "política", "governo", "câmara municipal", "legislativo", "vereadores"],
+      "content": "A página do Gabinete do Prefeito apresenta atribuições baseadas na Lei Municipal 1036/2025: apoio ao chefe do Executivo, articulação com o Legislativo, planejamento e atendimento institucional. Essa página permite explicar funções do gabinete, mas não lista nesta síntese os vereadores, votos, projetos ou o primeiro prefeito da cidade. Esses detalhes exigem a fonte específica.",
+      "source": "Prefeitura — Gabinete do Prefeito: https://pirenopolis.go.gov.br/estrutura/gabinete-do-prefeito/", "checkedAt": "2026-12-13", "validUntil": "2027-03-13"
+    }
+  ]
+}

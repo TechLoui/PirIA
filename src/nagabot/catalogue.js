@@ -2,6 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { safePublicTenantLogo } from './tenant-branding-view.js';
 import { isIP } from 'node:net';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
+import {commercialAccess} from './commercial-access.js';
 
 export const BUSINESS_CATEGORIES = Object.freeze([
   { id: 'hospedagem', label: 'Pousadas e hotéis' },
@@ -121,7 +122,7 @@ export function publicBusiness(business, partnership = null) {
   const logo = isPartner ? safePublicTenantLogo(partnership.logo, business.tenantId) : null;
   return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), ...(typeof business.visitorInfo === 'string' ? { visitorInfo: business.visitorInfo } : {}), photos,
     verificationStatus: business.verificationStatus ?? (business.verifiedAt ? 'documented' : 'unverified'),
-    isPartner, isFeatured: isPartner && partnership.isFeatured === true, ...(logo ? { logo } : {}),
+    isPartner, isFeatured: isPartner && partnership.isFeatured === true, ...(logo ? { logo } : {}), ...(partnership?.commercialVisibleUntil?{commercialVisibleUntil:partnership.commercialVisibleUntil}:{}),
     bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
 }
 
@@ -136,7 +137,7 @@ export async function loadBundledBusinesses(path = new URL('../../data/pirenopol
 }
 
 const fold = text => text.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLocaleLowerCase('pt-BR');
-export function createCatalogueService({ repository, seed, loadSeed = loadBundledBusinesses, now = Date.now, cacheMs = 60000 }) {
+export function createCatalogueService({ repository, seed, loadSeed = loadBundledBusinesses, now = Date.now, cacheMs = 60000, commercialOnly = false }) {
   let basePromise, cache, inFlight, generation = 0, partnerCache, partnerFlight;
   const readPartners = async () => {
     if (partnerCache && now() - partnerCache.at < cacheMs) return partnerCache.records;
@@ -144,16 +145,21 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     const request = (async () => {
       let records = new Map();
       try {
-        const rows = typeof repository.listPublicPartners === 'function' ? await repository.listPublicPartners() : [];
+        const rows = commercialOnly ? await repository.listPublicCommercialAccess?.() : typeof repository.listPublicPartners === 'function' ? await repository.listPublicPartners() : [];
         if (!Array.isArray(rows) || rows.length > 500) throw new Error('invalid_public_partners');
         records = new Map(rows.filter(row => plain(row) && typeof row.tenantId === 'string' && /^[A-Za-z0-9_-]{1,128}$/.test(row.tenantId) && row.partnerStatus === 'active')
-          .map(row => [row.tenantId, { partnerStatus: 'active', isFeatured: row.isFeatured === true, logo: safePublicTenantLogo(row.logo, row.tenantId) }]));
+          .map(row => [row.tenantId, { partnerStatus: 'active', isFeatured: row.isFeatured === true, logo: safePublicTenantLogo(row.logo, row.tenantId), ...(commercialOnly?{commercial:row}:{} ) }]));
       } catch { /* A missing CRM snapshot cannot promote an unconfirmed business. */ }
       partnerCache = { at: now(), records };
       return records;
     })();
     partnerFlight = request;
     try { return await request; } finally { if (partnerFlight === request) partnerFlight = undefined; }
+  };
+  const eligible = (business, partners) => !commercialOnly || commercialAccess(partners.get(business.tenantId)?.commercial,now()).visibleUntil !== null;
+  const publicView = (business, partners) => {
+    const partner=partners.get(business.tenantId);
+    return publicBusiness(business,partner&&commercialOnly?{...partner,commercialVisibleUntil:commercialAccess(partner.commercial,now()).visibleUntil}:partner);
   };
   const loadBase = () => basePromise ??= Promise.resolve(seed ?? loadSeed()).then(records => records.map(value => normalizeBusiness(value, value.id)));
   const read = async () => {
@@ -185,10 +191,10 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     const status = query.publicationStatus || '';
     if (privateView && !['', 'draft', 'published', 'archived'].includes(status)) throw bad('Situação inválida.');
     const partners = privateView ? null : await readPartners();
-    const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published' && (!partnersOnly || partners.has(value.tenantId)));
+    const all = (await read()).filter(value => privateView ? !status || value.publicationStatus === status : value.publicationStatus === 'published' && eligible(value,partners) && (!partnersOnly || partners.has(value.tenantId)));
     const terms = fold(q).split(/\s+/).filter(Boolean);
     const matching = all.filter(value => (!category || value.category === category) && terms.every(term => fold([value.name, value.summary, value.address, value.visitorInfo || '', ...value.tags].join(' ')).includes(term)));
-    return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicBusiness(value, partners.get(value.tenantId))), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
+    return { businesses: matching.slice((page - 1) * pageSize, page * pageSize).map(value => privateView ? structuredClone(value) : publicView(value,partners)), total: matching.length, page, pageSize, pages: Math.ceil(matching.length / pageSize), categories: BUSINESS_CATEGORIES.map(item => ({ ...item, count: all.filter(value => value.category === item.id).length })) };
   };
   return {
     invalidate() { generation++; cache = undefined; inFlight = undefined; partnerCache = undefined; partnerFlight = undefined; },
@@ -197,14 +203,14 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
     // entire city once for each pagination page. This is not an HTTP endpoint.
     async listPublicSnapshot() {
       const [records, partners] = await Promise.all([read(), readPartners()]);
-      return records.filter(value => value.publicationStatus === 'published').map(value => publicBusiness(value, partners.get(value.tenantId)));
+      return records.filter(value => value.publicationStatus === 'published' && eligible(value,partners)).map(value => publicView(value,partners));
     },
     async getPublic(id) {
       assertId(id, 'Empresa');
       const record = (await read()).find(value => value.id === id && value.publicationStatus === 'published');
       if (!record) return null;
       const partners = await readPartners();
-      return publicBusiness(record, partners.get(record.tenantId));
+      return eligible(record,partners)?publicView(record,partners):null;
     },
     // Partner highlights and the full public city directory have separate routes.
     listPartners: query => list(query, false, true),

@@ -130,7 +130,10 @@
         notes: el('textarea', { rows: 5, maxLength: 2000, value: profile.notes || '', placeholder: 'Contexto da conversa, necessidades do cliente e próximo passo.' }),
         partnerStatus: select([['inactive', 'Sem parceria ativa'], ['active', 'Parceiro ativo']], profile.partnerStatus || 'inactive'),
         isFeatured: el('input', { type: 'checkbox', checked: profile.isFeatured === true && profile.partnerStatus === 'active' }),
-        paymentMethod: select(paymentMethods, profile.paymentMethod || 'not_defined')
+        paymentMethod: select(paymentMethods, profile.paymentMethod || 'not_defined'),
+        startTrial:el('input',{type:'checkbox',disabled:Boolean(profile.trialStartedAt)}),
+        commercialPaidUntil:el('input',{type:'date',value:profile.commercialPaidUntil||'',min:'2000-01-01',max:'2099-12-31'}),
+        commercialPaymentNote:el('textarea',{rows:2,maxLength:500,value:profile.commercialPaymentNote||'',placeholder:'Referência do pagamento já conferido pela administração.'})
       };
       const savedAddress = profile.billingAddress && typeof profile.billingAddress === 'object' ? profile.billingAddress : {};
       const addressControls = Object.fromEntries([
@@ -183,9 +186,13 @@
       controls.personType.addEventListener('change', updateOffer); updateOffer();
       const commercial = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Defina o momento da relação e o próximo passo da conversa.'), field('Etapa do relacionamento', controls.stage), field('Próximo contato', controls.nextContactDate, 'Deixe em branco se ainda não houver uma data combinada.'), field('Data de adesão (opcional)', controls.commercialStartDate, 'A revisão comercial será marcada para 12 meses depois. Preencha somente quando a adesão estiver definida.'), offer, field('Notas internas', controls.notes, 'Registre apenas o necessário para acompanhar o relacionamento.'));
       const partnershipPanel = el('div', { class: 'stack' }, el('p', { class: 'crm-step-intro' }, 'Organize a parceria e a preferência de pagamento.'), field('Situação da parceria', controls.partnerStatus), el('label', { class: 'crm-checkbox crm-featured-choice' }, controls.isFeatured, el('span', {}, el('strong', {}, 'Destacar na página inicial'), el('small', {}, 'Disponível para parceiros ativos.'))), field('Forma de pagamento preferida', controls.paymentMethod), el('div', { class: 'crm-billing-note' }, el('strong', {}, 'Este cadastro não gera cobrança.'), el('p', {}, 'Boleto, Pix e cartão são preferências. Gerencie o plano, a assinatura e os vencimentos na área Financeiro.')));
+      partnershipPanel.append(el('div',{class:'crm-billing-note'},el('strong',{},'Visibilidade no guia e na PirIA'),el('p',{},'Aparece durante os 15 dias de teste ou enquanto o pagamento estiver válido. Ativar a parceria não comprova pagamento.'),profile.trialStartedAt?el('p',{},'Teste iniciado em '+new Date(profile.trialStartedAt).toLocaleDateString('pt-BR')+' · termina em '+new Date(profile.trialEndsAt).toLocaleString('pt-BR')):field('Iniciar teste de 15 dias',controls.startTrial,'Exige cliente ativo, parceria ativa e perfil revisado publicado. O teste pode ser concedido uma única vez.'),field('Pagamento conferido até',controls.commercialPaidUntil,'Preencha somente após conferir o pagamento. Não gera cobrança nem modifica a assinatura.'),field('Referência da conferência',controls.commercialPaymentNote)));
       const form = dialog.guidedForm([{ label: 'Cadastro', panel: identity }, { label: 'Endereço de cobrança', panel: address }, { label: 'Comercial', panel: commercial }, { label: 'Parceria', panel: partnershipPanel }], 'Salvar relacionamento', async () => {
         const data = Object.fromEntries(['personType', 'legalName', 'contactName', 'email', 'phone', 'stage', 'nextContactDate', 'commercialStartDate', 'notes', 'partnerStatus', 'paymentMethod'].map(key => [key, controls[key].value.trim()]));
         data.isFeatured = controls.partnerStatus.value === 'active' && controls.isFeatured.checked;
+        if(controls.startTrial.checked&&!controls.startTrial.disabled)data.startTrial=true;
+        data.commercialPaidUntil=controls.commercialPaidUntil.value;
+        data.commercialPaymentNote=controls.commercialPaymentNote.value.trim();
         const billingAddress = addressValues();
         if (JSON.stringify(billingAddress) !== initialAddress) data.billingAddress = billingAddress;
         if (controls.removeDocument.checked) data.document = '';

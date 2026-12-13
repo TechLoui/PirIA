@@ -225,7 +225,7 @@ test('HTTP serves sanitized public catalogue without login, with protected edito
   const origin = `http://127.0.0.1:${server.address().port}`;
   const publicResult = await fetch(origin + '/api/piria/catalogue'); assert.equal(publicResult.status, 200); assert.equal((await publicResult.json()).total, 0);
   const directoryResult = await fetch(origin + '/api/piria/directory'); assert.equal(directoryResult.status, 200);
-  const directory = await directoryResult.json(); assert.equal(directory.total, 1); assert.equal(directory.businesses[0].isPartner, false);
+  const directory = await directoryResult.json(); assert.equal(directory.total, 0,'Published companies without a trial or payment stay private');
   assert.ok(!JSON.stringify(directory).includes('tenantId')); assert.ok(!JSON.stringify(directory).includes('internalNotes'));
   assert.equal((await fetch(origin + '/api/piria/directory?publicationStatus=draft')).status, 422);
   const explore = await fetch(origin + '/explorar'); assert.equal(explore.status, 200); assert.ok(explore.headers.get('content-type').includes('text/html'));

@@ -16,7 +16,7 @@ function answerText(result,message='',previousSources=[]) {
   const links = [];
   for (const row of (result.knowledgeSources || []).slice(0, 4)) {
     const source = clean(row.source, 500);
-    if (source) links.push(`${clean(row.title, 180)} — ${source}${row.id ? '\nRef.: ' + clean(row.id, 128) : ''}`);
+    if (source) links.push(`${clean(row.title, 180)} — ${source}${row.id&&!row.id.startsWith('city-') ? '\nRef.: ' + clean(row.id, 128) : ''}`);
   }
   for (const row of (result.sources || []).filter(row=>!result.focusedBusinessId||row.id===result.focusedBusinessId).slice(0, 3)) {
     let booking = safeUrl(row.booking?.reservationUrl);
@@ -147,6 +147,8 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     await turn.start();if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
     let reply = routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
+    state.sources=(state.sources||[]).filter(row=>!row.commercialVisibleUntil||Date.parse(row.commercialVisibleUntil)>now());
+    if(state.focusedBusinessId&&!state.sources.some(row=>row.id===state.focusedBusinessId)){state.focusedBusinessId=undefined;state.availability=undefined;state.choiceIntent=undefined;state.pending=undefined;remember(phone,state);}
     if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }
     if (routed.route === 'conversation' && !reply && intent.forget) {
       delete state.origin; delete state.originAt; delete state.pending;

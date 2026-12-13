@@ -17,6 +17,7 @@ function directory(): string {
     mkdir($path, 0700); $directories[] = $path; return $path;
 }
 function business(string $id = 'cafe-serra', array $changes = []): array {
+    $changes = array_replace(['commercialVisibleUntil'=>'2099-12-31T23:59:59.999Z'],$changes);
     return array_replace(['id'=>$id,'name'=>'Café da Serra','category'=>'gastronomia','summary'=>'Café artesanal em Pirenópolis com vista para a serra.','address'=>'Rua Aurora, 10','city'=>'Pirenópolis','state'=>'GO','website'=>'https://example.org/cafe','instagram'=>'https://www.instagram.com/example/','phone'=>'(62) 99999-0000','whatsapp'=>'+55 62 99999-0000','mapsUrl'=>'https://maps.app.goo.gl/Example123','location'=>null,'googlePlaceId'=>'','verifiedAt'=>'2026-12-03','partner'=>false,'isPartner'=>true,'isFeatured'=>false,'bookingBenefit'=>false,'tags'=>['Café artesanal'],'sources'=>[['url'=>'https://example.org/','title'=>'Site próprio','checkedAt'=>'2026-12-03']],'photos'=>[]],$changes);
 }
 function response(array $businesses, int $page = 1, ?int $total = null): array {
@@ -24,6 +25,10 @@ function response(array $businesses, int $page = 1, ?int $total = null): array {
     return ['status'=>200,'type'=>'application/json; charset=utf-8','body'=>json_encode(['businesses'=>$businesses,'total'=>$total,'page'=>$page,'pageSize'=>100,'pages'=>(int)ceil($total/100)],JSON_THROW_ON_ERROR)];
 }
 try {
+    $trialNow=strtotime('2026-12-28T18:00:00Z');
+    $trialGateway=new CatalogueGateway(directory(),static fn():array=>response([business('expired',['commercialVisibleUntil'=>'2026-12-28T18:00:00.000Z']),business('paid',['commercialVisibleUntil'=>'2027-01-01T03:00:00.000Z']),business('legacy',['commercialVisibleUntil'=>''])]),static function()use(&$trialNow):int{return $trialNow;});
+    expect(array_column($trialGateway->query([])['payload']['businesses'],'id')===['paid'],'Teste expirado ou legado sem situação comercial continuou público.');
+    $trialNow=strtotime('2027-01-01T03:00:00Z');expect($trialGateway->query([])['payload']['total']===0,'O cache prolongou a visibilidade comercial expirada.');$tests++;
     $featuredRows = [business('regular-a'), business('featured-b', ['isFeatured'=>true]), business('regular-c'), business('featured-d', ['isFeatured'=>true])];
     $featuredGateway = new CatalogueGateway(directory(), static fn():array=>response($featuredRows));
     $featuredIds = array_column($featuredGateway->query([])['payload']['businesses'], 'id');

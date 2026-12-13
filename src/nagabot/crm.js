@@ -1,7 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
+import {COMMERCIAL_TRIAL_DAYS,commercialAccess,commercialDate} from './commercial-access.js';
 
-const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'billingAddress', 'commercialStartDate'];
+const fields = ['personType', 'legalName', 'document', 'contactName', 'email', 'phone', 'stage', 'partnerStatus', 'isFeatured', 'paymentMethod', 'nextContactDate', 'notes', 'billingAddress', 'commercialStartDate', 'startTrial', 'commercialPaidUntil', 'commercialPaymentNote'];
 const stages = ['lead', 'contacted', 'proposal', 'active', 'paused'];
 const plain = value => value && typeof value === 'object' && !Array.isArray(value) && Object.getPrototypeOf(value) === Object.prototype;
 const invalid = message => failure(message, 'invalid_crm_profile');
@@ -57,13 +58,14 @@ function validDocument(value, personType) {
 }
 
 const defaults = tenant => ({ id: tenant.id, tenantId: tenant.id, personType: 'pj', legalName: tenant.name || '', contactName: '', email: '', phone: '', stage: 'lead', partnerStatus: 'inactive', isFeatured: false, paymentMethod: 'not_defined', nextContactDate: '', notes: '', commercialStartDate: '', billingAddress: emptyAddress(), documentMasked: '', documentVersion: '', sealedDocument: null, createdAt: '', updatedAt: '' });
-const output = (value, tenant, at) => Object.fromEntries(Object.entries({
+const output = (value, tenant, at, subscription) => Object.fromEntries(Object.entries({
   id: tenant.id, tenantId: tenant.id, tenantName: tenant.name || '', personType: value.personType,
   legalName: value.legalName, documentMasked: value.documentMasked, documentConfigured: Boolean(value.sealedDocument),
   contactName: value.contactName, email: value.email, phone: value.phone, stage: value.stage,
   partnerStatus: value.partnerStatus, isFeatured: value.isFeatured, paymentMethod: value.paymentMethod,
   nextContactDate: value.nextContactDate, notes: value.notes, billingAddress: value.billingAddress ? normalizeCrmBillingAddress(value.billingAddress) : emptyAddress(), updatedAt: value.updatedAt,
   commercialStartDate: value.commercialStartDate || '', commercialTerms: crmCommercialTerms(value.personType, value.commercialStartDate || '', at),
+  trialStartedAt:value.trialStartedAt||'',trialEndsAt:value.trialEndsAt||'',trialDays:COMMERCIAL_TRIAL_DAYS,commercialPaidUntil:value.commercialPaidUntil||'',commercialPaymentNote:value.commercialPaymentNote||'',commercialAccess:commercialAccess({...value,subscription},at),
 }));
 
 export function createTenantCrmService({ repository, vault, now = Date.now }) {
@@ -75,10 +77,11 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
   return {
     async listAdmin(actor) {
       await admin(actor); storage();
-      const [tenants, stored] = await Promise.all([repository.listTenants(), repository.listTenantCrm()]);
+      const [tenants, stored, subscriptions] = await Promise.all([repository.listTenants(), repository.listTenantCrm(),repository.listPlatformSubscriptions?.()||[]]);
       if (tenants.length > 500 || stored.length > 500) throw failure('Este volume exige paginação antes da consulta.', 'PAGINATION_REQUIRED', 503);
       const byId = new Map(stored.map(profile => [profile.tenantId, profile]));
-      const profiles = tenants.map(tenant => output(byId.get(tenant.id) || defaults(tenant), tenant, now())).sort((a, b) => a.tenantName.localeCompare(b.tenantName, 'pt-BR') || a.tenantId.localeCompare(b.tenantId));
+      const payments=new Map(subscriptions.map(value=>[value.tenantId,value]));
+      const profiles = tenants.map(tenant => output(byId.get(tenant.id) || defaults(tenant), tenant, now(),payments.get(tenant.id))).sort((a, b) => a.tenantName.localeCompare(b.tenantName, 'pt-BR') || a.tenantId.localeCompare(b.tenantId));
       return { profiles, commercialPolicy: { ...CRM_COMMERCIAL_POLICY }, summary: {
         total: profiles.length, configured: profiles.filter(profile => profile.updatedAt).length,
         activePartners: profiles.filter(profile => profile.partnerStatus === 'active').length,
@@ -88,7 +91,7 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
     },
     async getAdmin(actor, tenantId) {
       await admin(actor); storage(); const tenant = await tenantFor(tenantId);
-      return output(await repository.getTenantCrm(tenantId) || defaults(tenant), tenant, now());
+      return output(await repository.getTenantCrm(tenantId) || defaults(tenant), tenant, now(),await repository.getPlatformSubscription?.(tenantId));
     },
     async saveAdmin(actor, tenantId, raw) {
       const user = await admin(actor); storage(); const tenant = await tenantFor(tenantId);
@@ -111,6 +114,15 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
         }
         if (raw.stage !== undefined) next.stage = choice(raw.stage, stages, 'etapa');
         if (raw.partnerStatus !== undefined) next.partnerStatus = choice(raw.partnerStatus, ['inactive', 'active'], 'parceria');
+        if(raw.startTrial!==undefined&&typeof raw.startTrial!=='boolean')throw invalid('Confirme o início da demonstração.');
+        if(raw.startTrial===true){
+          if(current.trialStartedAt)throw invalid('Esta empresa já recebeu o teste de 15 dias. O prazo não pode ser reiniciado.');
+          if(next.partnerStatus!=='active'||tenant.status!=='active'||tenant.businessProfile?.status!=='published')throw invalid('Ative a parceria e publique o perfil revisado antes de iniciar o teste.');
+          next.trialStartedAt=at;next.trialEndsAt=new Date(Date.parse(at)+COMMERCIAL_TRIAL_DAYS*86400000).toISOString();
+        }
+        if(raw.commercialPaidUntil!==undefined){if(raw.commercialPaidUntil!==''&&!commercialDate(raw.commercialPaidUntil))throw invalid('Informe a data até a qual o pagamento foi conferido.');next.commercialPaidUntil=raw.commercialPaidUntil;}
+        if(raw.commercialPaymentNote!==undefined)next.commercialPaymentNote=text(raw.commercialPaymentNote,'comprovação administrativa do pagamento',500);
+        if(next.commercialPaidUntil&&!next.commercialPaymentNote?.trim())throw invalid('Registre a referência do pagamento conferido. Marcar parceria ativa não comprova pagamento.');
         if (raw.isFeatured !== undefined) { if (typeof raw.isFeatured !== 'boolean') throw invalid('Confira a opção de destaque.'); next.isFeatured = raw.isFeatured; }
         if (next.isFeatured && next.partnerStatus !== 'active') throw invalid('O destaque exige uma parceria ativa aprovada comercialmente.');
         if (raw.paymentMethod !== undefined) next.paymentMethod = choice(raw.paymentMethod, ['boleto', 'pix', 'credit_card', 'not_defined'], 'preferência de pagamento');
@@ -133,7 +145,7 @@ export function createTenantCrmService({ repository, vault, now = Date.now }) {
         return { ...next, createdAt: current.createdAt || at, updatedAt: at, updatedBy: user.uid };
       });
       await repository.appendAudit({ actorUid: user.uid, tenantId, action: 'tenant.crm_saved', at });
-      return output(saved, tenant, now());
+      return output(saved, tenant, now(),await repository.getPlatformSubscription?.(tenantId));
     },
   };
 }

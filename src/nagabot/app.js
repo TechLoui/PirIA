@@ -36,6 +36,7 @@ import { createTenantPublicationService } from './tenant-publication.js';
 import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
+import { createCityKnowledge } from './city-knowledge.js';
 import { createPartnerManagementService } from './partner-management.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
 import {createAgentTestPages,DEFAULT_AGENT_TEST_PAGE_URL} from './agent-test-pages.js';
@@ -57,7 +58,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const bridge = createHostingerBridge({ key: bridgeKey, required: bridgeRequired, publicUrl });
   app.use(bridge.middleware);
   const service = createNagabotService({ repository, vault, adapters, publicUrl });
-  const catalogue = createCatalogueService({ ...catalogueOptions, repository });
+  const catalogue = createCatalogueService({ commercialOnly:publicChatOptions.demo!==true, ...catalogueOptions, repository });
   const catalogueTriage = createCatalogueTriageService({ ...triageOptions, repository, catalogue });
   const experiences=createVagafogoService({repository});
   const serraConnection=createSerraConnectionService({repository,env:publicChatOptions.env||process.env});
@@ -67,7 +68,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
   const partnerMetrics = createPartnerMetricsService({ repository });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: ambassadors, metrics: partnerMetrics, integrationContent:tenantPms });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -149,7 +150,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.put('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.saveAdmin(req.actor, req.params.id, req.body) })));
   api.post('/admin/crm/prospects/:id/contacts', run(async (req, res) => res.json({ prospect: await crmProspects.registerContactAdmin(req.actor, req.params.id, req.body) })));
   api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
-  api.put('/admin/tenants/:id/crm', run(async (req, res) => { const profile = await crm.saveAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); res.json({ profile }); }));
+  api.put('/admin/tenants/:id/crm', run(async (req, res) => { const profile = await crm.saveAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); publicChat.invalidate(); res.json({ profile }); }));
   api.get('/admin/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor))));
   api.post('/admin/tenants/:id/boletos/:boletoId/sync', run(async (req, res) => { if (Object.keys(req.body || {}).length) return res.status(422).json({ code: 'INVALID_INPUT', error: 'A consulta não recebe dados adicionais.' }); res.json({ boleto: await boletoReconciliation.syncAdmin(req.actor, req.params.id, req.params.boletoId) }); }));
   api.get('/admin/registration-invites', run(async (req, res) => res.json(await registrations.listAdmin(req.actor))));
