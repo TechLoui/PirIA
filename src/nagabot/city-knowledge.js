@@ -8,10 +8,10 @@ const day = timestamp => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/S
 const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
 const project = ({ id, title, content, source, validUntil }) => ({ id, title, content, source, validUntil });
 
-/** Versioned editorial references plus freshly approved ambassador contributions.
- * No browsing of visitor URLs, background training or commercial publication.
+/** Editorial references, freshly approved ambassador contributions and bounded
+ * sourced research. No visitor URLs, model training or commercial publication.
  */
-export function createCityKnowledge({ ambassadors, records = seed.records, now = Date.now } = {}) {
+export function createCityKnowledge({ ambassadors, research, records = seed.records, now = Date.now } = {}) {
   const ids = new Set();
   for (const row of records) {
     if (!row || !/^city-[a-z0-9-]{1,100}$/.test(row.id) || ids.has(row.id) || typeof row.title !== 'string' || !row.title || typeof row.content !== 'string' || !row.content || row.content.length > 3000 || !Array.isArray(row.keywords) || row.keywords.some(word => typeof word !== 'string' || !word.trim()) || typeof row.source !== 'string' || row.source.length > 500 || !row.source.includes('https://') || !validDate(row.checkedAt) || !validDate(row.validUntil) || row.checkedAt > row.validUntil) throw new Error('CITY_KNOWLEDGE_INVALID');
@@ -19,12 +19,15 @@ export function createCityKnowledge({ ambassadors, records = seed.records, now =
   }
   const references = structuredClone(records);
   return {
+    ...(research?.available ? { research: raw => research.research(raw), needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
     async publicKnowledge({ query = '', limit = 4 } = {}) {
       if (typeof query !== 'string' || query.length > 1000 || !Number.isInteger(limit) || limit < 1 || limit > 4) throw new Error('CITY_KNOWLEDGE_INPUT_INVALID');
       const today = day(now()), queryFold = fold(query), words = terms(query);
       // Every call re-reads approval, revocation and expiry from the owning store.
       const contributed = typeof ambassadors?.publicKnowledge === 'function' ? await ambassadors.publicKnowledge({ query, limit, now: now() }) : [];
       if (!Array.isArray(contributed) || contributed.length > limit) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
+      const learned = typeof research?.publicKnowledge === 'function' ? await research.publicKnowledge({query,limit:Math.min(2,limit)}) : [];
+      if (!Array.isArray(learned) || learned.length > Math.min(2,limit)) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
       const generic = /\b(?:historia|origem|cultura|curiosidades|tradicoes)\b/.test(queryFold) && /\b(?:piri|pirenopolis|cidade)\b/.test(queryFold);
       const score = row => {
         const titleWords = terms(row.title), keys = row.keywords.map(fold);
@@ -36,7 +39,7 @@ export function createCityKnowledge({ ambassadors, records = seed.records, now =
       const curated=ranked.filter(value=>value.score>=(ranked[0]?.score||0)*.2);
       // A relevant local contribution retains a slot; it never changes a
       // researched reference in place. The prompt can surface disagreement.
-      const result = curated.slice(0, Math.max(0, limit - Math.min(contributed.length, 1))).map(({ row }) => project(row));
+      const result = [...learned, ...curated.slice(0, Math.max(0, limit - Math.min(contributed.length, 1)-learned.length)).map(({ row }) => project(row))];
       for (const row of contributed) if (result.length < limit && !result.some(value => value.id === row.id) && validDate(row.validUntil) && row.validUntil >= today) result.push(row);
       return result;
     },

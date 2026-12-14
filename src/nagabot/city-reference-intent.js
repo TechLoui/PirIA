@@ -2,7 +2,9 @@ const fold = value => String(value || '').normalize('NFD').replace(/\p{Diacritic
 const commercial = /\b(?:reservar|hospedar|hospedagem|pousadas?|hoteis?|hotel|tarifas?|diarias?|comprar|lojas?|restaurantes?|cancelamento|reembolso|checkin|checkout)\b|\bonde (?:ficar|comer|almocar|jantar)\b|\b(?:indique|recomende|procuro|busco)\b/;
 const citySubject = /\b(?:cavalhadas?|mascarados?|cucurucus?|festa do divino|pentecostes|matutina|meiapontense|meyapontense|meia ponte|jarbas (?:jayme|jaime)|veiga valle|santa dica|benedita cipriano|elder rocha|esboco historico|familias (?:pirenopolinas|tradicionais)|tombamento|prefeitos?|vereadores?|camara municipal|politica|gentilico|populacao|quantos habitantes|pedra de pirenopolis|quartzito|indicacao geografica|joias (?:de|em) prata|igreja matriz|igreja do (?:carmo|bonfim)|cine pireneus|teatro sebastiao|casa de camara|parque estadual dos pireneus|apa (?:dos )?pireneus|lagolandia)\b/;
 const cityHistory = /\b(?:historia|origem|fundacao|fundou|fundada|surgiu|nome|cultura|tradicoes|patrimonio|livros?|bibliografia|curiosidades)\b.*\b(?:piri|pirenopolis|cidade)\b|\b(?:piri|pirenopolis)\b.*\b(?:historia|origem|cultura|fundada|nome|livros?|tradicoes|patrimonio)\b|\bquem fundou\b/;
-const direct = value => !commercial.test(value) && (citySubject.test(value) || cityHistory.test(value));
+const localQuestion = value => /\b(?:piri|pirenopolis)\b/.test(value);
+const discovery = /\b(?:cachoeiras?|trilhas?|passeios?|experiencias?|roteiros?|lugares|visitar|passear|fazer|comer|bares?|cafes?|servicos?|artesanato|estacionamento)\b/;
+const direct = value => !commercial.test(value) && (citySubject.test(value) || cityHistory.test(value) || localQuestion(value) && !discovery.test(value) && /\b(?:quem|quando|como|porque|por que|qual|quais|onde|o que|conte|explique|pesquise|rio|cerrado|museu|romaria|patrimonio)\b/.test(value));
 
 // Only visitor turns supply context. Assistant prose cannot establish facts or
 // turn an unrelated date/guest count into a history question.

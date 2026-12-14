@@ -8,6 +8,7 @@ import { createMemoryProfileAiRevisions, createFirestoreProfileAiRevisions } fro
 import { createMemoryTenantAccessRecords, createFirestoreTenantAccessRecords } from './tenant-access-records.js';
 import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecords } from './catalogue-triage-records.js';
 import { createMemoryAmbassadorRecords, createFirestoreAmbassadorRecords } from './ambassador-records.js';
+import { createMemoryCityResearchRecords, createFirestoreCityResearchRecords } from './city-research-records.js';
 import { createMemoryPartnerManagementRecords, createFirestorePartnerManagementRecords } from './partner-management-records.js';
 import {commercialDate,COMMERCIAL_TRIAL_DAYS} from './commercial-access.js';
 
@@ -260,6 +261,7 @@ export function createMemoryRepository() {
     ...platformRecords,
     ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
     ...createMemoryAmbassadorRecords({ serial, users }),
+    ...createMemoryCityResearchRecords({ serial, users }),
     ...createMemoryPartnerManagementRecords({ serial, users, tenants, businesses, tenantCrm }),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
@@ -397,6 +399,7 @@ export function createFirestoreRepository(db) {
     ...createFirestorePlatformRecords({ db, root, record, validId, tenantRecord, userRecord, crmRecord }),
     ...createFirestoreCatalogueTriageRecords({ db, root }),
     ...createFirestoreAmbassadorRecords({ db, root }),
+    ...createFirestoreCityResearchRecords({ db, root }),
     ...createFirestorePartnerManagementRecords({ db, root }),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),

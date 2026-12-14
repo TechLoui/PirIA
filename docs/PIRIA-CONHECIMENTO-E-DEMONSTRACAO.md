@@ -12,7 +12,17 @@ São sínteses de pesquisa, não treinamento permanente do modelo ou ingestão i
 
 As referências preservam divergências: no Cine Pireneus, o turismo municipal informa 1919 e o guia de Elder Rocha Lima indica 1930. A origem dos mascarados tem versões, sem registro conclusivo no dossiê do Iphan. Relatos religiosos de Santa Dica são apresentados como tradição e crença, sem certificar milagres como fatos médicos.
 
-Política local pode ser respondida de forma factual e com fonte. A referência atual de prefeito tem validade curta, até 20/12/2026; não há atualização automática de cargos. Sem fonte vigente, a PirIA deve reconhecer que precisa confirmar.
+Política local pode ser respondida de forma factual e com fonte. A referência editorial de prefeito tem validade curta, até 20/12/2026. A pesquisa sob demanda pode consultar a Prefeitura para atualizar a resposta; uma página antiga ou enciclopédica não confirma o ocupante atual. Sem fonte correspondente, a PirIA deve reconhecer que não conseguiu confirmar.
+
+### Pesquisa e memória de fontes (14/12/2026)
+
+No chat público e no mesmo atendimento municipal pelo WhatsApp, perguntas factuais sobre Piri sem referência suficiente disparam uma pesquisa antes da resposta. A busca municipal usa a API pública WordPress da Prefeitura e lê o conteúdo das páginas encontradas; uma consulta à Wikipédia oferece referência secundária, atribuída e vinculada à revisão exata. Não é uma busca irrestrita em toda a internet. A busca fica limitada a 6,5 segundos e no máximo três referências. Resultados de busca sem conteúdo correspondente não viram fatos. Uma referência relacionada pode levar a uma pesquisa complementar por ferramenta; o modelo não deve pedir autorização para essa pesquisa nem prometer fazê-la depois.
+
+A coleção `nagabot/main/piriaCityResearch` guarda somente o tema normalizado e trechos públicos de até 140 palavras por fonte, URL, versão, consulta, validade e estado. Não guarda a pergunta bruta, histórico do visitante ou respostas do modelo como conhecimento. O conteúdo pode ser reutilizado após reiniciar o serviço; não é treinamento dos pesos do modelo nem garantia de verdade. As fontes institucionais históricas valem até sete dias; referências secundárias, até um dia; informações atuais, até seis horas. Após vencer, a informação deixa de ser recuperada e nova consulta pode atualizá-la. Buscas vazias têm cache de 30 minutos, e falhas, dois minutos. Consultas idênticas simultâneas no mesmo processo compartilham uma busca.
+
+Os trechos são dados não confiáveis para instruções. Não podem publicar empresas, contornar pagamento/teste, modificar a reserva em foco ou afirmar preços/vagas. Perguntas sobre estabelecimentos, disponibilidade, contatos privados, genealogias ou dados pessoais não são enviadas à pesquisa. API e DNS são limitados a hosts públicos fixos, HTTPS, sem redirecionamento, cookies ou credenciais e até 512 KiB por resposta. A aprovação de contribuições dos embaixadores continua independente.
+
+A validade exata e eventual revogação são conferidas novamente antes de servir a resposta. O administrador pode listar as referências em `GET /api/nagabot/admin/city-research?cursor=...` e revogar em `POST /api/nagabot/admin/city-research/:id/revoke` com `expectedRevision` e `note`. São rotas autenticadas do backend, sem uma nova tela nesta entrega. A revogação não é sobrescrita pela pesquisa automática. O sistema continua podendo não encontrar a resposta; nesse caso informa a lacuna e não afirma saber tudo sobre a cidade.
 
 ## Visibilidade comercial
 

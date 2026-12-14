@@ -37,6 +37,7 @@ import { createHostingerBridge } from './hostinger-bridge.js';
 import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
 import { createCityKnowledge } from './city-knowledge.js';
+import { createCityResearch } from './city-research.js';
 import { createPartnerManagementService } from './partner-management.js';
 import {createMerchantOnboarding} from './merchant-onboarding.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
@@ -68,8 +69,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const inlineBooking=createSerraInlineBooking({repository,env:publicChatOptions.env||process.env});
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
+  const cityResearch = createCityResearch({repository,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
   const partnerMetrics = createPartnerMetricsService({ repository });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -169,6 +171,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.get('/admin/ambassadors', run(async (req, res) => res.json(await ambassadors.listAdmin(req.actor))));
   api.post('/admin/ambassadors', run(async (req, res) => res.json(await ambassadors.saveAdmin(req.actor, req.body))));
   api.post('/admin/ambassadors/contributions/:id/review', run(async (req, res) => res.json(await ambassadors.reviewAdmin(req.actor, req.params.id, req.body))));
+  api.get('/admin/city-research', run(async (req, res) => res.json(await cityResearch.listAdmin(req.actor,req.query))));
+  api.post('/admin/city-research/:id/revoke', run(async (req, res) => res.json(await cityResearch.revokeAdmin(req.actor,req.params.id,req.body))));
   api.get('/admin/communications/state', run(async (req, res) => res.json(await communications.stateAdmin(req.actor))));
   api.post('/admin/communications/connection/connect', run(async (req, res) => res.json(await communications.connectAdmin(req.actor, req.body))));
   api.post('/admin/communications/connection/disconnect', run(async (req, res) => res.json(await communications.disconnectAdmin(req.actor, req.body))));
@@ -335,5 +339,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, partnerManagement, merchantOnboarding, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, partnerManagement, merchantOnboarding, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }
