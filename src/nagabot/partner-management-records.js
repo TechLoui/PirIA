@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { failure, requireSuperadmin } from './policy.js';
+import {normalizeOpeningCheck} from './opening-status.js';
 
 const copy = v => v == null ? null : structuredClone(v);
 const hash = v => typeof v === 'string' && /^[a-f0-9]{64}$/.test(v);
@@ -9,6 +10,7 @@ const bounded = v => { if (v && Buffer.byteLength(JSON.stringify(v)) > 65536) th
 const manager = (v, key) => {
   if (!v) return null;
   if (!hash(key) || v.id !== key || !id(v.tenantId) || typeof v.active !== 'boolean' || !id(v.version) || !v.sealedPhone || typeof v.weeklyEnabled !== 'boolean') throw invalid();
+  normalizeOpeningCheck(v.openingCheck);
   return bounded(v);
 };
 function binding(c) {

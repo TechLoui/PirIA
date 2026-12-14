@@ -35,7 +35,13 @@ Na transição, os 17 clientes ativos com perfil publicado, sem pagamento regist
 6. O responsável autorizado já pode usar o fluxo de gestão pelo WhatsApp para atualizar horários, cardápio, avisos e fotos. O painel mantém a autorização por número e por empresa.
 7. Ao aderir, registrar o pagamento conferido ou conciliar a assinatura. Sem pagamento válido ao fim do teste, a ficha sai da exposição comercial automaticamente.
 
-O convite inicial é um modelo de mensagem com prévia; ele não é um vendedor autônomo com negociação e coleta integral por conversa. A abertura diária ainda não possui disparo automático: os horários podem ser atualizados pelo responsável no fluxo existente, mas uma cadência de confirmação proativa precisa ser implementada e habilitada por empresa. Nenhuma mensagem externa foi enviada nesta entrega.
+Desde 14/12/2026, há atendimento comercial guiado pelo WhatsApp. Em **CRM → Prospecção → Atendimento com a PirIA**, o administrador confirma o contato, prepara e confere o convite e decide o envio. A PirIA recebe o aceite, responde às dúvidas previstas na proposta e coleta 11 etapas, inclusive um telefone público separado do número pessoal e até 12 fotos. Perguntas sobre valores e teste não mudam a etapa. `/pausar` conserva o cadastro, `/continuar` retoma e `PARAR` encerra o contato. O administrador pode pausar sem que o responsável consiga desfazer a suspensão.
+
+Ao confirmar o resumo, o material fica privado para revisão. **Aprovar e criar rascunho do cliente** cria um único cliente com perfil em rascunho e fotos autorizadas. Isso não publica, não inicia a demonstração, não ativa integrações e não emite cobrança. Os controles existentes de revisão, publicação e teste de 15 dias continuam sendo usados em Clientes. O atendimento comercial usa a proposta definida no CRM; condições desconhecidas e negociações fora dela ficam com a equipe.
+
+Em **Parceiros pelo WhatsApp → Configurar confirmação de abertura**, podem ser escolhidos dias e horário de Brasília. A função começa desativada para cada responsável. Exige primeiro contato verificado e pagamento ou teste vigente. Envia no máximo uma pergunta por dia, dentro de uma janela de 30 minutos do horário escolhido; não recupera perguntas antigas após reconexões e não interrompe um rascunho de edição. O responsável pode interromper por `/abertura parar` ou ativar por `/abertura ativar 08:00`.
+
+`NORMAL` confirma a rotina e `FECHADO` confirma o fechamento apenas para a data perguntada. Um horário excepcional passa por prévia e confirmação. Esses avisos expiram à meia-noite de Brasília, inclusive se o catálogo da IA estiver em cache, e não alteram os horários permanentes. O agendador do aplicativo executa a verificação a cada minuto; não é uma automação pessoal da conversa. Nenhuma campanha ou confirmação diária foi habilitada para destinatários reais nesta entrega.
 
 ## Fontes principais
 

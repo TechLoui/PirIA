@@ -114,7 +114,7 @@
         record.contactName || record.email || record.phone ? el('dl', { class: 'crm-contact-facts' }, record.contactName ? fact('Contato', record.contactName) : null, record.email ? fact('E-mail', record.email) : null, record.phone ? fact('Telefone', record.phone) : null) : el('p', { class: 'prospect-no-contact' }, 'Dados de contato ainda não informados.'),
         el('div', { class: 'crm-next-contact' + (due ? ' overdue' : today ? ' today' : '') }, el('span', {}, 'Próximo retorno'), el('strong', {}, localLabel(next)), next ? el('small', {}, (due ? 'Retorno atrasado · ' : today ? 'Agendado para hoje · ' : '') + 'Horário de São Paulo') : null),
         latest ? el('p', { class: 'prospect-latest' }, el('span', {}, 'Último contato · ' + label(outcomes, latest.outcome)), el('strong', {}, latest.note)) : null,
-        el('div', { class: 'crm-card-actions prospect-card-actions' }, button('Registrar contato', () => openContact(record), true), details, button('Editar', () => openEditor(record))));
+        el('div', { class: 'crm-card-actions prospect-card-actions' }, button('Registrar contato', () => openContact(record), true), details, button('Editar', () => openEditor(record)),record.phone?button('Atendimento com a PirIA',()=>window.PiriturMerchantOnboarding?.open({prospect:record,api,dialog,toast,isCurrent:current})):null));
     }
     function openEditor(record = null) {
       if (!current()) return;

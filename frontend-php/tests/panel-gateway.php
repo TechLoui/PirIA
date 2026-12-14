@@ -41,6 +41,12 @@ $panelEnvironment = ['PIRITUR_BACKEND_URL'=>'https://api.example.test','PIRITUR_
 $panelPrevious = [];
 foreach ($panelEnvironment as $name=>$value) { $panelPrevious[$name] = getenv($name); putenv($name . '=' . $value); }
 try {
+    panelTest('prospect photo previews use the authenticated bounded image route',static function():void{
+        $calls=[];$gateway=panelGateway($calls,panelResponse('image-fixture',200,'image/webp'));
+        $result=$gateway->forward(panelServer(['REQUEST_URI'=>'/painel/api/nagabot/admin/crm/prospects/contact-1/onboarding/photos/photo-1','HTTP_COOKIE'=>'__Host-nagabot_session=aaa.bbb.ccc']),'');
+        panelCheck(count($calls)===1,'A prévia não foi encaminhada.');
+        panelReject(static fn()=>panelGateway($calls,panelResponse('image-fixture',200,'image/webp'))->forward(panelServer(['REQUEST_URI'=>'/painel/api/nagabot/admin/crm/prospects/contact-1/onboarding/photos/photo-1/extra']),''),503);
+    });
     panelTest('fixed upstream and authenticated bridge use server-derived IP only', static function(): void {
         $calls=[]; $gateway=panelGateway($calls);
         $gateway->forward(panelServer(['REQUEST_URI'=>'/painel/api/nagabot/tenants/client/workspace/dashboard?from=2026-12-01&to=2026-12-03','HTTP_X_FORWARDED_FOR'=>'198.51.100.77','HTTP_X_PIRITUR_CLIENT_IP'=>'198.51.100.88','HTTP_X_FORWARDED_HOST'=>'evil.example.test']), '');

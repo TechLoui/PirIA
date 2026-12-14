@@ -38,6 +38,7 @@ import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
 import { createCityKnowledge } from './city-knowledge.js';
 import { createPartnerManagementService } from './partner-management.js';
+import {createMerchantOnboarding} from './merchant-onboarding.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
 import {createAgentTestPages,DEFAULT_AGENT_TEST_PAGE_URL} from './agent-test-pages.js';
 import {createAgentTestApi,createAgentTestRedirect} from './agent-test-router.js';
@@ -88,6 +89,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const boletos = createPlatformBoletoService({ ...boletoOptions, repository, vault, adapter: boletoAdapter, reconciliation: boletoReconciliation });
   const registrations = createClientRegistrationService({ repository, vault, publicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...registrationOptions });
   const communications = createPlatformCommunicationsService({ repository, vault, whatsapp, demo: auth.demo === true, registrationPublicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...communicationsOptions });
+  const merchantOnboarding=createMerchantOnboarding({repository,vault,communications,whatsapp,storage:tenantMediaStorage,enabled:partnerManagementOptions.enabled===true});
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
@@ -149,6 +151,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/admin/crm/prospects/import-initial', run(async (req, res) => res.json(await crmProspects.importInitialAdmin(req.actor, req.body))));
   api.put('/admin/crm/prospects/:id', run(async (req, res) => res.json({ prospect: await crmProspects.saveAdmin(req.actor, req.params.id, req.body) })));
   api.post('/admin/crm/prospects/:id/contacts', run(async (req, res) => res.json({ prospect: await crmProspects.registerContactAdmin(req.actor, req.params.id, req.body) })));
+  api.get('/admin/crm/prospects/:id/onboarding',run(async(req,res)=>res.json(await merchantOnboarding.getAdmin(req.actor,req.params.id))));
+  api.post('/admin/crm/prospects/:id/onboarding',run(async(req,res)=>res.json(await merchantOnboarding.prepareAdmin(req.actor,{...req.body,prospectId:req.params.id}))));
+  api.post('/admin/crm/prospects/:id/onboarding/preview',run(async(req,res)=>res.json(await merchantOnboarding.previewAdmin(req.actor,req.params.id,req.body))));
+  api.post('/admin/crm/prospects/:id/onboarding/pause',run(async(req,res)=>res.json(await merchantOnboarding.pauseAdmin(req.actor,req.params.id,req.body))));
+  api.post('/admin/crm/prospects/:id/onboarding/approve',run(async(req,res)=>res.json(await merchantOnboarding.approveAdmin(req.actor,req.params.id,req.body))));
+  api.get('/admin/crm/prospects/:id/onboarding/photos/:photoId',run(async(req,res)=>res.type('image/webp').send(await merchantOnboarding.photoAdmin(req.actor,req.params.id,req.params.photoId))));
   api.get('/admin/tenants/:id/crm', run(async (req, res) => res.json({ profile: await crm.getAdmin(req.actor, req.params.id) })));
   api.put('/admin/tenants/:id/crm', run(async (req, res) => { const profile = await crm.saveAdmin(req.actor, req.params.id, req.body); catalogue.invalidate(); publicChat.invalidate(); res.json({ profile }); }));
   api.get('/admin/boletos', run(async (req, res) => res.json(await boletos.listAdmin(req.actor))));
@@ -327,5 +335,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, partnerManagement, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, partnerManagement, merchantOnboarding, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }

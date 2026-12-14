@@ -38,7 +38,7 @@ final class PanelGateway
         if ($callback && $method !== 'POST') self::reject(405);
         try { $origin = ChatGateway::requestOrigin($server, $callback ? 'GET' : $method); } catch (Throwable) { self::reject(403); }
         if (preg_match('/%(?![0-9a-fA-F]{2})/', $query) || preg_match('/%0[ad]/i', $query)) self::reject();
-        $binary = preg_match('~^/api/(?:piria/(?:media|branding)/|nagabot/tenants/[A-Za-z0-9_-]+/(?:(?:media|branding)/[A-Za-z0-9_-]+/content|workspace/report\.pdf)$)~', $path) === 1;
+        $binary = preg_match('~^/api/(?:piria/(?:media|branding)/|nagabot/admin/crm/prospects/[A-Za-z0-9_-]+/onboarding/photos/[A-Za-z0-9_-]+$|nagabot/tenants/[A-Za-z0-9_-]+/(?:(?:media|branding)/[A-Za-z0-9_-]+/content|workspace/report\.pdf)$)~', $path) === 1;
         if ($binary && $method !== 'GET') self::reject(405);
         $maxBody = $callback ? 262144 : ($path === '/api/piria/access-activation' ? 2048 : ($method === 'POST' && preg_match('~^/api/nagabot/tenants/[A-Za-z0-9_-]+/(?:media|branding)$~D', $path) ? self::MAX_BODY_BYTES : 32768));
         if (strlen($body) > $maxBody || isset($server['CONTENT_LENGTH']) && (!ctype_digit((string)$server['CONTENT_LENGTH']) || (int)$server['CONTENT_LENGTH'] > $maxBody)) self::reject(413);

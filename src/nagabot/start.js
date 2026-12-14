@@ -43,16 +43,17 @@ const adapters = demo ? {} : { payments: { asaas: createAsaasAdapter(), itau: cr
 const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const callbackReady = typeof env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY === 'string' && env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY.length >= 8;
 const boletoAdapter = createConfiguredIpagBoletoAdapter({ env: callbackReady ? env : { ...env, PIRIA_IPAG_BOLETO_CALLBACK_URL: '' }, demo });
-let cityWhatsApp, partners;
-const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async event => { const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event); } });
+let cityWhatsApp, partners, merchantSales;
+const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async event => { const commercial=await merchantSales?.receive(event);if(commercial?.handled)return;const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event); } });
 const tenantMediaStorage = await createConfiguredTenantMediaStorage({ env, demo, app: firebase?.app });
 const tenantPms = createTenantPmsService({ repository, vault, adapters });
 const tenantAI = createTenantAi({ repository, pms: tenantPms, env: demo ? {} : env });
 const tenantWhatsApp = createTenantWhatsApp({ repository, vault, ai: tenantAI, enabled: env.PIRITUR_TENANT_WHATSAPP_ENABLED === 'true', enabledTenantIds: env.PIRIA_SERRA_ASSISTANT_WHATSAPP_ENABLED==='true'&&env.PIRIA_SERRA_ASSISTANT_TENANT_ID?[env.PIRIA_SERRA_ASSISTANT_TENANT_ID]:[], demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
 const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
-const { app, catalogue, publicChat, ambassadors, partnerManagement, communications, catalogueTriage } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantPms, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, partnerManagementOptions: { enabled: !demo && env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true' }, profileAiRevisionOptions: { env: demo ? {} : env }, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, triageOptions: { networkEnabled: !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true', dailyLimit: Number(env.PIRITUR_CATALOGUE_DAILY_SOURCE_LIMIT || 100) }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app, catalogue, publicChat, ambassadors, partnerManagement, merchantOnboarding, communications, catalogueTriage } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantPms, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, partnerManagementOptions: { enabled: !demo && env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true' }, profileAiRevisionOptions: { env: demo ? {} : env }, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, triageOptions: { networkEnabled: !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true', dailyLimit: Number(env.PIRITUR_CATALOGUE_DAILY_SOURCE_LIMIT || 100) }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 partners = partnerManagement;
+merchantSales=merchantOnboarding;
 const cityPermissions = { ...ambassadors, isAuthorizedPhone: async phone => await ambassadors.isAuthorizedPhone(phone) || await partners.isAuthorizedPhone(phone) };
 cityWhatsApp = createCityWhatsApp({ ambassadors: cityPermissions, publicChat, getBusiness: id => catalogue.getPublic(id), loadPhoto: createCityPhotoLoader(), routes: createConfiguredCityRoutes({ env, demo, db: firebase?.db }),typing:payload=>whatsapp.typing(payload), sendText: payload => whatsapp.sendText(payload), sendImage: payload => whatsapp.sendImage(payload), sendLocation: payload => whatsapp.sendLocation(payload), enabled: !demo && env.PIRIA_WHATSAPP_ASSISTANT_ENABLED === 'true', pilotOnly: env.PIRIA_WHATSAPP_PILOT_ONLY !== 'false' });
 const server = app.listen(port, host, () => {
@@ -76,7 +77,7 @@ server.once('listening', () => {
   void resumeWhatsApp(); void tenantWhatsApp.resume().catch(() => { console.warn('Confira as conexões dos clientes na central.'); });
 });
 let partnerReporting = false;
-const partnerReportTimer = setInterval(() => { if (partnerReporting) return; partnerReporting = true; void partners.runDue().catch(() => {}).finally(() => { partnerReporting = false; }); }, 60000);
+const partnerReportTimer = setInterval(() => { if (partnerReporting) return; partnerReporting = true; void Promise.allSettled([partners.runDue(),partners.runOpeningChecks()]).finally(() => { partnerReporting = false; }); }, 60000);
 partnerReportTimer.unref();
 let dispatching = false;
 const dispatchTimer = setInterval(() => {

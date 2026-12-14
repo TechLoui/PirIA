@@ -51,7 +51,7 @@ export function createTenantPublicationService({ repository, publicUrl = DEFAULT
       name: profile.businessName, category: profile.businessCategory, summary: profile.summary, ...(profile.visitorInfo !== undefined ? { visitorInfo: profile.visitorInfo } : {}),
       address: profile.address, website: profile.website, instagram: profile.instagram,
       phone: profile.phone, whatsapp: profile.whatsapp, mapsUrl: profile.mapsUrl, location: profile.location,
-      photos, sources, verifiedAt: date, publicationStatus: 'published', partner: false, bookingBenefit: false,
+      photos, sources, verifiedAt: date, publicationStatus: 'published', partner: false, bookingBenefit: false,...(tenant.partnerContent?.openingStatus?{openingStatus:tenant.partnerContent.openingStatus}:{}),
     }, canonicalId(tenant.id));
     // This trusted marker is not accepted from a catalogue/profile request body.
     return { ...record, profileVersion: profile.version, updatedAt: at };

@@ -3,6 +3,7 @@ import { safePublicTenantLogo } from './tenant-branding-view.js';
 import { isIP } from 'node:net';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 import {commercialAccess} from './commercial-access.js';
+import {normalizeOpeningStatus,visibleOpeningStatus} from './opening-status.js';
 
 export const BUSINESS_CATEGORIES = Object.freeze([
   { id: 'hospedagem', label: 'Pousadas e hotéis' },
@@ -65,7 +66,7 @@ export function normalizeMapsUrl(raw) {
 /** Explicit public facts only: no credentials, conversations, pricing or inventory. */
 export function normalizeBusiness(raw, id) {
   assertId(id, 'Empresa');
-  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'verificationStatus', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes', 'visitorInfo'], 'O cadastro');
+  strict(raw, ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'photos', 'sources', 'verifiedAt', 'verificationStatus', 'publicationStatus', 'partner', 'bookingBenefit', 'tags', 'tenantId', 'internalNotes', 'visitorInfo','openingStatus'], 'O cadastro');
   if (raw.id !== undefined && raw.id !== id) throw bad('A empresa não corresponde ao identificador solicitado.');
   const name = string(raw.name, 160, 'Nome'), summary = string(raw.summary, 2400, 'Resumo');
   if (name.length < 2 || !categories.has(raw.category)) throw bad('Informe o nome e uma categoria válida.');
@@ -109,11 +110,11 @@ export function normalizeBusiness(raw, id) {
     internalNotes: string(raw.internalNotes, 2400, 'Anotações internas'),
     // Keep legacy normalized objects byte-compatible with their persisted
     // research/triage fingerprints. Publication does not fabricate a visit.
-    ...(verificationStatus !== undefined ? { verificationStatus } : {}), ...(raw.visitorInfo !== undefined ? { visitorInfo: string(raw.visitorInfo, 6000, 'Informações para visitantes') } : {}) };
+    ...(verificationStatus !== undefined ? { verificationStatus } : {}), ...(raw.visitorInfo !== undefined ? { visitorInfo: string(raw.visitorInfo, 6000, 'Informações para visitantes') } : {}),...(raw.openingStatus!==undefined?{openingStatus:normalizeOpeningStatus(raw.openingStatus)}:{}) };
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
-export function publicBusiness(business, partnership = null) {
+export function publicBusiness(business, partnership = null, timestamp=Date.now()) {
   const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
   // Google photo media is transient and must use the live provider attribution
   // flow before public display. It is never served as a permanently stored URL.
@@ -123,7 +124,7 @@ export function publicBusiness(business, partnership = null) {
   return { ...Object.fromEntries(fields.map(key => [key, structuredClone(business[key])])), ...(typeof business.visitorInfo === 'string' ? { visitorInfo: business.visitorInfo } : {}), photos,
     verificationStatus: business.verificationStatus ?? (business.verifiedAt ? 'documented' : 'unverified'),
     isPartner, isFeatured: isPartner && partnership.isFeatured === true, ...(logo ? { logo } : {}), ...(partnership?.commercialVisibleUntil?{commercialVisibleUntil:partnership.commercialVisibleUntil}:{}),
-    bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled' };
+    bookingStatus: business.partner && business.bookingBenefit ? 'integration_pending' : 'not_enabled',...(visibleOpeningStatus(business.openingStatus,timestamp)?{openingStatus:visibleOpeningStatus(business.openingStatus,timestamp)}:{}) };
 }
 
 export async function loadBundledBusinesses(path = new URL('../../data/pirenopolis/businesses.json', import.meta.url)) {
@@ -159,7 +160,7 @@ export function createCatalogueService({ repository, seed, loadSeed = loadBundle
   const eligible = (business, partners) => !commercialOnly || commercialAccess(partners.get(business.tenantId)?.commercial,now()).visibleUntil !== null;
   const publicView = (business, partners) => {
     const partner=partners.get(business.tenantId);
-    return publicBusiness(business,partner&&commercialOnly?{...partner,commercialVisibleUntil:commercialAccess(partner.commercial,now()).visibleUntil}:partner);
+    return publicBusiness(business,partner&&commercialOnly?{...partner,commercialVisibleUntil:commercialAccess(partner.commercial,now()).visibleUntil}:partner,now());
   };
   const loadBase = () => basePromise ??= Promise.resolve(seed ?? loadSeed()).then(records => records.map(value => normalizeBusiness(value, value.id)));
   const read = async () => {

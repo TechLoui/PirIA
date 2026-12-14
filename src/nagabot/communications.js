@@ -4,6 +4,7 @@ import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js'
 const plain = value => value && typeof value === 'object' && !Array.isArray(value);
 const invalid = message => failure(message, 'communication_invalid');
 const defaults = [
+  { id: 'piria-conversa', name: 'PirIA — conversa comercial pelo WhatsApp', kind: 'message', body: 'Olá, {responsavel}! Sou a PirIA, assistente virtual do PiriTur. Podemos montar a apresentação de {empresa} por aqui? Depois da revisão, são 15 dias de teste, sem cobrança automática. Responda SIM para começar ou PARAR se não tiver interesse.' },
   { id: 'mensagem', name: 'Mensagem ao cliente', kind: 'message', body: 'Olá, {responsavel}! Tudo bem? Aqui é a equipe PiriTur. Podemos conversar sobre {empresa}?' },
   { id: 'boleto', name: 'Envio de mensalidade', kind: 'boleto', body: 'Olá, {responsavel}! A mensalidade de {empresa}, referente a {competencia}, está disponível.\nValor: {valor}\nVencimento: {vencimento}\nBoleto: {boleto_link}\n{linha_digitavel}\nSe já efetuou o pagamento, aguarde a confirmação. Equipe PiriTur.' },
   { id: 'cadastro', name: 'Convite para cadastro', kind: 'registration', body: 'Olá, {responsavel}! Complete o cadastro de {empresa} no PiriTur pelo link: {cadastro_link}\nA equipe confere os dados antes de liberar seu espaço.' },
