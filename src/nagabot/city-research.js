@@ -2,6 +2,7 @@ import { createHash, randomUUID } from 'node:crypto';
 import { load } from 'cheerio';
 import { cityReferenceIntent } from './city-reference-intent.js';
 import { readCitySourceJson } from './city-source-http.js';
+import { consistentCitySources } from './city-source-consistency.js';
 import { failure, requireSuperadmin, resolveActor } from './policy.js';
 
 const fold = value => String(value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -27,7 +28,7 @@ export function cityResearchTopic(query) {
   const words = [...new Set(normalized.split(' ').filter(word => word.length >= 3 && !stop.has(word)))].slice(0,9);
   if (!words.length) return null;
   const topic = words.join(' ').slice(0,140), dynamic = /\b(?:hoje|amanha|atual|atualmente|proximo|proxima|agenda|evento|eventos|prefeito|vereadores|secretario)\b/.test(normalized) && !/\b(?:primeiro|primeira|antigo|antiga|foi|eram|historia)\b/.test(normalized);
-  return { id:hash('city-research-v1:' + words.toSorted().join(' ') + ':' + dynamic), topic, words, dynamic };
+  return { id:hash('city-research-v2:' + words.toSorted().join(' ') + ':' + dynamic), topic, words, dynamic };
 }
 
 const sourceUrl = value => { try { const url = new URL(value); return url.protocol==='https:' && url.hostname==='pirenopolis.go.gov.br' && !url.username && !url.password && !url.port && !url.search && url.pathname !== '/' && !/\/wp-json\//.test(url.pathname) && url.href.length<=350 ? url.href.split('#')[0] : ''; } catch { return ''; } };
@@ -50,7 +51,7 @@ function excerptFor(value, topic, { title = '', local = false } = {}) {
 
 const projected = row => fresh(row,Date.parse(row.checkedAt)) ? row.facts.map(fact => ({
   id:fact.id, title:fact.title, source:(fact.sourceKind==='institutional'?'Prefeitura de Pirenópolis':'Wikipédia · fonte secundária')+' — '+fact.url,
-  content:`Consulta web em ${row.checkedAt}. ${fact.sourceKind==='institutional'?'Fonte institucional; trecho extraído, não revisão editorial.':'Enciclopédia colaborativa; atribua a versão à Wikipédia, não trate como confirmação oficial.'} Versão da fonte: ${fact.sourceVersion || 'não informada'}. Trecho: ${fact.excerpt}`,
+  content:`Consulta web em ${row.checkedAt}. ${fact.sourceKind==='institutional'?'Fonte institucional; trecho extraído, não revisão editorial.':'Enciclopédia colaborativa; atribua a versão à Wikipédia, não trate como confirmação oficial.'} Versão da fonte: ${fact.sourceVersion || 'não informada'}.${fact.sourceNote?' Ressalva: '+fact.sourceNote:''} Trecho: ${fact.excerpt}`,
   validUntil:day(Date.parse(row.expiresAt)), expiresAt:row.expiresAt,
 })) : [];
 
@@ -104,7 +105,7 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
       };
       const results=await Promise.allSettled([municipal(),encyclopedia()]);
       for(const result of results)if(result.status==='rejected')failures++;
-      const candidates=results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
+      const candidates=consistentCitySources(results.flatMap(result=>result.status==='fulfilled'?result.value:[]));
       const seen=new Set(),facts=candidates.filter(fact=>{if(seen.has(fact.url))return false;seen.add(fact.url);return true;}).slice(0,3).map((fact,index)=>({...fact,id:`city-web-${topic.id}-${hash(JSON.stringify(fact)).slice(0,12)}-${index}`}));
       const status=facts.length?'active':failures?'unavailable':'empty';
       // Short source excerpts only, never the visitor's claim or model answer.

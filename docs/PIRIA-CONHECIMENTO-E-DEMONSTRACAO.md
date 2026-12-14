@@ -24,6 +24,8 @@ Os trechos são dados não confiáveis para instruções. Não podem publicar em
 
 A validade exata e eventual revogação são conferidas novamente antes de servir a resposta. O administrador pode listar as referências em `GET /api/nagabot/admin/city-research?cursor=...` e revogar em `POST /api/nagabot/admin/city-research/:id/revoke` com `expectedRevision` e `note`. São rotas autenticadas do backend, sem uma nova tela nesta entrega. A revogação não é sobrescrita pela pesquisa automática. O sistema continua podendo não encontrar a resposta; nesse caso informa a lacuna e não afirma saber tudo sobre a cidade.
 
+Há uma checagem limitada de coerência cronológica: séculos divergentes para o mesmo título e construções atribuídas a alguém fora da vida documentada recebem ressalva e omissão sinalizada do século, antes de armazenar o trecho. Isso não verifica todos os fatos nem escolhe uma data por inferência. A página municipal do Museu da Família Pompeu motivou esse controle: atribui ao século XVII uma construção ligada a Joaquim Alves de Oliveira, nascido em 1770. A data contestada não deve virar uma afirmação da PirIA. A versão de cache `city-research-v2` evita reutilizar os trechos anteriores a essa proteção.
+
 ## Visibilidade comercial
 
 - Uma parceria ativa no CRM é autorização comercial, não comprovante de pagamento.

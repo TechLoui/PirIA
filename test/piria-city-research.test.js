@@ -10,6 +10,7 @@ import {cityReferenceIntent} from '../src/nagabot/city-reference-intent.js';
 import {createNagabotApp} from '../src/nagabot/app.js';
 import {createVault} from '../src/nagabot/vault.js';
 import {randomBytes} from 'node:crypto';
+import {consistentCitySources} from '../src/nagabot/city-source-consistency.js';
 
 const now=()=>Date.parse('2026-12-14T15:00:00Z');
 const question='Quem foi Joaquim Alves de Oliveira em Pirenópolis?';
@@ -66,6 +67,15 @@ test('search snippets, a different date or mayor and untrusted self links cannot
 test('encyclopedia extracts are local, attributed, versioned and expire within a day',async()=>{
   const research=createCityResearch({repository:createMemoryRepository(),now,readJson:async value=>new URL(value).hostname==='pt.wikipedia.org'?{query:{pages:[{ns:0,title:'Joaquim Alves de Oliveira',extract:'Joaquim Alves de Oliveira nasceu na região de Meia Ponte, atual Pirenópolis. Foi um comerciante e personagem da história local.',revisions:[{revid:1234}]}]}}:[]});
   const result=await research.research({query:question});assert.equal(result.facts.length,1);assert.match(result.facts[0].source,/Wikipédia · fonte secundária/);assert.match(result.facts[0].source,/oldid=1234/);assert.equal(Date.parse(result.facts[0].expiresAt)-now(),86400000);
+});
+test('chronological contradictions are marked and the impossible century is omitted, not promoted as learned truth',()=>{
+  const museum={title:'Museu da Família Pompeu',excerpt:'O museu fica num casarão do século XVII, construído pelo comendador Joaquim Alves de Oliveira. Tem acervo histórico.',url:'https://pirenopolis.go.gov.br/museu/'};
+  const life={title:'Joaquim Alves de Oliveira',excerpt:'Joaquim Alves de Oliveira (Pilar, 18 de agosto de 1770 — Meia Ponte, 4 de outubro de 1851) foi comerciante e proprietário rural.'};
+  const result=consistentCitySources([museum,life]);assert.match(result[0].excerpt,/data omitida/);assert.ok(!result[0].excerpt.includes('XVII'));assert.match(result[0].sourceNote,/não foi confirmada/);assert.equal(result[1].excerpt,life.excerpt);
+  const other={...museum,excerpt:museum.excerpt.replace('XVII','XVIII')};
+  assert.ok(consistentCitySources([museum,other]).every(row=>row.sourceNote&&!/século\s+XVII/.test(row.excerpt)));
+  assert.equal(consistentCitySources([other,life])[0].sourceNote,undefined);
+  assert.equal(museum.excerpt.includes('XVII'),true,'does not mutate input evidence');
 });
 test('fixed source transport denies private DNS, redirects, unexpected content and oversized streams',async()=>{
   const resolveHost=async()=>[{address:'8.8.8.8',family:4}],url='https://pirenopolis.go.gov.br/wp-json/wp/v2/search?search=historia';let calls=0;
