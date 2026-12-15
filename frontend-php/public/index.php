@@ -104,6 +104,7 @@ function paintedEdge(): void { ?>
   <link rel="preload" href="/piria/assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/piria/assets/assistant.css?v=partner-focus-20261212">
+  <link rel="stylesheet" href="/piria/assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/carousel.css?v=2">
@@ -115,8 +116,9 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=hostinger-20261211">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
-  <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
-  <script defer src="/piria/assets/inline-booking.js?v=reservation-steps-2"></script>
+  <script defer src="/piria/assets/flow-frame.js?v=viewport-20261215"></script>
+  <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
+  <script defer src="/piria/assets/inline-booking.js?v=viewport-20261215"></script>
   <script defer src="/piria/assets/assistant.js?v=research-20261214"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=hostinger-20261211"></script>

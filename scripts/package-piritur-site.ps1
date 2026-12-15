@@ -141,7 +141,7 @@ function Get-PiriTurInputs {
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php',
         'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/circuits.css', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
-        'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css', 'piria/assets/discovery.css', 'piria/assets/conversation-motion.css', 'piria/assets/conversation-motion.js', 'piria/assets/participation.css',
+        'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/flow-frame.css', 'piria/assets/flow-frame.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css', 'piria/assets/discovery.css', 'piria/assets/conversation-motion.css', 'piria/assets/conversation-motion.js', 'piria/assets/participation.css',
         'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
         'piria/assets/header-shape.svg', 'piria/assets/header-shape-mobile.svg',
         'piria/assets/fonts/manrope-latin.woff2', 'piria/assets/fonts/manrope-OFL.txt',

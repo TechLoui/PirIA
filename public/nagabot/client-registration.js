@@ -2,6 +2,8 @@
   'use strict';
   const mount = document.getElementById('registration-root');
   if (!mount) return;
+  const resizeViewport=()=>document.documentElement.style.setProperty('--registration-vh',(window.visualViewport?.height||window.innerHeight)+'px');
+  resizeViewport();window.addEventListener('resize',resizeViewport);window.visualViewport?.addEventListener('resize',resizeViewport);
   const endpoint = document.body.dataset.registrationApi || '/api/piria/registration';
   const token = new URLSearchParams(location.hash.slice(1)).get('convite') || '';
   const categories = [['hospedagem', 'Pousadas e hotéis'], ['gastronomia', 'Restaurantes e cafés'], ['passeios', 'Passeios e natureza'], ['compras', 'Compras e artesanato'], ['servicos', 'Serviços']];
@@ -37,6 +39,7 @@
   }
   function wizard(invitation, policy = {}, verificationRequired = false) {
     let current = 0, busy = false;
+    const PHONE=4,FISCAL=6,REVIEW=9;
     const controls = {};
     const input = (name, attrs = {}) => controls[name] = el('input',{name,required:true,maxLength:120,...attrs});
     const field = (label, control, note) => el('label',{class:'registration-field'},label,control,note ? el('small',{},note) : null);
@@ -69,25 +72,34 @@
     const instagram = input('instagram',{maxLength:120,required:false,placeholder:'@seunegocio ou link do perfil'});
     const privacy = controls.acceptedPrivacy = el('input',{type:'checkbox',required:true,name:'acceptedPrivacy'});
     const review = el('dl',{class:'registration-review'});
-    const privacyLabel = el('label',{class:'registration-privacy'},privacy,el('span',{},'Autorizo o PiriTur a usar estes dados para conferir meu cadastro, entrar em contato e administrar nossa relação comercial. Os dados fiscais e de cobrança não serão publicados no catálogo.'));
-    const stepNames = ['Negócio','Contato','Cadastro','Endereço','Conferir'];
+    const privacyLabel = el('label',{class:'registration-privacy'},privacy,el('span',{},'Autorizo o uso destes dados para conferir o cadastro, entrar em contato e administrar nossa relação comercial. Dados fiscais e de cobrança não serão publicados.'));
+    const stepNames = ['Negócio','Apresentação','Canais','Responsável','WhatsApp','Tipo de cadastro','Dados fiscais','Endereço','Localidade','Conferir'];
+    const headings = ['Como seu negócio é conhecido?','Conte um pouco sobre ele.','Onde podemos conhecer mais?','Quem cuida do negócio?','Confirme seu WhatsApp.','Como você vai se cadastrar?','Vamos conferir o cadastro.','Onde fica seu endereço?','Só mais alguns detalhes.','Tudo pronto para enviar?'];
+    const descriptions = ['Comece pelo nome e pela categoria.','Uma apresentação breve ajuda a equipe a conhecer seu negócio.','Estes canais são opcionais. Você pode completar depois.','Este contato será usado para cuidar do seu cadastro.','O código e seu acesso chegam neste número.','Escolha a opção do responsável ou da empresa.','Os dados fiscais ficam privados.','Use o endereço de cobrança do responsável ou da empresa.','Confira a cidade e o bairro do endereço informado.','Abra um resumo para conferir ou editar.'];
     const progress = el('ol',{class:'registration-progress','aria-label':'Etapas do cadastro'});
     const title = el('h1',{},'Vamos apresentar seu negócio.');
     const lead = el('p',{class:'registration-lead'},'Preencha no seu ritmo. A equipe confere tudo antes dos próximos passos.');
     const error = el('p',{class:'registration-error',hidden:true,role:'alert'});
     const policyNote = el('p',{class:'registration-policy'});
     const panels = [
-      el('section',{class:'registration-step'},field('Nome do negócio',businessName),field('O que você oferece?',category),field('Apresentação breve (opcional)',summary),el('details',{class:'registration-online'},el('summary',{},'Canais online (opcional)'),el('div',{},field('Site',website),field('Instagram',instagram)))),
-      el('section',{class:'registration-step'},el('h2',{},'Com quem vamos conversar?'),field('Nome do responsável',contactName),field('E-mail',email),field('WhatsApp',phone,'Este número recebe o código e seu acesso. Ele não autoriza divulgação pública do contato.'),phoneCheck),
-      el('section',{class:'registration-step'},personTypes,field('Razão social ou nome completo',legalName),field('CPF ou CNPJ',document),field('CEP de cobrança',zipcode),policyNote),
-      el('section',{class:'registration-step'},el('h2',{},'Endereço de cobrança'),field('Rua ou avenida',street),el('div',{class:'registration-grid'},field('Número',number),field('Bairro',district),field('Cidade',city),field('Estado',state)),field('Complemento (opcional)',complement)),
-      el('section',{class:'registration-step'},el('h2',{},'Está tudo certo?'),review,privacyLabel,el('p',{class:'registration-policy'},'Enviar o cadastro não contrata um plano nem gera boleto. A equipe confirma as condições com você.')),
+      el('section',{class:'registration-step'},field('Nome do negócio',businessName),field('O que você oferece?',category)),
+      el('section',{class:'registration-step'},field('Apresentação breve (opcional)',summary,'Conte o que faz seu negócio especial. Você também pode preencher depois.')),
+      el('section',{class:'registration-step'},field('Site (opcional)',website),field('Instagram (opcional)',instagram)),
+      el('section',{class:'registration-step'},field('Nome do responsável',contactName),field('E-mail',email)),
+      el('section',{class:'registration-step'},field('WhatsApp com DDD',phone,'Este contato não será publicado sem autorização.'),phoneCheck),
+      el('section',{class:'registration-step'},personTypes,policyNote),
+      el('section',{class:'registration-step'},field('Razão social ou nome completo',legalName),field('CPF ou CNPJ',document)),
+      el('section',{class:'registration-step'},field('Rua ou avenida',street),el('div',{class:'registration-grid'},field('Número',number),field('CEP de cobrança',zipcode))),
+      el('section',{class:'registration-step'},field('Bairro',district),el('div',{class:'registration-grid'},field('Cidade',city),field('Estado',state)),field('Complemento (opcional)',complement)),
+      el('section',{class:'registration-step'},review,privacyLabel,el('p',{class:'registration-policy'},'O envio não contrata um plano nem gera cobrança.')),
     ];
     const back = el('button',{type:'button',class:'registration-button',onClick:()=>show(current-1)},'Voltar');
     const next = el('button',{type:'submit',class:'registration-button primary'},'Continuar');
     const counter = el('p',{class:'registration-step-count'});
-    const form = el('form',{noValidate:true},...panels,error,el('div',{class:'registration-actions'},back,next),counter);
-    const card = el('section',{class:'registration-card'},el('p',{class:'registration-kicker'},'SEU NEGÓCIO NO PIRITUR'),title,lead,progress,form);
+    title.tabIndex=-1;
+    const stage=el('div',{class:'registration-stage'},...panels,error);
+    const form = el('form',{noValidate:true},stage,el('div',{class:'registration-actions'},back,next));
+    const card = el('section',{class:'registration-card registration-wizard'},el('div',{class:'registration-topline'},el('p',{class:'registration-kicker'},'SEU NEGÓCIO NO PIRITUR'),counter),progress,title,lead,form);
     const person = () => pf.checked ? 'pf':'pj';
     function price() {
       const cents = person() === 'pf' ? policy.personAmountCents : policy.generalAmountCents;
@@ -98,31 +110,33 @@
     const payload = () => ({businessName:businessName.value.trim(),personType:person(),legalName:legalName.value.trim(),document:document.value.trim(),contactName:contactName.value.trim(),email:email.value.trim(),phone:phone.value.trim(),billingAddress:{street:street.value.trim(),number:number.value.trim(),district:district.value.trim(),city:city.value.trim(),state:state.value,zipcode:zipcode.value.trim(),complement:complement.value.trim()},businessCategory:category.value,summary:summary.value.trim(),website:website.value.trim(),instagram:instagram.value.trim().replace(/^@([A-Za-z0-9._]{1,30})$/,'https://www.instagram.com/$1/'),acceptedPrivacy:privacy.checked});
     function drawReview() {
       const data = payload(), doc = data.document.replace(/\s/g,'');
-      review.replaceChildren(...[['Seu negócio',`${data.businessName}\n${categories.find(([key])=>key===data.businessCategory)?.[1] || ''}`],['Responsável',`${data.contactName}\n${data.email}\n${data.phone}`],['Cadastro',`${data.legalName}\n${data.personType.toUpperCase()} · documento terminado em ${doc.slice(-2)}`],['Endereço',`${data.billingAddress.street}, ${data.billingAddress.number}\n${data.billingAddress.district} · ${data.billingAddress.city}/${data.billingAddress.state}\nCEP ${data.billingAddress.zipcode}`]].map(([label,value])=>el('div',{},el('dt',{},label),el('dd',{},value))));
+      review.replaceChildren(...[['Seu negócio',`${data.businessName}\n${categories.find(([key])=>key===data.businessCategory)?.[1] || ''}`,0],['Responsável',`${data.contactName}\n${data.email}\n${data.phone}`,3],['Dados fiscais',`${data.legalName}\n${data.personType.toUpperCase()} · documento terminado em ${doc.slice(-2)}`,FISCAL],['Endereço',`${data.billingAddress.street}, ${data.billingAddress.number}\n${data.billingAddress.district} · ${data.billingAddress.city}/${data.billingAddress.state}\nCEP ${data.billingAddress.zipcode}${data.billingAddress.complement?' · '+data.billingAddress.complement:''}`,7]].map(([label,value,step])=>el('div',{class:'registration-review-row'},el('details',{},el('summary',{},label),el('p',{},value)),el('button',{type:'button',class:'registration-edit',onClick:()=>show(step),'aria-label':'Editar '+label},'Editar'))));
+      review.querySelectorAll('details').forEach(detail=>detail.addEventListener('toggle',()=>{if(detail.open)review.querySelectorAll('details').forEach(other=>{if(other!==detail)other.open=false;});}));
     }
     function show(step) {
       if (busy || step<0 || step>=panels.length) return;
       current=step; error.hidden=true;
       panels.forEach((panel,index)=>{panel.hidden=index!==current;panel.querySelectorAll('input,select,textarea').forEach(control=>control.disabled=index!==current);});
-      progress.replaceChildren(...stepNames.map((name,index)=>el('li',{class:index===current?'active':index<current?'complete':'',...(index===current?{'aria-current':'step'}:{})},name)));
+      progress.replaceChildren(...stepNames.map((name,index)=>el('li',{class:index===current?'active':index<current?'complete':'','aria-label':`${index+1}. ${name}`,title:name,...(index===current?{'aria-current':'step'}:{})})));
       back.hidden=current===0; next.textContent=current===panels.length-1?'Enviar cadastro':'Continuar';
-      title.textContent=current===0?'Vamos apresentar seu negócio.':current===panels.length-1?'Revise seu cadastro.':stepNames[current]+'.';
-      lead.hidden=current!==0; counter.textContent=`Etapa ${current+1} de ${panels.length}`;
-      if(current===4) drawReview();
-      card.scrollIntoView({block:'start',behavior:'instant'});
+      title.textContent=headings[current];lead.textContent=descriptions[current];counter.textContent=`${current+1} de ${panels.length} · ${stepNames[current]}`;
+      next.hidden=current===PHONE&&verificationRequired&&(verifiedPhone!==phone.value.replace(/\D/g,'')||Date.now()>=verifiedUntil);
+      if(current===1||current===2)next.textContent='Continuar';
+      if(current===REVIEW) drawReview();
+      stage.scrollTop=0;title.focus({preventScroll:true});
     }
     function validate() {
       for (const control of panels[current].querySelectorAll('input,select,textarea')) if (!control.checkValidity()) { control.reportValidity(); return false; }
-      if(current===1 && !/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))) { phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return false; }
-      if(current===1 && verificationRequired && (verifiedPhone!==phone.value.replace(/\D/g,'')||Date.now()>=verifiedUntil)){codeStatus.textContent='Confirme o WhatsApp com o código para continuar.';sendCode.focus();return false;}
-      if(current===panels.length-1&&verificationRequired&&Date.now()>=verifiedUntil){show(1);codeStatus.textContent='Sua confirmação expirou. Peça um novo código para continuar; os outros dados foram preservados.';return false;}
-      if(current===2) {
+      if(current===PHONE && !/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))) { phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return false; }
+      if(current===PHONE && verificationRequired && (verifiedPhone!==phone.value.replace(/\D/g,'')||Date.now()>=verifiedUntil)){codeStatus.textContent='Confirme o WhatsApp com o código para continuar.';sendCode.focus({preventScroll:true});return false;}
+      if(current===panels.length-1&&verificationRequired&&Date.now()>=verifiedUntil){show(PHONE);sendCode.hidden=false;phoneCheck.querySelector('.registration-code-entry').hidden=true;codeStatus.textContent='Sua confirmação expirou. Peça um novo código para continuar; os outros dados foram preservados.';return false;}
+      if(current===FISCAL) {
         const raw=document.value.replace(/[.\-/\s]/g,'').toUpperCase();
         if(!(person()==='pf'?/^\d{11}$/:/^[A-Z\d]{12}\d{2}$/).test(raw)) { document.setCustomValidity('Confira o CPF ou CNPJ informado.');document.reportValidity();return false; }
       }
       return true;
     }
-    phone.addEventListener('input',()=>{phone.setCustomValidity('');verifiedPhone='';verifiedUntil=0;code.value='';codeStatus.textContent='Confirme este número antes de continuar.';});document.addEventListener('input',()=>document.setCustomValidity(''));
+    phone.addEventListener('input',()=>{phone.setCustomValidity('');verifiedPhone='';verifiedUntil=0;code.value='';sendCode.hidden=false;next.hidden=verificationRequired;codeStatus.textContent='Confirme este número antes de continuar.';});document.addEventListener('input',()=>document.setCustomValidity(''));
     sendCode.addEventListener('click',async()=>{
       if(codeBusy||Date.now()<resendAt)return;
       if(!/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))){phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return;}
@@ -135,7 +149,7 @@
     verifyCode.addEventListener('click',async()=>{
       if(codeBusy||!/^\d{6}$/.test(code.value)){codeStatus.textContent='Digite os seis números recebidos.';return;}
       codeBusy=true;verifyCode.disabled=true;
-      try{const number=phone.value.replace(/\D/g,''),response=await request('POST',{action:'verify_code',phone:phone.value,code:code.value});if(response.verification?.status!=='verified')throw new Error('Não confirmamos o número.');if(number!==phone.value.replace(/\D/g,''))throw new Error('O número mudou. Peça um código para o novo número.');verifiedPhone=number;verifiedUntil=Date.parse(response.verification.expiresAt);code.value='';codeStatus.textContent='WhatsApp confirmado. Você pode continuar.';}
+      try{const number=phone.value.replace(/\D/g,''),response=await request('POST',{action:'verify_code',phone:phone.value,code:code.value});if(response.verification?.status!=='verified')throw new Error('Não confirmamos o número.');if(number!==phone.value.replace(/\D/g,''))throw new Error('O número mudou. Peça um código para o novo número.');verifiedPhone=number;verifiedUntil=Date.parse(response.verification.expiresAt);code.value='';codeStatus.textContent='WhatsApp confirmado. Você pode continuar.';phoneCheck.querySelector('.registration-code-entry').hidden=true;sendCode.hidden=true;next.hidden=false;next.focus({preventScroll:true});}
       catch(error){codeStatus.textContent=error.message;}finally{codeBusy=false;verifyCode.disabled=false;}
     });
     [pf,pj].forEach(control=>control.addEventListener('change',()=>{document.setCustomValidity('');price();}));

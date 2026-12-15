@@ -31,7 +31,7 @@ function dom(){
     setRangeText(value,start,end){this.value=this.value.slice(0,start)+value+this.value.slice(end);}
   }
   const mount=new Node('main');
-  const document={hidden:false,body:{dataset:{registrationApi:'/cadastro/api.php'}},getElementById:id=>id==='registration-root'?mount:null,createElement:tag=>new Node(tag),createTextNode:text=>{const node=new Node();node.textContent=text;return node;}};
+  const document={hidden:false,documentElement:{style:{setProperty(){}}},body:{dataset:{registrationApi:'/cadastro/api.php'}},getElementById:id=>id==='registration-root'?mount:null,createElement:tag=>new Node(tag),createTextNode:text=>{const node=new Node();node.textContent=text;return node;}};
   const buttons=(root,label)=>root.all().filter(node=>node.tagName==='BUTTON'&&node.textContent===label);
   const button=(root,label)=>{const target=buttons(root,label)[0];assert.ok(target,'button exists: '+label);return target;};
   return {Node,document,mount,button};
@@ -39,7 +39,7 @@ function dom(){
 function registrationHarness(hash='#convite='+token){
   const h=dom(),requests=[];
   const fetch=(url,options)=>new Promise((resolve,reject)=>requests.push({url,options,resolve,reject}));
-  vm.runInNewContext(registrationSource,{...h,window:{},location:{hash},URLSearchParams,fetch,AbortSignal,Intl,Date});
+  vm.runInNewContext(registrationSource,{...h,window:{innerHeight:844,addEventListener(){}},location:{hash},URLSearchParams,fetch,AbortSignal,Intl,Date});
   const respond=(index,value,status=200)=>requests[index].resolve({ok:status>=200&&status<300,status,json:async()=>value});
   return {...h,requests,respond};
 }
@@ -53,10 +53,11 @@ test('public registration keeps its token in a header and invalid links make no 
 test('guided registration preserves fields after a failed submit and prevents duplicate in-flight submissions',async()=>{
   const h=registrationHarness();h.respond(0,{invitation,commercialPolicy:{generalAmountCents:6000}});await settle();
   const form=h.mount.querySelector('form');const controls=Object.fromEntries(form.all().filter(node=>node.name).map(node=>[node.name,node]));
-  controls.businessCategory.value='hospedagem';controls.instagram.value='@qa.piri';await form.dispatch('submit');assert.match(h.mount.textContent,/Etapa 2 de 5/);
-  controls.contactName.value='Pessoa de Teste';controls.email.value='qa@example.test';controls.phone.value='62999999999';await form.dispatch('submit');assert.match(h.mount.textContent,/Etapa 3 de 5/);
-  controls.legalName.value='Empresa de Teste';controls.document.value='12.345.678/0001-95';controls.zipcode.value='72980-000';await form.dispatch('submit');assert.match(h.mount.textContent,/Etapa 4 de 5/);
-  controls.street.value='Rua de Teste';controls.number.value='10';controls.district.value='Centro';await form.dispatch('submit');assert.match(h.mount.textContent,/Etapa 5 de 5/);assert.equal(h.requests.length,1);assert.doesNotMatch(h.mount.querySelector('.registration-review').textContent,/12\.345\.678/);
+  controls.businessCategory.value='hospedagem';controls.instagram.value='@qa.piri';await form.dispatch('submit');assert.match(h.mount.textContent,/2 de 10/);
+  await form.dispatch('submit');await form.dispatch('submit');assert.match(h.mount.textContent,/4 de 10/);
+  controls.contactName.value='Pessoa de Teste';controls.email.value='qa@example.test';await form.dispatch('submit');controls.phone.value='62999999999';await form.dispatch('submit');assert.match(h.mount.textContent,/6 de 10/);
+  await form.dispatch('submit');controls.legalName.value='Empresa de Teste';controls.document.value='12.345.678/0001-95';await form.dispatch('submit');assert.match(h.mount.textContent,/8 de 10/);
+  controls.street.value='Rua de Teste';controls.number.value='10';controls.zipcode.value='72980-000';await form.dispatch('submit');controls.district.value='Centro';await form.dispatch('submit');assert.match(h.mount.textContent,/10 de 10/);assert.equal(h.requests.length,1);assert.doesNotMatch(h.mount.querySelector('.registration-review').textContent,/12\.345\.678/);
   controls.acceptedPrivacy.checked=true;const first=form.dispatch('submit'),duplicate=form.dispatch('submit');assert.equal(h.requests.length,2);assert.equal(h.requests[1].options.method,'POST');const payload=JSON.parse(h.requests[1].options.body);assert.equal(payload.acceptedPrivacy,true);assert.equal(payload.billingAddress.state,'GO');assert.equal(payload.document,'12.345.678/0001-95');assert.equal(payload.instagram,'https://www.instagram.com/qa.piri/');assert.equal(Object.hasOwn(payload,'password'),false);
   h.requests[1].reject(Error('offline'));await Promise.all([first,duplicate]);assert.match(h.mount.textContent,/dados continuam nesta tela/);assert.equal(controls.email.value,'qa@example.test');
   const retry=form.dispatch('submit');assert.equal(h.requests.length,3);h.respond(2,{invitation:{...invitation,status:'submitted'},received:true});await retry;assert.match(h.mount.textContent,/Recebemos seu cadastro/);assert.equal(h.mount.querySelector('form'),null);

@@ -30,6 +30,7 @@ function harness({ reducedMotion = false, finePointer = false } = {}) {
     set textContent(value) { this.children = []; this._text = String(value); }
     set innerHTML(_) { throw new Error('The chat must never assign HTML'); }
     append(...children) { this.children.push(...children); }
+    before() {} // Progress lives beside typing; layout is exercised in the real browser check.
     setAttribute(key, value) { this.attributes.set(key, String(value)); }
     getAttribute(key) { return this.attributes.get(key) ?? null; }
     addEventListener(type, callback) { if (!this.listeners.has(type)) this.listeners.set(type, []); this.listeners.get(type).push(callback); }
@@ -65,10 +66,11 @@ function harness({ reducedMotion = false, finePointer = false } = {}) {
   const window = { innerHeight: 844, addEventListener() {}, matchMedia: query => ({ matches: query.includes('reduced-motion') ? reducedMotion : finePointer }) };
   class ClockDate extends Date { static now() { return clock.now; } }
   vm.runInNewContext(source, {
-    document, window, location: new URL(document.baseURI), URL, AbortController, Date: ClockDate,
+    document, window, location: new URL(document.baseURI), URL, AbortController, Date: ClockDate, Intl, performance:{now:()=>clock.now},
     requestAnimationFrame: callback => { callback(); return 1; },
     setTimeout(callback, delay) { const id = ++timerId; timers.set(id, { callback, at: clock.now + delay }); return id; },
     clearTimeout: id => timers.delete(id),
+    setInterval(){return ++timerId;},clearInterval(){},
     fetch(url, options) {
       let resolve, reject;
       const promise = new Promise((done, fail) => { resolve = done; reject = fail; });
@@ -202,7 +204,7 @@ test('responses do not pull a reader away from older messages and hostile text r
   h.requests[1].resolve({ reply: '<img src=x onerror=alert(1)>', sources: [{ name: 'Local', website: 'javascript:alert(1)' }] }); await settle();
   assert.equal(h.elements.scroll.scrollTop, 100);
   const answer = h.elements.messages.children[2];
-  assert.equal(answer.querySelector('.assistant-message-content').textContent, 'PirIA<img src=x onerror=alert(1)>');
+  assert.equal(answer.querySelector('.assistant-message-content').children.find(child=>child.tagName==='P').textContent, '<img src=x onerror=alert(1)>');
   assert.equal(answer.querySelectorAll('.assistant-source').length, 0);
 });
 

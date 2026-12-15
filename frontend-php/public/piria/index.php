@@ -60,6 +60,7 @@ $questions = [
   <link rel="stylesheet" href="assets/chat.css?v=15">
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
   <link rel="stylesheet" href="assets/assistant.css?v=partner-focus-20261212">
+  <link rel="stylesheet" href="assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
   <link rel="stylesheet" href="assets/hero.css?v=3">
   <link rel="stylesheet" href="assets/platform.css?v=1">
@@ -69,10 +70,11 @@ $questions = [
   <link rel="stylesheet" href="assets/circuits.css?v=1">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
-  <script defer src="/assets/piritur/experiences.js?v=reservation-steps-2"></script>
+  <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>
+  <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
-  <script defer src="assets/inline-booking.js?v=reservation-steps-2"></script>
+  <script defer src="assets/inline-booking.js?v=viewport-20261215"></script>
   <script src="assets/assistant.js?v=research-20261214" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
