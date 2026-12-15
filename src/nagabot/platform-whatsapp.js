@@ -196,7 +196,9 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if (generation !== localGeneration || closed || closing || !desired) return;
     await durable();
     const current = makeSocket({ ...(version ? { version } : {}), logger: receiveLogger(sdk.logger), browser: baileys.Browsers?.ubuntu?.('Chrome') || ['PiriTur', 'Chrome', '1.0'], auth: persistence.state,
-      printQRInTerminal: false, markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false, shouldIgnoreJid: jid => !directJid(jid), getMessage: async () => undefined, connectTimeoutMs: 20000, defaultQueryTimeoutMs: 20000, qrTimeout: qrTtlMs });
+      // Bootstrap/recent sync supplies LID mappings and companion routing. It
+      // must stay enabled even though old chat messages never enter onMessage.
+      printQRInTerminal: false, markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: ({syncType}={}) => Number.isInteger(syncType)&&syncType!==(baileys.proto?.HistorySync?.HistorySyncType?.FULL??2), shouldIgnoreJid: jid => !directJid(jid), getMessage: async () => undefined, connectTimeoutMs: 20000, defaultQueryTimeoutMs: 20000, qrTimeout: qrTtlMs });
     socket = current; scheduleHeartbeat();
     current.ws?.on?.('CB:message',node=>{if(!live(generation,current))return;diagnostics.wireMessages++;diagnostics.lastWireAt=timestamp();diagnostics.lastWireKind=jidKind(node?.attrs?.from);const at=messageTime(node?.attrs?.t);diagnostics.lastWireAgeMs=at===null?null:Math.max(-31536000000,Math.min(31536000000,now()-at));});
     current.ev.on('creds.update', () => { if (live(generation, current)) void persistence.saveCreds().catch(latch); });

@@ -86,6 +86,12 @@ test('current Business hosted identities and millisecond timestamps reach only t
  assert.deepEqual(received.map(row=>row.phone),['5562999990011','5562999990012','5562999990013']);assert.equal(env.whatsapp.status().diagnostics.skippedOld,0);await env.whatsapp.close();
 });
 
+test('technical bootstrap and LID sync remain enabled while full history and old replies stay blocked',async()=>{
+ const received=[],env=fixture({onMessage:async event=>received.push(event)});env.transport.sdk.baileys.proto.HistorySync={HistorySyncType:{INITIAL_BOOTSTRAP:0,INITIAL_STATUS_V3:1,FULL:2,RECENT:3,PUSH_NAME:4,NON_BLOCKING_DATA:5,ON_DEMAND:6}};await connected(env);const socket=env.transport.sockets[0],types=env.transport.sdk.baileys.proto.HistorySync.HistorySyncType;
+ assert.equal(socket.options.syncFullHistory,false);for(const [name,syncType]of Object.entries(types))assert.equal(socket.options.shouldSyncHistoryMessage({syncType}),name!=='FULL');assert.equal(socket.options.shouldSyncHistoryMessage({}),false);
+ const message={key:{id:'sync-history',remoteJid:'5562999990011@s.whatsapp.net'},messageTimestamp:env.time.now()/1000,message:{conversation:'Mensagem antiga'}};socket.ev.emit('messages.upsert',{type:'append',messages:[message]});socket.ev.emit('messages.upsert',{type:'notify',messages:[{...message,messageTimestamp:(env.time.now()-120000)/1000}]});await settle();assert.equal(received.length,0);assert.equal(env.whatsapp.status().diagnostics.appendMessages,1);assert.equal(env.whatsapp.status().diagnostics.skippedOld,1);await env.whatsapp.close();
+});
+
 test('receive diagnostics show transport, wire and bounded SDK issue classes without private packets',async()=>{
  const env=fixture(),make=env.transport.sdk.baileys.default;env.transport.sdk.baileys.default=options=>{const socket=make(options);socket.ws=Object.assign(new EventEmitter(),{isOpen:true});socket.ev.isBuffering=()=>false;return socket;};await connected(env);const socket=env.transport.sockets[0];
  socket.ws.emit('CB:message',{attrs:{from:'5562999990011@hosted',t:String(env.time.now()/1000)},privatePacket:'PRIVATE-DATA'});
