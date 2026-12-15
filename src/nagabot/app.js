@@ -24,6 +24,9 @@ import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
 import { createCrmProspectsService } from './crm-prospects.js';
 import { createClientRegistrationService } from './client-registration.js';
+import { createRegistrationPhone } from './registration-phone.js';
+import { createRegistrationAccessDelivery } from './registration-access-delivery.js';
+import { createPartnerEnrollment } from './partner-enrollment.js';
 import { createPlatformCommunicationsService } from './communications.js';
 import { createPlatformBoletoReconciliationService, createIpagBoletoCallbackRouter } from './boleto-reconciliation.js';
 import { createTenantAccessService } from './tenant-access.js';
@@ -38,6 +41,8 @@ import { createCatalogueTriageService } from './catalogue-triage.js';
 import { createAmbassadorService } from './ambassadors.js';
 import { createCityKnowledge } from './city-knowledge.js';
 import { createCityResearch } from './city-research.js';
+import { createCityResearchSchedule } from './city-research-schedule.js';
+import { createChatResearchProgress } from './chat-research-progress.js';
 import { createPartnerManagementService } from './partner-management.js';
 import {createMerchantOnboarding} from './merchant-onboarding.js';
 import { createPartnerMetricsService } from './partner-metrics.js';
@@ -70,6 +75,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
   const ambassadors = createAmbassadorService({ repository });
   const cityResearch = createCityResearch({repository,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
+  const chatResearchProgress=createChatResearchProgress({now:publicChatOptions.now||Date.now});
+  const cityResearchSchedule=createCityResearchSchedule({repository,research:cityResearch,catalogueTriage,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
   const partnerMetrics = createPartnerMetricsService({ repository });
   const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
@@ -89,9 +96,15 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const crmProspects = createCrmProspectsService({ repository });
   const boletoReconciliation = createPlatformBoletoReconciliationService({ repository, adapter: boletoAdapter, signatureKey: callbackSignatureKey });
   const boletos = createPlatformBoletoService({ ...boletoOptions, repository, vault, adapter: boletoAdapter, reconciliation: boletoReconciliation });
-  const registrations = createClientRegistrationService({ repository, vault, publicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...registrationOptions });
+  const registrationPhone=createRegistrationPhone({repository,vault,whatsapp});
+  const registrationAccessDelivery=createRegistrationAccessDelivery({repository,vault,tenantAccess,whatsapp});
+  let registrations;
+  registrations = createClientRegistrationService({ repository, vault, publicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...registrationOptions,
+    ...(auth.demo!==true?{phoneVerification:registrationPhone,onSubmitted:async row=>registrations.approveAdmin({uid:row.createdBy},row.id,{confirm:true}),onApproved:async(row,payload)=>{await merchantOnboarding.attachRegistration(row,payload);return registrationAccessDelivery.prepare(row,payload);}}:{}) });
   const communications = createPlatformCommunicationsService({ repository, vault, whatsapp, demo: auth.demo === true, registrationPublicUrl: registrationOptions.publicUrl || 'https://piritur.com.br', ...communicationsOptions });
-  const merchantOnboarding=createMerchantOnboarding({repository,vault,communications,whatsapp,storage:tenantMediaStorage,enabled:partnerManagementOptions.enabled===true});
+  const enrollmentEnv=publicChatOptions.env||process.env;
+  const partnerEnrollment=createPartnerEnrollment({repository,vault,registrations,whatsapp,actorUid:String(enrollmentEnv.NAGABOT_SUPERADMIN_UIDS||'').split(',').map(value=>value.trim()).find(Boolean),enabled:partnerManagementOptions.enabled===true});
+  const merchantOnboarding=createMerchantOnboarding({repository,vault,communications,whatsapp,storage:tenantMediaStorage,enabled:partnerManagementOptions.enabled===true,...(auth.demo!==true?{onConfirmed:(row,event)=>partnerEnrollment.prepareKnown({phone:event.phone,prospectId:row.prospectId,businessName:row.answers.businessName,actorUid:row.createdBy,merchantOnboardingId:row.id})}:{})});
   const billing = repository.getPlatformSubscription && repository.updatePlatformSubscription ? createPlatformBillingService({ repository, adapter: billingAdapter }) : null;
   const billingService = () => { if (!billing) throw Object.assign(new Error('Persistência do financeiro indisponível.'), { code: 'BILLING_STORAGE_UNAVAILABLE', status: 503 }); return billing; };
   const run = fn => (req, res, next) => Promise.resolve().then(() => fn(req, res, next)).catch(next);
@@ -173,6 +186,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/admin/ambassadors/contributions/:id/review', run(async (req, res) => res.json(await ambassadors.reviewAdmin(req.actor, req.params.id, req.body))));
   api.get('/admin/city-research', run(async (req, res) => res.json(await cityResearch.listAdmin(req.actor,req.query))));
   api.post('/admin/city-research/:id/revoke', run(async (req, res) => res.json(await cityResearch.revokeAdmin(req.actor,req.params.id,req.body))));
+  api.get('/admin/city-research-schedule',run(async(req,res)=>res.json(await cityResearchSchedule.stateAdmin(req.actor))));
+  api.post('/admin/city-research-schedule/run',run(async(req,res)=>res.json(await cityResearchSchedule.runDue(req.actor))));
   api.get('/admin/communications/state', run(async (req, res) => res.json(await communications.stateAdmin(req.actor))));
   api.post('/admin/communications/connection/connect', run(async (req, res) => res.json(await communications.connectAdmin(req.actor, req.body))));
   api.post('/admin/communications/connection/disconnect', run(async (req, res) => res.json(await communications.disconnectAdmin(req.actor, req.body))));
@@ -271,7 +286,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     if (!registrationOrigins.has(req.get('origin')) || req.get('sec-fetch-site') === 'cross-site') return res.status(403).json({ code: 'ORIGIN_REJECTED', error: 'Origem não autorizada.' });
     if (!req.is('application/json')) return res.status(415).json({ code: 'JSON_REQUIRED', error: 'Envie os dados como JSON.' });
     next();
-  }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(await registrations.submitPublic(registrationToken(req), req.body))));
+  }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(req.body?.action==='request_code'?await registrationPhone.request(registrationToken(req),req.body):req.body?.action==='verify_code'?await registrationPhone.verify(registrationToken(req),req.body):await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPartners(req.query))); }));
   publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPublic(req.query))); }));
   const experienceLimit=rateLimit({windowMs:60000,limit:24,standardHeaders:'draft-7',legacyHeaders:false});
@@ -304,7 +319,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     if (!chatOrigins.has(req.get('origin'))) return res.status(403).json({ error: 'Origem não autorizada.', code: 'ORIGIN_REJECTED' });
     if (!req.is('application/json')) return res.status(415).json({ error: 'Envie os dados como JSON.', code: 'JSON_REQUIRED' });
     next();
-  }, express.json({ limit: '48kb' }), run(async (req, res) => res.json(await publicChat.chat(req.body))));
+  }, express.json({ limit: '48kb' }), run(async (req, res) => res.json(await publicChat.chat(req.body,{onResearch:event=>chatResearchProgress.update(req.body?.requestId,event)}))));
+  publicCatalogue.get('/chat-progress',rateLimit({windowMs:60000,limit:120,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{res.set('Cache-Control','no-store');res.json(chatResearchProgress.read(req.get('x-piria-request')));}));
   app.use('/api/piria', publicCatalogue);
   let healthCheck, lastHealth;
   const checkHealth = () => {
@@ -339,5 +355,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, partnerManagement, merchantOnboarding, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, cityResearchSchedule, partnerManagement, merchantOnboarding, partnerEnrollment, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, registrationPhone, registrationAccessDelivery, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }

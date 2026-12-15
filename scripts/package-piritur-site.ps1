@@ -52,7 +52,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
         'testar/index.php', 'testar/api.php', 'testar/.htaccess', 'testar/shell.html', 'testar/agent-test.css', 'testar/client-chat.js',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
-        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/booking.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/reservar/index.php',
+        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/booking.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
@@ -64,7 +64,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/BookingGateway.php', 'piria/_app/MetricsGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/AgentTestGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
+        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/ChatProgressGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/BookingGateway.php', 'piria/_app/MetricsGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/AgentTestGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
     )
 }
 
@@ -139,7 +139,7 @@ function Get-PiriTurInputs {
         'assets/piritur/brand/favicon.svg', 'assets/piritur/brand/favicon.png', 'assets/piritur/brand/apple-touch-icon.png',
         'assets/piritur/photos/casario.webp', 'assets/piritur/photos/cidade.webp',
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
-        'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php', 'piria/reservar/index.php',
+        'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php',
         'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/circuits.css', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
         'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css', 'piria/assets/discovery.css', 'piria/assets/conversation-motion.css', 'piria/assets/conversation-motion.js', 'piria/assets/participation.css',
         'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
@@ -191,7 +191,7 @@ function Get-PiriTurInputs {
         }
     }
     foreach ($piriturPanelInput in Get-PiriTurPanelInputs) { $piriturInputs.Add($piriturPanelInput) }
-    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'BookingGateway.php', 'MetricsGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php', 'AgentTestGateway.php')) {
+    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'ChatProgressGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'BookingGateway.php', 'MetricsGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php', 'AgentTestGateway.php')) {
         $piriturSource = Join-Path $piriturRoot ('frontend-php/src/' + $piriturGateway)
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))

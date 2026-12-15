@@ -165,7 +165,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
     invalidate(){generation++;cache=undefined;pending=undefined;},
     warm: () => load().then(() => undefined),
     status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: dailyLimit === null ? null : Number.isInteger(dailyLimit) ? dailyLimit : 0, dailyLimitMode: dailyLimit === null ? 'unlimited' : 'limited', resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
-    async chat(raw) {
+    async chat(raw,{onResearch}={}) {
       const input = validatePublicChatInput(raw);
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');
       if (active >= concurrency) throw fail(429, 'CHAT_BUSY', 'A PirIA está atendendo outras pessoas. Tente novamente em instantes.');
@@ -192,7 +192,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
           if (!Array.isArray(rows) || rows.length > 4) throw unavailable();
           knowledgeFacts = rows.map(row => cityKnowledge(row, now())).filter(Boolean);
         }
-        let researchResult;
+        let researchResult,researchEvent;
         const canResearch=cityIntent.isCityQuestion && typeof knowledge?.research==='function';
         const researchOnce=async()=>{
           if(researchResult)return researchResult;
@@ -203,7 +203,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
             const searchController=new AbortController(),abort=()=>searchController.abort();
             controller.signal.addEventListener('abort',abort,{once:true});
             let timer;
-            try {researchResult=await Promise.race([knowledge.research({query:cityIntent.query,signal:searchController.signal}),new Promise(resolve=>{timer=setTimeout(()=>{searchController.abort();resolve({status:'unavailable',facts:[]});},allowance);})]);}
+            try {researchResult=await Promise.race([knowledge.research({query:cityIntent.query,signal:searchController.signal,onStatus:event=>{if(!plain(event)||!['searching','ready','not_found','unavailable','reused'].includes(event.phase))return;researchEvent={phase:event.phase,elapsedMs:Number.isFinite(event.elapsedMs)?Math.max(0,Math.round(event.elapsedMs)):0};if(typeof onResearch==='function')return onResearch(researchEvent);}}),new Promise(resolve=>{timer=setTimeout(()=>{searchController.abort();resolve({status:'unavailable',facts:[]});},allowance);})]);}
             finally {clearTimeout(timer);controller.signal.removeEventListener('abort',abort);searchController.abort();}
             if(!plain(researchResult)||!['researched','reused','empty','unavailable','ineligible','revoked'].includes(researchResult.status)||!Array.isArray(researchResult.facts)||researchResult.facts.length>3)throw unavailable();
             const found=researchResult.facts.map(row=>cityKnowledge(row,now())).filter(Boolean);
@@ -298,13 +298,13 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
             if(experienceQuote)void metrics.recordServer({businessId:experienceQuote.businessId,type:'quote',requestId:input.requestId}).catch(()=>{});
           }
           const knowledgeSources=knowledgeFacts.map(({id,title,source,validUntil})=>({id,title,source,validUntil}));
-          return { reply, sources: structuredClone(selected.slice(0, 4)), ...(knowledgeSources.length ? { knowledgeSources } : {}), ...(availability?{availability}:{}),...(experienceQuote?{experienceQuote}:{}), provider: 'deepseek' };
+          return { reply, sources: structuredClone(selected.slice(0, 4)), ...(knowledgeSources.length ? { knowledgeSources } : {}),...(researchResult?{research:{status:researchResult.status,elapsedMs:researchEvent?.elapsedMs||0,references:researchResult.facts.length}}:{}), ...(availability?{availability}:{}),...(experienceQuote?{experienceQuote}:{}), provider: 'deepseek' };
         })();
         try { return await deadline(request, remaining(), 'CHAT_TIMEOUT', 'A PirIA demorou para responder. Tente novamente em instantes.', controller); } catch (error) { if (error?.code === 'CHAT_TIMEOUT') throw error; throw unavailable(); }
       };
       try {
         const result=await deadline(execute(), remaining(), 'CHAT_TIMEOUT', 'A PirIA demorou para responder. Tente novamente em instantes.', controller);
-        return{...result,focusedBusinessId:result.sources?.some(source=>source.id===focusedBusinessId)?focusedBusinessId:null};
+        return{...result,...(result.research?{research:{...result.research,answeredInMs:Math.max(0,Math.round(performance.now()-(endsAt-timeout)))}}:{}),focusedBusinessId:result.sources?.some(source=>source.id===focusedBusinessId)?focusedBusinessId:null};
       } finally { active--; }
     },
   };

@@ -18,12 +18,12 @@ const checkLease = (saved, lease) => {
   if (!saved || !iso(lease.at) || saved.lease?.owner !== lease.owner || saved.lease?.epoch !== lease.epoch || !iso(saved.lease?.expiresAt) || saved.lease.expiresAt <= lease.at) throw failure('A sessão pertence a outra instância ou perdeu sua reserva.', 'PLATFORM_WHATSAPP_LEASE_LOST', 409);
 };
 const registrationFields = ['id','tokenHash','tenantId','prospectId','businessName','status','expiresAt','createdAt','updatedAt','createdBy','submittedAt','approvedAt','approvedBy','revokedAt','revokedBy','submissionVersion','sealedSubmission','submissionDigest','documentMasked'];
-const immutable = ['id','tokenHash','tenantId','prospectId','expiresAt','createdAt','createdBy'];
+const immutable = ['id','tokenHash','tenantId','prospectId','expiresAt','createdAt','createdBy','phoneVerificationRequired'];
 const submittedImmutable = ['businessName','submittedAt','submissionVersion','sealedSubmission','submissionDigest','documentMasked'];
 const transition = { invited: ['invited','submitted','revoked'], submitted: ['submitted','approved','revoked'], approved: ['approved'], revoked: ['revoked'] };
 
 export function validateClientRegistrationRecord(value, id, validId, previous) {
-  if (!plain(value) || value.id !== validId(id) || Object.keys(value).length !== registrationFields.length || Object.keys(value).some(key => !registrationFields.includes(key))) throw invalid();
+  if (!plain(value) || value.id !== validId(id) || Object.keys(value).length !== registrationFields.length+(Object.hasOwn(value,'phoneVerificationRequired')?1:0) || Object.keys(value).some(key => !registrationFields.includes(key)&&key!=='phoneVerificationRequired') || Object.hasOwn(value,'phoneVerificationRequired')&&value.phoneVerificationRequired!==true) throw invalid();
   if (!/^[a-f0-9]{64}$/.test(value.id) || value.tokenHash !== value.id || typeof value.businessName !== 'string' || value.businessName.trim().length < 2 || value.businessName.length > 160 || /[\x00-\x1f\x7f]/.test(value.businessName)) throw invalid();
   validId(value.tenantId); validId(value.createdBy); if (value.prospectId !== '') validId(value.prospectId);
   if (!Object.hasOwn(transition, value.status) || !['expiresAt','createdAt','updatedAt'].every(key => iso(value[key])) || value.expiresAt <= value.createdAt || value.updatedAt < value.createdAt) throw invalid();
@@ -91,6 +91,7 @@ export function createMemoryPlatformRecords({ serial, record, validId, users, te
     }); },
     async getPlatformCommunicationRecord(kind, id) { return clone(communicationsFor(kind).get(validId(id))); },
     async listPlatformCommunicationRecords(kind, limit = 200) { const values = [...communicationsFor(kind).values()]; limitOf(limit); if (values.length > limit) throw pagination(); return clone(values); },
+    async listPendingRegistrationAccessDeliveries() { return clone([...communicationsFor('settings').values()].filter(row=>row.kind==='registration-access-delivery'&&row.status==='pending').slice(0,4)); },
     updatePlatformCommunicationRecord(kind, id, fn, { lease } = {}) { return serial(async () => {
       if (lease) checkLease(communicationsFor('settings').get(validId(lease.id)), lease);
       const values = communicationsFor(kind); validId(id); const next = communicationRecord(await fn(clone(values.get(id))), id, record, validId); values.set(id, next); return clone(next);
@@ -141,6 +142,7 @@ export function createFirestorePlatformRecords({ db, root, record, validId, tena
     }); },
     async getPlatformCommunicationRecord(kind, id) { const saved = await communicationRef(kind, id).get(); return saved.exists ? communicationRecord(saved.data(), id, record, validId) : null; },
     async listPlatformCommunicationRecords(kind, limit = 200) { limitOf(limit); const saved = await root.collection('communications_' + kindOf(kind)).limit(limit + 1).get(); if (saved.size > limit) throw pagination(); return saved.docs.map(doc => communicationRecord(doc.data(), doc.id, record, validId)); },
+    async listPendingRegistrationAccessDeliveries() { const saved=await root.collection('communications_settings').where('kind','==','registration-access-delivery').where('status','==','pending').limit(4).get();return saved.docs.map(doc=>communicationRecord(doc.data(),doc.id,record,validId)); },
     updatePlatformCommunicationRecord(kind, id, fn, { lease } = {}) { return db.runTransaction(async tx => {
       const ref = communicationRef(kind, id), [saved, leaseRecord] = await Promise.all([tx.get(ref), lease ? tx.get(communicationRef('settings', lease.id)) : null]);
       if (lease) checkLease(leaseRecord?.exists ? leaseRecord.data() : null, lease);

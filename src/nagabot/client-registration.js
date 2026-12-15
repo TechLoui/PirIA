@@ -63,7 +63,7 @@ export function normalizeClientRegistration(raw, tenantId) {
 }
 
 /** No account, partnership, invoice, subscription or message is created by public submission. */
-export function createClientRegistrationService({ repository, vault, publicUrl, now = Date.now } = {}) {
+export function createClientRegistrationService({ repository, vault, publicUrl, now = Date.now, phoneVerification, onSubmitted, onApproved } = {}) {
   let base;
   try { base = new URL(publicUrl); } catch { throw Error('Configure o endereço público do cadastro.'); }
   if (base.username || base.password || base.protocol !== 'https:' && !(base.protocol === 'http:' && ['localhost', '127.0.0.1', '[::1]'].includes(base.hostname))) throw Error('O cadastro público exige HTTPS.');
@@ -85,17 +85,19 @@ export function createClientRegistrationService({ repository, vault, publicUrl, 
   return {
     async createAdmin(actor, raw) {
       const user = await admin(actor); storage();
-      if (!plain(raw) || Object.keys(raw).some(key => !['businessName','prospectId','expiresInDays'].includes(key))) throw invalid('Informe somente nome, prospecção e validade do convite.');
+      if (!plain(raw) || Object.keys(raw).some(key => !['businessName','prospectId','expiresInDays','merchantOnboardingId'].includes(key))) throw invalid('Informe somente nome, prospecção e validade do convite.');
       const expiresInDays = raw.expiresInDays ?? 14;
       if (!Number.isInteger(expiresInDays) || expiresInDays < 1 || expiresInDays > 30) throw invalid('A validade deve ser de 1 a 30 dias.');
       const prospectId = raw.prospectId ? assertId(raw.prospectId, 'Contato') : '';
       const prospect = prospectId ? await repository.getCrmProspect(prospectId) : null;
       if (prospectId && !prospect) throw failure('Contato em prospecção não encontrado.', 'crm_prospect_not_found', 404);
+      const merchant=raw.merchantOnboardingId?await repository.getPlatformCommunicationRecord('settings',assertId(raw.merchantOnboardingId)):null;
+      if(raw.merchantOnboardingId&&(!merchant||merchant.kind!=='merchant-onboarding'||merchant.status!=='review'||merchant.prospectId!==prospectId||await repository.getTenant(merchant.tenantId)))throw invalid('Confira o cadastro comercial antes de liberar o formulário.');
       const businessName = text(raw.businessName ?? prospect?.name, 'o nome do negócio', 160);
       if (businessName.length < 2) throw invalid('Informe o nome do negócio.');
       const token = randomBytes(32).toString('base64url'), id = tokenId(token), at = timestamp();
-      const value = { id, tokenHash: id, tenantId: randomUUID(), prospectId, businessName, status: 'invited', expiresAt: new Date(now() + expiresInDays * 86400000).toISOString(), createdAt: at, updatedAt: at, createdBy: user.uid,
-        submittedAt: '', approvedAt: '', approvedBy: '', revokedAt: '', revokedBy: '', submissionVersion: '', sealedSubmission: null, submissionDigest: '', documentMasked: '' };
+      const value = { id, tokenHash: id, tenantId: merchant?.tenantId||randomUUID(), prospectId, businessName, status: 'invited', expiresAt: new Date(now() + expiresInDays * 86400000).toISOString(), createdAt: at, updatedAt: at, createdBy: user.uid,
+        submittedAt: '', approvedAt: '', approvedBy: '', revokedAt: '', revokedBy: '', submissionVersion: '', sealedSubmission: null, submissionDigest: '', documentMasked: '',...(phoneVerification?{phoneVerificationRequired:true}:{}) };
       const saved = await repository.createClientRegistration(value, { actorUid: user.uid });
       await audit(user, saved, 'client_registration.created');
       const url = new URL('/cadastro/', base); url.hash = 'convite=' + token;
@@ -114,12 +116,13 @@ export function createClientRegistrationService({ repository, vault, publicUrl, 
     },
     async getPublic(token) {
       const value = await forToken(token);
-      return { invitation: publicInvitation(value, now()), commercialPolicy: policy(), categories: BUSINESS_CATEGORIES.map(value => ({ ...value })) };
+      return { invitation: publicInvitation(value, now()), commercialPolicy: policy(), categories: BUSINESS_CATEGORIES.map(value => ({ ...value })),...(phoneVerification?{phoneVerificationRequired:true}:{}) };
     },
     async submitPublic(token, raw) {
       const first = await forToken(token), id = first.id;
       const payload = normalizeClientRegistration(raw, first.tenantId);
       const digest = createHmac('sha256', token).update(JSON.stringify(canonical(payload))).digest('hex');
+      if(phoneVerification&&first.status==='invited')try{payload._verifiedPhone=await phoneVerification.requireVerified(first,payload.phone);}catch(error){if(first.phoneVerificationRequired===true||error?.code!=='REGISTRATION_PHONE_REQUIRED')throw error;}
       const saved = await repository.updateClientRegistration(id, previous => {
         if (!previous || !same(previous.tokenHash, tokenId(token))) throw unavailable();
         if (previous.status === 'revoked') throw unavailable();
@@ -134,7 +137,8 @@ export function createClientRegistrationService({ repository, vault, publicUrl, 
         return { ...previous, businessName: payload.businessName, status: 'submitted', submittedAt: at, updatedAt: at, submissionVersion: version, sealedSubmission, submissionDigest: digest,
           documentMasked: (payload.personType === 'pf' ? '***.***.***-' : '**.***.***/****-') + payload.document.slice(-2) };
       });
-      return { invitation: publicInvitation(saved, now()), received: true };
+      if(onSubmitted&&saved.status==='submitted'&&(!phoneVerification||open(saved)._verifiedPhone))await onSubmitted(saved);
+      return { invitation: publicInvitation(onSubmitted?await repository.getClientRegistration(saved.id):saved, now()), received: true };
     },
     async revokeAdmin(actor, id, raw) {
       const user = await admin(actor); storage(); assertId(id, 'Cadastro');
@@ -158,7 +162,7 @@ export function createClientRegistrationService({ repository, vault, publicUrl, 
         if (previous.status !== 'submitted') throw failure('O cadastro precisa estar enviado e válido para aprovação.', 'registration_not_submitted', 409);
         const payload = open(previous), at = timestamp(), tenantId = previous.tenantId;
         const mode = ({ hospedagem: 'hospedagem', gastronomia: 'gastronomia', passeios: 'experiencias', compras: 'comercio', servicos: 'servicos' })[payload.businessCategory];
-        const profile = normalizeTenantProfile({ businessName: payload.businessName, businessCategory: payload.businessCategory, summary: payload.summary, website: payload.website, instagram: payload.instagram, phone: payload.phone, whatsapp: payload.phone }, tenantId);
+        const profile = normalizeTenantProfile({ businessName: payload.businessName, businessCategory: payload.businessCategory, summary: payload.summary, website: payload.website, instagram: payload.instagram, phone: payload._verifiedPhone?'':payload.phone, whatsapp: payload._verifiedPhone?'':payload.phone }, tenantId);
         const tenant = { id: tenantId, name: payload.businessName, mode, status: 'active', modules: normalizeModules({ checkout: false }, mode), paymentProviders: [], pmsProviders: [], paymentProvider: null, paymentAccountType: null, paymentSelectionVersion: null, salesEnabled: false,
           accessStatus: 'pending_access', registrationId: previous.id,
           businessProfile: { ...profile, status: 'draft', version: randomUUID(), submittedAt: previous.submittedAt, createdAt: at, updatedAt: at, updatedBy: user.uid }, createdAt: at, updatedAt: at };
@@ -168,7 +172,8 @@ export function createClientRegistrationService({ repository, vault, publicUrl, 
         return { registration: { ...previous, status: 'approved', approvedAt: at, approvedBy: user.uid, updatedAt: at }, tenant, crm };
       } });
       await audit(user, saved, 'client_registration.approved');
-      return { invitation: adminInvitation(saved, now()), tenantId: saved.tenantId };
+      const accessDelivery=onApproved?await onApproved(saved,open(saved)):undefined;
+      return { invitation: adminInvitation(saved, now()), tenantId: saved.tenantId,...(accessDelivery?{accessDelivery}:{}) };
     },
   };
 }

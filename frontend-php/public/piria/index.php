@@ -57,7 +57,7 @@ $questions = [
   <link rel="stylesheet" href="assets/piria.css?v=15">
   <link rel="stylesheet" href="assets/header.css?v=15">
   <link rel="stylesheet" href="assets/integrations.css?v=14">
-  <link rel="stylesheet" href="assets/chat.css?v=14">
+  <link rel="stylesheet" href="assets/chat.css?v=15">
   <link rel="stylesheet" href="assets/customer-support.css?v=15">
   <link rel="stylesheet" href="assets/assistant.css?v=partner-focus-20261212">
   <link rel="stylesheet" href="assets/mobile.css?v=16">
@@ -73,7 +73,7 @@ $questions = [
   <script src="assets/conversation-motion.js?v=1" defer></script>
   <script src="assets/piria.js?v=17" defer></script>
   <script defer src="assets/inline-booking.js?v=reservation-steps-2"></script>
-  <script src="assets/assistant.js?v=partner-focus-20261212" defer></script>
+  <script src="assets/assistant.js?v=research-20261214" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>

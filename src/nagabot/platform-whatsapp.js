@@ -72,6 +72,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   const owner = randomUUID();
   let state = { status: 'disconnected', qrDataUrl: null, phoneMasked: '', lastError: '', configured }, socket = null, sdk = null, pending = null, connectPending = null, readyAt=0;
   let lease = null, authGeneration = '', localGeneration = 0, desired = false, closing = false, closed = false, failure = null;
+  let lastClosure=null;
   let heartbeat = null, retry = null, qrTimer = null, pairingTimer=null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
   const diagnostics={received:0,skippedBeforeReady:0,skippedOld:0,dispatched:0,handled:0,lastInboundAt:null,lastHandledAt:null,lastFailureCode:null,lastFailureStage:null,lastFailureAt:null,lastFailureBytes:null};
   const timestamp = at => new Date(at ?? now()).toISOString();
@@ -104,12 +105,12 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     });
     lease = saved.lease;
   };
-  const release = async ({ logout = false, disable = false } = {}) => {
+  const release = async ({ logout = false, disable = false, closure } = {}) => {
     if (!lease) return;
     await repository.updatePlatformCommunicationRecord('settings', STATE_ID, previous => {
       const value = stateRecord(previous);
       if (value.lease?.owner !== owner || value.lease.epoch !== lease.epoch) return value;
-      return { ...value, ...(logout || disable ? { desiredConnection: false } : {}), ...(logout ? { authGeneration: randomUUID() } : {}), lease: null, updatedAt: timestamp() };
+      return { ...value, ...(logout || disable ? { desiredConnection: false } : {}), ...(logout ? { authGeneration: randomUUID() } : {}),...(closure?{lastClosure:closure}:{}), lease: null, updatedAt: timestamp() };
     });
     lease = null;
   };
@@ -251,7 +252,9 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     const terminal = [baileys.DisconnectReason?.loggedOut || 401, baileys.DisconnectReason?.connectionReplaced || 440, baileys.DisconnectReason?.badSession || 500,516].includes(code);
     if (terminal || retries >= 4) {
       desired = false;stopPairingTimer();setState('disconnected', code===516?'O WhatsApp recusou o pareamento deste dispositivo (516). A tentativa foi interrompida. Solicite um novo QR ou peça à equipe para verificar a compatibilidade da conta Business.':terminal ? 'Sessão encerrada. Conecte novamente pelo QR Code.' : 'Reconexão interrompida após quatro tentativas. Conecte pelo painel.');state.lastDisconnectCode=code;
-      await release({ logout: [401,500,516].includes(code), disable: true }); return;
+      lastClosure={at:timestamp(),source:'whatsapp_sdk',code:Number.isInteger(code)&&code>=0&&code<1000?code:0,terminal,retries};
+      await release({ logout: [401,500,516].includes(code), disable: true,closure:lastClosure });
+      await repository.appendAudit?.({action:'platform_whatsapp.session_closed',...lastClosure}).catch(()=>{});return;
     }
     retries++; setState('connecting', 'Conexão interrompida. Tentando reconectar.');state.lastDisconnectCode=code;
     const delay = code === (baileys.DisconnectReason?.restartRequired || 515) ? 300 : Math.min(15000, 1000 * 2 ** (retries - 1));
@@ -308,7 +311,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   }
   const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
-    status: () => ({ ...state,serverNow:timestamp(),diagnostics:{...diagnostics} }),
+    status: () => ({ ...state,...(lastClosure?{lastClosure:{...lastClosure}}:{}),serverNow:timestamp(),diagnostics:{...diagnostics} }),
     async typing({phone,active}){
       if(typeof active!=='boolean')throw fault('INVALID_MESSAGE','Estado de digitação inválido.',422);
       permitted();const number=normalizeRecipient(phone),current=socket;
@@ -320,6 +323,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     async resume() {
       if (!configured || closed) return { ...state };
       const saved = await repository.getPlatformCommunicationRecord('settings', STATE_ID);
+      if(saved?.lastClosure&&typeof saved.lastClosure.at==='string'&&Number.isInteger(saved.lastClosure.code)&&['whatsapp_sdk','panel'].includes(saved.lastClosure.source))lastClosure={at:saved.lastClosure.at,source:saved.lastClosure.source,code:saved.lastClosure.code,terminal:saved.lastClosure.terminal===true,retries:Number(saved.lastClosure.retries)||0};
       if (!saved || !stateRecord(saved).desiredConnection) return { ...state };
       // A QR waiting for a person is not an established session. Deploying or
       // reopening a panel must not start a fresh unrequested pairing loop.
@@ -333,7 +337,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       permitted(); if (closing) throw fault('BUSY', 'Aguarde o encerramento da conexão.', 409);
       closing = true; desired = false; localGeneration++; clearQr();stopPairingTimer(); cancelTimer('heartbeat'); cancelTimer('retry');
       const current = socket; socket = null;
-      try { await connectPending; await pending; await saveTail; if (!lease) await acquire(); await release({ logout: true }); await current?.logout?.(); }
+      try { await connectPending; await pending; await saveTail; if (!lease) await acquire(); lastClosure={at:timestamp(),source:'panel',code:0,terminal:false,retries:0};await release({ logout: true,closure:lastClosure }); await current?.logout?.(); }
       finally { endSocket(current, 'Desconectado pelo painel.'); desired = false; closing = false; setState('disconnected'); }
       return { ...state };
     },

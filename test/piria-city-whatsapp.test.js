@@ -13,6 +13,13 @@ function fixture(options = {}) {
   return { adapter, sends, calls, inputs, role: value => { role = value; }, route: value => { route = value; }, tick: value => { clock += value; } };
 }
 
+test('a real research event announces one lookup before the answer and reuse does not claim a new search',async()=>{
+ let reused=false;
+ const f=fixture({publicChat:{async chat(input,{onResearch}={}){if(reused)await onResearch?.({phase:'reused',elapsedMs:0});else{await onResearch?.({phase:'searching',elapsedMs:0});await onResearch?.({phase:'ready',elapsedMs:1200});}return {reply:'Segundo a Prefeitura, esta é a informação confirmada.',sources:[]};}}});
+ await f.adapter.receive(event('research-new','Conte a história de Pirenópolis'));assert.equal(f.sends.length,2);assert.match(f.sends[0].text,/Estou pesquisando/);assert.match(f.sends[1].text,/Segundo a Prefeitura/);
+ reused=true;await f.adapter.receive(event('research-reused','Conte a história de Pirenópolis'));assert.equal(f.sends.length,3);assert.ok(!f.sends[2].text.includes('Estou pesquisando'));f.adapter.close();
+});
+
 test('city assistant is off by default and never touches storage, model or transport', async () => {
   const adapter = createCityWhatsApp({});
   assert.deepEqual(adapter.status(), { enabled: false, pilotOnly: true });

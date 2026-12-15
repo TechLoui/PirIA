@@ -62,7 +62,7 @@ final class ChatGateway
     /** @return array{message:string,history:array} */
     public static function validatePayload(mixed $raw): array
     {
-        if (!is_array($raw) || array_is_list($raw) || array_diff(array_keys($raw), ['message', 'history', 'focusBusinessId', 'discoverPartners'])) throw self::invalid();
+        if (!is_array($raw) || array_is_list($raw) || array_diff(array_keys($raw), ['message', 'history', 'focusBusinessId', 'discoverPartners','requestId'])) throw self::invalid();
         $message = self::text($raw['message'] ?? null, 1000, true);
         $history = $raw['history'] ?? [];
         if (!is_array($history) || !array_is_list($history) || count($history) > 8) throw self::invalid();
@@ -72,6 +72,7 @@ final class ChatGateway
             $safe[] = ['role' => $entry['role'], 'content' => self::text($entry['content'] ?? null, 2000, true)];
         }
         $result = ['message' => $message, 'history' => $safe];
+        if (array_key_exists('requestId',$raw)) { if (!is_string($raw['requestId']) || !preg_match('/^web_[a-f0-9]{32}$/D',$raw['requestId'])) throw self::invalid(); $result['requestId']=$raw['requestId']; }
         if (array_key_exists('focusBusinessId', $raw)) {
             if (!is_string($raw['focusBusinessId']) || !preg_match('/^[A-Za-z0-9_-]{1,128}$/D', $raw['focusBusinessId'])) throw self::invalid();
             $result['focusBusinessId'] = $raw['focusBusinessId'];
@@ -103,6 +104,12 @@ final class ChatGateway
             if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
             $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            if (isset($raw['research'])) {
+                $research=$raw['research'];
+                if (!is_array($research) || !in_array($research['status']??null,['researched','reused','empty','unavailable','ineligible','revoked'],true) || !is_int($research['elapsedMs']??null) || $research['elapsedMs']<0 || $research['elapsedMs']>60000 || !is_int($research['references']??null) || $research['references']<0 || $research['references']>3) throw self::unavailable();
+                $result['research']=array_intersect_key($research,array_flip(['status','elapsedMs','references']));
+                if(isset($research['answeredInMs'])) { if(!is_int($research['answeredInMs'])||$research['answeredInMs']<0||$research['answeredInMs']>60000)throw self::unavailable();$result['research']['answeredInMs']=$research['answeredInMs']; }
+            }
             if (array_key_exists('focusedBusinessId', $raw)) {
                 $focus = $raw['focusedBusinessId'];
                 if ($focus !== null && (!is_string($focus) || !in_array($focus, array_column($sources, 'id'), true))) throw self::unavailable();

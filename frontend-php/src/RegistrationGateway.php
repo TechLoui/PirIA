@@ -57,6 +57,9 @@ final class RegistrationGateway
         if (!in_array($origin, BackendConfig::allowedOrigins(), true)) throw new RegistrationError('ORIGIN_REJECTED', 403, 'Origem não autorizada.');
         if ($method === 'GET' && $payload !== null) throw self::invalid();
         if ($method === 'POST') {
+            if (isset($payload['action'])) {
+                if (!in_array($payload['action'], ['request_code','verify_code'], true) || array_diff(array_keys($payload), ['action','phone','code']) || !is_string($payload['phone'] ?? null) || strlen($payload['phone']) > 32 || isset($payload['code']) && (!is_string($payload['code']) || !preg_match('/^\d{6}$/D', $payload['code']))) throw self::invalid();
+            } else {
             if ($payload === null || array_is_list($payload) || array_diff(array_keys($payload), ['businessName','personType','legalName','document','contactName','email','phone','billingAddress','businessCategory','summary','website','instagram','acceptedPrivacy'])) throw self::invalid();
             foreach ($payload as $key => $value) {
                 if ($key === 'billingAddress') {
@@ -65,6 +68,7 @@ final class RegistrationGateway
                 } elseif ($key === 'acceptedPrivacy') {
                     if (!is_bool($value)) throw self::invalid();
                 } elseif (!is_string($value)) throw self::invalid();
+            }
             }
         }
         try {
@@ -83,6 +87,11 @@ final class RegistrationGateway
                 throw new RegistrationError($code, $status, $message);
             }
             // A closed public result, never an administrator's submission or a raw provider response.
+            if (isset($payload['action'])) {
+                $verification = $result['verification'] ?? null;
+                if (!is_array($verification) || !in_array($verification['status'] ?? null, ['sent','verified','delivery_unconfirmed','pending'], true) || !is_string($verification['phoneMasked'] ?? null) || strlen($verification['phoneMasked']) > 80 || !self::validInstant($verification['expiresAt'] ?? null) || !self::validInstant($verification['resendAt'] ?? null)) throw self::unavailable();
+                return ['verification' => array_intersect_key($verification, array_flip(['status','phoneMasked','expiresAt','resendAt']))];
+            }
             $invitation = $result['invitation'] ?? null;
             if (!is_array($invitation) || !is_string($invitation['id'] ?? null) || !preg_match('/^[a-f0-9]{64}$/D', $invitation['id']) || !is_string($invitation['businessName'] ?? null) || !trim($invitation['businessName']) || strlen($invitation['businessName']) > 640 || preg_match('/[\x00-\x1f\x7f]/', $invitation['businessName']) || !in_array($invitation['status'] ?? null, ['invited','expired','submitted','approved','revoked'], true) || !self::validInstant($invitation['expiresAt'] ?? null)) throw self::unavailable();
             $safe = ['invitation' => array_intersect_key($invitation, array_flip(['id','businessName','status','expiresAt']))];
@@ -91,6 +100,7 @@ final class RegistrationGateway
                 $safe['received'] = true;
             }
             else {
+                if (isset($result['phoneVerificationRequired'])) { if (!is_bool($result['phoneVerificationRequired'])) throw self::unavailable(); $safe['phoneVerificationRequired'] = $result['phoneVerificationRequired']; }
                 $safe['commercialPolicy'] = self::publicPolicy($result['commercialPolicy'] ?? null);
                 $categories = $result['categories'] ?? null;
                 if (!is_array($categories) || !array_is_list($categories) || count($categories) < 1 || count($categories) > 5) throw self::unavailable();

@@ -31,15 +31,21 @@
   }
   function showStatus(invitation) {
     if (invitation?.status === 'submitted') { result('Recebemos seu cadastro.', 'A equipe do PiriTur vai conferir as informações e entrar em contato para os próximos passos. Nenhuma cobrança foi gerada.'); return true; }
-    if (invitation?.status === 'approved') { result('Seu cadastro foi aprovado.', 'A equipe orientará seu acesso à central e os próximos passos da parceria.'); return true; }
+    if (invitation?.status === 'approved') { result('Seu espaço está preparado.', 'O link para definir sua senha chega pelo WhatsApp confirmado. A apresentação da empresa passa pela revisão da equipe antes de aparecer no PiriTur. Nenhuma cobrança foi gerada.'); return true; }
     if (['revoked','expired'].includes(invitation?.status)) { result('Este convite não está mais disponível.', 'Peça à equipe do PiriTur um novo link para continuar seu cadastro.',true); return true; }
     return false;
   }
-  function wizard(invitation, policy = {}) {
+  function wizard(invitation, policy = {}, verificationRequired = false) {
     let current = 0, busy = false;
     const controls = {};
     const input = (name, attrs = {}) => controls[name] = el('input',{name,required:true,maxLength:120,...attrs});
     const field = (label, control, note) => el('label',{class:'registration-field'},label,control,note ? el('small',{},note) : null);
+    let verifiedPhone='',verifiedUntil=0,resendAt=0,codeBusy=false;
+    const code=el('input',{name:'whatsappCode',inputMode:'numeric',autoComplete:'one-time-code',maxLength:6,pattern:'[0-9]{6}',placeholder:'Código de 6 números','aria-label':'Código de confirmação do WhatsApp'});
+    const codeStatus=el('p',{class:'registration-policy',role:'status','aria-live':'polite'});
+    const sendCode=el('button',{type:'button',class:'registration-button'},'Receber código no WhatsApp');
+    const verifyCode=el('button',{type:'button',class:'registration-button primary'},'Confirmar número');
+    const phoneCheck=el('div',{class:'registration-phone-check',hidden:!verificationRequired},sendCode,el('div',{class:'registration-code-entry',hidden:true},code,verifyCode),codeStatus);
     const select = (name, options) => controls[name] = el('select',{name,required:true},el('option',{value:''},'Selecione'),options.map(([value,label])=>el('option',{value},label)));
     const businessName = input('businessName',{maxLength:160,value:invitation.businessName || '',autoComplete:'organization',placeholder:'Como seu negócio é conhecido'});
     const category = select('businessCategory',categories);
@@ -72,7 +78,7 @@
     const policyNote = el('p',{class:'registration-policy'});
     const panels = [
       el('section',{class:'registration-step'},field('Nome do negócio',businessName),field('O que você oferece?',category),field('Apresentação breve (opcional)',summary),el('details',{class:'registration-online'},el('summary',{},'Canais online (opcional)'),el('div',{},field('Site',website),field('Instagram',instagram)))),
-      el('section',{class:'registration-step'},el('h2',{},'Com quem vamos conversar?'),field('Nome do responsável',contactName),field('E-mail',email),field('WhatsApp',phone,'Informe o DDD e o número que recebe as mensagens.')),
+      el('section',{class:'registration-step'},el('h2',{},'Com quem vamos conversar?'),field('Nome do responsável',contactName),field('E-mail',email),field('WhatsApp',phone,'Este número recebe o código e seu acesso. Ele não autoriza divulgação pública do contato.'),phoneCheck),
       el('section',{class:'registration-step'},personTypes,field('Razão social ou nome completo',legalName),field('CPF ou CNPJ',document),field('CEP de cobrança',zipcode),policyNote),
       el('section',{class:'registration-step'},el('h2',{},'Endereço de cobrança'),field('Rua ou avenida',street),el('div',{class:'registration-grid'},field('Número',number),field('Bairro',district),field('Cidade',city),field('Estado',state)),field('Complemento (opcional)',complement)),
       el('section',{class:'registration-step'},el('h2',{},'Está tudo certo?'),review,privacyLabel,el('p',{class:'registration-policy'},'Enviar o cadastro não contrata um plano nem gera boleto. A equipe confirma as condições com você.')),
@@ -108,13 +114,30 @@
     function validate() {
       for (const control of panels[current].querySelectorAll('input,select,textarea')) if (!control.checkValidity()) { control.reportValidity(); return false; }
       if(current===1 && !/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))) { phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return false; }
+      if(current===1 && verificationRequired && (verifiedPhone!==phone.value.replace(/\D/g,'')||Date.now()>=verifiedUntil)){codeStatus.textContent='Confirme o WhatsApp com o código para continuar.';sendCode.focus();return false;}
+      if(current===panels.length-1&&verificationRequired&&Date.now()>=verifiedUntil){show(1);codeStatus.textContent='Sua confirmação expirou. Peça um novo código para continuar; os outros dados foram preservados.';return false;}
       if(current===2) {
         const raw=document.value.replace(/[.\-/\s]/g,'').toUpperCase();
         if(!(person()==='pf'?/^\d{11}$/:/^[A-Z\d]{12}\d{2}$/).test(raw)) { document.setCustomValidity('Confira o CPF ou CNPJ informado.');document.reportValidity();return false; }
       }
       return true;
     }
-    phone.addEventListener('input',()=>phone.setCustomValidity(''));document.addEventListener('input',()=>document.setCustomValidity(''));
+    phone.addEventListener('input',()=>{phone.setCustomValidity('');verifiedPhone='';verifiedUntil=0;code.value='';codeStatus.textContent='Confirme este número antes de continuar.';});document.addEventListener('input',()=>document.setCustomValidity(''));
+    sendCode.addEventListener('click',async()=>{
+      if(codeBusy||Date.now()<resendAt)return;
+      if(!/^(?:55)?\d{10,11}$/.test(phone.value.replace(/\D/g,''))){phone.setCustomValidity('Informe um WhatsApp válido com DDD.');phone.reportValidity();return;}
+      codeBusy=true;sendCode.disabled=true;verifiedPhone='';verifiedUntil=0;codeStatus.textContent='Enviando código…';
+      try{const response=await request('POST',{action:'request_code',phone:phone.value});if(response.verification?.status!=='sent')throw new Error('Não confirmamos o envio. Tente novamente em instantes.');resendAt=Date.parse(response.verification.resendAt);phoneCheck.querySelector('.registration-code-entry').hidden=false;codeStatus.textContent='Código enviado para '+response.verification.phoneMasked+'. Ele vale por 10 minutos.';code.focus();}
+      catch(error){codeStatus.textContent=error.message;resendAt=Math.max(resendAt,Date.now()+(error.code==='REGISTRATION_PHONE_SEND_LIMIT'?3600000:60000));}
+      finally{codeBusy=false;countdown();}
+    });
+    function countdown(){const remaining=Math.max(0,Math.ceil((resendAt-Date.now())/1000));sendCode.disabled=codeBusy||remaining>0;sendCode.textContent=remaining?'Pedir outro código em '+(remaining>60?Math.ceil(remaining/60)+' min':remaining+'s'):'Receber novo código';if(remaining)setTimeout(()=>{if(phoneCheck.isConnected)countdown();},1000);}
+    verifyCode.addEventListener('click',async()=>{
+      if(codeBusy||!/^\d{6}$/.test(code.value)){codeStatus.textContent='Digite os seis números recebidos.';return;}
+      codeBusy=true;verifyCode.disabled=true;
+      try{const number=phone.value.replace(/\D/g,''),response=await request('POST',{action:'verify_code',phone:phone.value,code:code.value});if(response.verification?.status!=='verified')throw new Error('Não confirmamos o número.');if(number!==phone.value.replace(/\D/g,''))throw new Error('O número mudou. Peça um código para o novo número.');verifiedPhone=number;verifiedUntil=Date.parse(response.verification.expiresAt);code.value='';codeStatus.textContent='WhatsApp confirmado. Você pode continuar.';}
+      catch(error){codeStatus.textContent=error.message;}finally{codeBusy=false;verifyCode.disabled=false;}
+    });
     [pf,pj].forEach(control=>control.addEventListener('change',()=>{document.setCustomValidity('');price();}));
     form.addEventListener('submit',async event=>{
       event.preventDefault(); if(busy || !validate()) return;
@@ -128,7 +151,7 @@
   }
   async function load() {
     if(!/^[A-Za-z0-9_-]{32,256}$/.test(token)) {result('Abra o link do seu convite.', 'Este cadastro precisa do link enviado pela equipe do PiriTur. Peça seu convite para continuar.',true);return;}
-    try {const data=await request();if(!data.invitation || typeof data.invitation.businessName!=='string') throw new Error('Não foi possível carregar este convite.');if(!showStatus(data.invitation)) wizard(data.invitation,data.commercialPolicy);}
+    try {const data=await request();if(!data.invitation || typeof data.invitation.businessName!=='string') throw new Error('Não foi possível carregar este convite.');if(!showStatus(data.invitation)) wizard(data.invitation,data.commercialPolicy,data.phoneVerificationRequired===true);}
     catch(failure) {result(failure.status===404?'Convite não encontrado.':'Não conseguimos abrir o cadastro.',failure.status===404?'Confira o link ou peça um novo convite à equipe do PiriTur.':failure.message,true,failure.status!==404);}
   }
   load();

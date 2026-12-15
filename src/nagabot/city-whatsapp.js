@@ -44,6 +44,7 @@ function answerText(result,message='',previousSources=[]) {
   }
   let output = reply;
   for (const link of [...new Set(links)]) if (output.length + link.length + 2 <= 11500) output += '\n\n' + link;
+  if(['researched','empty'].includes(result.research?.status)&&Number.isInteger(result.research.answeredInMs)&&result.research.answeredInMs>=0&&result.research.answeredInMs<=60000)output+='\n\nPesquisa e resposta: '+(result.research.answeredInMs/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'s.';
   return output;
 }
 
@@ -180,7 +181,9 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       else {
         const history = state.messages;
         try {
-          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) });
+          let researchNotice;
+          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) },{onResearch:async progress=>{if(progress.phase!=='searching'||researchNotice||!current())return;researchNotice=Promise.resolve().then(async()=>{if(current()&&await permitted(phone))await sendText({phone,text:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes públicas para responder e ampliar minhas referências.',idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-research'});}).catch(()=>{});return researchNotice;}});
+          if(researchNotice)await researchNotice;
           reply = answerText(result,message,state.sources);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
           const focusedBusinessId=typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined;

@@ -44,7 +44,7 @@ const money=value=>(value/100).toLocaleString('pt-BR',{style:'currency',currency
 
 /** Bound to a prospect explicitly selected by the administrator. Inbound
  * platform events are the only merchant write path; all drafts remain private. */
-export function createMerchantOnboarding({repository,vault,communications,whatsapp,storage=createUnavailableTenantMediaStorage(),enabled=false,now=Date.now,random=Math.random,waitImpl}={}){
+export function createMerchantOnboarding({repository,vault,communications,whatsapp,storage=createUnavailableTenantMediaStorage(),enabled=false,now=Date.now,random=Math.random,waitImpl,onConfirmed}={}){
  const queues=new Map(),at=()=>new Date(now()).toISOString();
  const admin=async actor=>{const user=await resolveActor(repository,actor);requireSuperadmin(user);return user;};
  const get=async id=>{if(typeof id!=='string'||!/^merchant-[a-f0-9]{64}$/.test(id))throw invalid('Atendimento inválido.');const row=await repository.getPlatformCommunicationRecord('settings',id);return row?record(row):null;};
@@ -113,6 +113,7 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
   async photoAdmin(actor,prospectId,photoId){await admin(actor);const p=await repository.getCrmProspect(prospectId),row=p?.phone?await get(key(p.phone)):null,photo=row?.prospectId===prospectId?row.photos.find(p=>p.id===photoId):null;if(!photo)throw failure('Foto não encontrada.','MERCHANT_PHOTO_NOT_FOUND',404);return storage.get(photo);},
   async approveAdmin(actor,prospectId,raw){
    const user=await admin(actor);fields(raw,['confirm','expectedRevision']);if(raw.confirm!==true)throw invalid('Confirme a revisão do cadastro.');const p=await repository.getCrmProspect(prospectId);if(!p?.phone)throw invalid('Contato sem telefone.');
+   const linked=await get(key(p.phone));if(linked?.registrationId&&linked.status!=='approved')throw invalid('O formulário seguro já foi liberado. O responsável precisa confirmar o WhatsApp e concluir seus dados; o rascunho será criado automaticamente.');
    let row=await update(key(p.phone),old=>{if(!old||old.prospectId!==prospectId)throw conflict();if(old.status==='approved')return old;if(old.revision!==raw.expectedRevision||!['review','provisioning'].includes(old.status))throw conflict();return{...old,status:'provisioning',revision:randomUUID(),updatedAt:at()};});
    if(row.status==='approved')return{onboarding:publicView(row),tenantId:row.tenantId};
    const answers=row.answers,urls=(answers.channels||'').match(/https:\/\/[^\s<>]+/g)||[],isInstagram=url=>{try{return /(^|\.)instagram\.com$/.test(new URL(url).hostname);}catch{return false;}},isMap=url=>{try{return /^(?:maps\.app\.goo\.gl|maps\.google\.com|www\.google\.com|google\.com|g\.page)$/.test(new URL(url).hostname);}catch{return false;}},website=urls.find(url=>!isInstagram(url)&&!isMap(url))||'',instagram=urls.find(isInstagram)||'',mapsUrl=urls.find(isMap)||'',publicPhone=/^55\d{10,11}$/.test(answers.publicPhone)?answers.publicPhone:'';
@@ -127,6 +128,16 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
     row=await update(row.id,old=>{if(old.version!==row.version||old.status!=='provisioning')throw conflict();return{...old,status:'approved',revision:randomUUID(),updatedAt:at(),approvedBy:user.uid};});
    }catch(error){await update(row.id,old=>old.status==='provisioning'?{...old,status:'review',revision:randomUUID(),updatedAt:at()}:old);throw error;}
    await repository.appendAudit({action:'merchant.draft_created',actorUid:user.uid,tenantId:row.tenantId,prospectId,at:at()});return{onboarding:publicView(row),tenantId:row.tenantId,published:false,chargesCreated:0};
+  },
+  async attachRegistration(registration,payload){
+   let row;try{row=await get(key(payload.phone));}catch{return;}
+   if(!row||row.status==='approved'||row.registrationId!==registration.id||row.tenantId!==registration.tenantId||row.status!=='review')return;
+   const tenant=await repository.getTenant(registration.tenantId);if(!tenant||tenant.businessProfile?.status!=='draft')throw invalid('Confira o rascunho antes de incorporar os dados do WhatsApp.');
+   const a=row.answers,urls=(a.channels||'').match(/https:\/\/[^\s<>]+/g)||[],instagram=urls.find(url=>/(^|\.)instagram\.com$/.test(new URL(url).hostname))||'',website=urls.find(url=>!/(^|\.)(?:instagram\.com|google\.com|goo\.gl|g\.page)$/.test(new URL(url).hostname))||'';
+   const publicPhone=/^55\d{10,11}$/.test(a.publicPhone)?a.publicPhone:'';
+   const profile=normalizeTenantProfile({businessName:payload.businessName||a.businessName,businessCategory:payload.businessCategory||a.category,summary:payload.summary||[a.offerings,a.highlights].filter(Boolean).join(' ').slice(0,2400),address:a.address,website:payload.website||website,instagram:payload.instagram||instagram,phone:publicPhone,whatsapp:publicPhone,visitorInfo:['Horários: '+a.hours,a.rules].filter(Boolean).join('\n\n'),photos:row.photos.map(photo=>({url:photo.url,sourceUrl:photo.url,caption:photo.caption,attribution:photo.attribution}))},row.tenantId);
+   await repository.updateTenant(tenant.id,current=>{if(current.registrationId!==registration.id||current.businessProfile?.status!=='draft'||current.businessProfile.version!==tenant.businessProfile.version)throw conflict();return {...current,partnerContent:{...current.partnerContent,hours:a.hours,notes:a.rules},mediaFiles:row.photos.map(photo=>({...photo,status:'ready',rightsConfirmedAt:row.rightsConfirmedAt})),businessProfile:{...current.businessProfile,...profile,status:'draft',version:randomUUID(),updatedAt:at(),updatedBy:registration.approvedBy},updatedAt:at()};});
+   await update(row.id,previous=>previous.version===row.version?{...previous,status:'approved',approvedBy:registration.approvedBy,revision:randomUUID(),updatedAt:at()}:previous);
   },
   async receive(event){
    if(!enabled||!event||typeof event.phone!=='string'||typeof event.id!=='string'||!event.id||event.id.length>200||typeof event.text!=='string'||event.text.length>2000||event.fromMe||event.jid?.endsWith('@g.us'))return{handled:false};
@@ -151,7 +162,9 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
        await update(id,row=>{if(row.version!==claim.version||row.revision!==claim.revision||row.status!=='collecting')throw conflict();return{...row,photos:[...row.photos,upload],revision:randomUUID(),updatedAt:at()};});upload=null;reply='Foto recebida. Pode enviar outra ou escrever PRONTO para revisar.';
       }
      }else await update(id,row=>{if(row.version!==claim.version||row.status==='paused')throw conflict();const next=transition(row,event.text);reply=next.reply;return next.row;});
-     const fresh=await get(id);if(fresh.version!==initial.version||fresh.status==='paused'||Date.parse(fresh.expiresAt)<=now()||!await allowed(fresh))return{handled:true};await turn.complete(reply);await whatsapp.sendText({phone:event.phone,text:reply,idempotencyKey:'merchant-reply-'+eventId});return{handled:true};
+     let fresh=await get(id);
+     if(onConfirmed&&fresh.status==='review'&&!fresh.registrationId){const result=await onConfirmed(fresh,event);if(result?.registrationId){fresh=await update(id,row=>row.version===fresh.version&&row.status==='review'?{...row,registrationId:result.registrationId,revision:randomUUID(),updatedAt:at()}:row);reply+='\n\nComplete seus dados de acesso e confirme seu WhatsApp no formulário seguro:\n'+result.registrationUrl+'\nCPF/CNPJ e senha ficam somente no formulário, não envie esses dados na conversa.';}}
+     if(fresh.version!==initial.version||fresh.status==='paused'||Date.parse(fresh.expiresAt)<=now()||!await allowed(fresh))return{handled:true};await turn.complete(reply);await whatsapp.sendText({phone:event.phone,text:reply,idempotencyKey:'merchant-reply-'+eventId});return{handled:true};
     }catch(error){if(upload)await storage.remove(upload).catch(()=>{});const fresh=await get(id);if(fresh.version===initial.version&&await allowed(fresh)&&fresh.status!=='paused')await whatsapp.sendText({phone:event.phone,text:error.code==='MERCHANT_INPUT_INVALID'?error.message:'Não consegui concluir esta etapa. Seu cadastro continua salvo; a equipe pode conferir pelo painel.',idempotencyKey:'merchant-error-'+eventId});return{handled:true};}
     finally{await turn.stop();}
    });queues.set(id,work);try{return await work;}finally{if(queues.get(id)===work)queues.delete(id);}

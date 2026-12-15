@@ -19,6 +19,9 @@
   const base = new URL(launcher.dataset.assistantBase || '.', document.baseURI);
   if (base.origin !== location.origin) return;
   const endpoint = new URL('api/chat.php', base);
+  const progressEndpoint = new URL('api/chat-progress.php', base);
+  const activity = document.createElement('div');activity.className='assistant-research-activity';activity.hidden=true;activity.setAttribute('role','status');activity.setAttribute('aria-live','polite');
+  const activityText=document.createElement('p'),activityTime=document.createElement('span');activityTime.className='assistant-question-timer';activityTime.setAttribute('aria-hidden','true');activity.append(activityText,activityTime);typing.before(activity);
   const portrait = new URL('assets/brand/chat/piria-avatar.webp', base).href;
   const greeting = messages.querySelector('.assistant-message-piria');
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -142,7 +145,8 @@
     const body=node('p','');
     if(role==='user')body.textContent=text;
     else{const parts=String(text).replace(/\\\*/g,'*').split(/(\*\*[^*\n]{1,300}\*\*)/g);for(const part of parts)body.append(part.startsWith('**')&&part.endsWith('**')?node('strong','assistant-inline-strong',part.slice(2,-2)):node('span','',part));}
-    content.append(node('strong', '', role === 'user' ? 'Você' : 'PirIA'),body);
+    const timestamp=node('time','assistant-message-time',new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date()));timestamp.dateTime=new Date().toISOString();
+    const heading=node('div','assistant-message-heading');heading.append(node('strong','',role==='user'?'Você':'PirIA'),timestamp);content.append(heading,body);
     article.append(content);
     messages.append(article);
     return { article, content };
@@ -231,9 +235,22 @@
     scrollToLatest(true);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
+    const beganAt=performance.now(),progressController=new AbortController();
+    const requestId=window.crypto?.randomUUID?'web_'+crypto.randomUUID().replaceAll('-',''):'';
+    let progressStopped=false,progressTimer;
+    activity.hidden=false;activityText.textContent='Estou conferindo seu pedido…';activityTime.textContent='0s';
+    const elapsedTimer=setInterval(()=>{activityTime.textContent=Math.floor((performance.now()-beganAt)/1000)+'s';},500);
+    const poll=async()=>{
+      if(progressStopped||!requestId)return;
+      try{const response=await fetch(progressEndpoint,{headers:{Accept:'application/json','X-Piria-Request':requestId},cache:'no-store',credentials:'same-origin',redirect:'error',signal:progressController.signal});if(!progressStopped&&response.ok){const data=await response.json(),phase=data?.research?.phase;
+        const labels={searching:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes públicas para responder e ampliar minhas referências.',ready:'Encontrei referências e estou preparando a resposta.',not_found:'A pesquisa não confirmou esse detalhe. Estou preparando uma resposta com essa ressalva.',unavailable:'Não consegui concluir a pesquisa. Vou indicar o que consegui confirmar.',reused:'Encontrei uma referência que já havia consultado. Estou conferindo a resposta.'};
+        if(labels[phase]&&activityText.textContent!==labels[phase])activityText.textContent=labels[phase];}}
+      catch{}finally{if(!progressStopped)progressTimer=setTimeout(poll,1500);}
+    };
+    if(requestId)progressTimer=setTimeout(poll,600);
     try {
       const history = state.history.slice(-state.maxHistory).map(item => ({ role: item.role, content: item.content.slice(0, state.maxChars) }));
-      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(state.focusBusinessId?{focusBusinessId:state.focusBusinessId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
+      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(requestId?{requestId}:{}),...(state.focusBusinessId?{focusBusinessId:state.focusBusinessId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
       const data = await response.json();
       if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
         if (response.status === 503 || data.available === false) state.available = false;
@@ -256,6 +273,9 @@
         experiences.addEventListener('toggle',()=>{if(experiences.open&&!experiences.dataset.loaded){experiences.dataset.loaded='true';window.PiriturExperiences.render({businessId:source.id,container:experiences});}});
       }
       addCitySources(answer.content, data.knowledgeSources);
+      const seconds=((performance.now()-beganAt)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
+      const researchLabel=data.research?.status==='researched'&&data.research?.references>0?'Referências pesquisadas e registradas · ':data.research?.status==='reused'?'Referências recuperadas · ':'';
+      answer.content.append(node('small','assistant-response-time',researchLabel+'Respondido em '+seconds+'s'));
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       status.textContent = 'Qual é a sua próxima descoberta?';
       return true;
@@ -275,6 +295,7 @@
       return false;
     } finally {
       clearTimeout(timeout);
+      progressStopped=true;clearTimeout(progressTimer);clearInterval(elapsedTimer);progressController.abort();activity.hidden=true;
       state.busy = false;
       controls();
       if(responseAnchor&&dialog.open&&state.followLatest){

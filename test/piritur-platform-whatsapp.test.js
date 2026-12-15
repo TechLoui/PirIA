@@ -233,7 +233,7 @@ test('reconnect is bounded and terminal logout clears the reachable session with
   await env.time.advance(30000); assert.equal(env.transport.sockets.length, 5); await env.whatsapp.close();
   const terminal = fixture(); await terminal.whatsapp.connect(); const before = await terminal.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state');
   terminal.transport.sockets[0].ev.emit('connection.update', { connection: 'close', lastDisconnect: { error: { output: { statusCode: 401 } } } }); await settle();
-  const after = await terminal.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.notEqual(after.authGeneration, before.authGeneration); assert.equal(after.desiredConnection, false); assert.equal(terminal.whatsapp.status().status, 'disconnected'); await terminal.whatsapp.close();
+  const after = await terminal.repository.getPlatformCommunicationRecord('settings', 'platform-whatsapp-state'); assert.notEqual(after.authGeneration, before.authGeneration); assert.equal(after.desiredConnection, false); assert.equal(terminal.whatsapp.status().status, 'disconnected');assert.equal(after.lastClosure.code,401);assert.equal(after.lastClosure.source,'whatsapp_sdk');assert.equal(after.lastClosure.terminal,true);assert.ok(Number.isFinite(Date.parse(after.lastClosure.at)));await terminal.whatsapp.close();
 });
 
 test('closing an instance during SDK loading cannot create a late socket or allow a simultaneous reconnect', async () => {

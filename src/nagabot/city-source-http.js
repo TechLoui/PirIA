@@ -4,7 +4,7 @@ import { checkedUrl, publicAddress } from './catalogue-evidence.js';
 
 const defaultFetch = globalThis.fetch;
 const fail = () => new Error('CITY_SOURCE_UNAVAILABLE');
-export const citySourceApi = url => url.hostname === 'pirenopolis.go.gov.br' && /^\/wp-json\/wp\/v2\/(?:search|[a-z_-]+\/\d+)$/.test(url.pathname)
+export const citySourceApi = url => url.hostname === 'pirenopolis.go.gov.br' && /^\/wp-json\/wp\/v2\/(?:search|posts|[a-z_-]+\/\d+)$/.test(url.pathname)
   || url.hostname === 'pt.wikipedia.org' && url.pathname === '/w/api.php';
 
 /** Fixed public API hosts only. Pin validated DNS, reject redirects, bound both
