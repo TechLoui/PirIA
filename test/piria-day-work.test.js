@@ -114,4 +114,22 @@ test('HTTP enforces session, origin and tenant boundaries; public list accepts n
  assert.equal((await request('/api/nagabot/tenants/a/day-work','owner','POST',terms)).status,201);
  assert.equal((await request('/api/piria/day-work?phone='+worker)).status,422);
  const publicResult=await request('/api/piria/day-work');assert.equal(publicResult.status,200);assert.equal((await publicResult.json()).jobs.length,1);
+ assert.equal((await request('/api/nagabot/admin/day-work/profiles','owner')).status,403);
+});
+
+test('a diarista starts and completes registration in natural language and can consult her own profile',async()=>{
+ const f=await fixture(),sent=[];let n=0;const wa=createDayWorkWhatsApp({...f,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}});
+ const receive=text=>wa.receive({id:'natural-'+(++n),phone:worker,text,jid:worker+'@s.whatsapp.net'});
+ for(const input of ['Sou diarista','Pessoa fictícia','Limpeza e arrumação','Segunda a sexta','Manhã e tarde','Centro e bairros','Experiência em limpeza e arrumação de quartos.','CONFIRMO'])await receive(input);
+ const {profile:saved}=await f.service.ownProfile(worker);assert.deepEqual(saved.roles,['limpeza','camareira']);assert.deepEqual(saved.weekdays,[1,2,3,4,5]);assert.deepEqual(saved.shifts,['manha','tarde']);assert.deepEqual(saved.areas,['centro','urbana']);assert.equal(saved.active,true);assert.ok(!saved.sealedPhone);
+ await receive('Ver meu perfil');assert.match(sent.at(-1).text,/Pessoa fictícia/);assert.match(sent.at(-1).text,/Segunda/);
+ await assert.rejects(f.service.profilesAdmin('owner'),{code:'superadmin_required'});
+ const admin=await f.service.profilesAdmin('root');assert.equal(admin.profiles.length,1);assert.ok(!JSON.stringify(admin).includes(worker));assert.ok(!JSON.stringify(admin).includes('sealedPhone'));assert.match(admin.profiles[0].phoneMasked,/0001/);
+});
+
+test('a hiring inquiry offers partnership and lets explicit commercial intent leave day-work intake',async()=>{
+ const f=await fixture(),sent=[];let n=0;const wa=createDayWorkWhatsApp({...f,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}}),receive=text=>wa.receive({id:'sales-'+(++n),phone:worker,text,jid:worker+'@s.whatsapp.net'});
+ await receive('Preciso de uma camareira');assert.match(sent.at(-1).text,/Quero ser parceiro/);
+ assert.equal((await receive('Quero divulgar minha pousada')).handled,false);
+ assert.equal((await receive('Nome da minha empresa')).handled,false);
 });

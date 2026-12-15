@@ -28,6 +28,7 @@ export function createMemoryDayWorkRecords({serial, users, tenants, tenantCrm, s
   return {
     async listDayWorkJobs(raw) { return page([...jobs.values()],raw); },
     async getDayWorkProfile(id) { return copy(profiles.get(assertId(id))); },
+    async listDayWorkProfiles(raw={}) {const {cursor,limit}=options(raw);const rows=[...profiles.values()].filter(p=>!cursor||p.id>cursor).sort((a,b)=>a.id.localeCompare(b.id));return {profiles:copy(rows.slice(0,limit)),nextCursor:rows.length>limit?rows[limit-1].id:null};},
     async getDayWorkSession(id) { return copy(sessions.get(assertId(id))); },
     dayWorkTransaction(input, build) { return serial(async () => {
       for (const value of Object.values(input)) if (value) assertId(value);
@@ -56,6 +57,7 @@ export function createFirestoreDayWorkRecords({db, root}) {
       return {jobs:snap.docs.slice(0,o.limit).map(doc=>doc.data()),nextCursor:snap.size>o.limit?snap.docs[o.limit-1].id:null};
     },
     async getDayWorkProfile(id) { return value(await ref('dayWorkProfiles',id).get()); },
+    async listDayWorkProfiles(raw={}) {const {cursor,limit}=options(raw);let query=root.collection('dayWorkProfiles').orderBy('__name__');if(cursor)query=query.startAfter(cursor);const snap=await query.limit(limit+1).get();return {profiles:snap.docs.slice(0,limit).map(d=>d.data()),nextCursor:snap.size>limit?snap.docs[limit-1].id:null};},
     async getDayWorkSession(id) { return value(await ref('dayWorkSessions',id).get()); },
     dayWorkTransaction(input, build) { return db.runTransaction(async tx => {
       for (const item of Object.values(input)) if (item) assertId(item);

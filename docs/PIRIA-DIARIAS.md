@@ -6,6 +6,7 @@ Primeira versão: o diarista se candidata, o parceiro escolhe e as partes combin
 
 - Página pública `/diarias/`: vagas abertas, filtros por função e região, paginação e acesso à candidatura pela PirIA no WhatsApp.
 - Painel → **Diárias**: disponível aos administradores e operadores de cada cliente. O administrador geral também pode consultar todas as empresas.
+- Para o administrador geral, a aba **Diaristas cadastrados** lista perfis, funções, experiência e disponibilidade, com telefone mascarado. Empresas veem somente os perfis que se candidataram às suas vagas. O diarista consulta o próprio perfil e as candidaturas pela PirIA; não foi criada uma senha ou conta administrativa para ele.
 - WhatsApp principal da PirIA: `/diarias`. Não exige número novo, reconexão ou QR específico.
 - Chat web reconhece a intenção de procurar trabalho ou contratar diarista e fornece o atendimento do módulo pelo WhatsApp. Não atribui uma identidade a um telefone digitado por visitante.
 
@@ -32,6 +33,7 @@ O parceiro recebe o perfil e o WhatsApp da pessoa que se candidatou. O profissio
 - `/diarias`: menu; `1` vagas, `2` perfil, `3` publicar, `4` candidaturas, `5` vagas da empresa.
 - `VAGAS`, `OUTRAS`, `MAIS`: oportunidades compatíveis, demais oportunidades e paginação.
 - `PERFIL`: cadastrar ou atualizar; `/diarias pausar perfil`: pausar.
+- `MEU PERFIL` ou `VER MEU PERFIL`: consultar o cadastro. Frases como “sou diarista”, “quero me cadastrar como diarista” ou “preciso de uma camareira” iniciam o fluxo correspondente. As respostas de funções, dias, turnos e regiões aceitam nomes ou números; ambiguidades pedem esclarecimento.
 - `CANDIDATAR código`: conferir a vaga e pedir confirmação. Sem perfil, guia o cadastro e retoma a candidatura.
 - `MINHAS CANDIDATURAS`, `MAIS CANDIDATURAS`, `RETIRAR código`.
 - `MINHAS VAGAS`, `MAIS VAGAS`, `CANDIDATOS código`.
@@ -46,6 +48,7 @@ Coleções privadas em `nagabot/main`: `dayWorkJobs`, `dayWorkProfiles`, `dayWor
 
 - `GET /api/piria/day-work`: consulta pública, sem identidade ou mutação de candidato.
 - `GET /api/nagabot/admin/day-work`: visão do administrador geral.
+- `GET /api/nagabot/admin/day-work/profiles`: diretório privado de diaristas, exclusivo do administrador geral e sem telefone completo na resposta.
 - `GET|POST /api/nagabot/tenants/:id/day-work`: consulta e publicação com autenticação e isolamento por cliente.
 - `PUT /api/nagabot/tenants/:id/day-work/:jobId`: edição antes de receber candidaturas, com revisão.
 - `POST .../:jobId/action`: escolher, recusar, encerrar ou cancelar.
@@ -62,3 +65,9 @@ Não exige migração dos clientes existentes. Não altera assinaturas, os 15 di
 `node scripts/verify-day-work.mjs`: publicação pelo formulário real em memória, candidatura, escolha pelo painel e página pública; quatro telas, 16 etapas, sem mensagens, empresas ou vagas reais. Evidências em `output/piria-diarias-20261215/`.
 
 A página e a aba do painel no domínio dependem do upload do pacote completo da Hostinger. Publicação do backend não substitui esse upload. O teste local não equivale a uma troca de mensagens real com um novo diarista.
+
+## Autonomia comercial e gancho de reserva
+
+A intenção de anunciar ou cadastrar um negócio apresenta os benefícios reais da parceria, cria o convite e conduz ao formulário seguro. A confirmação do WhatsApp por código e a criação do acesso já pertencem ao cadastro existente; publicação e liberação comercial continuam sujeitas à revisão e ao pagamento ou teste vigente. Perguntas comerciais no chat web levam diretamente ao mesmo atendimento verificado do WhatsApp.
+
+Quando um parceiro identificado pelo visitante possui consulta de hospedagem ou experiências habilitada, a resposta inclui um gancho curto para informar as datas. A regra antiga que proibia esse convite ao receber apenas o nome foi removida. A próxima etapa preserva o estabelecimento, não oferece concorrentes nem promete valores ou disponibilidade. Não se repete o gancho logo depois de pedi-lo, em agradecimentos, recusas, cancelamentos ou quando já há uma consulta retornada.

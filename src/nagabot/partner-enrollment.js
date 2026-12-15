@@ -1,3 +1,4 @@
+import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {partnerPhone} from './partner-management.js';
 import {resolveActor,requireSuperadmin,failure} from './policy.js';
@@ -7,9 +8,9 @@ const hash=value=>createHash('sha256').update(value).digest('hex');
 const fold=value=>String(value||'').normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase().trim();
 const key=phone=>'partner-enrollment-'+hash(phone);
 const context=row=>({tenantId:'platform',kind:'payments',provider:'partner-enrollment',environment:'production',version:row.version});
-const intent=text=>/\b(?:quero|gostaria de|como (?:posso|faco para))\s+(?:me tornar|ser|virar)\s+(?:um |uma )?parceir[oa]\b|\bquero (?:cadastrar|divulgar) (?:meu|minha|o meu|a minha) (?:negocio|empresa|pousada|restaurante)\b|^\/parceria$/.test(text);
-const commercialQuestion=text=>/\b(?:quanto custa|preco|valor|valores|mensalidade|vantagens|beneficios|como funciona)\b.*\b(?:parceria|ser parceiro|plano (?:do )?(?:piritur|piria))\b/.test(text);
-const pitch='Sou a PirIA, assistente do PiriTur. Posso preparar o cadastro do seu negócio e apresentar a proposta de parceria. Depois da revisão, há 15 dias de teste, sem cobrança automática. Qual é o nome do seu negócio?';
+const intent=partnerEnrollmentIntent;
+const commercialQuestion=partnerCommercialQuestion;
+const pitch=partnerOfferText()+' Qual é o nome do seu negócio?';
 export function createPartnerEnrollment({repository,vault,registrations,whatsapp,actorUid,enabled=false,now=Date.now}={}){
  const at=()=>new Date(now()).toISOString(),get=phone=>repository.getPlatformCommunicationRecord('settings',key(phone));
  const update=(phone,fn)=>repository.updatePlatformCommunicationRecord('settings',key(phone),fn);

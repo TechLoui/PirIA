@@ -61,6 +61,8 @@ export function createDayWorkService({repository,vault,now=Date.now}) {
   const inputFor = auth => auth.actorUid?{actorUid:assertId(auth.actorUid)}:{managerId:assertId(auth.managerId)};
   const canList = async(actor,tid) => {const user=await resolveActor(repository,actor);if(!tid){requireSuperadmin(user);return;}requireTenantRole(user,await repository.getTenant(assertId(tid)),['admin','operator']);};
   const service={
+    async ownProfile(phone){const row=await repository.getDayWorkProfile(dayWorkerId(phone));if(!row)return {profile:null};const {sealedPhone,adultConfirmed,shareOnApply,id,...profile}=row;return {profile};},
+    async profilesAdmin(actor,query={}){requireSuperadmin(await resolveActor(repository,actor));const page=await repository.listDayWorkProfiles({cursor:query.cursor||'',limit:30});return {...page,profiles:page.profiles.map(row=>{const {sealedPhone,adultConfirmed,shareOnApply,...profile}=row;const phone=vault.open(sealedPhone,phoneContext(row.id)).phone;return {...profile,phoneMasked:'+55 '+phone.slice(2,4)+' *****-'+phone.slice(-4)};})};},
     async workspace(actor,tid,query={}) {
       await canList(actor,tid);
       const result=await repository.listDayWorkJobs({...(tid?{tenantId:tid}:{}),cursor:query.cursor||'',limit:30});

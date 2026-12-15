@@ -146,6 +146,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
   api.get('/admin/day-work',run(async(req,res)=>{res.set('Cache-Control','private, no-store');res.json(await dayWork.workspace(req.actor,null,req.query));}));
+  api.get('/admin/day-work/profiles',run(async(req,res)=>{res.set('Cache-Control','private, no-store');res.json(await dayWork.profilesAdmin(req.actor,req.query));}));
   api.get('/tenants/:id/day-work',run(async(req,res)=>{res.set('Cache-Control','private, no-store');res.json(await dayWork.workspace(req.actor,req.params.id,req.query));}));
   api.post('/tenants/:id/day-work',run(async(req,res)=>res.status(201).json(await dayWork.saveJob({actorUid:req.actor.uid},req.params.id,req.body))));
   api.put('/tenants/:id/day-work/:jobId',run(async(req,res)=>{const {expectedRevision,...terms}=req.body;res.json(await dayWork.saveJob({actorUid:req.actor.uid},req.params.id,terms,{id:req.params.jobId,expectedRevision}));}));
