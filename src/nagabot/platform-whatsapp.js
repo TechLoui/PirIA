@@ -5,7 +5,9 @@ const STATE_ID = 'platform-whatsapp-state';
 const fault = (code, message, status = 503, requestMayHaveSucceeded = false) => Object.assign(new Error(message), { code: 'PLATFORM_WHATSAPP_' + code, status, requestMayHaveSucceeded });
 const sha = value => createHash('sha256').update(value).digest('hex');
 const persistenceCode=error=>Number.isInteger(error?.code)?'FIRESTORE_'+error.code:/^PLATFORM_WHATSAPP_[A-Z_]{1,60}$/.test(error?.code||'')?error.code:['ABORTED','UNAVAILABLE','DEADLINE_EXCEEDED','RESOURCE_EXHAUSTED','INVALID_RECORD','vault_integrity_failed','invalid_credentials'].includes(error?.code)?error.code:'UNKNOWN';
-const messageTime = value => { const seconds=typeof value==='number'?value:typeof value?.toNumber==='function'?value.toNumber():Number(value);return Number.isFinite(seconds)&&seconds>0?seconds*1000:null; };
+const messageTime = value => { const number=typeof value==='number'?value:typeof value?.toNumber==='function'?value.toNumber():Number(value);return Number.isFinite(number)&&number>0?(number>=1e12?number:number*1000):null; };
+const directJid = jid => typeof jid==='string'&&/^[\d:]+@(?:s\.whatsapp\.net|lid|hosted|hosted\.lid)$/.test(jid);
+const jidKind = jid => typeof jid!=='string'?'other':jid.endsWith('@hosted.lid')?'hosted_lid':jid.endsWith('@hosted')?'hosted_pn':jid.endsWith('@s.whatsapp.net')?'pn':jid.endsWith('@lid')?'lid':jid.endsWith('@g.us')?'group':jid.endsWith('@broadcast')?'broadcast':'other';
 const context = id => ({ tenantId: 'platform', kind: 'payments', provider: 'platform-whatsapp', environment: 'production', version: id });
 // QR pairing persists the signed account and me identity without necessarily
 // setting `registered`. A preliminary pairing-code me value alone is not proof
@@ -57,9 +59,9 @@ const inboundMedia = value => {
   return null;
 };
 const senderPhone = async (key,current) => {
-  const read=jid=>typeof jid==='string'?jid.match(/^([1-9]\d{7,14})(?::\d+)?@s\.whatsapp\.net$/)?.[1]:'';
+  const read=jid=>typeof jid==='string'?jid.match(/^([1-9]\d{7,14})(?::\d+)?@(?:s\.whatsapp\.net|hosted)$/)?.[1]:'';
   if(read(key?.remoteJid))return read(key.remoteJid);
-  if(!key?.remoteJid?.endsWith('@lid'))return '';
+  if(!['lid','hosted_lid'].includes(jidKind(key?.remoteJid)))return '';
   if(read(key.remoteJidAlt))return read(key.remoteJidAlt);
   try{return read(await current.signalRepository?.lidMapping?.getPNForLID?.(key.remoteJid))||'';}catch{return '';}
 };
@@ -75,6 +77,9 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   let lastClosure=null;
   let heartbeat = null, retry = null, qrTimer = null, pairingTimer=null, qrRevision = 0, retries = 0, saveTail = Promise.resolve();
   const diagnostics={received:0,skippedBeforeReady:0,skippedOld:0,dispatched:0,handled:0,lastInboundAt:null,lastHandledAt:null,lastFailureCode:null,lastFailureStage:null,lastFailureAt:null,lastFailureBytes:null};
+  Object.assign(diagnostics,{wireMessages:0,lastWireAt:null,lastWireKind:null,lastWireAgeMs:null,notifyMessages:0,appendMessages:0,ignoredSelf:0,ignoredUnsupported:0,unresolvedSender:0,inboundFailures:0,lastInboundFailureCode:null,lastSkippedReason:null,sdkWarnings:0,sdkErrors:0,lastSdkIssue:null,lastSdkIssueAt:null});
+  let authJobs=0,authSince=0;
+  const receiveLogger=base=>new Proxy(base||{}, {get(target,key){if(key==='child')return(...args)=>receiveLogger(target.child?.(...args)||target);if(key==='warn'||key==='error')return(...args)=>{const label=args.filter(v=>typeof v==='string').join(' ');diagnostics[key==='warn'?'sdkWarnings':'sdkErrors']++;diagnostics.lastSdkIssue=/decrypt|cipher|pre.?key|bad mac/i.test(label)?'decrypt':/app.?state|sync/i.test(label)?'sync':/socket|connection|stream/i.test(label)?'connection':'other';diagnostics.lastSdkIssueAt=timestamp();};const value=target[key];return typeof value==='function'?value.bind(target):value;}});
   const timestamp = at => new Date(at ?? now()).toISOString();
   const permitted = () => { if (!configured || closed) throw fault('NOT_CONFIGURED', 'Habilite o WhatsApp da plataforma e confira sua persistência.'); };
   const setState = (status, lastError = '') => { state = { status, qrDataUrl: null, phoneMasked: '', lastError, configured }; };
@@ -127,7 +132,9 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   };
   const durable = async () => { await saveTail; if (failure) throw failure; await renew(); };
   const queueSave = work => {
+    if(authJobs++===0)authSince=now();
     const running = saveTail.then(async () => { if (failure) throw failure; return work(); }).catch(error => { throw latch(error,'auth_write'); });
+    const finished=()=>{authJobs--;if(!authJobs)authSince=0;};void running.then(finished,finished);
     saveTail = running.catch(() => {}); return running;
   };
   const scheduleHeartbeat = () => {
@@ -188,24 +195,28 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
     if (getVersion && (!Array.isArray(version) || version.length !== 3 || !version.every(Number.isSafeInteger))) throw fault('VERSION_UNAVAILABLE', 'Não foi possível conferir a versão do WhatsApp. Tente conectar novamente.');
     if (generation !== localGeneration || closed || closing || !desired) return;
     await durable();
-    const current = makeSocket({ ...(version ? { version } : {}), logger: sdk.logger, browser: baileys.Browsers?.ubuntu?.('Chrome') || ['PiriTur', 'Chrome', '1.0'], auth: persistence.state,
-      printQRInTerminal: false, markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false, shouldIgnoreJid: jid => !/^[\d:]+@(s\.whatsapp\.net|lid)$/.test(jid), getMessage: async () => undefined, connectTimeoutMs: 20000, defaultQueryTimeoutMs: 20000, qrTimeout: qrTtlMs });
+    const current = makeSocket({ ...(version ? { version } : {}), logger: receiveLogger(sdk.logger), browser: baileys.Browsers?.ubuntu?.('Chrome') || ['PiriTur', 'Chrome', '1.0'], auth: persistence.state,
+      printQRInTerminal: false, markOnlineOnConnect: false, syncFullHistory: false, shouldSyncHistoryMessage: () => false, shouldIgnoreJid: jid => !directJid(jid), getMessage: async () => undefined, connectTimeoutMs: 20000, defaultQueryTimeoutMs: 20000, qrTimeout: qrTtlMs });
     socket = current; scheduleHeartbeat();
+    current.ws?.on?.('CB:message',node=>{if(!live(generation,current))return;diagnostics.wireMessages++;diagnostics.lastWireAt=timestamp();diagnostics.lastWireKind=jidKind(node?.attrs?.from);const at=messageTime(node?.attrs?.t);diagnostics.lastWireAgeMs=at===null?null:Math.max(-31536000000,Math.min(31536000000,now()-at));});
     current.ev.on('creds.update', () => { if (live(generation, current)) void persistence.saveCreds().catch(latch); });
     current.ev.on('connection.update', update => { void handleConnection(update, generation, current, baileys).catch(latch); });
     if(typeof onMessage==='function')current.ev.on('messages.upsert',({type,messages})=>{
-      if(type!=='notify'||!live(generation,current))return;
+      if(!live(generation,current))return;
+      if(type!=='notify'){if(type==='append')diagnostics.appendMessages+=(messages||[]).length;return;}
+      diagnostics.notifyMessages+=(messages||[]).length;
       if(state.status!=='connected'){diagnostics.skippedBeforeReady+=(messages||[]).length;return;}
       for(const message of messages||[]){
         const receivedAt=now(),sentAt=messageTime(message?.messageTimestamp);
         // Offline catch-up is also delivered as notify. Never turn it into a
         // fresh reply, or hold it behind auth writes until reconnect completes.
-        if(sentAt!==null&&(sentAt<readyAt-1000||receivedAt-sentAt>90000||sentAt>receivedAt+30000)){diagnostics.skippedOld++;continue;}
+        if(sentAt!==null&&(sentAt<readyAt-1000||receivedAt-sentAt>90000||sentAt>receivedAt+30000)){diagnostics.skippedOld++;diagnostics.lastSkippedReason=sentAt>receivedAt+30000?'future_timestamp':receivedAt-sentAt>90000?'expired':'before_connection';continue;}
         const key=message?.key,media=receiveImages?inboundMedia(message?.message):null,content=(inboundText(message?.message)||String(media?.image?.caption||'')).trim(),location=receiveLocations?inboundLocation(message?.message):null;
-        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.fromMe||key.participant||(!content&&!location&&!media)||content.length>2000||!/@(?:s\.whatsapp\.net|lid)$/.test(key.remoteJid||''))continue;
+        if(key?.fromMe){diagnostics.ignoredSelf++;continue;}
+        if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.participant||(!content&&!location&&!media)||content.length>2000||!directJid(key.remoteJid)){diagnostics.ignoredUnsupported++;continue;}
         diagnostics.received++;diagnostics.lastInboundAt=timestamp();
         void Promise.resolve().then(async()=>{
-          await durable();if(!live(generation,current)||state.status!=='connected'||sentAt!==null&&now()-sentAt>90000)return;const phone=await senderPhone(key,current);if(!phone||!live(generation,current))return;
+          await durable();if(!live(generation,current)||state.status!=='connected'||sentAt!==null&&now()-sentAt>90000)return;const phone=await senderPhone(key,current);if(!phone){diagnostics.unresolvedSender++;return;}if(!live(generation,current))return;
           let photo;
           if(media?.kind==='image'){
             const image=media.image;let downloading;
@@ -218,7 +229,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
             })()};
           }else if(media)photo={kind:'unsupported'};
           diagnostics.dispatched++;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)});diagnostics.handled++;diagnostics.lastHandledAt=timestamp();
-        }).catch(()=>{if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
+        }).catch(error=>{diagnostics.inboundFailures++;diagnostics.lastInboundFailureCode=/^[A-Z][A-Z0-9_]{1,80}$/.test(error?.code||'')?error.code:'INBOUND_FAILED';if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
       }
     });
   };
@@ -311,7 +322,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
   }
   const validText = (value, max, empty = false) => typeof value === 'string' && (empty || value.trim()) && value.length <= max && !/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(value);
   return {
-    status: () => ({ ...state,...(lastClosure?{lastClosure:{...lastClosure}}:{}),serverNow:timestamp(),diagnostics:{...diagnostics} }),
+    status: () => ({ ...state,...(lastClosure?{lastClosure:{...lastClosure}}:{}),serverNow:timestamp(),diagnostics:{...diagnostics,connectedAt:readyAt?timestamp(readyAt):null,transportOpen:typeof socket?.ws?.isOpen==='boolean'?socket.ws.isOpen:null,eventBuffering:typeof socket?.ev?.isBuffering==='function'?socket.ev.isBuffering():null,authPendingWrites:authJobs,authPendingAgeMs:authJobs?Math.max(0,now()-authSince):0} }),
     async typing({phone,active}){
       if(typeof active!=='boolean')throw fault('INVALID_MESSAGE','Estado de digitação inválido.',422);
       permitted();const number=normalizeRecipient(phone),current=socket;

@@ -77,6 +77,27 @@ test('offline notifications are not held until reconnect and old catch-up messag
  assert.equal(received.length,1);assert.equal(received[0].id,'fresh');assert.equal(received[0].sentAt,Math.floor(env.time.now()/1000)*1000);await env.whatsapp.close();
 });
 
+test('current Business hosted identities and millisecond timestamps reach only the trusted private callback',async()=>{
+ const received=[],env=fixture({onMessage:async event=>received.push(event)});await connected(env);const socket=env.transport.sockets[0];
+ for(const jid of ['5562999990011@s.whatsapp.net','5562999990011:4@hosted','998877665544@hosted.lid','998877665544@lid'])assert.equal(socket.options.shouldIgnoreJid(jid),false);
+ for(const jid of ['123@g.us','status@broadcast','user@foreign.example','123@lid.attacker.example'])assert.equal(socket.options.shouldIgnoreJid(jid),true);
+ const emit=(id,remoteJid,remoteJidAlt,at=env.time.now()/1000)=>socket.ev.emit('messages.upsert',{type:'notify',messages:[{key:{id,remoteJid,remoteJidAlt},messageTimestamp:at,message:{conversation:'teste PirIA'}}]});
+ emit('hosted-pn','5562999990011:4@hosted');emit('hosted-lid','998877665544@hosted.lid','5562999990012@hosted');emit('milliseconds','5562999990013@s.whatsapp.net',undefined,env.time.now());emit('group','123@g.us');await settle();
+ assert.deepEqual(received.map(row=>row.phone),['5562999990011','5562999990012','5562999990013']);assert.equal(env.whatsapp.status().diagnostics.skippedOld,0);await env.whatsapp.close();
+});
+
+test('receive diagnostics show transport, wire and bounded SDK issue classes without private packets',async()=>{
+ const env=fixture(),make=env.transport.sdk.baileys.default;env.transport.sdk.baileys.default=options=>{const socket=make(options);socket.ws=Object.assign(new EventEmitter(),{isOpen:true});socket.ev.isBuffering=()=>false;return socket;};await connected(env);const socket=env.transport.sockets[0];
+ socket.ws.emit('CB:message',{attrs:{from:'5562999990011@hosted',t:String(env.time.now()/1000)},privatePacket:'PRIVATE-DATA'});
+ socket.options.logger.child({privateKey:'PRIVATE-DATA'}).warn({credentials:'PRIVATE-DATA'},'failed to decrypt message');
+ const diagnostic=env.whatsapp.status().diagnostics;assert.equal(diagnostic.transportOpen,true);assert.equal(diagnostic.eventBuffering,false);assert.equal(diagnostic.wireMessages,1);assert.equal(diagnostic.lastWireKind,'hosted_pn');assert.equal(diagnostic.lastWireAgeMs,0);assert.equal(diagnostic.sdkWarnings,1);assert.equal(diagnostic.lastSdkIssue,'decrypt');assert.ok(!JSON.stringify(diagnostic).includes('PRIVATE-DATA'));assert.ok(!JSON.stringify(diagnostic).includes('5562999990011'));await env.whatsapp.close();
+});
+
+test('pending authentication writes expose timing only and return to zero after durable completion',async()=>{
+ const env=fixture();await connected(env);const update=env.repository.updatePlatformCommunicationRecord.bind(env.repository);let unblock;const gate=new Promise(resolve=>{unblock=resolve;});env.repository.updatePlatformCommunicationRecord=async(...args)=>{if(args[0]==='whatsapp-auth')await gate;return update(...args);};
+ const pending=env.transport.sockets[0].options.auth.keys.set({'pre-key':{'pending-key':{value:'PRIVATE-KEY'}}});await settle();await env.time.advance(1200);assert.equal(env.whatsapp.status().diagnostics.authPendingWrites,1);assert.ok(env.whatsapp.status().diagnostics.authPendingAgeMs>=1200);unblock();await pending;assert.equal(env.whatsapp.status().diagnostics.authPendingWrites,0);assert.equal(env.whatsapp.status().diagnostics.authPendingAgeMs,0);await env.whatsapp.close();
+});
+
 test('large auth updates persist concurrently within the bound and survive a restart',async()=>{
  const repository=createMemoryRepository(),update=repository.updatePlatformCommunicationRecord.bind(repository);let active=0,maximum=0;
  repository.updatePlatformCommunicationRecord=async(...args)=>{if(args[0]!=='whatsapp-auth')return update(...args);active++;maximum=Math.max(maximum,active);try{await new Promise(resolve=>setImmediate(resolve));return await update(...args);}finally{active--;}};
