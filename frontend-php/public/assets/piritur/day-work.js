@@ -1,0 +1,13 @@
+(() => {
+ 'use strict';
+ const $=id=>document.getElementById(id),roles={limpeza:'Limpeza',camareira:'Camareira / arrumação',cozinha:'Cozinha',garcom:'Garçom / atendimento',recepcao:'Recepção',jardinagem:'Jardinagem',manutencao:'Manutenção',eventos:'Apoio a eventos',gerais:'Serviços gerais'},areas={centro:'Centro',urbana:'Outros bairros',rural:'Zona rural'};
+ let cursor='',loading=false,controller;
+ const el=(tag,attrs={},...children)=>{const n=document.createElement(tag);for(const[k,v]of Object.entries(attrs))n.setAttribute(k,v);for(const c of children)n.append(c instanceof Node?c:document.createTextNode(c));return n;};
+ async function load(append=false){if(loading)return;loading=true;$('dw-more').disabled=true;$('dw-status').textContent='Consultando oportunidades…';controller=new AbortController();const timer=setTimeout(()=>controller.abort(),15000);
+  try{const q=new URLSearchParams();if(cursor)q.set('cursor',cursor);if($('dw-role').value)q.set('role',$('dw-role').value);if($('dw-area').value)q.set('area',$('dw-area').value);const response=await fetch('/diarias/api.php?'+q,{credentials:'omit',signal:controller.signal,redirect:'error'});if(!response.ok)throw Error('Não foi possível consultar as vagas. Tente filtrar novamente.');const data=await response.json();if(!append)$('dw-jobs').replaceChildren();for(const job of data.jobs){
+    const a=el('article',{class:'dw-job'},el('div',{class:'dw-job-top'},el('span',{class:'dw-eyebrow'},job.businessName),el('span',{class:'dw-badge'},job.remaining+' vaga(s)')),el('h3',{},roles[job.role]),el('p',{class:'dw-price'},(job.amountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),el('small',{},' por pessoa')),el('p',{class:'dw-date'},job.date.split('-').reverse().join('/')+' · '+job.startTime+'–'+job.endTime),el('p',{},areas[job.area]+' · '+job.location),el('p',{class:'dw-description'},job.description),el('a',{class:'dw-button',href:'https://wa.me/556292188519?text='+encodeURIComponent('CANDIDATAR '+job.id)},'Candidatar-me pela PirIA ↗'));$('dw-jobs').append(a);
+   }cursor=data.nextCursor||'';$('dw-more').hidden=!cursor;$('dw-status').textContent=$('dw-jobs').childElementCount?'Escolha uma vaga. A candidatura é confirmada pela PirIA no WhatsApp.':cursor?'Não há vagas com esses filtros nesta página. Carregue a próxima página.':'Ainda não há vagas abertas com esses filtros. Cadastre seu perfil para começar.';
+  }catch(e){$('dw-status').textContent=e.message||'Não foi possível consultar as vagas.';}finally{clearTimeout(timer);loading=false;$('dw-more').disabled=false;}
+ }
+ $('dw-filters').addEventListener('submit',e=>{e.preventDefault();cursor='';void load();});$('dw-more').addEventListener('click',()=>load(true));void load();
+})();

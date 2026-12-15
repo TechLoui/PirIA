@@ -337,6 +337,7 @@ function paintedEdge(): void { ?>
         <p class="footer-nav-title">CONTINUE DESCOBRINDO</p>
         <a href="#explorar">Explorar parceiros</a>
         <a href="/explorar/">Guia completo de Pirenópolis</a>
+        <a href="/diarias/">Diárias e oportunidades em Piri</a>
         <a href="#cultura">Cultura e tradições</a>
         <a href="#natureza">Natureza e passeios</a>
         <a href="#duvidas">Dúvidas de viagem</a>

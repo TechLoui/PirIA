@@ -10,6 +10,7 @@ import { createMemoryCatalogueTriageRecords, createFirestoreCatalogueTriageRecor
 import { createMemoryAmbassadorRecords, createFirestoreAmbassadorRecords } from './ambassador-records.js';
 import { createMemoryCityResearchRecords, createFirestoreCityResearchRecords } from './city-research-records.js';
 import { createMemoryPartnerManagementRecords, createFirestorePartnerManagementRecords } from './partner-management-records.js';
+import {createMemoryDayWorkRecords, createFirestoreDayWorkRecords} from './day-work-records.js';
 import {commercialDate,COMMERCIAL_TRIAL_DAYS} from './commercial-access.js';
 
 const copy = value => value == null ? null : structuredClone(value);
@@ -256,13 +257,15 @@ export function createMemoryRepository() {
   });
   const platformRecords = createMemoryPlatformRecords({ serial, record, validId, users, tenants, tenantCrm, tenantRecord, userRecord, crmRecord });
   const workspaceRecords = new Map();
+  const partnerRecords = createMemoryPartnerManagementRecords({serial, users, tenants, businesses, tenantCrm});
   return {
     provider: 'memory-demo',
     ...platformRecords,
     ...createMemoryCatalogueTriageRecords({ serial, users, businesses }),
     ...createMemoryAmbassadorRecords({ serial, users }),
     ...createMemoryCityResearchRecords({ serial, users }),
-    ...createMemoryPartnerManagementRecords({ serial, users, tenants, businesses, tenantCrm }),
+    ...partnerRecords,
+    ...createMemoryDayWorkRecords({serial, users, tenants, tenantCrm, subscriptions, getManager:partnerRecords.getPartnerManager}),
     ...createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantAiBudget({ serial, record, users, tenants, workspaceRecords }),
     ...createMemoryTenantBrandingRecords({ serial, record, users, tenants }),
@@ -401,6 +404,7 @@ export function createFirestoreRepository(db) {
     ...createFirestoreAmbassadorRecords({ db, root }),
     ...createFirestoreCityResearchRecords({ db, root }),
     ...createFirestorePartnerManagementRecords({ db, root }),
+    ...createFirestoreDayWorkRecords({db, root}),
     ...createFirestoreTenantRecords({ db, root, record }),
     ...createFirestoreTenantAiBudget({ db, root, record }),
     ...createFirestoreTenantBrandingRecords({ db, root, record }),

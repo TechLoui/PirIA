@@ -27,6 +27,8 @@ import { createClientRegistrationService } from './client-registration.js';
 import { createRegistrationPhone } from './registration-phone.js';
 import { createRegistrationAccessDelivery } from './registration-access-delivery.js';
 import { createPartnerEnrollment } from './partner-enrollment.js';
+import {createDayWorkService} from './day-work.js';
+import {createDayWorkWhatsApp} from './day-work-whatsapp.js';
 import { createPlatformCommunicationsService } from './communications.js';
 import { createPlatformBoletoReconciliationService, createIpagBoletoCallbackRouter } from './boleto-reconciliation.js';
 import { createTenantAccessService } from './tenant-access.js';
@@ -78,7 +80,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const chatResearchProgress=createChatResearchProgress({now:publicChatOptions.now||Date.now});
   const cityResearchSchedule=createCityResearchSchedule({repository,research:cityResearch,catalogueTriage,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
   const partnerMetrics = createPartnerMetricsService({ repository });
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
+  const dayWork=createDayWorkService({repository,vault,now:publicChatOptions.now||Date.now});
+  const dayWorkWhatsApp=createDayWorkWhatsApp({repository,vault,service:dayWork,whatsapp,enabled:publicChatOptions.demo!==true,now:publicChatOptions.now||Date.now});
+  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, dayWork, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -141,6 +145,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/auth/login', loginLimit, run(async (req, res) => res.json(await session(await auth.login(req, res)))));
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
   api.use(run(async (req, res, next) => { req.actor = await auth.verify(req); if (!req.actor) return res.status(401).json({ error: 'Entre para continuar.', code: 'AUTH_REQUIRED' }); next(); }));
+  api.get('/admin/day-work',run(async(req,res)=>{res.set('Cache-Control','private, no-store');res.json(await dayWork.workspace(req.actor,null,req.query));}));
+  api.get('/tenants/:id/day-work',run(async(req,res)=>{res.set('Cache-Control','private, no-store');res.json(await dayWork.workspace(req.actor,req.params.id,req.query));}));
+  api.post('/tenants/:id/day-work',run(async(req,res)=>res.status(201).json(await dayWork.saveJob({actorUid:req.actor.uid},req.params.id,req.body))));
+  api.put('/tenants/:id/day-work/:jobId',run(async(req,res)=>{const {expectedRevision,...terms}=req.body;res.json(await dayWork.saveJob({actorUid:req.actor.uid},req.params.id,terms,{id:req.params.jobId,expectedRevision}));}));
+  api.post('/tenants/:id/day-work/:jobId/action',run(async(req,res)=>res.json(await dayWork.jobAction({actorUid:req.actor.uid},req.params.id,req.params.jobId,req.body))));
   api.get('/tenants/:id/external-checkout',run(async(req,res)=>{const tenant=await repository.getTenant(req.params.id);res.json(await (tenant?.externalCheckout?.provider==='serra_do_jua'?serraConnection:experiences).workspace(req.actor,req.params.id));}));
   api.get('/tenants/:id/workspace/agent-test',run(async(req,res)=>res.json(await agentTests.get(req.actor,req.params.id))));
   api.post('/tenants/:id/workspace/agent-test',run(async(req,res)=>res.status(201).json(await agentTests.create(req.actor,req.params.id,req.body))));
@@ -288,6 +297,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     next();
   }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(req.body?.action==='request_code'?await registrationPhone.request(registrationToken(req),req.body):req.body?.action==='verify_code'?await registrationPhone.verify(registrationToken(req),req.body):await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPartners(req.query))); }));
+  publicCatalogue.get('/day-work',rateLimit({windowMs:60000,limit:60,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{res.set('Cache-Control','no-store');if(Object.keys(req.query).some(k=>!['cursor','role','area'].includes(k))||Object.values(req.query).some(v=>typeof v!=='string'))return res.status(422).json({error:'Filtros inválidos.'});res.json(await dayWork.findJobs(req.query));}));
   publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPublic(req.query))); }));
   const experienceLimit=rateLimit({windowMs:60000,limit:24,standardHeaders:'draft-7',legacyHeaders:false});
   publicCatalogue.post('/events',rateLimit({windowMs:60000,limit:40,standardHeaders:'draft-7',legacyHeaders:false}),(req,res,next)=>{
@@ -355,5 +365,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, cityResearchSchedule, partnerManagement, merchantOnboarding, partnerEnrollment, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, registrationPhone, registrationAccessDelivery, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, cityResearchSchedule, partnerManagement, merchantOnboarding, partnerEnrollment, dayWork, dayWorkWhatsApp, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, registrationPhone, registrationAccessDelivery, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
 }

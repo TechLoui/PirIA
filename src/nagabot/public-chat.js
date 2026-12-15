@@ -1,3 +1,4 @@
+import {dayWorkIntent} from './day-work-whatsapp.js';
 import {reservationStepInstructions,nextReservationQuestion} from './reservation-steps.js';
 import { randomUUID } from 'node:crypto';
 import { isIP } from 'node:net';
@@ -116,7 +117,7 @@ async function deadline(work, ms, code, message, controller) {
 
 /** Independent from the legacy Zanotto engine: recommendations use one model
  * call; an explicit stay query allows one read-only PMS call and one follow-up. */
-export function createConfiguredPublicChat({ catalogue, booking, continuation, experiences, knowledge, metrics, integrationContent, env = process.env, budget, demo = false, fetchImpl = fetch, now = Date.now, timeoutMs = 25000, maxConcurrent = 2 } = {}) {
+export function createConfiguredPublicChat({ dayWork, catalogue, booking, continuation, experiences, knowledge, metrics, integrationContent, env = process.env, budget, demo = false, fetchImpl = fetch, now = Date.now, timeoutMs = 25000, maxConcurrent = 2 } = {}) {
   const key = typeof env.PIRIA_DEEPSEEK_API_KEY === 'string' ? env.PIRIA_DEEPSEEK_API_KEY.trim() : '';
   const model = env.PIRIA_DEEPSEEK_MODEL || 'deepseek-flash';
   const dailyLimit = env.PIRIA_CHAT_DAILY_LIMIT === 'unlimited' ? null : env.PIRIA_CHAT_DAILY_LIMIT === undefined ? 100 : Number(env.PIRIA_CHAT_DAILY_LIMIT);
@@ -169,6 +170,7 @@ export function createConfiguredPublicChat({ catalogue, booking, continuation, e
     status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: dailyLimit === null ? null : Number.isInteger(dailyLimit) ? dailyLimit : 0, dailyLimitMode: dailyLimit === null ? 'unlimited' : 'limited', resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
     async chat(raw,{onResearch}={}) {
       const input = validatePublicChatInput(raw);
+      if(dayWork&&dayWorkIntent(input.message)){const vacancies=await dayWork.findJobs();return {reply:'Posso ajudar com vagas de diária em Piri. Você se candidata; o parceiro escolhe e combina diretamente. Para encontrar vagas, cadastrar seu perfil ou publicar uma oportunidade, abra a PirIA no WhatsApp: https://wa.me/556292188519?text=%2Fdiarias . Parceiros também gerenciam as candidaturas na aba Diárias do painel.'+(vacancies.jobs.length?' Há vagas abertas na lista.':' Ainda não há vagas abertas nesta página.'),sources:[],provider:'deepseek'};}
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');
       if (active >= concurrency) throw fail(429, 'CHAT_BUSY', 'A PirIA está atendendo outras pessoas. Tente novamente em instantes.');
       active++;

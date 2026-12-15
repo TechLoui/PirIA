@@ -48,7 +48,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
     $piriturFixed = @(
         'index.php', 'favicon.ico', '.htaccess', '.user.ini',
         'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
-        'cadastro/index.php', 'cadastro/api.php',
+        'cadastro/index.php', 'cadastro/api.php', 'diarias/index.php', 'diarias/api.php',
         'testar/index.php', 'testar/api.php', 'testar/.htaccess', 'testar/shell.html', 'testar/agent-test.css', 'testar/client-chat.js',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
@@ -64,7 +64,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
 
 function Test-PiriTurArchiveEntry([string]$Entry) {
     return (Test-PiriTurPublicEntry $Entry) -or $Entry -cin @(
-        'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/ChatProgressGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/BookingGateway.php', 'piria/_app/MetricsGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/AgentTestGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
+        'piria/_app/DayWorkGateway.php', 'piria/_app/CatalogueGateway.php', 'piria/_app/data/directory.json', 'piria/_app/ChatGateway.php', 'piria/_app/ChatProgressGateway.php', 'piria/_app/CheckoutGateway.php', 'piria/_app/ExperienceGateway.php', 'piria/_app/BookingGateway.php', 'piria/_app/MetricsGateway.php', 'piria/_app/RegistrationGateway.php', 'piria/_app/BackendConfig.php', 'piria/_app/PanelGateway.php', 'piria/_app/AgentTestGateway.php', 'piria/_app/.htaccess', '.piritur/backend.php', '.piritur/.htaccess'
     )
 }
 
@@ -179,7 +179,7 @@ function Get-PiriTurInputs {
             }
             $piriturRelative = $piriturItem.FullName.Substring($piriturPublic.Length + 1).Replace([char]92, [char]47)
             if ($piriturItem.PSIsContainer) {
-                if ($piriturRelative -cnotmatch '^(?:testar|explorar|assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/reservar|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
+                if ($piriturRelative -cnotmatch '^(?:diarias|testar|explorar|assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/reservar|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
                     throw ('Pasta fora do escopo publico: ' + $piriturRelative)
                 }
                 $piriturDirectories.Push($piriturItem.FullName)
@@ -192,7 +192,7 @@ function Get-PiriTurInputs {
         }
     }
     foreach ($piriturPanelInput in Get-PiriTurPanelInputs) { $piriturInputs.Add($piriturPanelInput) }
-    foreach ($piriturGateway in @('CatalogueGateway.php', 'ChatGateway.php', 'ChatProgressGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'BookingGateway.php', 'MetricsGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php', 'AgentTestGateway.php')) {
+    foreach ($piriturGateway in @('DayWorkGateway.php', 'CatalogueGateway.php', 'ChatGateway.php', 'ChatProgressGateway.php', 'CheckoutGateway.php', 'ExperienceGateway.php', 'BookingGateway.php', 'MetricsGateway.php', 'RegistrationGateway.php', 'BackendConfig.php', 'PanelGateway.php', 'AgentTestGateway.php')) {
         $piriturSource = Join-Path $piriturRoot ('frontend-php/src/' + $piriturGateway)
         if (!(Test-Path -LiteralPath $piriturSource -PathType Leaf)) { throw ('Modulo privado ausente: ' + $piriturGateway) }
         $piriturInputs.Add((Get-PiriTurInput $piriturSource ('piria/_app/' + $piriturGateway)))
