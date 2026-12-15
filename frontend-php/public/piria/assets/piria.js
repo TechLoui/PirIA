@@ -63,8 +63,10 @@
     results.replaceChildren(box);
   }
   function renderCard(business) {
-    const card = element('article', 'place-card');
-    card.append(element('p', 'place-category', names[business.category] || 'Pirenópolis'), element('h3', '', business.name));
+    const card = element('article', 'place-card'+(business.isPartner===true?' is-partner':'')),identity=element('div','pg-card-identity'),namesBox=element('div');
+    namesBox.append(element('p', 'place-category', names[business.category] || 'Pirenópolis'), element('h3', '', business.name));const logo=business.isPartner===true?window.PiriPartnerGallery?.logo(business):null;if(logo)identity.append(logo);identity.append(namesBox);card.append(identity);
+    if(business.isPartner===true)card.append(element('span','place-partner-label','★ Parceiro PiriTur'));
+    const gallery=window.PiriPartnerGallery?.create({name:business.name,photos:business.photos});if(gallery)card.append(gallery);
     if (business.summary) card.append(element('p', 'place-summary', business.summary));
     if (business.address) card.append(element('p', 'place-address', business.address));
     const details = element('button', 'place-details', 'Conhecer este lugar'); details.type = 'button'; details.setAttribute('aria-label', 'Conhecer ' + business.name); details.append(element('span', '', '↗')); details.addEventListener('click', () => showDetail(business, details));
@@ -129,7 +131,9 @@
     if (links.children.length) detail.append(links);
     if (business.phone) detail.append(element('p', 'detail-phone', 'Contato informado: ' + business.phone));
     const approved = (business.photos || []).filter(photo => photo?.reviewStatus === 'approved' && photo.displayAllowed === true && photo.provider === 'official_website' && safeUrl(photo.url));
-    if (approved.length) {
+    const carousel=window.PiriPartnerGallery?.create({name:business.name,photos:approved});
+    if(carousel){carousel.classList.add('pg-detail');detail.append(carousel);}
+    else if (approved.length) {
       const gallery = element('div', 'detail-gallery');
       for (const photo of approved.slice(0, 6)) { const figure = element('figure'); const img = element('img'); img.src = safeUrl(photo.url); img.alt = photo.caption || business.name; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer'; img.addEventListener('error', () => figure.remove(), { once: true }); figure.append(img); if (photo.caption || photo.attribution) figure.append(element('figcaption', '', [photo.caption, photo.attribution].filter(Boolean).join(' · '))); gallery.append(figure); }
       detail.append(gallery);

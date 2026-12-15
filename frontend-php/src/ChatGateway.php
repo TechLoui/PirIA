@@ -10,6 +10,7 @@ use Throwable;
 require_once __DIR__ . '/BackendConfig.php';
 require_once __DIR__ . '/ExperienceGateway.php';
 require_once __DIR__ . '/BookingGateway.php';
+require_once __DIR__ . '/CatalogueGateway.php';
 
 final class ChatError extends RuntimeException
 {
@@ -185,6 +186,8 @@ final class ChatGateway
             $photos[]=['url'=>$url,'caption'=>self::text($photo['caption']??'',240),'attribution'=>self::text($credit,500),'provider'=>'official_website','reviewStatus'=>'approved','displayAllowed'=>true];
         }
         if($photos)$result['photos']=$photos;
+        $logo=$result['isPartner']?CatalogueGateway::safeLogo($raw['logo']??null,$result['id']):null;
+        if($logo!==null)$result['logo']=$logo;
         $experience=ExperienceGateway::descriptor($raw);
         if($experience!==null) $result['experienceBooking']=$experience;
         $booking = $raw['booking'] ?? null;

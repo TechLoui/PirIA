@@ -53,13 +53,15 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="stylesheet" href="/assets/piritur/refinements.css?v=8">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=hostinger-20261211">
+  <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=gallery-20261215">
+  <script defer src="/assets/piritur/partner-gallery.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="/piria/assets/flow-frame.js?v=viewport-20261215"></script>
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script defer src="/piria/assets/inline-booking.js?v=viewport-20261215"></script>
-  <script defer src="/piria/assets/assistant.js?v=partner-focus-20261212"></script>
+  <script defer src="/piria/assets/assistant.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=hostinger-20261211"></script>
+  <script defer src="/assets/piritur/explore.js?v=gallery-20261215"></script>
 </head>
 <body class="journey-page directory-page">
   <a class="skip-link" href="#discover-query">Pular para a busca</a>

@@ -69,13 +69,15 @@ $questions = [
   <link rel="stylesheet" href="assets/participation.css?v=1">
   <link rel="stylesheet" href="assets/circuits.css?v=1">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
+  <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=gallery-20261215">
+  <script defer src="/assets/piritur/partner-gallery.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script src="assets/conversation-motion.js?v=1" defer></script>
-  <script src="assets/piria.js?v=17" defer></script>
+  <script src="assets/piria.js?v=gallery-20261215" defer></script>
   <script defer src="assets/inline-booking.js?v=viewport-20261215"></script>
-  <script src="assets/assistant.js?v=research-20261214" defer></script>
+  <script src="assets/assistant.js?v=gallery-20261215" defer></script>
   <title>Seu negócio na próxima descoberta em Piri | PirIA · PiriTur</title>
 </head>
 <body>

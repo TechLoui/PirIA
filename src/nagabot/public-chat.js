@@ -12,6 +12,7 @@ import {conversationStyle} from './conversation-style.js';
 import {artaxReservationView,artaxSearchUrl} from './artax-reservation-view.js';
 import {cityReferenceIntent} from './city-reference-intent.js';
 import {visibleOpeningStatus} from './opening-status.js';
+import {safePublicTenantLogo} from './tenant-branding-view.js';
 
 export const PUBLIC_CHAT_LIMITS = Object.freeze({ maxMessageChars: 1000, maxHistoryMessages: 8 });
 const fail = (status, code, message) => Object.assign(new Error(message), { status, code });
@@ -37,6 +38,7 @@ function publicSource(raw) {
   try { result.location = normalizeBusinessLocation(raw.location); } catch { result.location = null; }
   result.sources = Array.isArray(raw.sources) ? raw.sources.filter(s => plain(s) && https(s.url)).slice(0, 3).map(s => ({ url: https(s.url), title: text(s.title, 160), checkedAt: text(s.checkedAt, 10) })) : [];
   result.photos = Array.isArray(raw.photos) ? raw.photos.filter(p => plain(p) && p.provider === 'official_website' && p.reviewStatus === 'approved' && p.displayAllowed === true && https(p.url)).slice(0, 12).map(p => ({ url: https(p.url), caption: text(p.caption, 240), attribution: text(p.attribution, 240), provider: 'official_website', reviewStatus: 'approved', displayAllowed: true })) : [];
+  const logo=result.isPartner?safePublicTenantLogo(raw.logo,raw.tenantId||(result.id.startsWith('tenant-')?result.id.slice(7):'')):null;if(logo)result.logo=logo;
   return result;
 }
 const localDate = timestamp => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(timestamp));

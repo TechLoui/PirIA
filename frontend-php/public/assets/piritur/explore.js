@@ -109,6 +109,7 @@
     }
 
     function photoFigure(business, expanded = false) {
+      if(!expanded&&window.PiriPartnerGallery){const gallery=window.PiriPartnerGallery.create({name:business.name,photos:approvedPhotos(business)});if(gallery)return gallery;}
       const photo = approvedPhotos(business)[0];
       const figure = node('figure', 'place-photo' + (expanded ? ' detail-photo' : ''));
       figure.dataset.category = business.category;
@@ -223,6 +224,7 @@
 
     let disposeExperience = null;
     function detailGallery(business) {
+      if(window.PiriPartnerGallery){const gallery=window.PiriPartnerGallery.create({name:business.name,photos:approvedPhotos(business)});if(gallery){gallery.classList.add('pg-detail');return gallery;}}
       const photos = approvedPhotos(business);
       if (!photos.length) return null;
       const gallery = node('section', 'detail-gallery'), figure = node('figure', 'detail-gallery-main');

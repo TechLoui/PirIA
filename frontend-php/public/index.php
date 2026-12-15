@@ -115,16 +115,18 @@ function paintedEdge(): void { ?>
   <link rel="stylesheet" href="/assets/piritur/motion.css?v=3">
   <link rel="stylesheet" href="/assets/piritur/directory.css?v=2">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=hostinger-20261211">
+  <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=gallery-20261215">
+  <script defer src="/assets/piritur/partner-gallery.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="/piria/assets/flow-frame.js?v=viewport-20261215"></script>
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script defer src="/piria/assets/inline-booking.js?v=viewport-20261215"></script>
-  <script defer src="/piria/assets/assistant.js?v=research-20261214"></script>
+  <script defer src="/piria/assets/assistant.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
-  <script defer src="/assets/piritur/explore.js?v=hostinger-20261211"></script>
+  <script defer src="/assets/piritur/explore.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>
   <script defer src="/assets/piritur/journey.js?v=7"></script>
-  <script defer src="/assets/piritur/partner-rail.js?v=2"></script>
+  <script defer src="/assets/piritur/partner-rail.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/category-loop.js?v=2"></script>
   <script defer src="/assets/piritur/motion.js?v=4"></script>
 </head>

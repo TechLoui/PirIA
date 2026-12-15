@@ -174,6 +174,7 @@
   function sourcePhotos(source){return (Array.isArray(source.photos)?source.photos:[]).filter(p=>p&&p.provider==='official_website'&&p.reviewStatus==='approved'&&p.displayAllowed===true&&https(p.url)&&typeof p.attribution==='string'&&p.attribution.trim()).slice(0,12);}
   function addSourceGallery(card,source,photos){
     if(!photos.length)return;
+    if(window.PiriPartnerGallery){const media=window.PiriPartnerGallery.create({name:source.name,photos});if(media)return {media};}
     const media=node('figure','assistant-place-media'),image=node('img','assistant-place-photo'),credit=node('figcaption','assistant-place-credit');image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.width=720;image.height=450;media.append(image,credit);
     const gallery=node('details','assistant-place-gallery'),summary=node('summary','',photos.length===1?'Ver foto':'Ver as '+photos.length+' fotos'),strip=node('div','assistant-place-thumbs');strip.setAttribute('aria-label','Fotos de '+source.name);const zoom=node('a','assistant-place-zoom','Ampliar foto ↗');zoom.target='_blank';zoom.rel='noopener noreferrer';zoom.setAttribute('aria-label','Ampliar foto de '+source.name);let built=false;
     const select=index=>{const photo=photos[index];media.hidden=false;image.src=https(photo.url);zoom.href=https(photo.url);image.alt=typeof photo.caption==='string'&&photo.caption.trim()?photo.caption.slice(0,240):source.name;credit.textContent=(photo.caption?photo.caption.slice(0,240)+' · ':'')+photo.attribution.slice(0,500);for(const button of strip.children)button.setAttribute('aria-pressed',String(Number(button.dataset.photoIndex)===index));};
@@ -193,9 +194,10 @@
       const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':'')),gallery=addSourceGallery(card,source,photos),link=node('a','assistant-source');
       link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,href===profile.href?'profile_view':booking?'checkout_click':https(source.website)?'website_click':'map_click'));
       const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
+      const logo=source.isPartner===true?window.PiriPartnerGallery?.logo(source):null;if(logo)link.append(logo);
       link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);if(gallery)card.append(gallery.media);
       if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
-      if(gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{onSubmit:sendMessage,autoOpen:!quoted&&count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
+      if(gallery?.gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{onSubmit:sendMessage,autoOpen:!quoted&&count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
     }
     if(count)content.append(container);
     if(count&&state.focusBusinessId){

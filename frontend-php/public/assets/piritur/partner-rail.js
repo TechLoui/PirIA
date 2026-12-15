@@ -157,6 +157,7 @@
     suppressClick = false;
     pointerHeld = true;
     restUntil = performance.now() + 2200;
+    if(event.target.closest('.pg-gallery'))return;
     if (event.pointerType !== 'mouse' || event.button !== 0 || end() <= 3) return;
     drag = { id: event.pointerId, x: event.clientX, moved: false };
   });

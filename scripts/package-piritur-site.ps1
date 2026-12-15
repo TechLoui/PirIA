@@ -132,6 +132,7 @@ function Get-PiriTurInputs {
         'painel/index.php', 'painel/api.php', 'painel/.htaccess', 'painel/.user.ini', 'painel/ativar/index.php',
         'cadastro/index.php', 'cadastro/api.php', 'cadastro/assets/client-registration.js', 'cadastro/assets/client-registration.css',
         'assets/piritur/site.css', 'assets/piritur/site.js', 'assets/piritur/explore.js',
+        'assets/piritur/partner-gallery.css', 'assets/piritur/partner-gallery.js',
         'assets/piritur/design.css', 'assets/piritur/carousel.css', 'assets/piritur/carousel.js', 'assets/piritur/companion.css',
         'assets/piritur/fonts/fraunces-latin.woff2', 'assets/piritur/fonts/fraunces-OFL.txt',
         'assets/piritur/photos/carousel/ponte-carmo.webp', 'assets/piritur/photos/carousel/parque-pireneus.webp', 'assets/piritur/photos/carousel/anoitecer-pireneus.webp',

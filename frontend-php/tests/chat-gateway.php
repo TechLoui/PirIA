@@ -218,6 +218,12 @@ try {
     $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$badHotel]])));
     check(!isset($gateway->chat(['message'=>'Pousada'],'https://piritur.com.br','203.0.113.26')['sources'][0]['booking']),'Não parceiro recebeu botão de reservas.');$tests++;
 
+    $logoId='01234567-89ab-4cde-8fab-0123456789ab';
+    $logo=['id'=>$logoId,'url'=>'https://piritur.com.br/painel/api/piria/branding/hotel-a/'.$logoId,'width'=>360,'height'=>110,'attribution'=>'Acervo oficial','displayTone'=>'dark','objectPath'=>'PRIVATE-BLOB'];
+    foreach([[true,$logo,true],[false,$logo,false],[true,array_replace($logo,['url'=>'https://foreign.example/logo.png']),false],[true,array_replace($logo,['url'=>str_replace('hotel-a','hotel-b',$logo['url'])]),false]]as[$partner,$mark,$expected]){
+        $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[source(['id'=>'tenant-hotel-a','isPartner'=>$partner,'logo'=>$mark])]])));
+        $result=$gateway->chat(['message'=>'Hotel Azul'],'https://piritur.com.br','203.0.113.88');check(isset($result['sources'][0]['logo'])===$expected,'Logo do chat não respeitou o proprietário ou parceria.');check(!str_contains(json_encode($result),'PRIVATE-BLOB'),'Dado privado da logo apareceu no chat.');
+    }$tests++;
     echo json_encode(['tests' => $tests, 'passed' => $tests, 'externalRequests' => 0], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE) . PHP_EOL;
 } finally {
     foreach ($directories as $dir) {
