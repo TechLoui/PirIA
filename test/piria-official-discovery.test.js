@@ -55,3 +55,13 @@ test('current schedules, legislative follow-ups, public facilities and protected
  assert.equal(result.facts.length,0);assert.ok(calls.length);
  assert.ok(calls.every(value=>new URL(value).origin===camara));
 });
+
+test('technical documents are scoped to the correct landmark and distinguish a past service from a current schedule',async()=>{
+ const {createCityKnowledge}=await import('../src/nagabot/city-knowledge.js');
+ const library=createCityKnowledge({now});
+ const facts=await library.publicKnowledge({query:'O que você sabe sobre a Ponte do Carmo em Pirenópolis?'});
+ assert.ok(facts[0].source.endsWith('#page=230'));assert.match(facts[0].content,/1750/);
+ assert.ok(!facts.some(item=>item.title.includes('Igreja do Carmo')||item.title.includes('Meia Ponte')));
+ const recycling=await library.publicKnowledge({query:'Como funciona a coleta seletiva em Pirenópolis?'});
+ assert.match(recycling[0].content,/2022/);assert.match(recycling[0].content,/não confirma/);
+});

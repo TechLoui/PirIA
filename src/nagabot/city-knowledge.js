@@ -69,7 +69,10 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
         return phrase + overlap + (generic && row.overview === true ? 4 : 0);
       };
       const ranked = references.filter(row => row.checkedAt <= today && row.validUntil >= today && periodMatches(queryFold,row)).map(row => ({ row, score: score(row) })).filter(value => value.score > 0).sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
-      const curated=ranked.filter(value=>value.score>=(ranked[0]?.score||0)*.2);
+      // A strong phrase match such as "Ponte do Carmo" outranks references
+      // sharing just "Ponte" or "Carmo". Avoid citing unrelated landmarks.
+      const best=ranked[0]?.score||0;
+      const curated=ranked.filter(value=>value.score>=best*(best>=22 ? .42 : .2));
       // A relevant local contribution retains a slot; it never changes a
       // researched reference in place. The prompt can surface disagreement.
       const web=learned.filter(row=>periodMatches(queryFold,row));

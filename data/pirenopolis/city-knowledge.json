@@ -154,6 +154,30 @@
       "source": "IBGE — Pirenópolis, campo Prefeito [2025], consulta em 13/12/2026: https://www.ibge.gov.br/cidades-e-estados/go/pirenopolis", "checkedAt": "2026-12-13", "validUntil": "2026-12-20"
     },
     {
+      "id": "city-ponte-do-carmo", "title": "Ponte do Carmo e a travessia de madeira do Rio das Almas",
+      "keywords": ["ponte do carmo","ponte de madeira","ponte vermelha","ponte do rio das almas","antônio rodrigues frota"],
+      "content": "A Ponte do Carmo cruza o Rio das Almas, junto à Casa de Câmara e Cadeia. A Prefeitura descreve a travessia de madeira e atribui a primeira versão a Antônio Rodrigues Frota em 1750. A estrutura erguida sobre pedra entre 1899 e 1903 foi restaurada em 2004, recuperando as cores vermelha e branca. A Ponte Pênsil é outra travessia.",
+      "source": "Prefeitura de Pirenópolis — Relatório da Leitura Técnica (julho de 2022), p. 230: https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf#page=230", "checkedAt": "2026-12-17", "validUntil": "2027-12-17"
+    },
+    {
+      "id": "city-ponte-pensil", "title": "Ponte Pênsil e o antigo Mercado Municipal",
+      "keywords": ["ponte pênsil","ponte suspensa","antigo mercado municipal","travessia do carmo"],
+      "content": "A Ponte Pênsil ligava a área do antigo Mercado Municipal ao bairro do Carmo. Uma enchente destruiu a segunda versão em 1980. O Iphan reconstruiu a passagem em 2006. É uma estrutura diferente da Ponte do Carmo de madeira com guarda-corpo vermelho e branco.",
+      "source": "Prefeitura de Pirenópolis — Relatório da Leitura Técnica (julho de 2022), p. 232: https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf#page=232", "checkedAt": "2026-12-17", "validUntil": "2027-12-17"
+    },
+    {
+      "id": "city-coleta-seletiva", "title": "Coleta seletiva, reciclagem e ecopontos em Pirenópolis",
+      "keywords": ["coleta seletiva","recicláveis","ecopontos","ecoponto","reciclagem","lixo reciclável","pontos de entrega voluntária","Catapiri"],
+      "content": "Em 2022, a Prefeitura registrou que a coleta seletiva começou em 2021 e recebia recicláveis em comércios e ecopontos. Naquele levantamento ainda não havia atendimento porta a porta nos bairros. A associação Catapiri fazia triagem e comercialização. O relatório não confirma como está o serviço hoje, nem os endereços ou horários atuais.",
+      "source": "Prefeitura de Pirenópolis — Relatório da Leitura Técnica (julho de 2022), p. 187: https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf#page=187", "checkedAt": "2026-12-17", "validUntil": "2027-12-17"
+    },
+    {
+      "id": "city-fazenda-babilonia-engenho", "title": "Fazenda Babilônia e Engenho São Joaquim",
+      "keywords": ["antigo engenho são joaquim","fazenda babilônia","capela da fazenda babilônia"],
+      "content": "O relatório municipal registra que o Engenho São Joaquim, depois chamado Fazenda Babilônia, pertenceu a Joaquim Alves de Oliveira. Data a construção de 1800 e destaca a integração de casa, capela, senzala e moita, onde se beneficiava a cana. É uma referência histórica. Não confirma serviços ou funcionamento atuais.",
+      "source": "Prefeitura de Pirenópolis — Relatório da Leitura Técnica (julho de 2022), p. 230: https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf#page=230", "checkedAt": "2026-12-17", "validUntil": "2027-12-17"
+    },
+    {
       "id": "city-governo-municipal", "title": "Gabinete do Prefeito e informação pública",
       "keywords": ["Gabinete do Prefeito", "prefeitura", "administração", "política", "governo", "executivo municipal"],
       "content": "A página do Gabinete do Prefeito apresenta atribuições baseadas na Lei Municipal 1036/2025: apoio ao chefe do Executivo, articulação com o Legislativo, planejamento e atendimento institucional. Essa página permite explicar funções do gabinete, mas não lista nesta síntese os vereadores, votos, projetos ou o primeiro prefeito da cidade. Esses detalhes exigem a fonte específica.",

@@ -21,11 +21,18 @@ async function readRoster(readJson,readHome){
 }
 const councilContext=(q,history)=>{
   if(!Array.isArray(history)||!history.length)return q;
-  const prev=fold([...history].reverse().find(turn=>turn.role==='user')?.content||'');
-  if(!councilTopic(prev)||/\b(?:\d{4}|antigos?|eleit\w*|anteriores?|foram|eram)\b/.test(prev))return q;
+  let contextual=false;
+  for(const turn of history.filter(t=>t.role==='user').slice(-3).reverse()){
+    const prev=fold(turn.content);
+    if(/\b(?:\d{4}|antigos?|eleit\w*|anteriores?|foram|eram)\b/.test(prev))break;
+    if(councilTopic(prev)){contextual=true;break;}
+    if(!/^(?:e )?(?:quem preside|quem sao eles|quem e [oa] presidente|quais sao eles|o que eles fazem|quantos sao)$/.test(prev))break;
+  }
+  if(!contextual)return q;
   const follow=q.replace(/^e /,'');
   if(follow==='quem preside'||follow==='quem e o presidente'||follow==='quem e a presidente')return 'quem preside a camara';
-  if(/^(?:quem sao(?: eles)?|quais(?: sao)?(?: eles)?|quantos(?: sao)?|os nomes|lista(?: completa)?|os atuais|quais os nomes|me diga os nomes)$/.test(follow))return 'quem sao os vereadores';
+  if(/^quantos(?: sao)?$/.test(follow))return 'quantos vereadores';
+  if(/^(?:quem sao(?: eles)?|quais(?: sao)?(?: eles)?|os nomes|lista(?: completa)?|os atuais|quais os nomes|me diga os nomes)$/.test(follow))return 'quem sao os vereadores';
   if(/^(?:o que (?:eles )?fazem|qual (?:e )?a funcao deles|quais (?:sao )?as atribuicoes deles)$/.test(follow))return 'o que fazem os vereadores';
   if(/^(?:(?:quem (?:e |preside)|qual (?:e )?)?(?:o |a )?(?:(?:vice )?presidente|presidencia|vice|mesa diretora)|quem preside)$/.test(follow))return follow+' da camara';
   return q;
