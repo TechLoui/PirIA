@@ -345,7 +345,12 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
             await Promise.race([Promise.allSettled(entries.map(r=>metrics.recordServer({businessId:r.id,type:'recommendation',requestId:input.requestId}))),new Promise(resolve=>{const t=setTimeout(resolve,700);t.unref?.();})]);
             if(experienceQuote)void metrics.recordServer({businessId:experienceQuote.businessId,type:'quote',requestId:input.requestId}).catch(()=>{});
           }
-          const knowledgeSources=knowledgeFacts.map(({id,title,source,validUntil})=>({id,title,source,validUntil}));
+          const cited=new Set();
+          const knowledgeSources=knowledgeFacts.filter(row=>{
+            const key=row.source.match(/https:\/\/[^\s]+/g)?.join(' ')||row.id;
+            if(cited.has(key))return false;
+            cited.add(key);return true;
+          }).map(({id,title,source,validUntil})=>({id,title,source,validUntil}));
           return { reply, sources: structuredClone(selected.slice(0, 4)), ...(knowledgeSources.length ? { knowledgeSources } : {}),...(researchResult?{research:{status:researchResult.status,elapsedMs:researchEvent?.elapsedMs||0,references:researchResult.facts.length}}:{}), ...(availability?{availability}:{}),...(experienceQuote?{experienceQuote}:{}), provider: 'deepseek' };
         })();
         try { return await deadline(request, remaining(), 'CHAT_TIMEOUT', 'A PirIA demorou para responder. Tente novamente em instantes.', controller); } catch (error) { if (error?.code === 'CHAT_TIMEOUT') throw error; throw unavailable(); }

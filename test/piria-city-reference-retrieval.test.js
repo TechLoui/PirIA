@@ -50,3 +50,12 @@ test('public chat releases a selected hotel only for an explicit city topic and 
   assert.equal(booking.focusedBusinessId,'vila');assert.equal(booking.sources[0].id,'vila');
   assert.match(prompts.at(-1).messages[0].content,/Não recuse um assunto apenas por ser político/);
 });
+
+test('an office holder cannot be inferred from another term or the date a reference was accessed',async()=>{
+  const library=createCityKnowledge({now});
+  for(const question of ['Quem foi o prefeito de Pirenópolis em 1511?', 'Quem foi o primeiro prefeito da cidade?', 'Quem era o prefeito em 2026?']){
+    const facts=await library.publicKnowledge({query:question});
+    assert.ok(!facts.some(row=>['city-prefeito-atual','city-governo-municipal'].includes(row.id)));
+  }
+  assert.ok((await library.publicKnowledge({query:'Quem era o prefeito de Pirenópolis em 2025?'})).some(row=>row.id==='city-prefeito-atual'));
+});

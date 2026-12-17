@@ -18,6 +18,19 @@ export function officialReference(value){
     } catch {return false;}
   });
 }
+// Retrieval can surface the current mayor by keyword even when the visitor
+// asks who held office in another year. Never match a retrieval date.
+function periodMatches(query,row){
+  if(!/\b(?:prefeit[oa]s?|vereador(?:es|a|as)?|presidente|mesa diretora|governador[a]?)\b/.test(query))return true;
+  const years=query.match(/\b\d{4}\b/g)||[];
+  const first=/\bprimeir[oa]\b/.test(query);
+  if(!years.length&&!first)return true;
+  if(row.id==='city-governo-municipal')return false;
+  if(row.id==='city-prefeito-atual')return !first&&years.every(year=>row.content.includes('ano de referência '+year));
+  const excerpt=fold(row.content.split('Trecho: ').at(-1));
+  return years.every(year=>excerpt.split(' ').includes(year))&&(!first||/\bprimeir[oa]\b/.test(excerpt));
+}
+
 const project = ({ id, title, content, source, validUntil }) => ({ id, title, content, source, validUntil });
 
 /** Editorial references, freshly approved ambassador contributions and bounded
@@ -38,7 +51,7 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
       // Every call re-reads approval, revocation and expiry from the owning store.
       const submissions = typeof ambassadors?.publicKnowledge === 'function' ? await ambassadors.publicKnowledge({ query, limit, now: now() }) : [];
       if (!Array.isArray(submissions) || submissions.length > limit) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
-      const contributed=submissions.filter(row=>officialReference(row.source));
+      const contributed=submissions.filter(row=>officialReference(row.source)&&periodMatches(queryFold,row));
       const learned = typeof research?.publicKnowledge === 'function' ? await research.publicKnowledge({query,limit:Math.min(2,limit)}) : [];
       if (!Array.isArray(learned) || learned.length > Math.min(2,limit)) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
       const generic = /\b(?:historia|origem|cultura|curiosidades|tradicoes)\b/.test(queryFold) && /\b(?:piri|pirenopolis|cidade)\b/.test(queryFold);
@@ -48,11 +61,12 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
         const overlap = words.reduce((sum, word) => sum + (titleWords.includes(word) ? 5 : 0) + (keys.some(key => key.split(' ').includes(word)) ? 3 : 0), 0);
         return phrase + overlap + (generic && row.overview === true ? 4 : 0);
       };
-      const ranked = references.filter(row => row.checkedAt <= today && row.validUntil >= today).map(row => ({ row, score: score(row) })).filter(value => value.score > 0).sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
+      const ranked = references.filter(row => row.checkedAt <= today && row.validUntil >= today && periodMatches(queryFold,row)).map(row => ({ row, score: score(row) })).filter(value => value.score > 0).sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
       const curated=ranked.filter(value=>value.score>=(ranked[0]?.score||0)*.2);
       // A relevant local contribution retains a slot; it never changes a
       // researched reference in place. The prompt can surface disagreement.
-      const result = [...learned, ...curated.slice(0, Math.max(0, limit - Math.min(contributed.length, 1)-learned.length)).map(({ row }) => project(row))];
+      const web=learned.filter(row=>periodMatches(queryFold,row));
+      const result = [...web, ...curated.slice(0, Math.max(0, limit - Math.min(contributed.length, 1)-web.length)).map(({ row }) => project(row))];
       for (const row of contributed) if (result.length < limit && !result.some(value => value.id === row.id) && validDate(row.validUntil) && row.validUntil >= today) result.push(row);
       return result;
     },
