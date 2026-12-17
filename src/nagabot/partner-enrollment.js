@@ -1,3 +1,4 @@
+import {projectGuide} from './project-guide.js';
 import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {referralKey,referralSource,referralCommand} from './partner-referrals.js';
@@ -38,7 +39,8 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
   async receive(event){
    if(!enabled||!actorUid||!event||event.fromMe||event.jid?.endsWith('@g.us')||typeof event.id!=='string'||!event.id||typeof event.text!=='string'||event.text.length>2000)return {handled:false};
    let phone;try{phone=partnerPhone(event.phone);}catch{return {handled:false};}
-   const text=fold(event.text),row=await get(phone),starts=intent(text)||commercialQuestion(text);
+   const text=fold(event.text),row=await get(phone),guide=projectGuide(event.text);
+   const starts=!guide&&(intent(text)||commercialQuestion(text));
    if(referralCommand(text))return {handled:false};
    if(!starts&&(!row||row.status!=='awaiting_name'||Date.parse(row.expiresAt)<=now()))return {handled:false};
    if(queues.size>=100&&!queues.has(phone))return {handled:true};
@@ -47,6 +49,9 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
     await authorized(actorUid);let current=await get(phone),reply='',eventId=hash(event.id);
     if(current?.events?.includes(eventId))return {handled:true,duplicate:true};
     if(/^(?:parar|cancelar|sair)$/.test(text)){await update(phone,value=>({...value,status:'paused',updatedAt:at(),events:[...(value.events||[]),eventId].slice(-32)}));reply='Tudo bem. Parei o cadastro. Se quiser retomar, envie /parceria.';}
+    else if(guide){
+      reply=guide.reply.replace(/\n\n[^\n]+\?$/,'')+'\n\nPara continuar o cadastro, qual é o nome do seu negócio? Se preferir, envie PARAR.';
+    }
     else if(starts){
      if(current?.registrationId){const result=await makeLink({phone,prospectId:current.prospectId,businessName:current.businessName,actorUid});reply=result.complete?'Seu cadastro já está preparado. Você pode entrar em https://piritur.com.br/painel/':`Continue seu cadastro no link seguro:\n${result.registrationUrl}\nConfirme seu WhatsApp no formulário para receber o acesso.`;}
      else{
@@ -57,7 +62,7 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
      const money=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});reply=`A proposta inicial é ${money(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${money(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses. O teste de 15 dias começa após a revisão e não gera cobrança automática. Não prometemos quantidade de vendas.\n\nQual é o nome do seu negócio?`;
     }else if(/\b(?:reservar|hospedar|onde comer|onde ficar|cachoeira)\b/.test(text)){await update(phone,value=>({...value,status:'paused',updatedAt:at()}));return {handled:false};}
     else{
-     const name=event.text.replace(/[\x00-\x1f\x7f]/g,'').trim();if(name.length<2||name.length>160||/https?:|@|^\d+$/.test(name)){reply='Como seu negócio é conhecido? Envie somente o nome.';}
+     const name=event.text.replace(/[\x00-\x1f\x7f]/g,'').trim();if(name.length<2||name.length>160||/https?:|@|\?|^\d+$/.test(name)||/^(?:quem|quais|como|onde|quando|por que|o que|e para|e pra|quanto)\b/.test(text)){reply='Como seu negócio é conhecido? Envie somente o nome.';}
      else{const prospectId='self-'+hash(phone).slice(0,48);let prospect=await repository.getCrmProspect(prospectId);
       if(!prospect){const stamp=at(),ref=await referralSource(repository,current?.referral,partnerPhoneId(phone),now());try{prospect=await repository.createCrmProspect({id:prospectId,name,personType:'not_defined',contactName:'',email:'',phone,stage:'lead',nextContactAt:'',notes:'Cadastro iniciado pelo próprio responsável no WhatsApp da PirIA.'+(ref?' Indicação de '+ref.name+' ('+ref.tenantId+').':''),contactHistory:[],contactHistoryCount:0,lastContact:null,source:ref?'partner_referral':'manual',sourceKey:ref?.tenantId||'',createdAt:stamp,updatedAt:stamp,createdBy:actorUid,updatedBy:actorUid},{actorUid});}catch(error){prospect=await repository.getCrmProspect(prospectId);if(!prospect)throw error;}}
       const result=await makeLink({phone,prospectId,businessName:name,actorUid});reply=`Vamos preparar ${name}. Complete o formulário seguro e confirme o código recebido no WhatsApp:\n${result.registrationUrl}\n\nDepois disso, seu acesso é preparado automaticamente. A divulgação passa pela revisão da equipe, sem cobrança automática.`;}

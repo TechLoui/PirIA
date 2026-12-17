@@ -105,6 +105,9 @@ final class ChatGateway
             if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
             $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            if (in_array($raw['projectTopic'] ?? null, ['overview','full','city','visitor','business','lodging','shop','food','details','pricing','integration','guest','feedback','sources'], true)) {
+                $result['projectTopic'] = $raw['projectTopic'];
+            }
             if (isset($raw['research'])) {
                 $research=$raw['research'];
                 if (!is_array($research) || !in_array($research['status']??null,['researched','reused','empty','unavailable','ineligible','revoked'],true) || !is_int($research['elapsedMs']??null) || $research['elapsedMs']<0 || $research['elapsedMs']>60000 || !is_int($research['references']??null) || $research['references']<0 || $research['references']>3) throw self::unavailable();

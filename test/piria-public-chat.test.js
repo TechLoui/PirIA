@@ -289,3 +289,52 @@ test('a named recommendation does not attach unrelated properties from the short
   assert.match(policy,/escolha só UM lugar/);
   assert.deepEqual(result.sources.map(row=>row.name),['Pousada Vila Azul']);
 });
+
+test('the project explains itself to each audience without a model, recommendation or booking',async()=>{
+  const f=fixture({fetchImpl:async()=>{throw Error('no inference needed')}});
+  let history=[];
+  for(const [message,topic,expected] of [
+    ['Quem é você?', 'overview',/PiriTur/],
+    ['E para Pirenópolis?', 'city',/mascarados/],
+    ['Para turistas','visitor',/roteiro/],
+    ['E para uma pousada, o que muda na prática?', 'lodging',/vagas e tarifas/],
+    ['Uso o Artax','integration',/canal da pousada/],
+    ['E quanto custa?', 'pricing',/15 dias/],
+    ['Como funcionam as avaliações da PirIA?', 'feedback',/privada/],
+    ['Sou dona de uma pousada. Como a PirIA pode me ajudar a receber mais reservas?', 'lodging',/sistema/],
+    ['Tenho uma loja de artesanato. O que o PiriTur faz pela minha empresa?', 'shop',/peças/],
+    ['O que a PirIA oferece às empresas?', 'business',/horários/],
+    ['Tenho um restaurante', 'food',/cardápio/],
+    ['Me conte tudo sobre o projeto PirIA','full',/empresas/],
+    ['Como posso contribuir com a PirIA?','sources',/revisão/],
+  ]){
+    const result=await f.chat.chat({message,history});
+    assert.equal(result.projectTopic,topic,message);assert.match(result.reply,expected);
+    assert.deepEqual(result.sources,[]);assert.ok(!result.availability);
+    history=[{role:'user',content:message},{role:'assistant',content:result.reply}];
+  }
+});
+
+test('public descriptions beyond 500 characters reach the model, private notes do not',async()=>{
+  let body;
+  const f=fixture({records:[record('um',{name:'Café Exemplo',category:'gastronomia',summary:'Ambiente tranquilo. '.repeat(36)+'Tem acesso pela lateral.',serviceNotes:'never-sent'})],
+    fetchImpl:async(_url,options)=>{body=options.body;return response('O Café Exemplo tem acesso pela lateral.')}});
+  await f.chat.chat({message:'PirIA, onde fica o Café Exemplo?'});
+  assert.match(body,/acesso pela lateral/);assert.doesNotMatch(body,/never-sent/);
+});
+
+test('an unsuccessful café search must not advertise a different restaurant',async()=>{
+  const f=fixture({records:[record('outro',{name:'Restaurante Qualquer',category:'gastronomia'})],
+    fetchImpl:async()=>response('Não tenho uma cafeteria confirmada no Centro.')});
+  const result=await f.chat.chat({message:'Tenho uma manhã no Centro e quero um café.'});
+  assert.deepEqual(result.sources,[]);assert.equal(result.focusedBusinessId,null);
+});
+
+test('an intro followed by a lodging search does not confuse the tourist with a host', async()=>{
+  const f=fixture({records:[record('stay',{category:'hospedagem',name:'Pousada do Teste'})],fetchImpl:async()=>response('Veja a Pousada do Teste.')});
+  const hi=await f.chat.chat({message:'Oi'});
+  for(const message of ['Pousada','PirIA, me indique uma pousada em Piri']){
+    const response=await f.chat.chat({message,history:[{role:'user',content:'Oi'},{role:'assistant',content:hi.reply}]});
+    assert.equal(response.projectTopic,undefined);assert.equal(response.sources[0].id,'stay');
+  }
+});

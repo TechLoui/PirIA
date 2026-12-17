@@ -35,3 +35,15 @@ test('WhatsApp-collected details bind the secure registration to the same tenant
  await f.registrations.submitPublic(token,payload);await f.registrations.approveAdmin('root',registration.id,{confirm:true});await merchant.attachRegistration(await f.repository.getClientRegistration(registration.id),payload);
  const tenant=await f.repository.getTenant(registration.tenantId);assert.equal((await f.repository.listTenants()).length,1);assert.equal(tenant.businessProfile.businessName,payload.businessName);assert.equal(tenant.businessProfile.phone,'');assert.match(tenant.businessProfile.visitorInfo,/Todos os dias/);assert.equal(tenant.businessProfile.status,'draft');assert.equal((await merchant.getAdmin('root','source')).onboarding.status,'approved');assert.equal((await f.repository.listBusinesses()).length,0);
 });
+
+test('a merchant question is not a business name and does not open enrollment implicitly',async()=>{
+  const f=await fixture(),ask='Tenho uma pousada. Como a PirIA pode me ajudar?';
+  assert.equal((await f.enrollment.receive(event('ask',ask))).handled,false);
+  assert.equal(f.messages.length,0);
+  await f.enrollment.receive(event('start','Quero ser parceiro'));
+  await f.enrollment.receive(event('ask-again',ask));
+  assert.match(f.messages.at(-1).text,/quartos/);assert.match(f.messages.at(-1).text,/nome do seu negócio/);
+  assert.doesNotMatch(f.messages.at(-1).text,/https:/);
+  await f.enrollment.receive(event('name','Estabelecimento de teste'));
+  assert.match(f.messages.at(-1).text,/https:/);
+});

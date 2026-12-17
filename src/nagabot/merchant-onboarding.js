@@ -1,3 +1,4 @@
+import {projectGuide} from './project-guide.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolveActor,requireSuperadmin,failure,normalizeModules} from './policy.js';
 import {partnerPhone} from './partner-management.js';
@@ -29,7 +30,35 @@ const steps=[
  ['photos','Pode enviar até 12 fotos comuns da empresa, com legenda. Quando terminar, escreva PRONTO. Envie somente imagens que você pode autorizar para divulgação; se preferir, escreva PULAR.',500]
 ];
 const label=Object.fromEntries(steps.map(([name,prompt])=>[name,({businessName:'Nome',category:'Categoria',personType:'Cadastro',address:'Endereço',publicPhone:'Telefone público',channels:'Canais oficiais',hours:'Horários',offerings:'Serviços e produtos',highlights:'Diferenciais',rules:'Regras',photos:'Fotos'})[name]]));
-const question=index=>`Etapa ${index+1} de ${steps.length}\n${steps[index][1]}`;
+const prompts={
+ hospedagem:{
+   hours:'Quais são os horários de entrada, saída, recepção e café da manhã?',
+   offerings:'Quais são as categorias de quartos? Conte, por categoria, a capacidade, as camas e o que está incluído na diária.',
+   highlights:'O que o hóspede encontra aí? Pense em vista, piscina, estacionamento, distância do Centro e estrutura acessível.',
+   rules:'Como funcionam reservas, pagamentos e cancelamento? Conte também as regras para crianças, pets e eventuais taxas. Envie só informações públicas.'
+ },
+ gastronomia:{
+   offerings:'Quais pratos ou bebidas representam a casa? Inclua a faixa de preço por pessoa e opções para restrições alimentares, se houver.',
+   highlights:'Como é o ambiente e o atendimento? Conte se há espaço para crianças, mesas externas, entrega ou música ao vivo.',
+   rules:'Como funcionam reservas de mesa, acessibilidade, entrada de pets e taxas, se houver?'
+ },
+ passeios:{
+   offerings:'Que experiências vocês oferecem? Para cada uma, conte a duração, o que inclui e os valores de referência por faixa etária.',
+   highlights:'Como é o trajeto? Conte sobre acesso, distância, dificuldade, estrutura e pontos de encontro.',
+   rules:'É preciso agendar? Inclua limites de idade, acessibilidade, cuidados, política de chuva e cancelamento.'
+ },
+ compras:{
+   offerings:'Quais produtos vocês vendem? Conte sobre materiais, produção local e faixas de preços.',
+   highlights:'O que torna as peças especiais? Vocês fazem encomendas, personalização ou envio?'
+ },
+ servicos:{offerings:'Quais serviços vocês oferecem, em que regiões atendem e como funciona o agendamento ou orçamento?'}
+};
+function question(index,row){
+ const [field,prompt]=steps[index];
+ return 'Etapa '+(index+1)+' de '+steps.length+'\n'+(prompts[row?.answers?.category]?.[field]||prompt);
+}
+const visitorDetails=(a,summary=[a.offerings,a.highlights].filter(Boolean).join(' ').slice(0,2400))=>
+ ['Horários: '+a.hours,...[a.offerings,a.highlights].filter(item=>item&&!summary.includes(item)),a.rules].filter(Boolean).join('\n\n').slice(0,6000);
 const summary=row=>'Confira seu cadastro\n\n'+steps.filter(([field])=>field!=='photos').map(([field])=>label[field]+': '+(row.answers[field]||'Não informado')).join('\n\n')+'\n\nFotos: '+row.photos.length+'\n\nEnvie CONFIRMAR para encaminhar à revisão. Ao confirmar, você autoriza a divulgação das fotos enviadas. Para ajustar um campo, envie /corrigir e o nome do campo (ex.: /corrigir horarios). Ainda não há cobrança nem publicação.';
 const pitch=name=>`Olá! Sou a PirIA, assistente virtual do PiriTur. A equipe quer apresentar ${name} para quem visita Pirenópolis. Posso montar seu cadastro por aqui? Depois da revisão, você terá 15 dias para testar com amigos e familiares. O teste não cria cobrança automática.\n\nResponda SIM para começar. Se não tiver interesse, envie PARAR.`;
 const statusLabel={invited:'Aguardando aceite',collecting:'Coletando informações',review:'Aguardando revisão',provisioning:'Criando rascunho',approved:'Rascunho criado',declined:'Sem interesse',paused:'Pausado'};
@@ -62,12 +91,12 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
    const word=fold(text),next={...row,revision:randomUUID(),updatedAt:at(),events:[...row.events]};
    if(/^(?:\/parar|parar|nao tenho interesse|nao quero|pare)$/.test(word))return{row:{...next,status:'declined'},reply:'Tudo bem. Encerrei este contato comercial. Nenhuma cobrança foi criada.'};
    if(['/pausar','/sair','/piri'].includes(word))return{row:{...next,status:'paused',pausedFrom:row.status,pausedByAdmin:false},reply:'Atendimento comercial pausado. Seu cadastro continua salvo. Envie /continuar para retomar ou converse normalmente sobre Piri.'};
-   if(['/continuar','/comecar'].includes(word))return{row:next,reply:row.status==='collecting'?question(row.step):row.status==='review'?'Seu cadastro está com a equipe para revisão.':pitch(row.businessName)};
-   if(/^(?:oi|ola|bom dia|boa tarde|boa noite|tudo bem)[!?.,\s]*$/.test(word))return{row:next,reply:'Olá! Tudo bem. '+(row.status==='collecting'?'Vamos continuar de onde paramos.\n\n'+question(row.step):'Posso ajudar a preparar a apresentação do seu negócio no PiriTur. Responda SIM para começar ou pergunte sobre o funcionamento e o teste.')};
+   if(['/continuar','/comecar'].includes(word))return{row:next,reply:row.status==='collecting'?question(row.step,row):row.status==='review'?'Seu cadastro está com a equipe para revisão.':pitch(row.businessName)};
+   if(/^(?:oi|ola|bom dia|boa tarde|boa noite|tudo bem)[!?.,\s]*$/.test(word))return{row:next,reply:'Olá! Tudo bem. '+(row.status==='collecting'?'Vamos continuar de onde paramos.\n\n'+question(row.step,row):'Posso ajudar a preparar a apresentação do seu negócio no PiriTur. Responda SIM para começar ou pergunte sobre o funcionamento e o teste.')};
    if(/^(?:vou pensar|preciso pensar|depois eu vejo|agora nao)[.!\s]*$/.test(word))return{row:{...next,status:'paused',pausedFrom:row.status,pausedByAdmin:false},reply:'Combinado. Pausei este contato comercial para você avaliar com calma. Seu cadastro fica salvo; envie /continuar quando quiser retomar.'};
    if(row.status==='review')return{row:next,reply:'Seu cadastro está com a equipe para revisão. Ainda não foi publicado nem gerou cobrança.'};
    if(row.status==='approved')return{row:next,reply:'A equipe já recebeu seu cadastro e criou o rascunho do estabelecimento. A liberação do teste vem depois da revisão e publicação.'};
-   const isQuestion=/\?|^(?:como|quanto|qual|por que|tenho uma duvida|achei caro|isso custa|voces|voce|e se|posso|ja tenho instagram)\b/.test(word),answer=isQuestion?faq(word,row):'';if(answer)return{row:next,reply:answer+(row.status==='collecting'?'\n\n'+question(row.step):'\n\nPodemos montar seu cadastro? Responda SIM para começar.')};
+   const isQuestion=/\?|^(?:como|quanto|qual|por que|tenho uma duvida|achei caro|isso custa|voces|voce|e se|posso|ja tenho instagram)\b/.test(word),answer=(isQuestion||/^(?:quem|me explique|me explica|me fale|se apresente|o que)\b/.test(word))?(projectGuide(text,[],{merchant:true})?.reply.replace(/\n\n[^\n]+\?$/,'')||faq(word,row)):'';if(answer)return{row:next,reply:answer+(row.status==='collecting'?'\n\n'+question(row.step,row):'\n\nPodemos montar seu cadastro? Responda SIM para começar.')};
    if(isQuestion)return{row:next,reply:'Não tenho essa condição confirmada na proposta. Posso explicar o funcionamento, os valores, o teste ou as reservas; a equipe confere condições específicas. Seu cadastro continua na mesma etapa.'};
    if(row.status==='invited'){
      if(word==='nao')return{row:{...next,status:'declined'},reply:'Tudo bem. Encerrei este contato comercial. Nenhuma cobrança foi criada.'};
@@ -75,30 +104,30 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
      return{row:{...next,status:'collecting'},reply:'Vamos por partes. Você pode pedir uma explicação sobre o teste ou os valores a qualquer momento.\n\n'+question(0)};
    }
    const correction=/^\/corrigir\s+(.+)$/.exec(word);
-   if(correction){const index=steps.findIndex(([name])=>fold(name)===correction[1]||fold(label[name])===correction[1]||({horarios:'hours',nome:'businessName',categoria:'category',cadastro:'personType',endereco:'address',canais:'channels',servicos:'offerings',diferenciais:'highlights',regras:'rules',fotos:'photos'})[correction[1]]===name);if(index<0)return{row:next,reply:'Qual campo quer ajustar? Use /corrigir horarios, nome, categoria, cadastro, endereco, canais, servicos, diferenciais, regras ou fotos.'};return{row:{...next,step:index,editing:true,ready:false},reply:question(index)};}
+   if(correction){const index=steps.findIndex(([name])=>fold(name)===correction[1]||fold(label[name])===correction[1]||({horarios:'hours',nome:'businessName',categoria:'category',cadastro:'personType',endereco:'address',canais:'channels',servicos:'offerings',diferenciais:'highlights',regras:'rules',fotos:'photos'})[correction[1]]===name);if(index<0)return{row:next,reply:'Qual campo quer ajustar? Use /corrigir horarios, nome, categoria, cadastro, endereco, canais, servicos, diferenciais, regras ou fotos.'};return{row:{...next,step:index,editing:true,ready:false},reply:question(index,row)};}
    if(word==='confirmar'||word==='/confirmar'){
-     if(!row.ready)return{row:next,reply:question(row.step)};
+     if(!row.ready)return{row:next,reply:question(row.step,row)};
      return{row:{...next,status:'review',rightsConfirmedAt:at(),ready:false},reply:'Recebi seu cadastro e encaminhei para revisão. A equipe confere as informações e as fotos antes de liberar o teste de 15 dias. Nenhuma cobrança foi criada.'};
    }
    if(row.ready)return{row:next,reply:summary(row)};
    const [field,,max]=steps[row.step];let value=clean(text,max);
-   if(text.length>max)return{row:next,reply:`Pode resumir em até ${max} caracteres?\n\n`+question(row.step)};
+   if(text.length>max)return{row:next,reply:`Pode resumir em até ${max} caracteres?\n\n`+question(row.step,row)};
    if(field==='photos'){
-     if(!/^(?:pronto|pular|sem fotos|nao tenho)$/.test(word))return{row:next,reply:question(row.step)};
+     if(!/^(?:pronto|pular|sem fotos|nao tenho)$/.test(word))return{row:next,reply:question(row.step,row)};
    }else{
-     if(field==='businessName'&&value.length<2)return{row:next,reply:question(row.step)};
-     if(field==='category'){value=categories[word]||({hospedagem:'hospedagem',pousada:'hospedagem',alimentacao:'gastronomia',gastronomia:'gastronomia',passeios:'passeios',experiencias:'passeios',compras:'compras',artesanato:'compras',servicos:'servicos'})[word];if(!value)return{row:next,reply:question(row.step)};}
-     if(field==='personType'){value=/\b(?:pf|fisica)\b/.test(word)?'pf':/\b(?:pj|juridica|empresa)\b/.test(word)?'pj':'';if(!value)return{row:next,reply:question(row.step)};}
+     if(field==='businessName'&&value.length<2)return{row:next,reply:question(row.step,row)};
+     if(field==='category'){value=categories[word]||({hospedagem:'hospedagem',pousada:'hospedagem',alimentacao:'gastronomia',gastronomia:'gastronomia',passeios:'passeios',experiencias:'passeios',compras:'compras',artesanato:'compras',servicos:'servicos'})[word];if(!value)return{row:next,reply:question(row.step,row)};}
+     if(field==='personType'){value=/\b(?:pf|fisica)\b/.test(word)?'pf':/\b(?:pj|juridica|empresa)\b/.test(word)?'pj':'';if(!value)return{row:next,reply:question(row.step,row)};}
      if(field==='publicPhone'){
       if(/^(?:nenhum|nao tenho|nao publicar|sem telefone)$/.test(word))value='Não divulgar telefone';
       else if(/^(?:este numero|esse numero|mesmo numero|este whatsapp|esse whatsapp)$/.test(word))value=vault.open(row.sealedPhone,context(row)).phone;
-      else try{value=partnerPhone(value);}catch{return{row:next,reply:'Informe somente o número com DDD, “este número” ou “nenhum”.\n\n'+question(row.step)};}
+      else try{value=partnerPhone(value);}catch{return{row:next,reply:'Informe somente o número com DDD, “este número” ou “nenhum”.\n\n'+question(row.step,row)};}
      }
-     if(!value)return{row:next,reply:question(row.step)};
+     if(!value)return{row:next,reply:question(row.step,row)};
      next.answers={...row.answers,[field]:value};
    }
    if(row.editing||row.step===steps.length-1){next.ready=true;next.editing=false;return{row:next,reply:summary(next)};}
-   next.step=row.step+1;const starts=['Anotado.','Certo.','Entendi.'];return{row:next,reply:starts[Math.min(2,Math.floor(random()*3))]+'\n\n'+question(next.step)};
+   next.step=row.step+1;const starts=['Anotado.','Certo.','Entendi.'];return{row:next,reply:starts[Math.min(2,Math.floor(random()*3))]+'\n\n'+question(next.step,next)};
  }
  const service={
   async prepareAdmin(actor,raw){
@@ -117,7 +146,7 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
    let row=await update(key(p.phone),old=>{if(!old||old.prospectId!==prospectId)throw conflict();if(old.status==='approved')return old;if(old.revision!==raw.expectedRevision||!['review','provisioning'].includes(old.status))throw conflict();return{...old,status:'provisioning',revision:randomUUID(),updatedAt:at()};});
    if(row.status==='approved')return{onboarding:publicView(row),tenantId:row.tenantId};
    const answers=row.answers,urls=(answers.channels||'').match(/https:\/\/[^\s<>]+/g)||[],isInstagram=url=>{try{return /(^|\.)instagram\.com$/.test(new URL(url).hostname);}catch{return false;}},isMap=url=>{try{return /^(?:maps\.app\.goo\.gl|maps\.google\.com|www\.google\.com|google\.com|g\.page)$/.test(new URL(url).hostname);}catch{return false;}},website=urls.find(url=>!isInstagram(url)&&!isMap(url))||'',instagram=urls.find(isInstagram)||'',mapsUrl=urls.find(isMap)||'',publicPhone=/^55\d{10,11}$/.test(answers.publicPhone)?answers.publicPhone:'';
-   const buildProfile=()=>normalizeTenantProfile({businessName:answers.businessName,businessCategory:answers.category,summary:[answers.offerings,answers.highlights].filter(Boolean).join(' ').slice(0,2400),address:answers.address,website,instagram,mapsUrl,phone:publicPhone,whatsapp:publicPhone,visitorInfo:['Horários: '+answers.hours,answers.rules].filter(Boolean).join('\n\n'),photos:row.photos.map(photo=>({url:photo.url,sourceUrl:photo.url,caption:photo.caption,attribution:photo.attribution}))},row.tenantId);
+   const buildProfile=()=>normalizeTenantProfile({businessName:answers.businessName,businessCategory:answers.category,summary:[answers.offerings,answers.highlights].filter(Boolean).join(' ').slice(0,2400),address:answers.address,website,instagram,mapsUrl,phone:publicPhone,whatsapp:publicPhone,visitorInfo:visitorDetails(answers),photos:row.photos.map(photo=>({url:photo.url,sourceUrl:photo.url,caption:photo.caption,attribution:photo.attribution}))},row.tenantId);
    const mode=({hospedagem:'hospedagem',gastronomia:'gastronomia',passeios:'experiencias',compras:'comercio',servicos:'servicos'})[answers.category],stamp=at();
    try{
     const profile=buildProfile();
@@ -135,7 +164,7 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
    const tenant=await repository.getTenant(registration.tenantId);if(!tenant||tenant.businessProfile?.status!=='draft')throw invalid('Confira o rascunho antes de incorporar os dados do WhatsApp.');
    const a=row.answers,urls=(a.channels||'').match(/https:\/\/[^\s<>]+/g)||[],instagram=urls.find(url=>/(^|\.)instagram\.com$/.test(new URL(url).hostname))||'',website=urls.find(url=>!/(^|\.)(?:instagram\.com|google\.com|goo\.gl|g\.page)$/.test(new URL(url).hostname))||'';
    const publicPhone=/^55\d{10,11}$/.test(a.publicPhone)?a.publicPhone:'';
-   const profile=normalizeTenantProfile({businessName:payload.businessName||a.businessName,businessCategory:payload.businessCategory||a.category,summary:payload.summary||[a.offerings,a.highlights].filter(Boolean).join(' ').slice(0,2400),address:a.address,website:payload.website||website,instagram:payload.instagram||instagram,phone:publicPhone,whatsapp:publicPhone,visitorInfo:['Horários: '+a.hours,a.rules].filter(Boolean).join('\n\n'),photos:row.photos.map(photo=>({url:photo.url,sourceUrl:photo.url,caption:photo.caption,attribution:photo.attribution}))},row.tenantId);
+   const profile=normalizeTenantProfile({businessName:payload.businessName||a.businessName,businessCategory:payload.businessCategory||a.category,summary:payload.summary||[a.offerings,a.highlights].filter(Boolean).join(' ').slice(0,2400),address:a.address,website:payload.website||website,instagram:payload.instagram||instagram,phone:publicPhone,whatsapp:publicPhone,visitorInfo:visitorDetails(a,payload.summary||undefined),photos:row.photos.map(photo=>({url:photo.url,sourceUrl:photo.url,caption:photo.caption,attribution:photo.attribution}))},row.tenantId);
    await repository.updateTenant(tenant.id,current=>{if(current.registrationId!==registration.id||current.businessProfile?.status!=='draft'||current.businessProfile.version!==tenant.businessProfile.version)throw conflict();return {...current,partnerContent:{...current.partnerContent,hours:a.hours,notes:a.rules},mediaFiles:row.photos.map(photo=>({...photo,status:'ready',rightsConfirmedAt:row.rightsConfirmedAt})),businessProfile:{...current.businessProfile,...profile,status:'draft',version:randomUUID(),updatedAt:at(),updatedBy:registration.approvedBy},updatedAt:at()};});
    await update(row.id,previous=>previous.version===row.version?{...previous,status:'approved',approvedBy:registration.approvedBy,revision:randomUUID(),updatedAt:at()}:previous);
   },
@@ -152,7 +181,7 @@ export function createMerchantOnboarding({repository,vault,communications,whatsa
     try{
      await turn.start();
      if(event.media){
-      if(claim.status!=='collecting'||claim.step!==steps.length-1||claim.ready)reply='Vou guardar as fotos na etapa de imagens.\n\n'+question(claim.step);
+      if(claim.status!=='collecting'||claim.step!==steps.length-1||claim.ready)reply='Vou guardar as fotos na etapa de imagens.\n\n'+question(claim.step,claim);
       else if(event.media.kind!=='image'||typeof event.media.load!=='function'||!TENANT_MEDIA_LIMITS.acceptedMime.includes(event.media.mime))reply='Envie uma foto comum JPEG, PNG ou WebP, de até 8 MB.';
       else if(claim.photos.length>=12)reply='Já recebi 12 fotos. Escreva PRONTO para revisar seu cadastro.';
       else{

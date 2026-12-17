@@ -200,8 +200,8 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
           const focusedBusinessId=typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined;
           const changedStay=isBookingDetailMessage(message)||/\b(?:mudar|alterar|trocar|corrigir|data|datas|dia|dias|entrada|saida|adultos|criancas|pessoas|hospedes)\b/.test(fold(message))||/\d{1,2}[/-]\d{1,2}/.test(message);
-          state = { ...state, sources,focusedBusinessId,availability:result.availability?.businessId===focusedBusinessId?result.availability:state.focusedBusinessId===focusedBusinessId&&!changedStay?state.availability:undefined,pending: undefined, choiceIntent: undefined };
-          if (intent.photo || intent.map || intent.route) {
+          if (!result.projectTopic) state = { ...state, sources,focusedBusinessId,availability:result.availability?.businessId===focusedBusinessId?result.availability:state.focusedBusinessId===focusedBusinessId&&!changedStay?state.availability:undefined,pending: undefined, choiceIntent: undefined };
+          if (!result.projectTopic && (intent.photo || intent.map || intent.route)) {
             selected = chooseBusinesses(message, await refresh(sources));
             if (!selected.length && sources.length) { state.choiceIntent = intent; state.choiceMode = mode; reply += '\n\nQual desses lugares você quer ver? Diga o nome ou “primeiro”, “segundo”…'; }
           }

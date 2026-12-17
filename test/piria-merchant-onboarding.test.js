@@ -51,3 +51,14 @@ test('pausing preserves answers, self-resume returns to the current step and an 
  const paused=await f.state();await f.service.prepareAdmin('root',{prospectId:f.prospect.id,expectedRevision:paused.revision,confirmContact:true});assert.equal((await f.state()).answers.businessName,'Empresa de teste');
  assert.equal((await f.receive('/empresa')).handled,false);assert.equal((await f.state()).status,'paused');
 });
+
+test('hotel receives category-specific questions, interruption explains project and resumes same field',async()=>{
+ const f=await fixture();await f.prepare();
+ for(const value of ['SIM','Pousada Exemplo','1',...answers.slice(3,7)])await f.receive(value);
+ assert.match(f.sent.at(-1).text,/recepção/);
+ await f.receive('Entrada 14h e saída 12h');assert.match(f.sent.at(-1).text,/capacidade, as camas/);
+ const step=(await f.state()).step;
+ await f.receive('Como a PirIA ajuda minha pousada?');
+ assert.match(f.sent.at(-1).text,/vagas e tarifas/);assert.match(f.sent.at(-1).text,/capacidade, as camas/);
+ assert.equal((await f.state()).step,step);
+});

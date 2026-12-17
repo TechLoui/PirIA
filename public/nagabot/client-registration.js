@@ -52,7 +52,18 @@
     const select = (name, options) => controls[name] = el('select',{name,required:true},el('option',{value:''},'Selecione'),options.map(([value,label])=>el('option',{value},label)));
     const businessName = input('businessName',{maxLength:160,value:invitation.businessName || '',autoComplete:'organization',placeholder:'Como seu negócio é conhecido'});
     const category = select('businessCategory',categories);
-    const summary = controls.summary = el('textarea',{name:'summary',maxLength:1200,rows:2,placeholder:'O que seu negócio oferece?'});
+    const help=el('span',{'aria-live':'polite'});
+    const publicDetails={
+      hospedagem:'Inclua tipos de quarto, capacidade, camas, café, horários e regras para crianças e pets.',
+      gastronomia:'Conte sobre o cardápio, faixa de preços, horários e opções para restrições alimentares.',
+      passeios:'Descreva duração, acesso, dificuldade, valores de referência e necessidade de reserva.',
+      compras:'Descreva as peças, os materiais, a produção local, encomendas e horários.',
+      servicos:'Informe serviços, região de atendimento, horários e como marcar ou pedir orçamento.'
+    };
+    const detailHint=()=>{help.textContent=(publicDetails[category.value]||'Conte o que seu negócio oferece.')+' Use apenas informações públicas.';};
+    category.addEventListener('change',detailHint);
+    detailHint();
+    const summary = controls.summary = el('textarea',{name:'summary',maxLength:2400,rows:4,placeholder:'O que seu negócio oferece?'});
     const contactName = input('contactName',{maxLength:120,autoComplete:'name',placeholder:'Seu nome completo'});
     const email = input('email',{type:'email',maxLength:80,autoComplete:'email',placeholder:'voce@exemplo.com.br'});
     const phone = input('phone',{type:'tel',maxLength:25,autoComplete:'tel',inputMode:'tel',placeholder:'DDD + número'});
@@ -83,7 +94,7 @@
     const policyNote = el('p',{class:'registration-policy'});
     const panels = [
       el('section',{class:'registration-step'},field('Nome do negócio',businessName),field('O que você oferece?',category)),
-      el('section',{class:'registration-step'},field('Apresentação breve (opcional)',summary,'Conte o que faz seu negócio especial. Você também pode preencher depois.')),
+      el('section',{class:'registration-step'},field('Apresentação breve (opcional)',summary,help)),
       el('section',{class:'registration-step'},field('Site (opcional)',website),field('Instagram (opcional)',instagram)),
       el('section',{class:'registration-step'},field('Nome do responsável',contactName),field('E-mail',email)),
       el('section',{class:'registration-step'},field('WhatsApp com DDD',phone,'Este contato não será publicado sem autorização.'),phoneCheck),

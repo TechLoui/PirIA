@@ -39,7 +39,8 @@
   const initial = [
     ['Onde ficar', 'Onde ficar em Pirenópolis?'],
     ['Onde comer', 'Onde comer em Piri?'],
-    ['Passeios', 'Que passeios você recomenda em Piri?']
+    ['Passeios', 'Que passeios você recomenda em Piri?'],
+    ['Sobre a PirIA', 'O que é o projeto PirIA?']
   ];
   function suggest(options, content) {
     suggestions.textContent = '';
@@ -61,7 +62,23 @@
     });
     suggestions.scrollLeft = 0;
   }
-  function nextSuggestions(question, sources, quotedId) {
+  function nextSuggestions(question, sources, quotedId, topic) {
+    if (topic) {
+      const city=['Para Piri','O que a PirIA faz pela cidade de Pirenópolis?'];
+      const tourism=['Para turistas','O que a PirIA faz pelos turistas?'];
+      const company=['Para empresas','O que a PirIA oferece às empresas?'];
+      const inn=['Para pousadas','Como a PirIA ajuda as pousadas?'];
+      const price=['Valores','Quanto custa a parceria?'];
+      const signup=['Ser parceiro','Quero ser parceiro'];
+      const details=['Como participar','Quais dados preciso enviar?'];
+      const ratings=['Avaliações','Como funcionam as avaliações da PirIA?'];
+      if (topic==='city') return [['Como colaborar','Como posso contribuir com a PirIA?'],['Cavalhadas','Me conta a história das Cavalhadas.'],tourism,company];
+      if (topic==='visitor') return [['Uma manhã','Tenho uma manhã para explorar o Centro a pé.'],['Um dia','Tenho um dia em Piri. O que fazer?'],['Fim de semana','Quero um roteiro de fim de semana em Piri.']];
+      if (topic==='business') return [inn,['Minha loja','Tenho uma loja'],['Restaurante','Tenho um restaurante'],price,signup];
+      if (topic==='lodging') return [['Artax','Uso o Artax'],ratings,price,signup];
+      if (['shop','food','feedback','guest','integration','details','pricing'].includes(topic)) return [signup,topic==='pricing'?details:price,topic==='feedback'?inn:ratings];
+      return [city,tourism,company,inn];
+    }
     const text = question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
     const selected = sources?.find(source => source?.id === (quotedId || state.focusBusinessId)) ||
       (sources?.length === 1 ? sources[0] : null);
@@ -464,7 +481,7 @@
       const researchLabel=data.research?.status==='researched'&&data.research?.references>0?'Referências pesquisadas e registradas · ':data.research?.status==='reused'?'Referências recuperadas · ':'';
       answer.content.append(node('small','assistant-response-time',researchLabel+'Respondido em '+seconds+'s'));
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
-      suggest(nextSuggestions(message,visibleSources,quotedId), answer.content);
+      suggest(nextSuggestions(message,visibleSources,quotedId,data.projectTopic), answer.content);
       suggestions.hidden=false;
       if (!quotedId && dialog.open && state.followLatest && visibleSources?.length===1 && /^(?:(?:quero|vamos|gostaria de|preciso) (?:fazer )?(?:uma? )?)?(?:reservar|reserva|consultar (?:outras )?datas)\b/i.test(message)) {
         answer.content.querySelector('.assistant-inline-open')?.click();

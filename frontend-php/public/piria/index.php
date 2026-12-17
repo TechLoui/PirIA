@@ -90,7 +90,7 @@ function mark(): string {
   <script defer src="assets/piria.js?v=guia-1"></script>
   <script defer src="assets/inline-booking.js?v=guia-1"></script>
   <script defer src="assets/chat-motion.js?v=1"></script>
-  <script defer src="assets/assistant.js?v=guia-1"></script>
+  <script defer src="assets/assistant.js?v=projeto-1"></script>
   <script defer src="assets/guia.js?v=1"></script>
   <link rel="stylesheet" href="assets/dialogue.css?v=1">
 </head>
@@ -190,7 +190,7 @@ function mark(): string {
     <div class="assistant-shell">
       <header class="assistant-header"><img class="assistant-header-avatar" src="assets/brand/chat/piria-mascara.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><div><h2 id="assistant-title">PirIA</h2><p id="assistant-description">Guia de Pirenópolis</p></div><button class="assistant-close" id="assistant-close" type="button" aria-label="Fechar conversa">×</button></header>
       <div class="assistant-scroll" id="assistant-scroll">
-        <div class="assistant-messages" id="assistant-messages" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions" aria-atomic="false"><article class="assistant-message assistant-message-piria"><img class="assistant-message-avatar" src="assets/brand/chat/piria-mascara.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><div class="assistant-message-content"><strong>PirIA</strong><p>Oi, eu sou a PirIA! O que você está a fim de fazer em Piri?</p></div></article></div>
+        <div class="assistant-messages" id="assistant-messages" role="log" aria-label="Mensagens da conversa" aria-live="polite" aria-relevant="additions" aria-atomic="false"><article class="assistant-message assistant-message-piria"><img class="assistant-message-avatar" src="assets/brand/chat/piria-mascara.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><div class="assistant-message-content"><strong>PirIA</strong><p>Oi, sou a PirIA, do PiriTur! Posso te ajudar a explorar Pirenópolis ou apresentar seu negócio a quem visita a cidade. Por onde começamos?</p></div></article></div>
 
         <div class="assistant-typing" id="assistant-typing" hidden aria-hidden="true"><span></span><span></span><span></span></div>
       </div>
