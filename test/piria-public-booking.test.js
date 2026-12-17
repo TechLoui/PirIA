@@ -54,13 +54,13 @@ test('the actual typo and couple conversation keeps connected Vila Rica visible 
 test('site chat allows one selected read-only stay query and returns a tied official booking action without creating a booking',async()=>{
  const f=chatFixture({answer:(_body,n)=>n===1?json(call({businessId:'tenant-a',...stay})):json({content:'A Suíte Jardim custa R$ 1.500,50 no total do período. Continue no motor oficial.'})});
  const result=await f.chat.chat({message:'Vila Rica de 11 a 13/12/2026, 2 adultos, sem crianças. Qual valor?',requestId:'public-quote-test'});
- assert.equal(f.models(),1);assert.equal(f.providers(),1);assert.equal(result.availability.businessId,'tenant-a');assert.equal(result.sources[0].id,'tenant-a');assert.equal(result.availability.reservationUrl,result.sources[0].booking.reservationUrl);assert.equal(new URL(result.availability.handoffUrl).searchParams.get('start'),stay.arrival);assert.match(result.reply,/Suíte Jardim — R\$\s*1\.500,50/);assert.doesNotMatch(result.reply,/motor|Conheça|PRIVATE/);assert.equal(result.availability.rates[0].roomId,'10');assert.ok(!JSON.stringify(result).includes('PRIVATE-provider-field'));
+ assert.equal(f.models(),0);assert.equal(f.providers(),1);assert.equal(result.availability.businessId,'tenant-a');assert.equal(result.sources[0].id,'tenant-a');assert.equal(result.availability.reservationUrl,result.sources[0].booking.reservationUrl);assert.equal(new URL(result.availability.handoffUrl).searchParams.get('start'),stay.arrival);assert.match(result.reply,/Suíte Jardim — R\$\s*1\.500,50/);assert.doesNotMatch(result.reply,/motor|Conheça|PRIVATE/);assert.equal(result.availability.rates[0].roomId,'10');assert.ok(!JSON.stringify(result).includes('PRIVATE-provider-field'));
 });
 test('missing stay data, forged tenant ids, multiple tools and provider errors cannot create unbounded queries or confirmations',async()=>{
  for(const scenario of ['missing','foreign','write','multi','failure']){
   const f=chatFixture({pmsFailure:scenario==='failure',answer:()=>{let value=call({businessId:'tenant-a',...stay,...(scenario==='missing'?{adults:undefined}:{})});if(scenario==='foreign')value=call({businessId:'tenant-b',...stay});if(scenario==='write')value=call({businessId:'tenant-a',...stay},'criar_reserva');if(scenario==='multi')value.tool_calls.push(value.tool_calls[0]);return json(value);}});
-  const work=f.chat.chat({message:'Vila Rica',requestId:'public-scenario-'+scenario});
-  if(['foreign','write','multi'].includes(scenario))await assert.rejects(work,{code:'CHAT_UNAVAILABLE'});else{const result=await work;assert.equal(result.availability,undefined);assert.match(result.reply,scenario==='missing'?/Etapa 2/:/Não consegui confirmar/);if(scenario==='missing')assert.doesNotMatch(result.reply,/data de entrada|data de saída|idade/);}
-  assert.equal(f.providers(),scenario==='failure'?1:0);assert.equal(f.models(),1);
+  const work=f.chat.chat({message:scenario==='failure'?'Vila Rica de 11 a 13/12/2026, 2 adultos, sem crianças. Qual valor?':'Vila Rica',requestId:'public-scenario-'+scenario});
+  if(['foreign','write','multi'].includes(scenario))await assert.rejects(work,{code:'CHAT_UNAVAILABLE'});else{const result=await work;assert.equal(result.availability,undefined);assert.match(result.reply,scenario==='missing'?/Etapa 1/:/Não consegui confirmar/);if(scenario==='missing')assert.doesNotMatch(result.reply,/idade|Etapa 2/);}
+  assert.equal(f.providers(),scenario==='failure'?1:0);assert.equal(f.models(),scenario==='failure'?0:1);
  }
 });

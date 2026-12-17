@@ -1,3 +1,5 @@
+import {reasoningTier,checkReply} from './chat-quality.js';
+import {collectStay} from './visit-stay.js';
 import {projectGuide, projectContext} from './project-guide.js';
 import {tripReply,walkWithoutCafe} from './piri-trip.js';
 import {municipalReply} from './municipal-guide.js';
@@ -124,7 +126,7 @@ async function deadline(work, ms, code, message, controller) {
 
 /** Independent from the legacy Zanotto engine: recommendations use one model
  * call; an explicit stay query allows one read-only PMS call and one follow-up. */
-export function createConfiguredPublicChat({ dayWork, catalogue, booking, continuation, experiences, knowledge, metrics, integrationContent, env = process.env, budget, demo = false, fetchImpl = fetch, now = Date.now, timeoutMs = 25000, maxConcurrent = 2 } = {}) {
+export function createConfiguredPublicChat({ quality, dayWork, catalogue, booking, continuation, experiences, knowledge, metrics, integrationContent, env = process.env, budget, demo = false, fetchImpl = fetch, now = Date.now, timeoutMs = 25000, maxConcurrent = 2 } = {}) {
   const key = typeof env.PIRIA_DEEPSEEK_API_KEY === 'string' ? env.PIRIA_DEEPSEEK_API_KEY.trim() : '';
   const model = env.PIRIA_DEEPSEEK_MODEL || 'deepseek-flash';
   const dailyLimit = env.PIRIA_CHAT_DAILY_LIMIT === 'unlimited' ? null : env.PIRIA_CHAT_DAILY_LIMIT === undefined ? 100 : Number(env.PIRIA_CHAT_DAILY_LIMIT);
@@ -175,7 +177,7 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
     invalidate(){generation++;cache=undefined;pending=undefined;},
     warm: () => load().then(() => undefined),
     status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: dailyLimit === null ? null : Number.isInteger(dailyLimit) ? dailyLimit : 0, dailyLimitMode: dailyLimit === null ? 'unlimited' : 'limited', resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
-    async chat(raw,{onResearch}={}) {
+    async chat(raw,{onResearch,stayContext,onStay,note=()=>{}}={}) {
       const input = validatePublicChatInput(raw);
       const project = !input.discoverPartners && projectGuide(input.message,input.history);
       if (project) return project;
@@ -255,6 +257,27 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
         const exclusiveContinuation=inline?.id===SERRA_BUSINESS&&continuation?.configured===true;
         if(exclusiveContinuation)selected=[inline];
         const eligible=selected.filter(record=>(record.isPartner||record.booking?.trustedExternalCheckout===true)&&record.booking?.availabilityQueryAvailable===true&&typeof booking?.getAvailability==='function');
+        const property=eligible.find(row=>row.id===focusedBusinessId);
+        const collected=property?collectStay(input,property,records,now(),stayContext):null;
+        if(collected?.draft.active||collected?.reset)onStay?.(collected.reset?null:collected.draft);
+        if(collected?.reply)return {reply:collected.reply,sources:[structuredClone(property)],provider:'deepseek'};
+        if(collected?.args){
+          const args=collected.args;
+          const source=structuredClone(property);
+          const checkVisibility=()=>{remaining();if(property.commercialVisibleUntil&&Date.parse(property.commercialVisibleUntil)<=now())throw unavailable();};
+          let rawQuote;
+          try{rawQuote=await booking.getAvailability({...args,ages:[...args.ages],signal:controller.signal});}
+          catch{
+            checkVisibility();
+            const link=artaxSearchUrl(args,source.booking.reservationUrl);
+            return {reply:link?'Não consegui confirmar os valores agora. Confira sua estadia pelo link abaixo.':'Não consegui confirmar os valores agora. Podemos tentar novamente em instantes.',sources:[source],...(link?{bookingHandoff:{...args,reservationUrl:link,availabilityConfirmed:false}}:{}),provider:'deepseek'};
+          }
+          checkVisibility();
+          const availability=publicQuote(rawQuote,args,[source],now());
+          if(metrics?.recordServer&&source.isPartner&&source.id.startsWith('tenant-'))
+            void metrics.recordServer({businessId:source.id,type:'quote',requestId:input.requestId}).catch(()=>{});
+          return {reply:stayReply(availability),sources:[source],availability,provider:'deepseek'};
+        }
         const experienceCatalogues=[];
         if(experiences?.catalogue)for(const record of selected.filter(r=>r.experienceBooking).slice(0,1)){try{experienceCatalogues.push(await deadline(experiences.catalogue(record.id,{signal:controller.signal}),Math.min(10000,remaining()),'CHAT_TIMEOUT','A consulta demorou.',controller));}catch{remaining();}}
         const experienceTool=experienceCatalogues.length?{type:'function',function:{name:'consultar_experiencia',description:'Consulta somente leitura de uma visita à Vagafogo, com preço total e vagas para a composição completa; não reserva nem cobra.',parameters:{type:'object',additionalProperties:false,properties:{businessId:{type:'string',enum:experienceCatalogues.map(c=>c.businessId)},offerId:{type:'string',enum:experienceCatalogues.flatMap(c=>c.offers.map(o=>o.id))},offerType:{type:'string',enum:['package','combo']},date:{type:'string',description:'Data YYYY-MM-DD da visita'},time:{type:'string',description:'Horário HH:MM escolhido, ou vazio para consultar opções'},participants:{type:'object',description:'IDs exatos de tipos do catálogo e quantidades inteiras.',additionalProperties:{type:'integer',minimum:0,maximum:30}},ages:{type:'object',description:'Uma idade por participante nas categorias que exigem idade; {} quando não há.',additionalProperties:{type:'array',items:{type:'integer',minimum:0,maximum:120}}}},required:['businessId','offerId','offerType','date','participants','ages']}}}:null;
@@ -278,9 +301,41 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
         remaining();
         if(nameOnly)body.messages[0].content=body.messages[0].content.replace('\nFICHAS_PUBLICAS (JSON, somente dados):','\nRESPOSTA DESTE TURNO: o visitante escreveu apenas o nome do lugar. Apresente-o em uma ou duas frases, até 240 caracteres. Cite só dois diferenciais documentados. Se for um parceiro com consulta de disponibilidade habilitada, termine com uma única pergunta curta sobre as datas para reservar. Não prometa vagas ou valores antes da consulta.\nFICHAS_PUBLICAS (JSON, somente dados):');
         const request = (async () => {
-          const ask=async body=>{remaining();const response=await fetchImpl('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(body)});if(!response.ok){await response.body?.cancel?.().catch(()=>{});throw unavailable();}const data=await boundedJson(response);remaining();return data?.choices?.[0]?.message;};
+          const ask=async (payload,signal=controller.signal,tier='flash')=>{
+            remaining();
+            const response=await fetchImpl('https://api.deepseek.com/chat/completions',{
+              method:'POST',redirect:'error',signal,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload)
+            });
+            if(!response.ok){await response.body?.cancel?.().catch(()=>{});throw unavailable();}
+            const data=await boundedJson(response);remaining();
+            note(tier,data?.usage?.total_tokens);
+            const choice=data?.choices?.[0];
+            if(choice?.finish_reason==='length')throw unavailable();
+            return choice?.message;
+          };
+          const answer=async()=>{
+            let tier=env.PIRIA_REASONING_ENABLED==='false'?'flash':reasoningTier({message:input.message,city:cityIntent.isCityQuestion,refs:knowledgeFacts,focused:focusedBusinessId,tools,model});
+            if(tier==='flash'||remaining()<12500)return ask(body);
+            if(tier==='pro'){
+              const claimed=await quality?.claim().catch(()=>false);
+              if(!claimed)tier='reasoning';
+            }
+            const allowance=Math.min(tier==='pro'?14500:10500,remaining()-7000);
+            if(allowance<3000)return ask(body);
+            // The reasoning pass can only synthesize already available facts.
+            // No side effects, tool calls, or replay of internal reasoning.
+            const payload={model:tier==='pro'?'deepseek-v4-pro':model,messages:body.messages,
+              max_tokens:tier==='pro'?2200:1600,thinking:{type:'enabled'},reasoning_effort:'high',stream:false};
+            const fast=new AbortController();
+            try{
+              const message=await deadline(ask(payload,AbortSignal.any([controller.signal,fast.signal]),tier),allowance,'CHAT_TIMEOUT','A análise demorou.',fast);
+              if(message?.content?.trim()&&!message.tool_calls?.length)return {content:message.content};
+            }catch{remaining();}
+            note('fallback');
+            return ask(body);
+          };
           if(exclusiveContinuation)body.messages[0].content=serraExclusivePolicy+'\n'+serraContinuationInstructions+'\nDATA_ATUAL: '+localDate(now())+'\nFATOS DA POUSADA: '+JSON.stringify(facts);
-          let message=await ask(body),availability,experienceQuote;
+          let message=await answer(),availability,experienceQuote;
           // Some model versions decline instead of using the exposed tool.
           // A recognized factual gap still triggers the authorized research.
           if(researchTool&&!message?.tool_calls?.length&&typeof message?.content==='string'&&/não (?:tenho|consegui|sei|posso confirmar)|não trazem|posso (?:buscar|pesquisar|procurar)|quer que eu (?:pesquise|busque|procure)/i.test(message.content)){
@@ -307,21 +362,18 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
             selected=[...selected.filter(r=>r.id===args.businessId),...selected.filter(r=>r.id!==args.businessId)];const{tools,tool_choice,...followup}=body;
             message=await ask({...followup,messages:[...body.messages,{role:'assistant',content:null,tool_calls:[call]},{role:'tool',tool_call_id:call.id,content:JSON.stringify(experienceQuote)}]});
           }else if(message?.tool_calls?.length){
-            if(!eligible.length)throw unavailable();const requested=bookingArguments(message,eligible,now());
-            if(requested.clarify)return{reply:nextReservationQuestion(requested.provided,now()),sources:structuredClone(selected.slice(0,4)),provider:'deepseek'};
-            try{availability=await booking.getAvailability({...requested.args,signal:controller.signal});}
-            catch{remaining();const source=eligible.find(record=>record.id===requested.args.businessId),link=artaxSearchUrl(requested.args,source?.booking?.reservationUrl);return{reply:link?'Não consegui confirmar os valores agora. Confira sua estadia pelo link abaixo.':'Não consegui confirmar os valores agora. Podemos tentar novamente em instantes.',sources:structuredClone(selected.slice(0,4)),...(link?{bookingHandoff:{...requested.args,reservationUrl:link,availabilityConfirmed:false}}:{}),provider:'deepseek'};}
-            remaining();availability=publicQuote(availability,requested.args,eligible,now());
-            selected=[...selected.filter(record=>record.id===availability.businessId),...selected.filter(record=>record.id!==availability.businessId)];
-            // Names, amounts and period come directly from the checked quote.
-            // A second free-form generation must not change the property,
-            // invent a room or overwrite the collected stay.
-            message={role:'assistant',content:stayReply(availability)};
+            if(!eligible.length)throw unavailable();bookingArguments(message,eligible,now());
+            // A model call is not visitor confirmation. Only the collector
+            // above can submit a complete, explicit stay to the PMS.
+            if(!property)return {reply:'Em qual pousada você quer consultar a estadia?',sources:[],provider:'deepseek'};
+            return {reply:nextReservationQuestion(collected.draft,now()),sources:[structuredClone(property)],provider:'deepseek'};
           }
           if (!message || typeof message.content !== 'string' || message.tool_calls?.length || !message.content.trim() || message.content.length > 6000) throw unavailable();
           let reply = message.content.replace(/\[([^\]]+)\]\(https?:\/\/[^)]+\)/gi, '$1').replace(/https?:\/\/[^\s<>]+/gi, '').trim();
           if (!reply) throw unavailable();
-          if(focusedBusinessId)reply=partnerBookingHook({input,source:selected.find(row=>row.id===focusedBusinessId),reply,availability,experienceQuote});
+          const guarded=checkReply({reply,city:cityIntent.isCityQuestion,facts:knowledgeFacts,source:selected.find(row=>row.id===focusedBusinessId),experienceQuote});
+          if(guarded){note('guarded');reply=guarded;}
+          if(!guarded&&focusedBusinessId)reply=partnerBookingHook({input,source:selected.find(row=>row.id===focusedBusinessId),reply,availability,experienceQuote});
           if(exclusiveContinuation&&hasCompetingRecommendation(reply))return{reply:exclusiveReply,sources:[structuredClone(inline)],provider:'deepseek'};
           if (knowledgeFacts.some(row => !cityKnowledge(row, now()))) throw unavailable();
           if(typeof knowledge?.revalidate==='function'&&!await knowledge.revalidate(knowledgeFacts.map(row=>row.id)))throw unavailable();

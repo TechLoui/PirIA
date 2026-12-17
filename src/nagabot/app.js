@@ -19,6 +19,7 @@ import { createSerraAssistantRouter } from './serra-assistant.js';
 import { createSerraConnectionService } from './serra-connection.js';
 import { createSerraInlineBooking } from './serra-inline-booking.js';
 import {createSerraContinuation} from './serra-continuation.js';
+import {createChatQuality} from './chat-quality.js';
 import { createPlatformDashboardService } from './platform-dashboard.js';
 import { createTenantCrmService } from './crm.js';
 import { createPlatformBoletoService } from './boletos.js';
@@ -83,7 +84,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const partnerMetrics = createPartnerMetricsService({ repository });
   const dayWork=createDayWorkService({repository,vault,now:publicChatOptions.now||Date.now});
   const dayWorkWhatsApp=createDayWorkWhatsApp({repository,vault,service:dayWork,whatsapp,enabled:publicChatOptions.demo!==true,now:publicChatOptions.now||Date.now});
-  const publicChat = createConfiguredPublicChat({ ...publicChatOptions, dayWork, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms });
+  const quality=createChatQuality({repository,env:publicChatOptions.env,now:publicChatOptions.now});
+  const publicChat = quality.wrap(createConfiguredPublicChat({ ...publicChatOptions, quality, dayWork, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms }));
   const dashboard = createPlatformDashboardService({ repository, catalogue });
   const profiles = createTenantProfileService({ repository });
   const tenantOnboarding = createTenantOnboardingService({ repository });
@@ -215,7 +217,11 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   api.post('/admin/tenants/:id/boletos/preview', run(async (req, res) => res.json(await boletos.previewAdmin(req.actor, req.params.id, req.body))));
   api.post('/admin/tenants/:id/boletos/:previewId/issue', run(async (req, res) => res.json({ boleto: await boletos.issueAdmin(req.actor, req.params.id, req.params.previewId, req.body) })));
   api.get('/admin/users', run(async (req, res) => res.json({ users: await service.listUsers(req.actor) })));
-  api.get('/admin/dashboard', run(async (req, res) => res.json(await dashboard.getAdmin(req.actor, req.query))));
+  api.get('/admin/dashboard', run(async (req, res) => {
+    const data=await dashboard.getAdmin(req.actor,req.query);
+    const qualityToday=await quality.summary().catch(()=>null);
+    res.json({...data,qualityToday});
+  }));
   api.get('/admin/billing', run(async (req, res) => res.json(await billingService().listAdmin(req.actor))));
   api.put('/admin/tenants/:id/billing', run(async (req, res) => res.json({ subscription: await billingService().saveSubscriptionAdmin(req.actor, req.params.id, req.body) })));
   api.post('/admin/tenants/:id/billing/sync', run(async (req, res) => res.json({ subscription: await billingService().syncAdmin(req.actor, req.params.id) })));

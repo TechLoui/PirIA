@@ -145,6 +145,18 @@
         children.push(element('div', { class: 'pa-dashboard-grid' }, chart(data), element('section', { class: 'pa-card pa-piria-card' }, element('div', { class: 'pa-piria-brand' }, glyph('brain'), element('p', { class: 'eyebrow' }, 'PIRIA · CONHECIMENTO DA CIDADE')), element('h2', {}, 'Piri na conversa.'), element('p', {}, 'Cuide das informações que orientam cada descoberta.'), element('div', { class: 'pa-piria-total' }, element('strong', {}, count(metrics.publishedBusinesses)), element('span', {}, 'locais na base de conhecimento')), button('Gerenciar a PirIA', act.openCatalogue, 'secondary'))));
       } else if (page === 'relatorios') children.push(element('div', { class: 'pa-dashboard-grid pa-equal-charts' }, chart(data), chart(data, 'chat')));
       else children.push(chart(data));
+      if(page==='overview'&&!client.value&&data.qualityToday){
+        const q=data.qualityToday;
+        const seconds=q.requests?(q.latencyMs/q.requests/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+' s':'—';
+        children.push(element('section',{'aria-label':'Atendimento da PirIA hoje'},
+          element('div',{class:'pa-section-heading'},element('div',{},element('h2',{},'PirIA hoje'),element('p',{},'Chat público e WhatsApp em '+date(q.day)+' · Horário de Brasília'))),
+          element('div',{class:'pa-metrics pa-quality'},
+            metric('Mensagens',count(q.requests),count(q.whatsapp)+' pelo WhatsApp · '+count(q.requests-q.whatsapp)+' pelo site','pa-metric-primary',glyph('brain')),
+            metric('Cotações com vagas',count(q.quotes),'Consultas com disponibilidade, sem contar como vendas','pa-metric-positive',glyph('calendar')),
+            metric('Tempo médio',seconds,count(q.errors)+' falhas · '+count(q.fallback)+' tentativas com o modelo rápido'),
+            metric('Respostas corrigidas',count(q.guarded),count(q.unconfirmed)+' respostas com ressalva de confirmação','pa-metric-warm')),
+          element('div',{class:'pa-scope-summary'},element('span',{},'Chamadas ao modelo'),element('span',{},'Flash · '+count(q.flash)),element('span',{},'Flash com raciocínio · '+count(q.reasoning)),element('span',{},'Pro · '+count(q.pro)+' respostas de '+count(q.proClaims)+' tentativas (limite '+count(q.proLimit)+')'),element('span',{},count(q.tokens)+' tokens'))));
+      }
       children.push(clientsTable(data, act, page === 'relatorios'));
       if (page === 'relatorios') children.push(element('div', { class: 'pa-export' }, element('p', {}, 'Relatório de ' + date(data.period?.from) + ' a ' + date(data.period?.to) + ' · ' + scope), element('div', {}, button('Exportar CSV', () => csv(data), 'primary', { disabled: !data.clients?.length }), button('Imprimir relatório', () => window.print(), 'secondary', { disabled: !data.clients?.length }))));
       if (page === 'financeiro' && management) children.push(element('section', { class: 'pa-management' }, element('div', { class: 'pa-section-heading' }, element('div', {}, element('h2', {}, 'Planos e vínculos iPag'), element('p', {}, 'A configuração do plano e a consulta manual da assinatura de cada cliente.'))), management));

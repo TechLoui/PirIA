@@ -25,7 +25,7 @@ test('actual WhatsApp adapter and public chat keep the same property through dat
  try{
   const turns=['Vila Rica','Quero fazer uma reserva','Dia 12 e dia 13 de dezembro','2 pessoas','Pode consultar: 12 a 13 de dezembro de 2026, dois adultos, sem crianças.','E o café?'];
   for(const[id,text]of turns.entries())await adapter.receive({id:'turn-'+id,phone:'5562999990011',jid:'5562999990011@s.whatsapp.net',text});
-  assert.equal(sends.length,turns.length);assert.ok(inputs.slice(1).every(x=>x.focusBusinessId===vila));assert.equal(quotes.length,1);assert.deepEqual(Object.fromEntries(Object.keys(stay).map(k=>[k,quotes[0][k]])),stay);assert.doesNotMatch(sends.map(x=>x.text).join('\n'),/Bradesco|não aparece|não está.*cadastro/);assert.ok(prompts.length>=turns.length);
+  assert.equal(sends.length,turns.length);assert.ok(inputs.slice(1).every(x=>x.focusBusinessId===vila));assert.equal(quotes.length,1);assert.deepEqual(Object.fromEntries(Object.keys(stay).map(k=>[k,quotes[0][k]])),stay);assert.doesNotMatch(sends.map(x=>x.text).join('\n'),/Bradesco|não aparece|não está.*cadastro/);assert.equal(prompts.length,2,'only introduction and breakfast use the model');assert.match(sends[2].text,/qual ano/i);assert.match(sends[4].text,/Vila Aurora Premium/);
  }finally{adapter.close();}
 });
 

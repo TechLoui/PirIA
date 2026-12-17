@@ -212,3 +212,8 @@ input,select,textarea{border-color:#dde3e4;background:#fff;border-radius:12px;co
   .pa-page .pa-metric:not(.pa-metric-primary)>small{color:#6c765f}
   .pa-page .pa-table th{font-size:14px;color:#6f765f}.pa-page .pa-status{font-size:14px}
 }
+
+/* Two even rows on medium screens, a single row with space for four tiles. */
+.pa-metrics.pa-quality{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1350px){.pa-metrics.pa-quality{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:520px){.pa-metrics.pa-quality{grid-template-columns:1fr}.pa-quality>.pa-metric{min-height:0}}

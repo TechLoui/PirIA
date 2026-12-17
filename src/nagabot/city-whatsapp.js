@@ -1,3 +1,4 @@
+import {tripCommand} from './saved-trip.js';
 import {tripReply,routeSummary} from './piri-trip.js';
 import { createHash } from 'node:crypto';
 import {serraReservationUrl} from './serra-checkout.js';
@@ -52,10 +53,11 @@ function answerText(result,message='',previousSources=[]) {
 /** Internal adapter only. Call from the verified platform socket, never from an
  * HTTP body claiming to own a number. Conversations live in bounded memory and
  * are never sent to the editorial knowledge store. Disabled until rollout. */
-export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, localRoutes=false, enabled = false, pilotOnly = true, now = Date.now } = {}) {
-  const queues = new Map(), histories = new Map(),typingTurns=new Set(),latest=new Map();let closed=false;
+export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, localRoutes=false, enabled = false, pilotOnly = true, now = Date.now } = {}) {
+  const queues = new Map(),recent=new Map(), histories = new Map(),typingTurns=new Set(),latest=new Map();let closed=false;
   const ttl = 30 * 60_000;
   const sweep = setInterval(() => {
+    for(const [id,at] of recent)if(at+120000<=now())recent.delete(id);
     for (const [phone, entry] of histories) {
       if (entry.at + ttl <= now()) histories.delete(phone);
       else if (entry.originAt + ttl <= now()) { delete entry.origin; delete entry.originAt; }
@@ -155,6 +157,16 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
     state.sources=(state.sources||[]).filter(row=>!row.commercialVisibleUntil||Date.parse(row.commercialVisibleUntil)>now());
     if(state.focusedBusinessId&&!state.sources.some(row=>row.id===state.focusedBusinessId)){state.focusedBusinessId=undefined;state.availability=undefined;state.choiceIntent=undefined;state.pending=undefined;remember(phone,state);}
+    if(trips&&routed.route==='conversation'&&!reply&&!shared){
+      try{
+        const command=await tripCommand({store:trips,phone,message:event.text,state,getBusiness,now});
+        if(command){
+          reply=command.reply;
+          if(command.clear){histories.delete(phone);state={sources:[],messages:[]};}
+          if(command.state){state=command.state;remember(phone,state);}
+        }
+      }catch{reply='Não consegui concluir essa ação na viagem salva. Tente novamente em instantes.';}
+    }
     if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }
     if (routed.route === 'conversation' && !reply && intent.forget) {
       delete state.origin; delete state.originAt; delete state.pending;
@@ -176,7 +188,13 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     } else if (routed.route === 'conversation' && !reply) {
       const focused=state.sources?.find(source=>source.id===state.focusedBusinessId);
       if(localRoutes&&state.origin&&!state.choiceIntent&&(intent.route||!focused))reply=tripReply({message:event.text},[],state.origin);
-      if(!reply&&!intent.photo&&!intent.map&&!intent.route&&!state.choiceIntent)reply=cityRoomHandoff(focused,state.availability,event.text);
+      if(!reply&&!intent.photo&&!intent.map&&!intent.route&&!state.choiceIntent){
+        reply=cityRoomHandoff(focused,state.availability,event.text);
+        if(reply&&state.availability?.expiresAt&&!(Date.parse(state.availability.expiresAt)>now())){
+          state.availability=undefined;
+          reply='Essa cotação venceu. Responda “consultar” para atualizar as vagas e os valores.';
+        }
+      }
       if(reply&&!intent.route&&!reply.includes('google.com/maps/')){state.messages=historyWith(state.messages,{role:'user',content:event.text},{role:'assistant',content:reply});remember(phone,state);}
       const wantsExtra = intent.photo || intent.map || intent.route;
       const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
@@ -193,12 +211,20 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       else {
         const history = state.messages;
         try {
-          let researchNotice;
-          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) },{onResearch:async progress=>{if(progress.phase!=='searching'||researchNotice||!current())return;researchNotice=Promise.resolve().then(async()=>{if(current()&&await permitted(phone))await sendText({phone,text:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes públicas para responder e ampliar minhas referências.',idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-research'});}).catch(()=>{});return researchNotice;}});
+          let researchNotice,updatedStay=state.stay;
+          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) },{channel:'whatsapp',stayContext:state.stay,onStay:draft=>{updatedStay=draft;},onResearch:async progress=>{if(progress.phase!=='searching'||researchNotice||!current())return;researchNotice=Promise.resolve().then(async()=>{if(current()&&await permitted(phone))await sendText({phone,text:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes oficiais para responder e ampliar minhas referências.',idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-research'});}).catch(()=>{});return researchNotice;}});
           if(researchNotice)await researchNotice;
           reply = answerText(result,message,state.sources);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
           const focusedBusinessId=typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined;
+          if(!result.projectTopic){
+            state.stay=updatedStay?.businessId===focusedBusinessId?updatedStay:undefined;
+            if(!state.stay)delete state.saveRequest;
+          }
+          if(trips&&result.availability?.available&&!state.saveHint&&sources.some(x=>x.id===focusedBusinessId&&x.isPartner)){
+            reply+='\n\nPara guardar a viagem por 7 dias, use /salvar viagem.';
+            state.saveHint=true;
+          }
           const changedStay=isBookingDetailMessage(message)||/\b(?:mudar|alterar|trocar|corrigir|data|datas|dia|dias|entrada|saida|adultos|criancas|pessoas|hospedes)\b/.test(fold(message))||/\d{1,2}[/-]\d{1,2}/.test(message);
           if (!result.projectTopic) state = { ...state, sources,focusedBusinessId,availability:result.availability?.businessId===focusedBusinessId?result.availability:state.focusedBusinessId===focusedBusinessId&&!changedStay?state.availability:undefined,pending: undefined, choiceIntent: undefined };
           if (!result.projectTopic && (intent.photo || intent.map || intent.route)) {
@@ -219,6 +245,7 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
     if(routed.route==='conversation'&&!current())return{handled:false,reason:'superseded'};
     if (pilotOnly && typeof ambassadors.isAuthorizedPhone === 'function' && !await ambassadors.isAuthorizedPhone(phone)) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
+    if(routed.route==='conversation'&&!current())return{handled:false,reason:'superseded'};
     await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });await turn.stop();
     if (selected.length) await extras(phone, eventId, selected, intent, state, mode,current);
     return { handled: true, route: routed.route, role: routed.role };
@@ -233,14 +260,18 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       const phone = event?.phone, eventId = event?.id;
       if (typeof phone !== 'string' || !/^\d{10,15}$/.test(phone) || typeof eventId !== 'string' || !eventId || eventId.length > 200 || typeof event?.text !== 'string' || (!event.text.trim() && !coordinates(event.location)) || event.location !== undefined && !coordinates(event.location) || event.text.length > 2000 || event.fromMe || event.jid?.endsWith('@g.us')) return { handled: false, reason: 'invalid_event' };
       const previous = queues.get(phone);
-      if(previous?.ids.has(eventId))return{handled:false,duplicate:true};
+      const receipt=digest(phone+':'+eventId);
+      if(recent.has(receipt)||previous?.ids.has(eventId))return{handled:false,duplicate:true};
       if (queues.size >= 100 && !previous || previous?.depth >= 10) return { handled: false, reason: 'busy' };
+      if(recent.size>=4096)recent.delete(recent.keys().next().value);
+      recent.set(receipt,now());
       const revision={eventId},entry = { depth: (previous?.depth || 0) + 1,ids:new Set([...(previous?.ids||[]),eventId]) };latest.set(phone,revision);
       entry.promise = (previous?.promise || Promise.resolve()).catch(() => {}).then(() => handle(event, phone, eventId,revision));
       queues.set(phone, entry);
       try { return await entry.promise; }
+      catch(error){recent.delete(receipt);throw error;}
       finally { if (queues.get(phone) === entry){queues.delete(phone);latest.delete(phone);} }
     },
-    close() {closed=true; clearInterval(sweep); histories.clear();latest.clear();for(const turn of typingTurns)void turn.stop();},
+    close() {closed=true; clearInterval(sweep); histories.clear();latest.clear();recent.clear();for(const turn of typingTurns)void turn.stop();},
   };
 }
