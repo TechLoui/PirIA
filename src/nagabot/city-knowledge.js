@@ -46,7 +46,7 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
   }
   const references = structuredClone(records.filter(row=>officialReference(row.source)));
   return {
-    ...(research?.available ? { chamberGuide:research.chamberGuide, research: async raw => {
+    ...(research?.available ? { chamberGuide:research.chamberGuide, spendingGuide:research.spendingGuide, research: async raw => {
       const result=await research.research(raw);
       if(!councilTopic(raw.query)||!Array.isArray(result?.facts))return result;
       const facts=result.facts.filter(row=>periodMatches(fold(raw.query),row));

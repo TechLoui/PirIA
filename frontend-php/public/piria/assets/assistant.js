@@ -21,7 +21,8 @@
   const endpoint = new URL('api/chat.php', base);
   const progressEndpoint = new URL('api/chat-progress.php', base);
   const activity = document.createElement('div');activity.className='assistant-research-activity';activity.hidden=true;activity.setAttribute('role','status');activity.setAttribute('aria-live','polite');
-  const activityText=document.createElement('p'),activityTime=document.createElement('span');activityTime.className='assistant-question-timer';activityTime.setAttribute('aria-hidden','true');activity.append(activityText,activityTime);typing.before(activity);
+  const activityText=document.createElement('p');
+  activity.append(activityText);typing.before(activity);
   const portrait = new URL('assets/brand/chat/piria-mascara.webp', base).href;
   const greeting = messages.querySelector('.assistant-message-piria');
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
@@ -430,14 +431,25 @@
   }
   function addCitySources(content, sources) {
     if (!Array.isArray(sources)) return;
-    const container = node('div', 'assistant-city-sources');
+    const pages=new Map();
     for (const source of sources.slice(0, 4)) {
       if (!source || typeof source.title !== 'string' || typeof source.source !== 'string' || !/^[A-Za-z0-9_-]{1,128}$/.test(source.id || '') || !/^\d{4}-\d{2}-\d{2}$/.test(source.validUntil || '')) continue;
-      const detail = node('details', 'assistant-city-source');
-      detail.append(node('summary', '', 'Fonte: ' + source.title.slice(0, 180)), node('p', '', source.source.slice(0, 500)), node('small', '', 'Referência: ' + source.id + ' · Válida até ' + source.validUntil.split('-').reverse().join('/')));
-      container.append(detail);
+      const description=source.source.slice(0,500);
+      const links=(description.match(/https:\/\/[^\s]+/g)||[]).map(https).filter(Boolean);
+      if(!links.length)pages.set(description,node('p','',description));
+      for(const href of links){
+        if(pages.has(href))continue;
+        const {hostname,port}=new URL(href);
+        if(port||!/\.(?:gov|leg|jus)\.br$/.test(hostname))continue;
+        const link=node('a','assistant-citation',source.title.slice(0,180)+' · '+hostname.replace(/^www\./,''));
+        link.href=href;link.target='_blank';link.rel='noopener noreferrer';
+        pages.set(href,link);
+      }
     }
-    if (container.children.length) content.append(container);
+    if(!pages.size)return;
+    const details=node('details','assistant-city-source');
+    details.append(node('summary','',pages.size===1?'Ver fonte':'Ver fontes'),...pages.values());
+    content.append(details);
   }
   async function sendMessage(value, { discoverPartners = false, focusId = state.focusBusinessId } = {}) {
     if (state.busy || state.available !== true) return;
@@ -461,25 +473,25 @@
     scrollToLatest(true);
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 35000);
-    const beganAt=performance.now(),progressController=new AbortController();
+    const progressController=new AbortController();
     const requestId=window.crypto?.randomUUID?'web_'+crypto.randomUUID().replaceAll('-',''):'';
     let progressStopped=false,progressTimer;
-    activity.hidden=false;activityText.textContent='Estou conferindo seu pedido…';activityTime.textContent='0s';
-    const elapsedTimer=setInterval(()=>{activityTime.textContent=Math.floor((performance.now()-beganAt)/1000)+'s';},500);
+    activity.hidden=true;
     const poll=async()=>{
       if(progressStopped||!requestId)return;
       try{const response=await fetch(progressEndpoint,{headers:{Accept:'application/json','X-Piria-Request':requestId},cache:'no-store',credentials:'same-origin',redirect:'error',signal:progressController.signal});if(!progressStopped&&response.ok){const data=await response.json(),phase=data?.research?.phase;
-        const labels={searching:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes públicas para responder e ampliar minhas referências.',ready:'Encontrei referências e estou preparando a resposta.',not_found:'A pesquisa não confirmou esse detalhe. Estou preparando uma resposta com essa ressalva.',unavailable:'Não consegui concluir a pesquisa. Vou indicar o que consegui confirmar.',reused:'Encontrei uma referência que já havia consultado. Estou conferindo a resposta.'};
-        if(labels[phase]&&activityText.textContent!==labels[phase])activityText.textContent=labels[phase];}}
+        activity.hidden=phase!=='searching';
+        if(!activity.hidden)activityText.textContent='Vou conferir esse detalhe pra você.';
+        if(phase&&phase!=='searching')progressStopped=true;
+      }}
       catch{}finally{if(!progressStopped)progressTimer=setTimeout(poll,1500);}
     };
     function stopProgress(){
-      if(progressStopped)return;
       progressStopped=true;
-      clearTimeout(progressTimer);clearInterval(elapsedTimer);
+      clearTimeout(progressTimer);
       progressController.abort();activity.hidden=true;
     }
-    if(requestId)progressTimer=setTimeout(poll,600);
+    if(requestId)progressTimer=setTimeout(poll,3000);
     try {
       const history = state.history.slice(-state.maxHistory).map(item => ({ role: item.role, content: item.content.slice(0, state.maxChars) }));
       const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(requestId?{requestId}:{}),...(focusId?{focusBusinessId:focusId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
@@ -495,7 +507,6 @@
       if(Object.hasOwn(data,'focusedBusinessId'))state.focusBusinessId=typeof data.focusedBusinessId==='string'&&data.sources?.some(source=>source.id===data.focusedBusinessId)?data.focusedBusinessId:'';
       else if(discoverPartners)state.focusBusinessId='';
       const visibleSources=state.focusBusinessId?(data.sources||[]).filter(source=>source.id===state.focusBusinessId):data.sources;
-      const answeredAt=performance.now();
       stopProgress();
       typing.hidden=true;
       state.writing=true;
@@ -530,9 +541,6 @@
         experiences.addEventListener('toggle',()=>{if(experiences.open&&!experiences.dataset.loaded){experiences.dataset.loaded='true';window.PiriturExperiences.render({businessId:source.id,container:experiences});}});
       }
       addCitySources(answer.content, data.knowledgeSources);
-      const seconds=((answeredAt-beganAt)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
-      const researchLabel=data.research?.status==='researched'&&data.research?.references>0?'Referências pesquisadas e registradas · ':data.research?.status==='reused'?'Referências recuperadas · ':'';
-      answer.content.append(node('small','assistant-response-time',researchLabel+'Respondido em '+seconds+'s'));
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
       suggest(nextSuggestions(message,visibleSources,quotedId,data.projectTopic), answer.content);
       suggestions.hidden=false;

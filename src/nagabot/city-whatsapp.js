@@ -12,13 +12,30 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const clean = (value, limit) => typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, limit) : '';
 const safeUrl = value => { try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : ''; } catch { return ''; } };
 
+function publicReferences(result){
+  const pages=new Map();
+  for(const row of (result.knowledgeSources||[]).slice(0,4)){
+    const source=clean(row.source,500);
+    const urls=(source.match(/https:\/\/[^\s]+/g)||[]).map(safeUrl).filter(Boolean);
+    if(!urls.length&&source&&!/:\/\/|@/.test(source))pages.set(source,source);
+    for(const url of urls)if(!pages.has(url))pages.set(url,[clean(row.title,180),url].filter(Boolean).join('\n'));
+  }
+  return pages;
+}
+const asksForSources=message=>/^(?:(?:por favor )?(?:me )?(?:ver|quero ver|manda|mande|mostra|mostre|envie|qual|quais|qual e|quais sao)?\s*(?:(?:o|a|os|as|suas?) )?(?:fontes?|referencias?|links? das? fontes?)(?: por favor)?|de onde (?:voce |vc )?(?:tirou|pegou|sabe) (?:isso|essa informacao))$/.test(fold(message));
 function answerText(result,message='',previousSources=[]) {
   const reply = clean(result?.reply, 6000);
   if (!reply) throw new Error('CITY_WHATSAPP_EMPTY_REPLY');
   const links = [];
-  for (const row of (result.knowledgeSources || []).slice(0, 4)) {
-    const source = clean(row.source, 500);
-    if (source) links.push(`${clean(row.title, 180)} — ${source}${row.id&&!row.id.startsWith('city-') ? '\nRef.: ' + clean(row.id, 128) : ''}`);
+  const pages=publicReferences(result);
+  if(pages.size){
+    // Preserve actionable links. Long bibliographies are available on request.
+    const [first]=pages.keys();
+    const showAll=asksForSources(message)||/\b(?:links?|enderecos? abaixo|publicacoes da|publicacoes do)\b/.test(fold(reply));
+    if(showAll)links.push(...pages.values());
+    else if(pages.size===1&&(first.length<=105||!first.startsWith('https://')||result.knowledgeSources[0]?.id==='city-camara'))
+      links.push(first);
+    else links.push('Para ver as fontes, escreva “fontes”.');
   }
   for (const row of (result.sources || []).filter(row=>!result.focusedBusinessId||row.id===result.focusedBusinessId).slice(0, 3)) {
     let booking = safeUrl(row.booking?.reservationUrl);
@@ -46,7 +63,6 @@ function answerText(result,message='',previousSources=[]) {
   }
   let output = reply;
   for (const link of [...new Set(links)]) if (output.length + link.length + 2 <= 11500) output += '\n\n' + link;
-  if(['researched','empty'].includes(result.research?.status)&&Number.isInteger(result.research.answeredInMs)&&result.research.answeredInMs>=0&&result.research.answeredInMs<=60000)output+='\n\nPesquisa e resposta: '+(result.research.answeredInMs/1000).toLocaleString('pt-BR',{minimumFractionDigits:1,maximumFractionDigits:1})+'s.';
   return output;
 }
 
@@ -157,6 +173,9 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
     state.sources=(state.sources||[]).filter(row=>!row.commercialVisibleUntil||Date.parse(row.commercialVisibleUntil)>now());
     if(state.focusedBusinessId&&!state.sources.some(row=>row.id===state.focusedBusinessId)){state.focusedBusinessId=undefined;state.availability=undefined;state.choiceIntent=undefined;state.pending=undefined;remember(phone,state);}
+    if(routed.route==='conversation'&&!reply&&!shared&&state.references?.length&&asksForSources(event.text)){
+      reply=state.references.join('\n\n');
+    }
     if(trips&&routed.route==='conversation'&&!reply&&!shared){
       try{
         const command=await tripCommand({store:trips,phone,message:event.text,state,getBusiness,now});
@@ -211,9 +230,33 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
       else {
         const history = state.messages;
         try {
-          let researchNotice,updatedStay=state.stay;
-          const result = await publicChat.chat({ message, history, requestId: 'wa_' + digest(phone + ':' + eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{}) },{channel:'whatsapp',stayContext:state.stay,onStay:draft=>{updatedStay=draft;},onResearch:async progress=>{if(progress.phase!=='searching'||researchNotice||!current())return;researchNotice=Promise.resolve().then(async()=>{if(current()&&await permitted(phone))await sendText({phone,text:'Ainda não tenho esse detalhe confirmado. Estou pesquisando em fontes oficiais para responder e ampliar minhas referências.',idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-research'});}).catch(()=>{});return researchNotice;}});
-          if(researchNotice)await researchNotice;
+          let researchNotice,noticeTimer,looking=false,updatedStay=state.stay;
+          const onResearch=progress=>{
+            if(progress.phase!=='searching'){
+              looking=false;
+              if(noticeTimer!=null)timers.clearTimeout(noticeTimer);
+              return;
+            }
+            if(noticeTimer!=null||!current())return;
+            looking=true;
+            noticeTimer=timers.setTimeout(()=>{
+              researchNotice=(async()=>{
+                if(looking&&current()&&await permitted(phone)&&looking&&current())
+                  await sendText({phone,text:'Vou conferir esse detalhe pra você.',idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-research'});
+              })().catch(()=>{});
+            },3000);
+            noticeTimer?.unref?.();
+          };
+          let result;
+          try{
+            result=await publicChat.chat({message,history,requestId:'wa_'+digest(phone+':'+eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{})},
+              {channel:'whatsapp',stayContext:state.stay,onStay:draft=>{updatedStay=draft;},onResearch});
+          }finally{
+            looking=false;
+            if(noticeTimer!=null)timers.clearTimeout(noticeTimer);
+            if(researchNotice)await researchNotice;
+          }
+          state.references=[...publicReferences(result).values()];
           reply = answerText(result,message,state.sources);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
           const focusedBusinessId=typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined;
@@ -234,7 +277,7 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
           state.messages = historyWith(history,{role:'user',content:message},...(current()?[{role:'assistant',content:result.reply}]:[])); remember(phone, state);
         } catch {
           state.messages=historyWith(history,{role:'user',content:message});remember(phone,state);
-          reply = 'Não consegui consultar a PirIA agora. Tente novamente em instantes. Para enviar informações para revisão, use /contribuir.';
+          reply = 'Não consegui consultar essa informação agora. Pode tentar de novo daqui a pouco?';
         }
       }
     } else if (routed.route !== 'conversation' || routed.reply) histories.delete(phone);

@@ -209,7 +209,7 @@ test('responses do not pull a reader away from older messages and hostile text r
   assert.equal(answer.querySelectorAll('.assistant-source').length, 0);
 });
 
-test('reviewed city references show source, expiry and correction ID as text without author data or active markup', async () => {
+test('reviewed city references hide internal metadata and never render untrusted markup', async () => {
   const h = harness({ reducedMotion: true }); h.open(); h.requests[0].resolve({ available: true }); await settle();
   h.submit('Qual a agenda cultural?');
   h.requests[1].resolve({ reply: 'Veja a programação informada.', sources: [], knowledgeSources: [
@@ -217,9 +217,23 @@ test('reviewed city references show source, expiry and correction ID as text wit
     { id: '../private', title: 'Inválida', source: 'Fonte pública', validUntil: '2027-01-30' }
   ] }); await settle();
   const answer = h.elements.messages.children[2], references = answer.querySelectorAll('.assistant-city-source');
-  assert.equal(references.length, 1); assert.match(references[0].textContent, /city-ref-1/); assert.match(references[0].textContent, /30\/01\/2027/);
+  assert.equal(references.length, 1);assert.match(references[0].textContent,/Ver fonte/);assert.doesNotMatch(references[0].textContent,/city-ref-1|30\/01\/2027/);
   assert.match(references[0].textContent, /<script>hostile/); assert.equal(references[0].querySelectorAll('script').length, 0); assert.equal(references[0].querySelectorAll('img').length, 0);
   assert.ok(!answer.textContent.includes('private-author-phone'));
+});
+
+test('the visitor sees the answer without research timing or processing labels, and can expand the official sources',async()=>{
+  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();
+  h.submit('O que você sabe sobre os vereadores?');
+  const reference={id:'city-web-internal',title:'Câmara Municipal',source:'Câmara — https://pirenopolis.go.leg.br/',validUntil:'2027-01-30'};
+  h.requests[1].resolve({reply:'A Câmara tem 11 vereadores.',sources:[],research:{status:'researched',answeredInMs:6245,references:2},
+    knowledgeSources:[reference,{...reference,id:'city-other'},{...reference,source:'https://pirenopolis.go.leg.br/mesa-diretora/',title:'Mesa Diretora'}]});await settle();
+  const answer=h.elements.messages.children[2];
+  assert.equal(answer.querySelectorAll('.assistant-response-time').length,0);
+  assert.doesNotMatch(answer.textContent,/tempo de resposta|[Rr]espondido em|[Rr]eferências pesquisadas|city-web|2027/);
+  assert.match(answer.textContent,/Ver fontes/);
+  const links=answer.querySelectorAll('.assistant-citation');
+  assert.equal(links.length,2);assert.equal(links[0].href,'https://pirenopolis.go.leg.br/');
 });
 
 test('partner names expand on the page without external navigation or claims of vacancy',async()=>{

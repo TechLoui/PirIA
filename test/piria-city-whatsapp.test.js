@@ -13,11 +13,36 @@ function fixture(options = {}) {
   return { adapter, sends, calls, inputs, role: value => { role = value; }, route: value => { route = value; }, tick: value => { clock += value; } };
 }
 
-test('a real research event announces one lookup before the answer and reuse does not claim a new search',async()=>{
- let reused=false;
- const f=fixture({publicChat:{async chat(input,{onResearch}={}){if(reused)await onResearch?.({phase:'reused',elapsedMs:0});else{await onResearch?.({phase:'searching',elapsedMs:0});await onResearch?.({phase:'ready',elapsedMs:1200});}return {reply:'Segundo a Prefeitura, esta é a informação confirmada.',sources:[]};}}});
- await f.adapter.receive(event('research-new','Conte a história de Pirenópolis'));assert.equal(f.sends.length,2);assert.match(f.sends[0].text,/Estou pesquisando/);assert.match(f.sends[1].text,/Segundo a Prefeitura/);
- reused=true;await f.adapter.receive(event('research-reused','Conte a história de Pirenópolis'));assert.equal(f.sends.length,3);assert.ok(!f.sends[2].text.includes('Estou pesquisando'));f.adapter.close();
+test('WhatsApp keeps short lookups silent and gives one plain update only for slow research',async()=>{
+ let fire,phase='fast',calls=0;
+ const timers={setTimeout(fn,delay){assert.equal(delay,3000);fire=fn;return 1;},clearTimeout(){fire=null;}};
+ const f=fixture({timers,publicChat:{async chat(input,{onResearch}){
+   calls++;
+   if(phase==='reused')onResearch({phase:'reused'});
+   else {
+     onResearch({phase:'searching'});onResearch({phase:'searching'});
+     if(phase==='slow'){fire();await new Promise(resolve=>setImmediate(resolve));}
+     onResearch({phase:'ready'});
+   }
+   return {reply:'A ponte cruza o Rio das Almas.',sources:[],research:{status:'researched',answeredInMs:6280,elapsedMs:4000}};
+ }}});
+ try{
+   for(const value of ['fast','slow','reused']){phase=value;await f.adapter.receive(event('lookup-'+value,'Me fale da ponte'));assert.ok(!fire);}
+   assert.equal(calls,3);
+   assert.deepEqual(f.sends.map(row=>row.text),['A ponte cruza o Rio das Almas.','Vou conferir esse detalhe pra você.','A ponte cruza o Rio das Almas.','A ponte cruza o Rio das Almas.']);
+ }finally{f.adapter.close();}
+});
+test('a visitor can request the supporting pages without receiving IDs, timing or a second model response',async()=>{
+ const f=fixture({publicChat:{async chat(){return {reply:'A Câmara lista os vereadores.',sources:[],knowledgeSources:[
+  {id:'city-web-secret',title:'Vereadores',source:'Câmara — https://pirenopolis.go.leg.br/'},
+  {id:'city-board',title:'Mesa Diretora',source:'Câmara — https://pirenopolis.go.leg.br/mesa-diretora/'}
+ ]};}}});
+ try{
+   await f.adapter.receive(event('council','Vereadores'));
+   assert.match(f.sends[0].text,/fontes/);assert.doesNotMatch(f.sends[0].text,/https:|city-web|Ref\./);
+   await f.adapter.receive(event('pages','Quais são as fontes?'));
+   assert.match(f.sends[1].text,/mesa-diretora/);assert.doesNotMatch(f.sends[1].text,/city-web|Ref\./);
+ }finally{f.adapter.close();}
 });
 
 test('city assistant is off by default and never touches storage, model or transport', async () => {

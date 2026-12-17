@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { load } from 'cheerio';
+import {createSpendingGuide} from './city-spending.js';
 import { createChamberGuide, councilTopic } from './city-chamber.js';
 import { cityReferenceIntent } from './city-reference-intent.js';
 import { readCitySourceJson, prefeitura, camara, officialPage, statePortals, officialPublisher, citySourceApi } from './city-source-http.js';
@@ -191,6 +192,7 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
   }
   return {
     available,
+    spendingGuide:createSpendingGuide({now,readJson}),
     chamberGuide: createChamberGuide({now,readJson}),
     needsResearch({query,facts=[]}) {
       const topic=cityResearchTopic(query);if(!available||!topic)return false;

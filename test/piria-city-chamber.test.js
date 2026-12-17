@@ -109,3 +109,21 @@ test('the official home page supplies the roster during a council API outage',as
  assert.match(result.reply,/Nome Exemplo/);assert.doesNotMatch(result.reply,/PresidenteNome/);
  assert.equal(result.sources.length,0);
 });
+
+test('latest news follows the previous public institution and never asks for a legislature',async()=>{
+  const calls=[];
+  const guide=createChamberGuide({now,readJson:async url=>{
+    const origin=new URL(url).origin;calls.push(origin);
+    return [{title:{rendered:origin===camara?'Recesso parlamentar':'Aviso municipal'},link:origin+'/aviso/',date_gmt:origin===camara?'2026-12-10T18:00:00':'2026-12-12T18:00:00'}];
+  }});
+  const history=[{role:'user',content:'Quem é o prefeito?'},{role:'user',content:'Quem são os vereadores?'},{role:'assistant',content:'Prefeitura'},{role:'user',content:'E quem preside?'}];
+  const r=await guide('Quais as últimas novidades?',history);
+  assert.match(r.reply,/Recesso parlamentar/);assert.doesNotMatch(r.reply,/legislatura|Aviso municipal/);
+  assert.deepEqual(calls,[camara]);
+  assert.match((await guide('E as novidades da Prefeitura?',history)).reply,/Aviso municipal/);
+  const city=await guide('Quais são as últimas novidades em Piri?',history);
+  assert.match(city.reply,/Aviso municipal[\s\S]*Recesso parlamentar/);
+  assert.equal(city.knowledgeSources.length,2);
+  assert.equal(await guide('Novidades do hotel Vila Rica?',history),null);
+  assert.deepEqual(calls,[camara,prefeitura]);
+});

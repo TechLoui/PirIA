@@ -74,6 +74,24 @@ function roster(pages){
   return [...people].map(([person,link])=>({person,link})).sort((a,b)=>a.person.localeCompare(b.person,'pt-BR'));
 }
 
+// A short follow-up refers to the last institution the visitor asked about.
+// Do not turn topics like "notícias do Natal" into a generic bulletin.
+function newsOrigins(q,history){
+  const local=q.replace(/ (?:de |em |na |da )?(?:pirenopolis|piri|cidade)(?: go)?$/,'');
+  const direct=/\b(?:noticias|novidades|publicacoes|atualizacoes) (?:d[ao]s?|n[ao]s?|sobre (?:a|os)) (camara(?: municipal| de vereadores)?|prefeitura(?: municipal)?|vereadores)$/.exec(local);
+  if(direct)return [direct[1].startsWith('prefeitura')?prefeitura:camara];
+  if(!/^(?:e |mas )?(?:(?:quais (?:sao |foram )?|me (?:diga|mostra|mostre|conte|conta|manda) |tem |quero (?:saber |ver )?)?(?:as |alguma |algumas )?(?:ultimas? |novas? )?(?:noticias?|novidades?|publicacoes|atualizacoes)(?: recentes| mais recentes| de hoje)?|o que (?:tem |ha )?de novo)(?: por favor)?$/.test(local))return null;
+  const both=[prefeitura,camara];
+  if(local!==q)return both;
+  for(const turn of history.filter(t=>t.role==='user').slice(-3).reverse()){
+    const prev=fold(turn.content);
+    if(councilTopic(prev)||/\b(?:camara|vereadores)\b/.test(prev)&&!/\b(?:cadeia|deputados|prefeito|prefeitura)\b/.test(prev))return [camara];
+    if(/\b(?:prefeitura|prefeit[oa])\b/.test(prev)&&!/\b(?:camara|vereadores)\b/.test(prev))return [prefeitura];
+    if(!/^(?:e )?(?:quem preside|quem sao eles|quem e [oa] presidente|quais sao eles|o que eles fazem|quantos sao|fontes|obrigad[oa])$/.test(prev))break;
+  }
+  return both;
+}
+
 async function headlines(origin,readJson,now){
   const owner=origin===camara?'Câmara Municipal':'Prefeitura';
   const list=await readJson(origin+'/wp-json/wp/v2/posts?per_page=3&orderby=date&order=desc&_fields=id,title,link,date_gmt',{timeoutMs:5000});
@@ -84,13 +102,21 @@ async function headlines(origin,readJson,now){
     if(!url||!Number.isFinite(time)||time>now()||typeof page.title?.rendered!=='string')continue;
     const title=clean(load(page.title.rendered).text());
     if(!title||title.length>180||/https?:|@|\d{8}/i.test(title))continue;
-    posts.push({title,url,date:day(time).split('-').reverse().join('/')});
+    if(posts.some(p=>p.url===url))continue;
+    posts.push({title,url,time,date:day(time).split('-').reverse().join('/')});
   }
   if(!posts.length)return null;
+  return posts.map(post=>({...post,owner}));
+}
+
+function bulletin(posts,now){
+  const owners=new Set(posts.map(p=>p.owner));
+  const subject=owners.size===1?'da '+posts[0].owner+' de Pirenópolis':'de Pirenópolis';
+  const line=p=>p.date+' — '+(owners.size===1?'':p.owner+' · ')+p.title;
   return {
-    reply:'Últimas publicações da '+owner+' de Pirenópolis, por data de divulgação.\n\n'+posts.map(p=>p.date+' — '+p.title).join('\n\n'),
+    reply:'Estas são as publicações mais recentes '+subject+'.\n\n'+posts.map(line).join('\n\n'),
     provider:'deepseek',sources:[],
-    knowledgeSources:posts.map(({title,url},i)=>({id:'city-noticia-'+i,title,source:owner+' de Pirenópolis — '+url,validUntil:day(now())}))
+    knowledgeSources:posts.map(({title,url,owner},i)=>({id:'city-noticia-'+i,title,source:owner+' de Pirenópolis — '+url,validUntil:day(now())}))
   };
 }
 
@@ -102,18 +128,30 @@ export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,rea
     const q=councilContext(fold(message),history);
     if(/\b(?:federal|deputados|senado|estadual|outro municipio|camara e cadeia|camera|goiania|anapolis|brasilia)\b/.test(q))return null;
     const result=(title,url,reply)=>({reply,sources:[],provider:'deepseek',knowledgeSources:[{id:'city-camara',title,source:'Câmara Municipal de Pirenópolis — '+url,validUntil:day(now())}]});
-    const news=/\b(?:noticias|novidades|ultimas publicacoes)\b (?:da |na |do |no )?(camara|prefeitura)(?: municipal)?(?: de (?:piri|pirenopolis))?$/.exec(q);
-    if(news){
-      const origin=news[1]==='camara'?camara:prefeitura;
-      let row=cache.get(origin);
-      if(!row||row.expires<=now()||row.day!==day(now())){
-        row={work:headlines(origin,readJson,now).catch(()=>null),expires:now()+5*60_000,day:day(now())};
-        cache.set(origin,row);
+    const origins=newsOrigins(q,history);
+    if(origins){
+      const lists=await Promise.all(origins.map(async origin=>{
+        let row=cache.get(origin);
+        if(!row||row.expires<=now()||row.day!==day(now())){
+          row={work:headlines(origin,readJson,now).catch(()=>null),expires:now()+5*60_000,day:day(now())};
+          cache.set(origin,row);
+        }
+        const answer=await row.work;
+        if(!answer)row.expires=Math.min(row.expires,now()+30000);
+        return answer||[];
+      }));
+      const posts=lists.flat().sort((a,b)=>b.time-a.time).slice(0,3);
+      if(posts.length){
+        if(/\bde hoje\b/.test(q)){
+          const current=posts.filter(p=>day(p.time)===day(now()));
+          if(current.length)return bulletin(current,now);
+          const recent=bulletin(posts.slice(0,1),now);
+          recent.reply='Não encontrei uma publicação de hoje. A mais recente que consegui confirmar é de '+posts[0].date+' — '+posts[0].title+' ('+posts[0].owner+').';
+          return recent;
+        }
+        return bulletin(posts,now);
       }
-      const answer=await row.work;
-      if(answer)return answer;
-      row.expires=Math.min(row.expires,now()+30000);
-      return {reply:'Não consegui consultar as últimas publicações agora.',provider:'deepseek',sources:[],knowledgeSources:[{id:'city-noticias',title:'Portal oficial',source:origin+'/',validUntil:day(now())}]};
+      return {reply:'Não consegui consultar as últimas publicações agora.',provider:'deepseek',sources:[],knowledgeSources:origins.map((origin,i)=>({id:'city-noticias-'+i,title:origin===camara?'Câmara Municipal':'Prefeitura',source:origin+'/',validUntil:day(now())}))};
     }
     const service=services.find(([pattern])=>pattern.test(q));
     if(service){
@@ -160,7 +198,7 @@ export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,rea
     }
     if(!roles){
       const count='A Câmara de Pirenópolis lista '+answer.length+' vereadores.';
-      return result(title,url,/\bquantos\b/.test(q)?count:count+'\n\n'+answer.map(row=>row.person).join('\n')+'\n\nQuer saber quem preside a Câmara ou o que os vereadores fazem?');
+      return result(title,url,/\bquantos\b/.test(q)?count:count+'\n\n'+answer.map(row=>'• '+row.person).join('\n')+'\n\nQuer saber quem preside a Câmara ou o que os vereadores fazem?');
     }
     if(!/\b(?:mesa diretora|secretario|vice)\b/.test(q)){
       return result(title,url,'Segundo a Câmara de Pirenópolis, quem ocupa a presidência é '+answer.find(row=>/^presidente$/i.test(row.role)).person+'.');
