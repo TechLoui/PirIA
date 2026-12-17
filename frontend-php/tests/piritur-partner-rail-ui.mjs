@@ -43,7 +43,7 @@ function page({reduced = false, count = 9} = {}) {
     show(){visibility([{isIntersecting:true}]);},
     hover(on){rail.listeners[on?'pointerenter':'pointerleave']({pointerType:'mouse'});},
     focus(on){document.activeElement=on?rail:null;documentEvents[on?'focusin':'focusout']();},
-    drag(from,to){rail.listeners.pointerdown({pointerType:'mouse',button:0,pointerId:1,clientX:from});windowEvents.pointermove({pointerId:1,clientX:to,preventDefault(){}});windowEvents.pointerup({pointerId:1});},
+    drag(from,to){rail.listeners.pointerdown({target:{closest:()=>null},pointerType:'mouse',button:0,pointerId:1,clientX:from});windowEvents.pointermove({pointerId:1,clientX:to,preventDefault(){}});windowEvents.pointerup({pointerId:1});},
     key(key,target=rail){const event={key,target,preventDefault(){this.prevented=true;}};rail.listeners.keydown(event);return event;},
     replace(count){rail.children=Array.from({length:count},(_,index)=>makeCard('new-'+index));mutation();},
   };

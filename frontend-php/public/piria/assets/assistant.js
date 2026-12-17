@@ -10,7 +10,7 @@
   const messages = document.getElementById('assistant-messages');
   const scroll = document.getElementById('assistant-scroll');
   const suggestions = document.getElementById('assistant-suggestions');
-  const chips = [...dialog.querySelectorAll('[data-assistant-question]')];
+  let chips = [];
   const typing = document.getElementById('assistant-typing');
   const status = document.getElementById('assistant-status');
   const notice = document.getElementById('assistant-notice');
@@ -22,7 +22,7 @@
   const progressEndpoint = new URL('api/chat-progress.php', base);
   const activity = document.createElement('div');activity.className='assistant-research-activity';activity.hidden=true;activity.setAttribute('role','status');activity.setAttribute('aria-live','polite');
   const activityText=document.createElement('p'),activityTime=document.createElement('span');activityTime.className='assistant-question-timer';activityTime.setAttribute('aria-hidden','true');activity.append(activityText,activityTime);typing.before(activity);
-  const portrait = new URL('assets/brand/chat/piria-avatar.webp', base).href;
+  const portrait = new URL('assets/brand/chat/piria-mascara.webp', base).href;
   const greeting = messages.querySelector('.assistant-message-piria');
   const reducedMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches === true;
   const state = { available: null, statusAt: 0, checking: null, busy: false, history: [], focusBusinessId: '', maxChars: 1000, maxHistory: 8, failed: null, retryMode: 'availability', viewportFrame: 0, introduction: 'idle', introductionTimer: 0, followLatest: true };
@@ -36,6 +36,63 @@
     if (text !== undefined) item.textContent = String(text);
     return item;
   }
+  const initial = [
+    ['Onde ficar', 'Onde ficar em Pirenópolis?'],
+    ['Onde comer', 'Onde comer em Piri?'],
+    ['Passeios', 'Que passeios você recomenda em Piri?']
+  ];
+  function suggest(options, content) {
+    suggestions.textContent = '';
+    chips = options.map(([label, message, selector]) => {
+      const chip = node('button', '', label);
+      chip.type = 'button';
+      chip.dataset.assistantQuestion = message;
+      chip.addEventListener('click', () => {
+        const local=selector && content?.querySelector(selector);
+        if(local){
+          local.click();
+          return;
+        }
+        if(input.value.trim()){ input.focus({preventScroll:true});return; }
+        sendMessage(message);
+      });
+      suggestions.append(chip);
+      return chip;
+    });
+    suggestions.scrollLeft = 0;
+  }
+  function nextSuggestions(question, sources, quotedId) {
+    const text = question.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+    const selected = sources?.find(source => source?.id === (quotedId || state.focusBusinessId)) ||
+      (sources?.length === 1 ? sources[0] : null);
+    if (selected && typeof selected.name === 'string') {
+      const name = selected.name.slice(0,160);
+      const route = ['Como chegar', 'Como chego em ' + name + '?'];
+      const more = ['Mais detalhes', 'Me conte mais sobre ' + name + '.'];
+      const photos = sourcePhotos(selected).length ? ['Ver fotos','Quero ver as fotos de ' + name + '.','.pg-open'] : more;
+      if (selected.category === 'hospedagem') {
+        const stay = selected.booking?.availabilityQueryAvailable || (selected.booking?.confirmationMode === 'piria_inline' && selected.booking.bookingEnabled!==false);
+        return [stay ? [quotedId ? 'Outras datas' : 'Ver datas',(quotedId ? 'Quero consultar outras datas em ' : 'Quero consultar datas em ') + name + '.','.assistant-inline-open'] : more,
+          ['Quartos','Como são os quartos de ' + name + '?'], route];
+      }
+      if (selected.category === 'gastronomia') return [['Cardápio','O que tem no cardápio de ' + name + '?'],['Horários','Quais são os horários de ' + name + '?'],route];
+      if (selected.category === 'passeios') return [['Experiências','Quais experiências posso fazer em ' + name + '?'],['Horários','Que horas abre ' + name + '?'],route];
+      return [photos,['Horários','Que horas abre ' + name + '?'],route];
+    }
+    if (/\b(empresa|parceiro|parceria|comerciante|negocio|plano)\b/.test(text) && !sources?.length)
+      return [['Valores','Quanto custa a parceria?'],['Vantagens','Quais as vantagens da parceria?'],['Cadastro','Como cadastro minha empresa?']];
+    if (/pousada|hospeda|onde ficar|pernoite/.test(text) || sources?.[0]?.category === 'hospedagem')
+      return [['No Centro','Quero uma pousada no Centro Histórico.'],['Com piscina','Procuro uma pousada com piscina.'],['Para casal','Quero uma pousada para casal.']];
+    if (/comer|restaurante|comida|cafe|almoc|janta/.test(text) || sources?.[0]?.category === 'gastronomia')
+      return [['Comida goiana','Onde posso provar comida goiana?'],['Cafés','Me indica um café no Centro?'],['Jantar','Onde jantar em Piri?']];
+    if (/cachoeir|natureza|trilha|passeio|roteiro|mirante/.test(text))
+      return [['Trilha leve','Me indica uma trilha leve em Piri?'],['Com crianças','Qual passeio combina com crianças?'],['Pôr do sol','Onde ver o pôr do sol em Piri?']];
+    if (/centro|cultura|igreja|historia|mascarado|cavalhada/.test(text))
+      return [['A pé','Quero um roteiro a pé pelo Centro.'],['Cavalhadas','Me conta sobre as Cavalhadas?'],['Artesanato','Onde encontro artesanato em Piri?']];
+    return [['Roteiro de um dia','Tenho um dia em Piri. O que fazer?'],['Cachoeiras','Que cachoeiras você indica?'],['Cultura','Me conta uma curiosidade sobre Piri?']];
+  }
+  suggest(initial);
+
   function https(value) {
     if (typeof value !== 'string' || value.length > 2048) return null;
     try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; } catch { return null; }
@@ -46,14 +103,28 @@
       state.followLatest = true;
     }
   }
-  scroll.addEventListener('scroll', () => { state.followLatest = scroll.scrollHeight - scroll.scrollTop - scroll.clientHeight < 80; }, { passive: true });
+  let lastTop=0;
+  scroll.addEventListener('scroll', () => {
+    const remaining=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight;
+    if(scroll.scrollTop < lastTop-1 && remaining>3)state.followLatest=false;
+    else if(remaining<=3)state.followLatest=true;
+    else if(remaining>80)state.followLatest=false;
+    lastTop=scroll.scrollTop;
+  }, {passive:true});
   function finishIntroduction() {
     clearTimeout(state.introductionTimer);
     state.introductionTimer = 0;
     if (state.introduction === 'done') return;
     state.introduction = 'done';
-    if (greeting) { greeting.hidden = false; greeting.classList.add('is-new'); }
-    suggestions.hidden = state.history.length > 0 || state.busy;
+    if (greeting) {
+      greeting.hidden = false;
+      greeting.classList.add('is-new');
+      if (!reducedMotion && greeting.querySelector('p')) {
+        state.welcome = new AbortController();
+        window.PiriaText?.(greeting.querySelector('p'),{signal:state.welcome.signal,speed:21});
+      }
+    }
+    suggestions.hidden = state.busy;
     controls();
     scrollToLatest();
   }
@@ -77,7 +148,7 @@
     chips.forEach(chip => { chip.disabled = locked; });
     messages.querySelectorAll('.assistant-other-partners').forEach(button => { button.disabled = locked; });
     retry.disabled = state.busy || Boolean(state.checking);
-    typing.hidden = !state.busy && state.introduction !== 'typing';
+    typing.hidden = state.writing || (!state.busy && state.introduction !== 'typing');
     form.setAttribute('aria-busy', String(state.busy));
     messages.setAttribute('aria-busy', String(state.busy || state.introduction === 'typing'));
     if (state.busy) status.textContent = 'A PirIA está preparando sua resposta…';
@@ -97,7 +168,7 @@
     const viewport = window.visualViewport;
     dialog.style.setProperty('--assistant-vh', (viewport?.height || window.innerHeight) + 'px');
     dialog.style.setProperty('--assistant-vtop', (viewport?.offsetTop || 0) + 'px');
-    scrollToLatest(document.activeElement === input);
+    scrollToLatest();
   }
   function scheduleViewport() { if (!state.viewportFrame) state.viewportFrame = requestAnimationFrame(syncViewport); }
   window.visualViewport?.addEventListener('resize', scheduleViewport, { passive: true });
@@ -138,6 +209,18 @@
     })();
     return state.checking;
   }
+  function presentation(text) {
+    // Only the fixed partner verification handoff has a dedicated action.
+    const signup = 'https://wa.me/556292188519?text=Quero%20ser%20parceiro';
+    if(text.includes(signup) && text.includes('WhatsApp por código')){
+      const intro = text.split(' Posso preparar o cadastro')[0].replace(signup,'').trim();
+      const action=node('a','assistant-booking-link','Iniciar cadastro no WhatsApp ↗');
+      action.href=signup;
+      action.target='_blank';action.rel='noopener noreferrer';
+      return {text:intro,action};
+    }
+    return {text};
+  }
   function bubble(role, text) {
     const article = node('article', 'assistant-message is-new assistant-message-' + (role === 'user' ? 'user' : 'piria'));
     if (role !== 'user') { const avatar = node('img', 'assistant-message-avatar'); avatar.src = portrait; avatar.alt = ''; avatar.width = 31; avatar.height = 31; article.append(avatar); }
@@ -149,7 +232,7 @@
     const heading=node('div','assistant-message-heading');heading.append(node('strong','',role==='user'?'Você':'PirIA'),timestamp);content.append(heading,body);
     article.append(content);
     messages.append(article);
-    return { article, content };
+    return { article, content, body };
   }
   function motorUrl(source){
     if((source?.isPartner!==true&&source?.booking?.trustedExternalCheckout!==true)||source.category!=='hospedagem'||source.booking?.confirmationMode!=='external_motor')return '';
@@ -165,8 +248,25 @@
     quote.append(source.booking?.testOnly?node('span','assistant-partner-label','Teste técnico de integração'):partnerBadge(),node('strong','assistant-quote-name',source.name),node('p','assistant-quote-period',date(availability.arrival)+' a '+date(availability.departure)));
     for(const rate of availability.rates){if(!Number.isSafeInteger(rate.totalCents)||rate.totalCents<1||rate.totalCents>100000000||typeof rate.roomName!=='string'||typeof rate.rateplanName!=='string')return '';const row=node('div','assistant-quote-rate');row.append(node('span','',rate.roomName.slice(0,160)),node('strong','',new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(rate.totalCents/100)),node('small','',rate.rateplanName.slice(0,160)+' · total da estadia'));quote.append(row);}
     if(!availability.rates.length)quote.append(node('p','','A consulta não retornou opções para este período.'));
-    quote.append(node('p','assistant-quote-notice','Consulta realizada às '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date(availability.checkedAt))+'. Valores e vagas podem mudar; confirme no motor oficial.'));
-    const action=node('a','assistant-booking-link','Continuar no motor de reservas');const destination=new URL(url);if(source.booking?.trustedExternalCheckout===true)for(const key of ['arrival','departure','adults','kids','ages'])destination.searchParams.set(key,Array.isArray(availability[key])?JSON.stringify(availability[key]):String(availability[key]));action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';quote.append(action);content.append(quote);return availability.businessId;
+    quote.append(node('p','assistant-quote-notice','Consulta das '+new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',hour:'2-digit',minute:'2-digit'}).format(new Date(availability.checkedAt))+'. Valores e vagas podem mudar.'));
+    if(availability.rates.length){
+      let destination=new URL(url);
+      // Only a validated quote may lead to the hotel's final reservation step.
+      const {arrival,departure,adults,kids,ages}=availability;
+      if(source.booking?.trustedExternalCheckout===true){
+        for(const key of ['arrival','departure','adults','kids','ages'])destination.searchParams.set(key,Array.isArray(availability[key])?JSON.stringify(availability[key]):String(availability[key]));
+      } else if(destination.hostname.endsWith('.artaxnet.com') && Number.isInteger(adults) && adults>0 && adults<=30 && Number.isInteger(kids) && kids>=0 && kids<=10 && Array.isArray(ages) && ages.length===kids && ages.every(age=>Number.isInteger(age)&&age>=0&&age<=17)){
+        destination=new URL('/search',destination);
+        for(const [key,value] of Object.entries({start:arrival,end:departure,adults,kids,pets:0}))destination.searchParams.set(key,String(value));
+        for(const age of ages)destination.searchParams.append('ages[]',String(age));
+      }
+      const action=node('a','assistant-booking-link','Conferir e finalizar com a pousada ↗');
+      action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';
+      action.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,'checkout_click'));
+      quote.append(action);
+    }
+    content.append(quote);
+    return availability.businessId;
   }
   function partnerBadge(){
     const badge=node('small','assistant-partner-label');const icon=node('span','assistant-partner-icon','★');icon.setAttribute('aria-hidden','true');badge.append(icon,node('span','','Parceiro PiriTur'));return badge;
@@ -176,28 +276,71 @@
     if(!photos.length)return;
     if(window.PiriPartnerGallery){const media=window.PiriPartnerGallery.create({name:source.name,photos});if(media)return {media};}
     const media=node('figure','assistant-place-media'),image=node('img','assistant-place-photo'),credit=node('figcaption','assistant-place-credit');image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.width=720;image.height=450;media.append(image,credit);
-    const gallery=node('details','assistant-place-gallery'),summary=node('summary','',photos.length===1?'Ver foto':'Ver as '+photos.length+' fotos'),strip=node('div','assistant-place-thumbs');strip.setAttribute('aria-label','Fotos de '+source.name);const zoom=node('a','assistant-place-zoom','Ampliar foto ↗');zoom.target='_blank';zoom.rel='noopener noreferrer';zoom.setAttribute('aria-label','Ampliar foto de '+source.name);let built=false;
-    const select=index=>{const photo=photos[index];media.hidden=false;image.src=https(photo.url);zoom.href=https(photo.url);image.alt=typeof photo.caption==='string'&&photo.caption.trim()?photo.caption.slice(0,240):source.name;credit.textContent=(photo.caption?photo.caption.slice(0,240)+' · ':'')+photo.attribution.slice(0,500);for(const button of strip.children)button.setAttribute('aria-pressed',String(Number(button.dataset.photoIndex)===index));};
+    const gallery=node('details','assistant-place-gallery'),summary=node('summary','',photos.length===1?'Ver foto':'Ver as '+photos.length+' fotos'),strip=node('div','assistant-place-thumbs');strip.setAttribute('aria-label','Fotos de '+source.name);const zoom=node('button','assistant-place-zoom','Ampliar foto');zoom.type='button';zoom.addEventListener('click',()=>media.classList.toggle('is-full'));zoom.setAttribute('aria-label','Ampliar foto de '+source.name);let built=false;
+    const select=index=>{const photo=photos[index];media.hidden=false;image.src=https(photo.url);image.alt=typeof photo.caption==='string'&&photo.caption.trim()?photo.caption.slice(0,240):source.name;credit.textContent=(photo.caption?photo.caption.slice(0,240)+' · ':'')+photo.attribution.slice(0,500);for(const button of strip.children)button.setAttribute('aria-pressed',String(Number(button.dataset.photoIndex)===index));};
     gallery.addEventListener('toggle',()=>{media.classList.toggle('is-expanded',gallery.open);if(!gallery.open||built)return;built=true;photos.forEach((photo,index)=>{const button=node('button','assistant-place-thumb');button.type='button';button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Ver foto '+(index+1)+' de '+source.name);button.setAttribute('aria-pressed',String(index===0));const thumb=node('img','');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.referrerPolicy='no-referrer';thumb.src=https(photo.url);button.append(thumb);button.addEventListener('click',()=>select(index));strip.append(button);});});
     image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip,zoom);select(0);return {media,gallery};
   }
-  function addSources(content, sources,quotedId='',question='') {
+  function addSources(content, sources,quotedId='') {
     if (!Array.isArray(sources)) return;
     const container=node('div','assistant-sources');let count=0;const seen=new Set();
     const sorted=[...sources].sort((a,b)=>Number(b?.isPartner===true)-Number(a?.isPartner===true));
     for(const source of sorted){
       if(count===3)break;if(!source||typeof source.id!=='string'||!/^[A-Za-z0-9_-]{1,128}$/.test(source.id)||typeof source.name!=='string'||!source.name.trim())continue;
-      const photos=sourcePhotos(source),quoted=source.id===quotedId;if(quoted&&!photos.length)continue;
-      const booking=quoted?'':motorUrl(source),profile=new URL('/explorar/',location.origin);profile.searchParams.set('q',source.name.slice(0,160));
-      const href=quoted?profile.href:booking||https(source.website)||https(source.mapsUrl)||(source.isPartner===true&&source.id.startsWith('tenant-')?profile.href:'');if(!href)continue;
-      if(seen.has(source.id||href))continue;seen.add(source.id||href);
-      const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':'')),gallery=addSourceGallery(card,source,photos),link=node('a','assistant-source');
-      link.href=href;link.target='_blank';link.rel='noopener noreferrer';link.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,href===profile.href?'profile_view':booking?'checkout_click':https(source.website)?'website_click':'map_click'));
-      const label=node('span','assistant-source-name',source.name.slice(0,160));if(source.isPartner===true)label.append(partnerBadge());
-      const logo=source.isPartner===true?window.PiriPartnerGallery?.logo(source):null;if(logo)link.append(logo);
-      link.append(label,node('small',booking?'assistant-source-booking':'',booking?'Reservar no site oficial':'Conhecer'));card.append(link);if(gallery)card.append(gallery.media);
-      if(typeof source.summary==='string'&&source.summary.trim())card.append(node('p','assistant-place-summary',source.summary.slice(0,190)));
-      if(gallery?.gallery)card.append(gallery.gallery);window.PiriaBooking?.render(source,card,{onSubmit:sendMessage,autoOpen:!quoted&&count===0&&/\b(reserv|pagar|pagamento|fechar|checkout)/i.test(question.normalize('NFD').replace(/\p{M}/gu,''))});container.append(card);count++;
+      const photos=sourcePhotos(source),quoted=source.id===quotedId;
+      if(quoted || seen.has(source.id))continue;
+      seen.add(source.id);
+      const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':''));
+      const gallery=addSourceGallery(card,source,photos);
+      const link=node('button','assistant-source'),panel=node('div','assistant-local-panel');
+      const name=source.name.slice(0,160);
+      link.type='button';
+      link.setAttribute('aria-expanded','false');
+      const label=node('span','assistant-source-name',name);
+      if(source.isPartner===true)label.append(partnerBadge());
+      const logo=source.isPartner===true?window.PiriPartnerGallery?.logo(source):null;
+      if(logo)link.append(logo);
+      const toggle=node('small','','Detalhes');
+      link.append(label,toggle);
+      panel.hidden=true;
+      if(typeof source.summary==='string'&&source.summary.trim())panel.append(node('p','assistant-local-summary',source.summary.slice(0,2400)));
+      if(typeof source.address==='string'&&source.address.trim())panel.append(node('p','assistant-local-address',source.address.slice(0,400)));
+      const actions=node('div','assistant-local-actions');
+      const prompts = [['Sobre o lugar','O que preciso saber sobre '+name+'?']];
+      if(sources.length>1)prompts.unshift(['Como chegar','Como chego em '+name+'?']);
+      if(photos.length && gallery?.media?.querySelector('.pg-open')){
+        const view=node('button','','Ver fotos');
+        view.type='button';
+        view.addEventListener('click',()=>gallery.media.querySelector('.pg-open').click());
+        actions.append(view);
+      }
+      for(const [text,request] of prompts){
+        const button=node('button','',text);
+        button.type='button';
+        button.addEventListener('click',()=>{
+          if(state.busy||input.value.trim()) { input.focus({preventScroll:true});return; }
+          sendMessage(request,{focusId:source.id});
+        });
+        actions.append(button);
+      }
+      panel.append(actions);
+      link.addEventListener('click',()=>{
+        panel.hidden=!panel.hidden;
+        link.setAttribute('aria-expanded',String(!panel.hidden));
+        toggle.textContent=panel.hidden?'Detalhes':'Fechar';
+        if(!panel.hidden){
+          window.PiriturMetrics?.record(source.id,'profile_view');
+          const root = scroll.getBoundingClientRect(), bounds = card.getBoundingClientRect();
+          const extra = Math.min(bounds.bottom-root.bottom+12, bounds.top-root.top-12);
+          if(extra>0)scroll.scrollBy?.({top:extra,behavior:reducedMotion?'instant':'smooth'});
+        }
+      });
+      card.append(link,panel);
+      if(gallery)card.append(gallery.media);
+      if(gallery?.gallery)card.append(gallery.gallery);
+      container.append(card);
+      count++;
+      window.PiriaBooking?.render(source,card,{onSubmit:value=>sendMessage(value,{focusId:source.id}),autoOpen:false});
     }
     if(count)content.append(container);
     if(count&&state.focusBusinessId){
@@ -218,7 +361,7 @@
     }
     if (container.children.length) content.append(container);
   }
-  async function sendMessage(value, { discoverPartners = false } = {}) {
+  async function sendMessage(value, { discoverPartners = false, focusId = state.focusBusinessId } = {}) {
     if (state.busy || state.available !== true) return;
     const message = String(value).trim();
     if (!message) { input.focus(); return; }
@@ -228,7 +371,8 @@
     state.busy = true;
     setNotice();
     suggestions.hidden = true;
-    let turn, responseAnchor;
+    state.welcome?.abort();
+    let turn, responseAnchor,previousTop=0;
     if (state.failed?.message === message) { turn = state.failed.turn; turn.article.classList.remove('is-failed'); }
     else turn = bubble('user', message);
     state.failed = null;
@@ -249,10 +393,16 @@
         if(labels[phase]&&activityText.textContent!==labels[phase])activityText.textContent=labels[phase];}}
       catch{}finally{if(!progressStopped)progressTimer=setTimeout(poll,1500);}
     };
+    function stopProgress(){
+      if(progressStopped)return;
+      progressStopped=true;
+      clearTimeout(progressTimer);clearInterval(elapsedTimer);
+      progressController.abort();activity.hidden=true;
+    }
     if(requestId)progressTimer=setTimeout(poll,600);
     try {
       const history = state.history.slice(-state.maxHistory).map(item => ({ role: item.role, content: item.content.slice(0, state.maxChars) }));
-      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(requestId?{requestId}:{}),...(state.focusBusinessId?{focusBusinessId:state.focusBusinessId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
+      const response = await fetch(endpoint, { method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json' }, credentials: 'same-origin', redirect: 'error', body: JSON.stringify({ message, history,...(requestId?{requestId}:{}),...(focusId?{focusBusinessId:focusId}:{}),...(discoverPartners?{discoverPartners:true}:{}) }), signal: controller.signal });
       const data = await response.json();
       if (!response.ok || typeof data.reply !== 'string' || !data.reply.trim()) {
         if (response.status === 503 || data.available === false) state.available = false;
@@ -265,25 +415,55 @@
       if(Object.hasOwn(data,'focusedBusinessId'))state.focusBusinessId=typeof data.focusedBusinessId==='string'&&data.sources?.some(source=>source.id===data.focusedBusinessId)?data.focusedBusinessId:'';
       else if(discoverPartners)state.focusBusinessId='';
       const visibleSources=state.focusBusinessId?(data.sources||[]).filter(source=>source.id===state.focusBusinessId):data.sources;
-      const answer = bubble('assistant', reply);
+      const answeredAt=performance.now();
+      stopProgress();
+      typing.hidden=true;
+      state.writing=true;
+      const visible = presentation(reply);
+      const answer = bubble('assistant', visible.text);
+      if(dialog.open && window.PiriaText && !reducedMotion){
+        const controller = new AbortController();
+        const skip=node('button','assistant-skip','Mostrar tudo');
+        skip.type='button';
+        skip.addEventListener('click',()=>controller.abort());
+        suggestions.textContent='';
+        suggestions.append(skip);
+        suggestions.hidden=false;
+        dialog.addEventListener('close',()=>controller.abort(),{once:true,signal:controller.signal});
+        await window.PiriaText(answer.body,{signal:controller.signal,step:()=>{
+          if(!dialog.open || !state.followLatest)return;
+          const gap=scroll.scrollHeight-scroll.scrollTop-scroll.clientHeight;
+          if(gap>0)scroll.scrollTop+=Math.max(1,gap*.28);
+        }});
+        controller.abort();
+      }
+      state.writing=false;
+      scrollToLatest();
+      previousTop=scroll.scrollTop;
+      if(visible.action)answer.content.append(visible.action);
       const quotedId=addAvailability(answer.content,data.availability,visibleSources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
-      addSources(answer.content, visibleSources,quotedId,message);
-      if(answer.content.querySelector('.assistant-place-card'))responseAnchor=answer.article;
+      addSources(answer.content, visibleSources,quotedId);
+      if(answer.content.querySelector('.assistant-place-card')||quotedId)responseAnchor=answer.article;
       for(const source of (visibleSources || [])) if(window.PiriturExperiences?.candidate(source)) {
         const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');
         experiences.append(summary); answer.content.append(experiences);
         experiences.addEventListener('toggle',()=>{if(experiences.open&&!experiences.dataset.loaded){experiences.dataset.loaded='true';window.PiriturExperiences.render({businessId:source.id,container:experiences});}});
       }
       addCitySources(answer.content, data.knowledgeSources);
-      const seconds=((performance.now()-beganAt)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
+      const seconds=((answeredAt-beganAt)/1000).toLocaleString('pt-BR',{maximumFractionDigits:1,minimumFractionDigits:1});
       const researchLabel=data.research?.status==='researched'&&data.research?.references>0?'Referências pesquisadas e registradas · ':data.research?.status==='reused'?'Referências recuperadas · ':'';
       answer.content.append(node('small','assistant-response-time',researchLabel+'Respondido em '+seconds+'s'));
       state.history = [...state.history, { role: 'user', content: message }, { role: 'assistant', content: reply.slice(0, state.maxChars) }].slice(-state.maxHistory);
+      suggest(nextSuggestions(message,visibleSources,quotedId), answer.content);
+      suggestions.hidden=false;
+      if (!quotedId && dialog.open && state.followLatest && visibleSources?.length===1 && /^(?:(?:quero|vamos|gostaria de|preciso) (?:fazer )?(?:uma? )?)?(?:reservar|reserva|consultar (?:outras )?datas)\b/i.test(message)) {
+        answer.content.querySelector('.assistant-inline-open')?.click();
+      }
       status.textContent = 'Qual é a sua próxima descoberta?';
       return true;
     } catch (error) {
       turn.article.classList.add('is-failed');
-      state.failed = { message, turn, discoverPartners };
+      state.failed = { message, turn, discoverPartners, focusId };
       input.value = message;
       fitInput();
       let text;
@@ -297,11 +477,13 @@
       return false;
     } finally {
       clearTimeout(timeout);
-      progressStopped=true;clearTimeout(progressTimer);clearInterval(elapsedTimer);progressController.abort();activity.hidden=true;
+      stopProgress();state.writing=false;
       state.busy = false;
       controls();
       if(responseAnchor&&dialog.open&&state.followLatest){
-        scroll.scrollTop=Math.max(0,scroll.scrollTop+responseAnchor.getBoundingClientRect().top-scroll.getBoundingClientRect().top-12);
+        const top = Math.max(previousTop,scroll.scrollTop+responseAnchor.getBoundingClientRect().top-scroll.getBoundingClientRect().top-12);
+        if(scroll.scrollTo)scroll.scrollTo({top,behavior:reducedMotion?'instant':'smooth'});
+        else scroll.scrollTop=top;
       }else scrollToLatest();
       // Do not pull a reader away from an older message or reopen their keyboard.
       if (dialog.open && state.available && document.activeElement === send) input.focus({ preventScroll: true });
@@ -327,10 +509,12 @@
   launcher.addEventListener('click', () => openConversation());
   dialog.addEventListener('piria:ask', async event => {
     const message = typeof event.detail?.message === 'string' ? event.detail.message.trim() : '';
-    if (!message || message.length > 1000 || state.busy) return;
+    if (!message || message.length > 1000) return;
+    if(state.busy || input.value.trim()) { openConversation(event.detail.opener); return; }
     const request = ++requestedQuestion;
     openConversation(event.detail.opener);
     input.value = message;
+    event.detail.onAccept?.();
     fitInput();
     controls();
     if (await availability() && dialog.open && request === requestedQuestion && input.value === message) sendMessage(message);
@@ -351,10 +535,10 @@
   form.addEventListener('submit', event => { event.preventDefault(); sendMessage(input.value); });
   input.addEventListener('input', () => { fitInput(); controls(); });
   input.addEventListener('keydown', event => { if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!send.disabled) sendMessage(input.value); } });
-  chips.forEach(chip => chip.addEventListener('click', () => sendMessage(chip.dataset.assistantQuestion)));
+  dialog.addEventListener('piria:open',event=>openConversation(event.detail?.opener));
   retry.addEventListener('click', () => {
     if (state.busy) return;
-    if (state.retryMode === 'message' && state.available) sendMessage(input.value || state.failed?.message || '', {discoverPartners:state.failed?.discoverPartners===true});
+    if (state.retryMode === 'message' && state.available) sendMessage(input.value || state.failed?.message || '', {discoverPartners:state.failed?.discoverPartners===true,focusId:state.failed?.focusId});
     else availability(true).then(() => { if (dialog.open && state.available) input.focus({ preventScroll: true }); });
   });
   // Keep the small mobile launcher clear of the primary invitation on the cover.

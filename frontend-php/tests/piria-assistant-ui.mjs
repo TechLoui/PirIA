@@ -169,7 +169,8 @@ test('closing during welcome or response never duplicates messages, loses text o
   h.requests[1].resolve({ reply: 'Vamos descobrir Piri.', sources: [] }); await settle();
   h.open(); await settle();
   assert.equal(h.elements.messages.children.length, 3);
-  assert.equal(h.elements.suggestions.hidden, true);
+  assert.equal(h.elements.suggestions.hidden, false);
+  assert.equal(h.elements.suggestions.children.length, 3);
   assert.equal(h.elements.typing.hidden, true);
 });
 
@@ -221,11 +222,20 @@ test('reviewed city references show source, expiry and correction ID as text wit
   assert.ok(!answer.textContent.includes('private-author-phone'));
 });
 
-test('partner cards offer the official booking engine without claiming vacancies from a capability flag',async()=>{
+test('partner names expand on the page without external navigation or claims of vacancy',async()=>{
   const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Pousada para casal');
   const url='https://pousada-vila-rica.artaxnet.com/';
   h.requests[1].resolve({reply:'Conheça a **Vila Rica**. Me diga as datas para consultar vagas.',sources:[{id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}}]});await settle();
-  const answer=h.elements.messages.children[2],link=answer.querySelector('.assistant-source');assert.equal(link.href,url);assert.match(link.textContent,/Parceiro PiriTur/);assert.match(link.textContent,/Reservar no site oficial/);assert.equal(answer.querySelectorAll('.assistant-quote').length,0);assert.equal(answer.querySelectorAll('.assistant-inline-strong').length,1);assert.doesNotMatch(answer.textContent,/\*\*/);
+  const answer=h.elements.messages.children[2],link=answer.querySelector('.assistant-source');assert.equal(link.href,undefined);assert.match(link.textContent,/Parceiro PiriTur/);assert.match(link.textContent,/Detalhes/);
+  const panel=answer.querySelector('.assistant-local-panel');
+  assert.equal(panel.hidden,true);
+  link.dispatch('click');
+  assert.equal(panel.hidden,false);
+  assert.match(panel.textContent,/Sobre o lugar/);
+  assert.match(h.elements.suggestions.textContent,/Como chegar/);
+  assert.equal(h.requests.length,2);
+  assert.match(h.elements.suggestions.textContent,/Quartos/);
+  assert.equal(answer.querySelectorAll('.assistant-quote').length,0);assert.equal(answer.querySelectorAll('.assistant-inline-strong').length,1);assert.doesNotMatch(answer.textContent,/\*\*/);
 });
 
 test('partners appear first with a gold marker and their approved gallery opens locally without another model request',async()=>{
@@ -251,8 +261,8 @@ test('a focused business hides competing cards and offers one search button whos
 test('a matched quote shows exact stay totals and its motor action; foreign or unmatched motor links never become booking buttons',async()=>{
   const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Vila Rica em dezembro');const url='https://pousada-vila-rica.artaxnet.com/';
   const source={id:'tenant-a',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};
-  h.requests[1].resolve({reply:'Uma opção para o período.',sources:[source],availability:{businessId:'tenant-a',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',checkedAt:'2026-12-04T15:00:00Z',reservationUrl:url,rates:[{roomName:'Suíte Jardim',rateplanName:'Básica',totalCents:150050}]}});await settle();
-  const answer=h.elements.messages.children[2],quote=answer.querySelector('.assistant-quote');assert.ok(quote);assert.match(quote.textContent,/11\/12\/2026 a 13\/12\/2026/);assert.match(quote.textContent,/1\.500,50/);assert.equal(quote.querySelector('.assistant-booking-link').href,url);assert.equal(answer.querySelectorAll('.assistant-source').length,0);
+  h.requests[1].resolve({reply:'Uma opção para o período.',sources:[source],availability:{businessId:'tenant-a',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',adults:2,kids:0,ages:[],checkedAt:'2026-12-04T15:00:00Z',reservationUrl:url,rates:[{roomName:'Suíte Jardim',rateplanName:'Básica',totalCents:150050}]}});await settle();
+  const answer=h.elements.messages.children[2],quote=answer.querySelector('.assistant-quote');assert.ok(quote);assert.match(quote.textContent,/11\/12\/2026 a 13\/12\/2026/);assert.match(quote.textContent,/1\.500,50/);assert.equal(quote.querySelector('.assistant-booking-link').href,url+'search?start=2026-12-11&end=2026-12-13&adults=2&kids=0&pets=0');assert.equal(answer.querySelectorAll('.assistant-source').length,0);
   h.submit('Outro local');h.requests[2].resolve({reply:'Confira o canal oficial.',sources:[{...source,id:'tenant-b',booking:{...source.booking,reservationUrl:'https://evil.example/book'}}],availability:{businessId:'tenant-b',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',checkedAt:'2026-12-04T15:00:00Z',reservationUrl:'https://evil.example/book',rates:[]}});await settle();
-  const bad=h.elements.messages.children[4];assert.equal(bad.querySelectorAll('.assistant-booking-link').length,0);assert.equal(bad.querySelectorAll('.assistant-quote').length,0);assert.equal(bad.querySelector('.assistant-source').href,url);assert.doesNotMatch(bad.textContent,/Reservar no site oficial/);
+  const bad=h.elements.messages.children[4];assert.equal(bad.querySelectorAll('.assistant-booking-link').length,0);assert.equal(bad.querySelectorAll('.assistant-quote').length,0);assert.equal(bad.querySelector('.assistant-source').href,undefined);assert.equal(bad.querySelectorAll('a').length,0);assert.doesNotMatch(bad.textContent,/Reservar no site oficial/);
 });

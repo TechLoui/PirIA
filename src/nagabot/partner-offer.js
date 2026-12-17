@@ -10,7 +10,7 @@ export function partnerEnrollmentIntent(raw){
  return /\b(?:quero|gostaria de|como (?:posso|faco para))\s+(?:me tornar|ser|virar)\s+(?:um |uma )?parceir[oa]\b|\b(?:quero|gostaria de|como posso|como faco para)\s+(?:cadastrar|divulgar|anunciar|incluir)\s+(?:meu|minha|o meu|a minha)\s+(?:negocio|empresa|pousada|hotel|restaurante|servico)\b|\bcomo (?:cadastro|divulgo|anuncio|incluo) (?:meu|minha) (?:negocio|empresa|pousada|hotel|restaurante|servico)\b|\bcomo (?:meu|minha) (?:negocio|empresa|pousada|hotel|restaurante) (?:pode )?(?:aparece|aparecer|entra|entrar)\b.*\b(?:piria|piritur|guia)\b|^\/parceria$/.test(text);
 }
 export function partnerOfferText({pricing=false}={}){
- const benefits='Seu negócio pode aparecer no guia do PiriTur e nas indicações da PirIA, com apresentação e fotos. Você recebe pedidos e pode conectar o atendimento; reservas dependem da integração disponível para seu negócio.';
+ const benefits='Posso mostrar suas fotos no guia do PiriTur e indicar seu negócio a quem procura o que você oferece. As reservas dependem da integração.';
  const price=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
- return benefits+(pricing?` A proposta inicial é ${price(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${price(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses.`:'')+' Depois da revisão, há 15 dias de teste, sem cobrança automática.';
+ return benefits+(pricing?` A proposta inicial é ${price(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${price(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses.`:'')+' Após a revisão, você tem 15 dias de teste, sem cobrança automática.';
 }

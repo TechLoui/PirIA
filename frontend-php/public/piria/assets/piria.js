@@ -13,7 +13,7 @@
   const next = document.getElementById('next-page');
   const menuButton = document.querySelector('.menu-toggle');
   const menu = document.getElementById('site-nav');
-  const header = document.querySelector('.site-header');
+  const header = document.querySelector('.guide-header') || document.querySelector('.site-header');
   const filters = [...document.querySelectorAll('[data-filter]')];
   const names = { hospedagem: 'Onde ficar', gastronomia: 'Onde comer', passeios: 'Natureza & experiências', compras: 'Arte & compras', servicos: 'Serviços' };
   const cache = new Map();
@@ -28,15 +28,10 @@
     if (typeof value !== 'string' || value.length > 2048) return null;
     try { const url = new URL(value); return url.protocol === 'https:' && !url.username && !url.password ? url.href : null; } catch { return null; }
   }
-  function externalLink(label, value) {
-    const href = safeUrl(value); if (!href) return null;
-    const link = element('a', 'button button-outline', label + ' ↗');
-    link.href = href; link.target = '_blank'; link.rel = 'noopener noreferrer'; return link;
-  }
   function closeMenu() { menu.classList.remove('is-open'); header.classList.remove('is-menu-open'); menuButton.setAttribute('aria-expanded', 'false'); menuButton.setAttribute('aria-label', 'Abrir menu'); }
   menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') !== 'true'; menu.classList.toggle('is-open', open); header.classList.toggle('is-menu-open', open); menuButton.setAttribute('aria-expanded', String(open)); menuButton.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu'); });
   menu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-  document.addEventListener('click', event => { if (!event.target.closest('.site-header')) closeMenu(); });
+  document.addEventListener('click', event => { if (!event.target.closest('.guide-header')) closeMenu(); });
   document.addEventListener('keydown', event => { if (event.key === 'Escape') closeMenu(); });
   matchMedia('(min-width: 1021px)').addEventListener('change', closeMenu);
   function setCategory(category) { state.category = Object.hasOwn(names, category) ? category : ''; filters.forEach(button => { const selected = button.dataset.filter === state.category; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); }); }
@@ -48,7 +43,7 @@
     dialog.scrollTop = 0; query.focus({ preventScroll: true }); load();
   }
   document.querySelectorAll('[data-explore]').forEach(button => button.addEventListener('click', () => openExplore(button.dataset.category || '', button, button.dataset.query || '')));
-  document.querySelectorAll('[data-open-piria]').forEach(button => button.addEventListener('click', () => document.getElementById('assistant-launcher')?.click()));
+  document.querySelectorAll('[data-open-piria]').forEach(button => button.addEventListener('click', () => document.getElementById('assistant-dialog')?.dispatchEvent(new CustomEvent('piria:open', {detail:{opener:button}}))));
   dialog.querySelector('.close-dialog').addEventListener('click', () => dialog.close());
   dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); dialog.close(); } });
   dialog.addEventListener('click', event => { if (event.target === dialog) { const box = dialog.getBoundingClientRect(); if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
@@ -121,14 +116,21 @@
     if (business.summary) detail.append(element('p', 'detail-description', business.summary));
     if (business.address) { const address = element('div', 'detail-address'); address.append(element('strong', '', 'Onde encontrar'), document.createTextNode(business.address)); detail.append(address); }
     const links = element('div', 'detail-links');
-    const contacts = [['Site oficial', business.website], ['Instagram', business.instagram]];
-    if (business.whatsapp) { const phone = business.whatsapp.replace(/\D/g, ''); if (/^\d{7,15}$/.test(phone)) contacts.push(['Conversar no WhatsApp', 'https://wa.me/' + phone]); }
-    let maps = safeUrl(business.mapsUrl);
-    if (!maps && Number.isFinite(business.location?.latitude) && Number.isFinite(business.location?.longitude)) maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(business.location.latitude + ',' + business.location.longitude);
-    if (!maps && business.address) maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(business.address + ', Pirenópolis GO');
-    if (maps) contacts.push(['Ver no mapa', maps]);
-    for (const [label, href] of contacts) { const link = externalLink(label, href); if (link) links.append(link); }
-    if (links.children.length) detail.append(links);
+    const ask = element('button','button button-blue','Perguntar à PirIA');
+    ask.type = 'button';
+    ask.addEventListener('click', () => {
+      dialog.close();
+      document.getElementById('assistant-dialog').dispatchEvent(new CustomEvent('piria:ask',{detail:{message:'Quero saber mais sobre ' + business.name, opener:state.opener}}));
+    });
+    links.append(ask);
+    detail.append(links);
+    const channels = [safeUrl(business.website),safeUrl(business.instagram)].filter(Boolean);
+    if (channels.length) {
+      const contacts = element('details', 'g-contacts');
+      contacts.append(element('summary', '', 'Canais do estabelecimento'));
+      for(const href of channels) contacts.append(element('p','',href));
+      detail.append(contacts);
+    }
     if (business.phone) detail.append(element('p', 'detail-phone', 'Contato informado: ' + business.phone));
     const approved = (business.photos || []).filter(photo => photo?.reviewStatus === 'approved' && photo.displayAllowed === true && photo.provider === 'official_website' && safeUrl(photo.url));
     const carousel=window.PiriPartnerGallery?.create({name:business.name,photos:approved});
@@ -138,7 +140,7 @@
       for (const photo of approved.slice(0, 6)) { const figure = element('figure'); const img = element('img'); img.src = safeUrl(photo.url); img.alt = photo.caption || business.name; img.loading = 'lazy'; img.decoding = 'async'; img.referrerPolicy = 'no-referrer'; img.addEventListener('error', () => figure.remove(), { once: true }); figure.append(img); if (photo.caption || photo.attribution) figure.append(element('figcaption', '', [photo.caption, photo.attribution].filter(Boolean).join(' · '))); gallery.append(figure); }
       detail.append(gallery);
     }
-    detail.append(element('p', 'detail-footer', 'Informações do catálogo do PiriTour. Confirme atendimento, condições e disponibilidade nos canais do estabelecimento. A consulta não confirma uma reserva.'));
+    detail.append(element('p', 'detail-footer', 'Catálogo do PiriTur. A consulta não confirma uma reserva.'));
     detailView.replaceChildren(back, detail); dialog.scrollTop = 0; back.focus({ preventScroll: true });
   }
 

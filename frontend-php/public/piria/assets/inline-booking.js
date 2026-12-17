@@ -12,7 +12,7 @@
   function guidedQuery(source,host,{autoOpen,onSubmit}){
     if(typeof onSubmit!=='function')return;
     const root=el('section','assistant-inline-booking assistant-stay-wizard'),toggle=el('button','assistant-inline-open','Consultar estadia por etapas'),body=el('div','assistant-inline-body');toggle.type='button';toggle.setAttribute('aria-expanded','false');body.hidden=true;root.append(toggle,body);host.append(root);
-    let stage='dates',stay={},busy=false,notice='',ageIndex=0;
+    let stage='dates',stay={},busy=false,notice='',ageIndex=0,flow;
     body.addEventListener('input',event=>{const n=event.target;if(['arrival','departure','adults','kids'].includes(n.name))stay[n.name]=n.value;else if(/^age\d+$/.test(n.name)){stay.ages||=[];stay.ages[Number(n.name.slice(3))]=n.value;}});
     const input=(form,label,name,type,value='')=>{const row=el('label','assistant-inline-field',label),n=el('input');n.name=name;n.type=type;n.value=value??'';n.required=true;n.disabled=busy;row.append(n);form.append(row);return n;};
     const back=(label,fn)=>{const b=el('button','assistant-inline-action assistant-inline-back',label);b.type='button';b.disabled=busy;b.addEventListener('click',fn);return b;};
@@ -34,10 +34,10 @@
         form.append(back('Revisar hóspedes',()=>{stage='guests';draw();}));
       }
       const submit=el('button','assistant-inline-action',busy?'Consultando…':stage==='review'?'Consultar vagas e valores':'Continuar');submit.type='submit';submit.disabled=busy;form.append(submit);body.append(form);
-      form.addEventListener('submit',async event=>{event.preventDefault();if(busy||!form.reportValidity())return;notice='';if(save){save();draw();return;}busy=true;draw();try{const text='Consultar disponibilidade em '+source.name+'. Entrada: '+stay.arrival+'. Saída: '+stay.departure+'. Adultos: '+stay.adults+'. Crianças: '+stay.kids+'. Idades das crianças: '+(stay.kids?stay.ages.join(', '):'nenhuma criança')+'.';if(await onSubmit(text)===false)throw Error('Aguarde a resposta atual e tente consultar novamente.');stage='sent';}catch(e){notice=e.message;}finally{busy=false;draw();}});
+      form.addEventListener('submit',async event=>{event.preventDefault();if(busy||!form.reportValidity())return;notice='';if(save){save();draw();return;}busy=true;draw();try{const text='Consultar disponibilidade em '+source.name+'. Entrada: '+stay.arrival+'. Saída: '+stay.departure+'. Adultos: '+stay.adults+'. Crianças: '+stay.kids+'. Idades das crianças: '+(stay.kids?stay.ages.join(', '):'nenhuma criança')+'.';if(await onSubmit(text)===false)throw Error('Aguarde a resposta atual e tente consultar novamente.');stage='sent';flow?.close();}catch(e){notice=e.message;}finally{busy=false;draw();}});
       if(notice){const p=el('p','assistant-inline-error',notice);p.setAttribute('role','status');body.append(p);}
     }
-    toggle.addEventListener('click',()=>{body.hidden=false;toggle.setAttribute('aria-expanded','true');draw();window.PiriaFlow?.open({content:root,title:source.name,subtitle:'Consulta de estadia',onClose:()=>{body.hidden=true;toggle.setAttribute('aria-expanded','false');}});});if(autoOpen)toggle.click();
+    toggle.addEventListener('click',()=>{body.hidden=false;toggle.setAttribute('aria-expanded','true');draw();flow=window.PiriaFlow?.open({content:root,title:source.name,subtitle:'Consulta de estadia',onClose:()=>{body.hidden=true;toggle.setAttribute('aria-expanded','false');}});});if(autoOpen)toggle.click();
   }
   function render(source,host,{autoOpen=false,onSubmit}={}){
     if(!candidate(source))return;
