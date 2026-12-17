@@ -96,14 +96,14 @@
     {
       "id": "city-jarbas-jayme", "title": "Jarbas Jayme, memória e famílias pirenopolinas",
       "keywords": ["Jarbas Jayme", "Jarbas Jaime", "famílias tradicionais", "Famílias Pirenopolinas", "Esboço Histórico", "genealogia", "historiador", "livros"],
-      "content": "Jarbas Jayme (1895–1968), nascido na Fazenda Água Limpa, foi professor, jornalista, genealogista e historiador. Entre seus trabalhos estão Esboço Histórico de Pirenópolis e Famílias Pirenopolinas, esta organizada em cinco volumes. A biografia informa que foi prefeito de Palmeiras de Goiás; isso não o torna prefeito de Pirenópolis. Seu estudo é uma referência para pesquisar famílias, não autorização para inventar parentescos ou classificar moradores atuais como mais tradicionais que outros.",
-      "source": "Pirenópolis.tur.br — biografia de Jarbas Jayme, baseada em José Sizenando Jayme: https://pirenopolis.tur.br/cultura/biografias/jarbas-jayme", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+      "content": "Jarbas Jayme nasceu em Pirenópolis em 1895 e escreveu sobre a memória local. Entre as obras citadas estão Famílias Pirenopolinas e Cinco Vultos Meiapontenses. A referência não confirma o parentesco de moradores atuais.",
+      "source": "Iphan · A Escrita do Folclore em Goiás, nota 85 — https://portal.iphan.gov.br/uploads/ckfinder/arquivos/A%20Escrita%20do%20Folclore%20em%20Goi%C3%A1s_.pdf#page=135", "checkedAt": "2026-12-17", "validUntil": "2027-12-13"
     },
     {
       "id": "city-bibliografia-esboco", "title": "Esboço Histórico de Pirenópolis: referência bibliográfica",
-      "keywords": ["Esboço Histórico de Pirenópolis", "livro de Pirenópolis", "Jarbas Jayme", "1971", "bibliografia", "ler livro"],
-      "content": "Esboço Histórico de Pirenópolis, de Jarbas Jayme, foi publicado pela Universidade Federal de Goiás em 1971, em dois volumes. Esta base registra a referência bibliográfica e sínteses de outras fontes consultadas; não contém a transcrição integral da obra. Um detalhe ou árvore genealógica do livro exige localizar e conferir a passagem correspondente.",
-      "source": "Pirenópolis.tur.br — História e bibliografia: https://pirenopolis.tur.br/cultura/historia", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
+      "keywords": ["Esboço Histórico de Pirenópolis", "livro de Pirenópolis", "Jarbas Jayme", "bibliografia", "ler livro"],
+      "content": "Goiás Turismo cita Esboço Histórico de Pirenópolis, de Jarbas Jayme, ao tratar das festas e Cavalhadas. A referência não contém a transcrição integral da obra.",
+      "source": "Goiás Turismo · Circuito Cavalhadas — https://goias.gov.br/turismo/governo-de-goias-lanca-circuito-cavalhadas-2/", "checkedAt": "2026-12-17", "validUntil": "2027-12-13"
     },
     {
       "id": "city-bibliografia-guia", "title": "Guia sentimental da cidade de Pirenópolis",
@@ -137,15 +137,9 @@
     },
     {
       "id": "city-joias-prata", "title": "Joias artesanais em prata: Indicação de Procedência",
-      "keywords": ["joias em prata", "joias de prata", "prata", "artesanato", "indicação geográfica", "indicação de procedência", "2019", "INPI"],
+      "keywords": ["joias em prata", "joias de prata", "prata", "artesanato", "indicação geográfica", "indicação de procedência", "2019", "INPI", "ourivesaria", "joalheria"],
       "content": "O INPI concedeu a Pirenópolis uma Indicação de Procedência para joias artesanais em prata em 9 de julho de 2019, registro BR402017000008-3. Essa certificação se refere ao produto e à sua origem conforme o registro; não significa que toda loja ou qualquer peça vendida na cidade tenha o selo.",
       "source": "INPI — ficha técnica da IG Pirenópolis: https://www.gov.br/inpi/pt-br/servicos/indicacoes-geograficas/arquivos/fichas-tecnicas-de-indicacoes-geograficas/Pirenpolis.pdf", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
-    },
-    {
-      "id": "city-ourivesaria", "title": "Ourivesaria e artesãos da prata",
-      "keywords": ["ourivesaria", "artesãos", "prata", "joalheria", "1970", "hippies"],
-      "content": "O Sebrae Goiás relaciona a formação do polo de joias em prata à chegada de artesãos na década de 1970, que compartilharam o ofício com moradores da região. É uma história de produção artesanal e transmissão de saberes; não deve ser confundida com extração de prata no município.",
-      "source": "Agência Sebrae Goiás — joias de prata de Pirenópolis: https://go.agenciasebrae.com.br/cultura-empreendedora/acafrao-da-regiao-de-mara-rosa-e-joias-de-prata-de-pirenopolis-ganham-destaque-durante-evento-em-gramado/", "checkedAt": "2026-12-13", "validUntil": "2027-12-13"
     },
     {
       "id": "city-ibge-populacao", "title": "População, território e gentílico",

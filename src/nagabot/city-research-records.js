@@ -1,4 +1,5 @@
 import { randomUUID } from 'node:crypto';
+import { officialPage } from './city-source-http.js';
 import { failure } from './policy.js';
 
 const copy = value => value == null ? null : structuredClone(value);
@@ -8,12 +9,13 @@ const iso = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2
 const string = (value, max) => typeof value === 'string' && value.length <= max && !/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value);
 const keys = (value, allowed) => value && Object.getPrototypeOf(value) === Object.prototype && Object.keys(value).every(key => allowed.includes(key));
 const recordKeys = ['id','topic','terms','status','facts','checkedAt','expiresAt','revision','reviewedAt','reviewedBy','reviewNote'];
+// Legacy secondary sources remain readable for admin audit and revocation only.
 export function cityResearchRecord(value, id = value?.id) {
   if (!validId(id) || !keys(value, recordKeys) || value.id !== id || !string(value.topic, 180) || !value.topic || !['active','empty','unavailable','revoked'].includes(value.status) || !Array.isArray(value.facts) || value.facts.length > 3 || !iso(value.checkedAt) || !iso(value.expiresAt) || value.expiresAt <= value.checkedAt || !/^[a-f0-9-]{36}$/.test(value.revision) || value.status === 'active' && !value.facts.length) throw fail();
   for (const fact of value.facts) {
     if (!keys(fact, ['id','title','excerpt','url','sourceKind','sourceVersion','sourceNote']) || !new RegExp('^city-web-' + id + '-[a-f0-9]{12}-[0-2]$').test(fact.id) || !string(fact.title, 180) || !fact.title || !string(fact.excerpt, 1400) || !fact.excerpt || !string(fact.url, 350) || !['institutional','encyclopedia'].includes(fact.sourceKind) || !string(fact.sourceVersion, 100) || fact.sourceNote!==undefined&&!string(fact.sourceNote,350)) throw fail();
     let url; try { url = new URL(fact.url); } catch { throw fail(); }
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash || url.search && !(url.hostname === 'pt.wikipedia.org' && /^\?oldid=\d+$/.test(url.search)) || !(fact.sourceKind === 'institutional' && url.hostname === 'pirenopolis.go.gov.br' || fact.sourceKind === 'encyclopedia' && url.hostname === 'pt.wikipedia.org' && url.pathname.startsWith('/w/index.php'))) throw fail();
+    if (url.protocol !== 'https:' || url.username || url.password || url.port || url.hash || url.search && !(url.hostname === 'pt.wikipedia.org' && /^\?oldid=\d+$/.test(url.search)) || !(fact.sourceKind === 'institutional' && officialPage(fact.url) || fact.sourceKind === 'encyclopedia' && url.hostname === 'pt.wikipedia.org' && url.pathname.startsWith('/w/index.php'))) throw fail();
   }
   if (value.reviewedAt !== undefined && (!iso(value.reviewedAt) || !string(value.reviewedBy, 128) || !value.reviewedBy || !string(value.reviewNote, 500))) throw fail();
   if (new Set(value.facts.map(fact => fact.id)).size !== value.facts.length) throw fail();

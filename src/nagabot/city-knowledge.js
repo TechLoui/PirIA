@@ -6,6 +6,18 @@ const stop = new Set('a as ao aos com como da das de do dos e em eu me na nas no
 const terms = value => [...new Set(fold(value).split(' ').filter(word => word.length >= 3 && !stop.has(word)))];
 const day = timestamp => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(timestamp));
 const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
+// City material must cite identifiable public institutions. A volunteer's
+// approval alone does not establish official provenance.
+const institutions=new Set(['pirenopolis.go.gov.br','pirenopolis.go.leg.br','turismo.pirenopolis.go.gov.br','acervo.bn.gov.br','www.gov.br','portal.iphan.gov.br','www.tjgo.jus.br','sme.goiania.go.gov.br','goias.gov.br','www.ibge.gov.br']);
+export function officialReference(value){
+  const links=String(value||'').match(/https?:\/\/[^\s]+/gi)||[];
+  return links.length>0&&links.every(link=>{
+    try {
+      const url=new URL(link);
+      return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&institutions.has(url.hostname)&&url.pathname!=='/';
+    } catch {return false;}
+  });
+}
 const project = ({ id, title, content, source, validUntil }) => ({ id, title, content, source, validUntil });
 
 /** Editorial references, freshly approved ambassador contributions and bounded
@@ -17,15 +29,16 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
     if (!row || !/^city-[a-z0-9-]{1,100}$/.test(row.id) || ids.has(row.id) || typeof row.title !== 'string' || !row.title || typeof row.content !== 'string' || !row.content || row.content.length > 3000 || !Array.isArray(row.keywords) || row.keywords.some(word => typeof word !== 'string' || !word.trim()) || typeof row.source !== 'string' || row.source.length > 500 || !row.source.includes('https://') || !validDate(row.checkedAt) || !validDate(row.validUntil) || row.checkedAt > row.validUntil) throw new Error('CITY_KNOWLEDGE_INVALID');
     ids.add(row.id);
   }
-  const references = structuredClone(records);
+  const references = structuredClone(records.filter(row=>officialReference(row.source)));
   return {
-    ...(research?.available ? { research: raw => research.research(raw), needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
+    ...(research?.available ? { chamberGuide:research.chamberGuide, research: raw => research.research(raw), needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
     async publicKnowledge({ query = '', limit = 4 } = {}) {
       if (typeof query !== 'string' || query.length > 1000 || !Number.isInteger(limit) || limit < 1 || limit > 4) throw new Error('CITY_KNOWLEDGE_INPUT_INVALID');
       const today = day(now()), queryFold = fold(query), words = terms(query);
       // Every call re-reads approval, revocation and expiry from the owning store.
-      const contributed = typeof ambassadors?.publicKnowledge === 'function' ? await ambassadors.publicKnowledge({ query, limit, now: now() }) : [];
-      if (!Array.isArray(contributed) || contributed.length > limit) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
+      const submissions = typeof ambassadors?.publicKnowledge === 'function' ? await ambassadors.publicKnowledge({ query, limit, now: now() }) : [];
+      if (!Array.isArray(submissions) || submissions.length > limit) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
+      const contributed=submissions.filter(row=>officialReference(row.source));
       const learned = typeof research?.publicKnowledge === 'function' ? await research.publicKnowledge({query,limit:Math.min(2,limit)}) : [];
       if (!Array.isArray(learned) || learned.length > Math.min(2,limit)) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
       const generic = /\b(?:historia|origem|cultura|curiosidades|tradicoes)\b/.test(queryFold) && /\b(?:piri|pirenopolis|cidade)\b/.test(queryFold);

@@ -52,6 +52,16 @@ function kindFor(url, record) {
   return 'unqualified';
 }
 
+// Automated research accepts only a registered first-party channel or an
+// institutional public page. A directory entry is not the merchant's website.
+export function officialCatalogueUrl(value,record){
+  try {
+    const url=checkedUrl(value);
+    if([...independentHosts].some(host=>hostOf(url)===host||hostOf(url).endsWith('.'+host)))return false;
+    return ['official','institutional'].includes(kindFor(url,record));
+  } catch { return false; }
+}
+
 function inspectionKind(url, record, candidateWebsite) {
   const host = hostOf(url);
   if (candidateWebsite && (host.endsWith('.gov.br') || independentHosts.has(host))) return kindFor(url, { ...record, website: '', instagram: '' });
@@ -280,6 +290,7 @@ export async function checkCatalogueSource(record, source, { fetchImpl = default
       let url = checkedUrl(original);
       for (let redirects = 0; redirects <= 2; redirects++) {
         const kind = inspectionKind(url, record, source?.candidateWebsite === true);
+        if (source?.officialOnly && !officialCatalogueUrl(url.href,record))return {...result,errorCode:'SOURCE_NOT_OFFICIAL'};
         if (kind === 'unqualified') return { ...result, url: url.href, errorCode: 'SOURCE_NOT_INDIVIDUAL_OR_TRUSTED' };
         const rawAddresses = await resolveHost(url.hostname);
         const addresses = (Array.isArray(rawAddresses) ? rawAddresses : [rawAddresses]).map(item => typeof item === 'string' ? { address: item, family: isIP(item) } : item);

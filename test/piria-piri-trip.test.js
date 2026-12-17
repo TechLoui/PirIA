@@ -31,7 +31,7 @@ test('a stop must match the need and take a bounded extra time on real roads',()
 });
 test('tax service links and city counts are sourced directly, without commercial suggestions, personal data or hallucinated rates',async()=>{
  const chat=createConfiguredPublicChat({env:{},now:()=>Date.parse('2026-12-17')});
- for(const [message,re] of [['Quanto de ISS pago na pousada?',/search-debit/],['IPTU de Piri',/emiteiptu/],['alvará de casa de temporada',/formularios-para-servidor/],['Emitir nota fiscal',/portalservicos/],['CND municipal',/certidaonegativa/],['Quantos estabelecimentos com CNPJ ativo em Piri?',/3\.870/]]){
+ for(const [message,re] of [['Quanto de ISS pago na pousada?',/search-debit/],['IPTU de Piri',/emiteiptu/],['alvará de casa de temporada',/formularios-para-servidor/],['Emitir nota fiscal',/portalservicos/],['CND municipal',/certidaonegativa/],['Quantos estabelecimentos com CNPJ ativo em Piri?',/não confirmei.*Receita Federal/]]){
   const r=await chat.chat({message});assert.match(r.reply,re);assert.ok(r.knowledgeSources.length);assert.deepEqual(r.sources,[]);assert.doesNotMatch(r.reply,/\d%/);
  }
  assert.equal(municipalReply('Quanto custa a diária?',Date.now()),null);

@@ -18,7 +18,7 @@ function sourceFixture({repository=createMemoryRepository(),clock=now}={}){
   const reads=[];
   const readJson=async value=>{
     const url=new URL(value);reads.push(url);
-    if(url.hostname==='pt.wikipedia.org')return {query:{pages:[]}};
+    if(url.hostname==='pirenopolis.go.leg.br')return [];
     if(url.pathname.endsWith('/search'))return [{id:10,title:'Joaquim Alves de Oliveira',url:'https://pirenopolis.go.gov.br/joaquim-alves/',_links:{self:[{href:'https://pirenopolis.go.gov.br/wp-json/wp/v2/pages/10'}]}}];
     return {id:10,title:{rendered:'Joaquim Alves de Oliveira'},content:{rendered:'<p>Joaquim Alves de Oliveira foi um comerciante da antiga Meia Ponte, hoje Pirenópolis, e ficou conhecido pela atividade econômica na região.</p><p>Esta é uma página pública institucional para o teste isolado.</p>'},link:'https://pirenopolis.go.gov.br/joaquim-alves/',modified:'2026-10-01T12:00:00'};
   };
@@ -64,9 +64,17 @@ test('search snippets, a different date or mayor and untrusted self links cannot
   }});
   assert.deepEqual((await research.research({query:'Quem foi o primeiro prefeito de Pirenópolis?'})).facts,[]);assert.equal(unsafe,0);
 });
-test('encyclopedia extracts are local, attributed, versioned and expire within a day',async()=>{
-  const research=createCityResearch({repository:createMemoryRepository(),now,readJson:async value=>new URL(value).hostname==='pt.wikipedia.org'?{query:{pages:[{ns:0,title:'Joaquim Alves de Oliveira',extract:'Joaquim Alves de Oliveira nasceu na região de Meia Ponte, atual Pirenópolis. Foi um comerciante e personagem da história local.',revisions:[{revid:1234}]}]}}:[]});
-  const result=await research.research({query:question});assert.equal(result.facts.length,1);assert.match(result.facts[0].source,/Wikipédia · fonte secundária/);assert.match(result.facts[0].source,/oldid=1234/);assert.equal(Date.parse(result.facts[0].expiresAt)-now(),86400000);
+test('secondary sources are never requested and legacy excerpts cannot be reused or revalidated',async()=>{
+  const {repository,reads,research}=sourceFixture(),topic=cityResearchTopic(question);
+  const legacy={id:'city-web-'+topic.id+'-abcdef123456-0',sourceKind:'encyclopedia',url:'https://pt.wikipedia.org/w/index.php?oldid=1234',title:'Joaquim Alves de Oliveira',excerpt:'Um texto arquivado da Wikipédia sobre Joaquim Alves de Oliveira em Pirenópolis.',sourceVersion:'1234'};
+  await repository.updateCityResearchRecord(topic.id,()=>({id:topic.id,topic:topic.topic,terms:topic.words,revision:'11111111-aaaa-aaaa-aaaa-111111111111',status:'active',facts:[legacy],checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+86400000).toISOString()}));
+  assert.deepEqual(await research.publicKnowledge({query:question}),[]);
+  assert.equal(await research.current([legacy.id]),false);
+  const refreshed=await research.research({query:question});
+  assert.equal(refreshed.status,'researched');assert.equal(refreshed.facts.length,1);
+  assert.match(refreshed.facts[0].source,/Prefeitura/);
+  assert.ok(reads.every(url=>['pirenopolis.go.gov.br','pirenopolis.go.leg.br'].includes(url.hostname)));
+  await assert.rejects(readCitySourceJson('https://pt.wikipedia.org/w/api.php',{resolveHost:()=>assert.fail('no DNS')}));
 });
 test('chronological contradictions are marked and the impossible century is omitted, not promoted as learned truth',()=>{
   const museum={title:'Museu da Família Pompeu',excerpt:'O museu fica num casarão do século XVII, construído pelo comendador Joaquim Alves de Oliveira. Tem acervo histórico.',url:'https://pirenopolis.go.gov.br/museu/'};
@@ -130,4 +138,12 @@ test('research administration requires persisted superadmin identity and origin;
   assert.equal((await call(path,{method:'POST',body,origin:'https://evil.example'})).status,403);
   assert.equal((await call(path,{method:'POST',body})).status,200);assert.deepEqual(await f.research.publicKnowledge({query:question}),[]);
   assert.equal((await call(endpoint+'/ingest',{method:'POST',body:{content:'inventado'}})).status,404);
+});
+
+test('when neither authority confirms a city question the model cannot supply its own answer',async()=>{
+  const research=createCityResearch({repository:createMemoryRepository(),now,readJson:async()=>[]});
+  const chat=chatFixture({knowledge:createCityKnowledge({research,now,records:[]}),fetchImpl:async()=>assert.fail('no unsupported generation')});
+  const result=await chat.chat({message:question,requestId:'missing-official-source'});
+  assert.match(result.reply,/Não consegui confirmar.*fonte oficial/);
+  assert.equal(result.research.references,0);assert.deepEqual(result.sources,[]);
 });

@@ -4,7 +4,7 @@ import {createCityKnowledge} from '../src/nagabot/city-knowledge.js';
 import {cityReferenceIntent} from '../src/nagabot/city-reference-intent.js';
 import {createConfiguredPublicChat} from '../src/nagabot/public-chat.js';
 import {createMemoryPublicChatBudget} from '../src/nagabot/public-chat-budget.js';
-const now=()=>Date.parse('2026-12-13T18:00:00Z');
+const now=()=>Date.parse('2026-12-17T18:00:00Z');
 
 test('city references retrieve researched topics without turning unrelated businesses or generic words into history',async()=>{
   const library=createCityKnowledge({now});
@@ -19,7 +19,9 @@ test('city references retrieve researched topics without turning unrelated busin
 test('temporal references expire independently and ambassador approval is re-read each turn',async()=>{
   let clock=now(),reads=0,approved=true;
   const library=createCityKnowledge({now:()=>clock,ambassadors:{publicKnowledge:async()=>{reads++;return approved?[{id:'local-contribution',title:'Relato público',content:'Uma contribuição revisada.',source:'Organização local',validUntil:'2026-12-31'}]:[];}}});
-  assert.ok((await library.publicKnowledge({query:'prefeito'})).some(row=>row.id==='city-prefeito-atual'));
+  const first=await library.publicKnowledge({query:'prefeito'});
+  assert.ok(first.some(row=>row.id==='city-prefeito-atual'));
+  assert.ok(!first.some(row=>row.id==='local-contribution'),'approval without official source is not evidence');
   approved=false;assert.ok(!(await library.publicKnowledge({query:'prefeito'})).some(row=>row.id==='local-contribution'));assert.equal(reads,2);
   clock=Date.parse('2026-12-21T12:00:00Z');assert.ok(!(await library.publicKnowledge({query:'prefeito'})).some(row=>row.id==='city-prefeito-atual'));
   assert.ok((await library.publicKnowledge({query:'Cavalhadas'})).some(row=>row.id==='city-cavalhadas'));

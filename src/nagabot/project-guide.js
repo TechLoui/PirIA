@@ -23,7 +23,7 @@ const answers = {
   details:'Para apresentar bem seu negócio, uso descrição, fotos autorizadas, horários, localização, preços de referência e regras de atendimento. O cadastro passa por revisão. Para começar, diga “Quero ser parceiro”.',
   guest:'Com as datas e o número de hóspedes, consulto as opções disponíveis quando a pousada tem essa conexão. Se a finalização for externa, encaminho a consulta com os dados que o sistema aceita. Só a confirmação do estabelecimento conclui a reserva.',
   feedback:'Com a reserva confirmada no painel e autorização do cliente, envio um convite pelo WhatsApp a partir das 10h do dia seguinte à saída. A equipe vê a nota de 1 a 5 e o comentário em Reservas. A avaliação é privada.',
-  sources:'Uso informações revisadas dos parceiros, referências sobre Pirenópolis e consultas a sistemas conectados. Quando falta um detalhe da cidade, posso buscar fontes públicas. Se não conseguir confirmar, aviso. Você pode enviar informações para revisão pelo WhatsApp da PirIA com /contribuir.',
+  sources:'Uso informações revisadas dos parceiros, referências sobre Pirenópolis e consultas a sistemas conectados. Para pesquisar a cidade, consulto os portais oficiais da Prefeitura e da Câmara de Pirenópolis. Se não conseguir confirmar, aviso. Você pode enviar informações para revisão pelo WhatsApp da PirIA com /contribuir.',
 };
 const brand = /\b(?:piria|piri ia|piritur|piri tur|projeto piria|projeto piritur)\b/;
 const owner = /\b(?:tenho|gerencio|administro|sou (?:don[ao]|proprietari[oa]|responsavel|gerente|empresari[oa]|comerciante))\b.{0,40}\b(?:loja|empresa|pousada|hotel|negocio|comercio|restaurante|bar|cafeteria|agencia|hostel|chale)\b/;

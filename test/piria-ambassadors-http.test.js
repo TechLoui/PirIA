@@ -31,7 +31,7 @@ test('authenticated admin routes, trusted WhatsApp drafts and grounded public ch
   assert.equal((await request(admin + '/receive', { method: 'POST', data: { phone: raw.phone, text: '/contribuir', authenticated: true } })).status, 404);
   const until = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
   let counter = 0;
-  for (const text of ['/contribuir', 'Atividade cultural experimental', 'Informação pública de uma atividade cultural fictícia.', 'Comunicado público fictício da organização', until, '/enviar']) await ambassadors.receiveTrusted({ phone: saved.data.ambassador.phone, id: 'http-event-' + counter++, text, authenticated: true });
+  for (const text of ['/contribuir', 'Atividade cultural experimental', 'Informação pública de uma atividade cultural fictícia.', 'https://pirenopolis.go.leg.br/atividade-ficticia-de-teste/', until, '/enviar']) await ambassadors.receiveTrusted({ phone: saved.data.ambassador.phone, id: 'http-event-' + counter++, text, authenticated: true });
   const pending = (await request(admin)).data.contributions.find(row => row.status === 'pending'); assert.ok(pending);
   const chat = () => request('/api/piria/chat', { user: null, method: 'POST', data: { message: 'Atividade cultural experimental' } });
   assert.equal((await chat()).status, 200); assert.ok(!prompts.at(-1).includes('Informação pública de uma atividade'));

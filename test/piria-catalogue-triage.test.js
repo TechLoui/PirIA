@@ -383,3 +383,12 @@ test('expired or future source evidence cannot enrich a draft before its approva
   }
   assert.deepEqual(record, before);
 });
+
+test('automatic city research skips third-party directories and provisional website hints', async () => {
+  const source={url:'https://piri.com.br/pousada/serra',title:'Diretório',checkedAt:'2026-12-02'};
+  const h=await fixture([draft('serra',{website:'',sources:[source]}),draft('parque')],{
+    networkEnabled:true,loadWebsiteHints:async()=>new Map([['serra',['https://serra-candidata.com.br/']]])
+  });
+  await h.service.runDue('admin');await h.service.waitForIdle();
+  assert.deepEqual(h.calls,[{id:'parque',url:'https://parque.com.br/'}]);
+});

@@ -1,0 +1,72 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createChamberGuide} from '../src/nagabot/city-chamber.js';
+import {createCityResearch} from '../src/nagabot/city-research.js';
+import {createCityKnowledge,officialReference} from '../src/nagabot/city-knowledge.js';
+import {createConfiguredPublicChat} from '../src/nagabot/public-chat.js';
+import {createMemoryRepository} from '../src/nagabot/repository.js';
+import {camara,prefeitura} from '../src/nagabot/city-source-http.js';
+import {checkCatalogueSource} from '../src/nagabot/catalogue-evidence.js';
+
+const member=(role,name)=>'<div class="membro"><div class="info"><p>'+role+'</p><h6>'+name+'</h6></div></div>';
+const now=()=>Date.parse('2026-12-17T15:00:00Z');
+test('official council roster and board use fixed endpoints, share a bounded cache and never infer history',async()=>{
+  let reads=0,clock=now();
+  const chamberGuide=createChamberGuide({now:()=>clock,readBoard:async()=>{
+    reads++;return member('Presidente','Pessoa Um')+member('Vice-Presidente','Pessoa Dois');
+  },readJson:async url=>{
+    reads++;assert.equal(url,camara+'/wp-json/wp/v2/vereador?per_page=50&_fields=title,link');
+    return ['Pessoa Dois','Pessoa Um'].map((name,i)=>({title:{rendered:name},link:camara+'/vereador/pessoa-'+i+'/'}));
+  }});
+  const chat=createConfiguredPublicChat({env:{},knowledge:{chamberGuide},now});
+  const president=await chat.chat({message:'Quem preside a Câmara de Pirenópolis?'});
+  assert.match(president.reply,/Pessoa Um/);assert.doesNotMatch(president.reply,/Dois/);
+  assert.ok(president.knowledgeSources[0].source.endsWith(camara+'/mesa-diretora/'));
+  assert.match((await chamberGuide('Como é composta a Mesa Diretora?')).reply,/Vice-Presidente — Pessoa Dois/);
+  assert.match((await chamberGuide('Quais são os vereadores de Piri?')).reply,/2 vereadores/);
+  assert.equal(reads,2);clock+=16*60_000;
+  await chamberGuide('Quantos vereadores tem em Piri?');assert.equal(reads,3);
+  for(const q of ['Quem foi o presidente da Câmara em 1988?','Quem preside a Câmara dos Deputados?','Casa de Câmara e Cadeia','Quero uma pousada perto da Câmara'])assert.equal(await chamberGuide(q),null);
+});
+test('missing or malformed council data sends the visitor to the source without inventing a name',async()=>{
+  const guide=createChamberGuide({now,readBoard:async()=>{throw Error('no answer')},readJson:async()=>[{title:{rendered:'Someone Else'},link:camara+'.example/vereador/name/'}]});
+  for(const q of ['Presidente da Câmara','Quais vereadores?'])assert.match((await guide(q)).reply,/Não consegui confirmar/);
+  const law=await guide('Onde consulto os projetos de lei de Pirenópolis?');
+  assert.match(law.reply,/tramitação/);assert.ok(law.knowledgeSources[0].source.includes('https://acessoainformacao.pirenopolis.go.leg.br/'));
+});
+test('research keeps original attribution, rejects cross-publisher links and accepts one available feed',async()=>{
+  const repository=createMemoryRepository(),calls=[];
+  const page={link:camara+'/historia/',title:{rendered:'História de Meia Ponte'},modified:'2026-12-17T10:00:00',date_gmt:'2026-12-17T13:00:00',content:{rendered:'<p>História de Meia Ponte em Pirenópolis contada na página de história do município. A cidade foi fundada como um arraial.</p>'}};
+  const research=createCityResearch({repository,now,readJson:async value=>{
+    const url=new URL(value);calls.push(url);
+    if(url.pathname.endsWith('/posts')){
+      if(url.origin===prefeitura)throw Error('offline');
+      return [page,{...page,link:prefeitura+'/historia/'}];
+    }
+    if(url.pathname.endsWith('/search'))return [{id:1,title:'História de Meia Ponte',url:page.link,_links:{self:[{href:camara+'/wp-json/wp/v2/pages/1'}]}}];
+    assert.equal(url.origin,camara);return page;
+  }});
+  const {facts}=await research.research({query:'Qual a história de Meia Ponte em Pirenópolis?'});
+  assert.equal(facts.length,1);assert.match(facts[0].source,/Câmara Municipal de Pirenópolis/);assert.equal(calls.length,3);
+  assert.equal((await research.refreshNews()).records,1);
+  const library=createCityKnowledge({research,now,records:[]});
+  assert.match((await library.publicKnowledge({query:'História de Meia Ponte'}))[0].source,/go\.leg\.br/);
+});
+test('a copied or lookalike URL and a directory redirect are not official references',async()=>{
+  assert.equal(officialReference(camara+'/historia/'),true);
+  for(const value of ['Relato sem fonte',camara+'.example/abc',camara+'/historia/ https://blog.example/abc','https://pirenopolis.go.gov.br@site.com/test'])assert.equal(officialReference(value),false);
+  let calls=0;
+  const website='https://pousada.com.br/';
+  await checkCatalogueSource({website},{url:website,officialOnly:true},{resolveHost:async()=>[{address:'8.8.8.8',family:4}],fetchImpl:async()=>{
+    calls++;return new Response('',{status:302,headers:{location:'https://piri.com.br/estabelecimento/pousada'}});
+  }});
+  assert.equal(calls,1);
+});
+
+test('news displays publication dates and direct official links without mixing authorities or future posts',async()=>{
+  const page={title:{rendered:'Pauta de novembro'},link:camara+'/noticia/',date_gmt:'2026-11-30T12:00:00'};
+  const guide=createChamberGuide({now,readJson:async()=>[page,{...page,link:prefeitura+'/outra/'},{...page,date_gmt:'2030-01-01T12:00:00'}]});
+  const news=await guide('Quais as últimas notícias da Câmara de Pirenópolis?');
+  assert.equal(news.knowledgeSources.length,1);assert.match(news.reply,/30\/11\/2026 — Pauta de novembro/);
+  assert.ok(news.knowledgeSources[0].source.endsWith(page.link));
+});

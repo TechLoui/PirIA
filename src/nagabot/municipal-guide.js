@@ -22,11 +22,10 @@ export function municipalReply(message,now){
   if(/\b(?:brasilia|goiania|anapolis|outro municipio|de outro estado)\b/.test(q)&&! /\b(?:piri|pirenopolis)\b/.test(q))return null;
   if(/\b(?:quantos|quantas|total de|numero de)\b/.test(q)&&/\bcadastur\b/.test(q)&&/\b(?:estabelecimentos|atividades|registros|empresas|cnpjs)\b/.test(q)){
     const total=registry.cadastur.reduce((n,r)=>n+r.registros,0);
-    return result('No terceiro trimestre de 2026, encontrei '+total+' registros em '+registry.cadastur.length+' categorias do Cadastur em Pirenópolis. Uma empresa pode ter várias atividades. No cruzamento com novembro de 2026, identifiquei '+registry.comCadastur+' CNPJs ativos.','cadastur','Ministério do Turismo · Cadastur','https://www.gov.br/turismo/pt-br/acesso-a-informacao/dados-abertos/prestadores-de-servicos-turisticos-cadastur','2027-03-17');
+    return result('No terceiro trimestre de 2026, encontrei '+total+' registros em '+registry.cadastur.length+' categorias do Cadastur em Pirenópolis. Uma empresa pode ter várias atividades.','cadastur','Ministério do Turismo · Cadastur','https://www.gov.br/turismo/pt-br/acesso-a-informacao/dados-abertos/prestadores-de-servicos-turisticos-cadastur','2027-03-17');
   }
   if(/\b(?:quantos|quantas|total de|numero de)\s+(?:cnpjs?|estabelecimentos|empresas)\b/.test(q)&&! /\b(?:parceiros|parceiras|cadastur|piritur|piria|setor|bairro|gastronomia|hospedagem|hoteis|restaurantes)\b/.test(q)){
-    const month=new Date(registry.competencia+'-01T12:00:00Z').toLocaleDateString('pt-BR',{year:'numeric',month:'long',timeZone:'UTC'});
-    return result('No recorte de '+month+', Pirenópolis tinha '+registry.ativos.toLocaleString('pt-BR')+' estabelecimentos com CNPJ ativo, incluindo matrizes e filiais. Esse cadastro inclui outros tipos de organização e não confirma quantas lojas estão abertas hoje.','cnpj','Receita Federal via Transformaí · '+month,'https://huggingface.co/datasets/transformai/cnpj','2027-03-17');
+    return result('Ainda não confirmei o total de estabelecimentos com CNPJ ativo em Pirenópolis na base oficial da Receita Federal. Posso te mostrar os registros de turismo do Cadastur.','cnpj','Dados abertos da Receita Federal','https://www.gov.br/receitafederal/dados','2027-03-17');
   }
   const item=guide.find(([pattern])=>pattern.test(q));
   if(!item)return null;

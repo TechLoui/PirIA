@@ -1,7 +1,7 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { evaluateCatalogueApproval, createCatalogueConflictIndex, CATALOGUE_APPROVAL_POLICY_VERSION, CATALOGUE_EVIDENCE_MAX_AGE_DAYS, hasUsefulCatalogueLocation } from './catalogue-approval.js';
-import { checkCatalogueSource, qualifyCatalogueEvidence as qualifyCachedEvidence } from './catalogue-evidence.js';
+import { checkCatalogueSource, officialCatalogueUrl, qualifyCatalogueEvidence as qualifyCachedEvidence } from './catalogue-evidence.js';
 import { catalogueTriageFingerprint } from './catalogue-triage-records.js';
 import { normalizeBusiness } from './catalogue.js';
 import { requireSuperadmin, resolveActor, failure } from './policy.js';
@@ -17,10 +17,11 @@ const publicRun = (run,time) => {
   return safe.status === 'running' && Date.parse(safe.expiresAt) <= time ? { ...safe, status: 'failed', errorCode: 'triage_interrupted' } : safe;
 };
 const fieldReason = (code,label) => ({code,label});
-export function catalogueSourceCandidates(record,{websites=[]}={}) {
+export function catalogueSourceCandidates(record,{websites=[],officialOnly=false}={}) {
   const values = [record.website, ...(record.sources || []).map(source=>source.url), ...websites, record.instagram];
   return [...new Set(values.filter(Boolean))].filter(value=>{
     try {
+      if(officialOnly&&!officialCatalogueUrl(value,record))return false;
       const url=new URL(value),host=url.hostname.replace(/^www\./,'');
       if(url.protocol!=='https:'||url.username||url.password||url.hash)return false;
       if(['docs.overturemaps.org','overturemaps.org','openstreetmap.org','goias.cc','google.com','maps.google.com','maps.app.goo.gl','goo.gl'].includes(host))return false;
@@ -108,12 +109,12 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
     const rows=saved.decisions.filter(value=>value.decision.status===status);
     return{summary:summarize(saved.decisions,state),run:publicRun(state?.run,now()),status,total:rows.length,page,pages:Math.ceil(rows.length/pageSize),records:rows.slice((page-1)*pageSize,page*pageSize).map(({record,decision})=>({id:record.id,name:record.name,category:record.category,status:decision.status,reasons:decision.reasons||[],missingFields:decision.missingFields||[],checkedAt:decision.checkedAt||'',appliedAt:decision.appliedAt||''}))};
   }
-  async function process(actorUid,runId,limit){
+  async function process(actorUid,runId,limit,officialOnly){
     let budgetExhausted=false,attempts=0;
     try{
       const saved=await snapshot(actorUid);
-      const hints=await(hintsPromise??=Promise.resolve(loadWebsiteHints()));
-      const candidatesFor=record=>catalogueSourceCandidates(record,{websites:hints.get(record.id)||[]});
+      const hints=officialOnly?new Map():await(hintsPromise??=Promise.resolve(loadWebsiteHints()));
+      const candidatesFor=record=>catalogueSourceCandidates(record,{officialOnly,websites:hints.get(record.id)||[]});
       const selected=saved.decisions.filter(({record,decision,fingerprint})=>record.publicationStatus==='draft'&&!managed(record)&&decision.status==='incomplete'&&!(saved.meta.get(record.id)?.policyVersion===POLICY_VERSION&&saved.meta.get(record.id)?.sourceChecksComplete!==false&&saved.meta.get(record.id)?.resultFingerprint===fingerprint&&now()-Date.parse(saved.meta.get(record.id).checkedAt)<dayMs))
         .sort((a,b)=>(Number(Boolean(b.record.summary))*4+Number(Boolean(b.record.website))*3+Number(Boolean(b.record.phone||b.record.whatsapp))*2+Number(candidatesFor(b.record).length>0))-(Number(Boolean(a.record.summary))*4+Number(Boolean(a.record.website))*3+Number(Boolean(a.record.phone||a.record.whatsapp))*2+Number(candidatesFor(a.record).length>0))).slice(0,limit);
       let cursor=0;
@@ -126,14 +127,14 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
           for(const url of candidates){
             if(closing||budgetExhausted)break;
             const key=hash(record.id+'\n'+url),cached=await repository.getCatalogueEvidence(key);
-            if(cached?.recordFingerprint===fingerprint&&now()-Date.parse(cached.checkedAt)<(cached.evidence?.identityConfirmed?7*dayMs:dayMs)){evidence.push(qualifyCachedEvidence(cached.evidence));inspected++;continue;}
+            if(cached?.recordFingerprint===fingerprint&&(!officialOnly||['official','institutional'].includes(cached.evidence?.kind)&&officialCatalogueUrl(cached.evidence.url,record))&&now()-Date.parse(cached.checkedAt)<(cached.evidence?.identityConfirmed?7*dayMs:dayMs)){evidence.push(qualifyCachedEvidence(cached.evidence));inspected++;continue;}
             if(!networkEnabled||attempts>=20)break;
             attempts++;
             const allowed=await repository.reserveCatalogueEvidenceRequest({actorUid,runId,dailyLimit,at:at()});
             if(!allowed){budgetExhausted=true;break;}
             const candidateWebsite=(hints.get(record.id)||[]).includes(url)&&url!==record.website;
             const lookupRecord=candidateWebsite?{...record,website:url}:record;
-            const checked=qualifyCachedEvidence(await checkSource(lookupRecord,{url,candidateWebsite},{now}));evidence.push(checked);inspected++;
+            const checked=qualifyCachedEvidence(await checkSource(lookupRecord,{url,candidateWebsite,...(officialOnly?{officialOnly:true}:{})},{now}));evidence.push(checked);inspected++;
             await repository.putCatalogueEvidence(key,{recordId:record.id,recordFingerprint:fingerprint,checkedAt:at(),evidence:checked});
             const interim=compatibleDecision(record,evidence,saved.conflicts.get(record.id)||[]);
             if(['ready','review'].includes(interim.decision.status))break;
@@ -158,13 +159,13 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
   function compatibleDecision(record,evidence,conflicts){
     return assessCatalogueTriageRecord(record,{evidence,conflicts,now:now()});
   }
-  async function startAdmin(actor,raw={}){
+  async function startAdmin(actor,raw={},officialOnly=false){
     const user=await admin(actor);storage();
     if(!networkEnabled)throw failure('A checagem automática de fontes está desativada.','triage_network_disabled',503);
     if(!plain(raw)||Object.keys(raw).some(key=>key!=='limit')||raw.limit!==undefined&&(!Number.isInteger(raw.limit)||raw.limit<1||raw.limit>20))throw failure('Processe até 20 cadastros por lote.','triage_invalid_limit');
     const limit=raw.limit||20,id=randomUUID();
     await repository.beginCatalogueTriageRun({id,actorUid:user.uid,at:at(),limit});
-    task=Promise.resolve().then(()=>process(user.uid,id,limit)).finally(()=>{task=null;});
+    task=Promise.resolve().then(()=>process(user.uid,id,limit,officialOnly)).finally(()=>{task=null;});
     return getAdmin(user.uid,{});
   }
   return{getAdmin,startAdmin,async runDue(actorUid){
@@ -174,6 +175,6 @@ export function createCatalogueTriageService({repository,catalogue,checkSource=c
     if(state?.budget?.day===at().slice(0,10)&&state.budget.requests>=dailyLimit)return;
     const saved=await snapshot(user.uid);
     if(!saved.decisions.some(({record,decision,fingerprint})=>record.publicationStatus==='draft'&&!managed(record)&&decision.status==='incomplete'&&!(saved.meta.get(record.id)?.policyVersion===POLICY_VERSION&&saved.meta.get(record.id)?.sourceChecksComplete!==false&&saved.meta.get(record.id)?.resultFingerprint===fingerprint&&now()-Date.parse(saved.meta.get(record.id).checkedAt)<dayMs)))return;
-    return startAdmin(user.uid,{limit:20});
+    return startAdmin(user.uid,{limit:20},true);
   },waitForIdle:async()=>{await task;},async close(){closing=true;await task;}};
 }
