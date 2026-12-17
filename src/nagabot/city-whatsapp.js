@@ -1,3 +1,4 @@
+import {tripReply,routeSummary} from './piri-trip.js';
 import { createHash } from 'node:crypto';
 import {serraReservationUrl} from './serra-checkout.js';
 import { businessCoordinates, coordinates, mapsLink, directionsLink, straightLineMeters, distanceLabel, mediaIntent, chooseBusinesses, travelMode, fold } from './city-navigation.js';
@@ -51,7 +52,7 @@ function answerText(result,message='',previousSources=[]) {
 /** Internal adapter only. Call from the verified platform socket, never from an
  * HTTP body claiming to own a number. Conversations live in bounded memory and
  * are never sent to the editorial knowledge store. Disabled until rollout. */
-export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, enabled = false, pilotOnly = true, now = Date.now } = {}) {
+export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, localRoutes=false, enabled = false, pilotOnly = true, now = Date.now } = {}) {
   const queues = new Map(), histories = new Map(),typingTurns=new Set(),latest=new Map();let closed=false;
   const ttl = 30 * 60_000;
   const sweep = setInterval(() => {
@@ -93,6 +94,10 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
           return `${business.name}: ${distanceLabel(result.distanceMeters)} ${transport}, aproximadamente ${Math.max(1, Math.ceil(result.durationSeconds / 60))} min. Estimativa do Google Maps, sem trânsito em tempo real; confira as condições e o acesso.\nAbrir rota: ${link}`;
         }
       } catch { /* A failed or unconfigured route never becomes invented road distance. */ }
+    }
+    if (localRoutes && mode==='driving') {
+      const summary=routeSummary(origin,{...destination,name:business.name},mode,[],false,true);
+      if(summary)return summary;
     }
     return `${business.name}: cerca de ${distanceLabel(straightLineMeters(origin, destination))} em linha reta. Isso não representa a distância por estrada nem o tempo de viagem. Confira o trajeto no Google Maps:\n${link}`;
   }
@@ -156,16 +161,23 @@ export function createCityWhatsApp({ ambassadors, publicChat, sendText, sendImag
       remember(phone, state); reply = 'Sua localização foi removida desta conversa.';
     } else if (routed.route === 'conversation' && !reply && shared) {
       state = { ...state, origin: shared, originAt: now() }; remember(phone, state);
+      const prior=state.messages.at(-1);
+      if(localRoutes&&!state.pending&&prior?.role==='assistant'&&prior.content.startsWith('De onde você vai sair?')){
+        const previous=state.messages.findLast(row=>row.role==='user');
+        if(previous)reply=tripReply({message:previous.content},[],shared);
+        if(reply) {state.messages=[];remember(phone,state);}
+      }
       if (state.pending) {
         selected = (await refresh(state.sources)).filter(row => state.pending.ids.includes(row.id));
         mode = state.pending.mode; intent = { route: true };
         delete state.pending; remember(phone, state);
       }
-      reply = selected.length ? 'Vou usar a localização que você compartilhou para este trajeto.' : 'Localização recebida. Vou usá-la somente nesta conversa por até 30 minutos. Para qual lugar você quer ir? Para removê-la antes, escreva “apague minha localização”.';
+      if(!reply)reply = selected.length ? 'Vou usar a localização que você compartilhou para este trajeto.' : 'Localização recebida. Vou usá-la somente nesta conversa por até 30 minutos. Para qual lugar você quer ir? Para removê-la antes, escreva “apague minha localização”.';
     } else if (routed.route === 'conversation' && !reply) {
       const focused=state.sources?.find(source=>source.id===state.focusedBusinessId);
-      if(!intent.photo&&!intent.map&&!intent.route&&!state.choiceIntent)reply=cityRoomHandoff(focused,state.availability,event.text);
-      if(reply){state.messages=historyWith(state.messages,{role:'user',content:event.text},{role:'assistant',content:reply});remember(phone,state);}
+      if(localRoutes&&state.origin&&!state.choiceIntent&&(intent.route||!focused))reply=tripReply({message:event.text},[],state.origin);
+      if(!reply&&!intent.photo&&!intent.map&&!intent.route&&!state.choiceIntent)reply=cityRoomHandoff(focused,state.availability,event.text);
+      if(reply&&!intent.route&&!reply.includes('google.com/maps/')){state.messages=historyWith(state.messages,{role:'user',content:event.text},{role:'assistant',content:reply});remember(phone,state);}
       const wantsExtra = intent.photo || intent.map || intent.route;
       const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
       const named = (state.sources || []).some(row => fold(event.text).includes(fold(row.name)));

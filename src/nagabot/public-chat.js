@@ -1,3 +1,7 @@
+import {tripReply} from './piri-trip.js';
+import {municipalReply} from './municipal-guide.js';
+import {referralCommand} from './partner-referrals.js';
+import {fold} from './city-navigation.js';
 import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
 import {partnerBookingHook} from './partner-booking-hook.js';
 import {dayWorkIntent,dayWorkRouteIntent} from './day-work-language.js';
@@ -172,6 +176,9 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
     status: () => ({ available: configured, provider: 'deepseek', limits: { ...PUBLIC_CHAT_LIMITS, maxHistoryChars: 12000, dailyRequests: dailyLimit === null ? null : Number.isInteger(dailyLimit) ? dailyLimit : 0, dailyLimitMode: dailyLimit === null ? 'unlimited' : 'limited', resetTimezone: 'UTC' }, ...(!configured ? { message: 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.' } : {}) }),
     async chat(raw,{onResearch}={}) {
       const input = validatePublicChatInput(raw);
+      const official=municipalReply(input.message,now());
+      if(official)return official;
+      if(referralCommand(fold(input.message))||input.message.trim()==='/indicar')return {reply:'Para gerar seu convite, use o WhatsApp cadastrado como responsável pela empresa. Envie /indicar para a PirIA em https://wa.me/556292188519?text=%2Findicar e compartilhe o link com o empresário interessado.',sources:[],provider:'deepseek'};
       if(partnerEnrollmentIntent(input.message)||partnerCommercialQuestion(input.message))return {reply:partnerOfferText({pricing:partnerCommercialQuestion(input.message)})+' Posso preparar o cadastro e seu acesso. Comece pelo WhatsApp da PirIA: https://wa.me/556292188519?text=Quero%20ser%20parceiro . O formulário seguro confirma seu WhatsApp por código.',sources:[],provider:'deepseek'};
       if(dayWork&&dayWorkIntent(input.message)){const route=dayWorkRouteIntent(input.message),start=route==='employer'?'Quero publicar uma vaga de diária':route==='worker'||route==='jobs'?'Quero cadastrar meu perfil de diarista':route==='profile'?'Ver meu perfil':'/diarias';const vacancies=await dayWork.findJobs();return {reply:'Posso ajudar com vagas de diária em Piri. Você se candidata; o parceiro escolhe e combina diretamente. Para encontrar vagas, cadastrar seu perfil ou publicar uma oportunidade, abra a PirIA no WhatsApp: https://wa.me/556292188519?text='+encodeURIComponent(start)+' . Parceiros também gerenciam as candidaturas na aba Diárias do painel.'+(vacancies.jobs.length?' Há vagas abertas na lista.':' Ainda não há vagas abertas nesta página.'),sources:[],provider:'deepseek'};}
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');
@@ -185,6 +192,8 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
         const snapshot = await deadline(load(), Math.min(10000, catalogueTime), catalogueTime <= 10000 ? 'CHAT_TIMEOUT' : 'CHAT_CATALOGUE_UNAVAILABLE', catalogueTime <= 10000 ? 'A PirIA demorou para responder. Tente novamente em instantes.' : 'As informações de Piri estão temporariamente indisponíveis. Tente novamente em instantes.', controller);
         const records=snapshot.filter(record=>!record.commercialVisibleUntil||Date.parse(record.commercialVisibleUntil)>now()).map(record=>{const {openingStatus,...rest}=record;const current=visibleOpeningStatus(openingStatus,now());return current?{...rest,openingStatus:current}:rest;});
         remaining();
+        const trip=tripReply(input,records);
+        if(trip)return {reply:trip,sources:[],provider:'deepseek'};
         const cityIntent=cityReferenceIntent(input);
         let selected = cityIntent.isCityQuestion?[]:selectPublicChatCandidates(records, input);
         const interest=cityIntent.isCityQuestion?{focus:null,reset:true}:publicChatInterest(records,input);

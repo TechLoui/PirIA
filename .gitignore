@@ -15,6 +15,7 @@ data/*
 !data/pirenopolis/
 data/pirenopolis/*
 !data/pirenopolis/*.json
+!data/pirenopolis/roads.json.gz
 !data/pirenopolis/*.md
 *.log
 *.pem

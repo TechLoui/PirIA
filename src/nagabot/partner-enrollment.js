@@ -1,6 +1,7 @@
 import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
 import {createHash,randomUUID} from 'node:crypto';
-import {partnerPhone} from './partner-management.js';
+import {referralKey,referralSource,referralCommand} from './partner-referrals.js';
+import {partnerPhone,partnerPhoneId} from './partner-management.js';
 import {resolveActor,requireSuperadmin,failure} from './policy.js';
 import {CRM_COMMERCIAL_POLICY} from './crm.js';
 import {createWhatsAppTyping} from './whatsapp-typing.js';
@@ -38,6 +39,7 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
    if(!enabled||!actorUid||!event||event.fromMe||event.jid?.endsWith('@g.us')||typeof event.id!=='string'||!event.id||typeof event.text!=='string'||event.text.length>2000)return {handled:false};
    let phone;try{phone=partnerPhone(event.phone);}catch{return {handled:false};}
    const text=fold(event.text),row=await get(phone),starts=intent(text)||commercialQuestion(text);
+   if(referralCommand(text))return {handled:false};
    if(!starts&&(!row||row.status!=='awaiting_name'||Date.parse(row.expiresAt)<=now()))return {handled:false};
    if(queues.size>=100&&!queues.has(phone))return {handled:true};
    let sending=false;
@@ -47,14 +49,17 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
     if(/^(?:parar|cancelar|sair)$/.test(text)){await update(phone,value=>({...value,status:'paused',updatedAt:at(),events:[...(value.events||[]),eventId].slice(-32)}));reply='Tudo bem. Parei o cadastro. Se quiser retomar, envie /parceria.';}
     else if(starts){
      if(current?.registrationId){const result=await makeLink({phone,prospectId:current.prospectId,businessName:current.businessName,actorUid});reply=result.complete?'Seu cadastro já está preparado. Você pode entrar em https://piritur.com.br/painel/':`Continue seu cadastro no link seguro:\n${result.registrationUrl}\nConfirme seu WhatsApp no formulário para receber o acesso.`;}
-     else{await update(phone,value=>({...value,id:key(phone),kind:'partner-enrollment',version:value?.version||randomUUID(),status:'awaiting_name',createdBy:actorUid,createdAt:value?.createdAt||at(),updatedAt:at(),expiresAt:new Date(now()+30*60000).toISOString(),events:[...(value?.events||[]),eventId].slice(-32)}));reply=commercialQuestion(text)?`A proposta inicial é ${(CRM_COMMERCIAL_POLICY.generalAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PJ e ${(CRM_COMMERCIAL_POLICY.personAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PF, nos primeiros 12 meses. Após a revisão, há 15 dias de teste, sem cobrança automática. Posso preparar seu cadastro. Qual é o nome do seu negócio?`:pitch;}
+     else{
+      const pending=current?.status==='awaiting_name'&&Date.parse(current.expiresAt)>now();
+      const ref=await referralSource(repository,(pending&&current.referral)||referralKey(text),partnerPhoneId(phone),now());
+      await update(phone,value=>({...value,referral:ref?.ref||null,id:key(phone),kind:'partner-enrollment',version:value?.version||randomUUID(),status:'awaiting_name',createdBy:actorUid,createdAt:value?.createdAt||at(),updatedAt:at(),expiresAt:new Date(now()+30*60000).toISOString(),events:[...(value?.events||[]),eventId].slice(-32)}));reply=commercialQuestion(text)?`A proposta inicial é ${(CRM_COMMERCIAL_POLICY.generalAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PJ e ${(CRM_COMMERCIAL_POLICY.personAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PF, nos primeiros 12 meses. Após a revisão, há 15 dias de teste, sem cobrança automática. Posso preparar seu cadastro. Qual é o nome do seu negócio?`:pitch;}
     }else if(/\b(?:quanto|preco|valor|mensalidade|custa|como funciona|vantagem|beneficio)\b/.test(text)){
      const money=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});reply=`A proposta inicial é ${money(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${money(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses. O teste de 15 dias começa após a revisão e não gera cobrança automática. Não prometemos quantidade de vendas.\n\nQual é o nome do seu negócio?`;
     }else if(/\b(?:reservar|hospedar|onde comer|onde ficar|cachoeira)\b/.test(text)){await update(phone,value=>({...value,status:'paused',updatedAt:at()}));return {handled:false};}
     else{
      const name=event.text.replace(/[\x00-\x1f\x7f]/g,'').trim();if(name.length<2||name.length>160||/https?:|@|^\d+$/.test(name)){reply='Como seu negócio é conhecido? Envie somente o nome.';}
      else{const prospectId='self-'+hash(phone).slice(0,48);let prospect=await repository.getCrmProspect(prospectId);
-      if(!prospect){const stamp=at();try{prospect=await repository.createCrmProspect({id:prospectId,name,personType:'not_defined',contactName:'',email:'',phone,stage:'lead',nextContactAt:'',notes:'Cadastro iniciado pelo próprio responsável no WhatsApp da PirIA.',contactHistory:[],contactHistoryCount:0,lastContact:null,source:'manual',sourceKey:'',createdAt:stamp,updatedAt:stamp,createdBy:actorUid,updatedBy:actorUid},{actorUid});}catch(error){prospect=await repository.getCrmProspect(prospectId);if(!prospect)throw error;}}
+      if(!prospect){const stamp=at(),ref=await referralSource(repository,current?.referral,partnerPhoneId(phone),now());try{prospect=await repository.createCrmProspect({id:prospectId,name,personType:'not_defined',contactName:'',email:'',phone,stage:'lead',nextContactAt:'',notes:'Cadastro iniciado pelo próprio responsável no WhatsApp da PirIA.'+(ref?' Indicação de '+ref.name+' ('+ref.tenantId+').':''),contactHistory:[],contactHistoryCount:0,lastContact:null,source:ref?'partner_referral':'manual',sourceKey:ref?.tenantId||'',createdAt:stamp,updatedAt:stamp,createdBy:actorUid,updatedBy:actorUid},{actorUid});}catch(error){prospect=await repository.getCrmProspect(prospectId);if(!prospect)throw error;}}
       const result=await makeLink({phone,prospectId,businessName:name,actorUid});reply=`Vamos preparar ${name}. Complete o formulário seguro e confirme o código recebido no WhatsApp:\n${result.registrationUrl}\n\nDepois disso, seu acesso é preparado automaticamente. A divulgação passa pela revisão da equipe, sem cobrança automática.`;}
     }
     current=await get(phone);await update(phone,value=>({...value,events:[...(value.events||[]),eventId].slice(-32),updatedAt:at()}));

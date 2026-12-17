@@ -11,6 +11,35 @@ import {createPartnerManagementService,partnerPhoneId,partnerPhone} from '../src
 import {createPartnerMetricsService} from '../src/nagabot/partner-metrics.js';
 import {normalizeBusiness} from '../src/nagabot/catalogue.js';
 
+import {createPartnerEnrollment} from '../src/nagabot/partner-enrollment.js';
+import {createClientRegistrationService} from '../src/nagabot/client-registration.js';
+
+test('partner invitation is requested sparingly, shared by the manager and attributed on incoming signup only',async()=>{
+ const f=await fixture();
+ await f.receive('/relatorio');assert.match(f.sent.at(-1).text,/Conhece outro empresário/);
+ await f.receive('/relatorio');assert.doesNotMatch(f.sent.at(-1).text,/Conhece outro empresário/);
+ await f.receive('/indicar parar');f.clock('2027-03-10T14:00:00Z');await f.receive('/relatorio');assert.doesNotMatch(f.sent.at(-1).text,/Conhece outro empresário/);
+ await f.receive('Quero indicar um empresário');
+ const url=new URL(f.sent.at(-1).text.trim().split('\n').at(-1)),text=url.searchParams.get('text');
+ assert.match(text,/^Quero ser parceiro REF-[a-f0-9]{24}$/);
+ assert.ok(!url.href.includes(phone));assert.equal((await f.repository.listCrmProspects()).length,0);
+ const signups=[],enroll=createPartnerEnrollment({repository:f.repository,vault:f.vault,enabled:true,now:f.now,actorUid:'admin',
+ registrations:createClientRegistrationService({repository:f.repository,vault:f.vault,now:f.now,publicUrl:'https://piritur.com.br'}),
+ whatsapp:{sendText:async p=>signups.push(p)}});
+ const join=async(p,prefix)=>{
+  await enroll.receive({id:prefix+'1',phone:p,text});
+  assert.match(signups.at(-1).text,/15 dias/);
+  await enroll.receive({id:prefix+'2',phone:p,text:'Loja '+prefix});
+  assert.match(signups.at(-1).text,/formulário seguro/);
+  return (await f.repository.listCrmProspects()).find(r=>r.phone===p);
+ };
+ const newOwner=await join('5562999990022','Teste');
+ assert.equal(newOwner.source,'partner_referral');assert.equal(newOwner.sourceKey,'vagafogo');assert.match(newOwner.notes,/Indicação de Vagafogo/);
+ assert.equal((await join(phone,'Proprio')).sourceKey,'');
+ f.clock('2027-06-20T14:00:00Z');assert.equal((await join('5562999990033','Expirado')).sourceKey,'');
+ assert.ok(f.sent.every(row=>row.phone===phone));
+});
+
 const phone='556291150376',tid='vagafogo',bid='tenant-'+tid;
 const crm=id=>({id,tenantId:id,personType:'pj',stage:'active',partnerStatus:'active',isFeatured:false,paymentMethod:'not_defined',legalName:'',contactName:'',email:'',phone:'',nextContactDate:'',notes:'',sealedDocument:null,documentVersion:'',documentMasked:''});
 async function fixture(){

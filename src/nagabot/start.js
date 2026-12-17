@@ -57,7 +57,7 @@ merchantSales=merchantOnboarding;
 enrollment=partnerEnrollment;
 dailyWork=dayWorkWhatsApp;
 const cityPermissions = { ...ambassadors, isAuthorizedPhone: async phone => await ambassadors.isAuthorizedPhone(phone) || await partners.isAuthorizedPhone(phone) };
-cityWhatsApp = createCityWhatsApp({ ambassadors: cityPermissions, publicChat, getBusiness: id => catalogue.getPublic(id), loadPhoto: createCityPhotoLoader(), routes: createConfiguredCityRoutes({ env, demo, db: firebase?.db }),typing:payload=>whatsapp.typing(payload), sendText: payload => whatsapp.sendText(payload), sendImage: payload => whatsapp.sendImage(payload), sendLocation: payload => whatsapp.sendLocation(payload), enabled: !demo && env.PIRIA_WHATSAPP_ASSISTANT_ENABLED === 'true', pilotOnly: env.PIRIA_WHATSAPP_PILOT_ONLY !== 'false' });
+cityWhatsApp = createCityWhatsApp({ localRoutes:true, ambassadors: cityPermissions, publicChat, getBusiness: id => catalogue.getPublic(id), loadPhoto: createCityPhotoLoader(), routes: createConfiguredCityRoutes({ env, demo, db: firebase?.db }),typing:payload=>whatsapp.typing(payload), sendText: payload => whatsapp.sendText(payload), sendImage: payload => whatsapp.sendImage(payload), sendLocation: payload => whatsapp.sendLocation(payload), enabled: !demo && env.PIRIA_WHATSAPP_ASSISTANT_ENABLED === 'true', pilotOnly: env.PIRIA_WHATSAPP_PILOT_ONLY !== 'false' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Modo local: dados em memória, sem vendas ou envios reais.' : 'PiriTur: cadastro, financeiro e comunicação no namespace privado nagabot/main.');

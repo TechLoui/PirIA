@@ -103,11 +103,12 @@ const prospectContactAt = value => value === '' || typeof value === 'string' && 
 const prospectActor = (actor, uid) => { if (!actor || actor.uid !== uid || actor.status !== 'active' || actor.platformRole !== 'superadmin') throw Object.assign(new Error('Esta ação exige o administrador geral.'), { status: 403, code: 'superadmin_required' }); };
 function prospectRecord(value, id, previous) {
   if (!plain(value) || value.id !== validId(id) || Object.keys(value).some(key => !prospectFields.includes(key))) throw identityConflict();
-  if (!['not_defined', 'pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'paused', 'won', 'lost'].includes(value.stage) || !['manual', 'user_list_2026-12-03'].includes(value.source)) throw invalidRecord();
+  if (!['not_defined', 'pf', 'pj'].includes(value.personType) || !['lead', 'contacted', 'proposal', 'paused', 'won', 'lost'].includes(value.stage) || !['manual', 'partner_referral', 'user_list_2026-12-03'].includes(value.source)) throw invalidRecord();
   const sizes = { name: 160, contactName: 120, email: 254, phone: 13, nextContactAt: 16, notes: 2000, sourceKey: 128 };
   if (Object.entries(sizes).some(([key, max]) => typeof value[key] !== 'string' || value[key].length > max || /[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/.test(value[key])) || !value.name.trim() || !Array.isArray(value.contactHistory) || value.contactHistory.length > 100 || !observedDate(value.createdAt) || !observedDate(value.updatedAt)) throw invalidRecord();
   if (value.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.email) || value.phone && !/^\d{10,13}$/.test(value.phone) || value.nextContactAt && (!/^20\d{2}-\d{2}-\d{2}T(?:[01]\d|2[0-3]):[0-5]\d$/.test(value.nextContactAt) || !billingDate(value.nextContactAt.slice(0, 10)))) throw invalidRecord();
   validId(value.createdBy); validId(value.updatedBy);
+  if (value.source === 'partner_referral') validId(value.sourceKey);
   if (value.source === 'user_list_2026-12-03' && value.sourceKey !== value.id || value.source === 'manual' && value.sourceKey !== '') throw invalidRecord();
   if (value.contactHistoryCount !== value.contactHistory.length || JSON.stringify(value.lastContact) !== JSON.stringify(value.contactHistory.at(-1) || null)) throw invalidRecord();
   for (const contact of value.contactHistory) {

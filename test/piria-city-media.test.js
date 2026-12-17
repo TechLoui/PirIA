@@ -43,6 +43,14 @@ test('a shared location is private, deduplicated, expires and can be forgotten b
   await f.event('apague minha localização'); await f.event('Qual a distância?'); assert.match(f.sends.at(-1).text, /compartilhe sua localização/i);
   await f.event('', { location: origin }); f.advance(30 * 60000); await f.event('Qual a distância até Pousada Aurora?'); assert.match(f.sends.at(-1).text, /compartilhe sua localização/i);
 });
+test('production local routing uses the shared position in memory only',async()=>{
+ const f=fixture({localRoutes:true});await f.event('Pousada Aurora');await f.event('Qual a distância?');
+ await f.event('',{location:{latitude:-15.86,longitude:-48.97}});
+ assert.match(f.sends.at(-1).text,/OpenStreetMap/);
+ assert.ok(!JSON.stringify(f.calls).includes('-15.86'));
+ await f.event('apague minha localização');
+ await f.event('Qual a distância?');assert.match(f.sends.at(-1).text,/compartilhe sua localização/);
+});
 test('road distances and duration come only from the route provider; failure falls back honestly to a straight line', async () => {
   const requested = []; let failing = false;
   const f = fixture({ routes: { status: () => ({ configured: true }), async compute(input) { requested.push(input); if (failing) throw Error('private API key'); return { distanceMeters: 4321, durationSeconds: 602 }; } } });

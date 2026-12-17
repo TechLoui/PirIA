@@ -1,3 +1,4 @@
+import {issueReferral, referralCommand, referralDue, referralPrompt} from './partner-referrals.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {resolveActor,requireSuperadmin,requireTenantRole,failure} from './policy.js';
 import {processTenantMediaImage,TENANT_MEDIA_LIMITS} from './tenant-media.js';
@@ -13,7 +14,7 @@ const context=id=>({tenantId:'platform',kind:'payments',provider:'partner-manage
 const clean=(v,max)=>typeof v==='string'?v.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g,'').trim().slice(0,max):'';
 const fold=s=>s.normalize('NFD').replace(/\p{Diacritic}/gu,'').toLowerCase();
 const publicUrl=t=>'https://piritur.com.br/explorar/?q='+encodeURIComponent(t.businessProfile.businessName);
-const menu=t=>`${t.businessProfile.businessName} · gestão pelo WhatsApp\n\n1. Atualizar horários\n2. Atualizar cardápio\n3. Informações e novidades\n4. Fotos da empresa\n5. Ver minha ficha\n6. Meu relatório\n7. Resumo semanal\n8. Confirmação de abertura\n0. Conversar sobre Piri\n\nVocê também pode escrever “horários: …”, “cardápio: …” ou enviar uma foto. As alterações aparecem em uma prévia antes da publicação.\n/sair volta à conversa; /cancelar descarta o rascunho.`;
+const menu=t=>`${t.businessProfile.businessName} · gestão pelo WhatsApp\n\n1. Atualizar horários\n2. Atualizar cardápio\n3. Informações e novidades\n4. Fotos da empresa\n5. Ver minha ficha\n6. Meu relatório\n7. Resumo semanal\n8. Confirmação de abertura\n9. Indicar outro empresário\n0. Conversar sobre Piri\n\nVocê também pode escrever “horários: …”, “cardápio: …” ou enviar uma foto. As alterações aparecem em uma prévia antes da publicação.\n/sair volta à conversa; /cancelar descarta o rascunho.`;
 const instructions={hours:'Envie os horários de funcionamento e os dias de abertura, em uma mensagem de até 1.000 caracteres.',menu:'Envie o cardápio em texto (até 2.000 caracteres). Preços de reservas e vagas continuam sendo consultados no checkout oficial.',notes:'Envie a informação ou novidade pública que deseja acrescentar (até 1.600 caracteres).'};
 const label={hours:'Horários',menu:'Cardápio',notes:'Informações e novidades'};
 const preview=s=>`Prévia da atualização\n\n${Object.entries(s.patch||{}).map(([k,v])=>k==='openingStatus'?'Funcionamento em '+v.day+':\n'+v.details:label[k]+':\n'+(v||'(remover informação)')).join('\n\n')}${s.photos?.length?'\n\nFotos novas: '+s.photos.length:''}${s.removePhotos?.length?'\n\nFotos a retirar da galeria: '+s.removePhotos.length:''}\n\nResponda CONFIRMAR para publicar na ficha do PiriTur e nas respostas da PirIA.${s.photos?.length?' Ao confirmar, você declara ter autorização para exibir essas fotos.':''}\n/cancelar descarta esta prévia.`;
@@ -33,6 +34,13 @@ export function createPartnerManagementService({repository,vault,publication,cat
  function transition(c,event,eventId){
   active(c);if(c.event)return{result:{handled:true,duplicate:true}};
   const raw=event.text.trim(),word=fold(raw),expired=c.state&&Date.parse(c.state.expiresAt)<=now(),state=c.state&&!expired?c.state:newState(c);
+  if(referralCommand(word)||(word==='9'&&state.mode==='menu')){
+   const mute=word==='/indicar parar', opt=word==='/indicar ativar';
+   return finish(c,eventId,mute?'Tudo bem, não vou pedir novas indicações.':opt?'Lembrete de indicação reativado.':'',state,{
+    manager:{...c.manager,verifiedAt:c.manager.verifiedAt||at(),lastSeenAt:at(),referralAskedAt:at(),referralMuted:mute||(!opt&&!!c.manager.referralMuted)},
+    result:{invite:!mute&&!opt}
+   });
+  }
   const opening=normalizeOpeningCheck(c.manager.openingCheck),today=partnerLocalDay(now()),pending=c.manager.openingPendingDate===today;
   if(['8','/abertura'].includes(word))return finish(c,eventId,`Confirmação de abertura: ${opening.enabled?'ativada':'desativada'}.\nQuando ativada, pergunto se o funcionamento do dia segue normal. Horário atual: ${opening.time}, Brasília.\nEnvie /abertura ativar 08:00 para escolher o horário ou /abertura parar para interromper. Os dias podem ser definidos no painel.`,state);
   const openingCommand=/^\/abertura (ativar(?: ([0-2]\d:[0-5]\d))?|parar)$/.exec(word);
@@ -123,12 +131,24 @@ export function createPartnerManagementService({repository,vault,publication,cat
      const bound=fn=>c=>{if(c.manager?.version!==registered.version)throw failure('O acesso mudou.','PARTNER_ACCESS_DENIED',403);return fn(c);};
      if(event.media?.kind==='image'&&typeof event.media.load==='function')result=await photo(event,id,eventId,registered.version);
      else if(event.media)result=await repository.partnerManagerTransaction({id,eventId},bound(c=>c.event?{result:{handled:true,duplicate:true}}:finish(c,eventId,'Envie uma foto comum JPEG, PNG ou WebP. Vídeos, documentos e fotos de visualização única não entram na galeria.',c.state||newState(c))));
-     else result=await repository.partnerManagerTransaction({id,eventId},bound(c=>transition(c,event,eventId)));
+     else result=await repository.partnerManagerTransaction({id,eventId},bound(c=>{
+      const result=transition(c,event,eventId);
+      if((result.result.reportRequested||(!result.result.duplicate&&result.result.handled&&/^\/(empresa|menu)$/.test(fold(event.text.trim()))&&result.state?.mode==='menu')||result.result.published&&result.tenant?.partnerContent?.openingStatus?.confirmedAt===c.tenant.partnerContent?.openingStatus?.confirmedAt)&&referralDue(c.manager,now())){
+       result.manager.referralAskedAt=at();
+       result.result.askReferral=true;
+      }
+      return result;
+     }));
     }catch(e){if(e.code==='PARTNER_ACCESS_DENIED')return{handled:true};result={handled:true,reply:e.code==='PARTNER_PROFILE_CONFLICT'?e.message:'Não foi possível concluir essa atualização. Nada foi publicado por esta tentativa. Envie /empresa para conferir.'};}
     await cleanup(result.discardPhotos);
     if(result.published){catalogue?.invalidate?.();publicChat?.invalidate?.();try{await repository.appendAudit({action:'partner.profile_published',actorUid:'partner_'+id,tenantId:result.tenantId,at:at()});}catch{/* Publication is already persisted and is not repeated. */}}
     if(result.reportRequested){const fresh=await repository.getPartnerManager(id);result.reply=(await report(fresh)).text;}
     const fresh=await repository.getPartnerManager(id);if(!fresh?.active||fresh.version!==registered.version)return{handled:true};
+    if(result.askReferral)result.reply+='\n\n'+referralPrompt;
+    if(result.invite){
+     try{result.reply=await issueReferral(repository,fresh,now());}
+     catch{result.reply='Não consegui gerar o convite agora. Tente /indicar novamente em alguns minutos.';}
+    }
     if(result.reply&&!result.duplicate)await whatsapp.sendText({phone:event.phone,text:result.reply,idempotencyKey:'partner-reply-'+eventId});
     return{handled:result.handled!==false,duplicate:result.duplicate===true};
    });queues.set(id,work);try{return await work;}finally{pendingCounts.set(id,(pendingCounts.get(id)||1)-1);if(!pendingCounts.get(id))pendingCounts.delete(id);if(queues.get(id)===work)queues.delete(id);}
