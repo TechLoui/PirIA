@@ -43,7 +43,7 @@
   ];
   function suggest(options, content) {
     suggestions.textContent = '';
-    chips = options.map(([label, message, selector]) => {
+    chips = options.map(([label, message, selector, focusId]) => {
       const chip = node('button', '', label);
       chip.type = 'button';
       chip.dataset.assistantQuestion = message;
@@ -54,7 +54,7 @@
           return;
         }
         if(input.value.trim()){ input.focus({preventScroll:true});return; }
-        sendMessage(message);
+        sendMessage(message,{focusId});
       });
       suggestions.append(chip);
       return chip;
@@ -81,10 +81,20 @@
     }
     if (/\b(empresa|parceiro|parceria|comerciante|negocio|plano)\b/.test(text) && !sources?.length)
       return [['Valores','Quanto custa a parceria?'],['Vantagens','Quais as vantagens da parceria?'],['Cadastro','Como cadastro minha empresa?']];
+    const choices = Array.isArray(sources) ? sources.filter(place => place?.name && typeof place.name==='string' && /^[A-Za-z0-9_-]{1,128}$/.test(place.id)).slice(0,2) : [];
+    if (choices.length === 2 && choices[0].category === choices[1].category) {
+      const named = choices.map(({name,id}) => {
+        const short = name.replace(/^(?:pousada|restaurante|hotel)\s+/i, '').trim() || name;
+        return [short.length>20 ? short.slice(0,18).trimEnd()+'…' : short,'Quero saber mais sobre '+name+'.',null,id];
+      });
+      return [...named,['Comparar','Qual a diferença entre '+choices[0].name+' e '+choices[1].name+'?']];
+    }
     if (/pousada|hospeda|onde ficar|pernoite/.test(text) || sources?.[0]?.category === 'hospedagem')
       return [['No Centro','Quero uma pousada no Centro Histórico.'],['Com piscina','Procuro uma pousada com piscina.'],['Para casal','Quero uma pousada para casal.']];
     if (/comer|restaurante|comida|cafe|almoc|janta/.test(text) || sources?.[0]?.category === 'gastronomia')
       return [['Comida goiana','Onde posso provar comida goiana?'],['Cafés','Me indica um café no Centro?'],['Jantar','Onde jantar em Piri?']];
+    if (/\b(a pe|caminhada|passear)\b/.test(text) && /centro|matriz|ponte|casario/.test(text))
+      return [['Café no Centro','Onde posso parar para um café no Centro?'],['A Matriz','Me conta a história da Igreja Matriz de Pirenópolis.'],['Artesanato','Onde encontro artesanato no Centro?']];
     if (/cachoeir|natureza|trilha|passeio|roteiro|mirante/.test(text))
       return [['Trilha leve','Me indica uma trilha leve em Piri?'],['Com crianças','Qual passeio combina com crianças?'],['Pôr do sol','Onde ver o pôr do sol em Piri?']];
     if (/centro|cultura|igreja|historia|mascarado|cavalhada/.test(text))

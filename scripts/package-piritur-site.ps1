@@ -212,6 +212,10 @@ function Get-PiriTurInputs {
         $piriturPrivateText = [IO.File]::ReadAllText($piriturPrivatePath)
         if ($piriturPrivateText.Length -gt 4096 -or $piriturPrivateText -notmatch '(?s)\A<\?php\s+declare\(strict_types=1\);\s+return\s*\[\s*(?:''(?:backend_url|bridge_key|public_origin|preview_origin)''\s*=>\s*''[A-Za-z0-9:/._-]+''\s*,\s*){4}\];\s*\z') { throw 'Formato inesperado da configuracao privada.' }
         if ($piriturPrivateText -notmatch "'bridge_key'\s*=>\s*'[A-Za-z0-9_-]{32,256}'") { throw 'A ponte privada exige uma chave valida.' }
+        # Older bundles included the developer's HTTP preview in the production
+        # allowlist. BackendConfig already provides its own local test origin.
+        $piriturPrivateText = $piriturPrivateText -creplace "'preview_origin'\s*=>\s*'http://(?:127\.0\.0\.1|localhost):8086'\s*,", ''
+        if ($piriturPrivateText -match "'preview_origin'\s*=>" -and $piriturPrivateText -cnotmatch "'preview_origin'\s*=>\s*'https://[A-Za-z0-9.-]+[.][a-zA-Z]{2,}(?::443)?/?'") { throw 'A origem de previa deve usar um dominio HTTPS valido.' }
         $piriturInputs.Add((Get-PiriTurTextInput $piriturPrivateText '.piritur/backend.php'))
         $piriturInputs.Add((Get-PiriTurTextInput $piriturPrivatePolicy '.piritur/.htaccess'))
     }

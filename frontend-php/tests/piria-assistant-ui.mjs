@@ -266,3 +266,16 @@ test('a matched quote shows exact stay totals and its motor action; foreign or u
   h.submit('Outro local');h.requests[2].resolve({reply:'Confira o canal oficial.',sources:[{...source,id:'tenant-b',booking:{...source.booking,reservationUrl:'https://evil.example/book'}}],availability:{businessId:'tenant-b',currency:'BRL',arrival:'2026-12-11',departure:'2026-12-13',checkedAt:'2026-12-04T15:00:00Z',reservationUrl:'https://evil.example/book',rates:[]}});await settle();
   const bad=h.elements.messages.children[4];assert.equal(bad.querySelectorAll('.assistant-booking-link').length,0);assert.equal(bad.querySelectorAll('.assistant-quote').length,0);assert.equal(bad.querySelector('.assistant-source').href,undefined);assert.equal(bad.querySelectorAll('a').length,0);assert.doesNotMatch(bad.textContent,/Reservar no site oficial/);
 });
+test('suggestions follow the walk and let the visitor select one of the returned partners',async()=>{
+  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();
+  h.submit('Quero ver o centro a pé.');
+  h.requests[1].resolve({reply:'Comece pela Matriz.',sources:[]});await settle();
+  assert.match(h.elements.suggestions.textContent,/Café no Centro/);
+  h.elements.suggestions.children[0].dispatch('click');
+  const locations=[{id:'tenant-um',name:'Café Azul',category:'gastronomia'},{id:'tenant-dois',name:'Café Dois',category:'gastronomia'}];
+  h.requests[2].resolve({reply:'Veja esses dois cafés.',sources:locations});await settle();
+  assert.equal(h.elements.suggestions.children.length,3);
+  assert.equal(h.elements.suggestions.children[1].textContent,'Café Dois');
+  h.elements.suggestions.children[1].dispatch('click');
+  assert.equal(JSON.parse(h.requests[3].options.body).focusBusinessId,'tenant-dois');
+});
