@@ -1,3 +1,4 @@
+import {councilTopic} from './city-chamber.js';
 import { readFileSync } from 'node:fs';
 
 const seed = JSON.parse(readFileSync(new URL('../../data/pirenopolis/city-knowledge.json', import.meta.url), 'utf8'));
@@ -21,6 +22,7 @@ export function officialReference(value){
 // Retrieval can surface the current mayor by keyword even when the visitor
 // asks who held office in another year. Never match a retrieval date.
 function periodMatches(query,row){
+  if(councilTopic(query)&&!/(?:^|\s)https:\/\/(?:sapl\.|acessoainformacao\.)?pirenopolis\.go\.leg\.br\//i.test(row.source))return false;
   if(!/\b(?:prefeit[oa]s?|vereador(?:es|a|as)?|presidente|mesa diretora|governador[a]?)\b/.test(query))return true;
   const years=query.match(/\b\d{4}\b/g)||[];
   const first=/\bprimeir[oa]\b/.test(query);
@@ -44,7 +46,12 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
   }
   const references = structuredClone(records.filter(row=>officialReference(row.source)));
   return {
-    ...(research?.available ? { chamberGuide:research.chamberGuide, research: raw => research.research(raw), needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
+    ...(research?.available ? { chamberGuide:research.chamberGuide, research: async raw => {
+      const result=await research.research(raw);
+      if(!councilTopic(raw.query)||!Array.isArray(result?.facts))return result;
+      const facts=result.facts.filter(row=>periodMatches(fold(raw.query),row));
+      return {...result,facts,...(!facts.length&&result.facts.length?{status:'empty'}:{})};
+    }, needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
     async publicKnowledge({ query = '', limit = 4 } = {}) {
       if (typeof query !== 'string' || query.length > 1000 || !Number.isInteger(limit) || limit < 1 || limit > 4) throw new Error('CITY_KNOWLEDGE_INPUT_INVALID');
       const today = day(now()), queryFold = fold(query), words = terms(query);

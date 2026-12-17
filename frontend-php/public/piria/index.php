@@ -78,7 +78,7 @@ function mark(): string {
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/assets/piritur/photos/casario.webp" as="image">
   <link rel="stylesheet" href="assets/piria.css?v=15">
-  <link rel="stylesheet" href="assets/assistant.css?v=partner-focus-20261212">
+  <link rel="stylesheet" href="assets/assistant.css?v=quartos-1">
   <link rel="stylesheet" href="assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=gallery-20261215">
@@ -90,7 +90,7 @@ function mark(): string {
   <script defer src="assets/piria.js?v=guia-1"></script>
   <script defer src="assets/inline-booking.js?v=guia-1"></script>
   <script defer src="assets/chat-motion.js?v=1"></script>
-  <script defer src="assets/assistant.js?v=projeto-1"></script>
+  <script defer src="assets/assistant.js?v=quartos-1"></script>
   <script defer src="assets/guia.js?v=1"></script>
   <link rel="stylesheet" href="assets/dialogue.css?v=1">
 </head>

@@ -6,17 +6,24 @@ const defaultFetch = globalThis.fetch;
 const fail = () => new Error('CITY_SOURCE_UNAVAILABLE');
 export const prefeitura = 'https://pirenopolis.go.gov.br';
 export const camara = 'https://pirenopolis.go.leg.br';
+export const statePortals = Object.freeze({
+  turismo:'https://goias.gov.br/turismo',cultura:'https://goias.gov.br/cultura',meioambiente:'https://goias.gov.br/meioambiente'
+});
+export const officialPublisher = url => Object.values(statePortals).find(base=>url.href.startsWith(base+'/'))||
+  ([prefeitura,camara].includes(url.origin)?url.origin:'');
 export const citySourceApi = url => !url.username && !url.password && (
   [prefeitura,camara].includes(url.origin) && /^\/wp-json\/wp\/v2\/(?:search|posts|[a-z_-]+\/\d+)$/.test(url.pathname)
   || url.origin === camara && url.pathname === '/wp-json/wp/v2/vereador'
+  || url.origin === 'https://goias.gov.br' && /^\/(?:turismo|cultura|meioambiente)\/wp-json\/wp\/v2\/posts$/.test(url.pathname)
 );
 
 export function officialPage(value, origin) {
   try {
     const url=new URL(value);
-    if (![prefeitura,camara].includes(url.origin) || origin && origin!==url.origin ||
+    const publisher=officialPublisher(url);
+    if (!publisher || origin && origin!==publisher ||
         url.username || url.password || url.search || url.hash || url.pathname==='/' ||
-        /^\/(?:wp-|xmlrpc|feed)/i.test(url.pathname) || url.href.length>350) return '';
+        url.href===publisher+'/' || /\/(?:wp-|xmlrpc|feed)/i.test(url.pathname) || url.href.length>350) return '';
     return url.href;
   } catch { return ''; }
 }
@@ -24,10 +31,11 @@ export function officialPage(value, origin) {
 /** Fixed public API hosts only. Pin validated DNS, reject redirects, bound both
  * the full operation and bytes; never forward cookies, auth or visitor URLs. */
 export const readCitySourceJson = (value, options) => readCitySource(value, false, options);
+export const readCouncilHome = options => readCitySource(camara+'/', true, options);
 export const readCouncilBoard = options => readCitySource(camara+'/mesa-diretora/', true, options);
 async function readCitySource(value, html, { fetchImpl = defaultFetch, resolveHost = host => lookup(host, { all: true, verbatim: true }), signal, timeoutMs = 4000 } = {}) {
   const url = checkedUrl(value);
-  if (html ? url.href !== camara+'/mesa-diretora/' : !citySourceApi(url)) throw fail();
+  if (html ? ![camara+'/mesa-diretora/',camara+'/'].includes(url.href) : !citySourceApi(url)) throw fail();
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal?.addEventListener('abort', abort, { once: true });

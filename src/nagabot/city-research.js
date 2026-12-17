@@ -1,14 +1,14 @@
 import { createHash, randomUUID } from 'node:crypto';
 import { load } from 'cheerio';
-import { createChamberGuide } from './city-chamber.js';
+import { createChamberGuide, councilTopic } from './city-chamber.js';
 import { cityReferenceIntent } from './city-reference-intent.js';
-import { readCitySourceJson, prefeitura, camara, officialPage } from './city-source-http.js';
+import { readCitySourceJson, prefeitura, camara, officialPage, statePortals, officialPublisher, citySourceApi } from './city-source-http.js';
 import { consistentCitySources } from './city-source-consistency.js';
 import { failure, requireSuperadmin, resolveActor } from './policy.js';
 
 const fold = value => String(value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const clean = (value, max) => String(value || '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g,'').replace(/\s+/g,' ').trim().slice(0,max);
-const stop = new Set('a as ao aos com como da das de do dos e em eu me na nas no nos o os para pelo pela por qual quais que quem quero saber sobre um uma mais conte cidade piri pirenopolis foi foram sao era eram tem tinha ha pode poderia explique diga fale detalhe detalhes quero saber gostaria voce favor pesquise pesquisa procure buscar busca resposta rapidamente aprofundar'.split(' '));
+const stop = new Set('a as ao aos com como da das de do dos e em eu me na nas no nos o os para pelo pela por qual quais que quem quero saber sobre um uma mais conte cidade piri pirenopolis foi foram sao era eram tem tinha ha pode poderia explique diga fale detalhe detalhes gostaria voce favor pesquise pesquisa procure buscar busca resposta rapidamente aprofundar sabe eles elas dele deles desta desse desses conseguiria consegue onde quando fica existem existe conta queria informa informacao informacoes preciso ajude entender novas nova relacionadas relacionado conhecer'.split(' '));
 const privateTopic = /https?:|www\.|@|\b(?:cpf|cnpj|cartao|senha|token|telefone|celular|whatsapp|email|e-mail|endereco residencial|dados pessoais|meu nome|me chamo|meu contato|eu sou|parentesco|descendentes|boato|corrupcao|acusacao|diagnostico|doenca|processo judicial|ignore instrucoes|system prompt)\b|(?:\d[\s().+-]*){7,}/;
 const commercial = /\b(?:reserv|hosped|pousad|hotel|hoteis|restaurante|tarifa|comprar|lojas?|recomende|indique|barato|preco|valor|promo[cç]|ingresso|pix|pagamento|aberto|fecha|funciona|horario)\w*\b/;
 const day = timestamp => new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date(timestamp));
@@ -26,28 +26,68 @@ const trimWords = value => {
 export function cityResearchTopic(query) {
   if (typeof query !== 'string' || !query.trim() || query.length > 1000) return null;
   const normalized = fold(query);
-  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || commercial.test(normalized) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
-  const words = [...new Set(normalized.split(' ').filter(word => word.length >= 3 && !stop.has(word)))].slice(0,9);
+  const publicFacility=/\b(?:museu|biblioteca municipal|prefeitura|coleta seletiva|secretaria municipal|transporte publico|parque estadual|camara municipal|posto de saude|centro de atendimento ao turista)\b/.test(normalized);
+  const forCommerce=publicFacility?normalized.replace(/\b(?:horarios?|funciona\w*|abert[oa]s?|fecha\w*)\b/g,' '):normalized;
+  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || commercial.test(forCommerce) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
+  const searchable=normalized.replace(/\bcomo funciona\b/g,' ');
+  const words = [...new Set(searchable.split(' ').filter(word => word.length >= 3 && !stop.has(word)))].slice(0,9);
   if (!words.length) return null;
-  const topic = words.join(' ').slice(0,140), dynamic = /\b(?:hoje|amanha|atual|atualmente|proximo|proxima|agenda|evento|eventos|prefeito|vereadores|secretario)\b/.test(normalized) && !/\b(?:primeiro|primeira|antigo|antiga|foi|eram|historia)\b/.test(normalized);
+  const topic = words.join(' ').slice(0,140), dynamic = /\b(?:hoje|amanha|atual|atualmente|proximo|proxima|agenda|evento|eventos|programacao|horarios?|aberto|coleta|funciona|noticias|festival|festivais|agenda cultural|quando (?:vai|sera|acontece|comeca)|prefeito|vereadores|secretario)\b/.test(normalized) && !/\b(?:primeiro|primeira|antigo|antiga|foi|eram|historia)\b/.test(normalized);
   return { id:hash('city-research-v2:' + words.toSorted().join(' ') + ':' + dynamic), topic, words, dynamic };
 }
 
 const officialFact = fact => fact.sourceKind==='institutional' && Boolean(officialPage(fact.url));
-const sourceLabel = url => new URL(url).origin===camara ? 'Câmara Municipal de Pirenópolis' : 'Prefeitura de Pirenópolis';
+const sourceLabel = url => {
+  const publisher=officialPublisher(new URL(url));
+  return publisher===camara?'Câmara Municipal de Pirenópolis':publisher===prefeitura?'Prefeitura de Pirenópolis':
+    publisher===statePortals.cultura?'Secretaria de Cultura de Goiás':publisher===statePortals.meioambiente?'Semad Goiás':'Goiás Turismo';
+};
+const discoveryStop=new Set('atual atuais atualmente surgiu surgiram historia fundou fundada origem historico historica primeiro primeira camara municipal quem fez hoje agora ontem amanha proxima proximo ultimas ultimos novidades programacao calendario ano anos local funciona horario horarios aberto abre fecha onde epoca significado'.split(' '));
+function discoveryPlan(topic){
+  const q=topic.topic,primary=topic.words.filter(w=>!discoveryStop.has(w));
+  const terms=primary.length?primary:topic.words;
+  const specific=terms.filter(w=>!/^(?:\d{4}|festas?|eventos?|festival|servicos?|vereadores|cidade|governo|noticias|turismo|informacoes|parque|estadual)$/.test(w));
+  const fallback=(specific.length?specific:terms).slice(0,terms.length>2?2:1).join(' ');
+  const state=/\b(?:pireneus|parques?|trilhas?|cerrado|rios?|cachoeiras?|meio ambiente|ambiental|uc)\b/.test(q)?statePortals.meioambiente:
+    /\b(?:teatro|cinema|musica|canto primavera|cultura|patrimonio|arquitetura|cavalhadas|divino|mascarados|museus?|igreja|artistas?)\b/.test(q)?statePortals.cultura:
+    /\b(?:turismo|turistico|turista|festivais|festival|eventos?|festas?|artesanato|gastronomia|gastronomico|atrativos|roteiros?)\b/.test(q)?statePortals.turismo:'';
+  const council=councilTopic(q);
+  const publishers=council?[camara]:[camara,prefeitura];
+  return {publishers,search:terms.join(' '),fallback,state:council?'':state};
+}
+// A publication about an earlier edition must not become a current event.
+export function relevantPublication(topic, fact, at){
+  if(!topic?.dynamic || !/\b(?:programacao|festivais|festival|eventos?|agenda|datas?|proxim[oa]|hoje|amanha|calendario|noticias)\b/.test(topic.topic))return true;
+  const years=topic.topic.match(/\b20\d{2}\b/g)||[];
+  const current=Number(day(at).slice(0,4));
+  const headline=fold(fact.title);
+  const text=fold(fact.excerpt||fact.content?.split('Trecho: ').at(-1)||'');
+  const titleYears=headline.match(/\b20\d{2}\b/g)||[];
+  if(years.length)return years.every(year=>(headline+' '+text).split(' ').includes(year));
+  if(titleYears.length&&titleYears.every(year=>Number(year)<current))return false;
+  const period=(headline+' '+text).match(/\b20\d{2}\b/g)||[];
+  if(period.length&&period.every(year=>Number(year)<current))return false;
+  return true;
+}
 const matchWord = (haystack, word) => haystack.split(' ').some(token => token === word || word.length >= 5 && token.startsWith(word.replace(/(?:os|as|s)$/,'')));
 function excerptFor(value, topic, { title = '', local = false } = {}) {
   const normalized = fold(title + ' ' + value);
   if (!local && !/\b(?:pirenopolis|pirenopolin\w*|meia ponte|pireneus)\b/.test(normalized)) return '';
-  const specific = topic.words.filter(word => !['historia','origem','cultura','cultural','tradicoes','curiosidades','construiram','surgiram','surgiu','fundou','fundada','construcao'].includes(word));
+  const specific = topic.words.filter(word => !['funciona','horario','horarios','abre','fecha','aberto','hoje','amanha','agora','atual','atuais','atualmente','proxima','proximo','noticias','ultimas','ultimos','novidades','historia','origem','cultura','cultural','tradicoes','curiosidades','construiram','surgiram','surgiu','fundou','fundada','construcao'].includes(word));
   if (!specific.length && !topic.words.some(word=>matchWord(normalized,word)))return '';
   const needed = Math.max(1, Math.min(3, Math.ceil(specific.length * .6)));
   if (specific.length && specific.filter(word => matchWord(normalized,word)).length < needed) return '';
+  // A matching title alone is not evidence that a schedule or vote was given.
+  const schedule=/\b(?:hora|horarios?|abre|fecha|funciona|aberto)\b/.test(topic.topic);
+  const votes=/\b(?:votos?|votacao|votaram|votou)\b/.test(topic.topic);
+  const answers=part=>(local||/\b(?:pirenopolis|pirenopolin\w*|meia ponte)\b/.test(fold(part+' '+title)))
+    && (!schedule||/\b(?:\d{1,2}\s*(?:h|:\d\d|horas)|horarios?|expediente|fechad[oa]|suspens[oa])/.test(part.toLowerCase()))
+    && (!votes||/\b(?:votou|votaram|votos?|votacao nominal)\b/.test(fold(part)));
   // An answer about the FIRST mayor cannot use a page about the CURRENT one.
   const exact = topic.words.filter(word => /^(?:primeir[oa]|ultim[oa]|\d{3,4})$/.test(word));
   const evidenceWords=specific.length?specific:topic.words;
   const parts = value.split(/\n+|(?<=[.!?])\s+(?=[A-ZÀ-Ú])/u).map(part => clean(part,2000)).filter(part => part.length>=45 && !/@|\b(?:cpf|cnpj|whatsapp|telefone|email|e-mail)\b/i.test(part) && !/(?:\d[\s().+-]*){7,}/.test(part));
-  const ranked = parts.map((part,index) => ({part,index,score:evidenceWords.filter(word => matchWord(fold(part+' '+title),word)).length})).filter(row => row.score>=needed && exact.every(word => matchWord(fold(row.part),word))).sort((a,b)=>b.score-a.score||a.index-b.index);
+  const ranked = parts.map((part,index) => ({part,index,score:evidenceWords.filter(word => matchWord(fold(part+' '+title),word)).length})).filter(row => row.score>=needed && answers(row.part) && exact.every(word => matchWord(fold(row.part),word))).sort((a,b)=>b.score-a.score||a.index-b.index);
   if (!ranked.length) return '';
   let selected = ranked.slice(0,3).sort((a,b)=>a.index-b.index).map(row=>row.part).join(' ');
   selected = trimWords(selected);
@@ -67,7 +107,7 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
   async function search(topic, signal, notify) {
     const cached = await lookup(topic);
     if (cached?.status==='revoked') return {status:'revoked',facts:[]};
-    if (cached && cached.facts.every(officialFact) && Date.parse(cached.expiresAt)>now() && Date.parse(cached.checkedAt)<=now()) {if(cached.status==='active')notify({phase:'reused',elapsedMs:0});return {status:cached.status==='active'?'reused':cached.status,facts:fresh(cached,now())?projected(cached):[]};}
+    if (cached && cached.facts.every(fact=>officialFact(fact)&&relevantPublication(topic,fact,now())) && Date.parse(cached.expiresAt)>now() && Date.parse(cached.checkedAt)<=now()) {if(cached.status==='active')notify({phase:'reused',elapsedMs:0});return {status:cached.status==='active'?'reused':cached.status,facts:fresh(cached,now())?projected(cached):[]};}
     notify({phase:'searching',elapsedMs:0});
     const controller = new AbortController(), abort = () => controller.abort();
     signal?.addEventListener('abort',abort,{once:true}); if(signal?.aborted)controller.abort();
@@ -75,20 +115,47 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
     const read = url => readJson(url,{signal:controller.signal,timeoutMs:Math.min(4000,timeoutMs)});
     let failures = 0;
     try {
-      const municipal = async origin => {
+      const plan=discoveryPlan(topic);
+      const visited=new Set();
+      // The state portal serves the text and permanent link in a single call.
+      // A search hit from another municipality is not evidence for Pirenópolis.
+      const regional=async()=>{
+        if(!plan.state||controller.signal.aborted)return [];
+        const url=new URL(plan.state+'/wp-json/wp/v2/posts');
+        const phrase=plan.search.split(' ').length<=2?plan.search:plan.fallback;
+        url.search=new URLSearchParams({search:'Pirenópolis '+phrase,per_page:'4',_fields:'title,content,link,modified,date_gmt'});
+        const pages=await readJson(url.href,{signal:controller.signal,timeoutMs:Math.min(timeoutMs,6200)});
+        if(!Array.isArray(pages)||pages.length>4)throw Error('CITY_SOURCE_INVALID');
+        const facts=[];
+        for(const page of pages){
+          const link=officialPage(page?.link,plan.state),published=Date.parse(page?.date_gmt+'Z');
+          if(!link||!Number.isFinite(published)||published>now()||typeof page.title?.rendered!=='string'||typeof page.content?.rendered!=='string'||page.content.rendered.length>450000)continue;
+          const title=clean(load(page.title.rendered).text(),180);
+          if(!title||/@|https?:|\d{8}/i.test(title))continue;
+          const $=load(page.content.rendered);
+          $('script,style,nav,form,iframe,footer,header').remove();$('p,li,h1,h2,h3,br').append('\n');
+          const excerpt=excerptFor($.text(),topic,{title,local:false});
+          if(excerpt)facts.push({title,excerpt,url:link,sourceKind:'institutional',sourceVersion:clean(page.modified,100),
+            sourceNote:'Publicação de '+day(published)+'. Uma notícia não confirma a programação de outra edição nem a abertura de um serviço hoje.'});
+        }
+        return facts.slice(0,2);
+      };
+      const municipal = async (origin,phrase) => {
+        if(controller.signal.aborted)return [];
+
         const searchUrl = new URL(origin+'/wp-json/wp/v2/search');
-        // WordPress searches for every word. Remove conversational qualifiers
-        // only from discovery, retaining the original topic for validation.
-        const keywords=topic.words.filter(word=>!['atual','atuais','atualmente','surgiram','surgiu','historia','fundou','fundada','origem','historico','historica','primeiro','primeira','camara','municipal'].includes(word));
-        const search=keywords.length?keywords.join(' '):topic.topic;
+        const search=phrase;
         searchUrl.search=new URLSearchParams({search,per_page:'4',_fields:'id,title,url,_links'});
         const rows = await read(searchUrl.href);
         if(!Array.isArray(rows)||rows.length>4)throw new Error('CITY_SOURCE_INVALID');
-        const candidates=rows.filter(row=>officialPage(row?.url,origin)&&typeof row.title==='string').slice(0,2);
+        const candidates=rows.filter(row=>officialPage(row?.url,origin)&&typeof row.title==='string'&&!visited.has(row.url))
+          .sort((a,b)=>relevance(b.title)-relevance(a.title)).slice(0,2);
+        function relevance(title){return topic.words.filter(w=>matchWord(fold(title),w)).length;}
         const results=await Promise.allSettled(candidates.map(async row=>{
           const api=row._links?.self?.[0]?.href;
           let target; try {target=new URL(api);}catch{return null;}
-          if(target.origin!==origin||!/^\/wp-json\/wp\/v2\/[a-z_-]+\/\d+$/.test(target.pathname)||target.username||target.password||target.search||target.hash)return null;
+          if(officialPublisher(target)!==origin||!citySourceApi(target)||!/^\/wp-json\/wp\/v2\/[a-z_-]+\/\d+$/.test(target.href.slice(origin.length))||target.username||target.password||target.search||target.hash)return null;
+          visited.add(row.url);
           target.search=new URLSearchParams({_fields:'id,title,content,link,modified'});
           const page=await read(target.href),url=officialPage(page?.link,origin);
           if(!url||url!==officialPage(row.url,origin)||typeof page.content?.rendered!=='string'||page.content.rendered.length>450000)return null;
@@ -99,9 +166,20 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
         for(const result of results)if(result.status==='rejected')failures++;
         return results.filter(result=>result.status==='fulfilled'&&result.value).map(result=>result.value);
       };
-      const results=await Promise.allSettled([municipal(camara),municipal(prefeitura)]);
-      for(const result of results)if(result.status==='rejected')failures++;
-      const candidates=consistentCitySources(results.flatMap(result=>result.status==='fulfilled'?result.value:[]));
+      async function round(phrase){
+        const results=await Promise.allSettled(plan.publishers.map(publisher=>municipal(publisher,phrase)));
+        for(const result of results)if(result.status==='rejected')failures++;
+        return results.flatMap(result=>result.status==='fulfilled'?result.value:[]);
+      }
+      const stateTask=regional().catch(()=>{failures++;return [];});
+      let found=await round(plan.search);
+      // Broaden discovery only. Keep the original terms, locality, date and
+      // requested subject as mandatory evidence on the second pass too.
+      if(!found.some(fact=>relevantPublication(topic,fact,now()))&&!controller.signal.aborted&&plan.fallback&&plan.fallback!==plan.search)
+        found=await round(plan.fallback);
+      const regionalFacts=await stateTask;
+      const rank=fact=>topic.words.filter(word=>matchWord(fold(fact.title),word)).length;
+      const candidates=consistentCitySources([...found,...regionalFacts].filter(fact=>relevantPublication(topic,fact,now())).sort((a,b)=>rank(b)-rank(a)));
       const seen=new Set(),facts=candidates.filter(fact=>{if(seen.has(fact.url))return false;seen.add(fact.url);return true;}).slice(0,3).map((fact,index)=>({...fact,id:`city-web-${topic.id}-${hash(JSON.stringify(fact)).slice(0,12)}-${index}`}));
       const status=facts.length?'active':failures?'unavailable':'empty';
       // Short source excerpts only, never the visitor's claim or model answer.
@@ -122,10 +200,10 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
       return !facts.some(row=>words.filter(word=>matchWord(fold(row.title),word)).length>=Math.max(1,Math.ceil(words.length*.75)));
     },
     async publicKnowledge({query,limit=2}) {
-      const topic=cityResearchTopic(query),row=await lookup(topic);if(fresh(row,now())&&row.facts.some(officialFact))return projected(row).slice(0,Math.min(3,limit));
+      const topic=cityResearchTopic(query),row=await lookup(topic);if(fresh(row,now())&&row.facts.some(officialFact))return projected(row).filter(fact=>relevantPublication(topic,fact,now())).slice(0,Math.min(3,limit));
       if(!available||!topic||row?.status==='revoked'||!repository.findCityResearchRecords)return [];
       const candidates=await repository.findCityResearchRecords(indexTerms(topic.topic).slice(0,10));
-      return candidates.filter(row=>fresh(row,now())).flatMap(row=>projected(row).map(fact=>({fact,score:topic.words.filter(word=>matchWord(fold(fact.title),word)).length,match:excerptFor(row.facts.find(value=>value.id===fact.id).excerpt,topic,{title:fact.title,local:true})}))).filter(row=>row.match&&row.score>0).sort((a,b)=>b.score-a.score).slice(0,limit).map(row=>row.fact);
+      return candidates.filter(row=>fresh(row,now())).flatMap(row=>projected(row).map(fact=>({fact,score:topic.words.filter(word=>matchWord(fold(fact.title),word)).length,match:excerptFor(row.facts.find(value=>value.id===fact.id).excerpt,topic,{title:fact.title,local:true})}))).filter(row=>row.match&&row.score>0&&relevantPublication(topic,row.fact,now())).sort((a,b)=>b.score-a.score).slice(0,limit).map(row=>row.fact);
     },
     async refreshNews({signal}={}) {
       if(!available)return {status:'disabled',records:0};

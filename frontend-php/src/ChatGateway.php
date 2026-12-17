@@ -235,7 +235,16 @@ final class ChatGateway
         $rates = [];
         foreach ($raw['rates'] as $rate) {
             if (!is_array($rate) || array_is_list($rate) || !is_int($rate['totalCents'] ?? null) || $rate['totalCents'] < 1 || $rate['totalCents'] > 100000000) throw self::unavailable();
-            $rates[] = ['roomName' => self::text($rate['roomName'] ?? null, 160, true), 'rateplanName' => self::text($rate['rateplanName'] ?? null, 160, true), 'totalCents' => $rate['totalCents']];
+            $publicRate = ['roomName' => self::text($rate['roomName'] ?? null, 160, true), 'rateplanName' => self::text($rate['rateplanName'] ?? null, 160, true), 'totalCents' => $rate['totalCents']];
+            // Forward only a numeric category from a verified read-only quote.
+            // The browser derives the search link from the approved partner URL.
+            if (($raw['provider'] ?? '') === 'artax' && ($raw['readOnly'] ?? false) === true
+                && ($source['isPartner'] ?? false) === true && ($source['booking']['confirmationMode'] ?? '') === 'external_motor'
+                && preg_match('/^[a-z0-9-]+\.artaxnet\.com$/Di', (string) parse_url($source['booking']['reservationUrl'], PHP_URL_HOST))
+                && is_string($rate['roomId'] ?? null) && preg_match('/^[1-9]\d{0,17}$/D', $rate['roomId'])) {
+                $publicRate['roomId'] = $rate['roomId'];
+            }
+            $rates[] = $publicRate;
         }
         $totalOffers = $raw['totalOffers'] ?? count($rates);
         if (!is_int($totalOffers) || $totalOffers < count($rates) || $totalOffers > 200 || ($totalOffers > 0) !== $raw['available']) throw self::unavailable();

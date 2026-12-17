@@ -44,7 +44,7 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/piritur/brand/favicon.png?v=1">
   <link rel="icon" type="image/svg+xml" href="/assets/piritur/brand/favicon.svg?v=1">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/piritur/brand/apple-touch-icon.png?v=1">
-  <link rel="stylesheet" href="/piria/assets/assistant.css?v=partner-focus-20261212">
+  <link rel="stylesheet" href="/piria/assets/assistant.css?v=quartos-1">
   <link rel="stylesheet" href="/piria/assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/site.css?v=4">
   <link rel="stylesheet" href="/assets/piritur/design.css?v=3">
@@ -60,7 +60,7 @@ $title = $filters['type'] !== '' ? CatalogueGateway::LODGING_TYPES[$filters['typ
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script defer src="/piria/assets/inline-booking.js?v=guia-1"></script>
   <script defer src="/piria/assets/chat-motion.js?v=1"></script>
-  <script defer src="/piria/assets/assistant.js?v=projeto-1"></script>
+  <script defer src="/piria/assets/assistant.js?v=quartos-1"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=gallery-20261215"></script>
   <link rel="stylesheet" href="/piria/assets/dialogue.css?v=1">

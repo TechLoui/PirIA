@@ -1,7 +1,35 @@
 import {load} from 'cheerio';
-import {camara,prefeitura,officialPage,readCitySourceJson,readCouncilBoard} from './city-source-http.js';
+import {camara,prefeitura,officialPage,readCitySourceJson,readCouncilBoard,readCouncilHome} from './city-source-http.js';
 import {fold} from './city-navigation.js';
 
+// An executive office may mention the council, but cannot stand in for a
+// legislative record. Mixed questions can still use both authorities.
+export function councilTopic(value){
+  const q=fold(value);
+  return /\b(?:vereador(?:es|a|as)?|camara municipal|mesa diretora|legislativo municipal|presidente da camara)\b/.test(q)
+    && !/\b(?:prefeit[oa]|prefeitura|executivo|camara e cadeia)\b/.test(q);
+}
+async function readRoster(readJson,readHome){
+  try{
+    const answer=roster(await readJson(camara+'/wp-json/wp/v2/vereador?per_page=50&_fields=title,link',{timeoutMs:4000}));
+    if(answer)return answer;
+  }catch{}
+  if(!readHome)return null;
+  const $=load(await readHome({timeoutMs:4000}));
+  const cards=$('.wp-block-araguaia-vereadores a.card-vereador').toArray();
+  return roster(cards.map(card=>({link:$(card).attr('href'),title:{rendered:$(card).find('.title-wrapper').text()}})));
+}
+const councilContext=(q,history)=>{
+  if(!Array.isArray(history)||!history.length)return q;
+  const prev=fold([...history].reverse().find(turn=>turn.role==='user')?.content||'');
+  if(!councilTopic(prev)||/\b(?:\d{4}|antigos?|eleit\w*|anteriores?|foram|eram)\b/.test(prev))return q;
+  const follow=q.replace(/^e /,'');
+  if(follow==='quem preside'||follow==='quem e o presidente'||follow==='quem e a presidente')return 'quem preside a camara';
+  if(/^(?:quem sao(?: eles)?|quais(?: sao)?(?: eles)?|quantos(?: sao)?|os nomes|lista(?: completa)?|os atuais|quais os nomes|me diga os nomes)$/.test(follow))return 'quem sao os vereadores';
+  if(/^(?:o que (?:eles )?fazem|qual (?:e )?a funcao deles|quais (?:sao )?as atribuicoes deles)$/.test(follow))return 'o que fazem os vereadores';
+  if(/^(?:(?:quem (?:e |preside)|qual (?:e )?)?(?:o |a )?(?:(?:vice )?presidente|presidencia|vice|mesa diretora)|quem preside)$/.test(follow))return follow+' da camara';
+  return q;
+};
 const transparency='https://acessoainformacao.pirenopolis.go.leg.br';
 const services=[
   [/\bprojetos? de lei\b/,'Projetos de lei do Legislativo',transparency+'/cidadao/atos_adm/mp/id=6','Consulte os projetos do Legislativo. Um projeto em tramitação ainda não comprova que a regra está em vigor.'],
@@ -29,14 +57,14 @@ function board(html){
 }
 function roster(pages){
   if(!Array.isArray(pages)||!pages.length||pages.length>=50)return null;
-  const people=new Set();
+  const people=new Map();
   for(const row of pages){
     if(!officialPage(row?.link,camara).startsWith(camara+'/vereador/')||typeof row?.title?.rendered!=='string')return null;
     const person=clean(load(row.title.rendered).text());
     if(!name(person)||people.has(person))return null;
-    people.add(person);
+    people.set(person,officialPage(row.link,camara));
   }
-  return [...people].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  return [...people].map(([person,link])=>({person,link})).sort((a,b)=>a.person.localeCompare(b.person,'pt-BR'));
 }
 
 async function headlines(origin,readJson,now){
@@ -61,10 +89,10 @@ async function headlines(origin,readJson,now){
 
 // Fixed public documents only. No query, visitor identity or chat history goes
 // to the council, and an incomplete response cannot turn into a membership list.
-export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,readBoard=readCouncilBoard}={}){
+export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,readBoard=readCouncilBoard,readHome=readJson===readCitySourceJson?readCouncilHome:null}={}){
   const cache=new Map();
-  return async message=>{
-    const q=fold(message);
+  return async (message,history=[])=>{
+    const q=councilContext(fold(message),history);
     if(/\b(?:federal|deputados|senado|estadual|outro municipio|camara e cadeia|camera|goiania|anapolis|brasilia)\b/.test(q))return null;
     const result=(title,url,reply)=>({reply,sources:[],provider:'deepseek',knowledgeSources:[{id:'city-camara',title,source:'Câmara Municipal de Pirenópolis — '+url,validUntil:day(now())}]});
     const news=/\b(?:noticias|novidades|ultimas publicacoes)\b (?:da |na |do |no )?(camara|prefeitura)(?: municipal)?(?: de (?:piri|pirenopolis))?$/.exec(q);
@@ -85,28 +113,47 @@ export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,rea
       const [,title,url,info]=service;
       return result(title,url,info);
     }
-    if(/\b(?:\d{4}|antig[oa]|anterior|historia|primeir[oa]|foi|foram|era|eleit[oa]s?|candidat\w*|votos?|votaram|atribuicoes|competencias|funcao|faz|salario|ganha|contato|telefone|partido|endereco)\b/.test(q))return null;
-    const roles=/\bmesa diretora\b|\b(?:preside|presidente|presidencia|vice presidente)\b.*\b(?:camara|legislativo municipal)\b|\bcamara\b.*\b(?:presidente|presidencia|preside)\b/.test(q);
-    const list=/\b(?:quem sao|quais|quantos|lista|nomes?|conhecer)\b.*\bvereadores\b|^vereadores(?: de (?:piri|pirenopolis))?$/.test(q);
-    if(!roles&&!list)return null;
+    if(/\b(?:pousadas?|hospeda\w*|reservar|restaurantes?|hoteis?|bar|lojas?|perto|proxim[oa]s?)\b/.test(q))return null;
+    const council=councilTopic(q);
+    if(council&&/\b(?:o que (?:fazem|faz|os vereadores fazem)|funcoes|funcao|atribuicoes|competencias|papel d[oa]s?)\b/.test(q)&&!/\b(?:\d{4}|salarios?|prefeito|mesa diretora|presidente|fizeram)\b/.test(q))
+      return result('Funções dos vereadores','https://sapl.pirenopolis.go.leg.br/','Os vereadores representam a população de Pirenópolis, discutem e votam leis municipais e fiscalizam as ações da Prefeitura. Quer conhecer os nomes de quem está na Câmara?');
+    if(/\b(?:\d{4}|antig[oa]s?|anteriores?|anterior|historia|primeir[oa]|foi|foram|eram?|eleit[oa]s?|candidat\w*|votos?|votaram|atribuicoes|competencias|funcao|faz|salarios?|ganham?|contatos?|telefones?|partidos?|enderecos?)\b/.test(q))return null;
+    const roles=/\bmesa diretora\b|\b(?:preside|presidente|presidencia|vice presidente|vice)\b.*\b(?:camara|legislativo municipal)\b|\bcamara\b.*\b(?:presidente|presidencia|preside)\b/.test(q);
+    const members=/\bvereadores\b/.test(q);
+    const profile=/\bvereador(?:a)?\b/.test(q)&&!/\b(?:qualquer|salario|quem e o vereador que|trabalho|projetos?|vot\w*)\b/.test(q);
+    const topicOnly=/\b(?:sobre|dos|das|conhecer|apresentar|apresente|sabe d[oe]s|fala d[oe]s|conte d[oe]s|quem sao|lista|quais|quantos|nomes?|mostr[ae]|temos|tem)\b/.test(q)
+      || /^(?:(?:e |os |e os )?vereadores)(?: atuais)?(?: (?:de |em |da camara (?:de )?)?(?:piri|pirenopolis))?(?: hoje| atuais)?$/.test(q);
+    const list=members&&topicOnly&&!/\b(?:aprova\w*|projetos?|vot\w*|gastos?|recebe\w*|comissoes|remuneracao|denunc\w*|mandatos?|assessores?|custa\w*|propostas?|trabalho|fizeram|fazem|noticias|decis\w*|faltas?|sessoes)\b/.test(q);
+    if(!roles&&!list&&!profile)return null;
     const title=roles?'Mesa Diretora':'Vereadores',url=roles?camara+'/mesa-diretora/':camara+'/';
     let item=cache.get(url);
     if(!item||item.expires<=now()){
       const work=Promise.resolve().then(async()=>roles
         ? board(await readBoard({timeoutMs:5500}))
-        : roster(await readJson(camara+'/wp-json/wp/v2/vereador?per_page=50&_fields=title,link',{timeoutMs:5500}))
+        : readRoster(readJson,readHome)
       ).catch(()=>null);
       item={work,expires:now()+15*60_000};
       cache.set(url,item);
     }
     const answer=await item.work;
+    if(profile&&!roles){
+      const match=answer?.filter(({person,link})=>{
+        const alias=fold(new URL(link).pathname.split('/').filter(Boolean).at(-1));
+        return [fold(person),alias].some(value=>value.length>=3&&(' '+q+' ').includes(' '+value+' '));
+      });
+      if(match?.length===1){
+        const {person,link}=match[0];
+        return result(person,link,person+' integra a Câmara de Pirenópolis. O perfil oficial está no link abaixo.');
+      }
+      return null;
+    }
     if(!answer){
       item.expires=Math.min(item.expires,now()+30000);
       return result(title,url,'Não consegui confirmar a composição atual. Você pode conferir a lista no portal da Câmara de Pirenópolis.');
     }
     if(!roles){
       const count='A Câmara de Pirenópolis lista '+answer.length+' vereadores.';
-      return result(title,url,/\bquantos\b/.test(q)?count:count+'\n\n'+answer.join('\n'));
+      return result(title,url,/\bquantos\b/.test(q)?count:count+'\n\n'+answer.map(row=>row.person).join('\n')+'\n\nQuer saber quem preside a Câmara ou o que os vereadores fazem?');
     }
     if(!/\b(?:mesa diretora|secretario|vice)\b/.test(q)){
       return result(title,url,'Segundo a Câmara de Pirenópolis, quem ocupa a presidência é '+answer.find(row=>/^presidente$/i.test(row.role)).person+'.');

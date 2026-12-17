@@ -155,7 +155,7 @@
     },
     {
       "id": "city-governo-municipal", "title": "Gabinete do Prefeito e informação pública",
-      "keywords": ["Gabinete do Prefeito", "prefeitura", "administração", "política", "governo", "câmara municipal", "legislativo", "vereadores"],
+      "keywords": ["Gabinete do Prefeito", "prefeitura", "administração", "política", "governo", "executivo municipal"],
       "content": "A página do Gabinete do Prefeito apresenta atribuições baseadas na Lei Municipal 1036/2025: apoio ao chefe do Executivo, articulação com o Legislativo, planejamento e atendimento institucional. Essa página permite explicar funções do gabinete, mas não lista nesta síntese os vereadores, votos, projetos ou o primeiro prefeito da cidade. Esses detalhes exigem a fonte específica.",
       "source": "Prefeitura — Gabinete do Prefeito: https://pirenopolis.go.gov.br/estrutura/gabinete-do-prefeito/", "checkedAt": "2026-12-13", "validUntil": "2027-03-13"
     }

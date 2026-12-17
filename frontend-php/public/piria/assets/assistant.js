@@ -267,6 +267,40 @@
     if(source.id==='diretorio-pousada-serra-do-jua'&&source.booking.trustedExternalCheckout===true&&source.booking.testOnly===true&&href==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua')return href;
     try{const url=new URL(href),official=new URL(https(source.website));return !url.port&&(url.origin===official.origin||url.hostname.endsWith('.artaxnet.com'))?url.href:'';}catch{return '';}
   }
+  function roomLink(choice,sourceId,label){
+    const action=node('a','assistant-booking-link',label);
+    action.href=choice.href;action.target='_blank';action.rel='noopener noreferrer';
+    action.addEventListener('click',event=>{
+      if(!(choice.expires>Date.now())){
+        event.preventDefault();
+        action.textContent='Cotação vencida. Consulte as datas novamente.';
+        return;
+      }
+      window.PiriturMetrics?.record(sourceId,'checkout_click');
+    });
+    return action;
+  }
+  function chooseQuotedRoom(text,focusId){
+    const offer=state.roomOffer;
+    if(!offer||offer.id!==focusId)return false;
+    const key=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+    const choice=key(text).replace(/^(?:quero(?: reservar)?|vou ficar com|prefiro|escolho|reservar|pode ser|fico com) /,'')
+      .replace(/^(?:a|o|na|no) /,'').replace(/^(?:opcao|suite|acomodacao|numero) /,'').replace(/ por favor$/,'');
+    const ordinal=['primeira','segunda','terceira','quarta'].indexOf(choice);
+    const index=/^[1-4]$/.test(choice)?Number(choice)-1:ordinal;
+    const matching=offer.rooms.filter(room=>key(room.name)===choice||
+      (choice.length>=4&&!/^(?:vila|premium|master|suite|quarto)$/.test(choice)&&(' '+key(room.name)+' ').includes(' '+choice+' ')));
+    const room=index>=0?offer.rooms[index]:matching.length===1?matching[0]:null;
+    if(!room)return false;
+    const valid=room.expires>Date.now();
+    bubble('user',text);
+    const reply=valid?room.name+' · '+offer.hotel+' · '+offer.period+'. Confira a tarifa e conclua no Artax.':'Essa cotação venceu. Consulte as datas novamente para ver os valores atuais.';
+    const answer=bubble('assistant',reply);
+    if(valid)answer.content.append(roomLink(room,focusId,'Conferir e finalizar ↗'));
+    state.history=[...state.history,{role:'user',content:text},{role:'assistant',content:reply}].slice(-state.maxHistory);
+    input.value='';fitInput();controls();setNotice();scrollToLatest(true);
+    return true;
+  }
   function addAvailability(content,availability,sources){
     if(!availability||!Array.isArray(sources))return '';
     const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
@@ -286,6 +320,23 @@
         destination=new URL('/search',destination);
         for(const [key,value] of Object.entries({start:arrival,end:departure,adults,kids,pets:0}))destination.searchParams.set(key,String(value));
         for(const age of ages)destination.searchParams.append('ages[]',String(age));
+      }
+      const expires=Date.parse(availability.expiresAt);
+      if(source.isPartner&&destination.hostname.endsWith('.artaxnet.com')&&destination.pathname==='/search'&&destination.searchParams.has('start')&&
+        Number.isFinite(expires)&&availability.rates.every(rate=>typeof rate.roomId==='string'&&/^[1-9]\d{0,17}$/.test(rate.roomId))){
+        const rooms=availability.rates.map(rate=>{
+          const link=new URL(destination.href);link.searchParams.set('room_type_id',rate.roomId);
+          return {name:rate.roomName,href:link.href,expires};
+        });
+        state.roomOffer={id:source.id,hotel:source.name,period:date(arrival)+' a '+date(departure),rooms};
+        quote.querySelectorAll('.assistant-quote-rate').forEach((row,i)=>{
+          const action=roomLink(rooms[i],source.id,'Escolher opção '+(i+1)+' ↗');
+          action.setAttribute('aria-label','Conferir '+rooms[i].name+' no Artax');
+          row.append(action);
+        });
+        quote.append(node('small','assistant-quote-notice','Datas, hóspedes e categoria seguem para o Artax. A reserva só é concluída lá.'));
+        content.append(quote);
+        return availability.businessId;
       }
       const action=node('a','assistant-booking-link','Conferir e finalizar com a pousada ↗');
       action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';
@@ -393,6 +444,8 @@
     const message = String(value).trim();
     if (!message) { input.focus(); return; }
     if (message.length > state.maxChars) { setNotice('Escreva uma mensagem com até ' + state.maxChars + ' caracteres.', 'message'); return; }
+    if(!discoverPartners&&chooseQuotedRoom(message,focusId))return true;
+    state.roomOffer=null;
     // A fast first submission does not wait for, or race with, the welcome.
     finishIntroduction();
     state.busy = true;

@@ -70,3 +70,42 @@ test('news displays publication dates and direct official links without mixing a
   assert.equal(news.knowledgeSources.length,1);assert.match(news.reply,/30\/11\/2026 — Pauta de novembro/);
   assert.ok(news.knowledgeSources[0].source.endsWith(page.link));
 });
+
+test('WhatsApp conversational questions about the council use the list and follow-ups only from the council',async()=>{
+  let reads=0;
+  const guide=createChamberGuide({now,readJson:async()=>{
+    reads++;
+    return ['Conselheira Alfa','Conselheiro Beta'].map((person,i)=>({title:{rendered:person},link:camara+'/vereador/pessoa-'+i+'/'}));
+  },readBoard:async()=>member('Presidente','Conselheira Alfa')+member('Vice-Presidente','Conselheiro Beta')});
+  const chat=createConfiguredPublicChat({env:{},knowledge:{chamberGuide:guide},now});
+  const question='O que você sabe sobre os vereadores?';
+  const history=[{role:'user',content:'Quem é o prefeito?'},{role:'assistant',content:'Gabinete do Prefeito'}];
+  for(const message of [question,'Me fala dos vereadores','Quero saber mais sobre os vereadores de Piri','Vereadores atuais']){
+    const data=await chat.chat({message,history});
+    assert.match(data.reply,/2 vereadores/);assert.match(data.reply,/Conselheiro Beta/);
+    assert.doesNotMatch(data.reply,/Gabinete/);assert.ok(data.knowledgeSources[0].source.endsWith(camara+'/'));
+  }
+  assert.equal(reads,1);
+  history.push({role:'user',content:question});
+  assert.match((await chat.chat({message:'E quem preside?',history})).reply,/Conselheira Alfa/);
+  assert.match((await chat.chat({message:'O que eles fazem?',history})).reply,/fiscalizam/);
+  assert.match((await chat.chat({message:'E quais são eles?',history})).reply,/2 vereadores/);
+  assert.ok((await guide('Quem é a vereadora Conselheira Alfa?')).knowledgeSources[0].source.endsWith('/vereador/pessoa-0/'));
+  for(const message of ['Quais vereadores votaram contra?','Quem eram os vereadores em 1997?','Quero um restaurante perto da Câmara','Fale sobre os salários dos vereadores','O que eles fazem?'])assert.equal(await guide(message),null);
+});
+test('executive references cannot leak into council searches from the seed, previous research or fresh results',async()=>{
+  const question='O que você sabe sobre os vereadores?';
+  const office={id:'office',title:'Gabinete do Prefeito',source:prefeitura+'/gabinete/',content:'Prefeito',validUntil:'2027-01-01'};
+  const research={available:true,publicKnowledge:async()=>[office],research:async()=>({status:'reused',facts:[office]})};
+  const library=createCityKnowledge({now,research});
+  assert.deepEqual(await library.publicKnowledge({query:question}),[]);
+  assert.deepEqual((await library.research({query:question})).facts,[]);
+  assert.ok((await library.publicKnowledge({query:'Gabinete do Prefeito'})).length);
+});
+
+test('the official home page supplies the roster during a council API outage',async()=>{
+ const guide=createChamberGuide({now,readJson:async()=>{throw Error('offline')},readHome:async()=>'<div class="wp-block-araguaia-vereadores"><a class="card-vereador" href="'+camara+'/vereador/exemplo/"><span class="cargo">Presidente</span><div class="title-wrapper">Nome Exemplo</div></a></div>'});
+ const result=await guide('O que você sabe sobre os vereadores?');
+ assert.match(result.reply,/Nome Exemplo/);assert.doesNotMatch(result.reply,/PresidenteNome/);
+ assert.equal(result.sources.length,0);
+});

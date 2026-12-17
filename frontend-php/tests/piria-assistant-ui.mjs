@@ -279,3 +279,21 @@ test('suggestions follow the walk and let the visitor select one of the returned
   h.elements.suggestions.children[1].dispatch('click');
   assert.equal(JSON.parse(h.requests[3].options.body).focusBusinessId,'tenant-dois');
 });
+
+test('Artax room choice by name, ordinal or number never asks the model to generate a checkout URL',async()=>{
+ const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Consultar');
+ const url='https://pousada-vila-rica.artaxnet.com/';
+ const source={id:'tenant-vila',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};
+ const rates=['Vila Aurora Premium','Vila Velha Premium'].map((roomName,i)=>({roomName,roomId:String(100+i),rateplanName:'Básica',totalCents:141400,reservationUrl:'https://example.com/'}));
+ h.requests[1].resolve({reply:'Qual acomodação você prefere?',focusedBusinessId:source.id,sources:[source],availability:{
+  businessId:source.id,currency:'BRL',arrival:'2027-02-18',departure:'2027-02-20',adults:2,kids:0,ages:[],
+  checkedAt:new Date().toISOString(),expiresAt:new Date(Date.now()+60000).toISOString(),reservationUrl:url,rates
+ }});await settle();
+ const links=h.elements.messages.children[2].querySelectorAll('.assistant-booking-link');assert.equal(links.length,2);
+ assert.equal(links[1].href,url+'search?start=2027-02-18&end=2027-02-20&adults=2&kids=0&pets=0&room_type_id=101');
+ for(const message of ['Vila Velha Premium','2','Quero a segunda']){
+   h.submit(message);await settle();assert.equal(h.requests.length,2);
+   const reply=h.elements.messages.children.at(-1);assert.match(reply.textContent,/Vila Rica/);assert.equal(reply.querySelector('.assistant-booking-link').href,links[1].href);
+ }
+ h.submit('Outra pousada');assert.equal(h.requests.length,3);
+});
