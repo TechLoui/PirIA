@@ -61,8 +61,31 @@ export function routeSummary(a,b,mode,stops=[],specific=false,requireEstimate=fa
   const via=stop?'\nSugestão de parada após '+distanceLabel(stop.before)+': '+stop.place.name+(stop.place.tip?', '+stop.place.tip:'')+'. '+(stop.extra<60?'Acréscimo estimado inferior a 1 min.':'Desvio estimado de '+formatTime(stop.extra)+'.')+' Confira o acesso antes de sair.':specific?'\nAinda não tenho uma parada desse tipo confirmada perto do trajeto.':'';
   return first+via+'\n'+(stop?'Rota com a parada':'Abrir rota')+' no Maps: '+mapUrl(a,b,stop?.place,mode)+'\nEstimativa entre vias próximas, sem trânsito ao vivo ou tempo de parada. © OpenStreetMap '+result.asOf+' · https://www.openstreetmap.org/copyright';
 }
-export function tripReply({message,history=[]},records=[],origin){
+// An address in the Centro is not evidence that the business is a sightseeing
+// stop. Use the same public walk as the guide before matching catalogue text.
+function historicWalk(q,records){
+  const centre=/\b(?:centro(?: historico)?|casario|ruas de pedra)\b/.test(q);
+  const landmarks=/\bmatriz\b/.test(q)&&/\bponte do carmo\b/.test(q);
+  const firstTime=/\bprimeira vez em (?:piri|pirenopolis)\b.*\bpor onde (?:comeco|comecar)\b/.test(q);
+  if(!centre&&!landmarks&&!firstTime)return '';
+  if(!firstTime&&!/\b(?:a pe|passear|caminh(?:ar|ada)|por onde (?:comeco|comecar)|roteiro|o que (?:visitar|conhecer|ver|fazer))\b/.test(q))return '';
+  // Leave specific destinations, access needs, directions and commercial
+  // requests with their own handlers, even when the visitor mentions walking.
+  if(request(q)||commercialWalk.test(q)||/\b(?:nao|evitar|sem|acessivel|acessibilidade|cadeirante|mobilidade|carrinho|distancia|quanto|duracao|horario|fechad[oa]|abert[oa]|historia|origem|brasilia|goiania|anapolis|corumba)\b/.test(q))return '';
+  if(records.some(row=>row.name && (' '+q+' ').includes(' '+fold(row.name)+' ')))return '';
+  const reverse=/\bponte do carmo\b.*\bmatriz\b/.test(q);
+  return reverse
+    ? 'Comece na **Ponte do Carmo**, sobre o Rio das Almas. Depois, siga pelas ruas de pedra até a **Matriz do Rosário**.'
+    : 'Eu começaria pela **Matriz do Rosário**. De lá, dá pra passear pelas ruas de pedra do Centro Histórico até a **Ponte do Carmo**, sobre o Rio das Almas.';
+}
+const commercialWalk=/\b(?:onde ficar|ficar|dormir|hosped\w*|pousadas?|hoteis|hotel|chales?|diarias?|su[ií]tes?|casas?|reserv\w*|valores?|precos?|tarifas?|lojas?|compr\w*|artesanato|guias?|empresas?|servicos?|bares|bar|cafes?|restaurantes?|comer|gastronomia|almoc\w*|jant\w*|lanche|sorvete|cachoeiras?|trilhas?|estacion\w*)\b/;
+
+export function tripReply({message,history=[],focusBusinessId},records=[],origin){
   let q=fold(message);
+  if(!focusBusinessId&&!origin){
+    const walk=historicWalk(q,records);
+    if(walk)return walk;
+  }
   const last=history.findLast(row=>row.role==='user');
   if(stopRequest(q)&&last&&request(fold(last.content))&&!matches(q,towns).length)q=fold(last.content)+' '+q;
   const follow=last&&request(fold(last.content))&&towns.some(t=>[fold(t.name),t.alias].filter(Boolean).includes(q.replace(/^(?:(?:saindo |venho )?de |estou em )/,'')));

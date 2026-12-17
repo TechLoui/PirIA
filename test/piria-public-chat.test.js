@@ -274,3 +274,18 @@ test('public HTTP chat enforces origin/JSON, no-store and an eight-request per-m
   for (let i = 0; i < 4; i++) assert.equal((await fetch(base)).status, 200);
   assert.equal((await fetch(base)).status, 429); assert.equal(calls, 1);
 });
+test('a named recommendation does not attach unrelated properties from the shortlist', async () => {
+  let policy;
+  const f = fixture({
+    records: ['Jardim', 'Vila Azul', 'Pedras'].map((name,index) => record('inn-'+index, {
+      name: 'Pousada '+name, category:'hospedagem', isPartner:true, summary:'Pousada no Centro Histórico.'
+    })),
+    fetchImpl:async(_url,options)=>{
+      policy=JSON.parse(options.body).messages[0].content;
+      return response('A **Pousada Vila Azul** fica no Centro Histórico.');
+    }
+  });
+  const result=await f.chat.chat(send('Quero uma pousada no Centro Histórico para sair a pé.', 'town-stay'));
+  assert.match(policy,/escolha só UM lugar/);
+  assert.deepEqual(result.sources.map(row=>row.name),['Pousada Vila Azul']);
+});

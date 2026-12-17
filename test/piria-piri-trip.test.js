@@ -37,3 +37,15 @@ test('tax service links and city counts are sourced directly, without commercial
  assert.equal(municipalReply('Quanto custa a diária?',Date.now()),null);
  assert.match((await chat.chat({message:'Como posso indicar um empresário?'})).reply,/\/indicar/);
 });
+test('a downtown walk uses local landmarks, without advertising hotels just because they are downtown',()=>{
+  const records=[{name:'Pousada Exemplo',category:'hospedagem',address:'Centro Histórico'}];
+  for(const message of ['Quero conhecer o Centro Histórico a pé. Por onde começo?', 'Minha primeira vez em Piri. Por onde começo?', 'Quero fazer um passeio a pé pela Matriz e pela Ponte do Carmo. Pode montar o roteiro?']){
+    const answer=tripReply({message},records);
+    assert.match(answer,/Matriz do Rosário.*Ponte do Carmo/);
+    assert.doesNotMatch(answer,/pousada|hotel|https/i);
+  }
+  for(const message of ['Quero uma pousada pra passear a pé no Centro','Onde comer no Centro Histórico a pé?', 'O que fazer no Centro com cadeirante?', 'Qual a história da Matriz e da Ponte do Carmo?']){
+    assert.equal(tripReply({message},records),'');
+  }
+  assert.equal(tripReply({message:'Quero ir a pé pelo centro',focusBusinessId:'tenant-a'},records),'');
+});
