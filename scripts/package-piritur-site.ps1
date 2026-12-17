@@ -52,7 +52,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
         'testar/index.php', 'testar/api.php', 'testar/.htaccess', 'testar/shell.html', 'testar/agent-test.css', 'testar/client-chat.js',
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
-        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/booking.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php',
+        'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/booking.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php', 'piria/avaliar/index.php',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
@@ -141,6 +141,7 @@ function Get-PiriTurInputs {
         'assets/piritur/photos/casario.webp', 'assets/piritur/photos/cidade.webp',
         'assets/piritur/photos/natureza.webp', 'assets/piritur/photos/cultura.webp',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini', 'piria/api/catalogue.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php',
+        'piria/avaliar/index.php', 'piria/assets/avaliar.css', 'piria/assets/avaliar.js',
         'piria/assets/piria.css', 'piria/assets/piria.js', 'piria/assets/circuits.css', 'piria/assets/header.css', 'piria/assets/integrations.css', 'piria/assets/chat.css',
         'piria/assets/customer-support.css', 'piria/assets/assistant.css', 'piria/assets/assistant.js', 'piria/assets/flow-frame.css', 'piria/assets/flow-frame.js', 'piria/assets/mobile.css', 'piria/assets/hero.css', 'piria/assets/platform.css', 'piria/assets/discovery.css', 'piria/assets/conversation-motion.css', 'piria/assets/conversation-motion.js', 'piria/assets/participation.css',
         'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
@@ -179,7 +180,7 @@ function Get-PiriTurInputs {
             }
             $piriturRelative = $piriturItem.FullName.Substring($piriturPublic.Length + 1).Replace([char]92, [char]47)
             if ($piriturItem.PSIsContainer) {
-                if ($piriturRelative -cnotmatch '^(?:diarias|testar|explorar|assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/reservar|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
+                if ($piriturRelative -cnotmatch '^(?:diarias|testar|explorar|assets|assets/piritur(?:/[A-Za-z0-9_-]+)*|piria|piria/api|piria/reservar|piria/avaliar|piria/assets(?:/[A-Za-z0-9_-]+)*|cadastro|cadastro/assets|painel|painel/ativar)$') {
                     throw ('Pasta fora do escopo publico: ' + $piriturRelative)
                 }
                 $piriturDirectories.Push($piriturItem.FullName)
@@ -210,7 +211,11 @@ function Get-PiriTurInputs {
         Assert-PiriTurNoReparsePoint $piriturPrivatePath
         if (!$piriturPrivatePath.StartsWith($piriturOutputRoot + [IO.Path]::DirectorySeparatorChar, [StringComparison]::OrdinalIgnoreCase)) { throw 'A configuracao privada deve ser um arquivo de entrega dentro de output/.' }
         $piriturPrivateText = [IO.File]::ReadAllText($piriturPrivatePath)
-        if ($piriturPrivateText.Length -gt 4096 -or $piriturPrivateText -notmatch '(?s)\A<\?php\s+declare\(strict_types=1\);\s+return\s*\[\s*(?:''(?:backend_url|bridge_key|public_origin|preview_origin)''\s*=>\s*''[A-Za-z0-9:/._-]+''\s*,\s*){4}\];\s*\z') { throw 'Formato inesperado da configuracao privada.' }
+        if ($piriturPrivateText.Length -gt 4096 -or $piriturPrivateText -notmatch '(?s)\A<\?php\s+declare\(strict_types=1\);\s+return\s*\[\s*(?:''(?:backend_url|bridge_key|public_origin|preview_origin)''\s*=>\s*''[A-Za-z0-9:/._-]+''\s*,\s*){3,4}\];\s*\z') { throw 'Formato inesperado da configuracao privada.' }
+        foreach ($piriturKey in @('backend_url', 'bridge_key', 'public_origin', 'preview_origin')) {
+            $piriturKeyCount = [regex]::Matches($piriturPrivateText, "'$piriturKey'\s*=>").Count
+            if ($piriturKeyCount -gt 1 -or ($piriturKeyCount -eq 0 -and $piriturKey -ne 'preview_origin')) { throw 'Campo privado ausente ou duplicado.' }
+        }
         if ($piriturPrivateText -notmatch "'bridge_key'\s*=>\s*'[A-Za-z0-9_-]{32,256}'") { throw 'A ponte privada exige uma chave valida.' }
         # Older bundles included the developer's HTTP preview in the production
         # allowlist. BackendConfig already provides its own local test origin.

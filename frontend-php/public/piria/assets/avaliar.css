@@ -1,0 +1,30 @@
+@font-face{font-family:Manrope;src:url('fonts/manrope-latin.woff2') format('woff2');font-weight:200 800;font-display:swap}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:linear-gradient(155deg,#09198fd9,#0048ba96 60%,#00347399),url('/assets/piritur/photos/casario.webp') center/cover;margin:0;min-height:100vh;min-height:100dvh;display:grid;place-items:center;color:#101d56;font:500 16px/1.45 Manrope,system-ui,sans-serif;padding:clamp(12px,4vw,40px)}
+main{background:white;border-radius:30px;box-shadow:0 22px 100px #00174b50;padding:clamp(20px,5vw,36px);text-align:center;width:min(100%,460px);min-width:0;overflow-wrap:anywhere}
+header{display:flex;justify-content:center;align-items:center;gap:8px;font-size:24px;font-weight:800;letter-spacing:-1px;color:#0719a3}
+header img{border-radius:50%}
+h1{font-size:clamp(23px,5vw,29px);letter-spacing:-.045em;line-height:1.15;margin:20px auto 6px;max-width:16ch;outline:none}
+p{margin:0}
+#company{color:#1643ce;font-weight:700}
+fieldset{border:0;border-block:1px solid #e6ebf9;margin:22px 0 18px;padding:13px 0;min-width:0}
+.sr{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+#stars{display:flex;justify-content:center;gap:clamp(2px,1.3vw,9px)}
+#stars label{position:relative;width:clamp(44px,12vw,56px);height:54px;display:grid;place-items:center}
+#stars input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer;width:100%;height:100%}
+#stars span{font:clamp(36px,10vw,46px)/1 system-ui,sans-serif;color:#ced7ed;pointer-events:none}
+#stars .filled span{color:#ffae00}
+#stars label:focus-within{outline:2px solid #065be8;border-radius:12px}
+output,small,.private{color:#505e7d;font-size:14px}
+form>label{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap;font-weight:750;font-size:15px}
+small{font-weight:500}
+textarea,button{width:100%;font:inherit;color:inherit}
+textarea{background:#f8faff;border:1px solid #ced8f0;border-radius:14px;padding:12px;resize:vertical;margin-top:8px;display:block}
+.private{font-size:13px;text-align:left;margin:10px 0 18px}
+button{background:#094be0;color:#fff;border:none;font-weight:750;padding:14px;border-radius:16px;cursor:pointer}
+button:disabled{background:#dce6fc;color:#46557a;cursor:default}
+#decline{color:#475982;background:transparent;font-size:14px;padding-bottom:4px}
+#error{color:#a51622;margin:12px 0}
+@media(max-height:700px){main{padding-block:17px}fieldset{margin-block:12px;padding:6px 0}header img{width:38px;height:38px}h1{margin-top:12px}textarea{height:76px}.private{margin-block:8px}}
+@media(prefers-reduced-motion:no-preference){#stars span{transition:color .2s,transform .2s}#stars label:hover span{transform:scale(1.08)}form{animation:appear .38s ease-out}@keyframes appear{from{transform:translateY(8px);opacity:0}}}

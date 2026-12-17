@@ -51,7 +51,7 @@ const tenantAI = createTenantAi({ repository, pms: tenantPms, env: demo ? {} : e
 const tenantWhatsApp = createTenantWhatsApp({ repository, vault, ai: tenantAI, enabled: env.PIRITUR_TENANT_WHATSAPP_ENABLED === 'true', enabledTenantIds: env.PIRIA_SERRA_ASSISTANT_WHATSAPP_ENABLED==='true'&&env.PIRIA_SERRA_ASSISTANT_TENANT_ID?[env.PIRIA_SERRA_ASSISTANT_TENANT_ID]:[], demo });
 const placesAdapter = createConfiguredGooglePlacesAdapter({ env, demo, db: firebase?.db });
 const publicChatBudget = demo ? createMemoryPublicChatBudget({ demo: true }) : createFirestorePublicChatBudget({ db: firebase.db });
-const { app, catalogue, publicChat, ambassadors, partnerManagement, merchantOnboarding, partnerEnrollment, communications, catalogueTriage, cityResearchSchedule, registrationAccessDelivery, dayWorkWhatsApp } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantPms, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, partnerManagementOptions: { enabled: !demo && env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true' }, profileAiRevisionOptions: { env: demo ? {} : env }, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, triageOptions: { networkEnabled: !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true', dailyLimit: Number(env.PIRITUR_CATALOGUE_DAILY_SOURCE_LIMIT || 100) }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
+const { app, catalogue, bookingReviews, publicChat, ambassadors, partnerManagement, merchantOnboarding, partnerEnrollment, communications, catalogueTriage, cityResearchSchedule, registrationAccessDelivery, dayWorkWhatsApp } = createNagabotApp({ repository, vault, auth, adapters, billingAdapter, boletoAdapter, placesAdapter, whatsapp, tenantAI, tenantPms, tenantWhatsApp, tenantMediaStorage, tenantReport: buildTenantReport, bridgeKey: env.NAGABOT_HOSTINGER_BRIDGE_KEY || '', bridgeRequired: env.NAGABOT_HOSTINGER_BRIDGE_REQUIRED === 'true', callbackSignatureKey: env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY || '', registrationOptions: { publicUrl: env.PIRITUR_REGISTRATION_PUBLIC_URL || (demo ? 'http://localhost:8086' : 'https://piritur.com.br') }, publicUrl, partnerManagementOptions: { enabled: !demo && env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true' }, profileAiRevisionOptions: { env: demo ? {} : env }, publicChatOptions: { env: demo ? {} : env, demo, budget: publicChatBudget }, triageOptions: { networkEnabled: !demo && env.PIRITUR_CATALOGUE_AUTO_ENABLED === 'true', dailyLimit: Number(env.PIRITUR_CATALOGUE_DAILY_SOURCE_LIMIT || 100) }, trustProxy: env.NAGABOT_TRUST_PROXY === 'true' });
 partners = partnerManagement;
 merchantSales=merchantOnboarding;
 enrollment=partnerEnrollment;
@@ -81,6 +81,13 @@ server.once('listening', () => {
 let partnerReporting = false;
 const partnerReportTimer = setInterval(() => { if (partnerReporting) return; partnerReporting = true; void Promise.allSettled([partners.runDue(),partners.runOpeningChecks()]).finally(() => { partnerReporting = false; }); }, 60000);
 partnerReportTimer.unref();
+let reviewing = false;
+const reviewTimer = !demo ? setInterval(() => {
+  if (reviewing) return;
+  reviewing = true;
+  void bookingReviews.runDue().catch(()=>console.warn('PirIA não conseguiu consultar os convites de avaliação.')).finally(()=>{ reviewing = false; });
+}, 300000) : null;
+reviewTimer?.unref();
 let dispatching = false;
 const dispatchTimer = setInterval(() => {
   if (dispatching) return;
@@ -100,7 +107,7 @@ let researchingCity=false;
 const cityResearchTimer=!demo&&catalogueActor?setInterval(()=>{if(researchingCity)return;researchingCity=true;void cityResearchSchedule.runDue(catalogueActor).catch(()=>{}).finally(()=>{researchingCity=false;});},300000):null;
 cityResearchTimer?.unref?.();
 let closing = false;
-const close = async () => { if (closing) return; closing = true; clearInterval(dispatchTimer); clearInterval(partnerReportTimer); if (triageTimer) clearInterval(triageTimer); if(cityResearchTimer)clearInterval(cityResearchTimer); clearTimeout(resumeTimer); server.close(); cityWhatsApp.close(); await Promise.allSettled([whatsapp.close(), tenantWhatsApp.close(), catalogueTriage.close()]); await repository.close(); await firebase?.close(); };
+const close = async () => { if (closing) return; closing = true; if (reviewTimer) clearInterval(reviewTimer); clearInterval(dispatchTimer); clearInterval(partnerReportTimer); if (triageTimer) clearInterval(triageTimer); if(cityResearchTimer)clearInterval(cityResearchTimer); clearTimeout(resumeTimer); server.close(); cityWhatsApp.close(); await Promise.allSettled([whatsapp.close(), tenantWhatsApp.close(), catalogueTriage.close()]); await repository.close(); await firebase?.close(); };
 process.once('SIGINT', () => close().then(() => process.exit(0)));
 process.once('SIGTERM', () => close().then(() => process.exit(0)));
 server.once('error', async error => { console.error('Não foi possível iniciar a PirIA:', error.code); await close(); process.exitCode = 1; });

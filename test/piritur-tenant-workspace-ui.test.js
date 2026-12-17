@@ -154,3 +154,26 @@ test('Vagafogo readiness identifies its actual external checkout without claimin
   const h=harness('overview');await settle();h.requests[0].resolve({metrics:{},series:[],readiness:{booking:{mode:'live_experiences',liveInventory:true,provider:'vagafogo',readOnly:true,url:'https://vagafogo.com.br/reservar'}}});await settle();
   assert.match(h.view.textContent,/Vagafogo conectada/);assert.match(h.view.textContent,/Pagamento e confirmação no checkout oficial/);assert.doesNotMatch(h.view.textContent,/Artax conectado/);assert.equal(h.view.querySelector('a').href,'https://vagafogo.com.br/reservar');h.view.dispose();
 });
+
+test('reviews stay private to the reservation inbox, with an explicit unchecked WhatsApp authorization', async()=>{
+  const h=harness('reservas');await settle();
+  const request={id:'request-a',guestName:'Pessoa de teste',phone:'5562999999999',checkIn:'2026-12-04',checkOut:'2026-12-06',guests:2,status:'requested',notes:''};
+  h.requests[0].resolve({requests:[request,{...request,id:'request-b',externalReference:'AB12',status:'confirmed_externally',review:{state:'submitted',answeredAt:'2026-12-07T14:00:00Z',rating:4,comment:'<b>Ótimo café!</b>'}}]});
+  h.requests[1].resolve({properties:[]});await settle();
+  assert.match(h.view.textContent,/4,0 de 5/);
+  const inbox=h.view.querySelector('.tw-review-inbox');
+  assert.ok(inbox.hidden);
+  await h.button(h.view,'Ver avaliações').dispatch('click');
+  assert.equal(inbox.hidden,false);assert.match(inbox.textContent,/<b>Ótimo café!<\/b>/);assert.doesNotMatch(inbox.textContent,/5562999999999/);
+  await h.button(h.view,'Ver todas as reservas').dispatch('click');
+  await h.button(h.view,'Acompanhar solicitação').dispatch('click');
+  const form=h.dialogs.at(-1).body,status=h.field(form,'Situação');
+  status.value='confirmed_externally';await status.dispatch('change');
+  h.field(form,'Referência da confirmação externa').value='ABC123';
+  await form.dispatch('submit');
+  const consent=form.querySelector('.tw-review-consent').querySelector('input');
+  assert.equal(consent.checked,false);consent.checked=true;
+  const save=form.dispatch('submit');
+  assert.equal(h.requests[2].options.data.reviewAuthorized,true);
+  h.deactivate();h.requests[2].resolve({});await save;h.view.dispose();
+});

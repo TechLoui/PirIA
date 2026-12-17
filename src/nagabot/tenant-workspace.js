@@ -1,3 +1,4 @@
+import { planReview, requestForPanel } from './booking-reviews.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { assertId, failure, requireTenantRole, resolveActor } from './policy.js';
 import { BUSINESS_ACCOUNT_RECORD, tenantWhatsAppPolicy, requirePartnerWhatsApp } from './tenant-whatsapp-policy.js';
@@ -126,19 +127,26 @@ export function createTenantWorkspaceService({ repository, ai, pms, experiences,
       return { property: await update(user, tid, 'properties', id, 'propriedades', previous => { if (!previous && !creating) throw missing(); return { ...entity(tid, id, user), ...previous, ...values, status: previous?.status || 'active', inventorySource: 'manual', updatedAt: at(), updatedBy: user.uid }; }, true) };
     },
     async archiveProperty(actor, tid, id, raw) { const { user } = await access(actor, tid, 'propriedades', true); fields(raw, ['confirm']); if (raw.confirm !== true) throw invalid('Confirme o arquivamento.'); return { property: await update(user, tid, 'properties', id, 'propriedades', previous => { if (!previous) throw missing(); return { ...previous, status: 'archived', updatedAt: at(), updatedBy: user.uid }; }, true) }; },
-    async listRequests(actor, tid) { await access(actor, tid, 'reservas'); return { requests: await list(tid, 'requests') }; },
+    async listRequests(actor, tid) { await access(actor, tid, 'reservas'); return { requests: (await list(tid, 'requests')).map(request=>requestForPanel(request,now())) }; },
     async createRequest(actor, tid, raw) {
-      const { user } = await access(actor, tid, 'reservas'); fields(raw, ['guestName', 'email', 'phone', 'checkIn', 'checkOut', 'guests', 'propertyId', 'leadId', 'notes']);
-      const checkIn = date(raw.checkIn), checkOut = date(raw.checkOut); if (checkOut <= checkIn) throw invalid('A saída deve ser após a chegada.');
+      const { user, tenant } = await access(actor, tid, 'reservas'); fields(raw, ['guestName', 'email', 'phone', 'checkIn', 'checkOut', 'guests', 'propertyId', 'leadId', 'notes']);
+      const checkIn = date(raw.checkIn), checkOut = date(raw.checkOut); if (checkOut < checkIn || (checkOut === checkIn && !['experiencias','gastronomia'].includes(tenant.mode))) throw invalid('Confira a data de saída para este tipo de reserva.');
       const propertyId = raw.propertyId ? assertId(raw.propertyId) : '', leadId = raw.leadId ? assertId(raw.leadId) : '';
       if (propertyId && (await read(tid, 'properties', propertyId)).status !== 'active') throw invalid('Escolha uma acomodação ativa.'); if (leadId) await read(tid, 'leads', leadId);
       const id = randomUUID(), values = { guestName: text(raw, 'guestName', 160, true), ...contact(raw), checkIn, checkOut, guests: integer(raw.guests, 1, 500), propertyId, leadId, notes: text(raw, 'notes', 2000) };
       return { request: await update(user, tid, 'requests', id, 'reservas', () => ({ ...entity(tid, id, user), ...values, status: 'requested', externalReference: '', providerConfirmed: false, history: [] })) };
     },
     async saveRequest(actor, tid, id, raw) {
-      const { user } = await access(actor, tid, 'reservas'); fields(raw, ['status', 'externalReference', 'notes']); const status = oneOf(raw.status, ['requested', 'contacted', 'confirmed_externally', 'cancelled']), reference = text(raw, 'externalReference', 160);
+      const { user } = await access(actor, tid, 'reservas'); fields(raw, ['status', 'externalReference', 'notes', 'reviewAuthorized']); const status = oneOf(raw.status, ['requested', 'contacted', 'confirmed_externally', 'cancelled']), reference = text(raw, 'externalReference', 160);
       if (status === 'confirmed_externally' && reference.length < 3) throw invalid('Informe a referência da reserva confirmada no sistema externo.');
-      return { request: await update(user, tid, 'requests', id, 'reservas', previous => { if (!previous) throw missing(); return { ...previous, status, externalReference: status === 'confirmed_externally' ? reference : previous.externalReference, notes: text(raw, 'notes', 2000, false, previous.notes), providerConfirmed: false, history: history(previous.history, { id: randomUUID(), status, at: at(), actorUid: user.uid }), updatedAt: at(), updatedBy: user.uid }; }) };
+      if (raw.reviewAuthorized === true && (await repository.getTenantCrm(tid))?.partnerStatus !== 'active') throw invalid('Para solicitar avaliações, a parceria deve estar ativa.');
+      const updated = await update(user, tid, 'requests', id, 'reservas', previous => {
+        if (!previous) throw missing();
+        const next = { ...previous, status, externalReference: status === 'confirmed_externally' ? reference : previous.externalReference, notes: text(raw, 'notes', 2000, false, previous.notes), providerConfirmed: false, history: history(previous.history, { id: randomUUID(), status, at: at(), actorUid: user.uid }), updatedAt: at(), updatedBy: user.uid };
+        next.review = planReview(previous, next, raw.reviewAuthorized, user.uid, now());
+        return next;
+      });
+      return {request: requestForPanel(updated,now())};
     },
     async dashboard(actor, tid, query = {}) {
       const { tenant } = await access(actor, tid); fields(query, ['from', 'to']);

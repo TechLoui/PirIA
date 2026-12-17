@@ -1,3 +1,4 @@
+import { reviewIndexChange } from './booking-reviews.js';
 import { assertId, failure, requireTenantRole } from './policy.js';
 
 const kinds = new Set(['settings', 'leads', 'conversations', 'properties', 'requests', 'usage', 'receipts', 'profile-revisions', 'whatsapp-auth', 'whatsapp-settings', 'whatsapp-sends', 'booking-notifications']);
@@ -45,8 +46,19 @@ const bookingNotificationQuery = (options = {}) => {
 
 /** Private records live below the owning tenant, never in a shared global inbox. */
 export function createMemoryTenantRecords({ serial, record, users, tenants, workspaceRecords = new Map() }) {
-  const records = workspaceRecords;
+  const records = workspaceRecords, reviews = new Map();
   return {
+    async bookingReviewEntry(key) { return clone(reviews.get(key)); },
+    async dueBookingReviews(at) {
+      return [...reviews].filter(([,row])=>row.dueAt && row.dueAt<=at)
+        .sort((a,b)=>a[1].dueAt.localeCompare(b[1].dueAt)).slice(0,25).map(([key,row])=>({key,...row}));
+    },
+    deferBookingReview(entry, dueAt) {
+      return serial(async () => {
+        const row = reviews.get(entry.key);
+        if (row?.dueAt===entry.dueAt && row.id===entry.id) reviews.set(entry.key,{...row,dueAt});
+      });
+    },
     async getTenantWorkspaceRecord(tid, kind, id) { const value = records.get(path(tid, kind, id)); return value ? clone(identity(value, tid, id)) : null; },
     async listTenantWorkspaceRecords(tid, kind, options) {
       path(tid, kind, 'list'); const limit = limitValue(options), fields = projection(kind, options);
@@ -70,6 +82,12 @@ export function createMemoryTenantRecords({ serial, record, users, tenants, work
         if (options.lease) checkedLease(records.get(path(tid, options.lease.kind || 'whatsapp-settings', options.lease.id)), options.lease);
         const previous = clone(records.get(key)); if (previous) identity(previous, tid, id);
         const next = identity(record(await fn(previous, { tenant, user })), tid, id);
+        const change = kind === 'requests' && reviewIndexChange(previous,next);
+        if (change) {
+          if (change.key) change.check(reviews.get(change.key));
+          if (change.remove) reviews.delete(change.remove);
+          if (change.key) reviews.set(change.key,change.entry);
+        }
         records.set(key, next); return clone(next);
       });
     },
@@ -77,8 +95,20 @@ export function createMemoryTenantRecords({ serial, record, users, tenants, work
 }
 
 export function createFirestoreTenantRecords({ db, root, record }) {
+  const reviews = () => root.collection('bookingReviewIndex');
   const ref = (tid, kind, id) => { path(tid, kind, id); return root.collection('tenants').doc(tid).collection('workspace_' + kind).doc(id); };
   return {
+    async bookingReviewEntry(key) { return (await reviews().doc(assertId(key)).get()).data() || null; },
+    async dueBookingReviews(at) {
+      const rows = await reviews().where('dueAt','<=',at).orderBy('dueAt').limit(25).get();
+      return rows.docs.map(row=>({key:row.id,...row.data()}));
+    },
+    deferBookingReview(entry,dueAt) {
+      return db.runTransaction(async tx=>{
+        const reference = reviews().doc(assertId(entry.key)), row = (await tx.get(reference)).data();
+        if (row?.dueAt===entry.dueAt && row.id===entry.id) tx.set(reference,{...row,dueAt});
+      });
+    },
     async getTenantWorkspaceRecord(tid, kind, id) { const snap = await ref(tid, kind, id).get(); return snap.exists ? identity(snap.data(), tid, id) : null; },
     async listTenantWorkspaceRecords(tid, kind, options) {
       path(tid, kind, 'list'); const fields = projection(kind, options), limit = limitValue(options);
@@ -107,6 +137,15 @@ export function createFirestoreTenantRecords({ db, root, record }) {
         if (options.lease) checkedLease(leaseSnap?.exists ? leaseSnap.data() : null, options.lease);
         const previous = current.exists ? identity(current.data(), tid, id) : null;
         const next = identity(record(await fn(clone(previous), { tenant, user })), tid, id);
+        const change = kind === 'requests' && reviewIndexChange(previous,next);
+        if (change) {
+          if (change.key) {
+            const index = reviews().doc(change.key);
+            change.check((await tx.get(index)).data());
+            tx.set(index,change.entry);
+          }
+          if (change.remove) tx.delete(reviews().doc(change.remove));
+        }
         tx.set(reference, next); return next;
       });
     },

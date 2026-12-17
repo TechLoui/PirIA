@@ -35,6 +35,7 @@ import { createTenantAccessService } from './tenant-access.js';
 import { createTenantMediaService } from './tenant-media.js';
 import { createTenantBrandingService } from './tenant-branding.js';
 import { createTenantWorkspaceService } from './tenant-workspace.js';
+import { createBookingReviews } from './booking-reviews.js';
 import { createTenantBookingNotifications } from './booking-notifications.js';
 import { createBookingNotificationSettingsService } from './booking-notification-settings.js';
 import { createTenantPublicationService } from './tenant-publication.js';
@@ -90,6 +91,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const tenantAccess = createTenantAccessService({ repository, auth, publicUrl });
   const tenantMedia = createTenantMediaService({ repository, storage: tenantMediaStorage, publicUrl: publicUrl.startsWith('https:') ? publicUrl : 'https://piritur.com.br/' });
   const tenantBranding = createTenantBrandingService({ repository, storage: tenantMediaStorage, publicUrl });
+  const bookingReviews = createBookingReviews({repository, whatsapp, publicUrl: registrationOptions.publicUrl});
   const bookingNotifications = createTenantBookingNotifications({ repository, whatsapp: tenantWhatsApp, verifyBooking: bookingNotificationVerifier });
   const bookingNotificationSettings = createBookingNotificationSettingsService({ repository, notifications: bookingNotifications, whatsapp: tenantWhatsApp });
   const workspace = createTenantWorkspaceService({ repository, ai: tenantAI, pms: tenantPms, experiences, whatsapp: tenantWhatsApp });
@@ -141,6 +143,9 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const session = async user => ({ authenticated: Boolean(user), demo: auth.demo, ...(user ? await service.session(user.uid) : {}) });
   const loginLimit = rateLimit({ windowMs: 60_000, limit: 12, skipSuccessfulRequests: true, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Muitas tentativas. Aguarde um minuto.', code: 'LOGIN_LIMIT' } });
   api.get('/session', run(async (req, res) => res.json(await session(await auth.verify(req)))));
+  // Possession of a one-time invitation is required even for the business name.
+  api.post('/booking-review', rateLimit({windowMs:60000,limit:20,standardHeaders:'draft-7',legacyHeaders:false}),
+    run(async (req,res)=>res.json(await bookingReviews.respond(req.body))));
   api.post('/auth/demo', loginLimit, run(async (req, res) => res.json(await session(await auth.demoLogin(req, res)))));
   api.post('/auth/login', loginLimit, run(async (req, res) => res.json(await session(await auth.login(req, res)))));
   api.post('/auth/logout', run(async (req, res) => { await auth.logout(req, res); res.json({ authenticated: false, demo: auth.demo }); }));
@@ -366,5 +371,5 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     const code = error.type === 'entity.parse.failed' ? 'INVALID_JSON' : error.type === 'entity.too.large' ? 'BODY_TOO_LARGE' : /^[A-Za-z0-9_]{1,80}$/.test(error.code || '') ? error.code : 'REQUEST_FAILED';
     res.status(status).json({ error: status >= 500 ? 'Esta integração ainda não está disponível ou não foi possível concluir. Confira o estado da configuração.' : error.type === 'entity.parse.failed' ? 'JSON inválido.' : error.type === 'entity.too.large' ? 'Solicitação grande demais.' : error.message, code });
   });
-  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, cityResearchSchedule, partnerManagement, merchantOnboarding, partnerEnrollment, dayWork, dayWorkWhatsApp, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, registrationPhone, registrationAccessDelivery, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings };
+  return { app, service, catalogue, catalogueTriage, ambassadors, cityResearch, cityResearchSchedule, partnerManagement, merchantOnboarding, partnerEnrollment, dayWork, dayWorkWhatsApp, partnerMetrics, profiles, profileAiRevisions, crm, crmProspects, billing, boletos, boletoReconciliation, registrations, registrationPhone, registrationAccessDelivery, communications, publicChat, workspace, tenantAccess, tenantMedia, tenantBranding, publication, bookingNotifications, bookingNotificationSettings, bookingReviews };
 }
