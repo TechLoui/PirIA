@@ -338,3 +338,12 @@ test('an intro followed by a lodging search does not confuse the tourist with a 
     assert.equal(response.projectTopic,undefined);assert.equal(response.sources[0].id,'stay');
   }
 });
+
+test('a central walk with coffee cannot be directed to a rural restaurant',async()=>{
+ const rural=record('serra',{name:'Restaurante Serra Colonial',category:'gastronomia',address:'Fazenda Barro Branco — zona rural',summary:'Café colonial no campo.',isPartner:true});
+ const f=fixture({records:[rural],fetchImpl:async()=>response('O Restaurante Serra Colonial fica na zona rural.')});
+ const result=await f.chat.chat({message:'Sou turista, tenho só a manhã livre e vou a pé pelo Centro. Quero história e um café. Por onde começo?'});
+ assert.match(result.reply,/Matriz.*Ponte do Carmo/);assert.match(result.reply,/cafeteria/);assert.deepEqual(result.sources,[]);
+ const direct=await f.chat.chat({message:'O Restaurante Serra Colonial fica no Centro?'});
+ assert.equal(direct.sources[0].id,'serra');
+});

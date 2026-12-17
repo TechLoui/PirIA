@@ -63,7 +63,7 @@ export function routeSummary(a,b,mode,stops=[],specific=false,requireEstimate=fa
 }
 // An address in the Centro is not evidence that the business is a sightseeing
 // stop. Use the same public walk as the guide before matching catalogue text.
-function historicWalk(q,records){
+function historicWalk(q,records,missingCoffee=false){
   const centre=/\b(?:centro(?: historico)?|casario|ruas de pedra)\b/.test(q);
   const landmarks=/\bmatriz\b/.test(q)&&/\bponte do carmo\b/.test(q);
   const firstTime=/\bprimeira vez em (?:piri|pirenopolis)\b.*\bpor onde (?:comeco|comecar)\b/.test(q);
@@ -71,7 +71,8 @@ function historicWalk(q,records){
   if(!firstTime&&!/\b(?:a pe|passear|caminh(?:ar|ada)|por onde (?:comeco|comecar)|roteiro|o que (?:visitar|conhecer|ver|fazer))\b/.test(q))return '';
   // Leave specific destinations, access needs, directions and commercial
   // requests with their own handlers, even when the visitor mentions walking.
-  if(request(q)||commercialWalk.test(q)||/\b(?:nao|evitar|sem|acessivel|acessibilidade|cadeirante|mobilidade|carrinho|distancia|quanto|duracao|horario|fechad[oa]|abert[oa]|historia|origem|brasilia|goiania|anapolis|corumba)\b/.test(q))return '';
+  const routeQuery=missingCoffee?q.replace(/\b(?:cafes?|cafeterias?|historia)\b/g,' '):q;
+  if(request(q)||commercialWalk.test(routeQuery)||/\b(?:nao|evitar|sem|acessivel|acessibilidade|cadeirante|mobilidade|carrinho|distancia|quanto|duracao|horario|fechad[oa]|abert[oa]|historia|origem|brasilia|goiania|anapolis|corumba)\b/.test(routeQuery))return '';
   if(records.some(row=>row.name && (' '+q+' ').includes(' '+fold(row.name)+' ')))return '';
   const reverse=/\bponte do carmo\b.*\bmatriz\b/.test(q);
   return reverse
@@ -79,6 +80,14 @@ function historicWalk(q,records){
     : 'Eu começaria pela **Matriz do Rosário**. De lá, dá pra passear pelas ruas de pedra do Centro Histórico até a **Ponte do Carmo**, sobre o Rio das Almas.';
 }
 const commercialWalk=/\b(?:onde ficar|ficar|dormir|hosped\w*|pousadas?|hoteis|hotel|chales?|diarias?|su[ií]tes?|casas?|reserv\w*|valores?|precos?|tarifas?|lojas?|compr\w*|artesanato|guias?|empresas?|servicos?|bares|bar|cafes?|restaurantes?|comer|gastronomia|almoc\w*|jant\w*|lanche|sorvete|cachoeiras?|trilhas?|estacion\w*)\b/;
+
+// Offer the verified walking portion even if there is no suitable café.
+export function walkWithoutCafe(message,records){
+  const q=fold(message);
+  if(!/\b(?:centro|casario|ruas de pedra)\b/.test(q)||!/\b(?:cafes?|cafeterias?)\b/.test(q)||!/\b(?:passear|roteiro|historia|conhecer|por onde comeco)\b/.test(q)||/\b(?:historia (?:da|do|de)|quem|quando|origem)\b/.test(q))return '';
+  const walk=historicWalk(q,records,true);
+  return walk?walk+'\n\nAinda não consegui confirmar uma cafeteria nesse trecho.':'';
+}
 
 export function tripReply({message,history=[],focusBusinessId},records=[],origin){
   let q=fold(message);

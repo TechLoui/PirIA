@@ -1,5 +1,5 @@
 import {projectGuide, projectContext} from './project-guide.js';
-import {tripReply} from './piri-trip.js';
+import {tripReply,walkWithoutCafe} from './piri-trip.js';
 import {municipalReply} from './municipal-guide.js';
 import {referralCommand} from './partner-referrals.js';
 import {fold} from './city-navigation.js';
@@ -199,6 +199,10 @@ export function createConfiguredPublicChat({ dayWork, catalogue, booking, contin
         if(trip)return {reply:trip,sources:[],provider:'deepseek'};
         const cityIntent=cityReferenceIntent(input);
         let selected = cityIntent.isCityQuestion?[]:selectPublicChatCandidates(records, input);
+        if (!selected.length && !input.focusBusinessId && !cityIntent.isCityQuestion) {
+          const walk=walkWithoutCafe(input.message,records);
+          if(walk)return {reply:walk,sources:[],provider:'deepseek'};
+        }
         const interest=cityIntent.isCityQuestion?{focus:null,reset:true}:publicChatInterest(records,input);
         focusedBusinessId=interest.focus?.id||(!interest.reset&&selected.length===1?selected[0].id:null);
         if(!cityIntent.isCityQuestion&&!selected.length&&isBookingDetailMessage(input.message))return{reply:'Para continuar, em qual lugar você quer fazer a reserva?',sources:[],provider:'deepseek'};

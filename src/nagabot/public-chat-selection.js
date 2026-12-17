@@ -120,9 +120,16 @@ export function selectPublicChatCandidates(records, input) {
   // Amenities are meaningful filters even though they cannot identify a name.
   for (const word of words) if (['piscina', 'pet', 'estacionamento'].includes(word) && !features.includes(word)) features.push(word);
   const contextTokens = context.map(value => new Set(tokens(value)));
+  const central = /\b(?:no|na|pelo|do|pelo bairro|perto do|ao redor do) centro\b|\bcentro historico\b/.test(message)
+    && !/\b(?:fora|longe|saindo|partindo) d[oae] centro\b|\b(?:zona rural|da cidade ate|do centro ate|do centro para)\b/.test(message);
+  const coffee = /\b(?:cafes?|cafeterias?)\b/.test(message) && !/\b(?:almoc\w*|jantar|restaurantes?|comer|comida)\b/.test(message);
   const seen = new Set(), places = [];
   for (const record of Array.isArray(records) ? records : []) {
     if (!record || typeof record.id !== 'string' || seen.has(record.id)) continue;
+    // Direct questions about a named business have already resolved above.
+    // Do not fill a gap with a rural partner when the person needs the Centro.
+    if (central && /\b(?:zona rural|area rural|regiao rural)\b/.test(fold(record.address))) continue;
+    if (coffee && record.category==='gastronomia' && !/\b(?:cafes?|cafeterias?|coffee|padarias?)\b/.test(fold([record.name,record.summary,record.visitorInfo,...(record.tags||[])].join(' ')))) continue;
     seen.add(record.id);
     const name = tokens(record.name), tags = tokens(Array.isArray(record.tags) ? record.tags.filter(value => typeof value === 'string').join(' ') : ''), summary = tokens(record.summary);
     places.push({ record, name: new Set(name), tags: new Set(tags), summary: new Set(summary), signature: name.filter(word => !genericNameWord(word)), fullShortName: fullNameWithShortBrand(record.name) });
