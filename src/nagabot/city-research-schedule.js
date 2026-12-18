@@ -22,15 +22,43 @@ export function dailyTopics(day) {
     {theme:'cultura',query:'Conte sobre o patrimônio cultural de Pirenópolis'},
   ];
 }
-const id='city-research-schedule';
+const id='city-research-schedule',portalsId='city-portal-discovery';
 /** Runs on the server independently of a desktop. A durable daily claim avoids
  * duplicate workers and burst catch-up; company enrichment stays in triage. */
 export function createCityResearchSchedule({repository,research,catalogueTriage,now=Date.now,enabled=true}={}){
+  // Independent daily claim allows the portal index to be installed without
+  // replaying today's company triage, news or the regular 12 topics.
+  async function refreshPortals(day){
+    if(!research.refreshPortals)return;
+    const owner=randomUUID(),stamp=()=>new Date(now()).toISOString();
+    const row=await repository.updatePlatformCommunicationRecord('settings',portalsId,previous=>
+      previous?.day===day&&(previous.status==='completed'||Date.parse(previous.claimUntil)>now())?previous:
+      {...previous,id:portalsId,day,owner,status:'running',startedAt:stamp(),claimUntil:new Date(now()+10*60000).toISOString()});
+    if(row.owner!==owner)return;
+    try{
+      const {topics,...scan}=await research.refreshPortals();
+      const checks=[];
+      for(const query of topics.slice(0,3)){
+        try{
+          const result=await research.research({query,refresh:true});
+          checks.push({query,status:result.status,references:result.facts.length});
+        }catch{checks.push({query,status:'unavailable',references:0});}
+      }
+      const ok=scan.status!=='unavailable';
+      const update={status:ok?'completed':'failed',claimUntil:ok?'':new Date(now()+3600000).toISOString(),
+        finishedAt:stamp(),...(ok?{scan,checks}:{})};
+      await repository.updatePlatformCommunicationRecord('settings',portalsId,previous=>previous?.owner===owner?{...previous,...update}:previous);
+    }catch{
+      await repository.updatePlatformCommunicationRecord('settings',portalsId,previous=>previous?.owner===owner?
+        {...previous,status:'failed',finishedAt:stamp(),claimUntil:new Date(now()+3600000).toISOString()}:previous);
+    }
+  }
   return {
-    async stateAdmin(actor){requireSuperadmin(await resolveActor(repository,actor));return {enabled,timezone:'America/Sao_Paulo',dailyHour:7,companyDailySourceLimit:100,state:await repository.getPlatformCommunicationRecord('settings',id)};},
+    async stateAdmin(actor){requireSuperadmin(await resolveActor(repository,actor));return {enabled,timezone:'America/Sao_Paulo',dailyHour:7,companyDailySourceLimit:100,portals:await repository.getPlatformCommunicationRecord('settings',portalsId),state:await repository.getPlatformCommunicationRecord('settings',id)};},
     async runDue(actor){
       if(!enabled||!research?.available)return {status:'disabled'};
       const user=await resolveActor(repository,actor);requireSuperadmin(user);const {day,hour}=local(now());if(hour<7)return {status:'not_due'};
+      await refreshPortals(day);
       const owner=randomUUID(),at=()=>new Date(now()).toISOString();
       const row=await repository.updatePlatformCommunicationRecord('settings',id,previous=>previous?.day===day&&(previous.status==='completed'||Date.parse(previous.claimUntil)>now())?previous:({id,kind:'city-research-schedule',day,owner,status:'running',startedAt:at(),claimUntil:new Date(now()+15*60000).toISOString(),results:[]}));
       if(row.owner!==owner)return {status:'already_claimed'};

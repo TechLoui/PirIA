@@ -3,7 +3,8 @@ import { load } from 'cheerio';
 import {createSpendingGuide} from './city-spending.js';
 import { createChamberGuide, councilTopic } from './city-chamber.js';
 import { cityReferenceIntent } from './city-reference-intent.js';
-import { readCitySourceJson, prefeitura, camara, officialPage, statePortals, officialPublisher, citySourceApi } from './city-source-http.js';
+import {catalogueLinks,discoverCitySites,tourismReferenceTitle} from './city-portals.js';
+import { readCitySourceJson, municipalTourism, prefeitura, camara, officialPage, statePortals, officialPublisher, citySourceApi } from './city-source-http.js';
 import { consistentCitySources } from './city-source-consistency.js';
 import { failure, requireSuperadmin, resolveActor } from './policy.js';
 
@@ -27,7 +28,7 @@ const trimWords = value => {
 export function cityResearchTopic(query) {
   if (typeof query !== 'string' || !query.trim() || query.length > 1000) return null;
   const normalized = fold(query);
-  const publicFacility=/\b(?:museu|biblioteca municipal|prefeitura|coleta seletiva|secretaria municipal|transporte publico|parque estadual|camara municipal|posto de saude|centro de atendimento ao turista)\b/.test(normalized);
+  const publicFacility=/\b(?:cat|feira das artes|igreja|museu|biblioteca municipal|prefeitura|coleta seletiva|secretaria municipal|transporte publico|parque estadual|camara municipal|posto de saude|centro de atendimento ao turista)\b/.test(normalized);
   const forCommerce=publicFacility?normalized.replace(/\b(?:horarios?|funciona\w*|abert[oa]s?|fecha\w*)\b/g,' '):normalized;
   const publicEvent=/^(?:cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?) programacao ingressos (?:proxima edicao|20\d\d)$/.test(normalized);
   if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || (!publicEvent&&commercial.test(forCommerce)) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
@@ -38,10 +39,11 @@ export function cityResearchTopic(query) {
   return { id:hash('city-research-v2:' + words.toSorted().join(' ') + ':' + dynamic), topic, words, dynamic };
 }
 
+const portalId=title=>hash('municipal-tourism-v1:'+title);
 const officialFact = fact => fact.sourceKind==='institutional' && Boolean(officialPage(fact.url));
 const sourceLabel = url => {
   const publisher=officialPublisher(new URL(url));
-  return publisher===camara?'Câmara Municipal de Pirenópolis':publisher===prefeitura?'Prefeitura de Pirenópolis':
+  return publisher===municipalTourism?'Secretaria Municipal de Turismo de Pirenópolis':publisher===camara?'Câmara Municipal de Pirenópolis':publisher===prefeitura?'Prefeitura de Pirenópolis':
     publisher===statePortals.cultura?'Secretaria de Cultura de Goiás':publisher===statePortals.meioambiente?'Semad Goiás':'Goiás Turismo';
 };
 const discoveryStop=new Set('atual atuais atualmente surgiu surgiram historia fundou fundada origem historico historica primeiro primeira camara municipal quem fez hoje agora ontem amanha proxima proximo ultimas ultimos novidades programacao calendario ingressos edicao ano anos local funciona horario horarios aberto abre fecha onde epoca significado'.split(' '));
@@ -102,7 +104,7 @@ const projected = row => fresh(row,Date.parse(row.checkedAt)) ? row.facts.filter
   validUntil:day(Date.parse(row.expiresAt)), expiresAt:row.expiresAt,
 })) : [];
 
-export function createCityResearch({ repository, now = Date.now, readJson = readCitySourceJson, timeoutMs = 6500, enabled = true } = {}) {
+export function createCityResearch({ repository, now = Date.now, readJson = readCitySourceJson, discover = discoverCitySites, timeoutMs = 6500, enabled = true } = {}) {
   const available = enabled && typeof repository?.getCityResearchRecord === 'function' && typeof repository?.updateCityResearchRecord === 'function';
   const pending = new Map();
   const lookup = async topic => { if(!available||!topic)return null; const row=await repository.getCityResearchRecord(topic.id); return row; };
@@ -197,16 +199,43 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
     chamberGuide: createChamberGuide({now,readJson}),
     needsResearch({query,facts=[]}) {
       const topic=cityResearchTopic(query);if(!available||!topic)return false;
-      if(facts.some(row=>row.id?.startsWith('city-web-'+topic.id+'-')))return false;
+      if(facts.some(row=>row.id?.startsWith('city-web-'+topic.id+'-')||row.id?.startsWith('city-web-'+portalId(tourismReferenceTitle(query))+'-')))return false;
       const words=topic.words.filter(word=>!['historia','origem','cultura','cultural','tradicoes','curiosidades','surgiram','surgiu','fundou','fundada','construiram','construcao'].includes(word));
       if(!words.length)return !facts.length;
       return !facts.some(row=>words.filter(word=>matchWord(fold(row.title),word)).length>=Math.max(1,Math.ceil(words.length*.75)));
     },
     async publicKnowledge({query,limit=2}) {
-      const topic=cityResearchTopic(query),row=await lookup(topic);if(fresh(row,now())&&row.facts.some(officialFact))return projected(row).filter(fact=>relevantPublication(topic,fact,now())).slice(0,Math.min(3,limit));
+      const topic=cityResearchTopic(query),row=await lookup(topic);
+      if(!topic||row?.status==='revoked')return [];
+      const title=tourismReferenceTitle(query);
+      if(title&&available){
+        const portal=await repository.getCityResearchRecord(portalId(title));
+        if(fresh(portal,now())&&portal.facts.some(officialFact))return projected(portal).slice(0,limit);
+      }
+      if(fresh(row,now())&&row.facts.some(officialFact))return projected(row).filter(fact=>relevantPublication(topic,fact,now())).slice(0,Math.min(3,limit));
       if(!available||!topic||row?.status==='revoked'||!repository.findCityResearchRecords)return [];
       const candidates=await repository.findCityResearchRecords(indexTerms(topic.topic).slice(0,10));
       return candidates.filter(row=>fresh(row,now())).flatMap(row=>projected(row).map(fact=>({fact,score:topic.words.filter(word=>matchWord(fold(fact.title),word)).length,match:excerptFor(row.facts.find(value=>value.id===fact.id).excerpt,topic,{title:fact.title,local:true})}))).filter(row=>row.match&&row.score>0&&relevantPublication(topic,row.fact,now())).sort((a,b)=>b.score-a.score).slice(0,limit).map(row=>row.fact);
+    },
+    async refreshPortals({signal}={}) {
+      if(!available)return {status:'disabled',records:0,topics:[]};
+      const snapshot=await discover({day:day(now()),signal,catalogue:()=>catalogueLinks(repository)});
+      const checkedAt=new Date(now()).toISOString();
+      let records=0;
+      for(const source of consistentCitySources(snapshot.facts)){
+        if(!officialFact(source)||new URL(source.url).origin!==municipalTourism)continue;
+        const id=portalId(source.title);
+        const fact={...source,id:'city-web-'+id+'-'+hash(JSON.stringify(source)).slice(0,12)+'-0'};
+        const expiresAt=new Date(now()+(source.url.endsWith('/about/')?7*24:26)*3600000).toISOString();
+        const saved=await repository.updateCityResearchRecord(id,previous=>previous?.status==='revoked'?previous:{
+          id,topic:fact.title,terms:[],status:'active',facts:[fact],checkedAt,expiresAt,revision:randomUUID(),
+        });
+        if(saved.status==='active')records++;
+      }
+      const feeds=snapshot.feeds,hosts=snapshot.hosts.slice(0,500);
+      const status=feeds.every(feed=>feed.status==='ok')?'completed':feeds.some(feed=>feed.status==='ok')?'partial':'unavailable';
+      const summary={status,records,links:snapshot.links.size,domains:snapshot.hosts.length,topics:snapshot.topics};
+      return {...summary,checkedAt,feeds,hosts};
     },
     async refreshNews({signal}={}) {
       if(!available)return {status:'disabled',records:0};
