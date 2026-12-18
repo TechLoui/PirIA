@@ -1,8 +1,14 @@
 {
   "version": 1,
-  "researchedAt": "2026-12-13",
+  "researchedAt": "2026-12-18",
   "scope": "Sínteses editoriais de fontes públicas, não ingestão integral de livros. Não altera o catálogo comercial.",
   "records": [
+    {
+      "id": "city-monumentos", "title": "Monumentos históricos e arquitetura colonial de Pirenópolis",
+      "keywords": ["monumentos", "monumentos históricos", "casarões", "arquitetura colonial", "tombamento da Matriz", "conjunto arquitetônico", "centro histórico", "patrimônio material"],
+      "content": "Um bom ponto de partida é a Igreja Matriz de Nossa Senhora do Rosário, tombada pelo Iphan em 1941. Caminhando pelo Centro Histórico, repare também no desenho das ruas e nos casarões. Eles fazem parte do conjunto protegido e ajudam a contar como a cidade se formou na época da mineração de ouro.",
+      "source": "Iphan — Patrimônio Material em Goiás, seção Pirenópolis: https://www.gov.br/iphan/pt-br/superintendencias/goias/patrimonio-material", "checkedAt": "2026-12-18", "validUntil": "2027-12-18"
+    },
     {
       "id": "city-fundacao", "title": "Fundação e formação de Meia Ponte", "overview": true,
       "keywords": ["fundação", "fundou", "fundada", "origem", "1727", "Meia Ponte", "história de Pirenópolis", "Manoel Rodrigues Tomás"],

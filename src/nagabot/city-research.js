@@ -106,10 +106,10 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
   const available = enabled && typeof repository?.getCityResearchRecord === 'function' && typeof repository?.updateCityResearchRecord === 'function';
   const pending = new Map();
   const lookup = async topic => { if(!available||!topic)return null; const row=await repository.getCityResearchRecord(topic.id); return row; };
-  async function search(topic, signal, notify) {
+  async function search(topic, signal, notify, refresh) {
     const cached = await lookup(topic);
     if (cached?.status==='revoked') return {status:'revoked',facts:[]};
-    if (cached && cached.facts.every(fact=>officialFact(fact)&&relevantPublication(topic,fact,now())) && Date.parse(cached.expiresAt)>now() && Date.parse(cached.checkedAt)<=now()) {if(cached.status==='active')notify({phase:'reused',elapsedMs:0});return {status:cached.status==='active'?'reused':cached.status,facts:fresh(cached,now())?projected(cached):[]};}
+    if (!refresh && cached && cached.facts.every(fact=>officialFact(fact)&&relevantPublication(topic,fact,now())) && Date.parse(cached.expiresAt)>now() && Date.parse(cached.checkedAt)<=now()) {if(cached.status==='active')notify({phase:'reused',elapsedMs:0});return {status:cached.status==='active'?'reused':cached.status,facts:fresh(cached,now())?projected(cached):[]};}
     notify({phase:'searching',elapsedMs:0});
     const controller = new AbortController(), abort = () => controller.abort();
     signal?.addEventListener('abort',abort,{once:true}); if(signal?.aborted)controller.abort();
@@ -187,8 +187,8 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
       // Short source excerpts only, never the visitor's claim or model answer.
       const ttl=facts.length?(topic.dynamic?6*3600000:7*86400000):status==='empty'?30*60000:2*60000;
       if(signal?.aborted) return {status:'unavailable',facts:[]};
-      const record=await repository.updateCityResearchRecord(topic.id,previous=>previous?.status==='revoked'?previous:({id:topic.id,topic:topic.topic,terms:indexTerms(topic.topic+' '+facts.map(fact=>fact.title).join(' ')),status,facts,checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+ttl).toISOString(),revision:randomUUID()}));
-      return {status:record.status==='active'?'researched':record.status,facts:fresh(record,now())?projected(record):[]};
+      const record=await repository.updateCityResearchRecord(topic.id,previous=>previous?.status==='revoked'||(refresh&&!facts.length&&fresh(previous,now())&&previous.facts.every(f=>officialFact(f)&&relevantPublication(topic,f,now())))?previous:({id:topic.id,topic:topic.topic,terms:indexTerms(topic.topic+' '+facts.map(fact=>fact.title).join(' ')),status,facts,checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+ttl).toISOString(),revision:randomUUID()}));
+      return {status:record.status==='active'?(facts.length?'researched':'retained'):record.status,facts:fresh(record,now())?projected(record):[]};
     } finally {clearTimeout(timer);controller.abort();signal?.removeEventListener('abort',abort);}
   }
   return {
@@ -226,12 +226,12 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
         const excerpt=excerptFor($.text(),topic,{title,local:true});if(!excerpt)continue;
         const fact={title,excerpt,url:link,sourceKind:'institutional',sourceVersion:'Publicada em '+new Date(published).toISOString()+'; modificada em '+clean(page.modified,35),sourceNote:'Notícia datada. A publicação não confirma que o evento ainda vai acontecer, que inscrições estão abertas ou que um serviço funciona hoje.'};
         fact.id=`city-web-${topic.id}-${hash(JSON.stringify(fact)).slice(0,12)}-0`;
-        const record=await repository.updateCityResearchRecord(topic.id,previous=>previous?.status==='revoked'?previous:({id:topic.id,topic:topic.topic,terms:indexTerms(topic.topic+' noticias novidades'),status:'active',facts:[fact],checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+6*3600000).toISOString(),revision:randomUUID()}));
+        const record=await repository.updateCityResearchRecord(topic.id,previous=>previous?.status==='revoked'?previous:({id:topic.id,topic:topic.topic,terms:indexTerms(topic.topic+' noticias novidades'),status:'active',facts:[fact],checkedAt:new Date(now()).toISOString(),expiresAt:new Date(Math.min(now()+26*3600000,published+14*86400000)).toISOString(),revision:randomUUID()}));
         if(record.status==='active')count++;
       }
       return {status:'completed',records:count};
     },
-    async research({query,signal,onStatus}={}) {
+    async research({query,signal,onStatus,refresh=false}={}) {
       const topic=cityResearchTopic(query);
       if(!available||!topic||signal?.aborted)return {status:'ineligible',facts:[]};
       // The first caller owns cancellation. Other visitors never revive an
@@ -242,7 +242,7 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
       const entry={observers:new Set(onStatus?[onStatus]:[]),last:null,work:null},started=performance.now();
       const notify=event=>{entry.last=event;for(const callback of entry.observers)inform(callback,event);};
       pending.set(topic.id,entry);
-      entry.work=search(topic,signal,notify).catch(()=>({status:'unavailable',facts:[]})).then(result=>{if(entry.last?.phase==='searching')notify({phase:result.status==='researched'?'ready':result.status==='empty'?'not_found':'unavailable',elapsedMs:Math.round(performance.now()-started)});return result;});
+      entry.work=search(topic,signal,notify,refresh).catch(()=>({status:'unavailable',facts:[]})).then(result=>{if(entry.last?.phase==='searching')notify({phase:result.status==='researched'?'ready':result.status==='empty'?'not_found':'unavailable',elapsedMs:Math.round(performance.now()-started)});return result;});
       try{return await entry.work;}finally{if(pending.get(topic.id)===entry)pending.delete(topic.id);}
     },
     async current(ids=[]) { const groups=[...new Set(ids.map(id=>/^city-web-([a-f0-9]{64})-[a-f0-9]{12}-[0-2]$/.exec(id)?.[1]).filter(Boolean))]; for(const id of groups){const row=await repository.getCityResearchRecord(id);if(!fresh(row,now())||ids.filter(value=>value.startsWith('city-web-'+id+'-')).some(value=>!row.facts.some(fact=>fact.id===value&&officialFact(fact))))return false;}return true; },

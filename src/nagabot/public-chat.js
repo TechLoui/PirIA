@@ -211,7 +211,14 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
       if(official)return official;
       if(referralCommand(fold(input.message))||input.message.trim()==='/indicar')return {reply:'Para gerar seu convite, use o WhatsApp cadastrado como responsável pela empresa. Envie /indicar para a PirIA em https://wa.me/556292188519?text=%2Findicar e compartilhe o link com o empresário interessado.',sources:[],provider:'deepseek'};
       if(partnerEnrollmentIntent(input.message)||partnerCommercialQuestion(input.message))return {reply:partnerSignupText(partnerCommercialQuestion(input.message)),sources:[],provider:'deepseek'};
-      if(dayWork&&dayWorkIntent(input.message)){const route=dayWorkRouteIntent(input.message),start=route==='employer'?'Quero publicar uma vaga de diária':route==='worker'||route==='jobs'?'Quero cadastrar meu perfil de diarista':route==='profile'?'Ver meu perfil':'/diarias';const vacancies=await dayWork.findJobs();return {reply:'Posso ajudar com vagas de diária em Piri. Você se candidata; o parceiro escolhe e combina diretamente. Para encontrar vagas, cadastrar seu perfil ou publicar uma oportunidade, abra a PirIA no WhatsApp: https://wa.me/556292188519?text='+encodeURIComponent(start)+' . Parceiros também gerenciam as candidaturas na aba Diárias do painel.'+(vacancies.jobs.length?' Há vagas abertas na lista.':' Ainda não há vagas abertas nesta página.'),sources:[],provider:'deepseek'};}
+      if(dayWork&&dayWorkIntent(input.message)){
+        const route=dayWorkRouteIntent(input.message),employer=route==='employer';
+        const start=employer?'Quero publicar uma vaga de diária':route==='worker'?'Quero cadastrar meu perfil de diarista':route==='jobs'?'Vagas de diária':route==='profile'?'Ver meu perfil':'/diarias';
+        const list=!employer&&await dayWork.pageReady?.()?'Veja as diárias por empresa, função ou região em https://piritur.com.br/diarias/ . ':'';
+        const reply=employer?'Posso montar sua vaga, entrevistar os interessados e organizar as respostas. Você escolhe quem chamar. Para publicar, entre com a empresa parceira ou comece o cadastro pelo WhatsApp.':
+          list+'No WhatsApp, eu te ajudo com o perfil e a entrevista, se houver. Você confirma o envio e a empresa escolhe quem chamar.';
+        return {reply:reply+'\n\nContinuar com a PirIA https://wa.me/556292188519?text='+encodeURIComponent(start),sources:[],provider:'deepseek'};
+      }
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');
       if (active >= concurrency) throw fail(429, 'CHAT_BUSY', 'A PirIA está atendendo outras pessoas. Tente novamente em instantes.');
       active++;
@@ -228,6 +235,11 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
         const cityIntent=cityReferenceIntent(input);
         let selected = cityIntent.isCityQuestion?[]:selectPublicChatCandidates(records, input);
         if (!selected.length && !input.focusBusinessId && !cityIntent.isCityQuestion) {
+          const request=fold(input.message);
+          if(/\b(?:almoco|almocar|jantar|comer|restaurante)\b/.test(request)&&/\b(?:centro|rua do lazer)\b/.test(request)&&
+             !/\b(?:reservar|reserva|entrega|delivery|alergia|celiac\w*)\b/.test(request)){
+            return {reply:'No Centro Histórico, você pode começar pela Rua do Lazer, um trecho da Rua do Rosário com opções para comer. Não tenho um parceiro confirmado ali para indicar agora. Quer que eu procure em outros bairros?',sources:[],provider:'deepseek'};
+          }
           const walk=walkWithoutCafe(input.message,records);
           if(walk)return {reply:walk,sources:[],provider:'deepseek'};
         }

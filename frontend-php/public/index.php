@@ -139,7 +139,7 @@ function paintedEdge(): void { ?>
       <a class="brand" href="/" aria-label="PiriTur, início" data-header-brand><img src="/assets/piritur/brand/piritur.webp" alt="PiriTur" width="960" height="263"></a>
       <button class="menu-toggle" id="travel-menu-toggle" type="button" aria-label="Abrir menu" aria-controls="travel-nav" aria-expanded="false"><span></span><span></span></button>
       <nav class="travel-nav" id="travel-nav" aria-label="Navegação principal">
-        <a href="/explorar/">Guia de Piri</a><a href="#cultura">Cultura</a><a href="#natureza">Natureza</a><a href="#duvidas">Dúvidas</a><a class="nav-business" href="/piria/#participar">Seja parceiro <?= travelIcon('up-right') ?></a>
+        <a href="/explorar/">Guia de Piri</a><a href="/diarias/">Diárias</a><a href="#cultura">Cultura</a><a href="#natureza">Natureza</a><a href="#duvidas">Dúvidas</a><a class="nav-business" href="/piria/#participar">Seja parceiro <?= travelIcon('up-right') ?></a>
       </nav>
     </div>
   </header>

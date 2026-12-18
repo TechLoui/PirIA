@@ -28,7 +28,7 @@ const adminInvitation = (value, at) => ({ ...publicInvitation(value, at), tenant
   createdAt: value.createdAt, updatedAt: value.updatedAt, createdBy: value.createdBy, submittedAt: value.submittedAt, approvedAt: value.approvedAt,
   revokedAt: value.revokedAt, documentMasked: value.documentMasked, accessStatus: value.status === 'approved' ? 'pending_access' : 'not_created' });
 
-function documentOf(value, personType) {
+export function documentOf(value, personType) {
   if (typeof value !== 'string' || value.length > 32 || (personType === 'pf' ? /[^\d.\-/\s]/ : /[^A-Za-z\d.\-/\s]/).test(value)) throw invalid('Informe um CPF ou CNPJ válido.');
   const document = value.replace(/[.\-/\s]/g, '').toUpperCase(), pf = personType === 'pf';
   if (!(pf ? /^\d{11}$/ : /^[A-Z\d]{12}\d{2}$/).test(document) || /^(\d)\1+$/.test(document)) throw invalid('Informe um CPF ou CNPJ válido.');

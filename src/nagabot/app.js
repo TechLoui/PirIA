@@ -28,6 +28,7 @@ import { createClientRegistrationService } from './client-registration.js';
 import { createRegistrationPhone } from './registration-phone.js';
 import { createRegistrationAccessDelivery } from './registration-access-delivery.js';
 import { createPartnerEnrollment } from './partner-enrollment.js';
+import {dayWorkPageCheck} from './day-work-identity.js';
 import {createDayWorkService} from './day-work.js';
 import {createDayWorkWhatsApp} from './day-work-whatsapp.js';
 import { createPlatformCommunicationsService } from './communications.js';
@@ -82,7 +83,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const chatResearchProgress=createChatResearchProgress({now:publicChatOptions.now||Date.now});
   const cityResearchSchedule=createCityResearchSchedule({repository,research:cityResearch,catalogueTriage,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
   const partnerMetrics = createPartnerMetricsService({ repository });
-  const dayWork=createDayWorkService({repository,vault,now:publicChatOptions.now||Date.now});
+  const dayWork=createDayWorkService({repository,vault,pageReady:publicChatOptions.demo===true?undefined:dayWorkPageCheck(),now:publicChatOptions.now||Date.now});
   const dayWorkWhatsApp=createDayWorkWhatsApp({repository,vault,service:dayWork,whatsapp,enabled:publicChatOptions.demo!==true,now:publicChatOptions.now||Date.now});
   const quality=createChatQuality({repository,env:publicChatOptions.env,now:publicChatOptions.now});
   const publicChat = quality.wrap(createConfiguredPublicChat({ ...publicChatOptions, quality, dayWork, catalogue, booking: publicBooking, continuation:createSerraContinuation({repository,env:publicChatOptions.env||process.env}), experiences, knowledge: createCityKnowledge({ambassadors,research:cityResearch,now:publicChatOptions.now||Date.now}), metrics: partnerMetrics, integrationContent:tenantPms }));
@@ -309,7 +310,12 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
     next();
   }, express.json({ limit: '24kb' }), run(async (req, res) => res.json(req.body?.action==='request_code'?await registrationPhone.request(registrationToken(req),req.body):req.body?.action==='verify_code'?await registrationPhone.verify(registrationToken(req),req.body):await registrations.submitPublic(registrationToken(req), req.body))));
   publicCatalogue.get('/catalogue', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPartners(req.query))); }));
-  publicCatalogue.get('/day-work',rateLimit({windowMs:60000,limit:60,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{res.set('Cache-Control','no-store');if(Object.keys(req.query).some(k=>!['cursor','role','area'].includes(k))||Object.values(req.query).some(v=>typeof v!=='string'))return res.status(422).json({error:'Filtros inválidos.'});res.json(await dayWork.findJobs(req.query));}));
+  publicCatalogue.post('/day-work/identity',rateLimit({windowMs:60000,limit:30,standardHeaders:'draft-7',legacyHeaders:false}),express.json({limit:'2kb'}),run(async(req,res)=>{
+    res.set('Cache-Control','no-store');
+    if(!req.is('application/json')||req.get('sec-fetch-site')==='cross-site')return res.status(403).json({error:'Solicitação inválida.'});
+    res.json(await dayWork.identity.confirm(req.body));
+  }));
+  publicCatalogue.get('/day-work',rateLimit({windowMs:60000,limit:60,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{res.set('Cache-Control','no-store');if(Object.keys(req.query).some(k=>!['cursor','role','area','partner'].includes(k))||Object.values(req.query).some(v=>typeof v!=='string'))return res.status(422).json({error:'Filtros inválidos.'});res.json(await dayWork.findJobs(req.query));}));
   publicCatalogue.get('/directory', run(async (req, res) => { res.set('Cache-Control', 'public, max-age=60'); res.json(await experiences.decorate(await catalogue.listPublic(req.query))); }));
   const experienceLimit=rateLimit({windowMs:60000,limit:24,standardHeaders:'draft-7',legacyHeaders:false});
   publicCatalogue.post('/events',rateLimit({windowMs:60000,limit:40,standardHeaders:'draft-7',legacyHeaders:false}),(req,res,next)=>{

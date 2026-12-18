@@ -1,3 +1,5 @@
+import {dayWorkIdentity} from './day-work-identity.js';
+import {interviewConfig,offerId,reviewInterview,privateData} from './day-work-interview.js';
 import {createHash, randomUUID} from 'node:crypto';
 import {assertId, failure, requireTenantRole, resolveActor, requireSuperadmin} from './policy.js';
 import {commercialAccess, commercialDate} from './commercial-access.js';
@@ -19,7 +21,7 @@ const entitled = (c,now) => c.tenant?.status==='active' && !!commercialAccess({.
 const startsAt = job => Date.parse(job.date+'T'+job.startTime+':00-03:00');
 export const dayWorkOpen = (job,now) => job?.status==='open' && startsAt(job)>now;
 const shiftFor = start => +start.slice(0,2)<12?'manha':+start.slice(0,2)<18?'tarde':'noite';
-const publicJob = job => Object.fromEntries(['id','tenantId','businessName','role','date','startTime','endTime','shift','area','location','amountCents','slots','description','status','createdAt'].map(k=>[k,job[k]]).concat([['remaining',Math.max(0,job.slots-job.applications.filter(a=>a.status==='selected').length)]]));
+const publicJob = job => Object.fromEntries(['id','tenantId','businessName','role','date','startTime','endTime','shift','area','location','amountCents','slots','description','status','createdAt'].map(k=>[k,job[k]]).concat([['hasInterview',!!job.interview],['remaining',Math.max(0,job.slots-job.applications.filter(a=>a.status==='selected').length)]]));
 export function dayWorkMatches(job,profile) {
   if(!profile?.active)return {compatible:false,reasons:[]};
   const weekday=new Date(job.date+'T12:00:00-03:00').getUTCDay();
@@ -31,7 +33,8 @@ export function dayWorkMatches(job,profile) {
   return {compatible:reasons.length===4,reasons};
 }
 export function validateDayWorkJob(raw,now) {
-  fields(raw,['role','date','startTime','endTime','shift','area','location','amountCents','slots','description','contactPhone']);
+  fields(raw,['role','date','startTime','endTime','shift','area','location','amountCents','slots','description','contactPhone','interview']);
+  if([raw.description,raw.location].some(value=>typeof value==='string'&&privateData(value)))throw invalid('Retire contatos e documentos dos campos públicos.');
   if(!Object.hasOwn(DAY_WORK_ROLES,raw.role)||!Object.hasOwn(DAY_WORK_AREAS,raw.area)||!Object.hasOwn(DAY_WORK_SHIFTS,raw.shift))throw invalid('Escolha a função, a região e o turno.');
   if(!commercialDate(raw.date)||raw.date<dayWorkToday(now)||Date.parse(raw.date)>now+181*86400000)throw invalid('Escolha uma data de hoje até os próximos 180 dias.');
   if(!/^\d\d:\d\d$/.test(raw.startTime)||!/^\d\d:\d\d$/.test(raw.endTime)||[raw.startTime,raw.endTime].some(t=>+t.slice(0,2)>23||+t.slice(3)>59)||raw.endTime<=raw.startTime)throw invalid('Informe início e fim no mesmo dia, como 08:00 e 16:00.');
@@ -40,34 +43,48 @@ export function validateDayWorkJob(raw,now) {
   const expected=duration>360?'integral':shiftFor(raw.startTime);
   if(raw.shift!==expected)throw invalid('O turno não corresponde ao horário. Use '+DAY_WORK_SHIFTS[expected]+'.');
   if(!Number.isSafeInteger(raw.amountCents)||raw.amountCents<100||raw.amountCents>1000000||!Number.isInteger(raw.slots)||raw.slots<1||raw.slots>20)throw invalid('Informe o valor por pessoa e de 1 a 20 vagas.');
-  return {role:raw.role,date:raw.date,startTime:raw.startTime,endTime:raw.endTime,shift:raw.shift,area:raw.area,location:required(raw.location,160,'o local'),amountCents:raw.amountCents,slots:raw.slots,description:required(raw.description,700,'as atividades e requisitos'),contactPhone:partnerPhone(raw.contactPhone)};
+  return {interview:interviewConfig(raw.interview),role:raw.role,date:raw.date,startTime:raw.startTime,endTime:raw.endTime,shift:raw.shift,area:raw.area,location:required(raw.location,160,'o local'),amountCents:raw.amountCents,slots:raw.slots,description:required(raw.description,700,'as atividades e requisitos'),contactPhone:partnerPhone(raw.contactPhone)};
 }
 export function validateDayWorker(raw) {
   fields(raw,['name','roles','weekdays','shifts','areas','experience','adultConfirmed','shareOnApply']);
+  if([raw.name,raw.experience].some(value=>typeof value==='string'&&privateData(value)))throw invalid('Retire contatos e documentos do perfil.');
   if(raw.adultConfirmed!==true||raw.shareOnApply!==true)throw invalid('Confirme que tem 18 anos ou mais e autorize compartilhar o perfil e WhatsApp somente nas suas candidaturas.');
   return {name:required(raw.name,100,'seu nome'),roles:list(raw.roles,Object.keys(DAY_WORK_ROLES),'as funções'),weekdays:list(raw.weekdays,[0,1,2,3,4,5,6],'os dias disponíveis'),shifts:list(raw.shifts,Object.keys(DAY_WORK_SHIFTS),'os turnos'),areas:list(raw.areas,Object.keys(DAY_WORK_AREAS),'as regiões'),experience:required(raw.experience,500,'sua experiência'),adultConfirmed:true,shareOnApply:true};
 }
 
-export function createDayWorkService({repository,vault,now=Date.now}) {
+export function createDayWorkService({repository,vault,now=Date.now,pageReady=async()=>true}) {
   const at=()=>new Date(now()).toISOString();
   function authorize(c,{actorUid,managerId},commercial=false) {
     if(actorUid){if(c.user?.status!=='active')throw failure('Acesso não autorizado.','access_denied',403);requireTenantRole(c.user,c.tenant,['admin','operator']);}
     else if(!managerId||!c.manager?.active||c.manager.tenantId!==c.tenant?.id)throw failure('Seu número precisa ser autorizado para esta empresa no painel.','DAY_WORK_PARTNER_REQUIRED',403);
     if(c.tenant?.status!=='active')throw failure('Empresa suspensa.','tenant_suspended',403);
     if(commercial&&!entitled(c,now()))throw failure('A publicação exige parceria paga ou teste de 15 dias ativo.','DAY_WORK_PARTNERSHIP_REQUIRED',403);
+    if(commercial&&!c.crm?.sealedDocument)throw failure('Antes de publicar, confirme o CPF ou CNPJ no cadastro da empresa pelo painel.','DAY_WORK_COMPANY_DOCUMENT',409);
     if(commercial&&c.tenant.businessProfile?.status!=='published')throw failure('Revise e publique a ficha da empresa antes de abrir vagas.','DAY_WORK_PROFILE_NOT_PUBLISHED',409);
     if(c.job&&c.job.tenantId!==c.tenant.id)throw failure('Vaga de outra empresa.','tenant_access_denied',403);
   }
   const inputFor = auth => auth.actorUid?{actorUid:assertId(auth.actorUid)}:{managerId:assertId(auth.managerId)};
   const canList = async(actor,tid) => {const user=await resolveActor(repository,actor);if(!tid){requireSuperadmin(user);return;}requireTenantRole(user,await repository.getTenant(assertId(tid)),['admin','operator']);};
+  const identity=dayWorkIdentity({repository,vault,now});
+  const candidate=(job,a)=>({id:a.id,status:a.status,appliedAt:a.appliedAt,...(a.snapshot?{
+    profile:{...a.snapshot,...(a.answers?{interview:reviewInterview(job,a.answers)}:{})},
+    phone:vault.open(a.sealedPhone,phoneContext(a.id)).phone,
+  }:{})});
   const service={
+    identity,pageReady,
+    async employerInfo(manager){
+      return repository.dayWorkTransaction({managerId:manager.id,tenantId:manager.tenantId},c=>{
+        authorize(c,{managerId:manager.id},true);
+        return {result:{businessName:c.tenant.businessProfile.businessName||c.tenant.name}};
+      });
+    },
     async ownProfile(phone){const row=await repository.getDayWorkProfile(dayWorkerId(phone));if(!row)return {profile:null};const {sealedPhone,adultConfirmed,shareOnApply,id,...profile}=row;return {profile};},
     async profilesAdmin(actor,query={}){requireSuperadmin(await resolveActor(repository,actor));const page=await repository.listDayWorkProfiles({cursor:query.cursor||'',limit:30});return {...page,profiles:page.profiles.map(row=>{const {sealedPhone,adultConfirmed,shareOnApply,...profile}=row;const phone=vault.open(sealedPhone,phoneContext(row.id)).phone;return {...profile,phoneMasked:'+55 '+phone.slice(2,4)+' *****-'+phone.slice(-4)};})};},
     async workspace(actor,tid,query={}) {
       await canList(actor,tid);
       const result=await repository.listDayWorkJobs({...(tid?{tenantId:tid}:{}),cursor:query.cursor||'',limit:30});
       const rows=[];
-      for(const job of result.jobs){const applications=job.applications.map(a=>({id:a.id,status:a.status,appliedAt:a.appliedAt,...(a.snapshot?{profile:a.snapshot,phone:vault.open(a.sealedPhone,phoneContext(a.id)).phone}:{})}));rows.push({...publicJob(job),revision:job.revision,applications,expired:startsAt(job)<=now()});}
+      for(const job of result.jobs){const applications=job.applications.map(a=>candidate(job,a));rows.push({...publicJob(job),revision:job.revision,applications,expired:startsAt(job)<=now()});}
       return {jobs:rows,nextCursor:result.nextCursor,roles:DAY_WORK_ROLES,shifts:DAY_WORK_SHIFTS,areas:DAY_WORK_AREAS};
     },
     async saveJob(auth,tid,raw,{id=randomUUID(),expectedRevision}={}) {
@@ -99,35 +116,44 @@ export function createDayWorkService({repository,vault,now=Date.now}) {
         return {job,result:{job:publicJob(job)}};
       });
     },
-    async saveProfile(phone,raw){
+    async saveProfile(phone,raw,proof){
       const id=dayWorkerId(phone),data=validateDayWorker(raw);
-      return repository.dayWorkTransaction({workerId:id},c=>{const profile={id,...data,active:true,sealedPhone:vault.seal({phone:partnerPhone(phone)},phoneContext(id)),createdAt:c.profile?.createdAt||at(),updatedAt:at()};return {profile,result:{profile:{...data,active:true}}};});
+      const document=proof?await identity.redeem(id,proof.id,proof.code):null;
+      return repository.dayWorkTransaction({workerId:id},c=>{
+        const confirmed=document||c.profile?.document;
+        if(!confirmed?.confirmedAt)throw failure('Confirme seu documento pelo link enviado pela PirIA.','DAY_WORK_DOCUMENT_REQUIRED',409);
+        const profile={id,...data,document:confirmed,active:true,sealedPhone:vault.seal({phone:partnerPhone(phone)},phoneContext(id)),createdAt:c.profile?.createdAt||at(),updatedAt:at()};
+        return {profile,result:{profile:{...data,active:true}}};
+      });
     },
     async pauseProfile(phone){return repository.dayWorkTransaction({workerId:dayWorkerId(phone)},c=>({...(c.profile?{profile:{...c.profile,active:false,updatedAt:at()}}:{}),result:{paused:true}}));},
-    async findJobs({phone,cursor='',role,area}={}){
+    async findJobs({phone,cursor='',role,area,partner}={}){
+      if(partner)assertId(partner);
       if(role&&!Object.hasOwn(DAY_WORK_ROLES,role)||area&&!Object.hasOwn(DAY_WORK_AREAS,area))throw invalid('Filtro inválido.');
       const profile=phone?await repository.getDayWorkProfile(dayWorkerId(phone)):null;
       const page=await repository.listDayWorkJobs({open:true,cursor,limit:30}),access=new Map((await repository.listPublicCommercialAccess()).map(c=>[c.tenantId,c]));
       const jobs=[];
-      for(const job of page.jobs){if(!dayWorkOpen(job,now())||!commercialAccess(access.get(job.tenantId),now()).visibleUntil||role&&job.role!==role||area&&job.area!==area)continue;const match=dayWorkMatches(job,profile);jobs.push({...publicJob(job),...match});}
+      for(const job of page.jobs){if(!dayWorkOpen(job,now())||!commercialAccess(access.get(job.tenantId),now()).visibleUntil||partner&&job.tenantId!==partner||role&&job.role!==role||area&&job.area!==area)continue;const match=dayWorkMatches(job,profile);jobs.push({...publicJob(job),...match});}
       jobs.sort((a,b)=>Number(b.compatible)-Number(a.compatible)||a.date.localeCompare(b.date)||a.startTime.localeCompare(b.startTime)||a.id.localeCompare(b.id));
       return {jobs,nextCursor:page.nextCursor,hasProfile:profile?.active===true};
     },
-    async apply(phone,jobId){
+    async apply(phone,jobId,{answers=[],offer}={}){
       const workerId=dayWorkerId(phone);
       return repository.dayWorkTransaction({workerId,jobId:assertId(jobId)},c=>{
-        if(!c.profile?.active||c.profile.shareOnApply!==true)throw failure('Cadastre seu perfil antes de se candidatar.','DAY_WORK_PROFILE_REQUIRED',409);
+        if(!c.profile?.active||!c.profile.document?.confirmedAt||c.profile.shareOnApply!==true)throw failure('Cadastre seu perfil antes de se candidatar.','DAY_WORK_PROFILE_REQUIRED',409);
         if(!entitled(c,now())||c.tenant?.businessProfile?.status!=='published'||!dayWorkOpen(c.job,now()))throw failure('Essa vaga já encerrou ou não está disponível.','DAY_WORK_CLOSED',409);
         const previous=c.job.applications.find(a=>a.id===workerId);
         if(previous)return {result:{duplicate:true,status:previous.status}};
+        if((offer||c.job.interview)&&offer!==offerId(c.job))throw failure('A vaga mudou. Confira os dados e reinicie a candidatura.','DAY_WORK_TERMS_CHANGED',409);
+        reviewInterview(c.job,answers);
         if(c.job.applications.length>=100)throw failure('A vaga atingiu o limite de candidaturas.','DAY_WORK_APPLICATION_LIMIT',409);
         const {name,roles,weekdays,shifts,areas,experience}=c.profile;
-        const app={id:workerId,status:'pending',snapshot:{name,roles,weekdays,shifts,areas,experience},sealedPhone:c.profile.sealedPhone,appliedAt:at()};
+        const app={id:workerId,status:'pending',...(answers.length?{answers:[...answers]}:{}),snapshot:{name,roles,weekdays,shifts,areas,experience},sealedPhone:c.profile.sealedPhone,appliedAt:at()};
         const job={...c.job,applications:[...c.job.applications,app],applicantIds:[...c.job.applicantIds,workerId],revision:randomUUID(),updatedAt:at()};
         return {job,result:{applied:true,businessName:job.businessName}};
       });
     },
-    async jobForCandidate(id){return repository.dayWorkTransaction({jobId:assertId(id)},c=>{if(!entitled(c,now())||c.tenant?.businessProfile?.status!=='published'||!dayWorkOpen(c.job,now()))throw failure('Essa vaga já encerrou ou não está disponível.','DAY_WORK_CLOSED',409);return {result:{job:publicJob(c.job)}};});},
+    async jobForCandidate(id){return repository.dayWorkTransaction({jobId:assertId(id)},c=>{if(!entitled(c,now())||c.tenant?.businessProfile?.status!=='published'||!dayWorkOpen(c.job,now()))throw failure('Essa vaga já encerrou ou não está disponível.','DAY_WORK_CLOSED',409);return {result:{job:{...publicJob(c.job),interview:c.job.interview||null,offer:offerId(c.job)}}};});},
     async applications(phone,cursor=''){
       const id=dayWorkerId(phone),page=await repository.listDayWorkJobs({workerId:id,cursor,limit:30});
       return {jobs:page.jobs.map(job=>{const app=job.applications.find(a=>a.id===id);return {...publicJob(job),applicationStatus:app.status,...(app.status==='selected'&&job.status!=='cancelled'?{contactPhone:vault.open(job.sealedContact,phoneContext(job.id)).phone}:{})};}),nextCursor:page.nextCursor};
@@ -138,7 +164,7 @@ export function createDayWorkService({repository,vault,now=Date.now}) {
       const manager=await service.manager(phone);if(!manager)throw failure('Seu WhatsApp ainda não foi autorizado para uma empresa.','DAY_WORK_PARTNER_REQUIRED',403);
       const found=await repository.dayWorkTransaction({managerId:manager.id,tenantId:manager.tenantId,...(jobId?{jobId:assertId(jobId)}:{})},c=>{authorize(c,{managerId:manager.id});return {result:{job:c.job}};});
       const page=jobId?{jobs:found.job?[found.job]:[],nextCursor:null}:await repository.listDayWorkJobs({tenantId:manager.tenantId,cursor,limit:30});
-      return {jobs:page.jobs.map(job=>({...publicJob(job),revision:job.revision,applications:job.applications.map(a=>({id:a.id,status:a.status,...(a.snapshot?{profile:a.snapshot,phone:vault.open(a.sealedPhone,phoneContext(a.id)).phone}:{})}))})),nextCursor:page.nextCursor};
+      return {jobs:page.jobs.map(job=>({...publicJob(job),revision:job.revision,applications:job.applications.map(a=>candidate(job,a))})),nextCursor:page.nextCursor};
     },
   };
   return service;

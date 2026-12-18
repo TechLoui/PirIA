@@ -13,7 +13,7 @@ function options(raw = {}) {
 function changes(result, input) {
   if (!result || Object.keys(result).some(key => !['job','profile','session','result'].includes(key))) throw failure('Registro de diária inválido.', 'DAY_WORK_INVALID');
   for (const [key, id] of [['job',input.jobId],['profile',input.workerId],['session',input.workerId]]) {
-    if (result[key] && (!id || result[key].id !== id || Buffer.byteLength(JSON.stringify(result[key])) > 250000)) throw failure('Registro de diária inválido.', 'DAY_WORK_INVALID');
+    if (result[key] && (!id || result[key].id !== id || Buffer.byteLength(JSON.stringify(result[key])) > (key==='job'?750000:250000))) throw failure('Registro de diária inválido.', 'DAY_WORK_INVALID');
   }
   return result;
 }

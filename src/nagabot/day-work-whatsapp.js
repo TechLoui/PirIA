@@ -1,6 +1,7 @@
 import {dayWorkIntent,dayWorkRouteIntent,parseDayWorkAnswer} from './day-work-language.js';
 export {dayWorkIntent} from './day-work-language.js';
-import {createHash,randomUUID} from 'node:crypto';
+import {interviewConfig,interviewSteps,interviewAnswer,reviewInterview,privateData} from './day-work-interview.js';
+import {createHash} from 'node:crypto';
 import {DAY_WORK_ROLES,DAY_WORK_SHIFTS,DAY_WORK_AREAS,dayWorkFold,dayWorkerId,dayWorkToday} from './day-work.js';
 import {partnerPhone} from './partner-management.js';
 import {createWhatsAppTyping} from './whatsapp-typing.js';
@@ -55,15 +56,69 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
   const body=rows.map(j=>card(j)+(j.compatible?'\n✓ Compatível com seu perfil':'')).join('\n\n');
   return (body||(!data.hasProfile?'Cadastre seu perfil para filtrar as vagas. Envie PERFIL.':'Não encontrei vagas compatíveis nesta página.'))+'\n\n'+(body?'Para se candidatar, envie CANDIDATAR e o código da vaga.\n':'')+'OUTRAS mostra vagas fora dos seus filtros.'+(data.nextCursor||state.buffer.length?' MAIS carrega a próxima página.':'')+' PERFIL atualiza sua disponibilidade.';
  }
+ const clearApplication=state=>{
+   for(const key of ['pendingJob','offer','answers','challenge','pendingName'])delete state[key];
+   state.draft={};
+ };
+ const profileSummary=p=>[p.name,p.roles.map(r=>DAY_WORK_ROLES[r]).join(', '),p.weekdays.map(d=>weekdays[d]).join(', '),
+   p.shifts.map(s=>DAY_WORK_SHIFTS[s]).join(', '),p.areas.map(a=>DAY_WORK_AREAS[a]).join(', '),p.experience].join('\n');
+ const ask=step=>step.text+(step.options?'\n'+step.options.join(' · '):'\nAté 180 caracteres, sem dados pessoais.');
+ const reviewApplication=async(phone,state,job)=>{
+   const {profile}=await service.ownProfile(phone);
+   if(!profile?.active||!profile.document?.confirmedAt)throw inputError('Envie PERFIL para confirmar seu cadastro.');
+   const rows=reviewInterview(job,state.answers);
+   state.mode='apply';
+   return 'Confira seu interesse em '+job.businessName+'\n'+card(job)+'\n\nSeu perfil\n'+profileSummary(profile)+
+     (rows.length?'\n\nEntrevista\n'+rows.map(r=>r.question+'\n'+r.answer).join('\n\n')+'\n\nREFAZER reinicia a entrevista.':'')+
+     '\n\nEnvie CONFIRMAR para compartilhar perfil, WhatsApp e respostas com '+job.businessName+'. A empresa escolhe quem chamar. Para sair sem enviar, digite CANCELAR.';
+ };
+ const begin=async(phone,state,job)=>{
+   state.pendingJob=job.id;state.offer=job.offer;state.answers=[];
+   const {profile}=await service.ownProfile(phone);
+   if(!profile?.active||!profile.document?.confirmedAt){
+     state.mode='profile';state.step=0;state.draft={};
+     return card(job)+'\n\nVamos confirmar seu perfil antes de registrar o interesse.\n'+profilePrompts[0];
+   }
+   if(!job.interview)return reviewApplication(phone,state,job);
+   state.mode='interview';
+   return card(job)+'\n\nVou fazer algumas perguntas para '+job.businessName+'. Você confere tudo antes de enviar. Para desistir, digite CANCELAR.\n\n'+ask(interviewSteps(job)[0]);
+ };
+ const challenge=async(phone,state)=>{
+   if(!await service.pageReady()){
+     state.mode='verification';delete state.challenge;
+     return 'O formulário privado ainda está indisponível. Guarde seu documento com você. Envie NOVO LINK para tentar de novo em até 30 minutos ou PERFIL para recomeçar.';
+   }
+   const {id,token}=await service.identity.issue(dayWorkerId(phone));
+   state.mode='verification';state.challenge=id;
+   return 'Confirme seu CPF ou CNPJ no formulário privado e volte com o código neste WhatsApp. Não envie o documento pelo chat.\nhttps://piritur.com.br/diarias/#validar='+token+'\nO link vale por 15 minutos. Se expirar, envie NOVO LINK.';
+ };
+ const completeProfile=async(phone,state,proof)=>{
+   await service.saveProfile(phone,{...state.draft,adultConfirmed:true,shareOnApply:true},proof);
+   state.draft={};state.mode='menu';delete state.challenge;
+   if(state.pendingJob){
+     const {job}=await service.jobForCandidate(state.pendingJob);
+     return 'Perfil salvo.\n\n'+await begin(phone,state,job);
+   }
+   state.mode='browse';state.cursor='';state.buffer=[];
+   return 'Perfil salvo.\n\n'+await jobsReply(phone,state);
+ };
+ const reviewJob=(state,phone)=>{
+   const d=state.draft;
+   const questions=d.interview?interviewSteps(d).slice(0,2).map(s=>s.text).concat(['A próxima pergunta depende da resposta sobre experiência.'],d.interview.questions):[];
+   return 'Confira antes de publicar:\n'+card({...d,id:state.jobId,businessName:state.businessName,remaining:d.slots})+
+     '\nContato para selecionados: +'+phone+'\n\n'+(questions.length?'Entrevista da PirIA\n'+questions.join('\n'):'Sem entrevista.')+
+     '\n\nENTREVISTA ativa perguntas adaptadas à função. Para incluir até duas extras, envie PERGUNTAS seguido das perguntas separadas por |. Exemplo: PERGUNTAS Já fez reposição de estoque?\nSEM ENTREVISTA desativa.\nPUBLICAR confirma a vaga. CANCELAR descarta.';
+ };
  async function turn(phone,event,state){
   const text=event.text.trim(),word=dayWorkFold(text),cmd=word.replace(/^\/diarias\s*/,''),m=cmd.match(/^(candidatar|retirar|candidatos|encerrar|cancelar vaga|escolher|recusar)\s+([a-z0-9_-]{1,128})(?:\s+(\d+))?$/);
+  const filter=cmd.match(/^filtrar\s+([a-z0-9_-]{1,128})\s+(.{2,80}?)(?:\s+pagina\s+(\d+))?$/);
   const atMenu=['idle','menu','browse'].includes(state.mode),route=dayWorkRouteIntent(text);
   if(/^(?:meu perfil|ver meu perfil)(?: de diarista)?$/.test(cmd)){const {profile}=await service.ownProfile(phone);state.mode='menu';return profile?`Seu perfil · ${profile.active?'Ativo':'Pausado'}\n${profile.name}\nFunções: ${profile.roles.map(r=>DAY_WORK_ROLES[r]).join(', ')}\nDias: ${profile.weekdays.map(d=>weekdays[d]).join(', ')}\nTurnos: ${profile.shifts.map(s=>DAY_WORK_SHIFTS[s]).join(', ')}\nRegiões: ${profile.areas.map(a=>DAY_WORK_AREAS[a]).join(', ')}\n${profile.experience}\n\nEnvie PERFIL para atualizar ou VAGAS para encontrar oportunidades.`:'Você ainda não tem perfil. Envie PERFIL para cadastrar, uma etapa por vez.';}
-  if(word==='/diarias'){state.mode='menu';state.draft={};delete state.pendingJob;return menu;}
-  if(/^(sair|cancelar|parar)$/.test(cmd)){state.mode='idle';state.draft={};delete state.pendingJob;return 'Tudo bem, encerrei esta etapa. Envie /diarias para voltar.';}
+  if(word==='/diarias'){state.mode='menu';clearApplication(state);return menu;}
+  if(/^(sair|cancelar|parar)$/.test(cmd)){state.mode='idle';clearApplication(state);return 'Tudo bem, encerrei esta etapa. Envie /diarias para voltar.';}
   if(cmd==='pausar perfil'){await service.pauseProfile(phone);state.mode='idle';return 'Seu perfil foi pausado. As candidaturas já enviadas continuam na lista; use RETIRAR e o código para retirar uma delas.';}
-  if(m){const [,action,id,position]=m;
-   if(action==='candidatar'){const {job}=await service.jobForCandidate(id);state.pendingJob=id;state.pendingName=job.businessName;const profile=await repository.getDayWorkProfile(dayWorkerId(phone));if(!profile?.active){state.mode='profile';state.step=0;state.draft={};return card(job)+'\n\nAntes de se candidatar, vamos montar seu perfil.\n\n'+profilePrompts[0];}state.mode='apply';return card(job)+'\n\nConfirmar candidatura à vaga #'+id+'? Envie CONFIRMAR para compartilhar seu perfil e WhatsApp com essa empresa. Não há contratação automática.';}
+  if(m||filter){const [,action,id,position]=m||[null,'candidatos',filter[1],filter[3]];
+   if(action==='candidatar'){const {job}=await service.jobForCandidate(id);clearApplication(state);return begin(phone,state,job);}
    if(action==='retirar'){await service.withdraw(phone,id);state.mode='menu';return 'Candidatura retirada.\n\n'+menu;}
    const owner=await manager(phone),auth={managerId:owner.id};
    const page=await service.managerWorkspace(phone,'',id);let job=page.jobs.find(j=>j.id===id);
@@ -71,21 +126,61 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    if(action==='encerrar'||action==='cancelar vaga'){await service.jobAction(auth,owner.tenantId,id,{action:action==='encerrar'?'close':'cancel'});return 'Vaga #'+id+(action==='encerrar'?' encerrada.':' cancelada.');}
    if(!job)throw inputError('Abra MINHAS VAGAS e avance com MAIS VAGAS para localizar a vaga nesta lista.');
    if(action==='candidatos'){
-    const page=Number(position||1);if(!Number.isInteger(page)||page<1||page>13)throw inputError('Informe uma página de candidatos válida.');
-    const offset=(page-1)*8,rows=job.applications.slice(offset,offset+8);
-    return `Vaga #${id} · Candidatos · página ${page}\n`+(rows.map((a,i)=>`${offset+i+1} · ${a.profile?.name||'Candidatura retirada'} · ${a.status}\n${a.profile?.experience||''}`).join('\n\n')||'Ainda sem candidaturas nesta página.')+'\n\nPara escolher: ESCOLHER '+id+' e o número do candidato. Para recusar: RECUSAR '+id+' e o número.'+(job.applications.length>offset+8?'\nPróxima página: CANDIDATOS '+id+' '+(page+1):'');
+    const page=Number(position||1);if(!Number.isInteger(page)||page<1||page>100)throw inputError('Informe uma página de candidatos válida.');
+    const term=filter?.[2]||'';
+    if(term&&privateData(term))throw inputError('Use só um horário, experiência ou uma habilidade profissional para filtrar.');
+    const all=job.applications.map((app,index)=>({app,number:index+1})).filter(({app})=>{
+      if(!term)return true;
+      const entries=app.profile?.interview||[];
+      if(/^(?:disponiveis|horario completo|parcial|com experiencia|sem experiencia)$/.test(term)){
+        const practice=term.endsWith('experiencia');
+        const wanted=term==='parcial'?'Parcial':term==='sem experiencia'?'Não':'Sim';
+        return entries.some(r=>r.key===(practice?'practice':'available')&&r.answer===wanted);
+      }
+      return entries.some(r=>dayWorkFold(r.answer).includes(term));
+    });
+    const size=job.hasInterview?1:5,offset=(page-1)*size,rows=all.slice(offset,offset+size);
+    const body=rows.map(({app:a,number})=>number+' · '+(a.profile?.name||'Candidatura retirada')+' · '+
+      ({pending:'Em análise',selected:'Escolhido',declined:'Não selecionado',withdrawn:'Retirada'})[a.status]+'\n'+
+      (a.profile?.experience||'')+(a.profile?.interview?'\n'+a.profile.interview.map(r=>r.question+' '+r.answer).join('\n'):'')).join('\n\n');
+    return job.businessName+' · '+DAY_WORK_ROLES[job.role]+' · '+all.length+' candidatura(s)'+(term?' no filtro “'+term+'”':'')+'\n\n'+
+      (body||'Nenhuma candidatura nesta página.')+
+      (job.hasInterview?'\n\nUse FILTRAR '+id+' seguido de DISPONÍVEIS, PARCIAL, COM EXPERIÊNCIA, SEM EXPERIÊNCIA ou uma habilidade.':'')+
+      (body?'\nPara decidir, envie ESCOLHER '+id+' ou RECUSAR '+id+' seguido do número da pessoa.':'')+
+      (all.length>offset+size?'\nPróxima página: '+(term?'FILTRAR '+id+' '+term+' PAGINA ':'CANDIDATOS '+id+' ')+(page+1):'');
    }
    const candidate=job.applications[Number(position)-1];if(!candidate)throw inputError('Informe o número de um candidato desta vaga.');
    await service.jobAction(auth,owner.tenantId,id,{action:action==='escolher'?'select':'decline',applicationId:candidate.id,expectedRevision:job.revision});
    return action==='escolher'?`${candidate.profile.name} foi escolhido. Combine os detalhes diretamente: https://wa.me/${candidate.phone}\nA escolha não confirma a presença do profissional.`:'Candidatura recusada.';
   }
+  if(cmd==='novo link'&&state.mode!=='verification')return 'Envie PERFIL para começar uma nova confirmação neste WhatsApp.';
+  if(state.mode==='verification'){
+    if(cmd==='novo link')return challenge(phone,state);
+    const match=cmd.match(/^validar ([a-f0-9]{20})$/);
+    if(!match)return 'Use o formulário privado e envie o código pelo botão de retorno. Para recomeçar, envie NOVO LINK.';
+    return completeProfile(phone,state,{id:state.challenge,code:match[1]});
+  }
+  if(/^validar\b/.test(cmd))return 'Não encontrei uma confirmação ativa neste WhatsApp. Envie PERFIL no número usado no cadastro.';
+  if(state.mode==='interview'||state.mode==='apply'&&cmd==='refazer'){
+    const {job}=await service.jobForCandidate(state.pendingJob);
+    if(job.offer!==state.offer||cmd==='refazer')return (job.offer!==state.offer?'A vaga mudou. Confira as novas condições.\n':'')+await begin(phone,state,job);
+    const current=interviewSteps(job,state.answers)[state.answers.length];
+    if(!current)return reviewApplication(phone,state,job);
+    const value=interviewAnswer(current,text);
+    state.answers.push(value);
+    const next=interviewSteps(job,state.answers)[state.answers.length];
+    return next?ask(next):reviewApplication(phone,state,job);
+  }
   if(state.mode==='apply'){
    if(!['confirmar','sim','pode enviar','confirmo'].includes(cmd))return 'Envie CONFIRMAR para enviar sua candidatura ou /diarias sair para cancelar.';
-   const result=await service.apply(phone,state.pendingJob);state.mode='menu';delete state.pendingJob;
+   const result=await service.apply(phone,state.pendingJob,{offer:state.offer,answers:state.answers});state.mode='menu';clearApplication(state);
    return result.duplicate?'Essa candidatura já está registrada. Consulte MINHAS CANDIDATURAS.':`Candidatura enviada para ${result.businessName}. O parceiro escolhe e combina diretamente com você. Veja o andamento em MINHAS CANDIDATURAS.`;
   }
   if(cmd==='perfil'||atMenu&&cmd==='2'||route==='worker'&&atMenu){state.mode='profile';state.step=0;state.draft={};return 'Vamos montar seu perfil, uma etapa por vez.\n\n'+profilePrompts[0];}
-  if(cmd==='publicar'&&state.mode!=='job'||atMenu&&cmd==='3'||route==='employer'&&atMenu){const owner=await manager(phone);state.mode='job';state.step=0;state.tenantId=owner.tenantId;state.jobId=hash('day-job:'+phone+':'+event.id).slice(0,16);state.draft={contactPhone:phone};return 'Vamos abrir sua vaga por etapas.\n\n'+jobPrompts[0];}
+  if(cmd==='publicar'&&state.mode!=='job'||atMenu&&cmd==='3'||route==='employer'&&atMenu){const owner=await manager(phone);
+   try{state.businessName=(await service.employerInfo(owner)).businessName;}
+   catch(e){if(e.code==='DAY_WORK_PARTNERSHIP_REQUIRED')return e.message+' Envie “Quero ser parceiro” para começar. '+partnerOfferText();throw e;}
+   clearApplication(state);state.mode='job';state.step=0;state.tenantId=owner.tenantId;state.jobId=hash('day-job:'+phone+':'+event.id).slice(0,16);state.draft={contactPhone:phone};return 'Vamos abrir uma vaga para '+state.businessName+' por etapas.\n\n'+jobPrompts[0];}
   if(cmd==='minhas candidaturas'||cmd==='mais candidaturas'||atMenu&&cmd==='4'){
    const page=await service.applications(phone,cmd==='mais candidaturas'?state.appCursor||'':'');state.mode='menu';state.appCursor=page.nextCursor;
    return (page.jobs.map(j=>`#${j.id} · ${j.businessName}\n${dateLabel(j.date)} · ${DAY_WORK_ROLES[j.role]}\n${({pending:'Em análise',selected:'Você foi escolhido',declined:'Não selecionado',withdrawn:'Retirada'})[j.applicationStatus]}${j.status==='cancelled'?' · Vaga cancelada':''}${j.contactPhone?'\nCombine diretamente: https://wa.me/'+j.contactPhone:''}`).join('\n\n')||'Você ainda não enviou candidaturas. Envie VAGAS para começar.')+(page.nextCursor?'\nMAIS CANDIDATURAS · próxima página':'');
@@ -106,9 +201,15 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
     case 3:draft.shifts=answer(text,'shifts',Object.keys(DAY_WORK_SHIFTS));break;
     case 4:draft.areas=answer(text,'areas',Object.keys(DAY_WORK_AREAS));break;
     case 5:draft.experience=safeText(text,500);break;
-    case 6:if(cmd!=='confirmo')return profilePrompts[6];await service.saveProfile(phone,{...draft,adultConfirmed:true,shareOnApply:true});state.draft={};if(state.pendingJob){state.mode='apply';return 'Perfil salvo. Envie CONFIRMAR para se candidatar em '+state.pendingName+' · #'+state.pendingJob+' e compartilhar seu perfil e WhatsApp com a empresa.';}state.mode='browse';state.cursor='';state.buffer=[];return 'Perfil salvo.\n\n'+await jobsReply(phone,state);
+    case 6:
+     if(cmd==='refazer'){state.draft={};state.step=0;return profilePrompts[0];}
+     if(cmd!=='confirmo')return profilePrompts[6];
+     if((await service.ownProfile(phone)).profile?.document?.confirmedAt)return completeProfile(phone,state);
+     return challenge(phone,state);
    }
-   state.step++;return `Perfil · etapa ${state.step+1} de 7\n\n`+profilePrompts[state.step];
+   state.step++;
+   if(state.step===6)return 'Confira seu perfil de diarista\n'+profileSummary(draft)+'\n\nPara corrigir, envie REFAZER. '+profilePrompts[6];
+   return `Perfil · etapa ${state.step+1} de 7\n\n`+profilePrompts[state.step];
   }
   if(state.mode==='job'){
    const draft=state.draft;
@@ -121,10 +222,15 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
     case 5:{const value=text.replace(/^r\$\s*/i,'');if(!/^\d{1,5}(?:[,.]\d{1,2})?$/.test(value))throw inputError('Informe somente o valor, como 150,00.');draft.amountCents=Math.round(Number(value.replace(',','.'))*100);if(draft.amountCents<100||draft.amountCents>1000000)throw inputError('Confira o valor da diária.');break;}
     case 6:if(!/^\d{1,2}$/.test(text)||+text<1||+text>20)throw inputError('Informe de 1 a 20 vagas.');draft.slots=+text;break;
     case 7:draft.description=safeText(text,700);break;
-    case 8:if(cmd!=='publicar')return 'Envie PUBLICAR para confirmar ou /diarias sair para cancelar.';{const owner=await manager(phone);if(owner.tenantId!==state.tenantId)throw inputError('Seu vínculo de empresa mudou. Reinicie em /diarias.');await service.saveJob({managerId:owner.id},owner.tenantId,draft,{id:state.jobId});state.mode='menu';state.draft={};return 'Vaga publicada. Os diaristas podem encontrar e se candidatar pela PirIA. Envie MINHAS VAGAS para acompanhar os candidatos.';}
+    case 8:
+     if(cmd==='sem entrevista')draft.interview=null;
+     if(cmd==='entrevista')draft.interview=interviewConfig({mode:'auto',questions:[]});
+     if(/^perguntas?\s+/.test(cmd))draft.interview=interviewConfig({mode:'auto',questions:text.replace(/^perguntas?\s+/i,'').split('|').map(s=>s.trim())});
+     if(cmd!=='publicar')return reviewJob(state,phone);
+     {const owner=await manager(phone);if(owner.tenantId!==state.tenantId)throw inputError('Seu vínculo de empresa mudou. Reinicie em /diarias.');await service.saveJob({managerId:owner.id},owner.tenantId,draft,{id:state.jobId});state.mode='menu';state.draft={};return 'Vaga publicada. Os diaristas podem encontrar e se candidatar pela PirIA. Envie MINHAS VAGAS para acompanhar os candidatos.';}
    }
    state.step++;
-   if(state.step===8)return 'Confira antes de publicar:\n'+card({...draft,id:state.jobId,businessName:'Sua empresa',remaining:draft.slots})+'\n\nContato para selecionados: +'+phone+'\nEnvie PUBLICAR para confirmar.';
+   if(state.step===8)return reviewJob(state,phone);
    return `Vaga · etapa ${state.step+1} de 9\n\n`+jobPrompts[state.step];
   }
   state.mode='menu';return menu;
@@ -135,8 +241,8 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    let phone;try{phone=partnerPhone(event.phone);}catch{return {handled:false};}
    const id=dayWorkerId(phone),saved=await read(id),word=dayWorkFold(event.text);
    if(partnerEnrollmentIntent(event.text)){if(saved)await save(id,{...saved,mode:'idle',draft:{}});return {handled:false};}
-   const command=/^(?:candidatar|retirar|candidatos|encerrar|cancelar vaga|escolher|recusar)\s+[a-z0-9_-]+/.test(word);
-   if(!dayWorkIntent(event.text)&&!command&&!saved?.mode?.match(/^(?:profile|job|apply|menu|browse)$/))return {handled:false};
+   const command=word==='novo link'||/^validar\b/.test(word)||/^(?:filtrar|candidatar|retirar|candidatos|encerrar|cancelar vaga|escolher|recusar)\s+[a-z0-9_-]+/.test(word);
+   if(!dayWorkIntent(event.text)&&!command&&!saved?.mode?.match(/^(?:profile|job|apply|interview|verification|menu|browse)$/))return {handled:false};
    // A menu does not trap ordinary tourism conversations.
    if(saved&&['menu','browse'].includes(saved.mode)&&!dayWorkIntent(event.text)&&!command&&!/^(?:[1-5]|perfil|meu perfil|ver meu perfil|publicar|confirmar|vagas|outras|mais|mais vagas|mais candidaturas|minhas vagas|minhas candidaturas)$/.test(word)){await save(id,{...saved,mode:'idle',draft:{}});return {handled:false};}
    if(saved&&/\b(?:quero reservar|onde ficar|onde comer|visitar cachoeira)\b/.test(word)&&!dayWorkIntent(event.text)){await save(id,{...saved,mode:'idle',draft:{}});return {handled:false};}
@@ -145,7 +251,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    const work=previous.catch(()=>{}).then(async()=>{
     const state=await read(id)||{mode:'menu',draft:{},events:[]},eventId=hash(event.id);
     if(state.events?.includes(eventId))return {handled:true,duplicate:true};
-    let reply;try{reply=await turn(phone,event,state);}catch(error){reply=Number.isInteger(error.status)&&error.status>=400&&error.status<500?error.message:'Não consegui consultar as diárias agora. Tente novamente em instantes.';}
+    let reply;try{reply=['profile','job','interview','verification'].includes(state.mode)&&!command&&privateData(event.text)?'Não envie documentos nem contatos no chat. Responda só à pergunta anterior.':await turn(phone,event,state);}catch(error){reply=Number.isInteger(error.status)&&error.status>=400&&error.status<500?error.message:'Não consegui consultar as diárias agora. Tente novamente em instantes.';}
     state.events=[...(state.events||[]),eventId].slice(-32);await save(id,state);
     const typing=createWhatsAppTyping({typing:payload=>whatsapp.typing?.({phone,...payload}),waitImpl});
     try{await typing.start();await typing.complete(reply);await whatsapp.sendText({phone,text:reply,idempotencyKey:'day-work-'+hash(phone+':'+event.id)});}finally{await typing.stop();}
