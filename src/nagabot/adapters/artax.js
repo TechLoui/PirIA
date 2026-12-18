@@ -28,6 +28,9 @@ async function readJson(response) {
   try { return JSON.parse(Buffer.concat(chunks, size).toString('utf8')); } catch { throw fail('INVALID_RESPONSE', 502); }
 }
 function normalize(data, raw, stay, timestamp) {
+  // The PMS serializes an empty map as {"rooms":[]} for some properties.
+  // Never turn a nonempty list or an error envelope into an empty quote.
+  if (plain(data) && Array.isArray(data.rooms) && data.rooms.length === 0 && Object.keys(data).length === 1) data = {rooms:{}};
   if (!plain(data) || !plain(data.rooms) || Object.keys(data.rooms).length > 200) throw fail('INVALID_RESPONSE', 502);
   const rates = []; let requiresReview = false;
   for (const [roomId, plans] of Object.entries(data.rooms)) {

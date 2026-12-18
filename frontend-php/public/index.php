@@ -122,7 +122,7 @@ function paintedEdge(): void { ?>
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>
   <script defer src="/piria/assets/inline-booking.js?v=guia-1"></script>
   <script defer src="/piria/assets/chat-motion.js?v=1"></script>
-  <script defer src="/piria/assets/assistant.js?v=conversa-2"></script>
+  <script defer src="/piria/assets/assistant.js?v=estadia-3"></script>
   <script defer src="/assets/piritur/site.js?v=3"></script>
   <script defer src="/assets/piritur/explore.js?v=gallery-20261215"></script>
   <script defer src="/assets/piritur/carousel.js?v=5"></script>

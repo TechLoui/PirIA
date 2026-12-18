@@ -35,6 +35,13 @@ test('invalid stays and incomplete child ages stop before network; unknown schem
  const empty=createArtaxAdapter({now,minIntervalMs:0,fetchImpl:async()=>json({rooms:{}})});assert.equal((await empty.getAvailability(raw)).available,false);
 });
 
+test('Artax accepts its empty rooms list without interpreting unknown responses as no offers',async()=>{
+ const query=body=>createArtaxAdapter({now,minIntervalMs:0,fetchImpl:async()=>json(body)}).getAvailability(raw);
+ assert.deepEqual(await query({rooms:[]}),await query({rooms:{}}));
+ for(const body of [{rooms:[option()]},{rooms:[],error:'temporarily unavailable'},{rooms:null}])
+   await assert.rejects(query(body),{code:'ARTAX_INVALID_RESPONSE'});
+});
+
 test('same-key pending calls coalesce and errors, rate limits and timeout never leak the upstream body or retry',async()=>{
  let release,calls=0,time=timestamp;const adapter=createArtaxAdapter({now:()=>time,minIntervalMs:0,fetchImpl:async()=>{calls++;await new Promise(resolve=>{release=resolve;});return json(rooms());}});
  const one=adapter.getAvailability(raw),two=adapter.getAvailability(raw);release();assert.deepEqual(await one,await two);assert.equal(calls,1);

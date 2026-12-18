@@ -121,7 +121,7 @@ function researchGap(query,status){
 
 function stayReply(quote){
  const date=value=>value.split('-').reverse().join('/');
- if(!quote.available)return`Não encontrei acomodações na ${quote.name} de ${date(quote.arrival)} a ${date(quote.departure)}. Quer tentar outras datas?`;
+ if(!quote.available)return`Não encontrei tarifas para a ${quote.name} de ${date(quote.arrival)} a ${date(quote.departure)}. Quer tentar outras datas?`;
  const money=value=>new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value/100);
  return `${quote.testOnly?'Teste técnico de integração; não é uma estadia comercial.\n':''}${quote.name} · ${date(quote.arrival)} a ${date(quote.departure)}\nValores totais da estadia:\n${quote.rates.map((rate,index)=>`${index+1}. ${rate.roomName} — ${money(rate.totalCents)}`).join('\n')}\n\nQual acomodação você prefere?`;
 }

@@ -294,6 +294,20 @@ test('suggestions follow the walk and let the visitor select one of the returned
   assert.equal(JSON.parse(h.requests[3].options.body).focusBusinessId,'tenant-dois');
 });
 
+test('Empty offers and a failed quote keep the selected Artax stay as a search only',async()=>{
+ const url='https://pousada-vila-rica.artaxnet.com/';
+ const source={id:'tenant-vila',name:'Vila Rica',category:'hospedagem',website:url,isPartner:true,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};
+ const stay={businessId:source.id,arrival:'2027-03-19',departure:'2027-03-21',adults:2,kids:1,ages:[5],availabilityConfirmed:false,reservationUrl:'https://evil.example/'};
+ const empty={...stay,reservationUrl:url,currency:'BRL',available:false,rates:[],checkedAt:new Date().toISOString()};
+ for(const [fields,count] of [[{availability:empty},1],[{bookingHandoff:stay},1],[{bookingHandoff:{...stay,businessId:'other'}},0],[{bookingHandoff:{...stay,ages:[]}},0],[{bookingHandoff:{...stay,availabilityConfirmed:true}},0]]){
+  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Consultar');
+  h.requests[1].resolve({reply:'Confira as datas.',focusedBusinessId:source.id,sources:[source],...fields});await settle();
+  const links=h.elements.messages.children[2].querySelectorAll('.assistant-booking-link');
+  assert.equal(links.length,count);
+  if(count){assert.equal(links[0].href,url+'search?start=2027-03-19&end=2027-03-21&adults=2&kids=1&pets=0&ages%5B%5D=5');assert.doesNotMatch(links[0].textContent,/finalizar|confirmar/i);}
+ }
+});
+
 test('Artax room choice by name, ordinal or number never asks the model to generate a checkout URL',async()=>{
  const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();h.submit('Consultar');
  const url='https://pousada-vila-rica.artaxnet.com/';

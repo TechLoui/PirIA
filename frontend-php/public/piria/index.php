@@ -90,7 +90,7 @@ function mark(): string {
   <script defer src="assets/piria.js?v=guia-1"></script>
   <script defer src="assets/inline-booking.js?v=guia-1"></script>
   <script defer src="assets/chat-motion.js?v=1"></script>
-  <script defer src="assets/assistant.js?v=conversa-2"></script>
+  <script defer src="assets/assistant.js?v=estadia-3"></script>
   <script defer src="assets/guia.js?v=1"></script>
   <link rel="stylesheet" href="assets/dialogue.css?v=conversa-2">
 </head>

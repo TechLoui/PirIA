@@ -129,6 +129,23 @@ final class ChatGateway
                 }, $knowledge);
             }
             if (isset($raw['availability'])) $result['availability'] = self::publicAvailability($raw['availability'], $sources, ($this->clock)());
+            if (isset($raw['bookingHandoff'])) {
+                $handoff = $raw['bookingHandoff'];
+                $hotel = $sources[0] ?? [];
+                if (isset($raw['availability']) || !is_array($handoff) || count($sources) !== 1
+                    || ($handoff['availabilityConfirmed'] ?? null) !== false
+                    || ($handoff['businessId'] ?? '') !== $hotel['id']
+                    || ($result['focusedBusinessId'] ?? '') !== $hotel['id']
+                    || !($hotel['isPartner'] ?? false) || !($hotel['booking']['availabilityQueryAvailable'] ?? false)
+                    || !preg_match('~^https://[a-z0-9-]+\.artaxnet\.com/?$~Di', $hotel['booking']['reservationUrl'] ?? '')) {
+                    throw self::unavailable();
+                }
+                // Share validated search fields only. The UI builds the URL from the reviewed hotel.
+                self::stayNights($handoff);
+                $result['bookingHandoff'] = array_intersect_key($handoff, array_flip([
+                    'businessId', 'arrival', 'departure', 'adults', 'kids', 'ages', 'availabilityConfirmed'
+                ]));
+            }
             if (isset($raw['experienceQuote'])) {
                 $trusted=array_filter($sources,static fn($s)=>isset($s['experienceBooking'])&&$s['id']===($raw['experienceQuote']['businessId']??null));
                 if(!$trusted) throw self::unavailable();
@@ -213,6 +230,19 @@ final class ChatGateway
         return $result;
     }
 
+    private static function stayNights(array $raw): int
+    {
+        if (!is_int($raw['adults'] ?? null) || $raw['adults'] < 1 || $raw['adults'] > 30
+            || !is_int($raw['kids'] ?? null) || $raw['kids'] < 0 || $raw['kids'] > 10
+            || !is_array($raw['ages'] ?? null) || !array_is_list($raw['ages']) || count($raw['ages']) !== $raw['kids']) throw self::unavailable();
+        foreach ($raw['ages'] as $age) if (!is_int($age) || $age < 0 || $age > 17) throw self::unavailable();
+        $arrival = self::stayDate($raw['arrival'] ?? null);
+        $departure = self::stayDate($raw['departure'] ?? null);
+        $nights = (int) (($departure->getTimestamp() - $arrival->getTimestamp()) / 86400);
+        if ($nights < 1 || $nights > 30) throw self::unavailable();
+        return $nights;
+    }
+
     /** A read-only quote belongs to one returned official source, never a tenant id. */
     private static function publicAvailability(mixed $raw, array $sources, int $now): array
     {
@@ -221,15 +251,11 @@ final class ChatGateway
         foreach ($sources as $candidate) if ($candidate['id'] === ($raw['businessId'] ?? null)) $source = $candidate;
         if ($source === null || !isset($source['booking']) || !$source['booking']['availabilityQueryAvailable']
             || ($raw['reservationUrl'] ?? '') !== $source['booking']['reservationUrl'] || ($raw['currency'] ?? '') !== 'BRL'
-            || !is_bool($raw['available'] ?? null) || !is_int($raw['adults'] ?? null) || $raw['adults'] < 1 || $raw['adults'] > 30
-            || !is_int($raw['kids'] ?? null) || $raw['kids'] < 0 || $raw['kids'] > 10
-            || !is_array($raw['ages'] ?? null) || !array_is_list($raw['ages']) || count($raw['ages']) !== $raw['kids']
+            || !is_bool($raw['available'] ?? null)
             || !is_array($raw['rates'] ?? null) || !array_is_list($raw['rates']) || count($raw['rates']) > 4
             || $raw['available'] !== (count($raw['rates']) > 0)) throw self::unavailable();
-        foreach ($raw['ages'] as $age) if (!is_int($age) || $age < 0 || $age > 17) throw self::unavailable();
-        $arrival = self::stayDate($raw['arrival'] ?? null); $departure = self::stayDate($raw['departure'] ?? null);
-        $nights = (int) (($departure->getTimestamp() - $arrival->getTimestamp()) / 86400);
-        if ($nights < 1 || $nights > 30 || ($raw['nights'] ?? null) !== $nights) throw self::unavailable();
+        $nights = self::stayNights($raw);
+        if (($raw['nights'] ?? null) !== $nights) throw self::unavailable();
         $checkedAt = self::quoteTimestamp($raw['checkedAt'] ?? null); $expiresAt = self::quoteTimestamp($raw['expiresAt'] ?? null);
         if ($checkedAt > $now + 1 || $checkedAt < $now - 300 || $expiresAt <= $now || $expiresAt > $checkedAt + 300) throw self::unavailable();
         $rates = [];

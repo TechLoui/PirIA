@@ -302,6 +302,29 @@
     input.value='';fitInput();controls();setNotice();scrollToLatest(true);
     return true;
   }
+  function artaxStayUrl(source,stay){
+    const base=motorUrl(source);
+    if(!stay||source?.isPartner!==true||source.id!==stay.businessId||!source.booking.availabilityQueryAvailable||
+      !/^https:\/\/[a-z0-9-]+\.artaxnet\.com\/$/i.test(base))return null;
+    const {arrival,departure,adults,kids,ages}=stay;
+    const date=value=>typeof value==='string'&&/^20\d\d-\d{2}-\d{2}$/.test(value)&&Number.isFinite(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+    if(!date(arrival)||!date(departure)||departure<=arrival||Date.parse(departure)-Date.parse(arrival)>30*86400000||
+      !Number.isInteger(adults)||adults<1||adults>30||!Number.isInteger(kids)||kids<0||kids>10||
+      !Array.isArray(ages)||ages.length!==kids||ages.some(age=>!Number.isInteger(age)||age<0||age>17))return null;
+    const destination=new URL('/search',base);
+    for(const [key,value] of Object.entries({start:arrival,end:departure,adults,kids,pets:0}))destination.searchParams.set(key,String(value));
+    for(const age of ages)destination.searchParams.append('ages[]',String(age));
+    return destination;
+  }
+  function addStaySearch(content,source,stay){
+    const destination=artaxStayUrl(source,stay);
+    if(!destination)return '';
+    const action=node('a','assistant-booking-link','Conferir datas na '+source.name+' ↗');
+    action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';
+    action.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,'checkout_click'));
+    content.append(action);
+    return source.id;
+  }
   function addAvailability(content,availability,sources){
     if(!availability||!Array.isArray(sources))return '';
     const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
@@ -314,13 +337,12 @@
     if(availability.rates.length){
       let destination=new URL(url);
       // Only a validated quote may lead to the hotel's final reservation step.
-      const {arrival,departure,adults,kids,ages}=availability;
+      const {arrival,departure}=availability;
       if(source.booking?.trustedExternalCheckout===true){
         for(const key of ['arrival','departure','adults','kids','ages'])destination.searchParams.set(key,Array.isArray(availability[key])?JSON.stringify(availability[key]):String(availability[key]));
-      } else if(destination.hostname.endsWith('.artaxnet.com') && Number.isInteger(adults) && adults>0 && adults<=30 && Number.isInteger(kids) && kids>=0 && kids<=10 && Array.isArray(ages) && ages.length===kids && ages.every(age=>Number.isInteger(age)&&age>=0&&age<=17)){
-        destination=new URL('/search',destination);
-        for(const [key,value] of Object.entries({start:arrival,end:departure,adults,kids,pets:0}))destination.searchParams.set(key,String(value));
-        for(const age of ages)destination.searchParams.append('ages[]',String(age));
+      } else if(destination.hostname.endsWith('.artaxnet.com')){
+        destination=artaxStayUrl(source,availability);
+        if(!destination)return '';
       }
       const expires=Date.parse(availability.expiresAt);
       if(source.isPartner&&destination.hostname.endsWith('.artaxnet.com')&&destination.pathname==='/search'&&destination.searchParams.has('start')&&
@@ -343,6 +365,8 @@
       action.href=destination.href;action.target='_blank';action.rel='noopener noreferrer';
       action.addEventListener('click',()=>window.PiriturMetrics?.record(source.id,'checkout_click'));
       quote.append(action);
+    }else if(availability.available===false){
+      addStaySearch(quote,source,availability);
     }
     content.append(quote);
     return availability.businessId;
@@ -532,7 +556,10 @@
       scrollToLatest();
       previousTop=scroll.scrollTop;
       if(visible.action)answer.content.append(visible.action);
-      const quotedId=addAvailability(answer.content,data.availability,visibleSources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
+      const handoff=data.bookingHandoff;
+      const searchOnly=!data.availability&&handoff?.availabilityConfirmed===false&&visibleSources?.length===1&&
+        handoff.businessId===data.focusedBusinessId&&addStaySearch(answer.content,visibleSources[0],handoff);
+      const quotedId=searchOnly || addAvailability(answer.content,data.availability,visibleSources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
       addSources(answer.content, visibleSources,quotedId);
       if(answer.content.querySelector('.assistant-place-card')||quotedId)responseAnchor=answer.article;
       for(const source of (visibleSources || [])) if(window.PiriturExperiences?.candidate(source)) {

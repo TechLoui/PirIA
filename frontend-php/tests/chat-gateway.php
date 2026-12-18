@@ -215,6 +215,19 @@ try {
         $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$hotel],'availability'=>$badQuote])),clock:static fn()=>$time);
         rejection(static fn()=>$gateway->chat(['message'=>'Vila Rica'],'https://piritur.com.br','203.0.113.25'),503);
     }$tests++;
+    $search=['businessId'=>'tenant-a','arrival'=>'2026-12-11','departure'=>'2026-12-13','adults'=>2,'kids'=>1,'ages'=>[7],'availabilityConfirmed'=>false];
+    $checkSearch=static function(array $stay) use ($hotel,$time):array {
+        $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer([
+            'sources'=>[$hotel], 'focusedBusinessId'=>'tenant-a', 'bookingHandoff'=>$stay
+        ])),clock:static fn()=>$time);
+        return $gateway->chat(['message'=>'Vila Rica'],'https://piritur.com.br','203.0.113.26');
+    };
+    $passed=$checkSearch($search+['reservationUrl'=>'https://evil.example/','private'=>'secret']);
+    check($passed['bookingHandoff']===$search && !isset($passed['availability']),'Busca misturada com oferta ou URL externa.');
+    foreach ([['businessId'=>'tenant-b'],['departure'=>'2026-12-10'],['arrival'=>'2026-02-30'],['ages'=>[]],['ages'=>[18]],['adults'=>0],['availabilityConfirmed'=>true]] as $patch) {
+        rejection(static fn()=>$checkSearch(array_replace($search,$patch)),503);
+    }
+    $tests++;
     $badHotel=array_replace($hotel,['isPartner'=>false]);
     $gateway=new ChatGateway(rateDirectory:privateDirectory(),transport:static fn()=>jsonResponse(answer(['sources'=>[$badHotel]])));
     check(!isset($gateway->chat(['message'=>'Pousada'],'https://piritur.com.br','203.0.113.26')['sources'][0]['booking']),'Não parceiro recebeu botão de reservas.');$tests++;
