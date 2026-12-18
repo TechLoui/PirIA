@@ -1,10 +1,11 @@
+import {approvedPhoto,photoSelection,photoCaption,refusesPhotos,photoRequest,nextPhoto,shouldIllustrate} from './city-photos.js';
 import {tripCommand} from './saved-trip.js';
 import {tripReply,routeSummary} from './piri-trip.js';
 import { createHash } from 'node:crypto';
 import {serraReservationUrl} from './serra-checkout.js';
 import { businessCoordinates, coordinates, mapsLink, directionsLink, straightLineMeters, distanceLabel, mediaIntent, chooseBusinesses, travelMode, fold } from './city-navigation.js';
 import {createWhatsAppTyping} from './whatsapp-typing.js';
-import {cityArtaxBooking,cityRoomHandoff} from './city-booking.js';
+import {cityArtaxBooking,cityRoomChoice,cityRoomHandoff} from './city-booking.js';
 import {artaxSearchUrl} from './artax-reservation-view.js';
 import {isBookingDetailMessage} from './public-chat-selection.js';
 
@@ -120,6 +121,40 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     }
     return `${business.name}: cerca de ${distanceLabel(straightLineMeters(origin, destination))} em linha reta. Isso não representa a distância por estrada nem o tempo de viagem. Confira o trajeto no Google Maps:\n${link}`;
   }
+  async function deliverPhoto(phone,eventId,business,message,state,current,{automatic=false,caption='',next=false,roomName}={}) {
+    const permittedNow=async()=>current()&&await permitted(phone)&&current();
+    const fresh=async()=>typeof getBusiness==='function'?getBusiness(business.id):business;
+    const visible=b=>b?.id===business.id&&(!b.publicationStatus||b.publicationStatus==='published')&&
+      (!b.commercialVisibleUntil||Date.parse(b.commercialVisibleUntil)>now())&&(!automatic||b.isPartner===true);
+    const unavailable='Ainda não tenho uma foto autorizada para esse pedido.';
+    const failed='Não consegui enviar a foto agora. Quer tentar de novo?';
+    if(typeof loadPhoto!=='function'||typeof sendImage!=='function')return {error:unavailable};
+    try {
+      const live=await fresh();
+      if(!visible(live)||!await permittedNow())return {error:unavailable};
+      const {photos,relevant}=photoSelection(live,message);
+      const previous=state.album?.id===live.id?state.album:null;
+      const seen=previous?.seen||[];
+      const pool=roomName?photos.filter(p=>fold(p.caption)===fold(roomName)):next?photos:relevant;
+      if(!pool.length)return {error:unavailable};
+      const photo=automatic?(seen.includes(pool[0].url)?null:pool[0]):pool.find(p=>!seen.includes(p.url))||(!next?pool[0]:null);
+      if(!photo)return {error:'Já mostrei todas as fotos disponíveis de '+live.name+'. Quer rever alguma?'};
+      const credit=photoCaption(live,photo);
+      const text=[caption,credit].filter(Boolean).join('\n\n');
+      if(text.length>1000)return {error:failed};
+      const bytes=await loadPhoto(photo);
+      if(!bytes||!current())return {error:failed};
+      const latest=await fresh();
+      if(!visible(latest)||!latest.photos?.some(p=>approvedPhoto(p)&&p.url===photo.url&&p.attribution===photo.attribution&&p.caption===photo.caption&&p.sourceUrl===photo.sourceUrl)||!await permittedNow())return {error:unavailable};
+      await sendImage({phone,bytes,caption:text,idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-photo-'+digest(live.id).slice(0,12)});
+      if(current()){
+        state.album={id:live.id,seen:[...new Set([...seen,photo.url])].slice(-12)};
+        state.justSentPhoto=true;
+        remember(phone,state);
+      }
+      return {sent:true};
+    }catch{return {error:failed};}
+  }
   async function extras(phone, eventId, selected, intent, state, mode,current=()=>true) {
     const key = suffix => 'piria-city-' + digest(phone + ':' + eventId) + '-' + suffix;
     const allowed=async()=>current()&&await permitted(phone);
@@ -127,15 +162,8 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     for (const [index, business] of selected.slice(0, 3).entries()) {
       if (!await allowed()) return;
       if (intent.photo) {
-        const photo = (business.photos || []).find(row => row.provider === 'official_website' && row.reviewStatus === 'approved' && row.displayAllowed === true && row.attribution?.trim());
-        if (!photo || typeof loadPhoto !== 'function' || typeof sendImage !== 'function') await say(`Ainda não tenho uma foto autorizada de ${business.name} para enviar.${safeUrl(business.website) ? '\nSite: ' + safeUrl(business.website) : ''}`, 'no-photo-' + index);
-        else {
-          let bytes;
-          try { bytes = await loadPhoto(photo); } catch { await say(`Não consegui carregar a foto de ${business.name} agora.${safeUrl(business.website) ? '\nSite: ' + safeUrl(business.website) : ''}`, 'photo-unavailable-' + index); }
-          const latest = bytes && typeof getBusiness === 'function' ? await getBusiness(business.id) : business;
-          const stillApproved = latest && (latest.photos || []).some(row => row.url === photo.url && row.provider === 'official_website' && row.reviewStatus === 'approved' && row.displayAllowed === true && row.attribution === photo.attribution);
-          if (bytes && stillApproved && await allowed()) await sendImage({ phone, bytes, caption: clean(`${business.name}${photo.caption ? '\n' + photo.caption : ''}\nFoto: ${photo.attribution}${safeUrl(photo.sourceUrl) ? '\nFonte: ' + safeUrl(photo.sourceUrl) : ''}`, 1800), idempotencyKey: key('photo-' + index) });
-        }
+        const result=await deliverPhoto(phone,eventId,business,intent.request||'',state,current,{next:intent.next,roomName:intent.roomName});
+        if(result.error)await say(result.error,'photo-error-'+index);
       }
       if ((intent.map || intent.route) && await allowed()) {
         const point = businessCoordinates(business);
@@ -178,6 +206,14 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     await turn.start();if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
     let reply = routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
+    let illustration,mediaOnly=false;
+    const asked=photoRequest(event.text);
+    const another=state.album&&state.album.id===state.focusedBusinessId&&(asked||state.justSentPhoto)&&nextPhoto(event.text);
+    if(refusesPhotos(event.text))state.textOnly=true;
+    if(asked)state.textOnly=false;
+    state.justSentPhoto=false;
+    intent.photo=asked||!!another;
+    if(intent.photo){intent.request=event.text;intent.next=!!another;}
     state.sources=(state.sources||[]).filter(row=>!row.commercialVisibleUntil||Date.parse(row.commercialVisibleUntil)>now());
     if(state.focusedBusinessId&&!state.sources.some(row=>row.id===state.focusedBusinessId)){state.focusedBusinessId=undefined;state.availability=undefined;state.choiceIntent=undefined;state.pending=undefined;remember(phone,state);}
     if(routed.route==='conversation'&&!reply&&!shared&&state.references?.length&&asksForSources(event.text)){
@@ -193,7 +229,8 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
         }
       }catch{reply='Não consegui concluir essa ação na viagem salva. Tente novamente em instantes.';}
     }
-    if (state.choiceIntent && /\b(primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text))) { intent = state.choiceIntent; mode = state.choiceMode; }
+    const choosing=state.choiceIntent && /^(?:(?:a|o|opcao|numero) )?(?:primeir[oa]|segund[oa]|terceir[oa]|quart[oa]|[1-4])(?: opcao)?$/.test(fold(event.text));
+    if (choosing) { intent = state.choiceIntent; mode = state.choiceMode; }
     if (routed.route === 'conversation' && !reply && intent.forget) {
       delete state.origin; delete state.originAt; delete state.pending;
       remember(phone, state); reply = 'Sua localização foi removida desta conversa.';
@@ -223,11 +260,26 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
       }
       if(reply&&!intent.route&&!reply.includes('google.com/maps/')){state.messages=historyWith(state.messages,{role:'user',content:event.text},{role:'assistant',content:reply});remember(phone,state);}
       const wantsExtra = intent.photo || intent.map || intent.route;
-      const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarto|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
+      const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
       const named = (state.sources || []).some(row => fold(event.text).includes(fold(row.name)));
-      if (!reply&&wantsExtra && (contextual || named) && state.sources?.length) {
-        selected = chooseBusinesses(event.text, await refresh(state.sources));
-        reply = selected.length ? 'Confira ' + selected.map(row => row.name).join(' e ') + ':' : 'De qual lugar você quer a informação? Diga o nome ou “primeiro”, “segundo”…\n' + state.sources.map((row, i) => `${i + 1}. ${row.name}`).join('\n');
+      const room=focused&&intent.photo&&state.availability?.businessId===focused.id&&
+        cityRoomChoice(fold(event.text).replace(/^.*?\b(?:fotos?|imagem|imagens) (?:d[ao] |de )?/,''),state.availability.rates||[]);
+      if(room)intent.roomName=intent.request=room.roomName;
+      const albumQuestion=focused&&intent.photo&&(another||room||photoSelection(focused,event.text).matched)&&
+        !/\b(pousada|hotel|restaurante|reservar|custa|preco|tarifa|quanto|tem vaga|disponibilidade)\b/.test(fold(event.text));
+      if (!reply&&wantsExtra && (contextual || named || choosing || albumQuestion) && state.sources?.length) {
+        const fresh=await refresh(state.sources);
+        selected = albumQuestion&&!choosing?fresh.filter(x=>x.id===focused.id):chooseBusinesses(event.text,fresh);
+        if(selected.length){
+          state.choiceIntent=undefined;
+          mediaOnly=intent.photo&&!intent.map&&!intent.route;
+          reply = 'Confira ' + selected.map(row => row.name).join(' e ') + '.';
+        }else if(!fresh.length){
+          reply='Esse lugar não está disponível para consulta agora.';
+        }else{
+          state.choiceIntent=intent;state.choiceMode=mode;state.sources=fresh;remember(phone,state);
+          reply='Qual destes lugares você quer ver?\n'+fresh.map((row,i)=>(i+1)+'. '+row.name).join('\n');
+        }
       }
     }
     if (routed.route === 'conversation' && !reply) {
@@ -281,7 +333,11 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
           if (!result.projectTopic) state = { ...state, sources,focusedBusinessId,availability:result.availability?.businessId===focusedBusinessId?result.availability:state.focusedBusinessId===focusedBusinessId&&!changedStay?state.availability:undefined,pending: undefined, choiceIntent: undefined };
           if (!result.projectTopic && (intent.photo || intent.map || intent.route)) {
             selected = chooseBusinesses(message, await refresh(sources));
+            if(selected.length&&intent.photo&&!intent.map&&!intent.route&&/^Aqui (?:está uma foto|estão as fotos) de |^Ainda não tenho (?:uma foto desse detalhe|fotos autorizadas)/i.test(reply))mediaOnly=true;
             if (!selected.length && sources.length) { state.choiceIntent = intent; state.choiceMode = mode; reply += '\n\nQual desses lugares você quer ver? Diga o nome ou “primeiro”, “segundo”…'; }
+          }else if(!result.projectTopic&&!state.textOnly&&!result.availability&&!result.bookingHandoff&&!result.experienceQuote&&sources.length===1&&
+            sources[0].id===focusedBusinessId&&sources[0].photos?.length&&shouldIllustrate(sources[0],message,reply)){
+            illustration=sources[0];
           }
           state.messages = historyWith(history,{role:'user',content:message},...(current()?[{role:'assistant',content:result.reply}]:[])); remember(phone, state);
         } catch {
@@ -298,7 +354,13 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     if (pilotOnly && typeof ambassadors.isAuthorizedPhone === 'function' && !await ambassadors.isAuthorizedPhone(phone)) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
     if(routed.route==='conversation'&&!current())return{handled:false,reason:'superseded'};
-    await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });await turn.stop();
+    if(illustration){
+      const image=await deliverPhoto(phone,eventId,illustration,event.text,state,current,{automatic:true,caption:reply});
+      if(image.sent)return {handled:true,route:routed.route,role:routed.role};
+      if(!current()||!await permitted(phone)||!current())return {handled:false,reason:'superseded'};
+    }
+    if(!mediaOnly)await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });
+    await turn.stop();
     if (selected.length) await extras(phone, eventId, selected, intent, state, mode,current);
     return { handled: true, route: routed.route, role: routed.role };
     }finally{await turn.stop();typingTurns.delete(turn);}

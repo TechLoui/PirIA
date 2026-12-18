@@ -40,16 +40,16 @@ export function travelMode(message) {
 export function mediaIntent(message) {
   const q = fold(message);
   return {
-    photo: /\b(foto\w*|image\w*|imagem|imagens|photos?|pictures?)\b/.test(q),
+    photo: /\b(fotos?|fotografias?|images?|imagem|imagens|photos?|pictures?)\b/.test(q),
     map: /\b(localiz\w*|endereco|maps?|onde fica|where is)\b/.test(q),
-    route: /\b(distanc\w*|longe|perto|proxim\w*|chegar|rota\w*|trajeto|caminho|quanto tempo|directions?|distance)\b/.test(q),
+    route: /\b(distanc\w*|longe|perto|proxim[oa]s? (?:da|do|de|a)|chegar|rotas?|trajeto|caminho|quanto tempo (?:ate|para (?:ir|chegar)|de (?:viagem|carro|bike))|directions?|distance)\b/.test(q)||q==='quanto tempo',
     between: /\bentre\b/.test(q) || /\bde\b.+\b(?:ate|para)\b/.test(q),
     forget: /\b(esqueca|esquecer|apague|remova|exclua)\b.*\b(localiz\w*|posicao)\b/.test(q),
   };
 }
 export function chooseBusinesses(message, records = []) {
   const q = fold(message);
-  const ordinal = /\b(primeir[oa]|segund[oa]|terceir[oa]|quart[oa])\b/.exec(q)?.[1];
+  const ordinal = /\b(primeir[oa]|segund[oa]|terceir[oa]|quarta|quarto (?=lugar|parceiro|estabelecimento))\b/.exec(q)?.[1] || (q==='o quarto'||q==='quarto'?'quarto':null);
   const index = ordinal ? ['primeir', 'segund', 'terceir', 'quart'].findIndex(word => ordinal.startsWith(word)) : /^\s*[1-4]\s*$/.test(message) ? Number(message) - 1 : -1;
   if (index >= 0) return records[index] ? [records[index]] : [];
   const exact = records.filter(row => q.includes(fold(row.name)));

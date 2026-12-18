@@ -80,7 +80,7 @@ function harness({ reducedMotion = false, finePointer = false } = {}) {
     },
   }, { filename: 'assistant.js' });
   return {
-    elements, greeting, chips, requests, document, clock,
+    elements, greeting, chips, requests, document, clock, window,
     open() { elements.launcher.dispatch('click'); }, close() { elements.close.dispatch('click'); },
     submit(value) { elements.input.value = value; elements.input.dispatch('input'); elements.form.dispatch('submit'); },
     async tick(ms) {
@@ -319,9 +319,26 @@ test('Artax room choice by name, ordinal or number never asks the model to gener
  }});await settle();
  const links=h.elements.messages.children[2].querySelectorAll('.assistant-booking-link');assert.equal(links.length,2);
  assert.equal(links[1].href,url+'search?start=2027-02-18&end=2027-02-20&adults=2&kids=0&pets=0&room_type_id=101');
- for(const message of ['Vila Velha Premium','2','Quero a segunda']){
+ for(const message of ['Vila Velha Premium','2','Quero a segunda','Gostei da Vila Velha Premium, quero essa']){
    h.submit(message);await settle();assert.equal(h.requests.length,2);
    const reply=h.elements.messages.children.at(-1);assert.match(reply.textContent,/Vila Rica/);assert.equal(reply.querySelector('.assistant-booking-link').href,links[1].href);
  }
  h.submit('Outra pousada');assert.equal(h.requests.length,3);
+});
+test('room previews match only the exact approved caption and preserve room choices after a photo question',async()=>{
+ const h=harness({reducedMotion:true});h.open();h.requests[0].resolve({available:true});await settle();
+ let viewed;h.window.PiriPartnerGallery={view:data=>{viewed=data},create:()=>null,logo:()=>null};
+ const url='https://pousada-vila-rica.artaxnet.com/';
+ const photos=['Piscina','Vila Boa Premium','Vila Aurora Premium'].map((caption,i)=>({caption,url:'https://example.com/'+i+'.jpg',attribution:'Acervo',reviewStatus:i===1?'pending':'approved',provider:'official_website',displayAllowed:true}));
+ const source={id:'tenant-vila',name:'Vila Rica',isPartner:true,photos,category:'hospedagem',website:url,booking:{reservationUrl:url,availabilityQueryAvailable:true,confirmationMode:'external_motor'}};
+ const rates=['Vila Aurora Premium','Vila Boa Premium'].map((roomName,i)=>({roomName,roomId:String(100+i),rateplanName:'Básica',totalCents:119600}));
+ h.submit('Quero reservar');
+ h.requests[1].resolve({reply:'Valores totais da estadia:\n1. Vila Aurora Premium\n2. Vila Boa Premium\nQual acomodação você prefere?',focusedBusinessId:source.id,sources:[source],availability:{businessId:source.id,available:true,currency:'BRL',arrival:'2027-01-11',departure:'2027-01-13',adults:2,kids:0,ages:[],checkedAt:new Date().toISOString(),expiresAt:new Date(Date.now()+60000).toISOString(),reservationUrl:url,rates}});await settle();
+ const answer=h.elements.messages.children.at(-1),buttons=answer.querySelectorAll('.assistant-room-photo');
+ assert.equal(buttons.length,1);assert.match(answer.textContent,/Encontrei 2 opções/);
+ buttons[0].dispatch('click');assert.equal(viewed.url,photos[2].url);assert.equal(viewed.photos.length,2);
+ h.submit('Pode mostrar fotos da Aurora?');
+ h.requests[2].resolve({reply:'Aqui está.',focusedBusinessId:source.id,sources:[source]});await settle();
+ h.submit('Gostei da Vila Aurora Premium, quero essa');await settle();
+ assert.equal(h.requests.length,3);assert.match(h.elements.messages.children.at(-1).querySelector('.assistant-booking-link').href,/room_type_id=100/);
 });

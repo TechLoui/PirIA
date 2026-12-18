@@ -283,10 +283,12 @@
   }
   function chooseQuotedRoom(text,focusId){
     const offer=state.roomOffer;
-    if(!offer||offer.id!==focusId)return false;
+    if(!offer||offer.id!==focusId||text.includes('?'))return false;
     const key=value=>value.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-    const choice=key(text).replace(/^(?:quero(?: reservar)?|vou ficar com|prefiro|escolho|reservar|pode ser|fico com) /,'')
-      .replace(/^(?:a|o|na|no) /,'').replace(/^(?:opcao|suite|acomodacao|numero) /,'').replace(/ por favor$/,'');
+    const choice=key(text).replace(/ (?:por favor|pfv|prf)$/,'')
+      .replace(/ (?:quero (?:reservar )?(?:essa|esta|essa mesmo|essa mesma|essa suite|essa opcao)|vou ficar com essa|pode ser essa)$/,'')
+      .replace(/^(?:eu )?(?:quero(?: reservar)?|vou ficar com|prefiro|escolho|reservar|pode ser|fico com|gostei da|gostei do) /,'')
+      .replace(/^(?:a|o|na|no) /,'').replace(/^(?:opcao|suite|acomodacao|numero) /,'').replace(/ (?:opcao|suite|acomodacao)$/,'');
     const ordinal=['primeira','segunda','terceira','quarta'].indexOf(choice);
     const index=/^[1-4]$/.test(choice)?Number(choice)-1:ordinal;
     const matching=offer.rooms.filter(room=>key(room.name)===choice||
@@ -325,6 +327,24 @@
     content.append(action);
     return source.id;
   }
+  function addRoomPhoto(row,source,room){
+    if(typeof window.PiriPartnerGallery?.view!=='function'||state.textOnly)return;
+    const key=value=>String(value||'').normalize('NFD').replace(/\p{M}/gu,'').trim().toLowerCase();
+    const photos=sourcePhotos(source);
+    const photo=photos.find(item=>key(item.caption)&&key(item.caption)===key(room.name));
+    if(!photo)return;
+    const button=node('button','assistant-room-photo'),image=node('img');
+    button.type='button';
+    button.setAttribute('aria-label','Ampliar foto de '+room.name);
+    button.setAttribute('aria-haspopup','dialog');
+    image.alt='';image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';
+    image.addEventListener('error',()=>{button.remove();row.classList.remove('has-room-photo');},{once:true});
+    image.src=https(photo.url);
+    button.append(image);
+    button.addEventListener('click',()=>window.PiriPartnerGallery.view({name:source.name,photos,url:photo.url}));
+    row.classList.add('has-room-photo');
+    row.append(button);
+  }
   function addAvailability(content,availability,sources){
     if(!availability||!Array.isArray(sources))return '';
     const source=sources.find(source=>source.id===availability.businessId),url=motorUrl(source);
@@ -353,6 +373,7 @@
         });
         state.roomOffer={id:source.id,hotel:source.name,period:date(arrival)+' a '+date(departure),rooms};
         quote.querySelectorAll('.assistant-quote-rate').forEach((row,i)=>{
+          addRoomPhoto(row,source,rooms[i]);
           const action=roomLink(rooms[i],source.id,'Escolher opção '+(i+1)+' ↗');
           action.setAttribute('aria-label','Conferir '+rooms[i].name+' no Artax');
           row.append(action);
@@ -384,7 +405,7 @@
     gallery.addEventListener('toggle',()=>{media.classList.toggle('is-expanded',gallery.open);if(!gallery.open||built)return;built=true;photos.forEach((photo,index)=>{const button=node('button','assistant-place-thumb');button.type='button';button.dataset.photoIndex=String(index);button.setAttribute('aria-label','Ver foto '+(index+1)+' de '+source.name);button.setAttribute('aria-pressed',String(index===0));const thumb=node('img','');thumb.alt='';thumb.loading='lazy';thumb.decoding='async';thumb.referrerPolicy='no-referrer';thumb.src=https(photo.url);button.append(thumb);button.addEventListener('click',()=>select(index));strip.append(button);});});
     image.addEventListener('error',()=>{media.hidden=true;},{once:true});gallery.append(summary,strip,zoom);select(0);return {media,gallery};
   }
-  function addSources(content, sources,quotedId='') {
+  function addSources(content, sources,quotedId='',message='') {
     if (!Array.isArray(sources)) return;
     const container=node('div','assistant-sources');let count=0;const seen=new Set();
     const sorted=[...sources].sort((a,b)=>Number(b?.isPartner===true)-Number(a?.isPartner===true));
@@ -394,7 +415,10 @@
       if(quoted || seen.has(source.id))continue;
       seen.add(source.id);
       const card=node('article','assistant-place-card'+(source.isPartner===true?' is-partner':''));
-      const gallery=addSourceGallery(card,source,photos);
+      const visual=/\b(fotos?|imagens?|imagem|fotografias?|como (?:e|sao)|mostr[ae]|piscina|cafe da manha|quartos?|suites?|acomodacoes|trilhas?|cachoeiras?)\b/.test(message.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase());
+      const repeat=state.lastCard===source.id&&sources.length===1;
+      const gallery=state.textOnly||repeat&&!visual?null:addSourceGallery(card,source,photos);
+      if(sources.length===1)state.lastCard=source.id;
       const link=node('button','assistant-source'),panel=node('div','assistant-local-panel');
       const name=source.name.slice(0,160);
       link.type='button';
@@ -411,10 +435,10 @@
       const actions=node('div','assistant-local-actions');
       const prompts = [['Sobre o lugar','O que preciso saber sobre '+name+'?']];
       if(sources.length>1)prompts.unshift(['Como chegar','Como chego em '+name+'?']);
-      if(photos.length && gallery?.media?.querySelector('.pg-open')){
+      if(!state.textOnly&&photos.length && (gallery?.media?.querySelector('.pg-open')||window.PiriPartnerGallery?.view)){
         const view=node('button','','Ver fotos');
         view.type='button';
-        view.addEventListener('click',()=>gallery.media.querySelector('.pg-open').click());
+        view.addEventListener('click',()=>window.PiriPartnerGallery?.view?window.PiriPartnerGallery.view({name,photos,url:photos[0].url}):gallery.media.querySelector('.pg-open').click());
         actions.append(view);
       }
       for(const [text,request] of prompts){
@@ -481,7 +505,10 @@
     if (!message) { input.focus(); return; }
     if (message.length > state.maxChars) { setNotice('Escreva uma mensagem com até ' + state.maxChars + ' caracteres.', 'message'); return; }
     if(!discoverPartners&&chooseQuotedRoom(message,focusId))return true;
-    state.roomOffer=null;
+    const question=message.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
+    if(/\b(sem (?:as )?(?:fotos?|imagens|imagem)|so (?:por )?texto|apenas texto|nao (?:me )?(?:quero|mande|envie|manda|envia)(?: mais)? (?:fotos?|imagens|imagem))\b/.test(question))state.textOnly=true;
+    else if(/\b(fotos?|imagens|imagem)\b/.test(question))state.textOnly=false;
+    if(discoverPartners||focusId!==state.roomOffer?.id||!/\b(fotos?|imagem|imagens|piscina|cafe da manha|wifi|estacionamento|banheira)\b/.test(question)||/\d|reserv|datas?|hospedes?|adultos?|criancas?|entrada|saida|alterar|trocar|mudar/.test(question))state.roomOffer=null;
     // A fast first submission does not wait for, or race with, the welcome.
     finishIntroduction();
     state.busy = true;
@@ -535,6 +562,13 @@
       typing.hidden=true;
       state.writing=true;
       const visible = presentation(reply);
+      const quote=data.availability;
+      const quoteSource=visibleSources?.find(source=>source.id===quote?.businessId);
+      if(quoteSource?.isPartner&&quote?.available&&quote.rates?.length&&quote.reservationUrl===motorUrl(quoteSource)&&
+          artaxStayUrl(quoteSource,quote)&&!quoteSource.booking.testOnly&&reply.includes('Valores totais da estadia:')&&
+          reply.endsWith('Qual acomodação você prefere?')&&quote.rates.every(rate=>reply.includes(rate.roomName))){
+        visible.text='Encontrei '+(quote.rates.length===1?'uma opção':quote.rates.length+' opções')+' para sua estadia. Qual você prefere?';
+      }
       const answer = bubble('assistant', visible.text);
       if(dialog.open && window.PiriaText && !reducedMotion){
         const controller = new AbortController();
@@ -560,7 +594,9 @@
       const searchOnly=!data.availability&&handoff?.availabilityConfirmed===false&&visibleSources?.length===1&&
         handoff.businessId===data.focusedBusinessId&&addStaySearch(answer.content,visibleSources[0],handoff);
       const quotedId=searchOnly || addAvailability(answer.content,data.availability,visibleSources) || window.PiriturExperiences?.renderQuote(data.experienceQuote, answer.content) || '';
-      addSources(answer.content, visibleSources,quotedId);
+      if(state.roomOffer&&state.roomOffer.id!==state.focusBusinessId)state.roomOffer=null;
+      if(visibleSources?.length!==1)state.lastCard='';
+      addSources(answer.content, visibleSources,quotedId,message);
       if(answer.content.querySelector('.assistant-place-card')||quotedId)responseAnchor=answer.article;
       for(const source of (visibleSources || [])) if(window.PiriturExperiences?.candidate(source)) {
         const experiences=node('details','assistant-experiences'),summary=node('summary','','Escolher experiências e consultar vagas');

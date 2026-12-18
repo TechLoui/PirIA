@@ -6,6 +6,7 @@ import {tripReply,walkWithoutCafe} from './piri-trip.js';
 import {municipalReply} from './municipal-guide.js';
 import {referralCommand} from './partner-referrals.js';
 import {fold} from './city-navigation.js';
+import {photoRequest,photoSelection,refusesPhotos} from './city-photos.js';
 import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerSignupText} from './partner-offer.js';
 import {partnerBookingHook} from './partner-booking-hook.js';
 import {dayWorkReply} from './day-work-chat.js';
@@ -276,6 +277,13 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
         try { const budgetTime = remaining(); reservation = await deadline(Promise.resolve().then(() => budget.reserve({ day: new Date(now()).toISOString().slice(0, 10), limit: dailyLimit, requestId: input.requestId })), Math.min(10000, budgetTime), budgetTime <= 10000 ? 'CHAT_TIMEOUT' : 'CHAT_BUDGET_UNAVAILABLE', 'O atendimento está temporariamente indisponível. Tente novamente em instantes.', controller); } catch (error) { if (controller.signal.aborted || performance.now() >= endsAt || error?.code === 'CHAT_TIMEOUT') throw fail(503, 'CHAT_TIMEOUT', 'A PirIA demorou para responder. Tente novamente em instantes.'); throw unavailable(); }
         remaining();
         if (!reservation?.allowed) { if (reservation?.duplicate) throw fail(409, 'CHAT_DUPLICATE', 'Esta mensagem já foi enviada. Aguarde a resposta ou envie uma nova mensagem.'); throw fail(429, 'CHAT_DAILY_LIMIT', 'O limite diário de consultas foi atingido. Tente novamente amanhã.'); }
+        const album=selected.find(place=>place.id===focusedBusinessId);
+        if(album && photoRequest(input.message) && !/\b(?:como chegar|rota|distancia|onde|endereco|maps|localizacao|valor\w*|preco\w*|quanto|qual|quais|horario\w*|reserv\w*|data\w*|disponib\w*|aceita|oferece|pode levar|politica|custa|cancel\w*|permite|tirar|fazer|fotografo)\b/.test(fold(input.message))){
+          const {relevant,subject}=photoSelection(album,input.message);
+          const reply=relevant.length?'Aqui '+(relevant.length===1?'está uma foto':'estão as fotos')+' de '+album.name+'.':
+            subject?'Ainda não tenho uma foto desse detalhe de '+album.name+'. Quer ver outras fotos do lugar?':'Ainda não tenho fotos autorizadas de '+album.name+'.';
+          return {reply,sources:[structuredClone(album)],provider:'deepseek'};
+        }
         if(canResearch&&(!knowledgeFacts.length||knowledge.needsResearch?.({query:cityIntent.query,facts:knowledgeFacts})))await researchOnce();
         if(canResearch&&researchResult&&!knowledgeFacts.length){
           return {reply:researchGap(cityIntent.query,researchResult.status),sources:[],provider:'deepseek',research:{status:researchResult.status,elapsedMs:researchEvent?.elapsedMs||0,references:0}};
@@ -456,6 +464,13 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
       };
       try {
         const result=await deadline(execute(), remaining(), 'CHAT_TIMEOUT', 'A PirIA demorou para responder. Tente novamente em instantes.', controller);
+        for(const source of result.sources||[]){
+          if(refusesPhotos(input.message)){source.photos=[];continue;}
+          if(source.id!==focusedBusinessId||!source.photos?.length)continue;
+          const {photos,relevant,matched,subject}=photoSelection(source,input.message);
+          if(photoRequest(input.message)&&subject&&!matched)source.photos=[];
+          else if(matched)source.photos=[...relevant,...photos.filter(p=>!relevant.includes(p))];
+        }
         return{...result,...(result.research?{research:{...result.research,answeredInMs:Math.max(0,Math.round(performance.now()-(endsAt-timeout)))}}:{}),focusedBusinessId:result.sources?.some(source=>source.id===focusedBusinessId)?focusedBusinessId:null};
       } finally { active--; }
     },

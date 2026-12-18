@@ -69,5 +69,12 @@
     const raw=source?.logo,url=https(raw?.url);if(!url)return null;const u=new URL(url),match=u.pathname.match(/^\/painel\/api\/piria\/branding\/([A-Za-z0-9_-]{1,128})\/([a-f0-9-]{36})$/);if(!['https://piritur.com.br','https://www.piritur.com.br',location.origin].includes(u.origin)||!match||u.search||u.hash||source.id?.startsWith('tenant-')&&source.id.slice(7)!==match[1])return null;
     const badge=el('span','pg-logo'+(raw.displayTone==='dark'?' is-dark':'')),image=el('img');image.src=url;image.alt='Logo de '+source.name;image.loading='lazy';image.decoding='async';image.referrerPolicy='no-referrer';image.addEventListener('error',()=>badge.remove(),{once:true});badge.append(image);return badge;
   }
-  window.PiriPartnerGallery={create,logo};
+  // A room offer can open the same viewer without mounting a second carousel.
+  function view({name,photos,url}){
+    const approved=(Array.isArray(photos)?photos:[]).filter(p=>p?.provider==='official_website'&&p.reviewStatus==='approved'&&p.displayAllowed===true&&https(p.url)&&typeof p.attribution==='string'&&p.attribution.trim()).slice(0,12);
+    const index=approved.findIndex(p=>p.url===url);
+    if(index<0)return;
+    openViewer({name:String(name||'').slice(0,160),photos:approved},index);
+  }
+  window.PiriPartnerGallery={create,logo,view};
 })();
