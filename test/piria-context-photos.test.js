@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCityWhatsApp} from '../src/nagabot/city-whatsapp.js';
-import {photoSelection,photoRequest,shouldIllustrate} from '../src/nagabot/city-photos.js';
+import {photoSelection,photoRequest,photoCaption,shouldIllustrate} from '../src/nagabot/city-photos.js';
 import {mediaIntent,chooseBusinesses} from '../src/nagabot/city-navigation.js';
 const images=['Piscina e áreas externas','Vila Aurora Premium','Vila Boa Premium','Café da manhã','Vila Luna Master'].map((caption,i)=>({
   caption,url:'https://piritur.com.br/painel/api/piria/media/vila/'+i,provider:'official_website',displayAllowed:true,reviewStatus:'approved',attribution:'Acervo Vila Rica · Artax · https://example.org/raw.jpg'
@@ -29,6 +29,8 @@ test('foto do quarto fica na pousada, próxima foto não procura uma rota e fot�
   assert.equal(photoSelection(inn,'Foto do quarto').relevant[0].caption,'Vila Aurora Premium');
   assert.equal(photoSelection(inn,'Quero foto da Luna').relevant[0].caption,'Vila Luna Master');
   assert.deepEqual(photoSelection(inn,'Foto da banheira').relevant,[]);
+  assert.deepEqual(photoSelection(inn,'Foto da banheira da Luna Master').relevant,[]);
+  assert.equal(photoCaption(inn,{...images[3],caption:'Vila Rica · café da manhã',attribution:'Fonte: Vila Rica'}),'Pousada Vila Rica · café da manhã\nFonte: Vila Rica');
   for(const text of ['Quanto custa a piscina?', 'quero reservar', 'qual o horário do café da manhã?', 'Tem vaga?', 'só texto','Como chegar?']){
     assert.equal(shouldIllustrate(inn,text,'Sim.'),false,text);
   }

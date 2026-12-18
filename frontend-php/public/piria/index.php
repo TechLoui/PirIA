@@ -81,9 +81,9 @@ function mark(): string {
   <link rel="stylesheet" href="assets/assistant.css?v=fotos-4">
   <link rel="stylesheet" href="assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
-  <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=gallery-20261215">
+  <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=galeria-5">
   <link rel="stylesheet" href="assets/guia.css?v=1">
-  <script defer src="/assets/piritur/partner-gallery.js?v=fotos-4"></script>
+  <script defer src="/assets/piritur/partner-gallery.js?v=galeria-5"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>
   <script defer src="/assets/piritur/experiences.js?v=viewport-20261215"></script>

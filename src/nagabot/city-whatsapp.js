@@ -333,7 +333,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
           if (!result.projectTopic) state = { ...state, sources,focusedBusinessId,availability:result.availability?.businessId===focusedBusinessId?result.availability:state.focusedBusinessId===focusedBusinessId&&!changedStay?state.availability:undefined,pending: undefined, choiceIntent: undefined };
           if (!result.projectTopic && (intent.photo || intent.map || intent.route)) {
             selected = chooseBusinesses(message, await refresh(sources));
-            if(selected.length&&intent.photo&&!intent.map&&!intent.route&&/^Aqui (?:está uma foto|estão as fotos) de |^Ainda não tenho (?:uma foto desse detalhe|fotos autorizadas)/i.test(reply))mediaOnly=true;
+            if(selected.length&&intent.photo&&!intent.map&&!intent.route&&/^Aqui (?:está uma foto|estão as fotos) d[aeo] |^Ainda não tenho (?:uma foto desse detalhe|fotos autorizadas)/i.test(reply))mediaOnly=true;
             if (!selected.length && sources.length) { state.choiceIntent = intent; state.choiceMode = mode; reply += '\n\nQual desses lugares você quer ver? Diga o nome ou “primeiro”, “segundo”…'; }
           }else if(!result.projectTopic&&!state.textOnly&&!result.availability&&!result.bookingHandoff&&!result.experienceQuote&&sources.length===1&&
             sources[0].id===focusedBusinessId&&sources[0].photos?.length&&shouldIllustrate(sources[0],message,reply)){

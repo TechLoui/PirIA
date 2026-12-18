@@ -5,3 +5,18 @@ body:has(.pg-viewer[open]){overflow:hidden}.pg-viewer{position:fixed;inset:0;wid
 @media(prefers-reduced-motion:reduce){.pg-image{transition:none}}
 .pg-detail{border-radius:24px 24px 0 0;border-top:0}.pg-detail .pg-open{aspect-ratio:2.15}.pg-detail .pg-thumb{width:76px;height:54px}@media(max-width:600px){.pg-detail .pg-open{aspect-ratio:1.3}}
 .pg-card-identity{display:flex;align-items:center;gap:12px;margin-bottom:14px}.pg-card-identity>div{min-width:0}.pg-card-identity h3{margin:4px 0 0;overflow-wrap:anywhere}.search-results .place-card.is-partner{border-color:#c6a158;background:#fffdf5;box-shadow:0 10px 26px #805f2318}.search-results .place-card>.pg-gallery{margin:15px 0}.search-results .place-card>.place-partner-label{margin:0 0 4px}
+.pg-viewer-stage{overflow:hidden;isolation:isolate}
+.pg-viewer-background{position:absolute;inset:-10%;width:120%;height:120%;max-width:none;object-fit:cover;filter:blur(32px) saturate(.72);opacity:.48;pointer-events:none;z-index:-1}
+.pg-viewer-image{position:relative;min-height:0;min-width:0}
+.pg-viewer-caption .pg-source{color:inherit;display:inline-block;text-underline-offset:3px;margin-left:.6em;font-weight:700}
+.pg-viewer.is-piria{background:#fff;color:#0a2e71;border-color:#ccddff}
+.pg-viewer.is-piria::backdrop{background:#051642ce}
+.pg-viewer.is-piria .pg-viewer-top{border-color:#dfebff}
+.pg-viewer.is-piria :is(.pg-viewer-name,.pg-viewer-close,.pg-viewer-arrow){color:#102e67}
+.pg-viewer.is-piria :is(.pg-viewer-count,.pg-viewer-kicker,.pg-source){color:#064dcb}
+.pg-viewer.is-piria :is(.pg-viewer-close,.pg-viewer-arrow){background:#ffffffeb;border-color:#dbe6fa}
+.pg-viewer.is-piria .pg-viewer-footer{background:#f8fbff}
+.pg-viewer.is-piria .pg-viewer-caption{color:#415985;font-size:12px;max-height:58px}
+.pg-viewer.is-piria .pg-viewer-stage{background:#0c1932}
+.pg-viewer.is-piria .pg-thumb[aria-pressed=true]{outline:2px solid #1461e4;outline-offset:0}
+@media(max-width:600px){.pg-viewer.is-piria{height:min(100dvh - 12px, 143vw + 150px)}.pg-viewer.is-piria .pg-viewer-footer{padding:12px 15px 8px}}

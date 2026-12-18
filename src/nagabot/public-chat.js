@@ -280,8 +280,9 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
         const album=selected.find(place=>place.id===focusedBusinessId);
         if(album && photoRequest(input.message) && !/\b(?:como chegar|rota|distancia|onde|endereco|maps|localizacao|valor\w*|preco\w*|quanto|qual|quais|horario\w*|reserv\w*|data\w*|disponib\w*|aceita|oferece|pode levar|politica|custa|cancel\w*|permite|tirar|fazer|fotografo)\b/.test(fold(input.message))){
           const {relevant,subject}=photoSelection(album,input.message);
-          const reply=relevant.length?'Aqui '+(relevant.length===1?'está uma foto':'estão as fotos')+' de '+album.name+'.':
-            subject?'Ainda não tenho uma foto desse detalhe de '+album.name+'. Quer ver outras fotos do lugar?':'Ainda não tenho fotos autorizadas de '+album.name+'.';
+          const place=(/^pousada |^fazenda |^cachoeira /i.test(album.name)?'da ':/^hotel |^restaurante |^parque /i.test(album.name)?'do ':'de ')+album.name;
+          const reply=relevant.length?'Aqui '+(relevant.length===1?'está uma foto':'estão as fotos')+' '+place+'.':
+            subject?'Ainda não tenho uma foto desse detalhe. Quer ver outras fotos '+place+'?':'Ainda não tenho fotos autorizadas '+place+'.';
           return {reply,sources:[structuredClone(album)],provider:'deepseek'};
         }
         if(canResearch&&(!knowledgeFacts.length||knowledge.needsResearch?.({query:cityIntent.query,facts:knowledgeFacts})))await researchOnce();

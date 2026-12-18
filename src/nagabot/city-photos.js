@@ -42,6 +42,10 @@ export function photoSelection(business,message) {
     return {photo,score:specific?4:grade?3:wanted?2:0};
   });
   const best = Math.max(0,...matches.map(x=>x.score));
+  if(subject&&subject!=='room'&&best>=3){
+    const specific=matches.filter(x=>x.score===best&&groups[subject].test(fold(x.photo.caption))).map(x=>x.photo);
+    return {photos,relevant:specific,subject,matched:specific.length>0};
+  }
   const relevant = matches.filter(x=>x.score===best && (best>0||!subject)).map(x=>x.photo);
   return {photos,relevant,subject:best>=3?'room':subject,matched:best>0};
 }
@@ -58,7 +62,10 @@ export function photoCaption(business,photo) {
   const internal = /^https:\/\/(?:www\.)?piritur\.com\.br\/painel\/api\/piria\/media\//.test(photo.url);
   const credit=internal?photo.attribution.replace(/\s*·\s*https:\/\/\S+$/,'').trim():photo.attribution;
   const caption=photo.caption?.trim()||business.name;
-  const title=fold(caption).includes(fold(business.name))?caption:business.name+' · '+caption;
+  const short=fold(business.name).replace(/^(?:pousada|hotel|restaurante) /,'');
+  const title=fold(caption).includes(fold(business.name))?caption:
+    fold(caption.split('·')[0])===short?[business.name,caption.split('·').slice(1).join('·').trim()].filter(Boolean).join(' · '):business.name+' · '+caption;
   const site=!internal&&photo.sourceUrl&&photo.sourceUrl!==photo.url&&/^https:\/\/[^\s@]+$/.test(photo.sourceUrl)?'\nFonte: '+photo.sourceUrl:'';
-  return title+'\nFoto: '+(credit||photo.attribution)+site;
+  const attribution=credit||photo.attribution;
+  return title+'\n'+(/^(?:foto|fonte|cr[eé]ditos?)\s*:/i.test(attribution)?'':'Foto: ')+attribution+site;
 }
