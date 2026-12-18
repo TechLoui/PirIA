@@ -57,7 +57,8 @@ function answerText(result,message='',previousSources=[]) {
     const request=fold(message),repeated=previousSources.some(previous=>previous.id===row.id),wantsBooking=/\b(reserv|disponib|vaga|tarifa|pagamento)/.test(request)||!!result.availability||!!result.experienceQuote,wantsInstagram=/\binstagram\b/.test(request),wantsSite=/\b(site|link|contato)\b/.test(request);
     // One useful channel per business. Follow-up replies do not repeat a whole
     // directory of links; maps and photos are sent on an explicit request.
-    const channel=wantsInstagram&&safeUrl(row.instagram)?`Instagram: ${safeUrl(row.instagram)}`:booking&&(wantsBooking||result.bookingHandoff||!repeated)?`Reservar: ${booking}`:(wantsSite||!repeated&&!artaxHost)&&safeUrl(row.website)?`Site: ${safeUrl(row.website)}`:'';
+    const bookingLabel=artaxHost?'Conferir datas':'Reservar';
+    const channel=wantsInstagram&&safeUrl(row.instagram)?`Instagram: ${safeUrl(row.instagram)}`:booking&&(wantsBooking||result.bookingHandoff||!repeated)?`${bookingLabel}: ${booking}`:(wantsSite||!repeated&&!artaxHost)&&safeUrl(row.website)?`Site: ${safeUrl(row.website)}`:'';
     const channels=channel?[channel]:[];
     if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
   }

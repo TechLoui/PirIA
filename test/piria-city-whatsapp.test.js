@@ -155,6 +155,18 @@ test('newer visitor messages suppress obsolete answers and preserve the collecte
  }finally{f.adapter.close();}
 });
 
+test('Artax sem tarifas oferece conferir as datas da pousada sem anunciar uma reserva',async()=>{
+ const source={id:'tenant-vila',name:'Pousada Vila Rica',category:'hospedagem',isPartner:true,booking:{confirmationMode:'external_motor',reservationUrl:'https://pousada-vila-rica.artaxnet.com/'}};
+ const availability={businessId:source.id,provider:'artax',readOnly:true,currency:'BRL',arrival:'2027-03-19',departure:'2027-03-21',adults:2,kids:0,ages:[],available:false,rates:[]};
+ const f=fixture({publicChat:{chat:async()=>({reply:'Não encontrei tarifas.',sources:[source],focusedBusinessId:source.id,availability})}});
+ try{
+   await f.adapter.receive(event('empty','Quero reservar a Vila Rica'));
+   assert.equal(f.sends.length,1);
+   assert.match(f.sends[0].text,/Conferir datas: https:\/\/pousada-vila-rica\.artaxnet\.com\/search\?start=2027-03-19&end=2027-03-21&adults=2/);
+   assert.doesNotMatch(f.sends[0].text,/Reservar:|room_type_id/);
+ }finally{f.adapter.close();}
+});
+
 test('Artax links wait for the room choice and carry only the focused property, real category, dates and party',async()=>{
  const source={id:'tenant-vila',name:'Pousada Vila Rica',category:'hospedagem',isPartner:true,website:'https://pousada-vila-rica.artaxnet.com/',booking:{confirmationMode:'external_motor',reservationUrl:'https://pousada-vila-rica.artaxnet.com/'}},quote={businessId:source.id,provider:'artax',readOnly:true,currency:'BRL',arrival:'2027-01-18',departure:'2027-01-20',adults:2,kids:0,ages:[],nights:2,available:true,rates:[{roomId:'7033',roomName:'Vila Aurora Premium',totalCents:103600},{roomId:'7038',roomName:'Vila Pireneus Master',totalCents:125600}]};
  const f=fixture({publicChat:{chat:async input=>{f.calls.push(input);return{reply:f.calls.length===1?'Qual acomodação você prefere?':'O café vai até as 11h.',sources:[source],focusedBusinessId:source.id,...(f.calls.length===1?{availability:quote}:{})};}}});
