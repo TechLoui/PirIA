@@ -1,4 +1,4 @@
-import {partnerPricingText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
+import {partnerEnrollmentIntent,partnerPricingText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
 import {fold} from './city-navigation.js';
 
 // Public product explanations. These are not merchant answers, booking requests,
@@ -34,6 +34,7 @@ const info = /\b(?:quem (?:e|sao)|o que (?:e|faz|oferece|fazem|voce|voces|a piri
 const selling = /\b(?:aumentar|divulgar|receber mais|atrair|captar|conseguir mais|vender mais|mais clientes|mais reservas|me ajudar|me ajuda|beneficios?|vantagens?)\b/;
 export function projectGuide(message,history=[],options={}) {
   const t = fold(message);
+  if(partnerEnrollmentIntent(message)&&/\bintegrar (?:o |a )?(?:meu|minha)\b/.test(t))return null;
   if (!t || t.length>500 || /^(?:nao quero|cancelar|parar|sair|corrigir)\b/.test(t)) return null;
   const previous=history.at(-1);
   const prior=previous?.role==='assistant' && Object.entries(answers).find(([,value])=>previous.content===value || previous.content===intro+' '+value)?.[0];

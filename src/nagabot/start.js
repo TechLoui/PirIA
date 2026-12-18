@@ -45,7 +45,7 @@ const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const callbackReady = typeof env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY === 'string' && env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY.length >= 8;
 const boletoAdapter = createConfiguredIpagBoletoAdapter({ env: callbackReady ? env : { ...env, PIRIA_IPAG_BOLETO_CALLBACK_URL: '' }, demo });
 let cityWhatsApp, partners, merchantSales, enrollment, dailyWork;
-const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async event => { const daily=await dailyWork?.receive(event);if(daily?.handled)return;const commercial=await merchantSales?.receive(event);if(commercial?.handled)return;const signup=await enrollment?.receive(event);if(signup?.handled)return;const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event); } });
+const whatsapp = createPlatformWhatsApp({ repository, vault, enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async (event,isLive) => { const daily=await dailyWork?.receive(event);if(daily?.handled)return;const commercial=await merchantSales?.receive(event);if(commercial?.handled)return;const signup=await enrollment?.receive(event);if(signup?.handled)return;const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event,isLive); } });
 const tenantMediaStorage = await createConfiguredTenantMediaStorage({ env, demo, app: firebase?.app });
 const tenantPms = createTenantPmsService({ repository, vault, adapters });
 const tenantAI = createTenantAi({ repository, pms: tenantPms, env: demo ? {} : env });
@@ -61,7 +61,7 @@ const cityPermissions = { ...ambassadors, isAuthorizedPhone: async phone => awai
 const trips=demo?null:createTripStore({db:firebase?.db,key:env.NAGABOT_ENCRYPTION_KEY,vault});
 const tripCleanup=trips?setInterval(()=>void trips.purge().catch(()=>{}),3600000):null;
 tripCleanup?.unref();
-cityWhatsApp = createCityWhatsApp({ trips, localRoutes:true, ambassadors: cityPermissions, publicChat, getBusiness: id => catalogue.getPublic(id), loadPhoto: createCityPhotoLoader(), routes: createConfiguredCityRoutes({ env, demo, db: firebase?.db }),typing:payload=>whatsapp.typing(payload), sendText: payload => whatsapp.sendText(payload), sendImage: payload => whatsapp.sendImage(payload), sendLocation: payload => whatsapp.sendLocation(payload), enabled: !demo && env.PIRIA_WHATSAPP_ASSISTANT_ENABLED === 'true', pilotOnly: env.PIRIA_WHATSAPP_PILOT_ONLY !== 'false' });
+cityWhatsApp = createCityWhatsApp({ settleMs:700, trips, localRoutes:true, ambassadors: cityPermissions, publicChat, getBusiness: id => catalogue.getPublic(id), loadPhoto: createCityPhotoLoader(), routes: createConfiguredCityRoutes({ env, demo, db: firebase?.db }),typing:payload=>whatsapp.typing(payload), sendText: payload => whatsapp.sendText(payload), sendImage: payload => whatsapp.sendImage(payload), sendLocation: payload => whatsapp.sendLocation(payload), enabled: !demo && env.PIRIA_WHATSAPP_ASSISTANT_ENABLED === 'true', pilotOnly: env.PIRIA_WHATSAPP_PILOT_ONLY !== 'false' });
 const server = app.listen(port, host, () => {
   console.log(`PirIA: ${publicUrl}`);
   console.log(demo ? 'Modo local: dados em memória, sem vendas ou envios reais.' : 'PiriTur: cadastro, financeiro e comunicação no namespace privado nagabot/main.');

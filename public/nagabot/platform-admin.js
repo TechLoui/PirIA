@@ -155,6 +155,11 @@
             metric('Cotações com vagas',count(q.quotes),'Consultas com disponibilidade, sem contar como vendas','pa-metric-positive',glyph('calendar')),
             metric('Tempo médio',seconds,count(q.errors)+' falhas · '+count(q.fallback)+' tentativas com o modelo rápido'),
             metric('Respostas corrigidas',count(q.guarded),count(q.unconfirmed)+' respostas com ressalva de confirmação','pa-metric-warm')),
+          element('div',{class:'pa-metrics pa-quality'},
+            metric('Parcerias',count(q.partnerQuestions||0),count(q.referrals||0)+' pedidos de indicação'),
+            metric('Diárias',count(q.jobs||0),'Perguntas no chat público'),
+            metric('Pesquisa na cidade',count(q.research||0),count(q.noEvidence||0)+' sem referência retornada'),
+            metric('Etapas de reserva',count(q.bookingSteps||0),count(q.handoffs||0)+' encaminhamentos para finalizar')),
           element('div',{class:'pa-scope-summary'},element('span',{},'Chamadas ao modelo'),element('span',{},'Flash · '+count(q.flash)),element('span',{},'Flash com raciocínio · '+count(q.reasoning)),element('span',{},'Pro · '+count(q.pro)+' respostas de '+count(q.proClaims)+' tentativas (limite '+count(q.proLimit)+')'),element('span',{},count(q.tokens)+' tokens'))));
       }
       children.push(clientsTable(data, act, page === 'relatorios'));

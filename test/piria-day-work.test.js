@@ -244,3 +244,29 @@ test('no broken identity links before the public form is deployed',async()=>{
  await returnCode(f,sent,receive);
  assert.equal((await service.ownProfile(worker)).profile?.active,true);
 });
+
+test('public chat lists a real matching shift and links to the correct job without asking for a document',async()=>{
+ const f=await fixture();const {job}=await f.service.saveJob({actorUid:'owner'},'a',terms);
+ const chat=createConfiguredPublicChat({dayWork:f.service,demo:true,env:{}});
+ const r=await chat.chat({message:'Tem vaga de limpeza no Centro?'});
+ assert.match(r.reply,/Empresa a.*Limpeza.*150,00/s);
+ assert.ok(decodeURIComponent(r.reply).includes('CANDIDATAR '+job.id));
+ assert.ok(r.reply.includes('?role=limpeza&area=centro#vagas'));
+ assert.ok(!r.reply.includes(owner));assert.doesNotMatch(r.reply,/CPF|CNPJ/i);
+ assert.match((await chat.chat({message:'Vagas de cozinha'})).reply,/Não encontrei/);
+ const sent=[];
+ const wa=createDayWorkWhatsApp({...f,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}});
+ await wa.receive({id:'view-only',text:'Vagas de limpeza',phone:worker,jid:worker+'@s.whatsapp.net'});
+ assert.ok(sent[0].text.includes(job.id));assert.equal((await f.service.ownProfile(worker)).profile,null);
+ await wa.receive({id:'start',text:'CANDIDATAR '+job.id,phone:worker,jid:worker+'@s.whatsapp.net'});
+ assert.match(sent.at(-1).text,/perfil|nome/i);assert.equal((await f.service.workspace('owner','a')).jobs[0].applications.length,0);
+});
+test('employer readiness is scoped to the tenant and discloses no document or phone',async()=>{
+ const f=await fixture();
+ await assert.rejects(f.service.readiness('other','a'),{code:'tenant_access_denied'});
+ const before=await f.service.readiness('owner','a');
+ assert.ok(before.document&&before.active&&before.partnership&&before.published&&before.trialEndsAt);
+ assert.doesNotMatch(JSON.stringify(before),/529982|sealed|phone|@/);
+ await f.crm.saveAdmin('root','a',{document:''});
+ assert.equal((await f.service.readiness('owner','a')).document,false);
+});

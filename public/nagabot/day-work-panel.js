@@ -54,13 +54,47 @@
   function card(job){return el('article',{class:'card dw-job'},el('div',{class:'card-heading'},el('span',{class:'eyebrow'},job.businessName),el('span',{class:'tag '+(job.status==='open'&&!job.expired?'green':'')},job.expired?'Data passada':statuses[job.status])),el('h2',{},roles[job.role]),el('p',{class:'dw-pay'},money(job.amountCents),el('small',{},' por pessoa')),el('p',{},date(job.date)+' · '+job.startTime+'–'+job.endTime),el('p',{},areas[job.area]+' · '+job.location),el('p',{},job.description),job.hasInterview?el('span',{class:'tag'},'Entrevista pela PirIA'):null,el('p',{class:'field-note'},job.remaining+' vaga(s) restante(s) · '+job.applications.length+' candidatura(s)'),el('div',{class:'integration-actions'},button('Ver candidatos',()=>applicants(job),'primary'),...(['open','full'].includes(job.status)?[button('Encerrar',()=>confirmAction(job,'close')),button('Cancelar vaga',()=>confirmAction(job,'cancel'))]:[])));}
   function confirmAction(job,action){const body=el('div',{},el('p',{},action==='cancel'?'Cancelar esta oportunidade? Ela deixará de receber candidaturas e aparecerá como cancelada para os interessados.':'Encerrar as candidaturas desta vaga? O histórico será preservado.'),button('Confirmar',e=>act(job,action,null,e.currentTarget),'primary'));dialog.open(action==='cancel'?'Cancelar vaga':'Encerrar vaga',body,'DIÁRIAS');}
   async function load(append=false){if(loading||!live())return;loading=true;notice.hidden=true;try{const data=await api((view==='profiles'?'/admin/day-work/profiles':(tenantId?'/tenants/'+encodeURIComponent(tenantId):'/admin')+'/day-work')+(cursor?'?cursor='+encodeURIComponent(cursor):''));if(!live())return;if(!append)list.replaceChildren();if(view==='profiles'){for(const p of data.profiles||[])list.append(el('article',{class:'card dw-job'},el('div',{class:'card-heading'},el('h2',{},p.name),el('span',{class:'tag '+(p.active?'green':'')},p.active?'Ativo':'Pausado')),el('p',{},p.roles.map(r=>roles[r]).join(' · ')),el('p',{},p.experience),el('p',{class:'field-note'},'Dias: '+p.weekdays.map(d=>['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'][d]).join(', ')+' · '+p.shifts.join(', ')),el('p',{class:'field-note'},'Regiões: '+p.areas.map(a=>areas[a]).join(', ')),el('p',{class:'field-note'},p.phoneMasked)));}else for(const job of data.jobs||[])list.append(card(job));if(!list.childElementCount)list.append(el('div',{class:'card dw-empty'},el('h2',{},view==='profiles'?'Diaristas que chegam pela PirIA.':'Sua próxima ajuda começa aqui.'),el('p',{},view==='profiles'?'Ainda não há perfis nesta página. O cadastro é feito por etapas no WhatsApp da PirIA.':'Abra a primeira vaga com as atividades, a data e o valor oferecido. Os profissionais podem se candidatar pela PirIA.')));nextCursor=data.nextCursor;more.textContent=view==='profiles'?'Carregar mais diaristas':'Carregar mais vagas';more.hidden=!nextCursor;}catch(e){if(live()){notice.textContent=e.message;notice.hidden=false;}}finally{loading=false;}}
-  function editor(){
+  function missing(config){
+    return [
+      !config.active&&'Reative a conta da empresa.',
+      !config.partnership&&'Ative a parceria ou o período de teste.',
+      !config.published&&'Peça a publicação da ficha da empresa.',
+      !config.document&&(isSuper?'Preencha o CPF ou CNPJ da empresa no CRM.':'Solicite à equipe do PiriTur a conferência do CPF ou CNPJ no cadastro da empresa.')
+    ].filter(Boolean);
+  }
+  const readiness=id=>api('/tenants/'+encodeURIComponent(id)+'/day-work/readiness');
+  async function editor(){
+   if(tenantId){
+    try{
+      const config=await readiness(tenantId);
+      if(!live())return;
+      if(config?.active!==undefined&&missing(config).length){
+        notice.textContent='Antes de abrir uma vaga, confira o cadastro. '+missing(config).join(' ');
+        notice.hidden=false;
+        return;
+      }
+    }catch{ /* The publish transaction always rechecks the prerequisites. */ }
+   }
+   if(!live())return;
+
    let step=0,busy=false;const draft={},company=select(Object.fromEntries(tenants.filter(t=>t.status==='active').map(t=>[t.id,t.name]))),role=select(roles),day=el('input',{type:'date',required:true}),start=el('input',{type:'time',required:true}),end=el('input',{type:'time',required:true}),area=select(areas),location=el('input',{required:true,maxLength:160,autocomplete:'off'}),pay=el('input',{type:'number',min:'1',max:'10000',step:'0.01',required:true,inputMode:'decimal'}),slots=el('input',{type:'number',min:'1',max:'20',required:true,value:'1'}),description=el('textarea',{required:true,maxLength:700,rows:3}),phone=el('input',{type:'tel',required:true,placeholder:'(62) 99999-9999',autocomplete:'tel'});
    const interview=el('select',{},el('option',{value:'off'},'Só registrar interesse'),el('option',{value:'auto'},'Entrevistar pela PirIA'));
    const extras=el('textarea',{rows:3,maxLength:281,placeholder:'Ex. Já organizou um bufê de café da manhã?'});
+   const hint=el('p',{class:'field-note',role:'status',hidden:true});
+   if(!tenantId)company.addEventListener('change',async()=>{
+    const id=company.value;
+    company.setCustomValidity('');hint.hidden=true;
+    if(!id)return;
+    try{
+      const config=await readiness(id);
+      if(company.value!==id||!live()||config?.active===undefined)return;
+      const text=missing(config).join(' ');
+      company.setCustomValidity(text);hint.textContent=text;hint.hidden=!text;
+    }catch{ /* Server-side checks still run at publication. */ }
+   });
    const custom=field('Até duas perguntas profissionais extras, uma por linha',extras);
    custom.hidden=true;interview.addEventListener('change',()=>{custom.hidden=interview.value!=='auto';});
-   const pages=[el('div',{},...(tenantId?[]:[field('Empresa',company)]),field('Função',role),field('Data da diária',day),el('div',{class:'dw-two'},field('Início',start),field('Fim',end))),el('div',{},field('Região',area),field('Local e referência',location),el('div',{class:'dw-two'},field('Valor por pessoa (R$)',pay),field('Quantidade de vagas',slots))),el('div',{},field('Atividades e requisitos profissionais',description),field('WhatsApp para combinar com selecionados',phone),el('p',{class:'field-note'},'Este contato é entregue ao candidato escolhido. O acerto e a confirmação são feitos diretamente.')),el('div',{},field('Como receber candidaturas?',interview),
+   const pages=[el('div',{},...(tenantId?[]:[field('Empresa',company),hint]),field('Função',role),field('Data da diária',day),el('div',{class:'dw-two'},field('Início',start),field('Fim',end))),el('div',{},field('Região',area),field('Local e referência',location),el('div',{class:'dw-two'},field('Valor por pessoa (R$)',pay),field('Quantidade de vagas',slots))),el('div',{},field('Atividades e requisitos profissionais',description),field('WhatsApp para combinar com selecionados',phone),el('p',{class:'field-note'},'Este contato é entregue ao candidato escolhido. O acerto e a confirmação são feitos diretamente.')),el('div',{},field('Como receber candidaturas?',interview),
      el('p',{class:'field-note'},'A PirIA pergunta sobre o turno e adapta as próximas perguntas à atividade e à experiência. Você filtra as respostas e decide quem chamar.'),custom),
      el('div',{class:'dw-review'})];
    const title=el('p',{class:'eyebrow'}),error=el('p',{role:'alert',class:'form-error',hidden:true}),view=el('div',{class:'dw-form-page'}),back=button('Voltar',()=>{step--;draw();}),next=el('button',{class:'button primary',type:'submit'},'Continuar'),form=el('form',{class:'dw-form'},title,view,error,el('div',{class:'dw-form-actions'},back,next));

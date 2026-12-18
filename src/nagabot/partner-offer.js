@@ -5,6 +5,7 @@ export const partnerCommercialQuestion=raw=>/\b(?:quanto custa|preco|valor|valor
 export function partnerEnrollmentIntent(raw){
  const text=fold(raw);
  if(/\b(?:nao quero|nao tenho interesse|cancelar|encerrar)\b/.test(text))return false;
+ if(/\b(?:como (?:eu )?(?:posso )?integrar|quero integrar|quero incluir|quero colocar) (?:a |o )?(?:minha |meu )?(?:empresa|negocio|pousada|loja|restaurante|hotel|servico)\b.*\b(?:piria|piritur|piri tur)\b/.test(text))return true;
  if(/\b(?:como (?:eu )?(?:divulgo|anuncio|cadastro|faco (?:para|pra) (?:anunciar|divulgar|cadastrar))|quero (?:anunciar|divulgar)) (?:aqui|com voces|no piritur|na piria)\b/.test(text))return true;
  if(/\b(?:meu|minha|tenho|gerencio|administro|sou don[ao]|sou proprietari[ao])\b.{0,40}\b(?:padaria|cafeteria|sorveteria|loja|pet shop|salao|atelie|lanchonete|bar|agencia|academia|oficina|floricultura)\b/.test(text)&&
     /\b(?:quero|gostaria de|como|posso)\b.{0,30}\b(?:divulgar|anunciar|parceria|aparecer|cadastrar|divulgo|cadastro|anuncio)\b/.test(text))return true;

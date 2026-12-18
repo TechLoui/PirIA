@@ -4,7 +4,15 @@ const key = code => 'referral-' + createHash('sha256').update(code).digest('hex'
 const day = 86_400_000;
 export const referralPrompt = 'Conhece outro empresário de Piri que gostaria de receber pedidos pela PirIA? Envie /indicar para compartilhar um convite ou /indicar parar para dispensar este lembrete.';
 export const referralDue = (manager, now) => !manager.referralMuted && (!manager.referralAskedAt || now - Date.parse(manager.referralAskedAt) >= 60 * day);
-export const referralCommand = value => /^(?:\/indicar(?: parar| ativar)?|(?:quero |como (?:faco para |posso )?)?(?:indicar|convidar) (?:um |uma |outra |outro )?(?:empresari[oa]|parceir[oa]|empresa|negocio)(?: para (?:a piria|o piritur))?)[?!.]*$/.test(value);
+export function referralCommand(value) {
+  const text=String(value||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().trim();
+  if (/^\/indicar(?: parar| ativar)?$/.test(text)) return true;
+  // Keep tourist recommendations separate from invitations between business owners.
+  const request=text.replace(/[.,?!:;]+/g,' ').replace(/\s+/g,' ').trim()
+    .replace(/^(?:(?:ola|oi|bom dia|boa tarde|boa noite|piria|sou (?:um |uma )?parceir[oa](?: (?:do piritur|da piria))?|ja sou parceir[oa]) )+/,'');
+  if (/^(?:como (?:eu )?(?:gero|consigo|pego|crio|compartilho) |(?:quero |me )?(?:manda|mande|enviar|gerar|compartilhar) )(?:(?:um|o|meu) )?(?:link de indicacao|convite de parceiro)$/.test(request))return true;
+  return /^(?:(?:quero|gostaria de|posso|como (?:eu )?(?:faco (?:pra|para)|posso|consigo)) (?:indicar|convidar)|como (?:eu )?(?:indico|convido)|indicar|convidar) (?:um |uma |outra |outro )?(?:empresari[oa]|parceir[oa]|empresa|negocio|comerciante)(?: (?:para|pra|pro|ao|no|na) (?:a |o )?(?:piria|piritur|piri tur|ser parceir[oa]))?(?: por favor)?$/.test(request);
+}
 export const referralCode = text => /^quero ser parceiro\s+ref-([a-f0-9]{24})$/.exec(text)?.[1];
 
 // The sender shares only an opaque invitation. No third-party phone or

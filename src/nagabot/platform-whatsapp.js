@@ -230,7 +230,7 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
               try{stream=await baileys.downloadContentFromMessage(image,'image',{options:{signal:controller.signal,redirect:'error'}});const chunks=[];let size=0;for await(const b of stream){size+=b.length;if(size>8388608)throw Error('Photo too large');chunks.push(Buffer.from(b));}return Buffer.concat(chunks,size);}finally{clearTimeout(timer);controller.abort();stream?.destroy();}
             })()};
           }else if(media)photo={kind:'unsupported'};
-          diagnostics.dispatched++;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)});diagnostics.handled++;diagnostics.lastHandledAt=timestamp();
+          diagnostics.dispatched++;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)},()=>live(generation,current)&&state.status==='connected'&&now()-(sentAt??receivedAt)<=90000);diagnostics.handled++;diagnostics.lastHandledAt=timestamp();
         }).catch(error=>{diagnostics.inboundFailures++;diagnostics.lastInboundFailureCode=/^[A-Z][A-Z0-9_]{1,80}$/.test(error?.code||'')?error.code:'INBOUND_FAILED';if(live(generation,current))state.lastError='Uma mensagem precisa de conferência no atendimento.';});
       }
     });

@@ -69,7 +69,7 @@ function answerText(result,message='',previousSources=[]) {
 /** Internal adapter only. Call from the verified platform socket, never from an
  * HTTP body claiming to own a number. Conversations live in bounded memory and
  * are never sent to the editorial knowledge store. Disabled until rollout. */
-export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, localRoutes=false, enabled = false, pilotOnly = true, now = Date.now } = {}) {
+export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat, sendText, sendImage, sendLocation, typing:sendTyping, waitImpl,randomImpl=Math.random,timers=globalThis,loadPhoto, getBusiness, routes, localRoutes=false, enabled = false, pilotOnly = true, now = Date.now } = {}) {
   const queues = new Map(),recent=new Map(), histories = new Map(),typingTurns=new Set(),latest=new Map();let closed=false;
   const ttl = 30 * 60_000;
   const sweep = setInterval(() => {
@@ -161,9 +161,15 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
     const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : {}) });
     if (routed.duplicate) return { handled: false, duplicate: true };
     if (pilotOnly && routed.role !== 'ambassador' && !(typeof ambassadors.isAuthorizedPhone === 'function' && await ambassadors.isAuthorizedPhone(phone))) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
-    const current=()=>latest.get(phone)===revision;
+    const current=()=>!closed&&latest.get(phone)===revision&&revision.isLive();
+    // Give a visitor a moment to finish a burst. Commands, contributions and
+    // location shares are handled independently, never concatenated into a prompt.
+    if(settleMs>0&&current()&&!shared&&routed.route==='conversation'&&!routed.reply&&!event.text.startsWith('/')){
+      await new Promise(resolve=>timers.setTimeout(resolve,Math.min(settleMs,1500)));
+    }
+    if(!revision.isLive()||closed)return {handled:false,reason:'stale'};
     if(routed.route==='conversation'&&!routed.reply&&!current()){
-      const state=entryFor(phone);if(event.text.trim()&&event.text.length<=1000)remember(phone,{...state,messages:historyWith(state.messages,{role:'user',content:event.text})});
+      const state=entryFor(phone);if(event.text.trim()&&event.text.length<=1000)remember(phone,{...state,fragments:[...(state.fragments||[]),event.text].slice(-7),messages:historyWith(state.messages,{role:'user',content:event.text})});
       return{handled:false,reason:'superseded'};
     }
     const turn=createWhatsAppTyping({typing:typeof sendTyping==='function'?value=>sendTyping({phone,...value}):undefined,allowed:async()=>await permitted(phone)&&(routed.route!=='conversation'||current()),now,waitImpl,random:randomImpl,timers});typingTurns.add(turn);
@@ -250,12 +256,14 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
           let result;
           try{
             result=await publicChat.chat({message,history,requestId:'wa_'+digest(phone+':'+eventId),...(state.focusedBusinessId?{focusBusinessId:state.focusedBusinessId}:{})},
-              {channel:'whatsapp',stayContext:state.stay,onStay:draft=>{updatedStay=draft;},onResearch});
+              {channel:'whatsapp',stayContext:state.stay,fragments:state.fragments,onStay:draft=>{updatedStay=draft;},onResearch});
           }finally{
             looking=false;
             if(noticeTimer!=null)timers.clearTimeout(noticeTimer);
             if(researchNotice)await researchNotice;
           }
+          delete state.fragments;
+          if(!revision.isLive()||closed)return {handled:false,reason:'stale'};
           state.references=[...publicReferences(result).values()];
           reply = answerText(result,message,state.sources);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
@@ -296,7 +304,7 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
   }
   return {
     status: () => ({ enabled: enabled === true, pilotOnly: pilotOnly !== false }),
-    async receive(event) {
+    async receive(event,isLive=()=>true) {
       if (enabled !== true||closed) return { handled: false, reason: 'disabled' };
       // platform-whatsapp already resolves LID identities to personal E.164
       // numbers and excludes groups, self messages and non-text events.
@@ -308,7 +316,7 @@ export function createCityWhatsApp({ trips, ambassadors, publicChat, sendText, s
       if (queues.size >= 100 && !previous || previous?.depth >= 10) return { handled: false, reason: 'busy' };
       if(recent.size>=4096)recent.delete(recent.keys().next().value);
       recent.set(receipt,now());
-      const revision={eventId},entry = { depth: (previous?.depth || 0) + 1,ids:new Set([...(previous?.ids||[]),eventId]) };latest.set(phone,revision);
+      const revision={eventId,isLive},entry = { depth: (previous?.depth || 0) + 1,ids:new Set([...(previous?.ids||[]),eventId]) };latest.set(phone,revision);
       entry.promise = (previous?.promise || Promise.resolve()).catch(() => {}).then(() => handle(event, phone, eventId,revision));
       queues.set(phone, entry);
       try { return await entry.promise; }

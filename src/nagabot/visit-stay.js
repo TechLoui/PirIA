@@ -78,10 +78,18 @@ function update(draft,text){
 
 // The model and assistant history never supply booking parameters. Guest counts
 // and dates are collected only from the current visitor and for one property.
-export function collectStay(input,source,records,now,previous){
+export function collectStay(input,source,records,now,previous,fragments=[]){
   const businessId=source.id, initial={businessId};
   let draft=initial;
-  if(previous?.businessId===businessId)draft=previous;
+  if(previous?.businessId===businessId){
+    draft=previous;
+    // Only replay verified, unanswered visitor fragments accumulated after this draft.
+    for(const content of fragments){
+      const interest=publicChatInterest(records,{message:content});
+      if(interest.reset||interest.focus&&interest.focus.id!==businessId){draft=initial;break;}
+      draft=update(draft,content).draft;
+    }
+  }
   else if(!previous){
     let different=false;
     for(const turn of input.history){

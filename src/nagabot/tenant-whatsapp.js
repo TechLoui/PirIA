@@ -37,7 +37,7 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
     catch{/* Never repeat uncertain delivery. The operator can review the conversation. */}
     await update(tid,'conversations',cid,previous=>({...previous,messages:previous.messages.map(value=>value.id===id?{...value,delivery:sent?'sent':'requires_review'}:value),updatedAt:at()}));
   };
-  const receive=(tid,event)=>enqueue(tid+'-'+event.phone,async()=>{
+  const receive=(tid,event,isLive=()=>true)=>enqueue(tid+'-'+event.phone,async()=>{
     const tenant=await tenantFor(tid);if(tenant.modules?.atendimento!==true)return;
     if(!event||typeof event.id!=='string'||!event.id||typeof event.text!=='string'||!event.text.trim()||event.text.length>2000||!/^\d{8,15}$/.test(event.phone))return;
     const cid='wa-'+hash(event.phone),mid='in-'+hash(event.id),settings=await repository.getTenantWorkspaceRecord(tid,'settings','main'),config=settings?.ai||{};
@@ -53,11 +53,11 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
       return{...current,status:'open',...(current.status==='closed'?{closedAt:''}:{}),mode:handoff||!automatic||currentTenant.modules?.ia!==true?'human':current.mode,messages:[...current.messages,{id:mid,role:'user',text:event.text.trim(),at:at(),delivery:'received'}],lastMessage:event.text.trim(),updatedAt:at()};
     });
     if(tenant.modules?.leads===true)await update(tid,'leads',cid,previous=>previous?{...previous,updatedAt:at()}:{id:cid,tenantId:tid,name:event.name||'Contato do WhatsApp',phone:'+'+event.phone,email:'',stage:'new',nextContactAt:'',notes:'',history:[],createdAt:at(),updatedAt:at(),createdBy:'whatsapp',updatedBy:'whatsapp'}).catch(()=>{});
-    if(duplicate)return;
+    if(duplicate||!isLive())return;
     if(handoff){const notice=typeof config.handoffText==='string'?config.handoffText.trim():'';if(notice)await deliver(tid,cid,'out-'+hash(mid+'handoff'),notice.slice(0,2000),'human');return;}
     if(conversation.mode!=='assistant'||config.enabled!==true||tenant.modules?.ia!==true||!ai?.respond)return;
     const behavior=settings?.serraBridge?.behavior;
-    const stillAutomatic=async()=>{const [s,c,allowed]=await Promise.all([repository.getTenantWorkspaceRecord(tid,'settings','main'),repository.getTenantWorkspaceRecord(tid,'conversations',cid),automaticAllowed(tid)]);return allowed&&s?.ai?.enabled===true&&c?.mode==='assistant'&&c.status==='open'&&!closed&&!stopped.has(tid);};
+    const stillAutomatic=async()=>{const [s,c,allowed]=await Promise.all([repository.getTenantWorkspaceRecord(tid,'settings','main'),repository.getTenantWorkspaceRecord(tid,'conversations',cid),automaticAllowed(tid)]);return isLive()&&allowed&&s?.ai?.enabled===true&&c?.mode==='assistant'&&c.status==='open'&&!closed&&!stopped.has(tid);};
     const typing=createWhatsAppTyping({typing:value=>engineFor(tid).typing({phone:'+'+event.phone,...value}),allowed:stillAutomatic,behavior,now,waitImpl,random:randomImpl,timers});typingTurns.add(typing);
     try{
       await typing.start();
@@ -84,7 +84,7 @@ export function createTenantWhatsApp({repository,vault,ai,enabled=false,enabledT
       updatePlatformCommunicationRecord:(kind,id,fn,options={})=>repository.updateTenantWorkspaceRecord(tid,kinds[kind],id,async(previous,{tenant})=>{if(tenant.modules?.whatsapp!==true)throw failure('WhatsApp não habilitado.','module_disabled',403);return{...await fn(previous),tenantId:tid};},{internal:true,...(options.lease?{lease:{...options.lease,kind:'whatsapp-settings'}}:{})}),
     };
     const scopedVault={seal:(value,context)=>vault.seal(value,{...context,tenantId:tid,provider:'tenant-whatsapp'}),open:(value,context)=>vault.open(value,{...context,tenantId:tid,provider:'tenant-whatsapp'})};
-    const engine=createPlatformWhatsApp({repository:scopedRepository,vault:scopedVault,enabled:enabledFor(tid),demo,now,...(loadSdk?{loadSdk}:{}),...engineOptions,normalizeRecipient:phoneOf,onMessage:event=>receive(tid,event)});engines.set(tid,engine);return engine;
+    const engine=createPlatformWhatsApp({repository:scopedRepository,vault:scopedVault,enabled:enabledFor(tid),demo,now,...(loadSdk?{loadSdk}:{}),...engineOptions,normalizeRecipient:phoneOf,onMessage:(event,isLive)=>receive(tid,event,isLive)});engines.set(tid,engine);return engine;
   };
   const sendText=async(tid,{to,text,idempotencyKey})=>{await tenantFor(tid);return engineFor(tid).sendText({phone:to,text,idempotencyKey});};
   const cancelResume=tid=>{const task=resumptions.get(tid);if(task?.timer)timers.clearTimeout(task.timer);resumptions.delete(tid);};

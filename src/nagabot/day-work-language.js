@@ -4,6 +4,9 @@ export function dayWorkRouteIntent(raw){
  if(/^\/diarias(?:\s|$)/.test(text))return 'menu';
  if(/^(?:meu perfil|ver meu perfil)(?: de diarista)?$/.test(text))return 'profile';
  if(/\b(?:nao quero|nao preciso|cancelar|encerrar)\b/.test(text))return '';
+ if(/\b(?:preciso (?:contratar|de)|procuro|busco|estou (?:contratando|procurando)|quero contratar)\s+(?:um[a]?\s+)?(?:garcom|copeir[oa]|cozinheir[oa]|jardineir[oa]|recepcionista|faxineir[oa]|camareir[oa]|diarista)s?\b/.test(text))return 'employer';
+ if(/\b(?:vagas?|oportunidades?|trabalho|bico|diarias?)\s+(?:(?:de|como|pra|para|para uma?|pra uma?)\s+)?(?:garcom|garcons|faxina|faxineir[oa]|limpeza|copeir[oa]|cozinheir[oa]|cozinha|jardineir[oa]|jardinagem|manutencao|recepcao|recepcionista|camareir[oa]|diarista)s?\b/.test(text)&&!/\b(?:publicar|oferecer|anunciar|abrir|tenho uma vaga|contratar)\b/.test(text))return 'jobs';
+ if(/\b(?:abrir|oferecer|publicar|anunciar|tenho)\s+(?:uma?\s+)?vaga\s+(?:de|pra|para)\s+(?:garcom|faxina|limpeza|copeir[oa]|cozinheir[oa]|cozinha|jardineir[oa]|recepcionista|camareir[oa]|diarista)\b/.test(text))return 'employer';
  if(/\b(?:contratar|encontrar|preciso de|busco|procuro)\s+(?:uma?\s+)?(?:diaristas?|camareiras?|garcon|garcons|ajudantes? de cozinha)\b|\b(?:abrir|publicar|oferecer)\s+(?:uma?\s+)?(?:vaga de\s+)?diarias?\b/.test(text))return 'employer';
  if(/\b(?:sou|trabalho como|quero (?:ser|trabalhar como)|me cadastrar como)\s+(?:uma?\s+)?(?:diarista|camareira|garcom|garcon|jardineiro)\b|\bquero (?:trabalhar|me cadastrar para (?:fazer|trabalhar com) diarias?)\b|\bcadastrar (?:meu )?perfil de diarista\b/.test(text))return 'worker';
  if(/\b(?:vagas?|oportunidades?)\s+(?:em aberto\s+)?(?:de |para )?(?:diarias?|trabalho)\b|\b(?:busco|procuro|quero)\s+(?:uma?\s+)?(?:trabalho|servico)\s+(?:como diarista|de diaria)\b/.test(text))return 'jobs';
@@ -11,6 +14,10 @@ export function dayWorkRouteIntent(raw){
 }
 export const dayWorkIntent=raw=>!!dayWorkRouteIntent(raw);
 const rolePatterns={limpeza:/\b(?:limpeza|faxina|faxineir[oa]|diarista)\b/,camareira:/\b(?:camareir[oa]|arrumacao|arrumar quartos)\b/,cozinha:/\b(?:cozinha|cozinheir[oa]|copeir[oa])\b/,garcom:/\b(?:garcom|garcon|garcons|atendimento|servir mesas)\b/,recepcao:/\b(?:recepcao|recepcionista)\b/,jardinagem:/\b(?:jardinagem|jardineiro)\b/,manutencao:/\bmanutencao\b/,eventos:/\beventos?\b/,gerais:/\bservicos? gerais\b/};
+export function workFilters(raw) {
+ const roles=parseDayWorkAnswer(raw,'roles')||[], areas=parseDayWorkAnswer(raw,'areas')||[];
+ return {...(roles.length===1?{role:roles[0]}:{}),...(areas.length===1?{area:areas[0]}:{})};
+}
 const dayPatterns=[/\bdom(?:ingo)?s?\b/,/\bseg(?:unda)?s?\b/,/\bter(?:ca)?s?\b/,/\bqua(?:rta)?s?\b/,/\bqui(?:nta)?s?\b/,/\bsex(?:ta)?s?\b/,/\bsab(?:ado)?s?\b/];
 /** Only explicit vocabulary. Ambiguous or negative answers ask for clarification. */
 export function parseDayWorkAnswer(raw,kind){

@@ -37,11 +37,11 @@
       .sort((a,b)=>(a.date+a.startTime).localeCompare(b.date+b.startTime));
    $('dw-jobs').replaceChildren();
    for(const job of filtered.slice(0,limit)){
-    const a=el('article',{class:'dw-job'},el('div',{class:'dw-job-top'},el('span',{class:'dw-eyebrow'},job.businessName),el('span',{class:'dw-badge'},job.remaining+' vaga(s)')),el('h3',{},roles[job.role]),el('p',{class:'dw-price'},(job.amountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),el('small',{},' por pessoa')),el('p',{class:'dw-date'},job.date.split('-').reverse().join('/')+' · '+job.startTime+'–'+job.endTime),el('p',{},areas[job.area]+' · '+job.location),el('p',{class:'dw-description'},job.description),el('small',{},job.hasInterview?'Entrevista rápida com a PirIA':'Candidatura direta'),el('a',{class:'dw-button',href:'https://wa.me/556292188519?text='+encodeURIComponent('CANDIDATAR '+job.id)},'Candidatar-me pela PirIA ↗'));$('dw-jobs').append(a);
+    const a=el('article',{class:'dw-job'},el('div',{class:'dw-job-top'},el('span',{class:'dw-eyebrow'},job.businessName),el('span',{class:'dw-badge'},job.remaining+(job.remaining===1?' vaga':' vagas'))),el('h3',{},roles[job.role]),el('p',{class:'dw-price'},(job.amountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'}),el('small',{},' por pessoa')),el('p',{class:'dw-date'},job.date.split('-').reverse().join('/')+' · '+job.startTime+'–'+job.endTime),el('p',{},[...new Set([areas[job.area],job.location])].filter(Boolean).join(' · ')),el('p',{class:'dw-description'},job.description),el('small',{},job.hasInterview?'Entrevista rápida com a PirIA':'Candidatura direta'),el('a',{class:'dw-button',href:'https://wa.me/556292188519?text='+encodeURIComponent('CANDIDATAR '+job.id)},'Candidatar-me pela PirIA ↗'));$('dw-jobs').append(a);
    }
    $('dw-more').hidden=filtered.length<=limit;
    $('dw-status').textContent=loading?'Consultando oportunidades…':filtered.length?
-     filtered.length+' oportunidade(s). Você confere os dados antes de enviar pelo WhatsApp.':
+     filtered.length+(filtered.length===1?' oportunidade':' oportunidades')+'. Você confere os dados antes de enviar pelo WhatsApp.':
      vacancies.size?'Nenhuma vaga com esses filtros. Tente outra função ou região.':'Ainda não há vagas em aberto. Você já pode cadastrar seu perfil.';
  }
  async function load(){
@@ -77,6 +77,11 @@
      if(partners.has(selected))select.value=selected;
      clearTimeout(timer);loading=false;
    }
+ }
+ const search=new URLSearchParams(location.search);
+ for(const [key,items] of [['role',roles],['area',areas]]){
+   const value=search.get(key);
+   if(value&&Object.hasOwn(items,value))$('dw-'+key).value=value;
  }
  $('dw-filters').addEventListener('submit',e=>{e.preventDefault();limit=12;render();});
  $('dw-filters').addEventListener('change',()=>{limit=12;render();});

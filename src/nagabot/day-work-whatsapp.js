@@ -1,4 +1,4 @@
-import {dayWorkIntent,dayWorkRouteIntent,parseDayWorkAnswer} from './day-work-language.js';
+import {dayWorkIntent,dayWorkRouteIntent,parseDayWorkAnswer,workFilters} from './day-work-language.js';
 export {dayWorkIntent} from './day-work-language.js';
 import {interviewConfig,interviewSteps,interviewAnswer,reviewInterview,privateData} from './day-work-interview.js';
 import {createHash} from 'node:crypto';
@@ -49,9 +49,10 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
  async function jobsReply(phone,state,all=false){
   let data;
   if(state.buffer?.length)data={jobs:state.buffer,nextCursor:state.cursor,hasProfile:state.hasProfile};
-  else data=await service.findJobs({phone,cursor:state.cursor||''});
+  else data=await service.findJobs({phone,cursor:state.cursor||'',...state.filters});
   state.cursor=data.nextCursor;state.hasProfile=data.hasProfile;
-  const selected=all?data.jobs:data.jobs.filter(j=>j.compatible);
+  const selected=all||!data.hasProfile?data.jobs:data.jobs.filter(j=>j.compatible);
+  if(!data.jobs.length&&!data.nextCursor)return 'Não encontrei diárias abertas nessa busca agora. Envie OUTRAS para limpar os filtros ou PERFIL para atualizar sua disponibilidade.';
   const rows=selected.slice(0,5);state.buffer=selected.slice(5);state.shown=rows.map(j=>j.id);
   const body=rows.map(j=>card(j)+(j.compatible?'\n✓ Compatível com seu perfil':'')).join('\n\n');
   return (body||(!data.hasProfile?'Cadastre seu perfil para filtrar as vagas. Envie PERFIL.':'Não encontrei vagas compatíveis nesta página.'))+'\n\n'+(body?'Para se candidatar, envie CANDIDATAR e o código da vaga.\n':'')+'OUTRAS mostra vagas fora dos seus filtros.'+(data.nextCursor||state.buffer.length?' MAIS carrega a próxima página.':'')+' PERFIL atualiza sua disponibilidade.';
@@ -99,7 +100,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
      const {job}=await service.jobForCandidate(state.pendingJob);
      return 'Perfil salvo.\n\n'+await begin(phone,state,job);
    }
-   state.mode='browse';state.cursor='';state.buffer=[];
+   state.mode='browse';state.cursor='';state.buffer=[];delete state.filters;state.showAll=false;
    return 'Perfil salvo.\n\n'+await jobsReply(phone,state);
  };
  const reviewJob=(state,phone)=>{
@@ -190,7 +191,12 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    return (page.jobs.map(j=>`#${j.id} · ${DAY_WORK_ROLES[j.role]} · ${dateLabel(j.date)}\n${j.status} · ${j.applications.length} candidatura(s)`).join('\n\n')||'Você ainda não tem vagas nesta página.')+'\n\nCANDIDATOS código · ver interessados\nENCERRAR código · parar candidaturas\nCANCELAR VAGA código · cancelar a oportunidade'+(page.nextCursor?'\nMAIS VAGAS · próxima página':'');
   }
   if(['vagas','outras','mais'].includes(cmd)||atMenu&&cmd==='1'||route==='jobs'&&atMenu){
-   if(!(await service.ownProfile(phone)).profile?.active){state.mode='profile';state.step=0;state.draft={};return 'Para encontrar vagas que combinem com você, vamos cadastrar seu perfil.\n\n'+profilePrompts[0];}state.mode='browse';if(cmd!=='mais'){state.cursor='';state.buffer=[];state.showAll=cmd==='outras';}return jobsReply(phone,state,state.showAll===true);
+   state.mode='browse';
+   if(cmd!=='mais'){
+    state.cursor='';state.buffer=[];state.filters=workFilters(text);
+    state.showAll=cmd==='outras'||!!Object.keys(state.filters).length;
+   }
+   return jobsReply(phone,state,state.showAll===true);
   }
   if(state.mode==='profile'){
    const draft=state.draft;

@@ -55,3 +55,12 @@ test('asking to try the service while waiting for a business name never creates 
  assert.match(f.messages.at(-1).text,/15 dias/);assert.match(f.messages.at(-1).text,/nome do seu negócio/);
  assert.equal((await f.repository.listCrmProspects()).length,0);assert.equal((await f.repository.listClientRegistrations()).length,0);
 });
+
+test('after an inbound invitation, courtesy, documents and opt-out do not become companies',async()=>{
+ const f=await fixture();
+ const turns=['Olá! Quero saber como integrar meu negócio à PirIA, no Piritur.','Sim!','Ok','CPF 52998224725','Agora não.'];
+ for(const [i,text]of turns.entries())assert.equal((await f.enrollment.receive(event('safe'+i,text))).handled,true);
+ assert.match(f.messages.at(-1).text,/retomar/);
+ assert.equal((await f.repository.listCrmProspects()).length,0);
+ assert.equal((await f.repository.listClientRegistrations()).length,0);
+});

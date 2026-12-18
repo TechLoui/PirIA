@@ -7,7 +7,7 @@ header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: no-referrer');
 header("Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
 ?>
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diárias em Piri · PiriTur e PirIA</title><meta name="description" content="Encontre vagas de diária em Pirenópolis. Cadastre seu perfil pela PirIA, candidate-se e combine diretamente com os parceiros."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/piritur/day-work.css?v=20261218"><script defer src="/assets/piritur/day-work.js?v=20261218"></script></head>
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diárias em Piri · PiriTur e PirIA</title><meta name="description" content="Encontre vagas de diária em Pirenópolis. Cadastre seu perfil pela PirIA, candidate-se e combine diretamente com os parceiros."><link rel="icon" href="/favicon.ico"><link rel="stylesheet" href="/assets/piritur/day-work.css?v=20261218"><script defer src="/assets/piritur/day-work.js?v=20261218-2"></script></head>
 <body>
 <dialog id="dw-verify" aria-labelledby="dw-title">
 <p class="dw-eyebrow">PIRIA · PERFIL DE DIARISTA</p><h2 id="dw-title">Confirme seus dados</h2>

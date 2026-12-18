@@ -1,7 +1,7 @@
 import {fold} from './city-navigation.js';
 import {partnerLocalDay} from './partner-metrics.js';
 
-const fields=['requests','whatsapp','errors','quotes','unconfirmed','guarded','flash','reasoning','pro','fallback','latencyMs','tokens'];
+const fields=['requests','whatsapp','errors','quotes','unconfirmed','guarded','flash','reasoning','pro','fallback','latencyMs','tokens','partnerQuestions','referrals','jobs','research','noEvidence','handoffs','bookingSteps'];
 const transaction=/\b(?:reserv\w*|vagas?|pag\w*|pix|check in|check out|diarias?|tarifas?|disponibilidade|hospedes?|cpf|cartao|cancel\w*)\b/;
 
 export function reasoningTier({message,city,refs=[],focused,tools=[],model}){
@@ -24,6 +24,9 @@ export function checkReply({reply,city,facts,source,experienceQuote}){
   if(/\b(?:sua reserva (?:ja )?(?:foi |esta )?confirmada|reserva confirmada|reservei (?:para|pra|a|o)|pagamento (?:foi )?(?:confirmado|aprovado|recebido)|confirmamos (?:sua|a) reserva)\b/.test(t)
     &&!/\b(?:nao (?:esta |foi )?confirmad|sem (?:a )?reserva confirmada|ainda nao|apos o pagamento|quando (?:a )?sua reserva)\b/.test(t))
     return 'A confirmação depende da conclusão no canal de reserva. Ainda não tenho um comprovante aqui.';
+  if(source?.isPartner&&/\b(?:nao (?:consta|aparece|esta|encontrei|localizei|tenho|existe)|nao faz parte)\b.{0,75}\b(?:cadastro|base de dados|lista de parceiros|catalogo|parceiros cadastrados)\b/.test(t)){
+    return source.name+' está no guia do PiriTur. '+(source.booking?.availabilityQueryAvailable?'Quer consultar uma estadia ou ver as fotos?':'Quer ver os detalhes ou a localização?');
+  }
   if(source?.booking?.availabilityQueryAvailable&&!experienceQuote&&(
     /\b(?:temos|encontrei|ha|tem|garanti) (?:\d+ |uma |duas )?(?:vagas?|quartos? disponiveis|suites? disponiveis|disponibilidade)\b/.test(t)
     ||/R\$\s*\d/i.test(reply)&&/\b(?:diaria|total|noites?|hospedagem|estadia|tarifa|por casal)\b/.test(t)))
@@ -32,6 +35,11 @@ export function checkReply({reply,city,facts,source,experienceQuote}){
     const evidence=fold(facts.map(row=>row.content.split('Trecho: ').at(-1)).join(' '));
     const years=t.match(/\b(?:1[5-9]|20)\d{2}\b/g)||[];
     if(years.some(y=>!evidence.split(' ').includes(y)))return unverifiedCityDate;
+    const money=value=>[...value.matchAll(/R\$\s*(\d[\d.]*(?:,\d{1,2})?)(?:\s+(milh(?:ão|ões)|mil|bilh(?:ão|ões)))?/giu)]
+      .map(([,n,scale])=>Number(n.replaceAll('.','').replace(',','.'))*(scale?scale.toLowerCase()==='mil'?1e3:scale.startsWith('b')?1e9:1e6:1));
+    const amounts=money(facts.map(r=>r.content).join(' '));
+    if(money(reply).some(value=>!amounts.includes(value)))return 'Não consegui confirmar esse valor nas fontes oficiais consultadas. Posso procurar pelo nome do evento, contrato ou serviço.';
+
   }
   return '';
 }
@@ -69,6 +77,15 @@ export function createChatQuality({repository,now=Date.now,env=process.env}){
         };
         try{
           const result=await service.chat(input,{...options,note});
+          if(result.projectTopic==='day-work')delta.jobs++;
+          else if(result.projectTopic==='referral')delta.referrals++;
+          else if(['business','lodging','shop','food','integration','trial','details','pricing','signup'].includes(result.projectTopic))delta.partnerQuestions++;
+          if(result.research){
+            delta.research++;
+            if(!result.knowledgeSources?.length)delta.noEvidence++;
+          }
+          if(result.bookingHandoff)delta.handoffs++;
+          if(/^Etapa \d/i.test(result.reply))delta.bookingSteps++;
           if(result.availability?.available||result.experienceQuote?.available)delta.quotes++;
           if(/não (?:consegui|posso|foi possível|confirm|tenho como)/i.test(result.reply))delta.unconfirmed++;
           return result;

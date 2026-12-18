@@ -80,6 +80,16 @@ export function createDayWorkService({repository,vault,now=Date.now,pageReady=as
     },
     async ownProfile(phone){const row=await repository.getDayWorkProfile(dayWorkerId(phone));if(!row)return {profile:null};const {sealedPhone,adultConfirmed,shareOnApply,id,...profile}=row;return {profile};},
     async profilesAdmin(actor,query={}){requireSuperadmin(await resolveActor(repository,actor));const page=await repository.listDayWorkProfiles({cursor:query.cursor||'',limit:30});return {...page,profiles:page.profiles.map(row=>{const {sealedPhone,adultConfirmed,shareOnApply,...profile}=row;const phone=vault.open(sealedPhone,phoneContext(row.id)).phone;return {...profile,phoneMasked:'+55 '+phone.slice(2,4)+' *****-'+phone.slice(-4)};})};},
+    async readiness(actor,tid){
+      await canList(actor,tid);
+      const [tenant,crm,subscription]=await Promise.all([
+        repository.getTenant(tid),repository.getTenantCrm(tid),repository.getPlatformSubscription(tid)
+      ]);
+      const access=commercialAccess({...crm,subscription},now());
+      return {active:tenant?.status==='active',partnership:!!access.visibleUntil,
+        trialEndsAt:access.state==='trial'?access.visibleUntil:null,
+        document:!!crm?.sealedDocument,published:tenant?.businessProfile?.status==='published'};
+    },
     async workspace(actor,tid,query={}) {
       await canList(actor,tid);
       const result=await repository.listDayWorkJobs({...(tid?{tenantId:tid}:{}),cursor:query.cursor||'',limit:30});
@@ -131,9 +141,18 @@ export function createDayWorkService({repository,vault,now=Date.now,pageReady=as
       if(partner)assertId(partner);
       if(role&&!Object.hasOwn(DAY_WORK_ROLES,role)||area&&!Object.hasOwn(DAY_WORK_AREAS,area))throw invalid('Filtro inválido.');
       const profile=phone?await repository.getDayWorkProfile(dayWorkerId(phone)):null;
-      const page=await repository.listDayWorkJobs({open:true,cursor,limit:30}),access=new Map((await repository.listPublicCommercialAccess()).map(c=>[c.tenantId,c]));
+      const access=new Map((await repository.listPublicCommercialAccess()).map(c=>[c.tenantId,c]));
       const jobs=[];
-      for(const job of page.jobs){if(!dayWorkOpen(job,now())||!commercialAccess(access.get(job.tenantId),now()).visibleUntil||partner&&job.tenantId!==partner||role&&job.role!==role||area&&job.area!==area)continue;const match=dayWorkMatches(job,profile);jobs.push({...publicJob(job),...match});}
+      let page,scans=0;
+      do {
+        page=await repository.listDayWorkJobs({open:true,cursor,limit:30});
+        for(const job of page.jobs){
+          if(!dayWorkOpen(job,now())||!commercialAccess(access.get(job.tenantId),now()).visibleUntil||
+            partner&&job.tenantId!==partner||role&&job.role!==role||area&&job.area!==area)continue;
+          jobs.push({...publicJob(job),...dayWorkMatches(job,profile)});
+        }
+        cursor=page.nextCursor;
+      }while(!jobs.length&&cursor&&++scans<5);
       jobs.sort((a,b)=>Number(b.compatible)-Number(a.compatible)||a.date.localeCompare(b.date)||a.startTime.localeCompare(b.startTime)||a.id.localeCompare(b.id));
       return {jobs,nextCursor:page.nextCursor,hasProfile:profile?.active===true};
     },
