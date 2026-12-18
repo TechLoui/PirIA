@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createChatQuality,checkReply,reasoningTier} from '../src/nagabot/chat-quality.js';
+import {createCityKnowledge,reviewedExplanation} from '../src/nagabot/city-knowledge.js';
 import {createMemoryRepository} from '../src/nagabot/repository.js';
 import {createConfiguredPublicChat} from '../src/nagabot/public-chat.js';
 import {createMemoryPublicChatBudget} from '../src/nagabot/public-chat-budget.js';
@@ -63,4 +64,25 @@ test('provider errors are counted and claims renew on the local calendar day',as
   assert.equal(await quality.claim(),true);
   clock=Date.parse('2026-12-18T02:59:59Z');assert.equal(await quality.claim(),false);
   clock+=1000;assert.equal(await quality.claim(),true);assert.equal((await quality.summary()).requests,0);
+});
+
+test('a rejected year can fall back only on matching reviewed cultural material',async()=>{
+  const query='E os mascarados, o que representam?';
+  const facts=await createCityKnowledge({now}).publicKnowledge({query});
+  const reviewed=reviewedExplanation(query,[...facts.map(f=>({...f,content:'Texto inventado.'})),...facts]);
+  assert.equal(reviewed.length,2);
+  assert.ok(reviewed.every(r=>!r.content.includes('inventado')));
+  assert.deepEqual(reviewedExplanation('Em que ano surgiram os mascarados?',facts),[]);
+  assert.deepEqual(reviewedExplanation('O que representam as bandeiras?',facts),[]);
+});
+
+test('an unverified year does not replace the answer about the mascarados with a date warning',async()=>{
+  const chat=createConfiguredPublicChat({now,env:{PIRIA_DEEPSEEK_API_KEY:'fake-key-for-test'},demo:true,
+    budget:createMemoryPublicChatBudget({demo:true}),catalogue:{listPublic:async()=>({businesses:[],total:0,pages:0})},
+    knowledge:createCityKnowledge({now}),
+    fetchImpl:async()=>Response.json({choices:[{message:{role:'assistant',content:'Os mascarados surgiram em 1897.'}}]})});
+  const result=await chat.chat({message:'E os mascarados, o que representam?'});
+  assert.match(result.reply,/Iphan/);
+  assert.doesNotMatch(result.reply,/1897|confirmar essa data/);
+  assert.ok(result.knowledgeSources.every(r=>r.source.includes('iphan.gov.br')));
 });

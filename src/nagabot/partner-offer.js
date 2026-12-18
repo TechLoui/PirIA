@@ -17,8 +17,11 @@ export const trialAnswer='Depois da revisão, você pode testar por 15 dias, sem
 export function partnerSignupText(pricing=false){
  return partnerOfferText({pricing})+' Para começar o cadastro, confirme seu WhatsApp por código. https://wa.me/556292188519?text=Quero%20ser%20parceiro';
 }
+export function partnerPricingText(){
+ const price=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+ return 'Nos primeiros 12 meses, a proposta é de '+price(CRM_COMMERCIAL_POLICY.generalAmountCents)+'/mês para empresas (PJ) e '+price(CRM_COMMERCIAL_POLICY.personAmountCents)+'/mês para pessoa física (PF).';
+}
 export function partnerOfferText({pricing=false}={}){
  const benefits='Posso mostrar suas fotos no guia do PiriTur e indicar seu negócio a quem procura o que você oferece. As reservas dependem da integração.';
- const price=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
- return benefits+(pricing?` A proposta inicial é ${price(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${price(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses.`:'')+' Após a revisão, você tem 15 dias de teste, sem cobrança automática.';
+ return benefits+(pricing?' '+partnerPricingText():'')+' Após a revisão, você tem 15 dias de teste, sem cobrança automática.';
 }

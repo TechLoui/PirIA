@@ -42,6 +42,18 @@ function periodMatches(query,row,year){
   return years.every(year=>excerpt.split(' ').includes(year))&&(!first||/\bprimeir[oa]\b/.test(excerpt));
 }
 
+// A rejected date must not erase a well-documented cultural explanation.
+// Never copy web extracts, submissions or a different version of a reviewed text.
+export function reviewedExplanation(question,facts){
+  const q=fold(question);
+  if(!/\b(?:quem sao|o que sao|o que representam|significado|origem|simbolizam|como surgiram)\b/.test(q)
+    ||/\b(?:\d+|quando|data|ano|preco|valor|edicao|agenda|atual|prefeito|vereadores|noticia|programacao)\b/.test(q))return [];
+  const matched=terms(q).filter(t=>!['sao','como','origem','significado','surgiram','representam','simbolizam'].includes(t));
+  if(!matched.length)return [];
+  return facts.filter(fact=>seed.records.some(item=>item.id===fact.id&&item.content===fact.content&&item.source===fact.source
+    &&officialReference(item.source)&&item.content.length<=470&&item.keywords.some(word=>matched.includes(fold(word))))).slice(0,2);
+}
+
 const project = ({ id, title, content, source, validUntil }) => ({ id, title, content, source, validUntil });
 
 /** Editorial references, freshly approved ambassador contributions and bounded

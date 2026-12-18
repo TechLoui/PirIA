@@ -27,6 +27,12 @@ test('public chat uses the real descriptor and keeps a named partner exclusive w
  let prompt;const records=[partner,{id:'other',name:'Pousada Outra',category:'hospedagem',summary:'Outra pousada.',isPartner:true}];
  const chat=createConfiguredPublicChat({demo:true,budget:createMemoryPublicChatBudget({demo:true}),env:{PIRIA_DEEPSEEK_API_KEY:'fixture-autonomy-test-key'},catalogue:{listPublic:async()=>({businesses:records,total:records.length,pages:1}),listPublicSnapshot:async()=>records},booking:{describe:async()=>[{businessId:partner.id,confirmationMode:'external_motor',availabilityQueryAvailable:true,reservationUrl:'https://pousada-vila-rica.artaxnet.com/'}]},fetchImpl:async(_url,options)=>{prompt=JSON.parse(options.body);return new Response(JSON.stringify({choices:[{message:{role:'assistant',content:'A Pousada Vila Rica tem piscina e café da manhã.'}}]}),{headers:{'content-type':'application/json'}});}});
  const result=await chat.chat({message:'Vila Rica'});assert.match(result.reply,/Para quais datas/);assert.deepEqual(result.sources.map(s=>s.id),[partner.id]);assert.doesNotMatch(prompt.messages[0].content,/Não faça pergunta nem ofereça/);assert.doesNotMatch(result.reply,/R\$|confirmad|disponivel/);
+ for(const message of ['Quero conhecer a Vila Rica','Agora quero conhecer a pousada Vila Rica','Me fala sobre a Vila Rica']){
+  await chat.chat({message});
+  assert.match(prompt.messages[0].content,/RESPOSTA DESTE TURNO.*240 caracteres/);
+ }
+ await chat.chat({message:'Quero conhecer a Vila Rica. Tem acessibilidade?'});
+ assert.doesNotMatch(prompt.messages[0].content,/RESPOSTA DESTE TURNO/);
 });
 test('natural worker and employer vocabulary does not capture accommodation rates',()=>{
  assert.equal(dayWorkRouteIntent('Sou diarista'),'worker');assert.equal(dayWorkRouteIntent('Quero me cadastrar como diarista'),'worker');assert.equal(dayWorkRouteIntent('Preciso de uma camareira'),'employer');assert.equal(dayWorkRouteIntent('Qual o valor da diária do hotel?'),'');
@@ -39,6 +45,7 @@ test('a local merchant can ask about promotion, price and trial without tourist 
   for(const [message,expected] of [['Eu tenho uma padaria em Piri. Como divulgo com vocês?',/WhatsApp por código/],['Quanto custa?',/60,00/],['Posso testar antes?',/15 dias/]]){
     const result=await chat.chat({message,history});
     assert.match(result.reply,expected);
+    if(history.length)assert.doesNotMatch(result.reply,/Posso mostrar suas fotos/);
     assert.deepEqual(result.sources,[]);
     history.push({role:'user',content:message},{role:'assistant',content:result.reply});
   }

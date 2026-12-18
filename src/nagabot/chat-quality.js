@@ -16,6 +16,8 @@ export function reasoningTier({message,city,refs=[],focused,tools=[],model}){
   return 'flash';
 }
 
+export const unverifiedCityDate='Não consegui confirmar essa data nas referências oficiais disponíveis. Posso procurar pelo nome do lugar ou do acontecimento.';
+
 // Only inspect final text. Internal model reasoning is never stored or returned.
 export function checkReply({reply,city,facts,source,experienceQuote}){
   const t=fold(reply);
@@ -29,7 +31,7 @@ export function checkReply({reply,city,facts,source,experienceQuote}){
   if(city&&facts.length){
     const evidence=fold(facts.map(row=>row.content.split('Trecho: ').at(-1)).join(' '));
     const years=t.match(/\b(?:1[5-9]|20)\d{2}\b/g)||[];
-    if(years.some(y=>!evidence.split(' ').includes(y)))return 'Não consegui confirmar essa data nas referências oficiais disponíveis. Posso procurar pelo nome do lugar ou do acontecimento.';
+    if(years.some(y=>!evidence.split(' ').includes(y)))return unverifiedCityDate;
   }
   return '';
 }

@@ -1,4 +1,4 @@
-import {partnerOfferText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
+import {partnerPricingText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
 import {fold} from './city-navigation.js';
 
 // Public product explanations. These are not merchant answers, booking requests,
@@ -19,8 +19,8 @@ const answers = {
   shop:'Se alguém procura uma lembrança de Piri, posso mostrar o que a sua loja produz, fotos das peças, horários e como chegar. '+trial+'\n\nQuais peças você gostaria de destacar?',
   food:'Posso apresentar seu cardápio, faixa de preços, horários e opções para diferentes restrições alimentares, conforme as informações da sua equipe. '+trial+'\n\nQual é o prato que melhor representa a casa?',
   integration:'No Artax, posso consultar tarifas e vagas nas pousadas com a conexão habilitada. Para concluir a reserva, levo o hóspede ao canal da pousada com as datas e a ocupação preenchidas quando o sistema aceita. A equipe precisa validar a conexão do seu negócio.',
-  trial:trialAnswer+' Para começar, diga “Quero ser parceiro”.',
-  pricing:partnerOfferText({pricing:true})+' Para continuar depois do teste, é preciso manter a parceria paga. Se quiser começar, diga “Quero ser parceiro”.',
+  trial:trialAnswer,
+  pricing:partnerPricingText()+' O teste de 15 dias após a revisão não gera cobrança automática.',
   details:'Para apresentar bem seu negócio, uso descrição, fotos autorizadas, horários, localização, preços de referência e regras de atendimento. O cadastro passa por revisão. Para começar, diga “Quero ser parceiro”.',
   guest:'Com as datas e o número de hóspedes, consulto as opções disponíveis quando a pousada tem essa conexão. Se a finalização for externa, encaminho a consulta com os dados que o sistema aceita. Só a confirmação do estabelecimento conclui a reserva.',
   feedback:'Com a reserva confirmada no painel e autorização do cliente, envio um convite pelo WhatsApp a partir das 10h do dia seguinte à saída. A equipe vê a nota de 1 a 5 e o comentário em Reservas. A avaliação é privada.',
