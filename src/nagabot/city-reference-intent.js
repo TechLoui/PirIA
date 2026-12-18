@@ -1,6 +1,6 @@
 const fold = value => String(value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-const commercial = /\b(?:reservar|hospedar|hospedagem|pousadas?|hoteis?|hotel|tarifas?|diarias?|comprar|lojas?|restaurantes?|cancelamento|reembolso|checkin|checkout)\b|\bonde (?:ficar|comer|almocar|jantar)\b|\b(?:indique|recomende|procuro|busco)\b/;
-const citySubject = /\b(?:cavalhadas?|mascarados?|cucurucus?|festa do divino|pentecostes|matutina|meiapontense|meyapontense|meia ponte|jarbas (?:jayme|jaime)|veiga valle|santa dica|benedita cipriano|elder rocha|esboco historico|familias (?:pirenopolinas|tradicionais)|tombamento|prefeitos?|vereador(?:es|a|as)?|camara municipal|mesa diretora|presidente da camara|preside a camara|legislacao municipal|projetos? de lei|simbolos municipais|politica|gentilico|populacao|quantos habitantes|pedra de pirenopolis|quartzito|indicacao geografica|joias (?:de|em) prata|igreja matriz|igreja do (?:carmo|bonfim)|cine pireneus|teatro sebastiao|casa de camara|parque estadual dos pireneus|apa (?:dos )?pireneus|lagolandia)\b/;
+const commercial = /\b(?:reservar|hospedar|hospedagem|pousadas?|hoteis?|hotel|tarifas?|diarias?|comprar|lojas?|restaurantes?|cancelamento|reembolso|checkin|checkout)\b|\b(?:onde|lugar (?:para|pra)) (?:ficar|comer|almocar|jantar)\b|\b(?:indique|recomende|procuro|busco)\b/;
+const citySubject = /\b(?:cavalhadas?|mascarados?|cucurucus?|(?:carnaval|natal(?: do cerrado)?) programacao|programacao d[oa] (?:carnaval|natal)|festa do divino|pentecostes|matutina|meiapontense|meyapontense|meia ponte|jarbas (?:jayme|jaime)|veiga valle|santa dica|benedita cipriano|elder rocha|esboco historico|familias (?:pirenopolinas|tradicionais)|tombamento|prefeitos?|vereador(?:es|a|as)?|camara municipal|mesa diretora|presidente da camara|preside a camara|legislacao municipal|projetos? de lei|simbolos municipais|politica|gentilico|populacao|quantos habitantes|pedra de pirenopolis|quartzito|indicacao geografica|joias (?:de|em) prata|igreja matriz|igreja do (?:carmo|bonfim)|cine pireneus|teatro sebastiao|casa de camara|parque estadual dos pireneus|apa (?:dos )?pireneus|lagolandia)\b/;
 const cityHistory = /\b(?:historia|origem|fundacao|fundou|fundada|surgiu|nome|cultura|tradicoes|patrimonio|livros?|bibliografia|curiosidades)\b.*\b(?:piri|pirenopolis|cidade)\b|\b(?:piri|pirenopolis)\b.*\b(?:historia|origem|cultura|fundada|nome|livros?|tradicoes|patrimonio)\b|\bquem fundou\b/;
 const localQuestion = value => /\b(?:piri|pirenopolis)\b/.test(value);
 const discovery = /\b(?:cachoeiras?|trilhas?|passeios?|experiencias?|roteiros?|lugares|visitar|passear|fazer|comer|bares?|cafes?|servicos?|artesanato|estacionamento)\b/;
@@ -11,10 +11,34 @@ const publicQuestion=/\b(?:o que (?:voce |vc )?sabe|me (?:fale|conta|conte|fala)
 const institutionQuestion=/\b(?:biblioteca|conselho municipal|museu|secretaria de|coleta de|lei municipal|camara de pirenopolis|patrimonio|monumento|feriado|transporte coletivo|prefeitura|plano diretor|rodoviaria|centro historico|festa tradicional|arquivo publico|praca|capela|igreja|casarao|parque municipal|fundacao de|tombamento|ponte|distrito|povoado|estrada|rio|serra dos pireneus)\b/;
 const direct = value => !commercial.test(value) && (citySubject.test(value) || cityHistory.test(value) || civic.test(value) || institutionQuestion.test(value)&&publicQuestion.test(value)&&!discovery.test(value) || localQuestion(value) && !discovery.test(value) && (publicQuestion.test(value) || /\b(?:quem|quando|como|porque|por que|qual|quais|onde|o que|conte|explique|pesquise|rio|cerrado|museu|romaria|patrimonio)\b/.test(value)));
 
+const festival=/\b(cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?)\b/;
+const eventFollow=/^(?:e |mas )?(?:quanto (?:custa|e) (?:pra |para )?(?:assistir|a entrada|o ingresso|participar)|tem (?:ingresso|entrada gratuita)|e (?:gratis|gratuito)|quando (?:e|sera|vai ser) a proxima(?: edicao)?|(?:a )?(?:proxima edicao|programacao)|os ingressos)$/;
+function festivalQuestion(current,history){
+  if(!eventFollow.test(current)&&!festival.test(current))return null;
+  let subject=festival.exec(current)?.[1];
+  if(!subject){
+    for(const turn of history.filter(t=>t.role==='user').slice(-3).reverse()){
+      const previous=fold(turn.content);
+      if(commercial.test(previous))break;
+      subject=festival.exec(previous)?.[1];
+      if(subject)break;
+      if(!eventFollow.test(previous)&&!/\b(?:mascarados|cucurucus)\b/.test(previous))break;
+    }
+  }
+  if(!subject)return null;
+  if(/\b(?:quanto (?:custa|e) (?:pra |para )?(?:assistir|participar|a entrada)|ingressos?|entrada gratuita|e gratis|e gratuito)\b/.test(current))
+    return subject+' programação ingressos '+(current.match(/\b20\d\d\b/)?.[0]||'próxima edição');
+  if(/\bproxima(?: edicao)?$/.test(current))return subject+' programação próxima edição';
+  if(eventFollow.test(current))return subject+' programação';
+  return null;
+}
+
 // Only visitor turns supply context. Assistant prose cannot establish facts or
 // turn an unrelated date/guest count into a history question.
 export function cityReferenceIntent({ message = '', history = [] } = {}) {
   const current = fold(message);
+  const event=!commercial.test(current)&&festivalQuestion(current,history);
+  if(event)return {isCityQuestion:true,query:event};
   if (direct(current)) return { isCityQuestion: true, query: message.slice(0, 1000) };
   if (commercial.test(current)) return { isCityQuestion: false, query: message.slice(0, 1000) };
   if(/^(?:e |mas )?(?:os?|as?|qual o|qual a|quais os|quais as|quais foram os|quais foram as)?\s*(?:votacoes|projetos|votos|salarios|partidos|atribuicoes|sessoes|propostas|comissoes|funcoes)(?: d(?:eles|elas))?(?: em \d{4})?$/.test(current)){

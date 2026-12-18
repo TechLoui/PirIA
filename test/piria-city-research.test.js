@@ -147,3 +147,21 @@ test('when neither authority confirms a city question the model cannot supply it
   assert.match(result.reply,/Não consegui confirmar.*fonte oficial/);
   assert.equal(result.research.references,0);assert.deepEqual(result.sources,[]);
 });
+
+test('festival admission and next edition follow the event across a cultural digression, never a booking',async()=>{
+ const history=[{role:'user',content:'Como surgiram as Cavalhadas de Pirenópolis?'},{role:'user',content:'E os mascarados, o que representam?'}];
+ const ticket=cityReferenceIntent({message:'Quanto custa assistir?',history});
+ assert.equal(ticket.isCityQuestion,true);
+ assert.ok(cityResearchTopic(ticket.query)?.dynamic);
+ assert.match(ticket.query,/cavalhadas.*ingressos/);
+ history.push({role:'user',content:'Quanto custa assistir?'});
+ const date=cityReferenceIntent({message:'E quando é a próxima?',history});
+ assert.match(date.query,/cavalhadas.*próxima edição/);
+ assert.equal(cityReferenceIntent({message:'Quanto custa assistir?',history:[...history,{role:'user',content:'Quero reservar na Vila Rica'}]}).isCityQuestion,false);
+ assert.equal(cityResearchTopic('Cavalhadas preço de hotel e ingresso'),null);
+ const old={id:'old',title:'Cavalhadas',source:'https://pirenopolis.go.gov.br/aviso/',content:'Ingressos da edição de 2023.'};
+ const current={...old,id:'new',content:'Programação das Cavalhadas de 2027. Entrada gratuita.'};
+ const knowledge=createCityKnowledge({now:()=>Date.parse('2026-12-18T10:00:00Z'),research:{available:true,publicKnowledge:async()=>[old,current],research:async()=>({facts:[old,current],status:'researched'})}});
+ assert.deepEqual(await knowledge.publicKnowledge({query:ticket.query}),[current]);
+ assert.deepEqual((await knowledge.research({query:ticket.query})).facts,[current]);
+});

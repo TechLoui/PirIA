@@ -47,3 +47,11 @@ test('a merchant question is not a business name and does not open enrollment im
   await f.enrollment.receive(event('name','Estabelecimento de teste'));
   assert.match(f.messages.at(-1).text,/https:/);
 });
+
+test('asking to try the service while waiting for a business name never creates an invitation',async()=>{
+ const f=await fixture();
+ for(const [id,text] of [['p','Tenho uma padaria em Piri. Como divulgo com vocês?'],['v','Quanto custa?'],['t','Posso testar antes']])
+   assert.ok((await f.enrollment.receive(event(id,text))).handled);
+ assert.match(f.messages.at(-1).text,/15 dias/);assert.match(f.messages.at(-1).text,/nome do seu negócio/);
+ assert.equal((await f.repository.listCrmProspects()).length,0);assert.equal((await f.repository.listClientRegistrations()).length,0);
+});

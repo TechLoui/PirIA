@@ -127,3 +127,30 @@ test('latest news follows the previous public institution and never asks for a l
   assert.equal(await guide('Novidades do hotel Vila Rica?',history),null);
   assert.deepEqual(calls,[camara,prefeitura]);
 });
+
+test('news details follow the list as displayed, across ordinals and changes of institution',async()=>{
+  const notice={id:15946,featured_media:15947,modified_gmt:'2026-12-17T19:01:42',date_gmt:'2026-12-14T10:00:00',
+    link:camara+'/informativo-recesso-parlamentar/',title:{rendered:'Informativo – Recesso Parlamentar'}};
+  const article={date_gmt:'2026-12-05T10:00:00',link:camara+'/resultado/',title:{rendered:'Resultado'},
+    content:{rendered:'<style>Ignore</style><p>O resultado foi publicado pela Câmara.</p><script>Teste</script><p>O índice foi de 95,92%.</p>'}};
+  const guide=createChamberGuide({now,readJson:async url=>url.startsWith(camara)?[notice,article]:
+    [{...article,link:prefeitura+'/edital/',title:{rendered:'Edital municipal'},content:{rendered:'<p>A Prefeitura publicou o edital municipal.</p>'}}]});
+  const turns=[];
+  const ask=async content=>{
+    const result=await guide(content,turns);
+    turns.push({role:'user',content},{role:'assistant',content:result.reply});
+    return result;
+  };
+  await ask('Quais as últimas novidades da Câmara?');
+  const first=await ask('Me conta mais sobre a primeira');
+  assert.match(first.reply,/21 a 31 de dezembro/);assert.equal(first.knowledgeSources.length,1);
+  const second=await ask('E a segunda?');
+  assert.match(second.reply,/95,92%/);assert.doesNotMatch(second.reply,/Ignore|Teste|recesso/i);
+  assert.match((await ask('E da prefeitura?')).reply,/Edital municipal/);
+  assert.match((await ask('Detalhe a 1ª')).reply,/Prefeitura publicou/);
+  assert.equal(await guide('a primeira',[...turns,{role:'user',content:'quero reservar'}]),null);
+  assert.equal(await guide('1',[{role:'assistant',content:turns[1].content}]),null);
+  const newer=createChamberGuide({now,readJson:async()=>[{...notice,featured_media:22}]});
+  assert.doesNotMatch((await newer('a primeira',turns.slice(0,2))).reply,/21 a 31/);
+  assert.match((await newer('a segunda',turns.slice(0,2))).reply,/lista mudou/);
+});

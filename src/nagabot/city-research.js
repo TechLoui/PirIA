@@ -29,7 +29,8 @@ export function cityResearchTopic(query) {
   const normalized = fold(query);
   const publicFacility=/\b(?:museu|biblioteca municipal|prefeitura|coleta seletiva|secretaria municipal|transporte publico|parque estadual|camara municipal|posto de saude|centro de atendimento ao turista)\b/.test(normalized);
   const forCommerce=publicFacility?normalized.replace(/\b(?:horarios?|funciona\w*|abert[oa]s?|fecha\w*)\b/g,' '):normalized;
-  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || commercial.test(forCommerce) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
+  const publicEvent=/^(?:cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?) programacao ingressos (?:proxima edicao|20\d\d)$/.test(normalized);
+  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || (!publicEvent&&commercial.test(forCommerce)) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
   const searchable=normalized.replace(/\bcomo funciona\b/g,' ');
   const words = [...new Set(searchable.split(' ').filter(word => word.length >= 3 && !stop.has(word)))].slice(0,9);
   if (!words.length) return null;
@@ -43,7 +44,7 @@ const sourceLabel = url => {
   return publisher===camara?'Câmara Municipal de Pirenópolis':publisher===prefeitura?'Prefeitura de Pirenópolis':
     publisher===statePortals.cultura?'Secretaria de Cultura de Goiás':publisher===statePortals.meioambiente?'Semad Goiás':'Goiás Turismo';
 };
-const discoveryStop=new Set('atual atuais atualmente surgiu surgiram historia fundou fundada origem historico historica primeiro primeira camara municipal quem fez hoje agora ontem amanha proxima proximo ultimas ultimos novidades programacao calendario ano anos local funciona horario horarios aberto abre fecha onde epoca significado'.split(' '));
+const discoveryStop=new Set('atual atuais atualmente surgiu surgiram historia fundou fundada origem historico historica primeiro primeira camara municipal quem fez hoje agora ontem amanha proxima proximo ultimas ultimos novidades programacao calendario ingressos edicao ano anos local funciona horario horarios aberto abre fecha onde epoca significado'.split(' '));
 function discoveryPlan(topic){
   const q=topic.topic,primary=topic.words.filter(w=>!discoveryStop.has(w));
   const terms=primary.length?primary:topic.words;

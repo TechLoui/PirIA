@@ -1,4 +1,4 @@
-import {partnerOfferText} from './partner-offer.js';
+import {partnerOfferText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
 import {fold} from './city-navigation.js';
 
 // Public product explanations. These are not merchant answers, booking requests,
@@ -19,6 +19,7 @@ const answers = {
   shop:'Se alguém procura uma lembrança de Piri, posso mostrar o que a sua loja produz, fotos das peças, horários e como chegar. '+trial+'\n\nQuais peças você gostaria de destacar?',
   food:'Posso apresentar seu cardápio, faixa de preços, horários e opções para diferentes restrições alimentares, conforme as informações da sua equipe. '+trial+'\n\nQual é o prato que melhor representa a casa?',
   integration:'No Artax, posso consultar tarifas e vagas nas pousadas com a conexão habilitada. Para concluir a reserva, levo o hóspede ao canal da pousada com as datas e a ocupação preenchidas quando o sistema aceita. A equipe precisa validar a conexão do seu negócio.',
+  trial:trialAnswer+' Para começar, diga “Quero ser parceiro”.',
   pricing:partnerOfferText({pricing:true})+' Para continuar depois do teste, é preciso manter a parceria paga. Se quiser começar, diga “Quero ser parceiro”.',
   details:'Para apresentar bem seu negócio, uso descrição, fotos autorizadas, horários, localização, preços de referência e regras de atendimento. O cadastro passa por revisão. Para começar, diga “Quero ser parceiro”.',
   guest:'Com as datas e o número de hóspedes, consulto as opções disponíveis quando a pousada tem essa conexão. Se a finalização for externa, encaminho a consulta com os dados que o sistema aceita. Só a confirmação do estabelecimento conclui a reserva.',
@@ -41,7 +42,8 @@ export function projectGuide(message,history=[],options={}) {
   if (/\b(?:historia d[aeo]|cavalhadas|cachoeira|igreja|mascarados|evento|prefeito|festa d[oa]|matriz|rua do|ponte do|trilha|imposto|tributacao)\b/.test(t) && !/\b(?:projeto|voce ajuda|piria ajuda)\b/.test(t)) return null;
   const self=/^(?:(?:oi|ola|bom dia|boa noite|boa tarde) )?(?:quem (?:e voce|e vc|sao voces|voce e)|o que (?:voce|vc|voces) (?:faz|fazem|sabe fazer|pode fazer|pode fazer por mim)|(?:se apresente|apresente se|me fale sobre voce|me conta sobre voce|me apresente o projeto|como voce funciona|o que e esse projeto|qual e a sua funcao))(?: por favor)?$/.test(addressed);
   const context=Boolean(prior||options.merchant);
-  const sales=['business','shop','food','lodging','details','integration','pricing','feedback'].includes(prior);
+  const sales=['business','shop','food','lodging','details','integration','pricing','feedback','trial'].includes(prior)||previous?.role==='assistant'&&[partnerSignupText(),partnerSignupText(true)].includes(previous.content);
+  if(sales&&trialQuestion(t))return {projectTopic:'trial',reply:answers.trial,sources:[],provider:'deepseek'};
   if (sales && /^(?:e )?(?:qual (?:o )?(?:valor|preco)|quanto (?:custa|pago|e)|preco|valor|mensalidade)(?: (?:da parceria|do plano|para participar|por mes))?$/.test(t))return {projectTopic:'pricing',reply:answers.pricing,sources:[],provider:'deepseek'};
   if (sales && /^(?:e )?(?:como (?:faco para participar|participo|comeco|entro|funciona o cadastro)|o que preciso(?: enviar)?|tenho interesse|sim)$/.test(t))return {projectTopic:'details',reply:answers.details,sources:[],provider:'deepseek'};
   const explanatory=ask || self || /^(?:como funciona|fale sobre|me fala sobre|me apresente|me explica|explique|quero saber mais sobre) (?:esse |o )?projeto\b/.test(t) || /\b(?:o que (?:voce|vc) (?:faz|oferece)|como (?:voce|vc) (?:ajuda|pode ajudar)|qual (?:a )?sua (?:funcao|importancia))\b/.test(t) || context && /^(?:e (?:para|pra|pro|as|os|o|a|como)|como funciona|como assim|me explica|mais detalhes|quais as vantagens|me conte mais|e na pratica|como pode|como voce|o que voce)\b/.test(t);

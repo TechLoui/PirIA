@@ -204,3 +204,10 @@ test('date-only historic replies cannot establish a bank as the selected busines
  const records=[place('bank',{name:'Bradesco Dia&Noite',category:'servicos'}),vilaRica()];
  const history=[{role:'user',content:'Vila Rica'},{role:'assistant',content:'Qual período?'},{role:'user',content:'Dia 12 e dia 13 de dezembro'},{role:'assistant',content:'Quantas pessoas?'}];assert.deepEqual(ids(choose(records,'2 pessoas',history)),['vila-rica']);
 });
+
+test('a new lunch request near the center releases the previous stay while a question about breakfast stays focused',()=>{
+  const food=place('central',{name:'Restaurante Jardim',category:'gastronomia',address:'Centro Histórico',summary:'Almoço.'});
+  const records=[vilaRica(),food],focusBusinessId='vila-rica';
+  assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Tem algum lugar para almoçar perto do centro?',focusBusinessId})),['central']);
+  assert.deepEqual(ids(selectPublicChatCandidates(records,{message:'Tem café da manhã lá?',focusBusinessId})),['vila-rica']);
+});

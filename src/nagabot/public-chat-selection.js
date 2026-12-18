@@ -63,7 +63,7 @@ function excludesChildren(query) {
 }
 
 const alternativeRequest = message => /\b(?:outr[oa]s?|mais) (?:parceir\w*|pousadas?|hoteis|hospedagens|lugares?|opcoes|opcao|restaurantes?|passeios?)\b|\b(?:nova busca|buscar outros|ver parceiros|mostrar parceiros)\b/.test(fold(message));
-const newSearch = message => /\b(?:onde|indique|recomende|procuro|procurando|busco|buscar)\b|\bquero (?:comer|jantar|almocar|conhecer|visitar)\b/.test(message) && !/\b(?:ai|la|nesse|nessa|neste|nesta)\b/.test(message);
+const newSearch = message => /\b(?:onde|indique|recomende|procuro|procurando|busco|buscar)\b|\bquero (?:comer|jantar|almocar|conhecer|visitar)\b|\b(?:algum|outro|um) lugar (?:pra|para) (?:comer|almocar|jantar|dormir|ficar)\b/.test(message) && !/\b(?:ai|la|nesse|nessa|neste|nesta)\b/.test(message);
 
 // Interest is a public-record selection, never authority to access private data.
 // Only visitor messages establish a name; names in assistant recommendations do not.

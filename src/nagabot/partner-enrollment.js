@@ -1,5 +1,5 @@
 import {projectGuide} from './project-guide.js';
-import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
+import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText,trialQuestion,trialAnswer} from './partner-offer.js';
 import {createHash,randomUUID} from 'node:crypto';
 import {referralKey,referralSource,referralCommand} from './partner-referrals.js';
 import {partnerPhone,partnerPhoneId} from './partner-management.js';
@@ -58,6 +58,8 @@ export function createPartnerEnrollment({repository,vault,registrations,whatsapp
       const pending=current?.status==='awaiting_name'&&Date.parse(current.expiresAt)>now();
       const ref=await referralSource(repository,(pending&&current.referral)||referralKey(text),partnerPhoneId(phone),now());
       await update(phone,value=>({...value,referral:ref?.ref||null,id:key(phone),kind:'partner-enrollment',version:value?.version||randomUUID(),status:'awaiting_name',createdBy:actorUid,createdAt:value?.createdAt||at(),updatedAt:at(),expiresAt:new Date(now()+30*60000).toISOString(),events:[...(value?.events||[]),eventId].slice(-32)}));reply=commercialQuestion(text)?`A proposta inicial é ${(CRM_COMMERCIAL_POLICY.generalAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PJ e ${(CRM_COMMERCIAL_POLICY.personAmountCents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}/mês para PF, nos primeiros 12 meses. Após a revisão, há 15 dias de teste, sem cobrança automática. Posso preparar seu cadastro. Qual é o nome do seu negócio?`:pitch;}
+    }else if(trialQuestion(text)){
+     reply=trialAnswer+' Qual é o nome do seu negócio?';
     }else if(/\b(?:quanto|preco|valor|mensalidade|custa|como funciona|vantagem|beneficio)\b/.test(text)){
      const money=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});reply=`A proposta inicial é ${money(CRM_COMMERCIAL_POLICY.generalAmountCents)}/mês para PJ e ${money(CRM_COMMERCIAL_POLICY.personAmountCents)}/mês para PF, nos primeiros 12 meses. O teste de 15 dias começa após a revisão e não gera cobrança automática. Não prometemos quantidade de vendas.\n\nQual é o nome do seu negócio?`;
     }else if(/\b(?:reservar|hospedar|onde comer|onde ficar|cachoeira)\b/.test(text)){await update(phone,value=>({...value,status:'paused',updatedAt:at()}));return {handled:false};}

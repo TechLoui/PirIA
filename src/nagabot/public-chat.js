@@ -5,7 +5,7 @@ import {tripReply,walkWithoutCafe} from './piri-trip.js';
 import {municipalReply} from './municipal-guide.js';
 import {referralCommand} from './partner-referrals.js';
 import {fold} from './city-navigation.js';
-import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerOfferText} from './partner-offer.js';
+import {partnerEnrollmentIntent,partnerCommercialQuestion,partnerSignupText} from './partner-offer.js';
 import {partnerBookingHook} from './partner-booking-hook.js';
 import {dayWorkIntent,dayWorkRouteIntent} from './day-work-language.js';
 import {reservationStepInstructions,nextReservationQuestion} from './reservation-steps.js';
@@ -105,6 +105,8 @@ function researchGap(query,status){
   const reason=status==='unavailable'?'Não consegui consultar as fontes oficiais agora.':'Não consegui confirmar essa informação em uma fonte oficial de Pirenópolis.';
   if(/\b(?:votou|votaram|votos|votacoes|votacao|projetos?)\b/.test(q))
     return reason+(/\b\d+\b/.test(q)?' Você sabe a data da sessão?':' Qual é o número ou o assunto do projeto?');
+  if(/\bprogramacao ingressos\b/.test(q))return 'Ainda não consegui confirmar se a entrada é gratuita ou quanto custa o ingresso nessa edição.';
+  if(/\bprogramacao proxima edicao\b/.test(q))return 'Ainda não consegui confirmar a data da próxima edição nos canais oficiais.';
   if(/\b(?:agenda|festival|programacao|eventos?|cavalhadas|festas?|canto da primavera)\b/.test(q))
     return reason+(/\b20\d\d\b/.test(q)?' Você sabe o nome do organizador ou o local?':' Qual edição ou data você quer conferir?');
   if(/\b(?:vereador(?:es|a|as)?|camara|mesa diretora)\b/.test(q))
@@ -207,7 +209,7 @@ export function createConfiguredPublicChat({ quality, dayWork, catalogue, bookin
       const official=municipalReply(input.message,now());
       if(official)return official;
       if(referralCommand(fold(input.message))||input.message.trim()==='/indicar')return {reply:'Para gerar seu convite, use o WhatsApp cadastrado como responsável pela empresa. Envie /indicar para a PirIA em https://wa.me/556292188519?text=%2Findicar e compartilhe o link com o empresário interessado.',sources:[],provider:'deepseek'};
-      if(partnerEnrollmentIntent(input.message)||partnerCommercialQuestion(input.message))return {reply:partnerOfferText({pricing:partnerCommercialQuestion(input.message)})+' Para começar o cadastro, confirme seu WhatsApp por código. https://wa.me/556292188519?text=Quero%20ser%20parceiro',sources:[],provider:'deepseek'};
+      if(partnerEnrollmentIntent(input.message)||partnerCommercialQuestion(input.message))return {reply:partnerSignupText(partnerCommercialQuestion(input.message)),sources:[],provider:'deepseek'};
       if(dayWork&&dayWorkIntent(input.message)){const route=dayWorkRouteIntent(input.message),start=route==='employer'?'Quero publicar uma vaga de diária':route==='worker'||route==='jobs'?'Quero cadastrar meu perfil de diarista':route==='profile'?'Ver meu perfil':'/diarias';const vacancies=await dayWork.findJobs();return {reply:'Posso ajudar com vagas de diária em Piri. Você se candidata; o parceiro escolhe e combina diretamente. Para encontrar vagas, cadastrar seu perfil ou publicar uma oportunidade, abra a PirIA no WhatsApp: https://wa.me/556292188519?text='+encodeURIComponent(start)+' . Parceiros também gerenciam as candidaturas na aba Diárias do painel.'+(vacancies.jobs.length?' Há vagas abertas na lista.':' Ainda não há vagas abertas nesta página.'),sources:[],provider:'deepseek'};}
       if (!configured) throw fail(503, 'CHAT_NOT_CONFIGURED', 'O atendimento da PirIA está sendo preparado. Tente novamente em breve.');
       if (active >= concurrency) throw fail(429, 'CHAT_BUSY', 'A PirIA está atendendo outras pessoas. Tente novamente em instantes.');

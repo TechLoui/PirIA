@@ -51,7 +51,7 @@ test('requisições concorrentes de disponibilidade são deduplicadas e resultad
 test('Jardim sem chave própria nunca recebe credenciais globais ou Elizabeth', async () => {
   let calls = 0;
   const env = { ARTAX_ELIZABETH_API_KEY: 'elizabeth-only', ARTAX_API_KEY: 'global-other-property', ARTAX_CLIENT_ID: 'legacy-other', ARTAX_CLIENT_SECRET: 'legacy-other-secret' };
-  const client = createArtaxApi({ propertyId: 'casa-jardim-piri', env, fetchImpl: async () => { calls++; return json(available()); } });
+  const client = createArtaxApi({ propertyId: 'casa-jardim-piri', env, now: () => timestamp, fetchImpl: async () => { calls++; return json(available()); } });
   assert.equal(client.getStatus().configured, false);
   await assert.rejects(client.getQuote({ ...stay, propertyId: 'casa-jardim-piri' }, { ...property, id: 'casa-jardim-piri', name: 'Casa Jardim Piri' }), { code: 'ARTAX_API_NOT_CONFIGURED' });
   assert.equal(calls, 0);

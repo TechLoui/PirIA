@@ -92,9 +92,57 @@ function newsOrigins(q,history){
   return both;
 }
 
+const switchNews=/^(?:e )?(?:as )?(?:d[ao]|n[ao]) (prefeitura|camara|vereadores)(?: municipal)?$/;
+function newsIndex(q){
+  const match=q.match(/^(?:e |mas )?(?:(?:me )?(?:conta|conte|diga|fala|fale|explica|explique|detalhe|detalha|mostra|mostre|abra|abre|quero saber|quero ver|saiba)(?: mais)? |mais (?:detalhes )?)?(?:(?:sobre |d|n)?a |sobre |o |do |numero )?(primeir[ao]|segund[ao]|terceir[ao]|[123])(?: noticia| publicacao| aviso| item)?(?: por favor)?$/);
+  if(!match)return -1;
+  return /^\d$/.test(match[1])?Number(match[1])-1:match[1].startsWith('primeir')?0:match[1].startsWith('segund')?1:2;
+}
+function newsRequest(q,history){
+  const direct=newsOrigins(q,history);
+  if(direct)return {origins:direct};
+  const index=newsIndex(q),change=q.match(switchNews);
+  if(index<0&&!change)return null;
+  // Keep the order the visitor saw, even if the live feed has changed since.
+  // Use prior text for selection only. All URLs and details come from the feed.
+  for(let i=history.length-1;i>=0;i--){
+    const turn=history[i];
+    if(turn.role!=='user')continue;
+    const previous=fold(turn.content);
+    if(newsIndex(previous)>=0)continue;
+    const switched=previous.match(switchNews);
+    const origins=switched?[switched[1]==='prefeitura'?prefeitura:camara]:newsOrigins(previous,history.slice(0,i));
+    if(!origins)return null;
+    const text=history[i+1]?.role==='assistant'?history[i+1].content:'';
+    const lines=text.split(/\n+/).map(v=>v.trim()).filter(v=>/^\d\d\/\d\d\/20\d\d — /.test(v));
+    if(!lines.length)return null;
+    if(change)return {origins:[change[1]==='prefeitura'?prefeitura:camara]};
+    return {origins,index,line:lines[index]};
+  }
+  return null;
+}
+function postDescription(page,url){
+  // Manually read the image-only recesso notice. Never reuse it after an edit.
+  if(page.id===15946&&page.featured_media===15947&&page.modified_gmt==='2026-12-17T19:01:42'&&url===camara+'/informativo-recesso-parlamentar/')
+    return 'A Câmara informou que de 21 a 31 de dezembro de 2026 não haverá sessões ordinárias. O atendimento administrativo segue no horário habitual. A última sessão ordinária do ano estava prevista para 16 de dezembro.';
+  const html=page.content?.rendered;
+  if(typeof html!=='string'||html.length>60000||page.content.protected)return '';
+  const $=load(html);
+  $('script,style,noscript,iframe,form,button,svg,nav,video,audio,[hidden]').remove();
+  $('p,li,br,div,h1,h2,h3').append(' ');
+  const text=clean($.text());
+  if(text.length<25)return '';
+  const excerpt=[];
+  for(const {segment} of new Intl.Segmenter('pt-BR',{granularity:'sentence'}).segment(text)){
+    if(/https?:|www\.|@|\d{8}|[<>{}]/i.test(segment)||segment.length+excerpt.join('').length>450||excerpt.length>=2)break;
+    excerpt.push(segment);
+  }
+  return excerpt.length?'“'+excerpt.join('').trim()+'”':'';
+}
+
 async function headlines(origin,readJson,now){
   const owner=origin===camara?'Câmara Municipal':'Prefeitura';
-  const list=await readJson(origin+'/wp-json/wp/v2/posts?per_page=3&orderby=date&order=desc&_fields=id,title,link,date_gmt',{timeoutMs:5000});
+  const list=await readJson(origin+'/wp-json/wp/v2/posts?per_page=3&orderby=date&order=desc&_fields=id,title,link,date_gmt,modified_gmt,featured_media,content',{timeoutMs:5000});
   if(!Array.isArray(list)||list.length>3)return null;
   const posts=[];
   for(const page of list){
@@ -103,7 +151,7 @@ async function headlines(origin,readJson,now){
     const title=clean(load(page.title.rendered).text());
     if(!title||title.length>180||/https?:|@|\d{8}/i.test(title))continue;
     if(posts.some(p=>p.url===url))continue;
-    posts.push({title,url,time,date:day(time).split('-').reverse().join('/')});
+    posts.push({title,url,time,description:postDescription(page,url),date:day(time).split('-').reverse().join('/')});
   }
   if(!posts.length)return null;
   return posts.map(post=>({...post,owner}));
@@ -128,8 +176,9 @@ export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,rea
     const q=councilContext(fold(message),history);
     if(/\b(?:federal|deputados|senado|estadual|outro municipio|camara e cadeia|camera|goiania|anapolis|brasilia)\b/.test(q))return null;
     const result=(title,url,reply)=>({reply,sources:[],provider:'deepseek',knowledgeSources:[{id:'city-camara',title,source:'Câmara Municipal de Pirenópolis — '+url,validUntil:day(now())}]});
-    const origins=newsOrigins(q,history);
-    if(origins){
+    const request=newsRequest(q,history);
+    if(request){
+      const {origins,index,line}=request;
       const lists=await Promise.all(origins.map(async origin=>{
         let row=cache.get(origin);
         if(!row||row.expires<=now()||row.day!==day(now())){
@@ -141,6 +190,16 @@ export function createChamberGuide({now=Date.now,readJson=readCitySourceJson,rea
         return answer||[];
       }));
       const posts=lists.flat().sort((a,b)=>b.time-a.time).slice(0,3);
+      if(index!==undefined){
+        const post=posts.find(p=>line===p.date+' — '+p.title||line===p.date+' — '+p.owner+' · '+p.title);
+        if(!post){
+          const reply=line?'A lista mudou e não consegui confirmar essa publicação. Quer ver as novidades atuais?':'A lista não tinha essa opção. Qual título você quer conhecer melhor?';
+          return {reply,provider:'deepseek',sources:[],knowledgeSources:[]};
+        }
+        const detail=bulletin([post],now);
+        detail.reply=post.title+'\n'+post.owner+' · '+post.date+'\n\n'+(post.description||'A publicação não traz detalhes em texto. Você pode abrir o conteúdo original no link abaixo.');
+        return detail;
+      }
       if(posts.length){
         if(/\bde hoje\b/.test(q)){
           const current=posts.filter(p=>day(p.time)===day(now()));

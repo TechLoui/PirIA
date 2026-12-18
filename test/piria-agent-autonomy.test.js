@@ -32,3 +32,21 @@ test('natural worker and employer vocabulary does not capture accommodation rate
  assert.equal(dayWorkRouteIntent('Sou diarista'),'worker');assert.equal(dayWorkRouteIntent('Quero me cadastrar como diarista'),'worker');assert.equal(dayWorkRouteIntent('Preciso de uma camareira'),'employer');assert.equal(dayWorkRouteIntent('Qual o valor da diária do hotel?'),'');
  assert.deepEqual(parseDayWorkAnswer('fim de semana','weekdays'),[0,6]);assert.deepEqual(parseDayWorkAnswer('segunda a sexta','weekdays'),[1,2,3,4,5]);assert.deepEqual(parseDayWorkAnswer('limpeza e cozinha','roles'),['limpeza','cozinha']);assert.equal(parseDayWorkAnswer('todos menos domingo','weekdays'),null);
 });
+
+test('a local merchant can ask about promotion, price and trial without tourist suggestions',async()=>{
+  const chat=createConfiguredPublicChat({env:{}});
+  const history=[];
+  for(const [message,expected] of [['Eu tenho uma padaria em Piri. Como divulgo com vocês?',/WhatsApp por código/],['Quanto custa?',/60,00/],['Posso testar antes?',/15 dias/]]){
+    const result=await chat.chat({message,history});
+    assert.match(result.reply,expected);
+    assert.deepEqual(result.sources,[]);
+    history.push({role:'user',content:message},{role:'assistant',content:result.reply});
+  }
+  assert.equal(partnerEnrollmentIntent('Qual padaria abre domingo?'),false);
+  assert.equal(partnerEnrollmentIntent('Como anuncio minha padaria?'),true);
+});
+test('no duplicate visit invitation after a natural request for the date',()=>{
+  const reply='Para eu verificar valores e horários, me diga a data em que pretende ir.';
+  const source={isPartner:true,id:'reserva',category:'passeios',experienceBooking:{provider:'vagafogo',businessId:'reserva'}};
+  assert.equal(partnerBookingHook({source,input:{message:'Quero conhecer a Vagafogo'},reply}),reply);
+});

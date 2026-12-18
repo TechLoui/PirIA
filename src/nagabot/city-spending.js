@@ -14,30 +14,53 @@ const topics=[
   {name:'Canto da Primavera',match:/\bcanto da primavera\b/}
 ];
 const finance=/\b(?:custou|custos?|custaram|custando|custa|custara|gastando|gastava|gasta|gastos?|gastou|gastaram|gastara|valor do natal|valor da decoracao|despesas?|verbas?|empenh\w*|liquidad\w*|pagou|pagaram|pagos?|pagamentos?|contratad[oa]s?|investi\w*|dinheiro publico|portal da transparencia|orcamento|valor total)\b/;
-const exclude=/\b(?:hoteis|hotel|diarias?|minha viagem|passar o natal|ir para|pra ir|para ir|me custa|vou gastar|vou pagar|viagem|quarto|restaurante|almoco|jantar|comer|restaurantes?|pousada\w*|ceia|ingresso\w*|pacote\w*|turista\w*|comprar|viajar|hosped\w*|aluguel|voos?|passage\w*|goiania|brasilia|anapolis|rio grande do norte|outra cidade|salario\w*)\b/;
+const exclude=/\b(?:assistir|participar|visitar|programacao|atracoes|entradas?|bilhetes?|passeio\w*|hoteis|hotel|diarias?|minha viagem|passar o natal|ir para|pra ir|para ir|me custa|vou gastar|vou pagar|viagem|quarto|restaurante|almoco|jantar|comer|restaurantes?|pousada\w*|ceia|ingresso\w*|pacote\w*|turista\w*|comprar|viajar|hosped\w*|aluguel|voos?|passage\w*|goiania|brasilia|anapolis|rio grande do norte|outra cidade|salario\w*)\b/;
 const topicOf=q=>topics.find(t=>t.match.test(q));
-const numberOf=q=>q.match(/\bempenho (?:n |numero |n o |no )?([1-9]\d{0,8})\b/)?.[1];
-const yearOf=(q,year)=>Number(q.match(/\b(20\d{2})\b/)?.[1])||(/\bano passado\b/.test(q)?year-1:0);
+const reference=/\bempenho (?:n |numero |n o |no )?([1-9]\d{0,8})\b/;
+const numberOf=q=>q.match(reference)?.[1];
+function yearOf(q,year){
+  const text=q.replace(reference,'');
+  return Number(text.match(/\b(20\d{2})\b/)?.[1])||(/\bano passado\b/.test(q)?year-1:/\b(?:este|esse|neste|nesse) ano\b/.test(q)?year:0);
+}
+function definition(q){
+  return /\b(?:significa|o que (?:e|quer dizer)|diferenca entre|o que seria|me explica)\b/.test(q)
+    && /\b(?:liquidad[oa]|liquidacao da despesa|valor empenhado|empenho)\b/.test(q)
+    && !numberOf(q)&&!exclude.test(q);
+}
+function detailOf(q){
+  if(/\b(?:saldo|falta(?:va|m)?(?: pagar| ser pago| quitar| de pagamento)|quanto (?:ainda )?falta$|resta(?:m)? pagar|pendente|ja (?:foi )?(?:tudo pago|pago tudo|pagaram tudo|quitado)|sem pagar)\b/.test(q))return 'balance';
+  if(/\b(?:quem recebeu|pra quem|para quem|favorecid[oa]|credor|qual (?:foi )?(?:a )?empresa)\b/.test(q))return 'vendor';
+  if(/\b(?:numero do empenho|qual (?:foi |e )?o empenho|de que ano)\b/.test(q))return 'number';
+  if(/\b(?:pagou|pagaram|foi pago|ja pago|ja pag[oas]+|valor pago|quanto recebeu|quanto saiu)\b/.test(q)&&!/\b(?:liquid\w*|empenhado|gasto\w*)\b/.test(q))return 'paid';
+  if(/\bliquidad[oa]s?\b/.test(q)&&!/\b(?:pag\w+|empenhado)\b/.test(q))return 'liquidated';
+  return '';
+}
 function question(message,history,year){
   const q=fold(message);
-  if(exclude.test(q))return null;
-  const topic=topicOf(q),number=numberOf(q);
-  let edition=yearOf(q,year);
-  if(number&&Number(number)===edition)edition=year;
-  const request=finance.test(q)||/\bquanto (?:foi|deu)|quanto (?:a prefeitura )?(?:ja )?(?:desembolsou|destinou|repassou)\b/.test(q);
-  if((topic&&request)||number)return {topic,number,year:edition||year};
-  if(!/^(?:e |mas )?(?:em |no ano de |no )?(?:20\d\d|ano passado|este ano|esse ano|quanto\b.*|qual (?:foi )?o valor.*|quem recebeu.*|pra quem.*|para quem.*|qual (?:a )?empresa.*|(?:o |os |a |as )?(?:saldo|pagamento|empenho|favorecido|credor|empresa|valor|valor pago|liquidado|total)|ja (?:foi pago|pagaram|pagou).*|(?:quanto )?foi pago.*|qual (?:foi )?o empenho|desse total.*|(?:o )?natal(?: do cerrado)?|(?:o )?carnaval|(?:as )?cavalhadas)$/.test(q))return null;
-  for(const turn of history.filter(t=>t.role==='user').slice(-3).reverse()){
-    const prev=fold(turn.content);
-    if(exclude.test(prev))break;
-    const base=topicOf(prev),id=numberOf(prev);
-    if((base||id)&&(finance.test(prev)||request||numberOf(prev))){
-      return {topic:topic||base,number:topic?undefined:id,year:edition||yearOf(prev,year)||year};
+  const detail=detailOf(q);
+  let active=null;
+  // Rebuild context exclusively from visitor turns. A change of subject clears it.
+  for(const text of [...history.filter(t=>t.role==='user').slice(-4).map(t=>fold(t.content)),q]){
+    if(exclude.test(text)){active=null;continue;}
+    const topic=topicOf(text),number=numberOf(text),edition=yearOf(text,year);
+    const request=finance.test(text)||/\bquanto (?:foi|deu)|quanto (?:a prefeitura )?(?:ja )?(?:desembolsou|destinou|repassou)\b/.test(text);
+    if(number||topic&&(request||detailOf(text))){
+      active={topic,number,year:edition||year};
+      continue;
     }
-    if(!/^(?:e )?(?:(?:em )?20\d\d|ano passado|quem recebeu|quanto (?:ja )?(?:foi pago|pagaram)|fontes)$/.test(prev))break;
-    edition||=yearOf(prev,year);
+    if(!active)continue;
+    const short=text.replace(/^(?:e |mas )/,'').replace(/ por favor$/,'');
+    if(/^(?:(?:o )?natal(?: do cerrado)?|(?:o )?carnaval|(?:as )?cavalhadas|(?:a )?festa do divino|(?:o )?canto da primavera)(?: de 20\d\d)?$/.test(short)){
+      active={topic,year:edition||active.year};continue;
+    }
+    const period=/^(?:(?:em |no ano de |no )?20\d\d|(?:no )?ano passado|(?:neste|nesse|este|esse) ano)$/.test(short);
+    const follow=detailOf(text)&&/^(?:quanto|quem|o|a|qual|ja|para|pra|desse|deste|isso|foi|falta|pagaram|tem|saldo|valor|liquidado|favorecido|credor|empresa)\b/.test(short);
+    if(!period&&!follow&&!definition(text)&&!/^(?:fontes?|quanto|quanto (?:custou|foi gasto)|qual (?:foi )?o valor|o total|o pagamento|o empenho)$/.test(short)){
+      active=null;continue;
+    }
+    if(edition)active.year=edition;
   }
-  return null;
+  return active&&{...active,detail};
 }
 
 // Keep only fields needed in public answers. Never propagate taxpayer identifiers,
@@ -57,7 +80,7 @@ function extract(record,{topic,number,year},today){
   if(topic?.action&&(fold(record.Acao)!==fold(topic.action)||fold(record.OrgaoGestor)!=='fundo municipal de desenvolvimento cultural'))return null;
   if(topic&&(!topic.match.test(history)||new RegExp('\\b'+fold(topic.name)+' (?:de )?(?!'+year+')20\\d\\d\\b').test(history)))return null;
   const [committed,canceled,liquidated,paid]=[record.ValorEmpenhado,record.ValorAnulacao,record.ValorLiquidado,record.ValorPago].map(cents);
-  if([committed,canceled,liquidated,paid].includes(null)||committed<canceled||paid>liquidated||liquidated>committed)return null;
+  if([committed,canceled,liquidated,paid].includes(null)||committed<canceled||paid>liquidated||liquidated>committed-canceled)return null;
   const vendor=typeof record.Fornecedor==='string'&&/^[\p{L} .'-]{3,85}$/u.test(record.Fornecedor)&&
     (fold(record.Fornecedor)==='instituto meta e verso'||String(record.CpfCnpjCredor||'').replace(/\D/g,'').length===14)
     ? (fold(record.Fornecedor)==='instituto meta e verso'?'Instituto Meta e Verso':record.Fornecedor):'';
@@ -73,6 +96,15 @@ function render(rows,{topic,year,detail},today,checked){
   const lines=rows.slice(0,4).map(row=>{
     const who=row.vendor?' em favor '+(row.vendor.startsWith('Instituto ')?'do ':'de ')+row.vendor:'';
     const ref='empenho '+row.number+' de '+row.date;
+    if(detail==='number')return 'É o '+ref+'.';
+    if(detail==='balance'){
+      const unpaid=row.committed-row.canceled-row.paid;
+      const pending=row.liquidated-row.paid;
+      if(!unpaid)return 'Em '+date+', o '+ref+' já não tinha saldo a pagar.'+(row.canceled?' Houve anulação de '+reais(row.canceled)+'.':'');
+      const stage=pending===unpaid?'Todo esse saldo já estava liquidado.':pending===0?'Esse saldo ainda aguardava liquidação.':
+        'Desse saldo, '+reais(pending)+' já estavam liquidados e '+reais(unpaid-pending)+' ainda aguardavam liquidação.';
+      return 'Em '+date+', o saldo sem pagamento no empenho '+row.number+' era de '+reais(unpaid)+'. '+stage;
+    }
     if(detail==='paid')return 'Até '+date+', o portal registrava '+reais(row.paid)+' pagos no '+ref+who+'.';
     if(detail==='vendor')return row.vendor?'O favorecido no '+ref+' é '+(row.vendor.startsWith('Instituto ')?'o ':'')+row.vendor+'.':'Você pode conferir o favorecido no registro do '+ref+'.';
     if(detail==='liquidated')return 'Até '+date+', o valor liquidado no '+ref+' era de '+reais(row.liquidated)+'.';
@@ -140,13 +172,16 @@ export function createSpendingGuide({now=Date.now,readSpending=readCitySpending,
       knowledgeSources:[{id:'city-despesas',title:'Despesas de Pirenópolis',source:portal,validUntil:today}]};
   }
   return async (message,history=[],onResearch)=>{
-    const today=day(now()),year=Number(today.slice(0,4)),input=question(message,history,year);
+    const today=day(now()),year=Number(today.slice(0,4)),q=fold(message);
+    if(definition(q)){
+      const meaning='“Liquidado” significa que o órgão conferiu os documentos e reconheceu quanto deve e a quem. O pagamento pode acontecer depois.';
+      const stages='O empenho compromete a verba para uma despesa. Na liquidação, o órgão confere os documentos e reconhece quanto deve e a quem. O pagamento é quando o dinheiro é repassado.';
+      return {reply:/\b(?:empenh\w*|diferenca)\b/.test(q)?stages:meaning,sources:[],provider:'deepseek',
+        knowledgeSources:[{id:'city-despesa-fases',title:'Etapas da despesa pública',source:'Lei 4.320/1964, arts. 58 e 62 a 64 — https://www.planalto.gov.br/ccivil_03/leis/l4320.htm',validUntil:today}]};
+    }
+    const input=question(message,history,year);
     if(!input)return null;
     if(input.year<2011||input.year>year)return {reply:'Para qual ano já encerrado ou em andamento você quer conferir os pagamentos?',sources:[],provider:'deepseek'};
-    const q=fold(message);
-    input.detail=/\b(?:quem recebeu|pra quem|para quem|favorecid[oa]|credor|qual (?:a )?empresa)\b/.test(q)?'vendor':
-      /\b(?:pagou|pagaram|foi pago|ja pago|ja pag[oas]+|valor pago|quanto recebeu)\b/.test(q)&&!/\b(?:liquid\w*|empenhado|gasto\w*)\b/.test(q)?'paid':
-      /\bliquidad[oa]s?\b/.test(q)&&!/\b(?:pag\w+|empenhado)\b/.test(q)?'liquidated':'';
     const key=[today,input.topic?.name,input.number,input.year].join(':');
     const saved=cache.get(key);
     const display=data=>data.rows?render(data.rows,input,today,data.checked):structuredClone(data);

@@ -67,3 +67,30 @@ test('portal requests are fixed, read-only and do not allow external destination
   assert.throws(()=>readCitySpending({...params,number:'123&acao=other'},options));
   await assert.rejects(readCitySpending(params,{...options,resolveHost:async()=>[{address:'127.0.0.1',family:4}]}));
 });
+
+test('visitor can ask for the balance, recipient and phase in sequence without losing the event',async()=>{
+  const f=createSpendingGuide({now,readSpending:async()=>[{...base,ValorAnulacao:'100,01'}]});
+  const turns=history.slice();
+  const ask=async content=>{
+    const result=await f(content,turns);
+    turns.push({role:'user',content},{role:'assistant',content:result.reply});
+    return result;
+  };
+  const r=await ask('E quanto falta pagar?');
+  assert.match(r.reply,/11\.849,66/);assert.match(r.reply,/1\.949,67/);assert.match(r.reply,/9\.899,99/);
+  assert.match((await ask('Quem recebeu esse dinheiro?')).reply,/Instituto Meta e Verso/);
+  const definition=await ask('O que significa liquidado?');
+  assert.match(definition.reply,/documentos/);assert.match(definition.knowledgeSources[0].source,/planalto\.gov\.br/);
+  assert.match((await ask('Qual o número do empenho?')).reply,/456/);
+  for(const msg of ['Quanto custa assistir?','E a programação do Natal?','Qual o preço do ingresso das Cavalhadas?','Quanto custa o passeio?'])
+    assert.equal(await f(msg,history),null);
+  assert.equal(await f('Quem recebeu?',[...history,{role:'user',content:'Como surgiu a festa?'}]),null);
+});
+test('never report negative amounts or conflate cancellations and payments',async()=>{
+  const f=createSpendingGuide({now,readSpending:async()=>[
+    {...base,Id:1,Numero:'123',ValorAnulacao:'10.000,01'},
+    {...base,ValorAnulacao:'10.000,00',ValorPago:'10.000,00'}]});
+  const r=await f('Já pagaram tudo?',history);
+  assert.match(r.reply,/não tinha saldo/);assert.match(r.reply,/anulação/);
+  assert.equal(r.knowledgeSources.length,1);
+});

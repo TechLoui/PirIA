@@ -21,7 +21,16 @@ export function officialReference(value){
 }
 // Retrieval can surface the current mayor by keyword even when the visitor
 // asks who held office in another year. Never match a retrieval date.
-function periodMatches(query,row){
+const eventQuery=/^(cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?) programacao (ingressos )?(proxima edicao|20\d\d)$/;
+function periodMatches(query,row,year){
+  const event=eventQuery.exec(query);
+  if(event){
+    const text=fold(row.title+' '+row.content.split('Trecho: ').at(-1));
+    if(!text.includes(event[1])||/\bmuseu das cavalhadas\b/.test(text)&&!/\b(?:cavalhodromo|programacao das cavalhadas)\b/.test(text))return false;
+    if(event[2]&&!/\b(?:ingresso\w*|entrada\w*|gratuit\w*|bilhetes?|bilheteria|arquibancadas?)\b/.test(text))return false;
+    const years=text.match(/\b20\d{2}\b/g)||[];
+    return event[3]==='proxima edicao'?years.some(y=>Number(y)>=year):years.includes(event[3]);
+  }
   if(councilTopic(query)&&!/(?:^|\s)https:\/\/(?:sapl\.|acessoainformacao\.)?pirenopolis\.go\.leg\.br\//i.test(row.source))return false;
   if(!/\b(?:prefeit[oa]s?|vereador(?:es|a|as)?|presidente|mesa diretora|governador[a]?)\b/.test(query))return true;
   const years=query.match(/\b\d{4}\b/g)||[];
@@ -48,17 +57,17 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
   return {
     ...(research?.available ? { chamberGuide:research.chamberGuide, spendingGuide:research.spendingGuide, research: async raw => {
       const result=await research.research(raw);
-      if(!councilTopic(raw.query)||!Array.isArray(result?.facts))return result;
-      const facts=result.facts.filter(row=>periodMatches(fold(raw.query),row));
+      if(!(councilTopic(raw.query)||eventQuery.test(fold(raw.query)))||!Array.isArray(result?.facts))return result;
+      const facts=result.facts.filter(row=>periodMatches(fold(raw.query),row,Number(day(now()).slice(0,4))));
       return {...result,facts,...(!facts.length&&result.facts.length?{status:'empty'}:{})};
     }, needsResearch: raw => research.needsResearch(raw), revalidate: ids => research.current(ids) } : {}),
     async publicKnowledge({ query = '', limit = 4 } = {}) {
       if (typeof query !== 'string' || query.length > 1000 || !Number.isInteger(limit) || limit < 1 || limit > 4) throw new Error('CITY_KNOWLEDGE_INPUT_INVALID');
-      const today = day(now()), queryFold = fold(query), words = terms(query);
+      const today = day(now()), year=Number(today.slice(0,4)), queryFold = fold(query), words = terms(query);
       // Every call re-reads approval, revocation and expiry from the owning store.
       const submissions = typeof ambassadors?.publicKnowledge === 'function' ? await ambassadors.publicKnowledge({ query, limit, now: now() }) : [];
       if (!Array.isArray(submissions) || submissions.length > limit) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
-      const contributed=submissions.filter(row=>officialReference(row.source)&&periodMatches(queryFold,row));
+      const contributed=submissions.filter(row=>officialReference(row.source)&&periodMatches(queryFold,row,year));
       const learned = typeof research?.publicKnowledge === 'function' ? await research.publicKnowledge({query,limit:Math.min(2,limit)}) : [];
       if (!Array.isArray(learned) || learned.length > Math.min(2,limit)) throw new Error('CITY_KNOWLEDGE_UNAVAILABLE');
       const generic = /\b(?:historia|origem|cultura|curiosidades|tradicoes)\b/.test(queryFold) && /\b(?:piri|pirenopolis|cidade)\b/.test(queryFold);
@@ -68,14 +77,14 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
         const overlap = words.reduce((sum, word) => sum + (titleWords.includes(word) ? 5 : 0) + (keys.some(key => key.split(' ').includes(word)) ? 3 : 0), 0);
         return phrase + overlap + (generic && row.overview === true ? 4 : 0);
       };
-      const ranked = references.filter(row => row.checkedAt <= today && row.validUntil >= today && periodMatches(queryFold,row)).map(row => ({ row, score: score(row) })).filter(value => value.score > 0).sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
+      const ranked = references.filter(row => row.checkedAt <= today && row.validUntil >= today && periodMatches(queryFold,row,year)).map(row => ({ row, score: score(row) })).filter(value => value.score > 0).sort((a, b) => b.score - a.score || a.row.id.localeCompare(b.row.id));
       // A strong phrase match such as "Ponte do Carmo" outranks references
       // sharing just "Ponte" or "Carmo". Avoid citing unrelated landmarks.
       const best=ranked[0]?.score||0;
       const curated=ranked.filter(value=>value.score>=best*(best>=22 ? .42 : .2));
       // A relevant local contribution retains a slot; it never changes a
       // researched reference in place. The prompt can surface disagreement.
-      const web=learned.filter(row=>periodMatches(queryFold,row));
+      const web=learned.filter(row=>periodMatches(queryFold,row,year));
       const result = [...web, ...curated.slice(0, Math.max(0, limit - Math.min(contributed.length, 1)-web.length)).map(({ row }) => project(row))];
       for (const row of contributed) if (result.length < limit && !result.some(value => value.id === row.id) && validDate(row.validUntil) && row.validUntil >= today) result.push(row);
       return result;
