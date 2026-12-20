@@ -34,9 +34,11 @@
 .oh .oh-town{object-fit:cover;object-position:center 60%;z-index:-3;mask-image:linear-gradient(transparent 1%,#0002 24%,#000b 62%,black 89%)}
 .oh:before{content:"";z-index:-2;background:radial-gradient(ellipse 61% 89% at 50% 9%,#f6faff 16%,#f1f8ffb8 54%,transparent 93%)}
 .oh:after{content:"";z-index:-1;background:linear-gradient(0deg,#071c4c99,transparent 24%)}
-.oh-copy{z-index:3;position:relative;max-width:98%;padding:0 8px 0}
+.oh-copy{z-index:3;position:relative;max-width:98%;padding:0 8px 0;margin-block:auto}
 .oh #g-title,.g-sample h2{font:500 clamp(74px,min(7.9vw,11svh),129px)/.91 OrbitNews,Georgia,serif;letter-spacing:-.058em;color:var(--ink);margin:0;text-align:center}
-.oh #g-title span,.oh #g-title em{display:block}
+.oh #g-title span,.oh #g-title em{display:inline-block;font-size:1.2em;white-space:nowrap}
+.oh #g-title span{letter-spacing:-.04em;word-spacing:.045em}
+.oh #g-title em{margin-left:.065em}
 .oh #g-title em,.g-sample h2 em{font-family:OrbitNews,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.06em;color:var(--blue)}
 .oh-copy p{font-size:clamp(16px,1.23vw,19px);line-height:1.45;letter-spacing:-.02em;color:#3d5072;white-space:pre-line;margin:clamp(9px,1.2svh,20px) auto 0}
 .oh-buttons{gap:13px;margin-top:clamp(17px,2.2svh,29px)}

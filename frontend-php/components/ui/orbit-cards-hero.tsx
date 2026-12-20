@@ -27,8 +27,8 @@ export interface OrbitHeroProps {
 
 export function OrbitHero({
   brand = "PirIA",
-  titleLine1 = "Pirenópolis",
-  titleLine2 = "na conversa.",
+  titleLine1 = "A IA",
+  titleLine2 = "de Piri",
   subtitle = "Oi, eu sou a PirIA! Te ajudo a escolher onde ficar,\nonde comer e o que fazer em Piri.",
   primaryCta = "Conversar com a PirIA",
   secondaryCta = "Como funciona",

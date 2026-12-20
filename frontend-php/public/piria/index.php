@@ -81,10 +81,10 @@ function mark(): string {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f8fbff">
-  <title>PirIA · Pirenópolis na conversa | PiriTur</title>
+  <title>PirIA · A IA de Piri | PiriTur</title>
   <meta name="description" content="Converse com a PirIA, sua guia de Pirenópolis. Descubra cachoeiras, histórias, pousadas e sabores de Piri.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="PirIA · Pirenópolis na conversa">
+  <meta property="og:title" content="PirIA · A IA de Piri">
   <meta property="og:description" content="Peça indicações, planeje passeios e encontre seu lugar em Piri.">
   <meta property="og:url" content="https://piritur.com.br/piria/">
   <meta property="og:image" content="https://piritur.com.br/assets/piritur/photos/casario.webp">
@@ -103,7 +103,7 @@ function mark(): string {
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=galeria-5">
   <link rel="stylesheet" href="assets/guia.css?v=orbit-2">
-  <link rel="stylesheet" href="assets/orbit/hero.css?v=3">
+  <link rel="stylesheet" href="assets/orbit/hero.css?v=4">
   <script type="module" src="assets/orbit/hero.js?v=3"></script>
   <script defer src="/assets/piritur/partner-gallery.js?v=galeria-5"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>

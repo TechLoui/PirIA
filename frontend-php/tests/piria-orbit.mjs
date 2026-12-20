@@ -33,6 +33,10 @@ test("a abertura pré-renderizada mantém o chat, as perguntas e os destinos da 
   assert.match(hero, /data-open-piria/);
   assert.equal((hero.match(/aria-controls="assistant-dialog"/g) || []).length, 5);
   assert.equal((hero.match(/<h1 /g) || []).length, 1);
+  const title = hero.match(/<h1 id="g-title">(.*?)<\/h1>/)?.[1].replace(/<[^>]+>/g, "");
+  assert.equal(title, "A IA de Piri");
+  assert.ok(index.includes(`<title>PirIA · ${title} | PiriTur</title>`));
+  assert.ok(index.includes(`property="og:title" content="PirIA · ${title}"`));
   assert.match(hero, /piria-frente\.webp/);
   for (const [, id] of hero.matchAll(/href="#([^"]+)"/g)) {
     assert.ok(index.includes('id="' + id + '"'), id);
