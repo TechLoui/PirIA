@@ -3,7 +3,24 @@ PirIA · Página da guia de Pirenópolis
 Símbolo do mascarado azul e branco fornecido pela PirIA.
 Personagem frontal em 3D criado com geração de imagem a partir do símbolo da PirIA.
 Fotografia de fundo do Centro Histórico por Augusto Miranda / MTur.
-Cartões com fotos da Matriz, da Cachoeira do Abade, da Ponte do Carmo, do casario, dos Pireneus e das Cavalhadas. Autores e licenças abaixo.
+Cartões e faixa em movimento com fotos de Pirenópolis. Reduções em WebP com enquadramento adaptável.
+
+Fotos de Augusto Miranda / MTur Destinos, com crédito ao autor e ao Ministério do Turismo
+Máscaras do Centro Histórico
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Centro_Historico_Pirenopolis_GO.jpg
+Vista aérea da Matriz
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Igreja_Matriz_Nossa_Senhora_Rosario_Pirenopolis_GO.jpg
+Fazenda Babilônia
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Fazenda_Babilonia_Pirenopolis_GO.jpg
+Trilha, Cerrado e queda d’água na Cachoeira do Abade
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Cachoeira_Abade_Pirenopolis_GO_(40823359742).jpg
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Cachoeira_Abade_Pirenopolis_GO_(40156145494).jpg
+https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Cachoeira_Abade_Pirenopolis_GO_(40864643221).jpg
+
+Anoitecer nos Pireneus — Pwoli · CC BY-SA 4.0
+https://commons.wikimedia.org/wiki/File:Anoitecer_nos_Pireneus_(Piren%C3%B3polis,_GO).jpg
+https://creativecommons.org/licenses/by-sa/4.0/
+
 Tipografia Inter e Newsreader sob a SIL Open Font License 1.1, disponível em fonts/inter-OFL.txt e fonts/newsreader-OFL.txt.
 Parque dos Pireneus, fotografia de Augusto Miranda / MTur, domínio público.
 https://commons.wikimedia.org/wiki/File:Augusto_Miranda_Parque_Pirineus_Pirenopolis_GO_(25992449197).jpg

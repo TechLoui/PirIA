@@ -33,13 +33,31 @@ $chapters = [
   ],
 ];
 $questions = [
-  ['Como peço uma indicação?', 'Escreva do seu jeito. Vale dizer se está com crianças, se prefere andar a pé ou quanto quer gastar. Você também pode tocar nas sugestões do chat.'],
-  ['Posso reservar pela PirIA?', 'Depende do lugar. Quando há integração, você consulta as opções em etapas aqui no chat. Alguns parceiros pedem que você finalize no próprio sistema. Só conte com a reserva depois da confirmação.'],
-  ['De onde vêm as informações?', 'Uso o catálogo do PiriTur, as informações que os parceiros compartilham e referências públicas. Se um detalhe ainda precisa de confirmação, eu te aviso.'],
-  ['Como cadastro minha empresa?', 'Toque em “Apresentar meu negócio” e me conte o que você oferece. Eu explico a parceria e os próximos passos. A conversa não gera cobrança.'],
+  ['compass', 'Você monta um roteiro pra mim?',
+    'Sim! Me conte quantos dias vai ficar, com quem vem e o que gosta de fazer. Posso combinar uma manhã de cachoeira com um almoço no Centro e um passeio a pé no fim da tarde.',
+    'Montar meu roteiro', 'Quero montar um roteiro em Piri. Por onde começamos?'],
+  ['photo', 'Posso ver fotos antes de escolher?',
+    'Pode. Peça fotos de um lugar pelo nome. Quando houver uma galeria no cartão, toque na imagem para ampliar e passar pelas outras fotos.',
+    'Ver fotos de Piri', 'Quero ver fotos de lugares para conhecer em Pirenópolis.'],
+  ['bed', 'Como faço uma reserva?',
+    'Me diga o nome da pousada ou do passeio. Nos parceiros com reserva integrada, eu peço as datas e o número de pessoas e mostro as opções disponíveis. Se a última etapa for no site do parceiro, envio o link. A reserva só vale após a confirmação.',
+    'Consultar hospedagem', 'Quero consultar hospedagem em Pirenópolis.'],
+  ['book', 'De onde vêm as informações?',
+    'Para falar da cidade, consulto fontes oficiais. Para indicar lugares, uso o guia PiriTur e os dados dos parceiros. Você pode pedir a fonte de uma resposta no próprio chat.',
+    null, null],
+  ['work', 'Onde encontro vagas de diária?',
+    'Na página Diárias, filtre as oportunidades por parceiro e abra uma vaga para conferir os detalhes. Ao se candidatar, você registra seu interesse. A empresa escolhe com quem vai combinar o trabalho.',
+    'Ver diárias em aberto', '/diarias/'],
+  ['shop', 'Como cadastro minha empresa no PiriTur?',
+    'Me conte o nome do seu negócio e o que você oferece em Pirenópolis. Eu explico a parceria e te guio pelo cadastro e pela confirmação dos dados.',
+    'Apresentar meu negócio', 'Como cadastro minha empresa no PiriTur?'],
 ];
 function glyph(string $name): string {
   $paths = [
+    'photo' => '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m4 18 5-5 3 3 5-6 4 5"/>',
+    'book' => '<path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/>',
+    'work' => '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12c6 3 14 3 20 0m-10 1v3"/>',
+    'shop' => '<path d="M4 11v10h16V11M2 9l2-6h16l2 6a3.4 3.4 0 0 1-6.7 0 3.4 3.4 0 0 1-6.6 0A3.4 3.4 0 0 1 2 9Zm7 12v-6h6v6"/>',
     'compass' => '<circle cx="12" cy="12" r="9.5"/><path d="m16.5 7.5-3 6-6 3 3-6z"/>',
     'pin' => '<path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/>',
     'arrow' => '<path d="M4 12h16m-6-6 6 6-6 6"/>',
@@ -84,9 +102,9 @@ function mark(): string {
   <link rel="stylesheet" href="assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=galeria-5">
-  <link rel="stylesheet" href="assets/guia.css?v=orbit-1">
-  <link rel="stylesheet" href="assets/orbit/hero.css?v=1">
-  <script type="module" src="assets/orbit/hero.js?v=1"></script>
+  <link rel="stylesheet" href="assets/guia.css?v=orbit-2">
+  <link rel="stylesheet" href="assets/orbit/hero.css?v=2">
+  <script type="module" src="assets/orbit/hero.js?v=2"></script>
   <script defer src="/assets/piritur/partner-gallery.js?v=galeria-5"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>
@@ -95,7 +113,7 @@ function mark(): string {
   <script defer src="assets/inline-booking.js?v=guia-1"></script>
   <script defer src="assets/chat-motion.js?v=1"></script>
   <script defer src="assets/assistant.js?v=fotos-4"></script>
-  <script defer src="assets/guia.js?v=1"></script>
+  <script defer src="assets/guia.js?v=2"></script>
   <link rel="stylesheet" href="assets/dialogue.css?v=conversa-2">
 </head>
 <body class="guide">
@@ -172,11 +190,33 @@ function mark(): string {
         <button type="button" class="g-btn" data-ask="Como cadastro minha empresa no PiriTur?">Apresentar meu negócio <?= glyph('arrow') ?></button>
       </div>
     </section>
-    <section id="duvidas" class="g-faq g-wrap" aria-labelledby="faq-title">
-      <div><p class="g-kicker">Dúvidas</p><h2 id="faq-title">Pode <em>perguntar.</em></h2><button type="button" data-open-piria class="g-text">Falar com a PirIA <?= glyph('chat') ?></button></div>
-      <div><?php foreach ($questions as [$question,$answer]): ?>
-        <details><summary><?= esc($question) ?></summary><p><?= esc($answer) ?></p></details>
-      <?php endforeach; ?></div>
+    <section id="duvidas" class="g-faq" aria-labelledby="faq-title">
+      <div class="g-wrap">
+        <div class="g-faq-intro">
+          <p class="g-kicker">Perguntas frequentes</p>
+          <h2 id="faq-title">Ficou com <em>dúvidas?</em></h2>
+          <button type="button" data-open-piria class="g-btn" aria-haspopup="dialog"><?= glyph('chat') ?> Perguntar à PirIA</button>
+          <figure>
+            <img src="assets/orbit/vista.webp" alt="Vista aérea da Matriz do Rosário e dos telhados do Centro Histórico" width="780" height="438" loading="lazy">
+            <figcaption><?= glyph('pin') ?> Pirenópolis, GO</figcaption>
+          </figure>
+        </div>
+        <div class="g-faq-list">
+          <?php foreach ($questions as $i => [$icon, $question, $answer, $action, $target]): ?>
+            <details name="piria-faq"<?= $i === 0 ? ' open' : '' ?>>
+              <summary><span><?= glyph($icon) ?></span><?= esc($question) ?></summary>
+              <div class="g-faq-answer">
+                <p><?= esc($answer) ?></p>
+                <?php if ($target === '/diarias/'): ?>
+                  <a href="<?= esc($target) ?>"><?= esc($action) ?> <?= glyph('arrow') ?></a>
+                <?php elseif ($target !== null): ?>
+                  <button type="button" data-ask="<?= esc($target) ?>" aria-haspopup="dialog"><?= esc($action) ?> <?= glyph('arrow') ?></button>
+                <?php endif; ?>
+              </div>
+            </details>
+          <?php endforeach; ?>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="g-footer"><div class="g-wrap">

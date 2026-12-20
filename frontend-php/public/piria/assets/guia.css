@@ -21,8 +21,8 @@
 .g-kicker{gap:9px;font-size:12px;letter-spacing:.17em;line-height:1.5;font-weight:800;text-transform:uppercase;color:var(--royal)}
 .g-business .g-kicker{color:#f4fbff}
 .g-kicker svg{font-size:16px;color:var(--aqua)}
-.g-description h2,.g-business h2,.g-faq h2{font-family:Manrope,Arial,sans-serif;color:inherit;text-align:left;font-size:clamp(64px,7.32vw,108px);font-weight:750;line-height:1.02;letter-spacing:-.068em;margin:20px 0 23px}
-.g-description em,.g-business em,.g-faq em{display:inline-block;color:var(--aqua);font-family:Georgia,'Times New Roman',serif;font-size:1.1em;font-weight:400;font-style:italic;letter-spacing:-.055em;line-height:.99}
+.g-description h2,.g-business h2{font-family:Manrope,Arial,sans-serif;color:inherit;text-align:left;font-size:clamp(64px,7.32vw,108px);font-weight:750;line-height:1.02;letter-spacing:-.068em;margin:20px 0 23px}
+.g-description em,.g-business em{display:inline-block;color:var(--aqua);font-family:Georgia,'Times New Roman',serif;font-size:1.1em;font-weight:400;font-style:italic;letter-spacing:-.055em;line-height:.99}
 .g-intro{color:#f7faff;font-size:clamp(17px,1.43vw,21px);font-weight:500;letter-spacing:-.015em;max-width:435px;line-height:1.58;text-wrap:pretty}
 .g-btn{background:white;color:#0c239f;font-weight:800;font-size:16px;letter-spacing:-.02em;border-radius:48px;padding:0 26px;min-height:60px;gap:13px;box-shadow:0 10px 38px #00062433;transition:transform .3s,background .3s;margin-top:32px}
 .g-btn .g-icon{width:23px;height:23px}
@@ -58,13 +58,13 @@
 .g-story{position:relative;padding:48px 0}
 .g-line{position:absolute;inset:0 auto 0 50%;width:2px;background:#e3ecff}
 .g-line:before{content:"";position:absolute;inset:0;transform-origin:top;transform:scaleY(var(--read,0));background:linear-gradient(#67ecfc,#244bf0 53%,#39e3ff)}
-.g-chapter,.g-faq{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14%;position:relative;padding:65px 0}
+.g-chapter{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:14%;position:relative;padding:65px 0}
 .g-chapter:before{content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;box-sizing:content-box;width:12px;height:12px;border-radius:50%;background:#bdd2fa;border:6px solid white;box-shadow:0 0 0 1px #e0e9fc;transition:background .6s,box-shadow .6s}
 .g-chapter.seen:before{background:var(--royal);box-shadow:0 0 0 1px #9ab6ff,0 0 0 8px #e7efff}
 .g-chapter:nth-of-type(odd) .g-description{order:2}
-.g-description h2,.g-business h2,.g-faq h2{font-size:clamp(43px,4.15vw,62px);line-height:1.06;letter-spacing:-.066em;margin:17px 0 20px}
-.g-description em,.g-faq em{color:var(--royal)}
-.g-description>p:not(.g-kicker),.g-faq details p{font-size:17px;line-height:1.68;color:#455576;max-width:430px;text-wrap:pretty}
+.g-description h2,.g-business h2{font-size:clamp(43px,4.15vw,62px);line-height:1.06;letter-spacing:-.066em;margin:17px 0 20px}
+.g-description em{color:var(--royal)}
+.g-description>p:not(.g-kicker){font-size:17px;line-height:1.68;color:#455576;max-width:430px;text-wrap:pretty}
 .g-text{padding:7px 0;gap:12px;color:var(--royal);font-size:16px;font-weight:800;margin-top:22px}
 .g-text svg{transition:transform .3s}
 .g-text:hover svg{transform:translateX(4px)}
@@ -78,19 +78,55 @@
 .g-business{padding:clamp(70px,9vw,135px) 0}
 .g-business:before{background:linear-gradient(100deg,#060e67f5,#101e72c4 35%,#03126312 90%)}
 .g-business .g-intro{font-size:17px;max-width:490px}
-.g-faq{align-items:start;gap:6%;grid-template-columns: 4fr 6fr;padding:clamp(65px,8vw,120px) 0}
-.g-faq details{border-top:1px solid #dbe4f6}
-.g-faq details:last-child{border-bottom:1px solid #dbe4f6}
-.g-faq details p{padding:0 16px 22px 0;font-size:16px;max-width:none}
-.g-faq summary{cursor:pointer;display:flex;justify-content:space-between;gap:12px;align-items:center;list-style:none;padding:22px 0;font-size:17px;font-weight:750}
+.g-faq{background:linear-gradient(160deg,#fff 3%,#f2f7ff 70%,#e9f2ff)}
+.g-faq .g-wrap{display:grid;grid-template-columns:34% minmax(0,1fr);align-items:start;gap:8%;padding:clamp(62px,7vw,110px) 0}
+.g-faq .g-kicker{color:#124ae2}
+.g-faq h2{font:500 clamp(56px,5.6vw,78px)/.96 OrbitNews,Georgia,serif;color:#0c1c50;letter-spacing:-.055em;text-align:left;margin:22px 0 0}
+.g-faq em{display:block;font-style:italic;font-weight:400;color:#124ae2}
+.g-faq .g-btn{font:600 15px OrbitInter,sans-serif;letter-spacing:-.02em;min-height:50px;color:#fff;background:#124ae2;box-shadow:0 11px 24px -9px #163fcda1;gap:10px;margin-top:20px;padding:0 22px}
+.g-faq .g-btn:hover{background:#0c35b5}
+.g-faq figure{position:relative;isolation:isolate;margin:32px 0 0;overflow:hidden;border-radius:22px;aspect-ratio:2/1;box-shadow:0 18px 36px -15px #193a7940}
+.g-faq figure img{width:100%;height:100%;object-fit:cover}
+.g-faq figcaption{position:absolute;inset:auto 0 0;display:flex;align-items:center;gap:6px;font:500 14px OrbitInter,sans-serif;padding:45px 20px 18px;color:white;background:linear-gradient(transparent,#04133abe)}
+.g-faq-list{display:grid;gap:12px;--g-inset:22px;--g-size:38px;--g-gap:15px}
+.g-faq details{border-radius:20px;border:1px solid #dce7f8;background:white;transition:border-color .25s,box-shadow .25s;scroll-margin-top:86px}
+.g-faq details:hover,.g-faq details[open]{border-color:#a6c2ff;box-shadow:0 8px 22px #162f740b}
+.g-faq summary{cursor:pointer;display:flex;gap:var(--g-gap);align-items:center;list-style:none;padding:17px var(--g-inset);font:600 clamp(16px,1.26vw,19px)/1.35 OrbitInter,sans-serif;letter-spacing:-.025em;text-align:left;border-radius:inherit}
 .g-faq summary::-webkit-details-marker{display:none}
-.g-faq summary:after{content:'+';color:var(--royal);font-size:25px;font-weight:500;transition:transform .3s}
+.g-faq summary span{display:grid;place-items:center;flex:none;background:#edf4ff;color:#124ae2;border-radius:12px;width:var(--g-size);height:var(--g-size)}
+.g-faq summary:after{content:"";margin-left:auto;flex:none;width:18px;height:18px;background:linear-gradient(#124ae2 0 0) center/100% 2px no-repeat,linear-gradient(#124ae2 0 0) center/2px 100% no-repeat;transition:transform .35s}
 .g-faq details[open] summary:after{transform:rotate(45deg)}
+.g-faq details[open] summary span{color:#fff;background:#124ae2}
+.g-faq-answer{padding:0 7% 18px calc(var(--g-inset) + var(--g-size) + var(--g-gap))}
+.g-faq-answer p{margin:0;font-size:16px;line-height:1.65;color:#41557c;text-wrap:pretty}
+.g-faq-answer :is(a,button){display:inline-flex;align-items:center;gap:7px;color:#1246cd;min-height:40px;margin-top:6px;font:600 15px OrbitInter,sans-serif}
+.g-faq-answer :is(a,button):hover{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:960px){
+ .g-faq .g-wrap{gap:5%}
+ .g-faq-list{--g-inset:16px;--g-size:34px;--g-gap:12px}
+}
+@media(max-width:740px){
+ .g-faq .g-wrap{display:flex;flex-direction:column;gap:30px;padding:48px 0 66px}
+ .g-faq-intro,.g-faq-list{width:100%}
+ .g-faq figure{display:none}
+ .g-faq h2{font-size:clamp(38px,11vw,62px);margin:14px 0 0;line-height:1.04}
+ .g-faq em{display:inline}
+ .g-faq .g-btn{min-height:45px;margin-top:14px;font-size:14px}
+ .g-faq-list{gap:10px;--g-size:32px;--g-gap:10px;--g-inset:13px}
+ .g-faq details{border-radius:16px}
+ .g-faq summary{padding-block:14px;font-size:15px}
+ .g-faq summary:after{width:14px;height:14px}
+ .g-faq-answer{padding:0 16px 14px}
+ .g-faq-answer p{font-size:15px}
+}
 .g-footer{background:#050e58;color:white}
 .g-footer>div{gap:34px;flex-wrap:wrap;font-size:14px;padding:42px 0 58px}
 .g-footer small{color:#c7d9ff;margin-left:auto}
 .guide .assistant-launcher{visibility:hidden;opacity:0;transition:opacity .3s,transform .3s}
 .guide:has(.is-scrolled) .assistant-launcher{visibility:visible;opacity:1}
+@media(max-width:1320px){
+ .guide.reading-faq .assistant-launcher:not(:focus){visibility:hidden;opacity:0}
+}
 .guide .assistant-launcher-label{display:none}
 .guide .assistant-launcher-portrait img{object-position:center;object-fit:contain;transform:none}
 .guide .assistant-launcher-spark{display:none}
@@ -103,7 +139,7 @@
 @keyframes discover{from{opacity:0;transform:translateY(15px)}}
 @media(prefers-reduced-motion:no-preference){
  .g-preview{animation:discover 1s .14s both}
- .g-scene.playing .g-ask,.g-scene.answered .g-answer,.g-faq details[open] p{animation:piria-pop .5s ease-out both}
+ .g-scene.playing .g-ask,.g-scene.answered .g-answer,.g-faq-answer{animation:piria-pop .5s ease-out both}
  .g-chapter.seen .g-description>*{animation:discover .85s backwards}
  .g-chapter.seen .g-description h2{animation-delay:.1s}
  .g-chapter.seen .g-description p:last-of-type{animation-delay:.19s}
@@ -119,7 +155,7 @@
 @media(max-width:1050px){
  .guide .g-wrap{width:91%}.g-links{gap:18px;font-size:13px}
  .g-intro{max-width:360px}
- .g-scene{--msg:14px}.g-description h2,.g-business h2,.g-faq h2{font-size:4.65vw}
+ .g-scene{--msg:14px}.g-description h2,.g-business h2{font-size:4.65vw}
  .g-prompts button{font-size:11px}.g-preview-head{padding:14px 18px}
  .g-chapter{gap:11%;padding:48px 0}
 }
@@ -137,19 +173,19 @@
  .g-story{padding:35px 0}.g-line{left:7px}
  .g-chapter{padding:36px 0 36px 40px;gap:32px}
  .g-chapter:before{top:50px;left:7px;width:9px;height:9px;border-width:4px}
- .g-description>p:not(.g-kicker),.g-faq details p{font-size:16px}
+ .g-description>p:not(.g-kicker){font-size:16px}
  .g-picture{padding:20px}.g-picture .g-answer{max-width:100%;gap:7px;padding:12px}
  .g-footer>div{gap:20px;padding-bottom:90px}
 }
 @media(max-width:740px){
  .guide .g-wrap{width:89%}
- .g-chapter,.g-faq{grid-template-columns:minmax(0,1fr);gap:24px}
+ .g-chapter{grid-template-columns:minmax(0,1fr);gap:24px}
  .g-chapter:nth-of-type(odd) .g-description{order:0}
- .g-description h2,.g-business h2,.g-faq h2{font-size:clamp(36px,8.7vw,51px);margin:12px 0 14px}
+ .g-description h2,.g-business h2{font-size:clamp(36px,8.7vw,51px);margin:12px 0 14px}
  .g-chapter{padding-left:33px}.g-picture{min-height:clamp(345px,87vw,420px);padding:14px;border-radius:22px}
  .g-kicker{font-size:11px}.g-text{margin-top:12px;font-size:15px}
  .g-business:before{background:linear-gradient(90deg,#050e5bf0,#0e174588)}
- .g-faq summary{font-size:16px;padding:16px 0}.g-footer>div{flex-direction:column;align-items:flex-start}.g-footer small{margin-left:0}
+ .g-footer>div{flex-direction:column;align-items:flex-start}.g-footer small{margin-left:0}
  .g-btn{min-height:54px;font-size:15px;padding:0 21px}
 }
 @media(max-width:510px){

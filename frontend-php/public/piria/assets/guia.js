@@ -18,6 +18,12 @@
   });
 
   const story = document.querySelector('.g-story');
+  const faq = document.querySelector('.g-faq-list');
+  if (faq && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      document.body.classList.toggle('reading-faq', entry.isIntersecting);
+    }).observe(faq);
+  }
   const line = story.querySelector('.g-line');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let frame = 0;

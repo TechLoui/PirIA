@@ -24,7 +24,7 @@
 .oh{
   --ink:#0c1c50;--blue:#124ae2;
   --scene:min(94vw,107svh,1130px);
-  --top:clamp(104px,14svh,172px);
+  --top:clamp(102px,13svh,172px);
   font-family:OrbitInter,sans-serif;color:var(--ink);
   background:linear-gradient(180deg,#fbfcff 0%,#f2f8ff 43%,#cbe0ff 100%);
   min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;
@@ -35,11 +35,11 @@
 .oh:before{content:"";z-index:-2;background:radial-gradient(ellipse 61% 89% at 50% 9%,#f6faff 16%,#f1f8ffb8 54%,transparent 93%)}
 .oh:after{content:"";z-index:-1;background:linear-gradient(0deg,#071c4c99,transparent 24%)}
 .oh-copy{z-index:3;position:relative;max-width:98%;padding:0 8px 0}
-.oh #g-title,.g-sample h2{font:500 clamp(74px,min(7.9vw,11.5svh),129px)/.91 OrbitNews,Georgia,serif;letter-spacing:-.058em;color:var(--ink);margin:0;text-align:center}
+.oh #g-title,.g-sample h2{font:500 clamp(74px,min(7.9vw,11svh),129px)/.91 OrbitNews,Georgia,serif;letter-spacing:-.058em;color:var(--ink);margin:0;text-align:center}
 .oh #g-title span,.oh #g-title em{display:block}
 .oh #g-title em,.g-sample h2 em{font-family:OrbitNews,Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.06em;color:var(--blue)}
-.oh-copy p{font-size:clamp(16px,1.23vw,19px);line-height:1.45;letter-spacing:-.02em;color:#3d5072;white-space:pre-line;margin:clamp(9px,1.5svh,20px) auto 0}
-.oh-buttons{gap:13px;margin-top:clamp(18px,2.6svh,29px)}
+.oh-copy p{font-size:clamp(16px,1.23vw,19px);line-height:1.45;letter-spacing:-.02em;color:#3d5072;white-space:pre-line;margin:clamp(9px,1.2svh,20px) auto 0}
+.oh-buttons{gap:13px;margin-top:clamp(17px,2.2svh,29px)}
 .oh-buttons>*{display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;min-height:clamp(48px,5.9svh,56px);font:600 15px OrbitInter,sans-serif;letter-spacing:-.02em;padding:0 24px;border:0;transition:translate .3s,box-shadow .3s}
 .oh-go{color:#fff;background:linear-gradient(163deg,#2165ff,#103cd5);box-shadow:0 11px 24px -9px #163fcda1,inset 0 1px 2px #fff6}
 .oh-watch{background:#fffffff0;color:var(--ink);box-shadow:0 1px 5px #13265612,0 6px 20px #1326560f,inset 0 0 0 1px #15327312}
@@ -48,43 +48,36 @@
 .oh-postcards{max-width:1640px;margin:auto;z-index:2}
 .oh-lines path{fill:none;stroke:#5688d7a6;stroke-width:1.35;stroke-dasharray:4 6}
 .oh-lines .oh-pulse{stroke:#2466ef;stroke-width:2.4;stroke-dasharray:28 410;stroke-linecap:round}
-.oh-side{position:absolute;width:clamp(165px,min(16vw,26svh),242px);pointer-events:auto}
-.oh-left{left:9.4%;top:29%;transform:rotate(-8deg)}
-.oh-right{right:8.9%;top:36%;transform:rotate(7deg)}
+.oh-side{position:absolute;width:clamp(185px,min(18.6vw,30svh),286px);pointer-events:auto}
+.oh-left{left:7.5%;top:26%;transform:rotate(-8deg)}
+.oh-right{right:7.4%;top:31%;transform:rotate(7deg)}
 .oh-postcard{padding:8px 8px 0;border:1px solid white;border-radius:20px;background:white;box-shadow:0 22px 42px -14px #182c5b38,0 5px 10px #2e497c0d;width:100%;display:block;transition:scale .35s}
 .oh-postcard:hover,.oh-postcard:focus-visible{scale:1.05;animation-play-state:paused}
-.oh-postcard img{object-fit:cover;border-radius:13px;aspect-ratio:1.36;width:100%;height:auto}
-.oh-postcard span{padding:0 5px;gap:6px;height:clamp(39px,3.6vw,50px);color:var(--ink);font:600 clamp(11px,1vw,14px) OrbitInter,sans-serif;letter-spacing:-.03em}
-.oh-postcard span svg{flex:none;color:var(--blue)}
-.oh-postcard span svg:last-child{margin-left:auto}
+.oh-frame{display:block;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:1.38;width:100%}
+.oh-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s ease}
+.oh-frame img.is-current{opacity:1}
+.oh-postcard .oh-label{padding:0 5px;gap:6px;height:clamp(39px,3.6vw,50px);color:var(--ink);font:600 clamp(11px,1vw,14px) OrbitInter,sans-serif;letter-spacing:-.03em}
+.oh-postcard .oh-label svg{flex:none;color:var(--blue)}
+.oh-postcard .oh-label svg:last-child{margin-left:auto}
 .oh-corners{position:absolute;bottom:25px;width:min(88%,1250px);left:50%;transform:translateX(-50%);color:white;font-size:13px;font-weight:500;text-shadow:0 1px 7px #051640b3}
 .oh-corners a{gap:8px;min-height:42px}
 .oh-corners a:first-child svg{height:33px;width:33px;padding:7px;border:1px solid #fffa;border-radius:50%}
 
 /* Only the orbit is scaled. The heading, links and targets retain their own size. */
-.oh-scene{position:relative;width:var(--scene);aspect-ratio:960/400;flex:none;margin-top:clamp(25px,3.7svh,45px);pointer-events:none;z-index:1}
+.oh-scene{position:relative;width:var(--scene);aspect-ratio:960/431;flex:none;margin-top:clamp(25px,3.7svh,45px);pointer-events:none;z-index:1}
 .oh-world{position:absolute;inset:0;perspective:1980px;perspective-origin:50% 90%;transform-style:preserve-3d}
-.oh-mascot{position:absolute;bottom:-1px;left:18.75%;width:62.5%;height:auto;transform:translateZ(0)}
+.oh-mascot{position:absolute;bottom:1.4%;left:15.25%;width:69.5%;height:auto;transform:translateZ(0)}
 .oh-ring,.oh-orb,.oh-spin,.oh-group{position:absolute;top:0;left:0;transform-style:preserve-3d}
 .oh-ring{top:76%;left:50%;transform:scale3d(var(--oh-s,1),var(--oh-s,1),var(--oh-s,1))}
 .oh-orb{transform:rotateX(-7.1deg) rotateZ(-1.2deg)}
 .oh-flat .oh-orb{transform:none}
 .oh-flat .oh-back,.oh-flat .oh-track{display:none}
 .oh-track{position:absolute;top:-425px;left:-425px;width:850px;height:850px;border:1.5px solid #fff9;border-radius:50%;transform:rotateX(90deg)}
-.oh-strip{position:absolute;overflow:hidden;top:-30px;height:60px}
-.oh-panel{position:absolute;display:flex;align-items:center;gap:13px;height:100%;border-radius:15px;overflow:hidden;text-align:left;background:linear-gradient(115deg,#e3f0ff,#ffffff 35%,#f3f7ff);box-shadow:inset 0 0 0 1px white,inset 0 -5px 13px #27417812}
+.oh-strip{position:absolute;overflow:hidden;top:-37px;height:74px}
+.oh-panel{position:absolute;height:100%;border-radius:15px;overflow:hidden;background:#fff}
 .oh-back .oh-panel{background:linear-gradient(140deg,#a9caf6,#e8f4ff);box-shadow:inset 0 0 0 1px #fff9}
-.oh-back .oh-panel>:not(img){visibility:hidden}
 .oh-back .oh-panel img{opacity:.66}
 .oh-panel img{width:100%;height:100%;object-fit:cover;border:2px solid #fff;border-radius:inherit}
-.oh-panel b,.oh-panel small{display:block;white-space:nowrap}
-.oh-panel b{font-size:17px;font-weight:600;letter-spacing:-.025em}
-.oh-panel small{font-size:12px;color:#556482;margin-top:3px}
-.oh-panel i{display:grid;place-items:center;width:36px;height:36px;border-radius:12px;margin-left:19px}
-.oh-indigo{color:#3c41c7;background:#e0e5ff}
-.oh-mint{color:#007867;background:#c2f9ed}
-.oh-orange{color:#ab5207;background:#ffe9c8}
-.oh-rose{color:#b63970;background:#ffe6f0}
 
 .guide .g-sample{display:grid;align-items:center;grid-template-columns:1fr minmax(370px,450px);gap:8%;max-width:1040px;padding-block:clamp(65px,8vw,110px);scroll-margin-top:55px}
 .g-sample h2{font-size:clamp(48px,5.6vw,78px);text-align:left;margin:22px 0 14px;line-height:1}
@@ -111,41 +104,50 @@
   .oh-paused .oh-postcard,.oh-paused .oh-pulse{animation-play-state:paused}
 }
 @media(min-width:891px) and (max-height:800px){
-  .oh{--top:clamp(88px,13.7svh,108px)}
+  .oh{--top:clamp(88px,12.9svh,103px)}
   .oh-copy p{font-size:16px;margin-top:8px}
   .oh-buttons{margin-top:16px}
-  .oh-side{width:clamp(175px,16vw,208px)}
-  .oh-postcard span{font-size:12px;height:41px;padding:0 2px}
-  .oh-scene{margin-top:21px}
+  .oh-side{width:clamp(185px,18.6vw,236px)}
+  .oh-postcard .oh-label{font-size:12px;height:41px;padding:0 2px}
+  .oh-scene{margin-top:23px}
 }
 @media(min-width:891px) and (max-height:700px){
-  .oh{--scene:102svh}
-  .oh #g-title{font-size:clamp(54px,10.9svh,74px)}
+  .oh{--scene:101svh}
+  .oh-buttons{margin-top:12px}
+  .oh #g-title{font-size:clamp(54px,10.2svh,72px)}
   .oh-copy p{font-size:15px;line-height:1.36}
   .oh-buttons>*{min-height:44px;font-size:14px}
-  .oh-postcard span svg:first-child{display:none}
+  .oh-postcard .oh-label svg:first-child{display:none}
+}
+@media(min-width:891px) and (max-height:600px){
+  .oh{--top:82px;--scene:99svh}
+  .oh-copy p{margin-top:6px}
+  .oh-scene{margin-top:19px}
 }
 @media(max-aspect-ratio: 3/2){
   .oh-corners{display:none}
 }
-@media(max-width:1050px){
+@media(max-width:1160px){
   .oh-left{left:5%}.oh-right{right:5%}
-  .oh-side{width:17.8vw}
-  .oh-postcard span{padding:0 2px;gap:4px}
-  .oh-postcard span svg:first-child{display:none}
+  .oh-side{width:20vw}
+  .oh-postcard .oh-label{padding:0 2px;gap:4px}
+  .oh-postcard .oh-label svg:first-child{display:none}
   .oh-corners{display:none}
+}
+@media(min-width:891px) and (max-width:960px){
+  .oh-left{left:3.4%}.oh-right{right:3.4%}
 }
 @media(max-width:890px){
   .oh{--top:clamp(105px,13svh,150px);--scene:100vw}
   .oh #g-title{font-size:clamp(65px,10.8vw,87px)}
-  .oh-postcards{position:relative;inset:auto;height:clamp(108px,21vw,156px);margin:32px 0 0;max-width:670px}
-  .oh-side{width:clamp(137px,26vw,176px)}
+  .oh-postcards{position:relative;inset:auto;height:clamp(117px,23vw,166px);margin:32px 0 0;max-width:670px}
+  .oh-side{width:clamp(150px,29vw,206px)}
   .oh-left{left:8%;top:0}.oh-right{right:8%;top:8%}
   .oh-lines{height:170%;top:-9%}
   .oh-postcard{padding:6px 6px 0;border-radius:16px}
-  .oh-postcard img{aspect-ratio:1.6;border-radius:11px}
-  .oh-postcard span{height:34px;font-size:11px}
-  .oh-postcard span svg{width:14px}
+  .oh-frame{aspect-ratio:1.6;border-radius:11px}
+  .oh-postcard .oh-label{height:34px;font-size:11px}
+  .oh-postcard .oh-label svg{width:14px}
   .oh-scene{margin-top:38px}
   .oh-corners{display:none}
   .oh .oh-town{height:65%}
@@ -155,42 +157,41 @@
   .g-sample .g-preview{width:min(100%,448px)}
 }
 @media(max-width:600px){
-  .oh .oh-panel small{display:none}
-  .oh .oh-panel b{font-size:20px}
-  .oh .oh-panel i{margin-left:12px;width:32px;height:32px}
-  .oh .oh-panel{gap:7px}
   .oh{--scene:133vw;--top:clamp(98px,13.5svh,142px);min-height:min(100svh,990px)}
   .oh #g-title{font-size:clamp(49px,15.4vw,82px);line-height:.98}
   .oh-copy p{font-size:15px;max-width:334px;white-space:normal;text-wrap:balance;line-height:1.45}
   .oh-buttons{gap:9px}
   .oh-buttons>*{min-height:46px;font-size:13px;padding:0 14px;gap:6px}
   .oh-buttons svg{width:16px}
-  .oh-postcards{margin-top:30px;height:32vw}
-  .oh-side{width:37%;max-width:180px}
-  .oh-left{left:8%;transform:rotate(-6deg)}
-  .oh-right{right:8%;transform:rotate(6deg)}
-  .oh-postcard span{font-size:clamp(10px,2.75vw,12px)}
+  .oh-postcards{margin-top:30px;height:35vw}
+  .oh-side{width:41.5%;max-width:206px}
+  .oh-left{left:5.5%;transform:rotate(-6deg)}
+  .oh-right{right:5.5%;transform:rotate(6deg)}
+  .oh-postcard .oh-label{font-size:clamp(10px,2.75vw,12px)}
   .oh-scene{margin-top:27px}
 }
 @media(max-width:374px){
   .oh-buttons>*{padding:0 12px;font-size:12px}
-  .oh-watch svg,.oh-postcard span svg{display:none}
-  .oh-side{width:40%}.oh-left{left:6%}.oh-right{right:6%}
+  .oh-watch svg,.oh-postcard .oh-label svg{display:none}
 }
 @media(max-height:755px) and (max-width:600px){
-  .oh{--top:clamp(79px,13svh,95px);--scene:min(133vw,79svh)}
-  .oh #g-title{font-size:clamp(46px,8.6svh,62px);line-height:.93}
+  .oh{--top:clamp(79px,12.3svh,92px);--scene:min(133vw,77svh)}
+  .oh #g-title{font-size:clamp(46px,8svh,60px);line-height:.93}
   .oh-copy p{font-size:14px;margin-top:7px}
-  .oh-buttons{margin-top:14px}
-  .oh-postcards{margin-top:19px;height:17svh;max-width:435px}
-  .oh-side{width:min(39%,22svh)}
-  .oh-postcard span{height:29px;font-size:10px}
-  .oh-postcard img{aspect-ratio:1.86}
-  .oh-postcard span svg{display:none}
-  .oh-scene{margin-top:17px}
+  .oh-buttons{margin-top:12px}
+  .oh-postcards{margin-top:18px;height:18svh;max-width:435px}
+  .oh-side{width:min(41.5%,24svh)}
+  .oh-postcard .oh-label{height:29px;font-size:10px}
+  .oh-frame{aspect-ratio:1.86}
+  .oh-postcard .oh-label svg{display:none}
+  .oh-scene{margin-top:24px}
 }
 @media(max-height:610px) and (max-width:600px){
-  .oh{--scene:70svh}
+  .oh{--scene:67svh;--top:76px}
+  .oh-copy p{line-height:1.35}
+  .oh-buttons{margin-top:10px}
+  .oh #g-title{font-size:44px}
+  .oh-frame{aspect-ratio:2.05}
   .oh-buttons>*{min-height:42px}
-  .oh-postcards{height:16svh}
+  .oh-postcards{height:17svh;margin-top:16px}
 }

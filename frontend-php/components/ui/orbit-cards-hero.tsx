@@ -1,33 +1,33 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight, BedDouble, Camera, ChevronDown, MapPin,
-  MessagesSquare, Route, Theater, Trees, Utensils } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, MessagesSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { startOrbit } from "./orbit-motion";
 
 const photos = "/assets/piritur/photos/";
+const album = "/piria/assets/orbit/";
 const postcards = [
-  { side: "left", image: "matriz", title: "Centro Histórico", ask: "Pode montar um passeio a pé pelo Centro Histórico de Pirenópolis?" },
-  { side: "right", image: "abade", title: "Cachoeira do Abade", ask: "Quero conhecer a Cachoeira do Abade. Como planejo o passeio?" },
+  { side: "left", places: [
+    ["matriz", "Centro Histórico", "Pode montar um passeio a pé pelo Centro Histórico de Pirenópolis?"],
+    ["ponte", "Ponte do Carmo", "O que posso conhecer a pé perto da Ponte do Carmo?"],
+    ["cavalhadas", "Cavalhadas", "Qual é a história dos Mascarados das Cavalhadas?"],
+    ["babilonia", "Fazenda Babilônia", "Quero conhecer a Fazenda Babilônia. Como funciona a visita?"],
+    ["vista", "Matriz do Rosário", "O que tem de especial na Matriz do Rosário de Pirenópolis?"],
+  ] },
+  { side: "right", places: [
+    ["abade", "Cachoeira do Abade", "Quero conhecer a Cachoeira do Abade. Como planejo o passeio?"],
+    ["pireneus", "Serra dos Pireneus", "Como visitar o Parque dos Pireneus?"],
+    ["cerrado", "Cerrado de Piri", "Que trilhas no Cerrado você recomenda em Pirenópolis?"],
+    ["anoitecer", "Pôr do sol", "Onde posso ver o pôr do sol em Pirenópolis?"],
+    ["trilha", "Trilha do Abade", "O que preciso saber antes de fazer a trilha da Cachoeira do Abade?"],
+  ] },
 ];
 
-// Each tile specifies its position and arc on the cylinder, in degrees.
-const panels = [
-  { angle: -42, arc: 27, icon: BedDouble, label: "Pousadas", hint: "Onde ficar", color: "indigo" },
-  { angle: -17, arc: 18, photo: "ponte" },
-  { angle: 8, arc: 27, icon: Route, label: "Roteiros", hint: "Do seu jeito", color: "mint" },
-  { angle: 33, arc: 18, photo: "cavalhadas" },
-  { angle: 60, arc: 31, icon: Utensils, label: "Restaurantes", hint: "Sabores de Piri", color: "orange" },
-  { angle: 93, arc: 29, photo: "casario" },
-  { angle: 125, arc: 29, icon: Theater, label: "Cultura", hint: "Festas e histórias", color: "rose" },
-  { angle: 153, arc: 21, photo: "matriz" },
-  { angle: 182, arc: 29, icon: Trees, label: "Natureza", hint: "Trilhas e rios", color: "mint" },
-  { angle: 211, arc: 22, photo: "pireneus" },
-  { angle: 240, arc: 28, icon: Camera, label: "Passeios", hint: "Lugares pra ver", color: "indigo" },
-  { angle: 269, arc: 24, photo: "abade" },
-  { angle: 294, arc: 16, photo: "casario" },
-];
+// The 13 photographs each occupy one equal sector of the cylinder.
+const panels = ["cavalhadas", "ponte", "vista", "mascaras", "trilha", "matriz", "anoitecer",
+  "rua", "queda", "babilonia", "cerrado", "abade", "pireneus"];
+const sector = 360 / panels.length;
 
 export interface OrbitHeroProps {
   brand?: string;
@@ -75,12 +75,18 @@ export function OrbitHero({
           <path d="M210 393C190 570 385 503 429 722M1223 460C1251 604 1076 567 1030 717"/>
           <path className="oh-pulse" d="M210 393C190 570 385 503 429 722M1223 460C1251 604 1076 567 1030 717"/>
         </svg>
-        {postcards.map(({side,image,title,ask}) => (
+        {postcards.map(({side, places}) => (
           <div key={side} className={"oh-side oh-"+side}>
-            <button type="button" className="oh-postcard" data-ask={ask}
-              aria-label={"Perguntar à "+brand+" sobre "+title} aria-haspopup="dialog">
-              <img src={"/piria/assets/orbit/"+image+".webp"} width="540" height="360" alt=""/>
-              <span className="flex items-center"><MapPin size={15}/>{title}<ArrowUpRight size={16}/></span>
+            <button type="button" className="oh-postcard" data-ask={places[0][2]}
+              aria-label={"Perguntar à "+brand+" sobre "+places[0][1]} aria-haspopup="dialog">
+              <span className="oh-frame">
+                {places.map(([image,title,ask], i) => (
+                  <img key={image} src={album+image+".webp"} width="540" height="360" alt=""
+                    className={i === 0 ? "is-current" : undefined} data-question={ask}
+                    data-label={title} data-description={"Perguntar à "+brand+" sobre "+title} />
+                ))}
+              </span>
+              <span className="oh-label flex items-center"><MapPin size={15}/><span>{places[0][1]}</span><ArrowUpRight size={16}/></span>
             </button>
           </div>
         ))}
@@ -98,10 +104,9 @@ export function OrbitHero({
           </div>
         </div>
         <div hidden aria-hidden="true">
-          {panels.map(({angle, arc, photo, icon: Icon, label, hint, color}) => (
-            <div key={angle} data-angle={angle} data-arc={arc} className="oh-panel">
-              {photo ? <img src={photos+"thumbs/"+photo+".webp"} alt="" /> : Icon &&
-                <><i className={"oh-"+color}><Icon size={21} /></i><div><b>{label}</b><small>{hint}</small></div></>}
+          {panels.map((photo, i) => (
+            <div key={photo} data-angle={i * sector - 13} data-arc={sector - 3} className="oh-panel">
+              <img src={album+photo+".webp"} alt="" />
             </div>
           ))}
         </div>
