@@ -6,24 +6,14 @@ const root = new URL("../public/", import.meta.url);
 const get = path => readFileSync(new URL(path, root), "utf8");
 const hero = get("piria/assets/orbit/hero.html");
 
-test("a órbita contém 13 fotos diferentes e os cartões têm perguntas para cada destino", () => {
+test("a órbita mantém 13 fotos de Piri e a abertura reserva quatro cartões ao catálogo", () => {
   const panels = [...hero.matchAll(/data-angle="([^"]+)" data-arc="([^"]+)" class="oh-panel"><img src="([^"]+)"/g)];
   assert.equal(panels.length, 13);
   assert.equal(new Set(panels.map(p => p[3])).size, 13);
-  const cards = [...hero.matchAll(/data-ask="([^"]+)"[^>]*><span class="oh-frame">(.*?)<\/span>/g)];
-  assert.equal(cards.length, 2);
-  const prompts = new Set();
-  for (const [, first, html] of cards) {
-    const images = [...html.matchAll(/<img [^>]*data-question="([^"]+)" data-label="([^"]+)" data-description="([^"]+)"/g)];
-    assert.equal(images.length, 5);
-    assert.equal(images[0][1], first);
-    assert.equal((html.match(/class="is-current"/g) || []).length, 1);
-    for (const [, prompt, label, accessible] of images) {
-      assert.ok(accessible.includes(label));
-      prompts.add(prompt);
-    }
-  }
-  assert.equal(prompts.size, 10);
+  const cards = hero.split('aria-label="Parceiros do PiriTur">')[1].split('<div class="oh-scene">')[0];
+  assert.equal((cards.match(/class="oh-postcard"/g) || []).length, 4);
+  assert.equal((cards.match(/data-ask="" hidden=""/g) || []).length, 4);
+  assert.doesNotMatch(cards, /<img|data-question=|data-ask="[^"]+"/);
 });
 
 test("o FAQ abre uma pergunta por vez e dá acesso ao chat e às diárias", () => {
@@ -41,7 +31,7 @@ test("a abertura pré-renderizada mantém o chat, as perguntas e os destinos da 
   const index = get("piria/index.php");
   assert.ok(index.includes("readfile(__DIR__ . '/assets/orbit/hero.html')"));
   assert.match(hero, /data-open-piria/);
-  assert.equal((hero.match(/data-ask="[^"]+"/g) || []).length, 2);
+  assert.equal((hero.match(/aria-controls="assistant-dialog"/g) || []).length, 5);
   assert.equal((hero.match(/<h1 /g) || []).length, 1);
   assert.match(hero, /piria-frente\.webp/);
   for (const [, id] of hero.matchAll(/href="#([^"]+)"/g)) {

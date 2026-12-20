@@ -103,8 +103,8 @@ function mark(): string {
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=galeria-5">
   <link rel="stylesheet" href="assets/guia.css?v=orbit-2">
-  <link rel="stylesheet" href="assets/orbit/hero.css?v=2">
-  <script type="module" src="assets/orbit/hero.js?v=2"></script>
+  <link rel="stylesheet" href="assets/orbit/hero.css?v=3">
+  <script type="module" src="assets/orbit/hero.js?v=3"></script>
   <script defer src="/assets/piritur/partner-gallery.js?v=galeria-5"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>

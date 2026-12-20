@@ -1,3 +1,5 @@
+import { startPartnerCards } from "./orbit-partners";
+
 // The PHP page and the standalone React component share this controller.
 export function startOrbit(root: HTMLElement) {
   const spin = root.querySelector<HTMLElement>(".oh-spin")!;
@@ -50,40 +52,7 @@ export function startOrbit(root: HTMLElement) {
     return { el, phi, back: false };
   });
 
-  const postcards = [...root.querySelectorAll<HTMLButtonElement>(".oh-postcard")].map((button, i) => ({
-    button, frames: [...button.querySelectorAll<HTMLImageElement>(".oh-frame img")],
-    label: button.querySelector<HTMLElement>(".oh-label span")!,
-    current: 0, elapsed: i === 0 ? 3500 : 0,
-  }));
-
-  // Change one postcard at a time. A visitor aiming at a question should
-  // never send a different one when the photograph changes.
-  function advanceCards(ms: number) {
-    for (const card of postcards) {
-      if (card.frames.length < 2) continue;
-      card.elapsed += ms;
-      if (card.elapsed < 8000) continue;
-      if (card.button.matches(":hover, :focus, :active")) {
-        card.elapsed = 6000;
-        continue;
-      }
-      const next = (card.current + 1) % card.frames.length;
-      const image = card.frames[next];
-      if (!image.complete) continue;
-      card.elapsed = 0;
-      if (!image.naturalWidth) {
-        card.frames.splice(next, 1);
-        if (next < card.current) card.current--;
-        continue;
-      }
-      card.frames[card.current].classList.remove("is-current");
-      image.classList.add("is-current");
-      card.label.textContent = image.dataset.label!;
-      card.button.dataset.ask = image.dataset.question!;
-      card.button.setAttribute("aria-label", image.dataset.description!);
-      card.current = next;
-    }
-  }
+  const partners = startPartnerCards(root);
   let angle = 0, frame = 0, last = 0, visible = false;
   const place = () => {
     if (!flat) spin.style.transform = "rotateY(" + angle.toFixed(3) + "deg)";
@@ -102,16 +71,16 @@ export function startOrbit(root: HTMLElement) {
     }
   };
   const tick = (now: number) => {
-    // Smooth out slow frames on the ring, but keep the photo interval in real time.
     const ms = Math.max(0, now - last);
     angle = (angle + Math.min(ms, 80) * speed / 1000) % 360;
-    advanceCards(ms);
     last = now;
     place();
     frame = requestAnimationFrame(tick);
   };
   function sync() {
-    const active = visible && !motion.matches && !document.hidden && !document.querySelector("dialog[open]");
+    const onScreen = visible && !document.hidden && !document.querySelector("dialog[open]");
+    const active = onScreen && !motion.matches;
+    partners.sync(onScreen, active);
     root.classList.toggle("oh-paused", !active);
     cancelAnimationFrame(frame);
     if (active) {
@@ -121,12 +90,13 @@ export function startOrbit(root: HTMLElement) {
   }
   place();
   const observer = new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); });
-  observer.observe(scene);
+  observer.observe(root);
   const dialogs = new MutationObserver(sync);
   document.querySelectorAll("dialog").forEach(dialog => dialogs.observe(dialog, { attributes: true, attributeFilter: ["open"] }));
   motion.addEventListener("change", sync);
   document.addEventListener("visibilitychange", sync);
   return () => {
+    partners.dispose();
     resize.disconnect();
     observer.disconnect();
     dialogs.disconnect();

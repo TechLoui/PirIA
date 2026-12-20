@@ -1,28 +1,13 @@
 "use client";
 
 import { useLayoutEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, MessagesSquare } from "lucide-react";
+import { ArrowDown, ArrowUpRight, ChevronDown, MapPin, MessagesSquare, Star } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { startOrbit } from "./orbit-motion";
 
 const photos = "/assets/piritur/photos/";
 const album = "/piria/assets/orbit/";
-const postcards = [
-  { side: "left", places: [
-    ["matriz", "Centro Histórico", "Pode montar um passeio a pé pelo Centro Histórico de Pirenópolis?"],
-    ["ponte", "Ponte do Carmo", "O que posso conhecer a pé perto da Ponte do Carmo?"],
-    ["cavalhadas", "Cavalhadas", "Qual é a história dos Mascarados das Cavalhadas?"],
-    ["babilonia", "Fazenda Babilônia", "Quero conhecer a Fazenda Babilônia. Como funciona a visita?"],
-    ["vista", "Matriz do Rosário", "O que tem de especial na Matriz do Rosário de Pirenópolis?"],
-  ] },
-  { side: "right", places: [
-    ["abade", "Cachoeira do Abade", "Quero conhecer a Cachoeira do Abade. Como planejo o passeio?"],
-    ["pireneus", "Serra dos Pireneus", "Como visitar o Parque dos Pireneus?"],
-    ["cerrado", "Cerrado de Piri", "Que trilhas no Cerrado você recomenda em Pirenópolis?"],
-    ["anoitecer", "Pôr do sol", "Onde posso ver o pôr do sol em Pirenópolis?"],
-    ["trilha", "Trilha do Abade", "O que preciso saber antes de fazer a trilha da Cachoeira do Abade?"],
-  ] },
-];
+const placements = ["left", "right", "left-low", "right-low"];
 
 // The 13 photographs each occupy one equal sector of the cylinder.
 const panels = ["cavalhadas", "ponte", "vista", "mascaras", "trilha", "matriz", "anoitecer",
@@ -70,23 +55,14 @@ export function OrbitHero({
         </div>
       </div>
 
-      <div className="oh-postcards">
-        <svg className="oh-lines" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M210 393C190 570 385 503 429 722M1223 460C1251 604 1076 567 1030 717"/>
-          <path className="oh-pulse" d="M210 393C190 570 385 503 429 722M1223 460C1251 604 1076 567 1030 717"/>
-        </svg>
-        {postcards.map(({side, places}) => (
+      <div className="oh-postcards" role="group" aria-label="Parceiros do PiriTur">
+        {placements.map(side => (
           <div key={side} className={"oh-side oh-"+side}>
-            <button type="button" className="oh-postcard" data-ask={places[0][2]}
-              aria-label={"Perguntar à "+brand+" sobre "+places[0][1]} aria-haspopup="dialog">
-              <span className="oh-frame">
-                {places.map(([image,title,ask], i) => (
-                  <img key={image} src={album+image+".webp"} width="540" height="360" alt=""
-                    className={i === 0 ? "is-current" : undefined} data-question={ask}
-                    data-label={title} data-description={"Perguntar à "+brand+" sobre "+title} />
-                ))}
-              </span>
-              <span className="oh-label flex items-center"><MapPin size={15}/><span>{places[0][1]}</span><ArrowUpRight size={16}/></span>
+            <button type="button" className="oh-postcard" data-ask="" hidden
+              aria-haspopup="dialog" aria-controls="assistant-dialog">
+              <span className="oh-frame" />
+              <span className="oh-badge" aria-hidden="true"><Star size={12} fill="currentColor" />Parceiro</span>
+              <span className="oh-label"><span /><ArrowUpRight size={16} aria-hidden="true" /></span>
             </button>
           </div>
         ))}
