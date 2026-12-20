@@ -4,7 +4,7 @@
 .g-mark{width:46px;height:46px;flex:none;border-radius:50%;background:#060e9e}
 .guide-header{position:fixed;top:0;left:0;width:100%;z-index:35;background:transparent;color:white;transition:background .4s,box-shadow .4s}
 .guide-header.is-scrolled,.guide-header.is-menu-open{background:#061353f5;backdrop-filter:blur(18px);box-shadow:0 4px 30px #07175814}
-.g-nav,.g-brand,.g-links,.g-explore,.g-kicker,.g-btn,.g-bottom>a,.g-bottom>span,.g-text,.g-footer>div,.g-preview-head,.g-postcard span,.g-prompts,.g-prompts button,#g-send{display:flex;align-items:center}
+.g-nav,.g-brand,.g-links,.g-explore,.g-kicker,.g-btn,.g-text,.g-footer>div,.g-preview-head,.g-postcard span,.g-prompts,.g-prompts button,#g-send{display:flex;align-items:center}
 .g-nav{justify-content:space-between;gap:25px;height:90px;transition:height .4s;border-bottom:1px solid #ffffff32}
 .is-scrolled .g-nav{height:72px;border-color:transparent}
 .g-brand{gap:9px;font-size:33px;line-height:1;font-weight:800;letter-spacing:-.065em;flex:none;color:white}
@@ -15,28 +15,19 @@
 .g-explore{gap:10px;font-size:14px;font-weight:750;padding:12px 20px;color:white;border:1px solid #ffffff9e;background:#ffffff0e;backdrop-filter:blur(14px);border-radius:40px;transition:background .3s}
 .g-explore:hover{background:#ffffff30}
 .guide-header .menu-toggle{display:none}
-.g-hero,.g-business{position:relative;isolation:isolate;overflow:hidden;background:#061260;color:white}
-.g-cover,.g-hero:before,.g-business:before,.g-picture>img,.g-picture:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
-.g-hero .g-cover{object-position:50% 54%;transform:scale(1.05) translateY(var(--hero-photo-shift,0px))}
-.g-hero:before,.g-business:before,.g-picture:after{content:"";z-index:-1}
-.g-hero:before{background:linear-gradient(180deg,rgba(3,13,75,.74),rgba(6,17,91,.08) 28%,transparent 65%,rgba(2,9,50,.75)),linear-gradient(96deg,rgba(6,13,107,.94) 0,rgba(7,24,112,.77) 28%,rgba(8,29,104,.23) 58%,rgba(4,13,68,.17))}
-.g-hero{display:flex;flex-direction:column;justify-content:center;min-height:100svh;padding:124px 0 90px}
-.g-split{display:grid;grid-template-columns:minmax(0,1fr) clamp(395px,35vw,452px);gap:4%;align-items:center}
+.g-business{position:relative;isolation:isolate;overflow:hidden;background:#061260;color:white}
+.g-cover,.g-business:before,.g-picture>img,.g-picture:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.g-business:before,.g-picture:after{content:"";z-index:-1}
 .g-kicker{gap:9px;font-size:12px;letter-spacing:.17em;line-height:1.5;font-weight:800;text-transform:uppercase;color:var(--royal)}
-.g-hero .g-kicker,.g-business .g-kicker{color:#f4fbff}
+.g-business .g-kicker{color:#f4fbff}
 .g-kicker svg{font-size:16px;color:var(--aqua)}
-.g-welcome h1,.g-description h2,.g-business h2,.g-faq h2{font-family:Manrope,Arial,sans-serif;color:inherit;text-align:left;font-size:clamp(64px,7.32vw,108px);font-weight:750;line-height:1.02;letter-spacing:-.068em;margin:20px 0 23px}
-.g-welcome em,.g-description em,.g-business em,.g-faq em{display:inline-block;color:var(--aqua);font-family:Georgia,'Times New Roman',serif;font-size:1.1em;font-weight:400;font-style:italic;letter-spacing:-.055em;line-height:.99}
+.g-description h2,.g-business h2,.g-faq h2{font-family:Manrope,Arial,sans-serif;color:inherit;text-align:left;font-size:clamp(64px,7.32vw,108px);font-weight:750;line-height:1.02;letter-spacing:-.068em;margin:20px 0 23px}
+.g-description em,.g-business em,.g-faq em{display:inline-block;color:var(--aqua);font-family:Georgia,'Times New Roman',serif;font-size:1.1em;font-weight:400;font-style:italic;letter-spacing:-.055em;line-height:.99}
 .g-intro{color:#f7faff;font-size:clamp(17px,1.43vw,21px);font-weight:500;letter-spacing:-.015em;max-width:435px;line-height:1.58;text-wrap:pretty}
 .g-btn{background:white;color:#0c239f;font-weight:800;font-size:16px;letter-spacing:-.02em;border-radius:48px;padding:0 26px;min-height:60px;gap:13px;box-shadow:0 10px 38px #00062433;transition:transform .3s,background .3s;margin-top:32px}
 .g-btn .g-icon{width:23px;height:23px}
 .g-btn:hover{background:var(--aqua);transform:translateY(-3px)}
-.g-bottom{position:absolute;bottom:26px;left:0;right:0;display:flex;align-items:center;justify-content:space-between}
 .g-contacts{font-size:14px;margin:12px 0;overflow-wrap:anywhere}.g-contacts summary{cursor:pointer;color:var(--royal);font-weight:700}
-.g-bottom>a{gap:10px;color:white;font-size:13px;font-weight:650}
-.g-bottom>a svg{font-size:14px;width:32px;height:32px;padding:7px;border-radius:50%;border:1px solid #ffffff73;transition:transform .25s}
-.g-bottom>a:hover svg{transform:translateY(4px)}
-.g-bottom>span{gap:6px;color:#fff;font-size:11px;font-weight:500;text-shadow:0 1px 6px #000}
 .g-preview{border:1px solid #ffffffac;border-radius:29px;color:var(--night);background:#f4f7ff;box-shadow:0 34px 95px #01051e55,0 0 0 7px #ffffff26;overflow:hidden;position:relative}
 .g-preview-head{gap:13px;padding:17px 22px;background:white;border-bottom:1px solid #dfe6f6}
 .g-preview-head strong,.g-preview-head small{display:block}
@@ -111,8 +102,6 @@
 .g-scene.pending :is(.g-answer,.g-ask){opacity:0}
 @keyframes discover{from{opacity:0;transform:translateY(15px)}}
 @media(prefers-reduced-motion:no-preference){
- .g-welcome>*{animation:discover .9s cubic-bezier(.2,.65,.26,1) backwards}
- .g-welcome h1{animation-delay:.1s}.g-intro{animation-delay:.21s}.g-welcome .g-btn{animation-delay:.32s}
  .g-preview{animation:discover 1s .14s both}
  .g-scene.playing .g-ask,.g-scene.answered .g-answer,.g-faq details[open] p{animation:piria-pop .5s ease-out both}
  .g-chapter.seen .g-description>*{animation:discover .85s backwards}
@@ -123,15 +112,13 @@
  .g-chapter:not(.seen) .g-picture>img{transform:scale(1.06)}
 }
 @media(max-height:760px) and (min-width:891px){
- .g-hero{padding:98px 0 68px}.g-nav{height:76px}.g-bottom{bottom:17px}
+ .g-nav{height:76px}
  .g-preview-head{padding:12px 20px}.g-demo{padding:14px 18px}.g-start{padding:10px 14px 12px}
  .g-scene{--msg:14px;gap:10px}.g-postcard{height:94px}.g-prompts{margin-bottom:9px}
- .g-welcome h1{font-size:clamp(62px,7vw,96px)}
 }
 @media(max-width:1050px){
  .guide .g-wrap{width:91%}.g-links{gap:18px;font-size:13px}
- .g-split{grid-template-columns:minmax(0,1fr) 385px;gap:20px}
- .g-welcome h1{font-size:6.95vw}.g-intro{max-width:360px}
+ .g-intro{max-width:360px}
  .g-scene{--msg:14px}.g-description h2,.g-business h2,.g-faq h2{font-size:4.65vw}
  .g-prompts button{font-size:11px}.g-preview-head{padding:14px 18px}
  .g-chapter{gap:11%;padding:48px 0}
@@ -145,17 +132,8 @@
  .g-brand{font-size:27px;gap:6px}.g-brand img{width:46px;height:46px}
  .g-links{display:none;position:absolute;inset:100% 0 auto;background:#071555;padding:12px 5% 25px;box-shadow:0 24px 30px #060a362e}
  .g-links.is-open{display:grid;gap:0}.g-links a{padding:14px 0;border-bottom:1px solid #ffffff26;font-size:16px}
- .g-hero{padding:120px 0 75px}
- .g-split{grid-template-columns:1fr;justify-items:center;gap:44px}
- .g-welcome{text-align:center}
- .g-welcome h1{font-size:clamp(58px,11vw,88px);text-align:center;margin:14px 0 18px}
- .g-welcome .g-kicker{justify-content:center;font-size:11px}
- .g-welcome .g-btn{margin:24px auto 0}
  .g-intro{max-width:420px;font-size:17px}
  .g-preview{width:min(100%,448px)}
- .g-bottom{bottom:16px}
- .g-hero .g-cover{object-position:52% center}
- .g-hero:before{background:linear-gradient(#030a54cf,#07176c9c 35%,#0c0f644a 71%,#01072eca)}
  .g-story{padding:35px 0}.g-line{left:7px}
  .g-chapter{padding:36px 0 36px 40px;gap:32px}
  .g-chapter:before{top:50px;left:7px;width:9px;height:9px;border-width:4px}
@@ -172,13 +150,10 @@
  .g-kicker{font-size:11px}.g-text{margin-top:12px;font-size:15px}
  .g-business:before{background:linear-gradient(90deg,#050e5bf0,#0e174588)}
  .g-faq summary{font-size:16px;padding:16px 0}.g-footer>div{flex-direction:column;align-items:flex-start}.g-footer small{margin-left:0}
- .g-bottom>a{display:none}.g-bottom>span{margin:auto;font-size:10px}
  .g-btn{min-height:54px;font-size:15px;padding:0 21px}
 }
 @media(max-width:510px){
- .g-hero{padding:113px 0 53px}
- .g-hero .g-intro{font-size:16px;text-wrap:balance}
- .g-welcome h1{font-size:14.65vw}.g-demo{padding:15px}
+ .g-demo{padding:15px}
  .g-preview{border-radius:22px;box-shadow:0 22px 50px #02052f5e,0 0 0 4px #ffffff32}
  .g-preview-head{padding:11px 15px}.g-preview-head .g-mark{width:40px;height:40px}
  .g-demo .g-answer{width:95%}.g-ask{max-width:86%}

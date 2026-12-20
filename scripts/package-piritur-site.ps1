@@ -53,6 +53,7 @@ function Test-PiriTurPublicEntry([string]$Entry) {
         'assets/piritur/credits.json', 'assets/piritur/credits.txt',
         'piria/index.php', 'piria/.htaccess', 'piria/.user.ini',
         'explorar/index.php', 'piria/api/directory.php', 'piria/api/catalogue.php', 'piria/api/experiences.php', 'piria/api/booking.php', 'piria/api/events.php', 'piria/api/chat.php', 'piria/api/chat-progress.php', 'piria/reservar/index.php', 'piria/avaliar/index.php',
+        'piria/assets/orbit/hero.html', 'piria/assets/fonts/inter-OFL.txt', 'piria/assets/fonts/newsreader-OFL.txt',
         'piria/assets/fonts/manrope-OFL.txt', 'piria/assets/photos/credits.json', 'piria/assets/credits.txt'
     )
     if ($piriturFixed -ccontains $Entry) { return $true }
@@ -147,6 +148,10 @@ function Get-PiriTurInputs {
         'piria/assets/brand/platform/apresentacao.webp', 'piria/assets/brand/platform/conversa.webp', 'piria/assets/brand/platform/roteiro.webp',
         'piria/assets/header-shape.svg', 'piria/assets/header-shape-mobile.svg',
         'piria/assets/fonts/manrope-latin.woff2', 'piria/assets/fonts/manrope-OFL.txt',
+        'piria/assets/orbit/hero.html', 'piria/assets/orbit/hero.js', 'piria/assets/orbit/hero.css',
+        'piria/assets/orbit/matriz.webp', 'piria/assets/orbit/abade.webp', 'piria/assets/brand/piria-frente.webp',
+        'piria/assets/fonts/orbit-inter.woff2', 'piria/assets/fonts/orbit-newsreader.woff2', 'piria/assets/fonts/orbit-newsreader-italic.woff2',
+        'piria/assets/fonts/inter-OFL.txt', 'piria/assets/fonts/newsreader-OFL.txt',
         'piria/assets/brand/piria-logo.webp', 'piria/assets/brand/piria-mascot.webp', 'piria/assets/brand/piria-symbol.png', 'piria/assets/brand/piritur-logo.webp',
         'piria/assets/brand/benefits/descoberta.webp', 'piria/assets/brand/benefits/vitrine.webp',
         'piria/assets/brand/benefits/atendimento.webp', 'piria/assets/brand/benefits/reservas.webp',

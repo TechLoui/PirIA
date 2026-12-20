@@ -62,7 +62,7 @@ function mark(): string {
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#080f83">
+  <meta name="theme-color" content="#f8fbff">
   <title>PirIA · Pirenópolis na conversa | PiriTur</title>
   <meta name="description" content="Converse com a PirIA, sua guia de Pirenópolis. Descubra cachoeiras, histórias, pousadas e sabores de Piri.">
   <meta property="og:type" content="website">
@@ -76,13 +76,17 @@ function mark(): string {
   <base href="/piria/">
   <link rel="icon" type="image/webp" href="assets/brand/chat/piria-mascara.webp">
   <link rel="preload" href="assets/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/piritur/photos/casario.webp" as="image">
+  <link rel="preload" href="assets/brand/piria-frente.webp" as="image" fetchpriority="high">
+  <link rel="preload" href="assets/fonts/orbit-newsreader.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/orbit-newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/piria.css?v=15">
   <link rel="stylesheet" href="assets/assistant.css?v=fotos-4">
   <link rel="stylesheet" href="assets/flow-frame.css?v=viewport-20261215">
   <link rel="stylesheet" href="/assets/piritur/place-detail.css?v=reservation-steps-2">
   <link rel="stylesheet" href="/assets/piritur/partner-gallery.css?v=galeria-5">
-  <link rel="stylesheet" href="assets/guia.css?v=1">
+  <link rel="stylesheet" href="assets/guia.css?v=orbit-1">
+  <link rel="stylesheet" href="assets/orbit/hero.css?v=1">
+  <script type="module" src="assets/orbit/hero.js?v=1"></script>
   <script defer src="/assets/piritur/partner-gallery.js?v=galeria-5"></script>
   <script defer src="/assets/piritur/metrics.js?v=partners-1"></script>
   <script defer src="assets/flow-frame.js?v=viewport-20261215"></script>
@@ -107,14 +111,12 @@ function mark(): string {
     </div>
   </header>
   <main id="inicio">
-    <section class="g-hero" id="a-piria" aria-labelledby="g-title">
-      <img class="g-cover" fetchpriority="high" src="/assets/piritur/photos/casario.webp" width="1920" height="1282" alt="">
-      <div class="g-wrap g-split">
-        <div class="g-welcome">
-          <p class="g-kicker"><?= glyph('pin') ?> Pirenópolis, Goiás</p>
-          <h1 id="g-title">Pirenópolis<br><em>na conversa.</em></h1>
-          <p class="g-intro">Oi, eu sou a PirIA! Te ajudo a escolher onde ficar, o que fazer e onde comer em Piri.</p>
-          <button class="g-btn" type="button" data-open-piria><?= glyph('chat') ?>Conversar com a PirIA</button>
+    <?php readfile(__DIR__ . '/assets/orbit/hero.html'); ?>
+    <section class="g-wrap g-sample" id="como-funciona" aria-labelledby="g-sample-title">
+        <div>
+          <p class="g-kicker">Como funciona</p>
+          <h2 id="g-sample-title">Por onde<br><em>começar?</em></h2>
+          <p class="g-intro">Pode perguntar do seu jeito. Me conta quanto tempo você tem em Piri e o que gosta de fazer. A gente monta o passeio juntos.</p>
         </div>
         <div class="g-preview" id="conversa" role="group" aria-label="Exemplo de conversa com a PirIA">
           <div class="g-preview-head"><?= mark() ?><div><strong>PirIA</strong><small>Guia de Pirenópolis</small></div>
@@ -139,10 +141,8 @@ function mark(): string {
             <form id="g-send"><input aria-label="Sua pergunta para a PirIA" maxlength="1000" placeholder="Pergunte à PirIA…" autocomplete="off"><button type="submit" aria-label="Conversar com a PirIA"><?= glyph('send') ?></button></form>
           </div>
         </div>
-      </div>
-      <div class="g-wrap g-bottom"><a href="#como-funciona"><?= glyph('down') ?> Conheça a PirIA</a><span><?= glyph('pin') ?> Centro Histórico <span>·</span> Augusto Miranda / MTur</span></div>
     </section>
-    <section class="g-story g-wrap" id="como-funciona" aria-label="Como funciona a PirIA">
+    <section class="g-story g-wrap" aria-label="Ideias para explorar Pirenópolis">
       <div class="g-line" aria-hidden="true"></div>
       <?php foreach ($chapters as $i => $topic): ?>
         <article class="g-chapter" id="<?= ['beneficios','atendimento','explore-piri'][$i] ?>">
