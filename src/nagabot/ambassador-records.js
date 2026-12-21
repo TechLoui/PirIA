@@ -46,7 +46,7 @@ function unchangedHistory(previous,next) {
   if (next.history.length !== previous.history.length+1 || previous.history.some((entry,index)=>JSON.stringify(entry)!==JSON.stringify(next.history[index]))) throw fail();
 }
 function session(value, id) {
-  if (!keys(value,['id','mode','step','draftId','updatedAt','expiresAt']) || value.id !== id || !hash(id) || !['conversation','menu','contribution'].includes(value.mode) || !['','target','topic','edit','title','content','source','validUntil','confirm'].includes(value.step) || !iso(value.updatedAt) || !iso(value.expiresAt)) throw fail();
+  if (!keys(value,['id','mode','step','draftId','updatedAt','expiresAt']) || value.id !== id || !hash(id) || !['conversation','menu','contribution'].includes(value.mode) || !['','target','topic','material','edit','title','content','source','validUntil','confirm'].includes(value.step) || !iso(value.updatedAt) || !iso(value.expiresAt)) throw fail();
   if (value.draftId !== null) assertId(value.draftId);
   if (value.mode !== 'contribution' && (value.step !== '' || value.draftId !== null)) throw fail();
   return value;
@@ -56,7 +56,7 @@ function result(value) {
   return value;
 }
 function eventInput(input) {
-  if (!keys(input,['phoneId','eventId','at','lookupId']) || !hash(input.phoneId) || !hash(input.eventId) || !iso(input.at)) throw fail();
+  if (!keys(input,['phoneId','eventId','at','lookupId','listOwn']) || !hash(input.phoneId) || !hash(input.eventId) || !iso(input.at) || input.listOwn!==undefined&&typeof input.listOwn!=='boolean') throw fail();
   if (input.lookupId !== null) assertId(input.lookupId); return input;
 }
 function persistedEvent(value,input) {
@@ -75,7 +75,7 @@ function eventOutput(output, context, input) {
       if (prior.status!=='draft' || ['id','authorId','authorName','kind','targetId','baseRevision','createdAt','version'].some(key=>next[key]!==prior[key])) throw fail();
       unchangedHistory(prior,next);
     } else if (next.history.length!==1 || next.status!=='draft') throw fail();
-    if (next.kind==='correction' && next.status!=='cancelled' && (!context.target || context.target.id!==next.targetId || context.target.status!=='approved' || context.target.supersededBy || context.target.revision!==next.baseRevision)) throw conflict();
+    if (next.kind==='correction' && next.status!=='cancelled' && (!context.target || context.target.authorId!==input.phoneId || context.target.id!==next.targetId || context.target.status!=='approved' || context.target.supersededBy || context.target.revision!==next.baseRevision)) throw conflict();
   }
   if (!context.ambassador?.active && (output.result.role!=='visitor' || output.session!==null || output.contribution!==null)) throw fail();
   return copy(output);
@@ -90,13 +90,13 @@ function reviewOutput(output, current, target, author, actorUid, at) {
   const next=contribution(output.contribution,current.id);
   if(next.status==='approved'&&!author?.active)throw failure('O autor não está mais autorizado.','ambassador_author_inactive',409);
   if(next.status==='rejected'&&next.reviewNote.trim().length<3)throw fail();
-  if (!['approved','rejected'].includes(next.status) || ['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','version','createdAt','submittedAt','supersededBy'].some(key=>next[key]!==current[key]) || next.reviewedBy!==actorUid || next.reviewedAt!==at) throw fail();
+  if (!['approved','rejected'].includes(next.status) || ['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','category','version','createdAt','submittedAt','supersededBy'].some(key=>next[key]!==current[key]) || next.reviewedBy!==actorUid || next.reviewedAt!==at) throw fail();
   unchangedHistory(current,next);
   if (next.status==='approved' && next.validUntil<ambassadorLocalDay(at)) throw failure('A validade terminou. Solicite uma nova contribuição.', 'ambassador_contribution_expired',409);
   if (next.status==='approved' && next.kind==='correction') {
-    if (!target || target.status!=='approved' || target.supersededBy || target.revision!==next.baseRevision) throw conflict();
+    if (!target || target.authorId!==next.authorId || target.id!==next.targetId || target.status!=='approved' || target.supersededBy || target.revision!==next.baseRevision) throw conflict();
     const replacement=contribution(output.target,target.id);
-    if (['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','status','version','createdAt','submittedAt','reviewedAt','reviewedBy','reviewNote'].some(key=>replacement[key]!==target[key]) || replacement.supersededBy!==next.id) throw fail();
+    if (['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','category','status','version','createdAt','submittedAt','reviewedAt','reviewedBy','reviewNote'].some(key=>replacement[key]!==target[key]) || replacement.supersededBy!==next.id) throw fail();
     unchangedHistory(target,replacement);
   } else if (output.target!==null) throw fail();
   return copy(output);
@@ -108,6 +108,7 @@ export function createMemoryAmbassadorRecords({serial,users}) {
   const ambassadors=new Map(), sessions=new Map(), contributions=new Map(), events=new Map(), audits=new Map();
   return {
     async getAmbassadorRecord(id) { if(!hash(id))throw fail();const saved=copy(ambassadors.get(id));return saved?ambassador(saved,id):null; },
+    async getAmbassadorSession(id) { if(!hash(id))throw fail();const saved=copy(sessions.get(id));return saved?session(saved,id):null; },
     listAmbassadorRecords({actorUid}) { return serial(()=>{actor(users.get(actorUid),actorUid); if(ambassadors.size>500||contributions.size>1000)throw pagination();return copy({ambassadors:[...ambassadors.values()].map(v=>ambassador(v,v.id)),contributions:[...contributions.values()].map(v=>contribution(v))});}); },
     saveAmbassadorRecord({actorUid,id,build}) { return serial(()=>{
       actor(users.get(actorUid),actorUid);if(!hash(id)||typeof build!=='function')throw fail();
@@ -124,7 +125,8 @@ export function createMemoryAmbassadorRecords({serial,users}) {
       if(draft)contribution(draft);
       if(draft&&draft.authorId!==frozen.phoneId)throw fail();
       const targetId=draft?.targetId||frozen.lookupId;const target=targetId?copy(contributions.get(targetId)):null;if(target)contribution(target);
-      const context={ambassador:registration,session:currentSession,draft,target};
+      const own=frozen.listOwn&&registration?.active?[...contributions.values()].filter(v=>v.authorId===frozen.phoneId):[];
+      const context={ambassador:registration,session:currentSession,draft,target:target?.authorId===frozen.phoneId?target:null,own};
       const output=eventOutput(build(copy(context)),context,frozen);
       if(output.contribution){if(!contributions.has(output.contribution.id)&&contributions.size>=1000)throw pagination();contributions.set(output.contribution.id,output.contribution);}
       if(output.session)sessions.set(frozen.phoneId,output.session);else sessions.delete(frozen.phoneId);
@@ -148,6 +150,7 @@ export function createFirestoreAmbassadorRecords({db,root}) {
   const read=(snapshot,validate,id)=>snapshot.exists?validate(snapshot.data(),id):null;
   return {
     async getAmbassadorRecord(id) { if(!hash(id))throw fail();return read(await registration(id).get(),ambassador,id); },
+    async getAmbassadorSession(id) { if(!hash(id))throw fail();return read(await state(id).get(),session,id); },
     listAmbassadorRecords({actorUid}) { return db.runTransaction(async tx=>{
       const [admin,a,c]=await Promise.all([tx.get(user(actorUid)),tx.get(collection('piriaAmbassadors').limit(501)),tx.get(collection('piriaContributions').limit(1001))]);
       actor(admin.exists?admin.data():null,actorUid);if(a.size>500||c.size>1000)throw pagination();
@@ -167,7 +170,9 @@ export function createFirestoreAmbassadorRecords({db,root}) {
       if(draftValue&&draftValue.authorId!==frozen.phoneId)throw fail();
       const targetId=draftValue?.targetId||frozen.lookupId;
       const target=targetId?read(await tx.get(draft(targetId)),contribution,targetId):null;
-      const context={ambassador:registrationValue,session:currentSession,draft:draftValue,target};
+      const page=frozen.listOwn&&registrationValue?.active?await tx.get(collection('piriaContributions').where('authorId','==',frozen.phoneId).limit(1001)):null;
+      const own=page?page.docs.map(row=>contribution(row.data(),row.id)).filter(v=>v.authorId===frozen.phoneId):[];
+      const context={ambassador:registrationValue,session:currentSession,draft:draftValue,target:target?.authorId===frozen.phoneId?target:null,own};
       const output=eventOutput(build(copy(context)),context,frozen);
       if(output.contribution&&output.contribution.id!==draftValue?.id) {
         const [existing,all]=await Promise.all([tx.get(draft(output.contribution.id)),tx.get(collection('piriaContributions').limit(1001))]);

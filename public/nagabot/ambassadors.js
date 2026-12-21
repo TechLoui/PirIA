@@ -69,7 +69,7 @@
     const reviewCount = el('p', { class: 'amb-count', role: 'status' });
     const root = el('div', { class: 'ambassadors-page' },
       el('div', { class: 'amb-heading' }, el('div', {}, el('p', { class: 'eyebrow' }, 'CURADORIA · PIRIA'), el('h1', {}, 'Embaixadores de Piri'), el('p', {}, 'Organize os números autorizados e confira as informações enviadas à PirIA.')), refresh),
-      el('p', { class: 'amb-notice' }, 'Conversa normal não alimenta a base. Só envios confirmados seguem à revisão.'),
+      el('p', { class: 'amb-notice' }, 'Conversa normal não alimenta a base. Só envios confirmados seguem à revisão. No WhatsApp, use /menu para ver os comandos, /material para enviar textos, PDFs e sites e /minhas para corrigir as próprias fichas.'),
       error, summary,
       el('div', { class: 'amb-layout' },
         el('section', { class: 'amb-section amb-access', 'aria-labelledby': 'amb-access-title' }, el('div', { class: 'amb-section-heading' }, el('div', {}, el('h2', { id: 'amb-access-title' }, 'Quem pode contribuir'), accessCount), authorize), accessList),

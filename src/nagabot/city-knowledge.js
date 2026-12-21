@@ -2,23 +2,14 @@ import {councilTopic} from './city-chamber.js';
 import { readFileSync } from 'node:fs';
 
 const seed = JSON.parse(readFileSync(new URL('../../data/pirenopolis/city-knowledge.json', import.meta.url), 'utf8'));
+export const cityKeywords=Object.freeze(seed.records.flatMap(row=>row.keywords));
 const fold = value => String(value || '').normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const stop = new Set('a as ao aos com como da das de do dos e em eu me na nas no nos o os para pelo pela por qual quais que quem quero saber sobre um uma mais conte cidade piri pirenopolis historia historico cultura cultural'.split(' '));
 const terms = value => [...new Set(fold(value).split(' ').filter(word => word.length >= 3 && !stop.has(word)))];
 const day = timestamp => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(timestamp));
 const validDate = value => typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value) && Number.isFinite(Date.parse(value)) && new Date(value).toISOString().slice(0, 10) === value;
-// City material must cite identifiable public institutions. A volunteer's
-// approval alone does not establish official provenance.
-const institutions=new Set(['pirenopolis.go.gov.br','pirenopolis.go.leg.br','turismo.pirenopolis.go.gov.br','acervo.bn.gov.br','www.gov.br','portal.iphan.gov.br','www.tjgo.jus.br','sme.goiania.go.gov.br','goias.gov.br','www.ibge.gov.br']);
-export function officialReference(value){
-  const links=String(value||'').match(/https?:\/\/[^\s]+/gi)||[];
-  return links.length>0&&links.every(link=>{
-    try {
-      const url=new URL(link);
-      return url.protocol==='https:'&&!url.username&&!url.password&&!url.port&&institutions.has(url.hostname)&&url.pathname!=='/';
-    } catch {return false;}
-  });
-}
+import {officialReference} from './official-reference.js';
+export {officialReference};
 // Retrieval can surface the current mayor by keyword even when the visitor
 // asks who held office in another year. Never match a retrieval date.
 const eventQuery=/^(cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?) programacao (ingressos )?(proxima edicao|20\d\d)$/;

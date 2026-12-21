@@ -17,7 +17,7 @@ export function categoryFor(title) {
 // phone, chat history, unpublished text or user-provided URL goes to search.
 export function createDraftResearch({research,writer,now=Date.now}={}) {
   const references=createCityKnowledge({now});
-  return async (title,eventId)=>{
+  return async (title,eventId,officialMaterial)=>{
     // Accept conversational introductions without turning them into tags or
     // sending the whole sentence to external search services.
     title=title.trim().replace(/^(?:(?:eu )?(?:quero|gostaria de|preciso de|pode|vamos) |me ajud[ae] (?:a )?)?(?:(?:adicionar|criar|montar|escrever|preparar|fazer) )?(?:(?:um|uma) )?(?:conte[uú]do|texto|ficha|resumo|rascunho|artigo|mat[eé]ria) (?:falando )?(?:um pouco )?(?:sobre (?:a |o )?|d[ao] )/iu,'').trim();
@@ -39,6 +39,7 @@ export function createDraftResearch({research,writer,now=Date.now}={}) {
     const local=topic.dynamic?[]:await references.publicKnowledge({query,limit:4});
     const titleScore=row=>words.filter(w=>fold(row.title).split(' ').includes(w)).length;
     const rows=[...found,...local].sort((a,b)=>titleScore(b)-titleScore(a));
+    if(officialMaterial&&!topic.dynamic)rows.unshift(officialMaterial);
     const today=ambassadorLocalDay(now());
     const lines=[],urls=new Set(),used=new Set(),supported=new Set();
     let validUntil='';

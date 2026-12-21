@@ -1,6 +1,7 @@
 import { lookup } from 'node:dns/promises';
 import { request } from 'node:https';
 import { checkedUrl, publicAddress } from './catalogue-evidence.js';
+import {officialReference} from './official-reference.js';
 
 const defaultFetch = globalThis.fetch;
 const fail = () => new Error('CITY_SOURCE_UNAVAILABLE');
@@ -47,6 +48,17 @@ export function officialPage(value, origin) {
 /** Fixed public API hosts only. Pin validated DNS, reject redirects, bound both
  * the full operation and bytes; never forward cookies, auth or visitor URLs. */
 export const readCitySourceJson = (value, options) => readCitySource(value, false, options);
+const suppliedPage=Symbol('ambassador-publication');
+export function materialUrl(value){
+  const url=checkedUrl(value);
+  if(url.search||url.href.length>420||/[%](?:25|2f|5c|0a|0d)|\/(?:wp-admin|wp-login|wp-json|xmlrpc|login|logout|admin|api|private|auth|oauth|user|conta|token)(?:[./-]|$)/i.test(url.pathname))throw fail();
+  return url;
+}
+export function readOfficialMaterial(value,options){
+  const url=materialUrl(value);
+  if(!officialReference(url.href))throw fail();
+  return readCitySource(url.href,suppliedPage,options);
+}
 // Only these pre-reviewed documents may be fetched. A discovered link never
 // expands the allowlist, and reading a sitemap never makes it a factual source.
 export function readPortalDocument(value,options) {
@@ -64,9 +76,9 @@ export function readCitySpending({action,number,from,to},options){
 }
 async function readCitySource(value, format, { fetchImpl = defaultFetch, resolveHost = host => lookup(host, { all: true, verbatim: true }), signal, timeoutMs = 4000 } = {}, form = '') {
   const url = checkedUrl(value);
-  const portal=typeof format==='string',xml=format==='xml',html=format===true||format==='html';
+  const material=format===suppliedPage,portal=typeof format==='string',xml=format==='xml',html=format===true||format==='html';
   if(portal&&portalDocuments[url.href]!==format)throw fail();
-  if (!form && !portal && (html ? ![camara+'/mesa-diretora/',camara+'/'].includes(url.href) : !citySourceApi(url))) throw fail();
+  if (!material && !form && !portal && (html ? ![camara+'/mesa-diretora/',camara+'/'].includes(url.href) : !citySourceApi(url))) throw fail();
   const controller = new AbortController();
   const abort = () => controller.abort();
   signal?.addEventListener('abort', abort, { once: true });
@@ -77,6 +89,7 @@ async function readCitySource(value, format, { fetchImpl = defaultFetch, resolve
     if (controller.signal.aborted || !Array.isArray(addresses) || !addresses.length || addresses.some(item => !publicAddress(item.address))) throw fail();
     const headers = { Accept: xml ? 'application/xml, text/xml' : html ? 'text/html' : 'application/json', 'Accept-Encoding': 'identity', 'User-Agent': 'PiriTur-References/1.0 (+https://piritur.com.br)' };
     const method=form?'POST':'GET';
+    if(material)headers.Accept='text/html, application/pdf';
     if(form)Object.assign(headers,{
       'X-NucleoGov-Services':'true','Content-Type':'application/x-www-form-urlencoded; charset=UTF-8',
       Accept:'application/json, text/javascript, */*; q=0.01','X-Requested-With':'XMLHttpRequest',
@@ -91,14 +104,17 @@ async function readCitySource(value, format, { fetchImpl = defaultFetch, resolve
         req.on('error', reject); req.end(form||undefined);
       });
     }
-    const max = xml ? 1024 * 1024 : 512 * 1024, type = String(response.headers?.get('content-type') || '');
+    const type = String(response.headers?.get('content-type') || '');
+    const pdf=material&&/^application\/pdf\b/i.test(type);
+    const max = pdf?5*1024*1024:xml ? 1024 * 1024 : 512 * 1024;
     const discard = async () => { response.body?.destroy?.(); await response.body?.cancel?.().catch(() => {}); };
-    if (response.status !== 200 || !(xml ? /^(?:application|text)\/xml\b/i : html ? /^text\/html\b/i : form ? /^(?:application|text)\/json\b/i : /^application\/(?:[a-z.+-]*\+)?json\b/i).test(type) || Number(response.headers?.get('content-length')) > max) { await discard(); throw fail(); }
+    if (response.status !== 200 || !pdf&&!(xml ? /^(?:application|text)\/xml\b/i : html||material ? /^text\/html\b/i : form ? /^(?:application|text)\/json\b/i : /^application\/(?:[a-z.+-]*\+)?json\b/i).test(type) || Number(response.headers?.get('content-length')) > max) { await discard(); throw fail(); }
     const chunks = []; let bytes = 0;
     const take = chunk => { if (controller.signal.aborted) throw fail(); const part = Buffer.from(chunk); bytes += part.length; if (bytes > max) throw fail(); chunks.push(part); };
     try {
       if (response.body?.[Symbol.asyncIterator]) for await (const chunk of response.body) take(chunk);
       else take(await response.text());
+      if(material)return {pdf,bytes:Buffer.concat(chunks)};
       const content=Buffer.concat(chunks).toString('utf8');
       return html || xml ? content : JSON.parse(content);
     } catch { await discard(); throw fail(); }

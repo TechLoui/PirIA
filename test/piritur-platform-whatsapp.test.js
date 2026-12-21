@@ -56,6 +56,24 @@ test('native photos and map pins share durable idempotency and reject URL downlo
   await env.whatsapp.close();
 });
 
+test('documents are private, opt-in and downloaded lazily with size and origin checks',async()=>{
+  const messages=[],downloads=[],transport=sdkFixture();
+  transport.sdk.baileys.downloadContentFromMessage=async (message,kind,parameters)=>{
+    downloads.push(kind);assert.equal(parameters.options.redirect,'error');
+    return (async function*(){yield Buffer.from('%PDF-1.7');})();
+  };
+  const env=fixture({transport,receiveDocuments:true,onMessage:async event=>messages.push(event)});await connected(env);
+  const emit=(id,extra={},jid='5562999990011@s.whatsapp.net')=>transport.sockets[0].ev.emit('messages.upsert',{type:'notify',messages:[{
+    key:{id,remoteJid:jid},message:{documentWithCaptionMessage:{message:{documentMessage:{mimetype:'application/pdf',url:'https://mmg.whatsapp.net/file',caption:'Hidrografia',...extra}}}}
+  }]});
+  emit('one');emit('bad',{url:'https://other.example/file'});emit('large',{fileLength:5242881});emit('group',{},'123@g.us');
+  await settle();assert.equal(messages.length,3);assert.equal(downloads.length,0);
+  const event=messages.find(m=>m.id==='one');assert.equal(event.text,'Hidrografia');assert.equal(event.media.kind,'document');
+  assert.equal((await event.media.load()).toString(),'%PDF-1.7');await event.media.load();
+  for(const item of messages.filter(m=>m.id!=='one'))await assert.rejects(item.media.load());
+  assert.deepEqual(downloads,['document']);await env.whatsapp.close();
+});
+
 test('only opted-in private static location notifications reach the trusted city callback', async () => {
   const messages = [], env = fixture({ receiveLocations: true, onMessage: async event => messages.push(event) }); await connected(env);
   const socket = env.transport.sockets[0], point = { degreesLatitude: -15.852, degreesLongitude: -48.959 };

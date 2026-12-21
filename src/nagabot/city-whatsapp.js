@@ -211,7 +211,8 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     // The service rechecks the live registry and deduplicates the verified ID
     // transactionally, including across process restarts.
     const shared = coordinates(event.location);
-    const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : {}) });
+    const receivedDocument=event.media?.kind==='document';
+    const routed = await ambassadors.receiveTrusted({ phone, id: eventId, text: shared ? '' : event.text, authenticated: true, ...(shared ? { locationShared: true } : receivedDocument?{document:event.media}:{}) });
     if (routed.duplicate) return { handled: false, duplicate: true };
     if (pilotOnly && routed.role !== 'ambassador' && !(typeof ambassadors.isAuthorizedPhone === 'function' && await ambassadors.isAuthorizedPhone(phone))) { histories.delete(phone); return { handled: false, reason: 'outside_pilot' }; }
     const current=()=>!closed&&latest.get(phone)===revision&&revision.isLive();
@@ -407,7 +408,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
       // platform-whatsapp already resolves LID identities to personal E.164
       // numbers and excludes groups, self messages and non-text events.
       const phone = event?.phone, eventId = event?.id;
-      if (typeof phone !== 'string' || !/^\d{10,15}$/.test(phone) || typeof eventId !== 'string' || !eventId || eventId.length > 200 || typeof event?.text !== 'string' || (!event.text.trim() && !coordinates(event.location)) || event.location !== undefined && !coordinates(event.location) || event.text.length > 2000 || event.fromMe || event.jid?.endsWith('@g.us')) return { handled: false, reason: 'invalid_event' };
+      if (typeof phone !== 'string' || !/^\d{10,15}$/.test(phone) || typeof eventId !== 'string' || !eventId || eventId.length > 200 || typeof event?.text !== 'string' || (!event.text.trim() && !coordinates(event.location)&&event.media?.kind!=='document') || event.location !== undefined && !coordinates(event.location) || event.text.length > 2000 || event.fromMe || event.jid?.endsWith('@g.us')) return { handled: false, reason: 'invalid_event' };
       const previous = queues.get(phone);
       const receipt=digest(phone+':'+eventId);
       if(recent.has(receipt)||previous?.ids.has(eventId))return{handled:false,duplicate:true};

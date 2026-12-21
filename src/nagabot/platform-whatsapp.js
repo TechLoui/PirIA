@@ -53,8 +53,9 @@ const inboundMedia = value => {
   for(let depth=0;value&&depth<4;depth++){
     if(value.viewOnceMessage||value.viewOnceMessageV2||value.viewOnceMessageV2Extension)return{kind:'unsupported'};
     if(value.imageMessage)return{kind:'image',image:value.imageMessage};
-    if(value.videoMessage||value.documentMessage||value.stickerMessage)return{kind:'unsupported'};
-    value=value.ephemeralMessage?.message;
+    if(value.documentMessage)return {kind:'document',document:value.documentMessage};
+    if(value.videoMessage||value.stickerMessage)return{kind:'unsupported'};
+    value=value.ephemeralMessage?.message||value.documentWithCaptionMessage?.message;
   }
   return null;
 };
@@ -68,7 +69,7 @@ const senderPhone = async (key,current) => {
 
 /** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
 export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
-  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, onConnection, receiveLocations = false, receiveImages = false, normalizeRecipient = personalPhone } = {}) {
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, onConnection, receiveLocations = false, receiveImages = false, receiveDocuments = false, normalizeRecipient = personalPhone } = {}) {
   if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
   const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
   const owner = randomUUID();
@@ -213,21 +214,26 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
         // Offline catch-up is also delivered as notify. Never turn it into a
         // fresh reply, or hold it behind auth writes until reconnect completes.
         if(sentAt!==null&&(sentAt<readyAt-1000||receivedAt-sentAt>90000||sentAt>receivedAt+30000)){diagnostics.skippedOld++;diagnostics.lastSkippedReason=sentAt>receivedAt+30000?'future_timestamp':receivedAt-sentAt>90000?'expired':'before_connection';continue;}
-        const key=message?.key,media=receiveImages?inboundMedia(message?.message):null,content=(inboundText(message?.message)||String(media?.image?.caption||'')).trim(),location=receiveLocations?inboundLocation(message?.message):null;
+        const incoming=receiveImages||receiveDocuments?inboundMedia(message?.message):null;
+        const media=incoming?.kind==='document'&&receiveDocuments?incoming:receiveImages?incoming:null;
+        const key=message?.key,content=(inboundText(message?.message)||String(media?.image?.caption||(receiveDocuments&&media?.document?.caption)||'')).trim(),location=receiveLocations?inboundLocation(message?.message):null;
         if(key?.fromMe){diagnostics.ignoredSelf++;continue;}
         if(!key?.id||typeof key.id!=='string'||key.id.length>200||key.participant||(!content&&!location&&!media)||content.length>2000||!directJid(key.remoteJid)){diagnostics.ignoredUnsupported++;continue;}
         diagnostics.received++;diagnostics.lastInboundAt=timestamp();
         void Promise.resolve().then(async()=>{
           await durable();if(!live(generation,current)||state.status!=='connected'||sentAt!==null&&now()-sentAt>90000)return;const phone=await senderPhone(key,current);if(!phone){diagnostics.unresolvedSender++;return;}if(!live(generation,current))return;
           let photo;
-          if(media?.kind==='image'){
-            const image=media.image;let downloading;
-            photo={kind:'image',mime:String(image.mimetype||''),load:()=>downloading??=(async()=>{
-              if(!live(generation,current)||!['image/jpeg','image/png','image/webp'].includes(image.mimetype)||Number(image.fileLength||0)>8388608)throw Error('Invalid photo');
-              if(image.url){const u=new URL(image.url);if(u.protocol!=='https:'||u.username||u.password||u.port&&u.port!=='443'||!/(?:^|\.)(?:whatsapp\.net|whatsapp\.com|fbcdn\.net)$/.test(u.hostname))throw Error('Invalid media host');}
-              if(image.directPath&&(!image.directPath.startsWith('/')||image.directPath.startsWith('//')||image.directPath.length>4096||/[\r\n]/.test(image.directPath)))throw Error('Invalid media path');
-              await durable();const controller=new AbortController();let stream;const timer=setTimeout(()=>{controller.abort();stream?.destroy(new Error('Photo timeout'));},10000);
-              try{stream=await baileys.downloadContentFromMessage(image,'image',{options:{signal:controller.signal,redirect:'error'}});const chunks=[];let size=0;for await(const b of stream){size+=b.length;if(size>8388608)throw Error('Photo too large');chunks.push(Buffer.from(b));}return Buffer.concat(chunks,size);}finally{clearTimeout(timer);controller.abort();stream?.destroy();}
+          if(media?.kind==='image'||media?.kind==='document'&&receiveDocuments){
+            const file=media.image||media.document,limit=media.document?5242880:8388608;
+            const mime=String(file.mimetype||'').split(';')[0].trim().toLowerCase();
+            let downloading;
+            photo={kind:media.kind,mime,load:()=>downloading??=(async()=>{
+              const types=media.document?['application/pdf','text/plain','text/markdown','text/x-markdown']:['image/jpeg','image/png','image/webp'];
+              if(!live(generation,current)||!types.includes(mime)||Number(file.fileLength||0)>limit)throw Error('Invalid media');
+              if(file.url){const u=new URL(file.url);if(u.protocol!=='https:'||u.username||u.password||u.port&&u.port!=='443'||!/(?:^|\.)(?:whatsapp\.net|whatsapp\.com|fbcdn\.net)$/.test(u.hostname))throw Error('Invalid media host');}
+              if(file.directPath&&(!file.directPath.startsWith('/')||file.directPath.startsWith('//')||file.directPath.length>4096||/[\r\n\\]/.test(file.directPath)))throw Error('Invalid media path');
+              await durable();const controller=new AbortController();let stream;const timer=setTimeout(()=>{controller.abort();stream?.destroy?.(new Error('Media timeout'));},10000);
+              try{stream=await baileys.downloadContentFromMessage(file,media.kind,{options:{signal:controller.signal,redirect:'error'}});const chunks=[];let size=0;for await(const b of stream){size+=b.length;if(size>limit)throw Error('Media too large');chunks.push(Buffer.from(b));}return Buffer.concat(chunks,size);}finally{clearTimeout(timer);controller.abort();stream?.destroy?.();}
             })()};
           }else if(media)photo={kind:'unsupported'};
           diagnostics.dispatched++;await onMessage({id:key.id,jid:key.remoteJid,phone,text:content,receivedAt,...(sentAt!==null?{sentAt}:{}),...(location?{location}:{}),...(photo?{media:photo}:{}),name:String(message.pushName||'').slice(0,160)},()=>live(generation,current)&&state.status==='connected'&&now()-(sentAt??receivedAt)<=90000);diagnostics.handled++;diagnostics.lastHandledAt=timestamp();
