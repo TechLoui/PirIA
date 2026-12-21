@@ -62,7 +62,7 @@ test('health checks actual persistence and reports a sanitized outage without le
   const response = await fetch(new URL('/api/health', f.base));
   assert.equal(response.status, 503);
   const health = await response.json();
-  assert.equal(health.ok, false); assert.equal(health.namespace, 'nagabot/main');
+  assert.deepEqual(health, {ok:false});
   assert.ok(!JSON.stringify(health).includes('private credential'));
 });
 

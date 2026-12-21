@@ -69,7 +69,7 @@ test('public worker health checks report only availability, including a sanitize
   const { base, repository } = await fixture(t);
   const ready = await fetch(base + '/api/health'); assert.equal(ready.status, 200); assert.deepEqual(await ready.json(), { ok: true });
   const internal = await fetch(base + '/api/health', { headers: { 'X-Piritur-Bridge': key } });
-  assert.equal((await internal.json()).namespace, 'nagabot/main');
+  assert.deepEqual(await internal.json(), {ok:true});
   repository.checkHealth = async () => { throw Error('private storage configuration'); };
   const failed = await fetch(base + '/api/health'); assert.equal(failed.status, 503); assert.deepEqual(await failed.json(), { ok: false });
 });

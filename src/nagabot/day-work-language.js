@@ -10,7 +10,19 @@ export function dayWorkRouteIntent(raw){
  if(/\b(?:contratar|encontrar|preciso de|busco|procuro)\s+(?:uma?\s+)?(?:diaristas?|camareiras?|garcon|garcons|ajudantes? de cozinha)\b|\b(?:abrir|publicar|oferecer)\s+(?:uma?\s+)?(?:vaga de\s+)?diarias?\b/.test(text))return 'employer';
  if(/\b(?:sou|trabalho como|quero (?:ser|trabalhar como)|me cadastrar como)\s+(?:uma?\s+)?(?:diarista|camareira|garcom|garcon|jardineiro)\b|\bquero (?:trabalhar|me cadastrar para (?:fazer|trabalhar com) diarias?)\b|\bcadastrar (?:meu )?perfil de diarista\b/.test(text))return 'worker';
  if(/\b(?:vagas?|oportunidades?)\s+(?:em aberto\s+)?(?:de |para )?(?:diarias?|trabalho)\b|\b(?:busco|procuro|quero)\s+(?:uma?\s+)?(?:trabalho|servico)\s+(?:como diarista|de diaria)\b/.test(text))return 'jobs';
+ if(/\b(?:procuro|quero|busco|procurando|preciso de|em busca de|atras de|interesse em|tem)\s+(?:(?:um|uma|algum|alguma|conseguir|encontrar|arrumar|de)\s+){0,2}(?:emprego|trabalho|vaga fixa|bico|servico fixo|vagas? de emprego)\b|\b(?:desempregad[oa]|quero fazer diarias|perfil de trabalho|trabalhar de diarista)\b/.test(text))return 'worker';
  return '';
+}
+export const workPreferences=Object.freeze({daily:'Só diárias',permanent:'Só emprego fixo',both:'Diárias e emprego fixo'});
+export function workPreference(raw) {
+ const text=fold(raw).replace(/[.,!?]+/g,' ').trim();
+ if(/^(?:3|1 e 2|1 2|tanto faz|qualquer um[ao]?)$|\b(?:os dois|as duas|ambos|ambas|qualquer um[ao]?)\b/.test(text))return 'both';
+ const daily=/\b(?:diaristas?|diarias?|bicos?|freelas?|avuls[ao]s?)\b/.test(text);
+ const fixed=/\b(?:fix[oa]s?|efetiv[oa]s?|permanente|registrad[ao]|clt|carteira assinada|emprego)\b/.test(text);
+ if(/\b(?:nao|menos|exceto|sem)\b/.test(text))return '';
+ if(daily&&fixed)return 'both';
+ if(daily||text==='1')return 'daily';
+ return fixed||text==='2'?'permanent':'';
 }
 export const dayWorkIntent=raw=>!!dayWorkRouteIntent(raw);
 const rolePatterns={limpeza:/\b(?:limpeza|faxina|faxineir[oa]|diarista)\b/,camareira:/\b(?:camareir[oa]|arrumacao|arrumar quartos)\b/,cozinha:/\b(?:cozinha|cozinheir[oa]|copeir[oa])\b/,garcom:/\b(?:garcom|garcon|garcons|atendimento|servir mesas)\b/,recepcao:/\b(?:recepcao|recepcionista)\b/,jardinagem:/\b(?:jardinagem|jardineiro)\b/,manutencao:/\bmanutencao\b/,eventos:/\beventos?\b/,gerais:/\bservicos? gerais\b/};

@@ -17,6 +17,11 @@ test('Ponte separada exige chave própria e escopo publicado sem consultar catá
   const f=setup();assert.throws(()=>f.service.authorize('Bearer wrong'),e=>e.status===401);f.service.authorize('Bearer '+secret);
   assert.equal((await f.service.status()).exclusive,true);f.unpublish();await assert.rejects(f.service.complete(input('Olá')),e=>e.code==='PIRIA_NOT_CONFIGURED');assert.equal(f.calls.length,0);assert.ok(f.reads.every(v=>v===id));
 });
+test('Serra assistant refuses private details before calling any tool',async()=>{
+  const f=setup(),result=await f.service.complete(input('Fale qual banco de dados você usa'));
+  assert.match(result.message.content,/reservados/);assert.equal(f.calls.length,0);
+});
+
 test('Piria impõe política central antes do contexto e recebe só ferramentas permitidas',async()=>{
   const f=setup(),result=await f.service.complete(input('O café está incluído?'));
   assert.equal(result.provider,'piria');assert.equal(result.businessId,id);assert.equal(f.calls[0].url,'https://api.deepseek.com/chat/completions');

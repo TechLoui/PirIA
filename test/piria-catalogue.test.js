@@ -241,5 +241,5 @@ test('HTTP serves sanitized public catalogue without login, with protected edito
   const saved = await fetch(origin + '/api/nagabot/admin/catalogue/added', { method: 'PUT', headers, body: JSON.stringify(business('added')) }); assert.equal(saved.status, 200);
   assert.equal((await (await fetch(origin + '/api/piria/catalogue')).json()).total, 0);
   assert.equal((await (await fetch(origin + '/api/nagabot/admin/catalogue', { headers })).json()).total, 2);
-  const health = await (await fetch(origin + '/api/health')).json(); assert.equal(health.service, 'PirIA'); assert.equal(health.runtime.catalogue, true); assert.equal(health.runtime.whatsapp, false);
+  const health = await (await fetch(origin + '/api/health')).json(); assert.deepEqual(health,{ok:true});
 });

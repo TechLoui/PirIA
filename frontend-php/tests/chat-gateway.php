@@ -70,7 +70,7 @@ try {
         return jsonResponse(['available' => false, 'provider' => 'deepseek', 'secret' => 'must-not-leak', 'limits' => ['maxHistoryMessages' => 99999]]);
     });
     $status = $gateway->status('https://piritur.com.br');
-    check($calls === 1 && $status === ['available' => false, 'provider' => 'deepseek', 'limits' => ['maxMessageChars' => 1000, 'maxHistoryMessages' => 8]], 'Contrato de status inválido.');
+    check($calls === 1 && $status === ['available' => false, 'limits' => ['maxMessageChars' => 1000, 'maxHistoryMessages' => 8]], 'Contrato de status inválido.');
     $tests++;
 
     // Public source data is re-whitelisted. Text remains text; links cannot use active/credentialed/internal URLs.
@@ -83,6 +83,7 @@ try {
             'instagram' => 'https://user:secret@example.org/', 'mapsUrl' => 'https://127.0.0.1/admin', 'photos' => [['url' => 'https://example.org/unreviewed.jpg']]])]]));
     });
     $safe = $gateway->chat(['message' => 'Onde comer?', 'history' => [['role' => 'user', 'content' => 'Vou a Piri.']]], 'http://localhost:8086', '203.0.113.2');
+    check(!array_key_exists('provider', $safe), 'Identificação interna na resposta pública.');
     check($calls === 1 && $safe['reply'] === '<b>Texto simples</b>', 'Resposta deve permanecer texto, sem HTML executado.');
     check($safe['sources'][0]['website'] === '' && $safe['sources'][0]['instagram'] === '' && $safe['sources'][0]['mapsUrl'] === '', 'URL proibida sobreviveu.');
     check(!str_contains(json_encode($safe), 'private-') && !isset($safe['sources'][0]['photos']), 'Dado privado ou mídia não revisada foi enviado.');

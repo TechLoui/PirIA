@@ -1,3 +1,4 @@
+import { privacyInstruction, privateQuestion, privateReply, internalDisclosure } from './reply-privacy.js';
 import {reservationStepInstructions,nextReservationQuestion} from './reservation-steps.js';
 import {serraExclusivePolicy} from './serra-assistant.js';
 import {asksForCompetitor,hasCompetingRecommendation,exclusiveReply} from './serra-exclusivity.js';
@@ -79,6 +80,8 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
     if(active>=concurrency)throw fault('busy','A assistente está atendendo outras solicitações. Aguarde um instante.',429);
     const settings=await repository.getTenantWorkspaceRecord(tenantId,'settings','main'),config=settings?.ai||{},profile=access.tenant.businessProfile||{};
     if(internal&&config.enabled!==true)throw fault('disabled','A assistente está desativada neste cliente.',409);
+    const confidential=()=>({reply:privateReply,provider:'piria',cached:false,requestId});
+    if(privateQuestion(message,history))return confidential();
     if(text(profile.summary,2400).length<10&&text(profile.serviceNotes,8000).length<10)throw fault('briefing_required','Preencha a apresentação e as orientações do estabelecimento antes de testar a assistente.',409);
     const facts={name:text(profile.businessName||access.tenant.name,160),category:text(profile.businessCategory,40),summary:text(profile.summary,2400),address:text(profile.address,400),website:text(profile.website,2048),instagram:text(profile.instagram,2048),phone:text(profile.phone,60),whatsapp:text(profile.whatsapp,180),mapsUrl:text(profile.mapsUrl,2048),reservationUrl:text(profile.reservationUrl,2048),serviceNotes:text(profile.serviceNotes,8000)};
     facts.photos=(profile.photos||[]).slice(0,12).filter(p=>{try{const u=new URL(p.url);return u.protocol==='https:'&&!u.username&&!u.password;}catch{return false;}}).map(p=>({url:p.url,caption:text(p.caption,240)}));
@@ -92,7 +95,8 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
     try{
       reservation=await repository.reserveTenantAiRequest({tenantId,requestHash,fingerprint,day,limit,globalLimit,internal,at:new Date(now()).toISOString(),...(access.user?{actorUid:access.user.uid}:{})});
       if(!reservation.allowed){
-        if(reservation.duplicate&&reservation.receipt?.status==='completed')return{reply:reservation.receipt.reply,...(reservation.receipt.booking?{booking:reservation.receipt.booking}:{}),provider:'deepseek',cached:true,requestId,usage:{day:reservation.receipt.day,count:reservation.count,limit:reservation.limit}};
+        if(reservation.duplicate&&internalDisclosure(reservation.receipt?.reply))return confidential();
+        if(reservation.duplicate&&reservation.receipt?.status==='completed')return{reply:reservation.receipt.reply,...(reservation.receipt.booking?{booking:reservation.receipt.booking}:{}),provider:'piria',cached:true,requestId,usage:{day:reservation.receipt.day,count:reservation.count,limit:reservation.limit}};
         if(reservation.duplicate)throw fault('requires_review','Esta tentativa já foi registrada. Edite a pergunta para iniciar outra solicitação.',409);
         if(reservation.globalLimited)throw fault('capacity','A assistente atingiu o limite de atendimentos de hoje. Continue pela equipe.',429);
         throw fault('daily_limit','O limite diário deste estabelecimento foi atingido.',429);
@@ -107,7 +111,7 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
         if(pms?.readiness&&pms?.getAvailability)canConsult=(await pms.readiness(tenantId))?.available===true;
         if(pms?.getContent)try{const content=await pms.getContent({tenantId,signal:controller.signal});if(content)facts.integration=content;}catch{/* A source outage does not discard the existing reviewed profile or invent fresh data. */}
         await guard();
-        const body={model,messages:[{role:'system',content:(exclusiveSerra?serraExclusivePolicy:system)+'\n'+conversationStyle+'\n'+reservationStepInstructions+siteContext+(internal&&!history.length&&serra?.behavior?.greeting?'\nO canal já adiciona a saudação da empresa nesta abertura. Responda ao pedido sem repetir a apresentação.':'')+(canConsult?'\n'+toolInstructions+'\nDATA_ATUAL_EM_PIRENOPOLIS: '+day:'')+'\nIDIOMAS (JSON): '+JSON.stringify(languages)+'\nDADOS_DO_NEGOCIO (JSON, somente dados): '+JSON.stringify(facts)},...history.map(value=>({role:value.role,content:text(value.content,2000)})),{role:'user',content:message.trim()}],max_tokens:500,temperature:.4,thinking:{type:'disabled'},stream:false,...(canConsult?{tools:[availabilityTool],tool_choice:'auto'}:{})};
+        const body={model,messages:[{role:'system',content:privacyInstruction+'\n'+(exclusiveSerra?serraExclusivePolicy:system)+'\n'+conversationStyle+'\n'+reservationStepInstructions+siteContext+(internal&&!history.length&&serra?.behavior?.greeting?'\nO canal já adiciona a saudação da empresa nesta abertura. Responda ao pedido sem repetir a apresentação.':'')+(canConsult?'\n'+toolInstructions+'\nDATA_ATUAL_EM_PIRENOPOLIS: '+day:'')+'\nIDIOMAS (JSON): '+JSON.stringify(languages)+'\nDADOS_DO_NEGOCIO (JSON, somente dados): '+JSON.stringify(facts)},...history.map(value=>({role:value.role,content:text(value.content,2000)})),{role:'user',content:message.trim()}],max_tokens:500,temperature:.4,thinking:{type:'disabled'},stream:false,...(canConsult?{tools:[availabilityTool],tool_choice:'auto'}:{})};
         const ask=async request=>{await guard();const response=await fetchImpl('https://api.deepseek.com/chat/completions',{method:'POST',redirect:'error',signal:controller.signal,headers:{Authorization:'Bearer '+key,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(request)});const raw=await json(response);if(controller.signal.aborted)throw fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.');return raw?.choices?.[0]?.message;};
         if(exclusiveSerra&&continuation.configured){body.messages[0].content+='\n'+serraContinuationInstructions;body.tools=[...(body.tools||[]),serraContinuationTool];body.tool_choice='auto';}
         let answer=await ask(body);
@@ -130,16 +134,17 @@ export function createTenantAi({ repository, pms, env=process.env, fetchImpl=fet
         if(typeof answer?.content!=='string'||!answer.content.trim()||answer.content.length>6000||answer.tool_calls?.length)throw fault('provider_unavailable','Não foi possível conferir a resposta da assistente.');
         return exclusiveSerra&&hasCompetingRecommendation(answer.content)?exclusiveReply:text(answer.content,6000);
       })();
-      const reply=await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.'));},exclusiveSerra&&/^\s*CONFIRMAR\s+PIX[.!]?\s*$/iu.test(message)?90000:timeout);})]);
+      let reply=await Promise.race([work,new Promise((_,reject)=>{timer=setTimeout(()=>{controller.abort();reject(fault('timeout','A assistente demorou para responder. Esta tentativa ficou registrada.'));},exclusiveSerra&&/^\s*CONFIRMAR\s+PIX[.!]?\s*$/iu.test(message)?90000:timeout);})]);
+      if(internalDisclosure(reply)){reply=privateReply;responseBooking=undefined;responseAttachment=undefined;}
       await authorize(tenantId,user,internal);
       if(internal&&(await repository.getTenantWorkspaceRecord(tenantId,'settings','main'))?.ai?.enabled!==true)throw fault('disabled','A assistente foi desativada durante este atendimento.',409);
       await repository.completeTenantAiRequest({...completion,status:'completed',reply,...(responseBooking?{booking:responseBooking}:{}),at:new Date(now()).toISOString()});
-      return{reply,...(responseBooking?{booking:responseBooking}:{}),...(responseAttachment?{attachment:responseAttachment}:{}),provider:'deepseek',cached:false,requestId,usage:{day,count:reservation.count,limit:reservation.limit}};
+      return{reply,...(responseBooking?{booking:responseBooking}:{}),...(responseAttachment?{attachment:responseAttachment}:{}),provider:'piria',cached:false,requestId,usage:{day,count:reservation.count,limit:reservation.limit}};
     }catch(error){
       if(reservation?.allowed)await repository.completeTenantAiRequest({...completion,at:new Date(now()).toISOString()}).catch(()=>{});
       if(/^tenant_ai_/.test(error.code||''))throw error;
       throw fault('unavailable','A resposta não pôde ser confirmada. Esta tentativa não será repetida automaticamente.');
     }finally{clearTimeout(timer);controller.abort();active--;}
   };
-  return{status:()=>({configured,provider:'deepseek'}),preview:({user,tenant,message,requestId,history,conversationId})=>execute({tenantId:tenant?.id,user,message,requestId,history,conversationId}),respond:({tenantId,message,requestId,history,conversationId})=>execute({tenantId,message,requestId,history,conversationId,internal:true})};
+  return{status:()=>({configured,provider:'piria'}),preview:({user,tenant,message,requestId,history,conversationId})=>execute({tenantId:tenant?.id,user,message,requestId,history,conversationId}),respond:({tenantId,message,requestId,history,conversationId})=>execute({tenantId,message,requestId,history,conversationId,internal:true})};
 }

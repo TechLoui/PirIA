@@ -1,3 +1,4 @@
+import { privateQuestion, privateReply } from './reply-privacy.js';
 import { createHash, randomUUID } from 'node:crypto';
 import { assertId, failure, requireSuperadmin, resolveActor } from './policy.js';
 import { ambassadorPhoneId, ambassadorLocalDay } from './ambassador-records.js';
@@ -75,6 +76,7 @@ const correctionPrompt=target=>'Correção de '+target.title+'\nA versão public
 const summary=draft=>`Revise antes de enviar:\nID: ${draft.id}\nCategoria: ${draft.category||categoryFor(draft.title)}\nAssunto: ${draft.title}\nInformação: ${draft.content}\nFonte pública: ${draft.source}\nVálida até: ${draft.validUntil} (fim do dia em São Paulo)\n\n/editar para ajustar o texto\n/pesquisar + tema para refazer\n/enviar para encaminhar à revisão do administrador\n/cancelar para descartar\nAinda não foi publicado.`;
 function transition(context,event,at) {
   const registration=context.ambassador,enabled=registration?.active===true;
+  if (privateQuestion(event.text)) return answer(enabled?'ambassador':'visitor','conversation',privateReply,enabled?context.session:null);
   if (event.locationShared) {
     // A private coordinate never becomes an editorial draft field, even if
     // the sender is currently filling a contribution. Only this flag arrives.

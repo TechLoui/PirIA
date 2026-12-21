@@ -8,7 +8,7 @@ const themes={
   cultura:['museu das Cavalhadas','Museu de Arte Sacra','artes e museus'],
   tradições:['Cavalhadas e mascarados','Festa do Divino','Cavalhadas de Pirenópolis'],
   eventos:['Canto da Primavera','calendário cultural','programação cultural'],
-  natureza:['Rio das Almas','parque estadual dos Pireneus','pico dos Pireneus'],
+  natureza:['Rio das Almas','parque estadual dos Pireneus','pico dos Pireneus','Parque Estadual dos Pireneus entrada gratuita','cachoeiras com entrada gratuita'],
   serviços:['coleta seletiva','transporte público','centro de atendimento ao turista'],
   câmara:['vereadores atuais','Câmara Municipal','plano diretor'],
 };

@@ -69,6 +69,19 @@ export function cityIntroduction({message,history=[]},now) {
 /** Editorial references, freshly approved ambassador contributions and bounded
  * sourced research. No visitor URLs, model training or commercial publication.
  */
+// A price constraint must survive a short follow-up after a paid suggestion.
+export function freeOuting(message,history=[]) {
+  const t=fold(message);
+  if(!/\b(?:de graca|gratis|gratuit[ao]s?|sem (?:pagar|gastar|custo|cobrar)|entrada (?:livre|franca)|custo zero|nao pag[ao]|0800)\b/.test(t))return '';
+  const outdoor=/\b(?:natureza|ao ar livre|cerrado|mirantes?|trilhas?|parques?|pireneus|cachoeiras?|passeios?|atrativos?|atividades?|o que (?:tem|fazer)|oq (?:tem|fazer)|onde ir)\b/;
+  const other=/\b(?:vagafogo|abade|lazaro|santa maria|meia lua|serra do jua|vila rica|pousadas?|hospedagem|hoteis|hotel|diarias?|emprego|trabalho|ingressos?|reservar|estacionamento|restaurantes?|comer|cafe|almoco|museu\w*|igrejas?|festas?|cavalhadas|eventos?|shows?|transporte|onibus|cadastro|plano|parceria|carnaval|piria gratis)\b/;
+  if(other.test(t)||/\b(?:nao (?:quero|precisa ser) (?:nada )?(?:gratis|de graca|gratuit[ao]))\b/.test(t))return '';
+  const previous=fold(history.findLast(row=>row.role==='user')?.content);
+  const follow=!outdoor.test(t)&&t.length<65&&outdoor.test(previous)&&!other.test(previous);
+  if(!outdoor.test(t)&&!follow)return '';
+  return /\b(?:cachoeiras?|queda d agua)\b/.test(follow?previous:t)?'waterfall':'nature';
+}
+
 export function createCityKnowledge({ ambassadors, research, records = seed.records, now = Date.now } = {}) {
   const ids = new Set();
   for (const row of records) {
@@ -77,6 +90,28 @@ export function createCityKnowledge({ ambassadors, research, records = seed.reco
   }
   const references = structuredClone(records.filter(row=>officialReference(row.source)));
   return {
+    async freeGuide(input,onStatus) {
+      const kind=freeOuting(input.message,input.history);
+      if(!kind)return null;
+      const park=references.find(row=>row.id==='city-entrada-parque-pireneus'&&row.checkedAt<=day(now())&&row.validUntil>=day(now()));
+      const answer=(reply,row)=>({reply,sources:[],focusedBusinessId:null,provider:'piria',
+        ...(row?{knowledgeSources:[{id:row.id,title:row.title,source:row.source,validUntil:row.validUntil}]}:{})});
+      if(kind==='nature'&&park)return answer(park.content,park);
+      // Only a public topic goes to the official search, never the visitor's words.
+      if(research?.available){
+        const query=kind==='waterfall'?'Cachoeiras com entrada gratuita em Pirenópolis':'Parque Estadual dos Pireneus entrada gratuita em Pirenópolis';
+        try {
+          const {facts}=await research.research({query,onStatus,signal:AbortSignal.timeout(7500)});
+          const fact=facts?.find(row=>officialReference(row.source)&&validDate(row.validUntil)&&row.validUntil>=day(now())&&
+            (kind==='waterfall'?/\bcachoeira\b/:/\bparque estadual dos pireneus\b/).test(fold(row.title))&&
+            /\b(?:entrada|acesso|visitacao) (?:e )?gratuit[ao]\b/.test(fold(row.content))&&
+            !/\b(?:exceto|criancas?|idosos?|moradores|apenas|somente|ate \d|paga?|taxa|nao|durante|mediante|por tempo)\b/.test(fold(row.content)));
+          if(fact&&await research.current([fact.id]))return answer(fact.title+' tem entrada gratuita. Confira as condições de visita antes de sair.',fact);
+        } catch { /* No paid substitute on timeout. */ }
+      }
+      if(kind==='waterfall'&&park)return answer('Não consegui confirmar uma cachoeira com entrada gratuita. Se topar uma trilha, o Parque Estadual dos Pireneus tem acesso gratuito e vista para a serra.',park);
+      return answer('Ainda não consegui confirmar um local com entrada gratuita para esse passeio.');
+    },
     ...(research?.available ? { chamberGuide:research.chamberGuide, spendingGuide:research.spendingGuide, research: async raw => {
       const result=await research.research(raw);
       if(!(councilTopic(raw.query)||eventQuery.test(fold(raw.query)))||!Array.isArray(result?.facts))return result;

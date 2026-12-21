@@ -342,13 +342,19 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   },express.json({limit:'12kb'}),run(async(req,res)=>{const abort=new AbortController();req.once('aborted',()=>abort.abort());res.once('close',()=>abort.abort());res.json(await inlineBooking.request(req.body,{signal:AbortSignal.any([abort.signal,AbortSignal.timeout(22000)])}));}));
   const chatLimit = rateLimit({ windowMs: 60_000, limit: 8, standardHeaders: 'draft-7', legacyHeaders: false, message: { error: 'Aguarde um instante antes de enviar outra mensagem.', code: 'CHAT_RATE_LIMITED' } });
   const chatOrigins = new Set(['https://piritur.com.br', 'http://localhost:8086', allowedOrigin]);
-  publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => { res.set('Cache-Control', 'no-store'); res.json(publicChat.status()); }));
+  publicCatalogue.get('/chat', chatLimit, run(async (_req, res) => {
+    const {available,limits} = publicChat.status();
+    res.set('Cache-Control', 'no-store').json({available,provider:'piria',limits:{maxMessageChars:limits.maxMessageChars,maxHistoryMessages:limits.maxHistoryMessages}});
+  }));
   publicCatalogue.post('/chat', chatLimit, (req, res, next) => {
     res.set('Cache-Control', 'no-store');
     if (!chatOrigins.has(req.get('origin'))) return res.status(403).json({ error: 'Origem não autorizada.', code: 'ORIGIN_REJECTED' });
     if (!req.is('application/json')) return res.status(415).json({ error: 'Envie os dados como JSON.', code: 'JSON_REQUIRED' });
     next();
-  }, express.json({ limit: '48kb' }), run(async (req, res) => res.json(await publicChat.chat(req.body,{onResearch:event=>chatResearchProgress.update(req.body?.requestId,event)}))));
+  }, express.json({ limit: '48kb' }), run(async (req, res) => {
+    const answer=await publicChat.chat(req.body,{onResearch:event=>chatResearchProgress.update(req.body?.requestId,event)});
+    res.json({...answer,provider:'piria'});
+  }));
   publicCatalogue.get('/chat-progress',rateLimit({windowMs:60000,limit:120,standardHeaders:'draft-7',legacyHeaders:false}),run(async(req,res)=>{res.set('Cache-Control','no-store');res.json(chatResearchProgress.read(req.get('x-piria-request')));}));
   app.use('/api/piria', publicCatalogue);
   let healthCheck, lastHealth;
@@ -368,10 +374,7 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   };
   app.get('/api/health', run(async (req, res) => {
     const health = await checkHealth();
-    if (bridge.required && !req.piriturBridgeVerified) return res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok });
-    res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ ok: health.ok, service: 'PirIA', stage: 'city_catalogue', demo: auth.demo,
-      storage: repository.provider, namespace: 'nagabot/main', checkedAt: new Date(health.checkedAt).toISOString(),
-      ...(!health.ok ? { error: 'Persistência temporariamente indisponível.' } : {}), runtime: { catalogue: true, whatsapp: whatsapp?.status?.().configured === true, checkout: false, pms: false } });
+    res.set('Cache-Control', 'no-store').status(health.ok ? 200 : 503).json({ok:health.ok});
   }));
   app.get('/assets/manrope-latin.woff2', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/reservapiri/manrope-latin.woff2', import.meta.url))));
   app.get('/explorar', (_req, res) => res.sendFile(fileURLToPath(new URL('../../public/nagabot/explorar.html', import.meta.url))));

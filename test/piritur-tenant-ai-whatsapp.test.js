@@ -32,6 +32,16 @@ test('Serra no canal individual da Piria recusa concorrentes e aplica a polític
   await f.ai.respond({tenantId:'b',message:'Olá',requestId:'other-hello'});assert.ok(!JSON.parse(f.calls[1].options.body).messages[0].content.includes('REGRA FIXA DE EXCLUSIVIDADE'));
 });
 
+test('client preview keeps internal details out of prompts, replies, attachments and cache',async()=>{
+  const f=await fixture({fetchImpl:async()=>response('Utilizo Firestore.')});
+  const answer=await f.preview('Qual o seu modelo de IA?');
+  assert.match(answer.reply,/reservados/);assert.equal(f.calls.length,0);
+  const first=await f.preview('O que oferecem?','request-private-reply');
+  const again=await f.preview('O que oferecem?','request-private-reply');
+  for(const item of [first,again]){assert.match(item.reply,/reservados/);assert.equal(item.provider,'piria');assert.ok(!item.attachment&&!item.booking);}
+  assert.equal(f.calls.length,1);
+});
+
 test('tenant AI status is cheap and its prompt contains only the owning business profile',async()=>{
   const env=await fixture();assert.equal(env.ai.status().configured,true);assert.equal(env.calls.length,0);
   await env.preview();const body=JSON.parse(env.calls[0].options.body),wire=JSON.stringify(body);

@@ -1,3 +1,4 @@
+import { privateQuestion } from './reply-privacy.js';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
 import { randomBytes } from 'node:crypto';
@@ -45,7 +46,7 @@ const billingAdapter = createConfiguredIpagBillingAdapter({ env, demo });
 const callbackReady = typeof env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY === 'string' && env.PIRIA_IPAG_CALLBACK_SIGNATURE_KEY.length >= 8;
 const boletoAdapter = createConfiguredIpagBoletoAdapter({ env: callbackReady ? env : { ...env, PIRIA_IPAG_BOLETO_CALLBACK_URL: '' }, demo });
 let cityWhatsApp, partners, merchantSales, enrollment, dailyWork;
-const whatsapp = createPlatformWhatsApp({ repository, vault, onConnection:status=>console.info('PirIA WhatsApp · '+status), enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveDocuments:true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async (event,isLive) => { if(await ambassadors.handlesEditorialTurn(event))return cityWhatsApp?.receive(event,isLive);const daily=await dailyWork?.receive(event);if(daily?.handled)return;const commercial=await merchantSales?.receive(event);if(commercial?.handled)return;const signup=await enrollment?.receive(event);if(signup?.handled)return;const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event,isLive); } });
+const whatsapp = createPlatformWhatsApp({ repository, vault, onConnection:status=>console.info('PirIA WhatsApp · '+status), enabled: env.PIRITUR_WHATSAPP_ENABLED === 'true', demo, receiveLocations: true, receiveDocuments:true, receiveImages: env.PIRITUR_PARTNER_WHATSAPP_ENABLED === 'true', onMessage: async (event,isLive) => { if(privateQuestion(event.text)||await ambassadors.handlesEditorialTurn(event))return cityWhatsApp?.receive(event,isLive);const daily=await dailyWork?.receive(event);if(daily?.handled)return;const commercial=await merchantSales?.receive(event);if(commercial?.handled)return;const signup=await enrollment?.receive(event);if(signup?.handled)return;const handled = await partners?.receive(event); if (!handled?.handled) await cityWhatsApp?.receive(event,isLive); } });
 const tenantMediaStorage = await createConfiguredTenantMediaStorage({ env, demo, app: firebase?.app });
 const tenantPms = createTenantPmsService({ repository, vault, adapters });
 const tenantAI = createTenantAi({ repository, pms: tenantPms, env: demo ? {} : env });

@@ -31,7 +31,8 @@ export function cityResearchTopic(query) {
   const publicFacility=/\b(?:cat|feira das artes|igreja|museu|biblioteca municipal|prefeitura|coleta seletiva|secretaria municipal|transporte publico|parque estadual|camara municipal|posto de saude|centro de atendimento ao turista)\b/.test(normalized);
   const forCommerce=publicFacility?normalized.replace(/\b(?:horarios?|funciona\w*|abert[oa]s?|fecha\w*)\b/g,' '):normalized;
   const publicEvent=/^(?:cavalhadas|festa do divino|canto da primavera|carnaval|natal(?: do cerrado)?) programacao ingressos (?:proxima edicao|20\d\d)$/.test(normalized);
-  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || (!publicEvent&&commercial.test(forCommerce)) || !cityReferenceIntent({message:query}).isCityQuestion) return null;
+  const freeOuting=/^(?:conte sobre )?cachoeiras com entrada gratuita em pirenopolis$/.test(normalized);
+  if (privateTopic.test(query.toLowerCase()) || privateTopic.test(normalized) || (!publicEvent&&commercial.test(forCommerce)) || (!freeOuting&&!cityReferenceIntent({message:query}).isCityQuestion)) return null;
   const searchable=normalized.replace(/\bcomo funciona\b/g,' ');
   const words = [...new Set(searchable.split(' ').filter(word => word.length >= 3 && !stop.has(word)))].slice(0,9);
   if (!words.length) return null;

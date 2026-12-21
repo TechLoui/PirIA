@@ -7,9 +7,10 @@ const reais=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency
 // This route is always grounded in the current public list, even when the model is offline.
 export async function dayWorkReply(service,message) {
   const route=dayWorkRouteIntent(message);
-  const start={employer:'Quero publicar uma vaga de diária',worker:'Quero cadastrar meu perfil de diarista',jobs:'Vagas de diária',profile:'Ver meu perfil'}[route]||'/diarias';
+  const start={employer:'Quero publicar uma vaga de diária',worker:'Quero cadastrar meu perfil de trabalho',jobs:'Vagas de diária',profile:'Ver meu perfil'}[route]||'/diarias';
   const next='\n\nContinuar com a PirIA '+link(start);
   if(route==='employer')return 'Posso montar sua vaga, entrevistar os interessados e organizar as respostas. Você escolhe quem chamar. Para publicar, entre com a empresa parceira ou comece o cadastro pelo WhatsApp.'+next;
+  if(route==='worker')return 'Você procura diárias, emprego fixo ou os dois? No WhatsApp, vou perguntar o que você faz, seus horários e onde pode trabalhar. Hoje as vagas abertas são de diária. Você escolhe se quer se candidatar.'+next;
   const ready=await service.pageReady?.();
   const filters=workFilters(message);
   const query=new URLSearchParams(filters).toString();

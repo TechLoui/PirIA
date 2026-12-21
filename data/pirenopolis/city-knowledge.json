@@ -4,6 +4,12 @@
   "scope": "Sínteses editoriais de fontes públicas, não ingestão integral de livros. Não altera o catálogo comercial.",
   "records": [
     {
+      "id": "city-entrada-parque-pireneus", "title": "Visita gratuita ao Parque Estadual dos Pireneus",
+      "keywords": ["natureza de graça", "trilha gratuita", "passeio grátis", "visita sem pagar", "entrada gratuita no parque"],
+      "content": "O Parque Estadual dos Pireneus tem entrada gratuita. Na guarita, peça orientações sobre a trilha do Pico dos Pireneus. São cerca de 600 metros até a capela, com vista para a serra.",
+      "source": "Parques de Goiás — Parque Estadual dos Pireneus https://goias.gov.br/parquesdegoias/parque-apa-e-unidade/parque-estadual-dos-pireneus-pep/", "checkedAt": "2026-12-21", "validUntil": "2027-03-21"
+    },
+    {
       "id": "city-paisagem", "title": "A cidade no vale do Rio das Almas",
       "keywords": ["paisagem de Pirenópolis", "vale do Rio das Almas", "formação da cidade"],
       "content": "Pirenópolis cresceu às margens do Rio das Almas, em Goiás. Antes de se chamar Pirenópolis, era conhecida como Meia Ponte. A busca por ouro na região da Serra dos Pireneus marcou a formação do antigo arraial.",

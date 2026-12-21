@@ -1,4 +1,4 @@
-import {dayWorkIntent,dayWorkRouteIntent,parseDayWorkAnswer,workFilters} from './day-work-language.js';
+import {workPreference,workPreferences,dayWorkIntent,dayWorkRouteIntent,parseDayWorkAnswer,workFilters} from './day-work-language.js';
 export {dayWorkIntent} from './day-work-language.js';
 import {interviewConfig,interviewSteps,interviewAnswer,reviewInterview,privateData} from './day-work-interview.js';
 import {createHash} from 'node:crypto';
@@ -18,6 +18,8 @@ const weekdays=['Domingo','Segunda','Terça','Quarta','Quinta','Sexta','Sábado'
 const money=cents=>(cents/100).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const dateLabel=d=>d.split('-').reverse().join('/');
 const card=j=>`#${j.id} · ${j.businessName}\n${DAY_WORK_ROLES[j.role]} · ${dateLabel(j.date)} · ${j.startTime}–${j.endTime}\n${money(j.amountCents)} por pessoa · ${j.remaining} vaga(s)\n${DAY_WORK_AREAS[j.area]} · ${j.location}\n${j.description}`;
+const preferencePrompt='O que você procura em Piri?\n1 · Só diárias\n2 · Só emprego fixo\n3 · Os dois\n\nHoje as vagas abertas aqui são de diária. Posso registrar seu interesse em emprego fixo também.';
+const fixedOnly='Seu perfil está marcado só para emprego fixo. Hoje as vagas disponíveis aqui são de diária. Se quiser incluir diárias, envie PERFIL.';
 const profilePrompts=[
  'Como você se chama?',
  'Quais funções você faz? Envie os números separados por vírgula.\n'+numbered(DAY_WORK_ROLES),
@@ -50,6 +52,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
   let data;
   if(state.buffer?.length)data={jobs:state.buffer,nextCursor:state.cursor,hasProfile:state.hasProfile};
   else data=await service.findJobs({phone,cursor:state.cursor||'',...state.filters});
+  if(data.permanentOnly)return fixedOnly;
   state.cursor=data.nextCursor;state.hasProfile=data.hasProfile;
   const selected=all||!data.hasProfile?data.jobs:data.jobs.filter(j=>j.compatible);
   if(!data.jobs.length&&!data.nextCursor)return 'Não encontrei diárias abertas nessa busca agora. Envie OUTRAS para limpar os filtros ou PERFIL para atualizar sua disponibilidade.';
@@ -61,7 +64,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    for(const key of ['pendingJob','offer','answers','challenge','pendingName'])delete state[key];
    state.draft={};
  };
- const profileSummary=p=>[p.name,p.roles.map(r=>DAY_WORK_ROLES[r]).join(', '),p.weekdays.map(d=>weekdays[d]).join(', '),
+ const profileSummary=p=>[p.name,workPreferences[p.preference||'daily'],p.roles.map(r=>DAY_WORK_ROLES[r]).join(', '),p.weekdays.map(d=>weekdays[d]).join(', '),
    p.shifts.map(s=>DAY_WORK_SHIFTS[s]).join(', '),p.areas.map(a=>DAY_WORK_AREAS[a]).join(', '),p.experience].join('\n');
  const ask=step=>step.text+(step.options?'\n'+step.options.join(' · '):'\nAté 180 caracteres, sem dados pessoais.');
  const reviewApplication=async(phone,state,job)=>{
@@ -76,9 +79,10 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
  const begin=async(phone,state,job)=>{
    state.pendingJob=job.id;state.offer=job.offer;state.answers=[];
    const {profile}=await service.ownProfile(phone);
+   if(profile?.active&&profile.preference==='permanent'){clearApplication(state);state.mode='menu';return fixedOnly;}
    if(!profile?.active||!profile.document?.confirmedAt){
-     state.mode='profile';state.step=0;state.draft={};
-     return card(job)+'\n\nVamos confirmar seu perfil antes de registrar o interesse.\n'+profilePrompts[0];
+     state.mode='profile';state.step=-1;state.draft={};
+     return card(job)+'\n\nVamos confirmar seu perfil antes de registrar o interesse.\n'+preferencePrompt;
    }
    if(!job.interview)return reviewApplication(phone,state,job);
    state.mode='interview';
@@ -95,6 +99,10 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
  };
  const completeProfile=async(phone,state,proof)=>{
    await service.saveProfile(phone,{...state.draft,adultConfirmed:true,shareOnApply:true},proof);
+   if(state.draft.preference==='permanent'){
+     clearApplication(state);state.mode='menu';state.buffer=[];
+     return 'Perfil salvo. Nenhuma candidatura foi enviada. '+fixedOnly;
+   }
    state.draft={};state.mode='menu';delete state.challenge;
    if(state.pendingJob){
      const {job}=await service.jobForCandidate(state.pendingJob);
@@ -114,7 +122,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
   const text=event.text.trim(),word=dayWorkFold(text),cmd=word.replace(/^\/diarias\s*/,''),m=cmd.match(/^(candidatar|retirar|candidatos|encerrar|cancelar vaga|escolher|recusar)\s+([a-z0-9_-]{1,128})(?:\s+(\d+))?$/);
   const filter=cmd.match(/^filtrar\s+([a-z0-9_-]{1,128})\s+(.{2,80}?)(?:\s+pagina\s+(\d+))?$/);
   const atMenu=['idle','menu','browse'].includes(state.mode),route=dayWorkRouteIntent(text);
-  if(/^(?:meu perfil|ver meu perfil)(?: de diarista)?$/.test(cmd)){const {profile}=await service.ownProfile(phone);state.mode='menu';return profile?`Seu perfil · ${profile.active?'Ativo':'Pausado'}\n${profile.name}\nFunções: ${profile.roles.map(r=>DAY_WORK_ROLES[r]).join(', ')}\nDias: ${profile.weekdays.map(d=>weekdays[d]).join(', ')}\nTurnos: ${profile.shifts.map(s=>DAY_WORK_SHIFTS[s]).join(', ')}\nRegiões: ${profile.areas.map(a=>DAY_WORK_AREAS[a]).join(', ')}\n${profile.experience}\n\nEnvie PERFIL para atualizar ou VAGAS para encontrar oportunidades.`:'Você ainda não tem perfil. Envie PERFIL para cadastrar, uma etapa por vez.';}
+  if(/^(?:meu perfil|ver meu perfil)(?: de diarista)?$/.test(cmd)){const {profile}=await service.ownProfile(phone);state.mode='menu';return profile?`Seu perfil · ${profile.active?'Ativo':'Pausado'}\n${profile.name}\nInteresse: ${workPreferences[profile.preference||'daily']}\nFunções: ${profile.roles.map(r=>DAY_WORK_ROLES[r]).join(', ')}\nDias: ${profile.weekdays.map(d=>weekdays[d]).join(', ')}\nTurnos: ${profile.shifts.map(s=>DAY_WORK_SHIFTS[s]).join(', ')}\nRegiões: ${profile.areas.map(a=>DAY_WORK_AREAS[a]).join(', ')}\n${profile.experience}\n\nEnvie PERFIL para atualizar ou VAGAS para encontrar oportunidades.`:'Você ainda não tem perfil. Envie PERFIL para cadastrar, uma etapa por vez.';}
   if(word==='/diarias'){state.mode='menu';clearApplication(state);return menu;}
   if(/^(sair|cancelar|parar)$/.test(cmd)){state.mode='idle';clearApplication(state);return 'Tudo bem, encerrei esta etapa. Envie /diarias para voltar.';}
   if(cmd==='pausar perfil'){await service.pauseProfile(phone);state.mode='idle';return 'Seu perfil foi pausado. As candidaturas já enviadas continuam na lista; use RETIRAR e o código para retirar uma delas.';}
@@ -177,7 +185,7 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
    const result=await service.apply(phone,state.pendingJob,{offer:state.offer,answers:state.answers});state.mode='menu';clearApplication(state);
    return result.duplicate?'Essa candidatura já está registrada. Consulte MINHAS CANDIDATURAS.':`Candidatura enviada para ${result.businessName}. O parceiro escolhe e combina diretamente com você. Veja o andamento em MINHAS CANDIDATURAS.`;
   }
-  if(cmd==='perfil'||atMenu&&cmd==='2'||route==='worker'&&atMenu){state.mode='profile';state.step=0;state.draft={};return 'Vamos montar seu perfil, uma etapa por vez.\n\n'+profilePrompts[0];}
+  if(cmd==='perfil'||atMenu&&cmd==='2'||route==='worker'&&atMenu){state.mode='profile';state.step=-1;state.draft={};return 'Vamos montar seu perfil, uma etapa por vez.\n\n'+preferencePrompt;}
   if(cmd==='publicar'&&state.mode!=='job'||atMenu&&cmd==='3'||route==='employer'&&atMenu){const owner=await manager(phone);
    try{state.businessName=(await service.employerInfo(owner)).businessName;}
    catch(e){if(e.code==='DAY_WORK_PARTNERSHIP_REQUIRED')return e.message+' Envie “Quero ser parceiro” para começar. '+partnerOfferText();throw e;}
@@ -201,6 +209,11 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
   if(state.mode==='profile'){
    const draft=state.draft;
    switch(state.step){
+    case -1:
+     draft.preference=workPreference(text);
+     if(!draft.preference)return 'Pode responder com 1, 2 ou 3.\n\n'+preferencePrompt;
+     if(draft.preference==='permanent')delete state.pendingJob;
+     break;
     case 0:draft.name=safeText(text,100);break;
     case 1:draft.roles=answer(text,'roles',Object.keys(DAY_WORK_ROLES));break;
     case 2:draft.weekdays=answer(text,'weekdays',[0,1,2,3,4,5,6]);break;
@@ -208,14 +221,15 @@ export function createDayWorkWhatsApp({repository,vault,service,whatsapp,enabled
     case 4:draft.areas=answer(text,'areas',Object.keys(DAY_WORK_AREAS));break;
     case 5:draft.experience=safeText(text,500);break;
     case 6:
-     if(cmd==='refazer'){state.draft={};state.step=0;return profilePrompts[0];}
+     if(cmd==='refazer'){state.draft={};state.step=-1;return preferencePrompt;}
      if(cmd!=='confirmo')return profilePrompts[6];
      if((await service.ownProfile(phone)).profile?.document?.confirmedAt)return completeProfile(phone,state);
      return challenge(phone,state);
    }
    state.step++;
-   if(state.step===6)return 'Confira seu perfil de diarista\n'+profileSummary(draft)+'\n\nPara corrigir, envie REFAZER. '+profilePrompts[6];
-   return `Perfil · etapa ${state.step+1} de 7\n\n`+profilePrompts[state.step];
+   if(state.step===6)return 'Confira seu perfil de trabalho\n'+profileSummary(draft)+'\n\nPara corrigir, envie REFAZER. '+profilePrompts[6];
+   const prompt=state.step===5?'Em '+draft.roles.map(r=>DAY_WORK_ROLES[r]).join(' e ')+', quais tarefas você já fez ou gostaria de aprender? Pode ser sua primeira oportunidade. Escreva até 500 caracteres, sem contatos nem documentos.':profilePrompts[state.step];
+   return 'Perfil · etapa '+(state.step+2)+' de 8\n\n'+prompt;
   }
   if(state.mode==='job'){
    const draft=state.draft;

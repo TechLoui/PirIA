@@ -1,4 +1,5 @@
 import {dayWorkIdentity} from './day-work-identity.js';
+import {workPreferences} from './day-work-language.js';
 import {interviewConfig,offerId,reviewInterview,privateData} from './day-work-interview.js';
 import {createHash, randomUUID} from 'node:crypto';
 import {assertId, failure, requireTenantRole, resolveActor, requireSuperadmin} from './policy.js';
@@ -23,7 +24,7 @@ export const dayWorkOpen = (job,now) => job?.status==='open' && startsAt(job)>no
 const shiftFor = start => +start.slice(0,2)<12?'manha':+start.slice(0,2)<18?'tarde':'noite';
 const publicJob = job => Object.fromEntries(['id','tenantId','businessName','role','date','startTime','endTime','shift','area','location','amountCents','slots','description','status','createdAt'].map(k=>[k,job[k]]).concat([['hasInterview',!!job.interview],['remaining',Math.max(0,job.slots-job.applications.filter(a=>a.status==='selected').length)]]));
 export function dayWorkMatches(job,profile) {
-  if(!profile?.active)return {compatible:false,reasons:[]};
+  if(!profile?.active||profile.preference==='permanent')return {compatible:false,reasons:[]};
   const weekday=new Date(job.date+'T12:00:00-03:00').getUTCDay();
   const reasons=[];
   if(profile.roles.includes(job.role))reasons.push('Função do seu perfil');
@@ -46,10 +47,11 @@ export function validateDayWorkJob(raw,now) {
   return {interview:interviewConfig(raw.interview),role:raw.role,date:raw.date,startTime:raw.startTime,endTime:raw.endTime,shift:raw.shift,area:raw.area,location:required(raw.location,160,'o local'),amountCents:raw.amountCents,slots:raw.slots,description:required(raw.description,700,'as atividades e requisitos'),contactPhone:partnerPhone(raw.contactPhone)};
 }
 export function validateDayWorker(raw) {
-  fields(raw,['name','roles','weekdays','shifts','areas','experience','adultConfirmed','shareOnApply']);
+  fields(raw,['name','roles','weekdays','shifts','areas','experience','adultConfirmed','shareOnApply','preference']);
+  if(raw.preference!==undefined&&(typeof raw.preference!=='string'||!Object.hasOwn(workPreferences,raw.preference)))throw invalid('Escolha diárias, emprego fixo ou as duas opções.');
   if([raw.name,raw.experience].some(value=>typeof value==='string'&&privateData(value)))throw invalid('Retire contatos e documentos do perfil.');
   if(raw.adultConfirmed!==true||raw.shareOnApply!==true)throw invalid('Confirme que tem 18 anos ou mais e autorize compartilhar o perfil e WhatsApp somente nas suas candidaturas.');
-  return {name:required(raw.name,100,'seu nome'),roles:list(raw.roles,Object.keys(DAY_WORK_ROLES),'as funções'),weekdays:list(raw.weekdays,[0,1,2,3,4,5,6],'os dias disponíveis'),shifts:list(raw.shifts,Object.keys(DAY_WORK_SHIFTS),'os turnos'),areas:list(raw.areas,Object.keys(DAY_WORK_AREAS),'as regiões'),experience:required(raw.experience,500,'sua experiência'),adultConfirmed:true,shareOnApply:true};
+  return {preference:raw.preference??'daily',name:required(raw.name,100,'seu nome'),roles:list(raw.roles,Object.keys(DAY_WORK_ROLES),'as funções'),weekdays:list(raw.weekdays,[0,1,2,3,4,5,6],'os dias disponíveis'),shifts:list(raw.shifts,Object.keys(DAY_WORK_SHIFTS),'os turnos'),areas:list(raw.areas,Object.keys(DAY_WORK_AREAS),'as regiões'),experience:required(raw.experience,500,'sua experiência'),adultConfirmed:true,shareOnApply:true};
 }
 
 export function createDayWorkService({repository,vault,now=Date.now,pageReady=async()=>true}) {
@@ -141,6 +143,7 @@ export function createDayWorkService({repository,vault,now=Date.now,pageReady=as
       if(partner)assertId(partner);
       if(role&&!Object.hasOwn(DAY_WORK_ROLES,role)||area&&!Object.hasOwn(DAY_WORK_AREAS,area))throw invalid('Filtro inválido.');
       const profile=phone?await repository.getDayWorkProfile(dayWorkerId(phone)):null;
+      if(profile?.active&&profile.preference==='permanent')return {jobs:[],hasProfile:true,permanentOnly:true,nextCursor:null};
       const access=new Map((await repository.listPublicCommercialAccess()).map(c=>[c.tenantId,c]));
       const jobs=[];
       let page,scans=0;
@@ -160,6 +163,7 @@ export function createDayWorkService({repository,vault,now=Date.now,pageReady=as
       const workerId=dayWorkerId(phone);
       return repository.dayWorkTransaction({workerId,jobId:assertId(jobId)},c=>{
         if(!c.profile?.active||!c.profile.document?.confirmedAt||c.profile.shareOnApply!==true)throw failure('Cadastre seu perfil antes de se candidatar.','DAY_WORK_PROFILE_REQUIRED',409);
+        if(c.profile.preference==='permanent')throw failure('Seu perfil está só para emprego fixo. Envie PERFIL para incluir diárias.','DAY_WORK_PREFERENCE',409);
         if(!entitled(c,now())||c.tenant?.businessProfile?.status!=='published'||!dayWorkOpen(c.job,now()))throw failure('Essa vaga já encerrou ou não está disponível.','DAY_WORK_CLOSED',409);
         const previous=c.job.applications.find(a=>a.id===workerId);
         if(previous)return {result:{duplicate:true,status:previous.status}};
@@ -167,7 +171,7 @@ export function createDayWorkService({repository,vault,now=Date.now,pageReady=as
         reviewInterview(c.job,answers);
         if(c.job.applications.length>=100)throw failure('A vaga atingiu o limite de candidaturas.','DAY_WORK_APPLICATION_LIMIT',409);
         const {name,roles,weekdays,shifts,areas,experience}=c.profile;
-        const app={id:workerId,status:'pending',...(answers.length?{answers:[...answers]}:{}),snapshot:{name,roles,weekdays,shifts,areas,experience},sealedPhone:c.profile.sealedPhone,appliedAt:at()};
+        const app={id:workerId,status:'pending',...(answers.length?{answers:[...answers]}:{}),snapshot:{name,roles,weekdays,shifts,areas,experience,preference:c.profile.preference||'daily'},sealedPhone:c.profile.sealedPhone,appliedAt:at()};
         const job={...c.job,applications:[...c.job.applications,app],applicantIds:[...c.job.applicantIds,workerId],revision:randomUUID(),updatedAt:at()};
         return {job,result:{applied:true,businessName:job.businessName}};
       });

@@ -1,3 +1,4 @@
+import { privateQuestion, privateReply, internalDisclosure, privacyInstruction } from './reply-privacy.js';
 import { createHash } from 'node:crypto';
 import { assertId, resolveActor } from './policy.js';
 import { REVISION_FIELDS, plain, profileFields, revisionError, revisionAccess, assertProfileVersion, buildProfileRevision } from './profile-ai-revisions-policy.js';
@@ -28,7 +29,7 @@ export function createProfileAiRevisionService({ repository, env = process.env, 
   const access = async (actor, tid) => { assertId(tid); const [tenant, user] = await Promise.all([repository.getTenant(tid), resolveActor(repository, actor)]); revisionAccess(tenant, user); return { tenant, user }; };
   const fields = (raw, allowed) => { if (!plain(raw) || Object.keys(raw).some(field => !allowed.includes(field))) throw revisionError('invalid_input', 'Informe somente os dados desta solicitação.'); };
   return {
-    status: () => ({ configured, dailyLimit: limit, provider: 'deepseek' }),
+    status: () => ({ configured, dailyLimit: limit, provider: 'piria' }),
     async preview(actor, tenantId, raw) {
       const { tenant, user } = await access(actor, tenantId);
       fields(raw, ['instruction', 'expectedVersion', 'requestId']);
@@ -36,6 +37,7 @@ export function createProfileAiRevisionService({ repository, env = process.env, 
       assertId(raw.requestId, 'Tentativa'); assertProfileVersion(tenant, raw.expectedVersion);
       if (!tenant.businessProfile) throw revisionError('profile_required', 'Preencha primeiro a apresentação do seu estabelecimento.', 409);
       const instruction = raw.instruction.trim(), requestHash = hash(JSON.stringify(['profile-revision', tenantId, user.uid, raw.requestId])), id = 'rev-' + requestHash, fingerprint = hash(JSON.stringify([instruction, raw.expectedVersion, user.uid]));
+      if (privateQuestion(instruction)) throw revisionError('invalid_input', privateReply);
       const existing = await repository.getTenantWorkspaceRecord(tenantId, 'profile-revisions', id);
       if (existing) {
         if (existing.actorUid !== user.uid || existing.fingerprint !== fingerprint) throw revisionError('request_conflict', 'Esta tentativa já pertence a outra solicitação.', 409);
@@ -51,10 +53,11 @@ export function createProfileAiRevisionService({ repository, env = process.env, 
         if (!reservation.allowed) throw revisionError(reservation.duplicate ? 'request_recorded' : reservation.globalLimited ? 'global_limit' : 'daily_limit', reservation.duplicate ? 'Esta tentativa já foi registrada. Inicie uma nova solicitação.' : 'O limite de revisões de hoje foi atingido.', reservation.duplicate ? 409 : 429);
         const work = (async () => {
           const facts = profileFields(tenant.businessProfile); delete facts.photos; delete facts.location;
-          const response = await fetchImpl('https://api.deepseek.com/chat/completions', { method: 'POST', redirect: 'error', signal: controller.signal, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'system', content: system }, { role: 'user', content: 'PERFIL_ATUAL (JSON):\n' + JSON.stringify(facts) + '\nPEDIDO (JSON):\n' + JSON.stringify(instruction) }], response_format: { type: 'json_object' }, max_tokens: 1400, temperature: 0, thinking: { type: 'disabled' }, stream: false }) });
+          const response = await fetchImpl('https://api.deepseek.com/chat/completions', { method: 'POST', redirect: 'error', signal: controller.signal, headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'system', content: privacyInstruction+'\n'+system }, { role: 'user', content: 'PERFIL_ATUAL (JSON):\n' + JSON.stringify(facts) + '\nPEDIDO (JSON):\n' + JSON.stringify(instruction) }], response_format: { type: 'json_object' }, max_tokens: 1400, temperature: 0, thinking: { type: 'disabled' }, stream: false }) });
           const payload = await boundedJson(response), message = payload?.choices?.[0]?.message;
           if (typeof message?.content !== 'string' || message.content.length > 20000 || message.tool_calls?.length || payload?.choices?.[0]?.finish_reason === 'length') throw revisionError('invalid_output', 'A proposta não pôde ser conferida.');
           let output; try { output = JSON.parse(message.content); } catch { throw revisionError('invalid_output', 'A proposta não pôde ser conferida.'); }
+          if(internalDisclosure(JSON.stringify(output)))throw revisionError('invalid_output', 'Não consegui preparar essa alteração. Descreva somente a informação pública da empresa.');
           return buildProfileRevision(tenant.businessProfile, tenantId, instruction, output);
         })();
         const result = await Promise.race([work, new Promise((_, reject) => { timer = setTimeout(() => { controller.abort(); reject(revisionError('timeout', 'A interpretação demorou. Esta tentativa ficou registrada.', 503)); }, timeout); })]);

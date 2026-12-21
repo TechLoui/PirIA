@@ -94,7 +94,7 @@ test('WhatsApp guided profile respects numeric answers and resumes application o
  const receive=(text,phone=worker,id='event'+(++n))=>wa.receive({id,text,phone,jid:phone+'@s.whatsapp.net'});
  assert.equal((await receive('Quero reservar duas diárias')).handled,false);
  const {job}=await f.service.saveJob({actorUid:'owner'},'a',terms);
- for(const input of ['CANDIDATAR '+job.id,'Pessoa teste','1','1,2,3,4,5,6,7','4','1,2','Limpeza de quartos e áreas comuns.','CONFIRMO'])await receive(input);
+ for(const input of ['CANDIDATAR '+job.id,'1','Pessoa teste','1','1,2,3,4,5,6,7','4','1,2','Limpeza de quartos e áreas comuns.','CONFIRMO'])await receive(input);
  await returnCode(f,sent,receive);
  assert.match(sent.at(-1).text,/CONFIRMAR/);assert.equal((await f.service.applications(worker)).jobs.length,0);
  await receive('CONFIRMAR');assert.match(sent.at(-1).text,/Candidatura enviada/);assert.equal((await f.service.applications(worker)).jobs.length,1);
@@ -147,12 +147,29 @@ test('HTTP enforces session, origin and tenant boundaries; public list accepts n
 test('a diarista starts and completes registration in natural language and can consult her own profile',async()=>{
  const f=await fixture(),sent=[];let n=0;const wa=createDayWorkWhatsApp({...f,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}});
  const receive=text=>wa.receive({id:'natural-'+(++n),phone:worker,text,jid:worker+'@s.whatsapp.net'});
- for(const input of ['Sou diarista','Pessoa fictícia','Limpeza e arrumação','Segunda a sexta','Manhã e tarde','Centro e bairros','Experiência em limpeza e arrumação de quartos.','CONFIRMO'])await receive(input);
+ for(const input of ['Sou diarista','Os dois','Pessoa fictícia','Limpeza e arrumação','Segunda a sexta','Manhã e tarde','Centro e bairros','Experiência em limpeza e arrumação de quartos.','CONFIRMO'])await receive(input);
  await returnCode(f,sent,receive);
- const {profile:saved}=await f.service.ownProfile(worker);assert.deepEqual(saved.roles,['limpeza','camareira']);assert.deepEqual(saved.weekdays,[1,2,3,4,5]);assert.deepEqual(saved.shifts,['manha','tarde']);assert.deepEqual(saved.areas,['centro','urbana']);assert.equal(saved.active,true);assert.ok(!saved.sealedPhone);
+ const {profile:saved}=await f.service.ownProfile(worker);assert.equal(saved.preference,'both');assert.deepEqual(saved.roles,['limpeza','camareira']);assert.deepEqual(saved.weekdays,[1,2,3,4,5]);assert.deepEqual(saved.shifts,['manha','tarde']);assert.deepEqual(saved.areas,['centro','urbana']);assert.equal(saved.active,true);assert.ok(!saved.sealedPhone);
  await receive('Ver meu perfil');assert.match(sent.at(-1).text,/Pessoa fictícia/);assert.match(sent.at(-1).text,/Segunda/);
  await assert.rejects(f.service.profilesAdmin('owner'),{code:'superadmin_required'});
  const admin=await f.service.profilesAdmin('root');assert.equal(admin.profiles.length,1);assert.ok(!JSON.stringify(admin).includes(worker));assert.ok(!JSON.stringify(admin).includes('sealedPhone'));assert.match(admin.profiles[0].phoneMasked,/0001/);
+});
+
+test('employment interview saves fixed-only preference without matching or applying for day jobs',async()=>{
+ const f=await fixture(),sent=[];let n=0;
+ const {job}=await f.service.saveJob({actorUid:'owner'},'a',terms);
+ const wa=createDayWorkWhatsApp({...f,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}});
+ const receive=text=>wa.receive({id:'fixed-'+(++n),phone:worker,text,jid:worker+'@s.whatsapp.net'});
+ await receive('Estou procurando um emprego em Piri');assert.match(sent.at(-1).text,/emprego fixo/);
+ await receive('talvez');assert.match(sent.at(-1).text,/1, 2 ou 3/);
+ for(const input of ['só emprego fixo','Pessoa fictícia','Limpeza','Segunda','Manhã','Centro','Primeira oportunidade','CONFIRMO'])await receive(input);
+ await returnCode(f,sent,receive);
+ assert.match(sent.at(-1).text,/Nenhuma candidatura/);
+ assert.equal((await f.service.ownProfile(worker)).profile.preference,'permanent');
+ assert.deepEqual((await f.service.findJobs({phone:worker})).jobs,[]);
+ assert.ok((await f.service.findJobs()).jobs.length);
+ await receive('CANDIDATAR '+job.id);assert.match(sent.at(-1).text,/só para emprego fixo/);
+ await assert.rejects(f.service.apply(worker,job.id),{code:'DAY_WORK_PREFERENCE'});
 });
 
 test('a hiring inquiry offers partnership and lets explicit commercial intent leave day-work intake',async()=>{
@@ -237,7 +254,7 @@ test('no broken identity links before the public form is deployed',async()=>{
  const service=createDayWorkService({...f,pageReady});
  const wa=createDayWorkWhatsApp({...f,service,enabled:true,whatsapp:{sendText:async p=>sent.push(p)},waitImpl:async()=>{}});
  const receive=text=>wa.receive({id:'ready-'+(++n),phone:worker,text,jid:worker+'@s.whatsapp.net'});
- for(const input of ['Sou diarista','Pessoa fictícia','Limpeza','Segunda','Manhã','Centro','Primeira diária','CONFIRMO','NOVO LINK'])await receive(input);
+ for(const input of ['Sou diarista','só diárias','Pessoa fictícia','Limpeza','Segunda','Manhã','Centro','Primeira diária','CONFIRMO','NOVO LINK'])await receive(input);
  assert.doesNotMatch(sent.at(-1).text,/https:/);assert.match(sent.at(-1).text,/NOVO LINK/);
  assert.deepEqual(requests,[['https://piritur.com.br/diarias/','HEAD']]);
  ready=true;f.clock('2026-12-15T15:01:00Z');await receive('NOVO LINK');

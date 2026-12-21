@@ -1,3 +1,4 @@
+import { internalDisclosure, privateAnswer, privateQuestion, privateReply } from './reply-privacy.js';
 import {approvedPhoto,photoSelection,photoCaption,refusesPhotos,photoRequest,nextPhoto,shouldIllustrate} from './city-photos.js';
 import {tripCommand} from './saved-trip.js';
 import {tripReply,routeSummary} from './piri-trip.js';
@@ -229,7 +230,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     const turn=createWhatsAppTyping({typing:typeof sendTyping==='function'?value=>sendTyping({phone,...value}):undefined,allowed:async()=>await permitted(phone)&&(routed.route!=='conversation'||current()),now,waitImpl,random:randomImpl,timers});typingTurns.add(turn);
     try{
     await turn.start();if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
-    let reply = routed.reply;
+    let reply = privateQuestion(event.text) ? privateReply : routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
     let illustration,mediaOnly=false,skipHistory=false;
     if (routed.route==='conversation'&&!reply&&!shared) {
@@ -350,6 +351,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
           }
           delete state.fragments;
           if(!revision.isLive()||closed)return {handled:false,reason:'stale'};
+          if(internalDisclosure(result.reply))result=privateAnswer();
           state.references=[...publicReferences(result).values()];
           reply = answerText(result,message,state.noLinks);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];

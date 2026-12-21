@@ -89,8 +89,8 @@ final class ChatGateway
     public function status(string $origin): array
     {
         $raw = $this->request('GET', null, $origin);
-        if (!is_bool($raw['available'] ?? null) || ($raw['provider'] ?? '') !== 'deepseek') throw self::unavailable();
-        return ['available' => $raw['available'], 'provider' => 'deepseek', 'limits' => ['maxMessageChars' => 1000, 'maxHistoryMessages' => 8]];
+        if (!is_bool($raw['available'] ?? null) || !in_array($raw['provider'] ?? '', ['deepseek', 'piria'], true)) throw self::unavailable();
+        return ['available' => $raw['available'], 'limits' => ['maxMessageChars' => 1000, 'maxHistoryMessages' => 8]];
     }
 
     public function chat(mixed $payload, string $origin, string $clientIp): array
@@ -102,9 +102,9 @@ final class ChatGateway
         try {
             $reply = self::text($raw['reply'] ?? null, 6000, true);
             $sources = $raw['sources'] ?? [];
-            if (($raw['provider'] ?? '') !== 'deepseek' || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
+            if (!in_array($raw['provider'] ?? '', ['deepseek', 'piria'], true) || !is_array($sources) || !array_is_list($sources) || count($sources) > 4) throw self::unavailable();
             $sources = array_map([self::class, 'publicSource'], $sources);
-            $result = ['reply' => $reply, 'sources' => $sources, 'provider' => 'deepseek'];
+            $result = ['reply' => $reply, 'sources' => $sources];
             if (in_array($raw['projectTopic'] ?? null, ['overview','full','city','visitor','business','lodging','shop','food','details','pricing','integration','guest','feedback','sources'], true)) {
                 $result['projectTopic'] = $raw['projectTopic'];
             }
