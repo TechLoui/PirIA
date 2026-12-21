@@ -19,9 +19,11 @@ function ambassador(value, id) {
   if (!keys(value, ['id','name','phone','active','revision','createdAt','updatedAt','createdBy','updatedBy']) || !hash(id) || value.id !== id || !/^55[1-9]\d\d{8,9}$/.test(value.phone) || ambassadorPhoneId(value.phone) !== id || !text(value.name,120) || !value.name.trim() || typeof value.active !== 'boolean' || !iso(value.createdAt) || !iso(value.updatedAt)) throw fail();
   assertId(value.revision); assertId(value.createdBy); assertId(value.updatedBy); return value;
 }
-const contributionFields = ['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','status','version','revision','supersededBy','createdAt','updatedAt','submittedAt','reviewedAt','reviewedBy','reviewNote','history'];
-const historyFields = ['revision','at','actor','action','status','title','content','source','validUntil','version'];
+const contributionFields = ['id','authorId','authorName','kind','targetId','baseRevision','title','content','source','validUntil','status','version','revision','supersededBy','createdAt','updatedAt','submittedAt','reviewedAt','reviewedBy','reviewNote','history','category'];
+
+const historyFields = ['revision','at','actor','action','status','title','content','source','validUntil','version','category'];
 function contribution(value, id = value?.id) {
+  if(value?.category!==undefined&&!text(value.category,60))throw fail();
   if (!keys(value, contributionFields) || value.id !== assertId(id) || !hash(value.authorId) || !text(value.authorName,120) || !value.authorName.trim() || !['information','correction'].includes(value.kind) || !['draft','pending','approved','rejected','cancelled'].includes(value.status)) throw fail();
   if (value.kind === 'correction') { assertId(value.targetId); assertId(value.baseRevision); }
   else if (value.targetId !== null || value.baseRevision !== null) throw fail();
@@ -31,10 +33,12 @@ function contribution(value, id = value?.id) {
   if (['approved','rejected'].includes(value.status) && (!iso(value.reviewedAt) || value.reviewedBy === null)) throw fail();
   if (!Array.isArray(value.history) || value.history.length < 1 || value.history.length > 20) throw fail();
   for (const item of value.history) {
+    if(item?.category!==undefined&&!text(item.category,60))throw fail();
     if (!keys(item,historyFields) || !iso(item.at) || !text(item.actor,180) || !text(item.action,60) || !['draft','pending','approved','rejected','cancelled'].includes(item.status) || !text(item.title,180) || !text(item.content,3000) || !text(item.source,500) || item.validUntil !== '' && !day(item.validUntil) || !Number.isInteger(item.version)) throw fail();
     assertId(item.revision);
   }
   const last=value.history.at(-1);
+  if(last.category!==value.category)throw fail();
   if (last.revision !== value.revision || last.status !== value.status || ['title','content','source','validUntil','version'].some(key=>last[key]!==value[key]) || Buffer.byteLength(JSON.stringify(value))>150000) throw fail();
   return value;
 }
@@ -42,7 +46,7 @@ function unchangedHistory(previous,next) {
   if (next.history.length !== previous.history.length+1 || previous.history.some((entry,index)=>JSON.stringify(entry)!==JSON.stringify(next.history[index]))) throw fail();
 }
 function session(value, id) {
-  if (!keys(value,['id','mode','step','draftId','updatedAt','expiresAt']) || value.id !== id || !hash(id) || !['conversation','menu','contribution'].includes(value.mode) || !['','target','title','content','source','validUntil','confirm'].includes(value.step) || !iso(value.updatedAt) || !iso(value.expiresAt)) throw fail();
+  if (!keys(value,['id','mode','step','draftId','updatedAt','expiresAt']) || value.id !== id || !hash(id) || !['conversation','menu','contribution'].includes(value.mode) || !['','target','topic','edit','title','content','source','validUntil','confirm'].includes(value.step) || !iso(value.updatedAt) || !iso(value.expiresAt)) throw fail();
   if (value.draftId !== null) assertId(value.draftId);
   if (value.mode !== 'contribution' && (value.step !== '' || value.draftId !== null)) throw fail();
   return value;

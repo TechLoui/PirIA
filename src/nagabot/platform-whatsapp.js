@@ -68,7 +68,7 @@ const senderPhone = async (key,current) => {
 
 /** A dedicated PiriTur account. Construction/status never load the SDK or connect. */
 export function createPlatformWhatsApp({ repository, vault, enabled = false, demo = false, loadSdk = defaultSdk, now = Date.now,
-  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, receiveLocations = false, receiveImages = false, normalizeRecipient = personalPhone } = {}) {
+  timers = globalThis, leaseMs = 60000, heartbeatMs = 15000, qrTtlMs = 60000, onMessage, onConnection, receiveLocations = false, receiveImages = false, normalizeRecipient = personalPhone } = {}) {
   if (typeof enabled !== 'boolean' || typeof demo !== 'boolean' || !Number.isInteger(leaseMs) || leaseMs < 100 || !Number.isInteger(heartbeatMs) || heartbeatMs < 10 || heartbeatMs >= leaseMs || !Number.isInteger(qrTtlMs) || qrTtlMs < 10) throw Error('Configuração WhatsApp inválida.');
   const configured = enabled && !demo && Boolean(repository?.getPlatformCommunicationRecord && repository?.updatePlatformCommunicationRecord && vault?.seal && vault?.open);
   const owner = randomUUID();
@@ -258,8 +258,10 @@ export function createPlatformWhatsApp({ repository, vault, enabled = false, dem
       readyAt=now();
       const phone = String(current.user?.id || '').split('@')[0].split(':')[0];
       state = { status: 'connected', qrDataUrl: null, phoneMasked: /^\d{10,15}$/.test(phone) ? '+** *****-' + phone.slice(-4) : '', lastError: '', configured };
+      onConnection?.('connected');
     }
     if (update.connection !== 'close') return;
+    onConnection?.('closed');
     clearQr(); socket = null; cancelTimer('heartbeat');
     const code = Number(update.lastDisconnect?.error?.output?.statusCode || update.lastDisconnect?.error?.statusCode || 0);
     const terminal = [baileys.DisconnectReason?.loggedOut || 401, baileys.DisconnectReason?.connectionReplaced || 440, baileys.DisconnectReason?.badSession || 500,516].includes(code);

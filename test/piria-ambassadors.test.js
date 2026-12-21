@@ -1,5 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {createDraftWriter} from '../src/nagabot/public-chat.js';
+import {createCityWhatsApp} from '../src/nagabot/city-whatsapp.js';
 import { createMemoryRepository,createFirestoreRepository } from '../src/nagabot/repository.js';
 import { createAmbassadorService,normalizeAmbassadorPhone } from '../src/nagabot/ambassadors.js';
 import { ambassadorPhoneId,createMemoryAmbassadorRecords } from '../src/nagabot/ambassador-records.js';
@@ -13,13 +15,13 @@ function fakeFirestore(){
   const db={projectId:'fut-ia-97aeb',collection,runTransaction(fn){const work=queue.then(async()=>{let wrote=false;const writes=[];const result=await fn({async get(ref){assert.equal(wrote,false,'Firestore reads must precede writes');return ref.get();},set(ref,value){wrote=true;assert.equal(JSON.stringify(value).includes('undefined'),false);writes.push(['set',ref.path,clone(value)]);},delete(ref){wrote=true;writes.push(['delete',ref.path]);}});for(const[kind,path,value]of writes){accesses.push(path);kind==='set'?records.set(path,value):records.delete(path);}return clone(result);});queue=work.catch(()=>{});return work;}};
   return{db,records,accesses};
 }
-async function fixture(kind='memory'){
+async function fixture(kind='memory',research,writer){
   const firestore=kind==='firestore'?fakeFirestore():null;
   const repository=kind==='memory'?createMemoryRepository():createFirestoreRepository(firestore.db);
   await repository.putUser('admin',{uid:'admin',status:'active',platformRole:'superadmin',memberships:{}});
   await repository.putUser('operator',{uid:'operator',status:'active',platformRole:'user',memberships:{x:'admin'}});
   let clock=Date.parse('2026-12-09T15:00:00.000Z'),sequence=0;
-  const service=createAmbassadorService({repository,now:()=>clock});
+  const service=createAmbassadorService({repository,now:()=>clock,research,writer});
   const phone='5562999990000';
   const receive=(body,options={})=>service.receiveTrusted({phone,id:'test-message-'+(++sequence),text:body,authenticated:true,...options});
   const authorize=async(name='Colaborador de teste',number=phone)=> (await service.saveAdmin('admin',{name,phone:number,active:true})).ambassador;
@@ -34,7 +36,95 @@ async function fixture(kind='memory'){
   return{repository,service,firestore,phone,receive,authorize,rows,submit,approve,advance:ms=>{clock+=ms;},setTime:value=>{clock=Date.parse(value);}};
 }
 
+test('redação usa apenas evidências públicas, preserva as fontes e respeita o limite do chat',async()=>{
+  const inputs=[],tickets=[];
+  const wrote='O Rio das Almas nasce na Serra dos Pireneus e atravessa a área urbana de Pirenópolis.';
+  let generated=wrote,allowed=true;
+  const writer=createDraftWriter({
+    env:{PIRIA_DEEPSEEK_API_KEY:'test-fake-key',PIRIA_CHAT_DAILY_LIMIT:'unlimited'},
+    budget:{durable:true,reserve:async t=>{tickets.push(t);return {allowed};}},
+    fetchImpl:async(_,options)=>{
+      inputs.push(JSON.parse(JSON.parse(options.body).messages[1].content));
+      return Response.json({choices:[{message:{content:generated}}]});
+    }
+  });
+  const f=await fixture('memory',undefined,writer);
+  f.setTime('2026-12-21T16:00:00Z');await f.authorize();await f.receive('/rascunho');
+  const response=await f.receive('Hidrografia de Pirenópolis',{id:'replay-test'});
+  assert.ok(response.reply.includes(wrote));assert.match(response.reply,/pirenopolis\.go\.gov\.br/);
+  await f.receive('Hidrografia de Pirenópolis',{id:'replay-test'});
+  assert.equal(inputs.length,1);assert.equal(tickets.length,1);assert.equal(tickets[0].limit,null);
+  assert.match(tickets[0].requestId,/^editor_[a-f0-9]{64}$/);
+  assert.deepEqual(Object.keys(inputs[0]),['tema','trechos']);
+  assert.doesNotMatch(JSON.stringify(inputs),/5562999990000|Colaborador de teste|replay-test|https?:/);
+  generated=wrote+' Visite https://exemplo.test/ em 2038.';
+  const fallback=await f.receive('/pesquisar Hidrografia de Piri');
+  assert.match(fallback.reply,/Rio das Almas/);assert.doesNotMatch(fallback.reply,/2038|exemplo\.test/);
+  allowed=false;await f.receive('/pesquisar Hidrografia de Piri');
+  assert.equal(inputs.length,2);assert.equal(tickets.length,3);
+  assert.deepEqual(await f.service.publicKnowledge(),[]);
+});
+
+test('WhatsApp conduz a opção 4 até a fila de revisão e isola a conversa pública',async t=>{
+  const f=await fixture('firestore');
+  f.setTime('2026-12-21T16:00:00Z');await f.authorize();
+  const sent=[],calls=[];
+  const adapter=createCityWhatsApp({enabled:true,ambassadors:f.service,publicChat:{chat:async input=>{
+    calls.push(input);return {reply:'Voltamos a conversar.',sources:[]};
+  }},sendText:async({text})=>sent.push(text)});
+  t.after(()=>adapter.close());
+  for(const text of ['/menu','4','Quero adicionar um conteúdo falando um pouco da hidrografia de Piri','/enviar','1','Bom dia']){
+    await adapter.receive({phone:f.phone,id:'coauthor-'+sent.length,text});
+  }
+  assert.equal(sent.length,6);assert.match(sent[2],/Rio das Almas/);
+  assert.match(sent[3],/enviada para revisão/);
+  assert.equal((await f.rows())[0].status,'pending');
+  assert.equal((await f.rows())[0].title,'Hidrografia de Piri');
+  assert.equal(calls.length,1);assert.deepEqual(calls[0].history,[]);
+});
+
 for(const provider of['memory','firestore']){
+  test(provider+': menu, pesquisa de hidrografia, edição e aprovação sem publicar antes da revisão',async()=>{
+    const queries=[];
+    const f=await fixture(provider,{available:true,preview:async({query})=>{queries.push(query);return {status:'empty',facts:[]};}});
+    f.setTime('2026-12-21T16:00:00Z');
+    assert.match((await f.receive('/rascunho')).reply,/autorizados/);
+    await f.authorize();
+    assert.match((await f.receive('/menu')).reply,/4\. Criar/);
+    assert.match((await f.receive('5')).reply,/categoria.*fontes/);
+    assert.match((await f.receive('4')).reply,/Hidrografia/);
+    assert.match((await f.receive('meu CPF 12345678900')).reply,/Não encontrei/);
+    assert.equal(queries.length,0);
+    const result=await f.receive('Geografia básica e hidrografia de Piri',{id:'water'});
+    assert.match(result.reply,/Rio das Almas/);assert.match(result.reply,/pirenopolis\.go\.gov\.br/);
+    assert.match(result.reply,/Geografia e natureza/);assert.match(result.reply,/\/editar/);
+    assert.equal((await f.receive('Geografia básica e hidrografia de Piri',{id:'water'})).duplicate,true);
+    assert.equal(queries.length,1);assert.ok(!queries[0].includes(f.phone));
+    await f.receive('/editar');await f.receive('O Rio das Almas atravessa a parte urbana de Pirenópolis.');
+    assert.deepEqual(await f.service.publicKnowledge({query:'hidrografia'}),[]);
+    await f.receive('/enviar');
+    const [draft]=await f.rows();
+    assert.equal(draft.status,'pending');assert.equal(draft.category,'Geografia e natureza');
+    assert.equal(draft.history.at(-3).action,'draft.researched');
+    assert.deepEqual(await f.service.publicKnowledge({query:'hidrografia'}),[]);
+    await f.approve(draft);
+    const [published]=await f.service.publicKnowledge({query:'hidrografia'});
+    assert.equal(published.content,'O Rio das Almas atravessa a parte urbana de Pirenópolis.');
+    assert.deepEqual(await f.service.publicKnowledge({query:'Quero saber sobre o teatro de Pirenópolis'}),[]);
+    assert.equal(published.source,draft.source);
+  });
+  test(provider+': pesquisa manual não aceita fonte falsa e não ressuscita um rascunho cancelado',async()=>{
+    let ready,resolve;
+    const started=new Promise(done=>{ready=done;});
+    const f=await fixture(provider,{available:true,preview:async()=>{ready();return new Promise(done=>{resolve=done;});}});
+    f.setTime('2026-12-21T16:00:00Z');await f.authorize();
+    await f.receive('/contribuir');await f.receive('Hidrografia');
+    const pending=f.receive('/pesquisar');
+    await started;await f.receive('/cancelar');
+    resolve({status:'researched',facts:[{title:'Hidrografia',content:'Um texto falso que não deve ser exibido.',source:'https://example.test/no',validUntil:'2027-01-01'}]});
+    const result=await pending;
+    assert.doesNotMatch(result.reply,/texto falso|Rio das Almas/);assert.equal((await f.rows())[0].status,'cancelled');
+  });
   test(provider + ': localização privada não preenche nem envia um rascunho editorial', async () => {
     const f = await fixture(provider); await f.authorize(); await f.receive('/contribuir');
     const before = await f.rows();

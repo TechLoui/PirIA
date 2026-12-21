@@ -1,5 +1,5 @@
 import {createHmac,createHash} from 'node:crypto';
-const BASE='https://serra-do-ju-production.up.railway.app';
+import {SERRA_API as BASE, SERRA_SITE, publicSerraUrl} from './serra-site.js';
 export const SERRA_TENANT='3bb6f568-4b0b-4e0c-8e00-387c61836342';
 export const SERRA_BUSINESS='tenant-'+SERRA_TENANT;
 const properties={arrival:{type:'string',description:'YYYY-MM-DD informado pelo visitante; omita se não souber.'},departure:{type:'string'},adults:{type:'integer',minimum:1,maximum:4},kids:{type:'integer',minimum:0,maximum:4},ages:{type:'array',maxItems:4,items:{type:'integer',minimum:0,maximum:17}},first_name:{type:'string',maxLength:80},last_name:{type:'string',maxLength:100},email:{type:'string',maxLength:150},phone:{type:'string',maxLength:20},categoryPreference:{type:'string',maxLength:160},paymentMethod:{type:'string',enum:['pix','credit']},installments:{type:'integer',minimum:1,maximum:12}};
@@ -17,7 +17,7 @@ export function createSerraContinuation({repository,env=process.env,fetchImpl=fe
   const response=await fetchImpl(BASE+'/api/booking/piria-conversation',{method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(90000)]):AbortSignal.timeout(40000),headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({conversation,requestId:createHash('sha256').update(String(requestId)).digest('hex'),message,source,...(contact?.channel==='whatsapp'?{deliveryConversationId:conversationId,contactPhone:contact.phone}:{})})});
   if(!response.ok||!/^application\/json/i.test(response.headers.get('content-type')||''))throw fault();
   let bytes=0;const parts=[];for await(const c of response.body){bytes+=c.length;if(bytes>131072)throw fault();parts.push(Buffer.from(c));}const result=JSON.parse(Buffer.concat(parts).toString('utf8'));
-  if(result.provider!=='piria'||result.exclusive!==true||typeof result.reply!=='string'||result.reply.length>6000||typeof result.reservationCreated!=='boolean')throw fault();if(result.attachment){const a=result.attachment;if(!['pix','pix-review','payment-status'].includes(a.kind)||a.kind==='pix'&&(!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.qrImage||'')||a.qrImage.length>100000||typeof a.pix!=='string'||a.pix.length>3000))throw fault();}return structured?{reply:result.reply,...(result.attachment?{attachment:result.attachment}:{})}:result.reply;
+  if(result.provider!=='piria'||result.exclusive!==true||typeof result.reply!=='string'||result.reply.length>6000||typeof result.reservationCreated!=='boolean')throw fault();if(result.attachment){const a=result.attachment;if(!['pix','pix-review','payment-status'].includes(a.kind)||a.kind==='pix'&&(!/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(a.qrImage||'')||a.qrImage.length>100000||typeof a.pix!=='string'||a.pix.length>3000))throw fault();}const reply=result.reply.replaceAll(BASE+'/',SERRA_SITE+'/');return structured?{reply,...(result.attachment?{attachment:result.attachment}:{})}:reply;
  },async handoff({draft,source='piria',signal}){
   if(!configured||!draft||typeof draft!=='object'||Array.isArray(draft)||Object.keys(draft).some(k=>!Object.hasOwn(properties,k))||JSON.stringify(draft).length>4000||!['piria','whatsapp','simulation'].includes(source))throw fault();
   const [tenant,business]=await Promise.all([repository.getTenant(SERRA_TENANT),repository.getBusiness(SERRA_BUSINESS)]);
@@ -25,7 +25,7 @@ export function createSerraContinuation({repository,env=process.env,fetchImpl=fe
   const response=await fetchImpl(BASE+'/api/booking/piria-handoff',{method:'POST',redirect:'error',signal:signal?AbortSignal.any([signal,AbortSignal.timeout(12000)]):AbortSignal.timeout(12000),headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({draft,source})});
   if(!response.ok||!/^application\/json/i.test(response.headers.get('content-type')||''))throw fault();
   let size=0;const chunks=[];for await(const c of response.body){size+=c.length;if(size>4000)throw fault();chunks.push(Buffer.from(c));}const result=JSON.parse(Buffer.concat(chunks).toString('utf8'));
-  const url=new URL(result.url);if(url.origin!==BASE||url.pathname!=='/reserva'||url.search||!/^#continuar=[\w-]{43}$/.test(url.hash)||result.reservationCreated!==false||result.paymentCreated!==false)throw fault();
+  const url=new URL(publicSerraUrl(result.url));if(url.origin!==SERRA_SITE||url.username||url.password||url.pathname!=='/reserva'||url.search||!/^#continuar=[\w-]{43}$/.test(url.hash)||result.reservationCreated!==false||result.paymentCreated!==false)throw fault();
   return{url:url.href,reply:'Seu planejamento pode continuar na página da Serra do Juá, com os dados que você informou já preenchidos. Confira o resumo e complete o que faltar. Nenhuma reserva ou cobrança foi criada.\n\n'+url.href};
  }};
 }

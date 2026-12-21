@@ -3,6 +3,11 @@ const commercial = /\b(?:reservar|hospedar|hospedagem|pousadas?|hoteis?|hotel|ta
 const citySubject = /\b(?:cavalhadas?|mascarados?|cucurucus?|(?:carnaval|natal(?: do cerrado)?) programacao|programacao d[oa] (?:carnaval|natal)|festa do divino|pentecostes|matutina|meiapontense|meyapontense|meia ponte|jarbas (?:jayme|jaime)|veiga valle|santa dica|benedita cipriano|elder rocha|esboco historico|familias (?:pirenopolinas|tradicionais)|tombamento|prefeitos?|vereador(?:es|a|as)?|camara municipal|mesa diretora|presidente da camara|preside a camara|legislacao municipal|projetos? de lei|simbolos municipais|politica|gentilico|populacao|quantos habitantes|pedra de pirenopolis|quartzito|indicacao geografica|joias (?:de|em) prata|igreja matriz|igreja do (?:carmo|bonfim)|cine pireneus|teatro sebastiao|casa de camara|parque estadual dos pireneus|apa (?:dos )?pireneus|lagolandia)\b/;
 const cityHistory = /\b(?:historia|origem|fundacao|fundou|fundada|surgiu|nome|cultura|tradicoes|patrimonio|livros?|bibliografia|curiosidades)\b.*\b(?:piri|pirenopolis|cidade)\b|\b(?:piri|pirenopolis)\b.*\b(?:historia|origem|cultura|fundada|nome|livros?|tradicoes|patrimonio)\b|\bquem fundou\b/;
 const localQuestion = value => /\b(?:piri|pirenopolis)\b/.test(value);
+const geography = /\b(?:geografia|hidrografia|relevo|vegetacao|bacias? hidrograficas?|nascentes?|serra dos pireneus|serra dos pirineus|rios da cidade|rio corumba|clima de (?:piri|pirenopolis))\b/;
+const overview = /\b(?:sobre|mais d[ea]|conhecer|descreva|como e|me (?:fala|fale|conta|conte) d[ae]) (?:a )?(?:cidade|piri|pirenopolis)(?: em si| em geral| mesmo| um pouco mais| por favor)?$/;
+export function localSubject(value) {
+  return !commercial.test(value) && (geography.test(value) || overview.test(value) || citySubject.test(value) || cityHistory.test(value) || civic.test(value));
+}
 const discovery = /\b(?:cachoeiras?|trilhas?|passeios?|experiencias?|roteiros?|lugares|visitar|passear|fazer|comer|bares?|cafes?|servicos?|artesanato|estacionamento)\b/;
 // Local public information, including visitors who omit the city name.
 // Stay and commerce requests keep their existing catalogue and booking routes.
@@ -37,10 +42,21 @@ function festivalQuestion(current,history){
 // turn an unrelated date/guest count into a history question.
 export function cityReferenceIntent({ message = '', history = [] } = {}) {
   const current = fold(message);
+  if (/\bserra do jua\b/.test(current) && /\b(?:site|links?|instagram|contato|telefone)\b/.test(current))return {isCityQuestion:false,query:message.slice(0,1000)};
+  if (!commercial.test(current) && !/\b(?:rota|como chegar|estadia|onde dormir)\b/.test(current)) {
+    if (geography.test(current) && !/\b(?:trilhas?|passeios?|roteiros?)\b/.test(current.replace(/nao quero (?:um )?roteiro/,'').trim()))
+      return {isCityQuestion:true,query:message.slice(0,1000)};
+    if (overview.test(current) && !/\b(?:negocio|projeto|piritur|pousada|restaurante|parceria|reservas?|o que fazer|fotos? de)\b/.test(current))
+      return {isCityQuestion:true,query:'História e geografia de Pirenópolis'};
+    if (/^(?:quero conhecer|quero saber mais|me conta mais|e a cidade|e os rios|e a serra)$/.test(current)) {
+      const last=history.findLast(turn=>turn.role==='user');
+      if(localSubject(fold(last?.content)))return {isCityQuestion:true,query:current==='e os rios'?'Hidrografia de Pirenópolis':current==='e a serra'?'Serra dos Pireneus':last.content.slice(0,1000)};
+    }
+  }
   const event=!commercial.test(current)&&festivalQuestion(current,history);
   if(event)return {isCityQuestion:true,query:event};
   if (direct(current)) return { isCityQuestion: true, query: message.slice(0, 1000) };
-  if (commercial.test(current)) return { isCityQuestion: false, query: message.slice(0, 1000) };
+  if (commercial.test(current)||/\b(?:site|link|instagram|contato|telefone|serra do jua)\b/.test(current)) return { isCityQuestion: false, query: message.slice(0, 1000) };
   if(/^(?:e |mas )?(?:os?|as?|qual o|qual a|quais os|quais as|quais foram os|quais foram as)?\s*(?:votacoes|projetos|votos|salarios|partidos|atribuicoes|sessoes|propostas|comissoes|funcoes)(?: d(?:eles|elas))?(?: em \d{4})?$/.test(current)){
     const last=history.findLast(t=>t.role==='user');
     if(/\b(?:vereador(?:es|a|as)?|camara municipal|mesa diretora)\b/.test(fold(last?.content)))

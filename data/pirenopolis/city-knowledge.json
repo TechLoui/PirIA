@@ -1,8 +1,26 @@
 {
   "version": 1,
-  "researchedAt": "2026-12-18",
+  "researchedAt": "2026-12-21",
   "scope": "Sínteses editoriais de fontes públicas, não ingestão integral de livros. Não altera o catálogo comercial.",
   "records": [
+    {
+      "id": "city-paisagem", "title": "A cidade no vale do Rio das Almas",
+      "keywords": ["paisagem de Pirenópolis", "vale do Rio das Almas", "formação da cidade"],
+      "content": "Pirenópolis cresceu às margens do Rio das Almas, em Goiás. Antes de se chamar Pirenópolis, era conhecida como Meia Ponte. A busca por ouro na região da Serra dos Pireneus marcou a formação do antigo arraial.",
+      "source": "Iphan — Guia Sentimental da Cidade de Pirenópolis https://portal.iphan.gov.br/uploads/publicacao/guia_sentimental_pirenopolis.pdf#page=11", "checkedAt": "2026-12-21", "validUntil": "2027-12-21"
+    },
+    {
+      "id": "city-hidrografia", "title": "Geografia e hidrografia de Pirenópolis",
+      "keywords": ["geografia", "hidrografia", "rios de Pirenópolis", "nascentes", "rios da cidade", "Rio das Almas", "Rio Corumbá", "relevo"],
+      "content": "O Rio das Almas atravessa a área urbana de Pirenópolis. Ele e o Rio Corumbá nascem na Serra dos Pireneus. No mapa do município, outros cursos d’água ajudam a marcar os limites, como o Rio Padre Souza a oeste e o Rio dos Patos ao norte.",
+      "source": "Prefeitura de Pirenópolis — Leitura técnica do Plano Diretor, p. 55 https://pirenopolis.go.gov.br/wp-content/uploads/2022/08/Relatorio-da-Leitura-Tecnica_PIRENOPOLIS_V03_compressed.pdf#page=55", "checkedAt": "2026-12-21", "validUntil": "2027-12-21"
+    },
+    {
+      "id": "city-geografia", "title": "Geografia da Serra dos Pireneus e Cerrado de altitude",
+      "keywords": ["geografia", "relevo", "cerrado rupestre", "vegetação", "Serra dos Pireneus", "geografia física"],
+      "content": "Pirenópolis fica no centro de Goiás. Na divisa com Cocalzinho de Goiás e Corumbá de Goiás, o Parque Estadual dos Pireneus protege uma paisagem de rochas expostas e vegetação de Cerrado adaptada ao solo pedregoso das áreas altas.",
+      "source": "Governo de Goiás — Parque Estadual dos Pireneus https://goias.gov.br/parquesdegoias/parque-apa-e-unidade/parque-estadual-dos-pireneus-pep/", "checkedAt": "2026-12-21", "validUntil": "2027-12-21"
+    },
     {
       "id": "city-monumentos", "title": "Monumentos históricos e arquitetura colonial de Pirenópolis",
       "keywords": ["monumentos", "monumentos históricos", "casarões", "arquitetura colonial", "tombamento da Matriz", "conjunto arquitetônico", "centro histórico", "patrimônio material"],

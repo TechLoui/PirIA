@@ -2,7 +2,8 @@ import {createHash,createHmac,randomUUID,timingSafeEqual} from 'node:crypto';
 import {validateTenantPmsStay} from './tenant-pms.js';
 
 export const SERRA_BUSINESS='tenant-3bb6f568-4b0b-4e0c-8e00-387c61836342';
-const BASE='https://serra-do-ju-production.up.railway.app', TENANT=SERRA_BUSINESS.slice(7);
+import {SERRA_API as BASE, serraProfileSite} from './serra-site.js';
+const TENANT=SERRA_BUSINESS.slice(7);
 const plain=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const error=(code,message,status=503)=>Object.assign(Error(message),{code,status});
 const unavailable=()=>error('SERRA_BOOKING_UNAVAILABLE','Não foi possível consultar a reserva agora. Tente novamente.');
@@ -32,7 +33,7 @@ export function createSerraInlineBooking({repository,env=process.env,fetchImpl=f
   async function snapshot(){
     if(!configured)return null;
     const [business,tenant,crm]=await Promise.all([repository.getBusiness(SERRA_BUSINESS),repository.getTenant(TENANT),repository.getTenantCrm(TENANT)]),profile=tenant?.businessProfile;
-    if(business?.id!==SERRA_BUSINESS||business.tenantId!==TENANT||business.category!=='hospedagem'||business.publicationStatus!=='published'||tenant?.id!==TENANT||tenant.status!=='active'||tenant.catalogueBusinessId!==SERRA_BUSINESS||crm?.partnerStatus!=='active'||crm.tenantId!==TENANT||profile?.status!=='published'||business.profileVersion!==profile.version||profile.website!==BASE+'/'||tenant.externalCheckout?.provider!=='serra_do_jua'||tenant.externalCheckout.enabled!==true)return null;
+    if(business?.id!==SERRA_BUSINESS||business.tenantId!==TENANT||business.category!=='hospedagem'||business.publicationStatus!=='published'||tenant?.id!==TENANT||tenant.status!=='active'||tenant.catalogueBusinessId!==SERRA_BUSINESS||crm?.partnerStatus!=='active'||crm.tenantId!==TENANT||profile?.status!=='published'||business.profileVersion!==profile.version||!serraProfileSite(profile.website)||tenant.externalCheckout?.provider!=='serra_do_jua'||tenant.externalCheckout.enabled!==true)return null;
     return {name:text(business.name,160),tenant,binding:hash([TENANT,profile.version,tenant.externalCheckout.version,tenant.externalCheckout.bookingEnabled,profile.website])};
   }
   function descriptor(value,enabled=false,state='awaiting_catalogue'){

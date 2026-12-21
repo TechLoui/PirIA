@@ -129,7 +129,7 @@
         el('div', { class: 'amb-contribution-heading' }, el('h3', {}, text(item.title) || 'Contribuição sem título'), badge(labels[item.status] || 'Conferir', item.status === 'approved' ? 'success' : item.status === 'rejected' ? 'neutral' : 'pending')),
         el('p', { class: 'amb-byline' }, 'Enviada por ' + (text(item.authorName) || 'Embaixador') + ' · ' + date(item.submittedAt || item.createdAt)),
         el('p', { class: 'amb-excerpt' }, text(item.content)),
-        el('dl', { class: 'amb-facts' }, fact('Fonte', sourceText(item.source)), fact('Válida até', date(item.validUntil))),
+        el('dl', { class: 'amb-facts' }, fact('Categoria', text(item.category) || 'Informações locais'), fact('Fonte', sourceText(item.source)), fact('Válida até', date(item.validUntil))),
         validityIssue(item) ? el('p', { class: 'amb-warning' }, validityIssue(item)) : null,
         button(item.status === 'pending' ? 'Conferir contribuição' : 'Ver decisão', () => viewContribution(item), item.status === 'pending' ? 'primary' : 'secondary'))));
       if (!records.length) reviewList.append(empty(tab === 'pending' ? 'Tudo conferido por aqui.' : 'Nenhuma decisão registrada.', tab === 'pending' ? 'Os próximos envios confirmados pelos embaixadores aparecerão nesta fila.' : 'As contribuições aprovadas ou rejeitadas aparecerão no histórico.'));
@@ -203,7 +203,7 @@
       const close = button('Fechar', () => { if (!pending) closeOwned(valid); });
       const actions = el('div', { class: 'dialog-actions' }, close);
       const body = el('div', { class: 'stack amb-dialog' }, badge(labels[item.status] || 'Conferir', item.status === 'approved' ? 'success' : item.status === 'pending' ? 'pending' : 'neutral'),
-        el('dl', { class: 'amb-facts' }, fact('Enviado por', item.authorName), fact('Recebido em', date(item.submittedAt || item.createdAt)), fact('Fonte', sourceText(item.source)), fact('Válida até', date(item.validUntil))),
+        el('dl', { class: 'amb-facts' }, fact('Enviado por', item.authorName), fact('Recebido em', date(item.submittedAt || item.createdAt)), fact('Categoria', text(item.category) || 'Informações locais'), fact('Fonte', sourceText(item.source)), fact('Válida até', date(item.validUntil))),
         el('div', { class: 'amb-full-content' }, el('h3', {}, text(item.title) || 'Contribuição'), el('p', {}, text(item.content))));
       const controls = [];
       async function review(decision) {

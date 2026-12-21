@@ -120,8 +120,11 @@ test('model failure is honest and long questions do not consume model requests',
 
 test('approved sources and official booking links are visible in WhatsApp without insecure links', async () => {
   const f = fixture({ publicChat: { async chat() { return { reply: 'Confira as opções.', knowledgeSources: [{ title: 'Festa', source: 'Comunicado público da organização' }], sources: [{ name: 'Pousada', booking: { reservationUrl: 'https://example.com/reserva' } }, { name: 'Inválida', website: 'javascript:alert(1)' }] }; } } });
-  await f.adapter.receive(event());
-  assert.match(f.sends[0].text, /Comunicado público/); assert.match(f.sends[0].text, /Reservar: https:\/\/example.com\/reserva/);
+  await f.adapter.receive(event('city','Quero saber sobre Piri'));
+  assert.match(f.sends[0].text, /Comunicado público/); assert.doesNotMatch(f.sends[0].text, /Reservar:|https?:/);
+  await f.adapter.receive(event('booking','Me mande o link de reserva da Pousada'));
+  assert.match(f.sends[1].text, /Reservar: https:\/\/example.com\/reserva/);
+  assert.doesNotMatch(f.sends[1].text,/javascript:/);
   assert.ok(!f.sends[0].text.includes('javascript:'));
 });
 
@@ -140,7 +143,7 @@ test('a conversation mode command uses the service reply without spending a mode
 test('city WhatsApp signals typing, remembers the selected partner and avoids repeating its links',async()=>{
  const presences=[],delays=[],place={id:'vila',name:'Vila Rica',website:'https://example.com/',instagram:'https://instagram.com/vila',booking:{reservationUrl:'https://example.com/reservar'}};
  const f=fixture({typing:async x=>presences.push(x.active),waitImpl:async ms=>delays.push(ms),randomImpl:()=>.5,publicChat:{async chat(input){f.calls.push(input);return{reply:'O café está incluído.',sources:[place],focusedBusinessId:'vila'};}}});
- try{await f.adapter.receive(event('first','Vila Rica'));assert.deepEqual(presences,[true,false]);assert.match(f.sends[0].text,/Reservar:/);assert.doesNotMatch(f.sends[0].text,/Instagram:|Mapa:/);await f.adapter.receive(event('second','E até que horas?'));assert.equal(f.calls[1].focusBusinessId,'vila');assert.equal(f.sends[1].text,'O café está incluído.');assert.equal(delays.length,4);await f.adapter.receive(event('third','Qual o instagram?'));assert.match(f.sends[2].text,/Instagram:/);const count=presences.length;await f.adapter.receive(event('third','Qual o instagram?'));assert.equal(presences.length,count);}finally{f.adapter.close();}
+ try{await f.adapter.receive(event('first','Vila Rica'));assert.deepEqual(presences,[true,false]);assert.doesNotMatch(f.sends[0].text,/Reservar:|Instagram:|Mapa:|https?:/);await f.adapter.receive(event('second','E até que horas?'));assert.equal(f.calls[1].focusBusinessId,'vila');assert.equal(f.sends[1].text,'O café está incluído.');assert.equal(delays.length,4);await f.adapter.receive(event('third','Qual o instagram?'));assert.match(f.sends[2].text,/Instagram:/);const count=presences.length;await f.adapter.receive(event('third','Qual o instagram?'));assert.equal(presences.length,count);}finally{f.adapter.close();}
 });
 
 test('newer visitor messages suppress obsolete answers and preserve the collected details for one current reply',async()=>{

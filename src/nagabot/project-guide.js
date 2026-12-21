@@ -1,5 +1,6 @@
 import {partnerEnrollmentIntent,partnerPricingText,partnerSignupText,trialQuestion,trialAnswer} from './partner-offer.js';
 import {fold} from './city-navigation.js';
+import {localSubject} from './city-reference-intent.js';
 
 // Public product explanations. These are not merchant answers, booking requests,
 // or evidence for the city knowledge base.
@@ -39,6 +40,9 @@ export function projectGuide(message,history=[],options={}) {
   const previous=history.at(-1);
   const prior=previous?.role==='assistant' && Object.entries(answers).find(([,value])=>previous.content===value || previous.content===intro+' '+value)?.[0];
   const addressed = t.replace(/^(?:(?:oi|ola|bom dia|boa tarde|boa noite) )?(?:piria|piri ia) /,'');
+  // A greeting addressed to the guide isn't a question about the product.
+  if (!/\b(?:projeto|parceria|seu papel|voce ajuda|piria ajuda|voce faz por|voce pode ajudar)\b/.test(addressed) &&
+      (localSubject(addressed) || /^(?:o que (?:voce|vc) sabe (?:de|sobre)|(?:me )?(?:fale|fala|conta|conte) (?:sobre|d[ao]))\b/.test(addressed)&&!brand.test(addressed)&&!/\bsobre (?:voce|o projeto)\b/.test(addressed)))return null;
   const ask=brand.test(t) && info.test(t) && (addressed===t || brand.test(addressed) || /\b(?:voce|vc|projeto|se apresente|se apresenta|sua funcao|seu papel|me ajuda|me ajudar)\b/.test(addressed));
   if (/\b(?:historia d[aeo]|cavalhadas|cachoeira|igreja|mascarados|evento|prefeito|festa d[oa]|matriz|rua do|ponte do|trilha|imposto|tributacao)\b/.test(t) && !/\b(?:projeto|voce ajuda|piria ajuda)\b/.test(t)) return null;
   const self=/^(?:(?:oi|ola|bom dia|boa noite|boa tarde) )?(?:quem (?:e voce|e vc|sao voces|voce e)|o que (?:voce|vc|voces) (?:faz|fazem|sabe fazer|pode fazer|pode fazer por mim)|(?:se apresente|apresente se|me fale sobre voce|me conta sobre voce|me apresente o projeto|como voce funciona|o que e esse projeto|qual e a sua funcao))(?: por favor)?$/.test(addressed);

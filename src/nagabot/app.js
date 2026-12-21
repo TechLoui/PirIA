@@ -11,7 +11,7 @@ import { createTenantProfileService } from './profile.js';
 import { createTenantOnboardingService } from './tenant-onboarding.js';
 import { createProfileAiRevisionService } from './profile-ai-revisions.js';
 import { createPlatformBillingService } from './billing.js';
-import { createConfiguredPublicChat } from './public-chat.js';
+import { createConfiguredPublicChat,createDraftWriter } from './public-chat.js';
 import { createPublicBookingService } from './public-booking.js';
 import {createVagafogoService} from './vagafogo.js';
 import { createSerraCheckoutService } from './serra-checkout.js';
@@ -78,8 +78,8 @@ export function createNagabotApp({ repository, vault, auth, adapters = {}, billi
   const serraCheckout=createSerraCheckoutService({repository,env:publicChatOptions.env||process.env,publicUrl:'https://piritur.com.br'});
   const inlineBooking=createSerraInlineBooking({repository,env:publicChatOptions.env||process.env});
   const publicBooking={businessIds:()=>serraCheckout.businessIds(),describe:async ids=>[...await inlineBooking.describe(ids),...await tenantPublicBooking.describe(ids.filter(id=>!inlineBooking.handles(id))),...await serraCheckout.describe(ids)],getAvailability:raw=>serraCheckout.handles(raw.businessId)?serraCheckout.getAvailability(raw):tenantPublicBooking.getAvailability(raw)};
-  const ambassadors = createAmbassadorService({ repository });
   const cityResearch = createCityResearch({repository,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
+  const ambassadors = createAmbassadorService({repository,research:cityResearch,writer:createDraftWriter(publicChatOptions),now:publicChatOptions.now||Date.now});
   const chatResearchProgress=createChatResearchProgress({now:publicChatOptions.now||Date.now});
   const cityResearchSchedule=createCityResearchSchedule({repository,research:cityResearch,catalogueTriage,now:publicChatOptions.now||Date.now,enabled:publicChatOptions.demo!==true});
   const partnerMetrics = createPartnerMetricsService({ repository });

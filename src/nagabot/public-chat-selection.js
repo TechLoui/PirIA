@@ -1,3 +1,4 @@
+import {localSubject} from './city-reference-intent.js';
 const fold = value => typeof value === 'string' ? value.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase()
   .replace(/\bpousa+da+s?\b/g, 'pousada').replace(/[^a-z0-9]+/g, ' ').trim() : '';
 const canonical = word => ({ casais: 'casal', familias: 'familia', criancas: 'crianca', piscinas: 'piscina', pets: 'pet' })[word] || word;
@@ -87,6 +88,7 @@ export function publicChatInterest(records, input) {
   let previous=places.find(record=>record.id===input?.focusBusinessId)||null;
   if(!previous)for(const turn of [...(Array.isArray(input?.history)?input.history:[])].reverse()){
     if(turn?.role!=='user'||typeof turn.content!=='string')continue;
+    if(localSubject(fold(turn.content)))break;
     if(alternativeRequest(turn.content))return{focus:null,reset:true};
     if(isBookingDetailMessage(turn.content))continue;
     const named=matches(turn.content);if(named.length){previous=named.length===1?named[0]:null;break;}
@@ -105,7 +107,8 @@ export function selectPublicChatCandidates(records, input) {
   const interest=publicChatInterest(records,input);
   if(interest.focus)return[interest.focus];
   if(interest.reset){input={...input,history:[]};records=records.filter(record=>record.id!==interest.excludeId&&(!interest.partnersOnly||record.isPartner===true));}
-  const history = Array.isArray(input?.history) ? input.history.filter(message => message?.role === 'user' && typeof message.content === 'string').slice(-2).map(message => message.content) : [];
+  const previousTurns = (input?.history||[]).filter(message => message?.role === 'user' && typeof message.content === 'string');
+  const history = previousTurns.slice(previousTurns.findLastIndex(m=>localSubject(fold(m.content)))+1).slice(-2).map(m=>m.content);
   const message = fold(input?.message), currentCategories = requestedCategories(message);
   if(interest.category&&!currentCategories.length)currentCategories.push(interest.category);
   // A short answer inherits the visitor's interests. A new explicit category

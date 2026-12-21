@@ -36,7 +36,9 @@ function fixture(overrides = {}) {
 }
 
 test('native photos and map pins share durable idempotency and reject URL downloads and invalid coordinates', async () => {
-  const env = fixture(); await connected(env);
+  const transitions=[];
+  const env = fixture({onConnection:(...args)=>transitions.push(args)}); await connected(env);
+  assert.deepEqual(transitions,[['connected']]);
   const bytes = Buffer.from([255, 216, 1, 2, 255, 217]);
   const image = { phone: '62999990011', bytes, caption: 'Foto: acervo autorizado', idempotencyKey: 'photo-native-1' };
   const first = await env.whatsapp.sendImage(image); assert.deepEqual(await env.whatsapp.sendImage(image), first);

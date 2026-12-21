@@ -56,6 +56,25 @@ export function reviewedExplanation(question,facts){
 
 const project = ({ id, title, content, source, validUntil }) => ({ id, title, content, source, validUntil });
 
+// Short introductions use only these reviewed, dated entries. Specific
+// questions still use retrieval and the official research service.
+export function cityIntroduction({message,history=[]},now) {
+  const normalize=s=>fold(s).replace(/^(?:(?:oi|ola|bom dia|boa tarde|boa noite) )?(?:piria|piri ia) /,'');
+  const q=normalize(message), last=normalize(history.findLast(m=>m.role==='user')?.content);
+  const geography=/^(?:(?:o que (?:voce|vc) sabe sobre|me (?:fale|fala|conte|conta) sobre|quero saber (?:mais )?sobre|como e|explique|me explica|fale sobre) )?(?:a )?(geografia|hidrografia)(?: basica| fisica)?(?: (?:de|da) (?:piri|pirenopolis|cidade))?$/;
+  const general=/^(?:nao quero (?:um )?roteiro(?: no momento| agora)? (?:eu )?)?(?:(?:eu )?quero (?:conhecer|saber (?:mais )?sobre)|(?:me )?(?:fala|fale|conte|conta) sobre|como e|o que (?:voce|vc) sabe sobre) (?:a )?(?:pirenopolis|piri|cidade)(?: em si| em geral| mesmo)?$/;
+  let ids;
+  if (geography.test(q)) ids=q.includes('hidrografia')?['city-hidrografia']:['city-geografia','city-hidrografia'];
+  else if (general.test(q) || q==='quero conhecer'&&/quer conhecer piri ou divulgar/.test(fold(history.at(-1)?.content))) ids=['city-paisagem','city-nome'];
+  else if (/^(?:quero conhecer|me conta mais|quero saber mais)$/.test(q)&&geography.test(last)) ids=['city-ponte-do-carmo'];
+  if (!ids) return null;
+  const today=day(now);
+  const rows=ids.map(id=>seed.records.find(r=>r.id===id&&r.checkedAt<=today&&r.validUntil>=today&&officialReference(r.source)));
+  if(rows.some(row=>!row))return null;
+  const reply=rows.map(r=>r.content.split(/(?<=\.) /).slice(0,r.id==='city-nome'?1:r.id==='city-paisagem'?3:2).join(' ')).join('\n\n');
+  return {reply,sources:[],focusedBusinessId:null,provider:'deepseek',knowledgeSources:rows.map(({id,title,source,validUntil})=>({id,title,source,validUntil}))};
+}
+
 /** Editorial references, freshly approved ambassador contributions and bounded
  * sourced research. No visitor URLs, model training or commercial publication.
  */

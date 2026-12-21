@@ -8,6 +8,8 @@ import {createWhatsAppTyping} from './whatsapp-typing.js';
 import {cityArtaxBooking,cityRoomChoice,cityRoomHandoff} from './city-booking.js';
 import {artaxSearchUrl} from './artax-reservation-view.js';
 import {isBookingDetailMessage} from './public-chat-selection.js';
+import {linkFeedback, linkIntent, deliveredContent} from './conversation-links.js';
+import {publicSerraUrl} from './serra-site.js';
 
 const digest = value => createHash('sha256').update(value).digest('hex');
 const clean = (value, limit) => typeof value === 'string' ? value.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, limit) : '';
@@ -24,9 +26,11 @@ function publicReferences(result){
   return pages;
 }
 const asksForSources=message=>/^(?:(?:por favor )?(?:me )?(?:ver|quero ver|manda|mande|mostra|mostre|envie|qual|quais|qual e|quais sao)?\s*(?:(?:o|a|os|as|suas?) )?(?:fontes?|referencias?|links? das? fontes?)(?: por favor)?|de onde (?:voce |vc )?(?:tirou|pegou|sabe) (?:isso|essa informacao))$/.test(fold(message));
-function answerText(result,message='',previousSources=[]) {
+function answerText(result,message='',noLinks=false) {
   const reply = clean(result?.reply, 6000);
   if (!reply) throw new Error('CITY_WHATSAPP_EMPTY_REPLY');
+  const request=linkIntent(message);
+  if(noLinks && !request && !asksForSources(message) && !result.bookingHandoff) return reply;
   const links = [];
   const pages=publicReferences(result);
   if(pages.size){
@@ -34,11 +38,13 @@ function answerText(result,message='',previousSources=[]) {
     const [first]=pages.keys();
     const showAll=asksForSources(message)||/\b(?:links?|enderecos? abaixo|publicacoes da|publicacoes do)\b/.test(fold(reply));
     if(showAll)links.push(...pages.values());
-    else if(pages.size===1&&(first.length<=105||!first.startsWith('https://')||result.knowledgeSources[0]?.id==='city-camara'))
+    else if(pages.size===1&&(!first.startsWith('https://')||result.knowledgeSources[0]?.id==='city-camara'))
       links.push(first);
     else links.push('Para ver as fontes, escreva “fontes”.');
   }
-  for (const row of (result.sources || []).filter(row=>!result.focusedBusinessId||row.id===result.focusedBusinessId).slice(0, 3)) {
+  const sources=(result.sources||[]).filter(row=>!result.focusedBusinessId||row.id===result.focusedBusinessId);
+  for (const row of sources.slice(0, 3)) {
+    if(sources.length>1 && !(' '+fold(message)+' ').includes(' '+fold(row.name)+' '))continue;
     let booking = safeUrl(row.booking?.reservationUrl);
     const artax=cityArtaxBooking(row,result.availability);
     const artaxHost=/^https:\/\/[a-z0-9-]+\.artaxnet\.com\/?$/.test(booking);
@@ -55,11 +61,14 @@ function answerText(result,message='',previousSources=[]) {
       try{const u=new URL(href);if(u.origin==='https://vagafogo.com.br'&&u.pathname==='/reservar'&&!u.username&&!u.password)booking=u.href;}catch{}
     }
     if(row.id==='diretorio-pousada-serra-do-jua'&&row.booking?.trustedExternalCheckout===true&&booking==='https://piritur.com.br/piria/reservar/?businessId=diretorio-pousada-serra-do-jua'&&result.availability?.businessId===row.id)booking=serraReservationUrl('https://piritur.com.br',row.id,Object.fromEntries(['arrival','departure','adults','kids','ages'].map(k=>[k,result.availability[k]])));
-    const request=fold(message),repeated=previousSources.some(previous=>previous.id===row.id),wantsBooking=/\b(reserv|disponib|vaga|tarifa|pagamento)/.test(request)||!!result.availability||!!result.experienceQuote,wantsInstagram=/\binstagram\b/.test(request),wantsSite=/\b(site|link|contato)\b/.test(request);
-    // One useful channel per business. Follow-up replies do not repeat a whole
-    // directory of links; maps and photos are sent on an explicit request.
+    // Retrieved candidates are context, not permission to advertise a link.
+    const wantsBooking=request==='booking'||result.bookingHandoff?.businessId===row.id||
+      result.availability?.businessId===row.id||result.experienceQuote?.businessId===row.id&&result.experienceQuote.available===true;
     const bookingLabel=artaxHost?'Conferir datas':'Reservar';
-    const channel=wantsInstagram&&safeUrl(row.instagram)?`Instagram: ${safeUrl(row.instagram)}`:booking&&(wantsBooking||result.bookingHandoff||!repeated)?`${bookingLabel}: ${booking}`:(wantsSite||!repeated&&!artaxHost)&&safeUrl(row.website)?`Site: ${safeUrl(row.website)}`:'';
+    const site=publicSerraUrl(safeUrl(row.website));
+    const channel=request==='instagram'&&safeUrl(row.instagram)?'Instagram: '+safeUrl(row.instagram):
+      request==='site'&&site?'Site: '+site:booking&&wantsBooking?bookingLabel+': '+booking:'';
+    if (channel && reply.includes(channel.slice(channel.indexOf(': ')+2)))continue;
     const channels=channel?[channel]:[];
     if (channels.length) links.push(`${clean(row.name, 160)}\n${channels.join('\n')}`);
   }
@@ -147,6 +156,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
       const latest=await fresh();
       if(!visible(latest)||!latest.photos?.some(p=>approvedPhoto(p)&&p.url===photo.url&&p.attribution===photo.attribution&&p.caption===photo.caption&&p.sourceUrl===photo.sourceUrl)||!await permittedNow())return {error:unavailable};
       await sendImage({phone,bytes,caption:text,idempotencyKey:'piria-city-'+digest(phone+':'+eventId)+'-photo-'+digest(live.id).slice(0,12)});
+      recordDelivery(phone,state,text);
       if(current()){
         state.album={id:live.id,seen:[...new Set([...seen,photo.url])].slice(-12)};
         state.justSentPhoto=true;
@@ -158,7 +168,11 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
   async function extras(phone, eventId, selected, intent, state, mode,current=()=>true) {
     const key = suffix => 'piria-city-' + digest(phone + ':' + eventId) + '-' + suffix;
     const allowed=async()=>current()&&await permitted(phone);
-    const say = async (text, suffix) => { if (await allowed()) await sendText({ phone, text, idempotencyKey: key(suffix) }); };
+    const say = async (text, suffix) => {
+      if (!await allowed()) return;
+      await sendText({phone,text,idempotencyKey:key(suffix)});
+      recordDelivery(phone,state,text);
+    };
     for (const [index, business] of selected.slice(0, 3).entries()) {
       if (!await allowed()) return;
       if (intent.photo) {
@@ -177,11 +191,21 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
       const between = comparing && businessCoordinates(selected[0]);
       if (comparing && !between) { await say(`Ainda não tenho coordenadas conferidas de ${selected[0].name} para calcular esse trajeto. Confira a origem e o destino no Google Maps.`, 'missing-origin'); return; }
       const destinations = comparing ? selected.slice(1) : selected.slice(0, 3);
-      if (!between && !state.origin) remember(phone, { ...state, pending: { ids: selected.map(row => row.id), mode } });
+      if (!between && !state.origin) {state.pending={ids:selected.map(row=>row.id),mode};remember(phone,state);}
       for (const [index, business] of destinations.entries()) await say(await routeText(business, between || state.origin, mode), 'route-' + index);
     }
   }
   const historyWith=(history,...turns)=>{const messages=[...(history||[]),...turns].slice(-8);while(messages.reduce((sum,row)=>sum+row.content.length,0)>12000)messages.shift();return messages;};
+  function recordDelivery(phone,state,text) {
+    if(closed)return;
+    const content=deliveredContent(text);
+    state.messages=historyWith(state.messages,{role:'assistant',content});
+    if(/https?:\/\//i.test(content)){
+      const question=state.messages.findLast(m=>m.role==='user')?.content||'';
+      state.lastLink={requested:!!linkIntent(question)||asksForSources(question)};
+    }
+    remember(phone,state);
+  }
   async function handle(event, phone, eventId,revision) {
     if(closed)return{handled:false,reason:'closed'};
     // The service rechecks the live registry and deduplicates the verified ID
@@ -206,7 +230,15 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
     await turn.start();if(!await permitted(phone))return{handled:false,reason:'outside_pilot'};
     let reply = routed.reply;
     let state = entryFor(phone), selected = [], intent = mediaIntent(event.text), mode = travelMode(event.text);
-    let illustration,mediaOnly=false;
+    let illustration,mediaOnly=false,skipHistory=false;
+    if (routed.route==='conversation'&&!reply&&!shared) {
+      const feedback=linkFeedback(event.text,state.lastLink,state.lastLink?.requested);
+      if(feedback){
+        state.noLinks=true;
+        state.messages=historyWith(state.messages,{role:'user',content:clean(event.text,1000)});
+        reply=feedback;
+      }
+    }
     const asked=photoRequest(event.text);
     const another=state.album&&state.album.id===state.focusedBusinessId&&(asked||state.justSentPhoto)&&nextPhoto(event.text);
     if(refusesPhotos(event.text))state.textOnly=true;
@@ -224,7 +256,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
         const command=await tripCommand({store:trips,phone,message:event.text,state,getBusiness,now});
         if(command){
           reply=command.reply;
-          if(command.clear){histories.delete(phone);state={sources:[],messages:[]};}
+          if(command.clear){histories.delete(phone);state={sources:[],messages:[]};skipHistory=true;}
           if(command.state){state=command.state;remember(phone,state);}
         }
       }catch{reply='Não consegui concluir essa ação na viagem salva. Tente novamente em instantes.';}
@@ -258,7 +290,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
           reply='Essa cotação venceu. Responda “consultar” para atualizar as vagas e os valores.';
         }
       }
-      if(reply&&!intent.route&&!reply.includes('google.com/maps/')){state.messages=historyWith(state.messages,{role:'user',content:event.text},{role:'assistant',content:reply});remember(phone,state);}
+      if(reply&&!intent.route&&!reply.includes('google.com/maps/')){state.messages=historyWith(state.messages,{role:'user',content:event.text});remember(phone,state);}
       const wantsExtra = intent.photo || intent.map || intent.route;
       const contextual = /\b(dela|dele|desse|dessa|primeiro|primeira|segundo|segunda|terceiro|terceira|quarta)\b/.test(fold(event.text)) || /^(?:me )?(?:manda|mande|envie|quero|mostra|mostre)?\s*(?:uma )?(?:foto|fotos|localizacao|endereco|onde fica|como chego|como chegar|qual a distancia|quanto tempo)(?: a pe| de carro| de bicicleta)?\s*\??$/i.test(fold(event.text));
       const named = (state.sources || []).some(row => fold(event.text).includes(fold(row.name)));
@@ -318,7 +350,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
           delete state.fragments;
           if(!revision.isLive()||closed)return {handled:false,reason:'stale'};
           state.references=[...publicReferences(result).values()];
-          reply = answerText(result,message,state.sources);
+          reply = answerText(result,message,state.noLinks);
           const sources = Array.isArray(result.sources) ? result.sources.slice(0, 4) : [];
           const focusedBusinessId=typeof result.focusedBusinessId==='string'&&sources.some(row=>row.id===result.focusedBusinessId)?result.focusedBusinessId:undefined;
           if(!result.projectTopic){
@@ -339,7 +371,7 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
             sources[0].id===focusedBusinessId&&sources[0].photos?.length&&shouldIllustrate(sources[0],message,reply)){
             illustration=sources[0];
           }
-          state.messages = historyWith(history,{role:'user',content:message},...(current()?[{role:'assistant',content:result.reply}]:[])); remember(phone, state);
+          state.messages = historyWith(history,{role:'user',content:message}); remember(phone, state);
         } catch {
           state.messages=historyWith(history,{role:'user',content:message});remember(phone,state);
           reply = 'Não consegui consultar essa informação agora. Pode tentar de novo daqui a pouco?';
@@ -359,7 +391,10 @@ export function createCityWhatsApp({ settleMs=0, trips, ambassadors, publicChat,
       if(image.sent)return {handled:true,route:routed.route,role:routed.role};
       if(!current()||!await permitted(phone)||!current())return {handled:false,reason:'superseded'};
     }
-    if(!mediaOnly)await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });
+    if(!mediaOnly){
+      await sendText({ phone, text: reply, idempotencyKey: 'piria-city-' + digest(phone + ':' + eventId) });
+      if(routed.route==='conversation'&&!routed.reply&&!skipHistory)recordDelivery(phone,state,reply);
+    }
     await turn.stop();
     if (selected.length) await extras(phone, eventId, selected, intent, state, mode,current);
     return { handled: true, route: routed.route, role: routed.role };

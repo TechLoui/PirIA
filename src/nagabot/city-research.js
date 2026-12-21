@@ -108,7 +108,7 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
   const available = enabled && typeof repository?.getCityResearchRecord === 'function' && typeof repository?.updateCityResearchRecord === 'function';
   const pending = new Map();
   const lookup = async topic => { if(!available||!topic)return null; const row=await repository.getCityResearchRecord(topic.id); return row; };
-  async function search(topic, signal, notify, refresh) {
+  async function search(topic, signal, notify, refresh, preview=false) {
     const cached = await lookup(topic);
     if (cached?.status==='revoked') return {status:'revoked',facts:[]};
     if (!refresh && cached && cached.facts.every(fact=>officialFact(fact)&&relevantPublication(topic,fact,now())) && Date.parse(cached.expiresAt)>now() && Date.parse(cached.checkedAt)<=now()) {if(cached.status==='active')notify({phase:'reused',elapsedMs:0});return {status:cached.status==='active'?'reused':cached.status,facts:fresh(cached,now())?projected(cached):[]};}
@@ -189,12 +189,24 @@ export function createCityResearch({ repository, now = Date.now, readJson = read
       // Short source excerpts only, never the visitor's claim or model answer.
       const ttl=facts.length?(topic.dynamic?6*3600000:7*86400000):status==='empty'?30*60000:2*60000;
       if(signal?.aborted) return {status:'unavailable',facts:[]};
+      // An ambassador's topic is private until review. A preview can reuse
+      // public evidence but must never add anything to the public index.
+      if(preview){
+        if((await lookup(topic))?.status==='revoked')return {status:'revoked',facts:[]};
+        const at=now();
+        return {status:facts.length?'researched':status,facts:projected({status,facts,checkedAt:new Date(at).toISOString(),expiresAt:new Date(at+ttl).toISOString()})};
+      }
       const record=await repository.updateCityResearchRecord(topic.id,previous=>previous?.status==='revoked'||(refresh&&!facts.length&&fresh(previous,now())&&previous.facts.every(f=>officialFact(f)&&relevantPublication(topic,f,now())))?previous:({id:topic.id,topic:topic.topic,terms:indexTerms(topic.topic+' '+facts.map(fact=>fact.title).join(' ')),status,facts,checkedAt:new Date(now()).toISOString(),expiresAt:new Date(now()+ttl).toISOString(),revision:randomUUID()}));
       return {status:record.status==='active'?(facts.length?'researched':'retained'):record.status,facts:fresh(record,now())?projected(record):[]};
     } finally {clearTimeout(timer);controller.abort();signal?.removeEventListener('abort',abort);}
   }
   return {
     available,
+    async preview({query,signal}){
+      const topic=cityResearchTopic(query);
+      if(!available||!topic||signal?.aborted)return {status:'ineligible',facts:[]};
+      return search(topic,signal,()=>{},false,true);
+    },
     spendingGuide:createSpendingGuide({now,readJson}),
     chamberGuide: createChamberGuide({now,readJson}),
     needsResearch({query,facts=[]}) {

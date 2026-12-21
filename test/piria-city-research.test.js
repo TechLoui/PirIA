@@ -24,6 +24,13 @@ function sourceFixture({repository=createMemoryRepository(),clock=now}={}){
   };
   return {repository,readJson,reads,research:createCityResearch({repository,readJson,now:clock})};
 }
+test('A private ambassador preview can research a topic without populating public knowledge',async()=>{
+  const f=sourceFixture();
+  const result=await f.research.preview({query:question});
+  assert.equal(result.status,'researched');assert.ok(f.reads.length>0);
+  assert.match(result.facts[0].source,/pirenopolis.go.gov.br/);
+  assert.ok(!await f.repository.getCityResearchRecord(cityResearchTopic(question).id));
+});
 test('public local topics never export private data, commercial facts or arbitrary URLs',()=>{
   assert.ok(cityResearchTopic(question));
   for(const query of ['Pesquise meu CPF 123.456.789-00 em Pirenópolis','Quem é o prefeito de Piri? Meu email é pessoa@example.com','Qual o telefone do prefeito em Pirenópolis?','Quero reservar na Vila Rica','Onde comer em Piri?','Qual pousada em Piri?','Veja https://localhost em Pirenópolis','Qual o parentesco da família em Pirenópolis?'])assert.equal(cityResearchTopic(query),null,query);

@@ -114,7 +114,9 @@ export function normalizeBusiness(raw, id) {
 }
 
 /** Never infer commercial readiness from a paid partnership flag. */
+import {publicSerraProfile} from './serra-site.js';
 export function publicBusiness(business, partnership = null, timestamp=Date.now()) {
+  business=publicSerraProfile(business);
   const fields = ['id', 'name', 'category', 'summary', 'address', 'city', 'state', 'website', 'instagram', 'phone', 'whatsapp', 'mapsUrl', 'location', 'googlePlaceId', 'sources', 'verifiedAt', 'partner', 'bookingBenefit', 'tags'];
   // Google photo media is transient and must use the live provider attribution
   // flow before public display. It is never served as a permanently stored URL.
